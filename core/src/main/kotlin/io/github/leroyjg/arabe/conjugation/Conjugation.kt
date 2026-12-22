@@ -67,6 +67,8 @@ data class VerbTable(
     val imperative: List<String>? = null,
     /** Autres formes justes, par clé `temps.personne` (`imperative.anta` : `اُرْدُدْ` à côté de `رُدَّ`). */
     val variants: Map<String, List<String>> = emptyMap(),
+    /** Mesure I : mauvaises réponses de l'exercice « Le présent du verbe » (`يَكْتِبُ`), relues ; vide : pas d'exercice. */
+    val wrongPresents: List<String> = emptyList(),
 ) {
     fun form(tense: Tense, person: Person): String? = when (tense) {
         Tense.PAST -> past.getOrNull(person.ordinal)
@@ -125,6 +127,10 @@ object Conjugations {
             }
             val forms = v.past + v.present + v.imperative.orEmpty() + v.variants.values.flatten()
             forms.filterNot(::isVocalizedForm).forEach { err("forme mal écrite ou sans voyelles : « $it »") }
+            v.wrongPresents.filterNot(::isVocalizedForm).forEach { err("faux présent mal écrit : « $it »") }
+            val rightPresents = (listOfNotNull(v.present.getOrNull(Person.HUWA.ordinal)) + v.variants(Tense.PRESENT, Person.HUWA)).map(::canonical)
+            v.wrongPresents.filter { canonical(it) in rightPresents }.forEach { err("« $it » est un présent juste, pas une erreur") }
+            if (v.wrongPresents.map(::canonical).toSet().size != v.wrongPresents.size) err("faux présents en double")
             v.variants.keys.filterNot { it in variantKeys }.forEach { err("clé de variante inconnue : $it") }
             if (v.imperative == null) v.variants.keys.filter { it.startsWith("imperative.") }.forEach { err("variante d'un impératif absent : $it") }
         }

@@ -29,7 +29,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   refaites (profondeur, personnages de dos, tenues variées, vrais palmiers, scènes de pays tempérés).
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
-  « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes) et 2 (consultation) faites. Prochaine étape : l'entraînement (étape 3).
+  « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Reste l'étape 4 : enregistrer les formes avec les voix Google, badges éventuels.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

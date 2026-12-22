@@ -775,6 +775,38 @@ def variantes_present(v, m, t, var):
                 var.setdefault(f'{tps}.{pers}', []).append(f_)
 
 
+def faux_presents(v, m, var):
+    """Mauvaises réponses de l'exercice « Le présent du verbe » (mesure I) : le présent « il » avec une autre voyelle au
+    milieu (يَكْتِبُ), ou avec le wāw gardé (يَوْصِلُ). Aucune n'est un présent juste : un second présent est une variante,
+    et les voyelles qui existent aussi (dialecte ancien, homonyme) sont exclues à la main (`faux_present_exclu`)."""
+    if v['mes'] != 'I' or m.get('faux_presents') is False:
+        return []
+    juste = conjuguer(v)['present']['huwa']
+    r, fam = v['racine'], v['famille']
+    if 'ء' in r[1:] or (fam == 'mahmuz' and r[0] != 'ء') or fam == 'lafif_mafruq':
+        return []
+    exclu = m.get('faux_present_exclu', '')
+    p = [list(x) for x in lettres(juste)]
+    out = []
+    if fam == 'ajwaf':                                              # يَقُولُ → يَقِيلُ, يَقَالُ
+        for vv, long in ((D, 'و'), (K, 'ي'), (F, 'ا')):
+            if vv not in exclu:
+                out.append(ecrire([p[0], [p[1][0], vv], [long, ''], p[3]]))
+    elif fam in ('naqis', 'lafif_maqrun'):                          # يَرْمِي → يَرْمُو, يَرْمَى
+        for vv, long in ((D, 'و'), (K, 'ي'), (F, 'ى')):
+            if vv not in exclu and not (fam == 'lafif_maqrun' and vv == D):
+                out.append(ecrire(p[:2] + [[p[2][0], vv], [long, '']]))
+    elif fam == 'mudaaf':                                           # يَرُدُّ → يَرِدُّ, يَرَدُّ
+        out = [ecrire([p[0], [p[1][0], vv], p[2]]) for vv in (D, K, F) if vv not in exclu]
+    elif fam == 'mithal':                                           # يَصِلُ → يَوْصِلُ, يَصَلُ
+        bon = voyelle(p[1][1])
+        out = [ecrire([p[0], ['و', S], p[1], p[2]]), ecrire([p[0], [p[1][0], K if bon == F else F], p[2]])]
+    else:                                                           # يَكْتُبُ → يَكْتِبُ, يَكْتَبُ
+        out = [ecrire(p[:2] + [[p[2][0], vv], p[3]]) for vv in (D, K, F) if vv not in exclu]
+    justes = {canon(juste)} | {canon(x) for x in var.get('present.huwa', [])}
+    return [x for x in out if canon(x) not in justes]
+
+
 def ecrire_sortie(verbes, main):
     out = []
     for v in verbes:
@@ -791,6 +823,9 @@ def ecrire_sortie(verbes, main):
             e['imperative'] = imp
         if var:
             e['variants'] = var
+        faux = faux_presents(v, m, var)
+        if faux:
+            e['wrongPresents'] = faux
         out.append(e)
     doc = {'formatVersion': 1,
            '_note': 'Fichier écrit par tools/conjugaison.py --ecrire (ne pas modifier à la main). Personnes : ' + ', '.join(PERSONNES)

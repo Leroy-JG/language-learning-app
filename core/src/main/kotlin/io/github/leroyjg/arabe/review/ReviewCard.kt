@@ -7,6 +7,9 @@ enum class CardKind(val code: Int) {
 
     /** Un point de grammaire (clé : id d'une activité de type `grammar`). */
     GRAMMAR(1),
+
+    /** Conjugaison : une terminaison (famille, temps, personne) ou le présent d'un verbe (voir `conjugation/`). */
+    CONJUGATION(2),
     ;
 
     companion object {

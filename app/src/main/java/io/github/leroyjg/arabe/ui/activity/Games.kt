@@ -196,6 +196,11 @@ fun SpotContent(p: PreparedSpot, vm: PlayerViewModel, playback: Playback) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         ExplicitInstruction(p.screen.instruction, p.screen.instructionAr)
         ContextView(p.screen, playback)
+        val labels = p.screen.labels
+        if (labels != null) {
+            FormsTable(p, labels, vm)
+            return@Column
+        }
         SpeakerButton(onClick = { playback.play(Sound.OfText(p.sentence)) })
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             FlowRow(
@@ -225,6 +230,30 @@ fun SpotContent(p: PreparedSpot, vm: PlayerViewModel, playback: Playback) {
     }
 }
 
+/** Conjugaison : un petit tableau (la personne, sa forme) dont une ligne est fausse ; on la touche. */
+@Composable
+private fun FormsTable(p: PreparedSpot, labels: List<String>, vm: PlayerViewModel) {
+    val checked = vm.feedback != null
+    p.screen.fr?.let { RichText(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        p.screen.words.forEachIndexed { i, word ->
+            val selected = i in vm.spotSelected
+            val state = when {
+                !checked -> if (selected) ChoiceState.SELECTED else ChoiceState.IDLE
+                i in p.screen.answers -> ChoiceState.CORRECT
+                selected -> ChoiceState.WRONG
+                else -> ChoiceState.IDLE
+            }
+            ChoiceCard(state = state, onClick = { vm.toggleSpot(i) }) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(labels[i], style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    ArabicText(word, size = 25.sp)
+                }
+            }
+        }
+    }
+}
+
 // ---------------------------------------------------------------- écrire un mot
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -239,7 +268,8 @@ fun BuildContent(p: PreparedBuild, vm: PlayerViewModel, playback: Playback) {
         ContextView(p.screen, playback)
         if (p.screen.context == null) ContentIcon(p.target.icon, size = 96.dp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SpeakerButton(onClick = { playback.play(Sound.OfItem(p.target)) })
+            // Une forme à assembler : l'entendre donnerait la réponse.
+            if (p.screen.parts == null) SpeakerButton(onClick = { playback.play(Sound.OfItem(p.target)) })
             RichText(p.target.fr, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         }
         // Le mot en train de s'écrire : les lettres se lient d'elles-mêmes.

@@ -49,7 +49,7 @@ data class SessionFacts(
     /** Leçon ouverte depuis « Revoir la leçon » et terminée. */
     val goodReflex: Boolean = false,
 ) {
-    enum class Kind { LESSON, VOCABULARY, GRAMMAR }
+    enum class Kind { LESSON, VOCABULARY, GRAMMAR, CONJUGATION }
 }
 
 /**
@@ -123,7 +123,7 @@ class BadgeRepository(
                 val automatic = runCatching { Global.getInt(context.contentResolver, Global.AUTO_TIME, 1) == 1 }.getOrDefault(true)
                 val trusted = store.clockTrusted(System.currentTimeMillis(), SystemClock.elapsedRealtime(), automatic)
                 val today = LocalDate.now().toEpochDay()
-                val missions = if (trusted && facts.kind != SessionFacts.Kind.LESSON) missionsOf(facts.kind, today) else Missions()
+                val missions = if (trusted && (facts.kind == SessionFacts.Kind.VOCABULARY || facts.kind == SessionFacts.Kind.GRAMMAR)) missionsOf(facts.kind, today) else Missions()
                 store.updateCounters { c ->
                     c.copy(
                         bestCombo = maxOf(c.bestCombo, facts.bestCombo),

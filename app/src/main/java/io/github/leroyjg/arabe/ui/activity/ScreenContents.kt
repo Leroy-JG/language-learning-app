@@ -701,7 +701,18 @@ fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(p.screen.instruction, R.string.instruction_question, R.string.consigne_ar_question, p.screen.instructionAr)
         ContextView(p.screen, playback)
-        TxtView(p.screen.prompt, playback, prompt = true)
+        val prompt = p.screen.prompt
+        if (p.screen.listen) {
+            BigPlayButton(onClick = { prompt.ar?.let { playback.play(Sound.OfText(it)) } })
+        } else {
+            TxtView(prompt, playback, prompt = true)
+            // Conjugaison : le verbe en arabe, puis son sens et la forme demandée (aucun exercice des cours n'a les deux).
+            prompt.fr?.let { fr ->
+                if (prompt.ar != null) {
+                    RichText(fr, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                }
+            }
+        }
         p.screen.hint?.let { hint -> if (p.screen.prompt.ar != null) HintLine(hint) }
         Spacer(Modifier.height(4.dp))
         p.order.forEachIndexed { position, choiceIndex ->

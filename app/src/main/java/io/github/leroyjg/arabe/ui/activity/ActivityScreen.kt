@@ -151,6 +151,7 @@ import kotlinx.coroutines.delay
 object ReviewKind {
     const val VOCABULARY = "vocabulaire"
     const val GRAMMAR = "grammaire"
+    const val CONJUGATION = "conjugaison"
 
     /** Filtre (vocabulaire) ou point (grammaire) : ce qui reste à revoir aujourd'hui une fois le bloc du jour fini. */
     const val EXTRA = "suite"
@@ -244,7 +245,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     ready.index,
                     exercises.map { it.screen },
                     sessionKind,
-                    onAnswered = { screen, missed, remark ->
+                    onAnswered = { screen, missed, remark, _ ->
                         val key = cardOf[screen.id]
                         if (key != null && grammar) {
                             holder.answerGrammar(key, missed)?.let { grade -> review.afterReview(listOf(GradedKey(key, CardKind.GRAMMAR, grade))) }
@@ -306,7 +307,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
 }
 
 /** Ce qu'une séance terminée apporte aux badges : écriture, analyse, types d'exercices, enchaînement. */
-private fun sessionFacts(kind: SessionFacts.Kind, finishedAt: Long, r: ActivityResult, goodReflex: Boolean = false): SessionFacts {
+internal fun sessionFacts(kind: SessionFacts.Kind, finishedAt: Long, r: ActivityResult, goodReflex: Boolean = false): SessionFacts {
     val correct = r.correctScreens
     val typing = correct.count { it is TypingScreen }
     return SessionFacts(
@@ -414,7 +415,7 @@ private fun planReview(
 }
 
 @Composable
-private fun NothingToReview(onClose: () -> Unit) {
+internal fun NothingToReview(onClose: () -> Unit) {
     Column(
         Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -432,7 +433,7 @@ private fun NothingToReview(onClose: () -> Unit) {
  * l'appelant valent pour toute la séance.
  */
 @Composable
-private fun Player(
+internal fun Player(
     vm: PlayerViewModel,
     playback: Playback,
     onClose: () -> Unit,
@@ -444,6 +445,8 @@ private fun Player(
     grammarOutcomes: List<GrammarOutcome> = emptyList(),
     /** Ouvre la leçon d'un point de grammaire (lien « Revoir la leçon » de la fin d'une révision). */
     onOpenLesson: ((String) -> Unit)? = null,
+    /** Fin d'un entraînement de conjugaison : ce qu'il faut retenir des exercices ratés (texte balisé). */
+    corrections: (ActivityResult) -> List<String> = { emptyList() },
 ) {
     val audio = playback.audio
     DisposableEffect(Unit) { onDispose { audio.stop() } }
@@ -454,7 +457,7 @@ private fun Player(
         val bonus = (result.kind as? SessionKind.Lesson)?.activity?.chapterId
             ?.let { id -> playback.course.chapter(id) }
             ?.let { chapter -> playback.course.levelOf(chapter).file.bonus } == true
-        EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() }, grammarOutcomes = grammarOutcomes, onOpenLesson = onOpenLesson)
+        EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() }, grammarOutcomes = grammarOutcomes, onOpenLesson = onOpenLesson, corrections = corrections(result))
         return
     }
     // Temps d'étude : compté en silence tant que la séance est à l'écran (pas l'écran de fin).
@@ -803,6 +806,7 @@ private fun EndScreen(
     onRetry: () -> Unit,
     grammarOutcomes: List<GrammarOutcome> = emptyList(),
     onOpenLesson: ((String) -> Unit)? = null,
+    corrections: List<String> = emptyList(),
 ) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
@@ -818,7 +822,7 @@ private fun EndScreen(
     val trophyScale = remember { Animatable(0f) }
     LaunchedEffect(Unit) { trophyScale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessLow)) }
     val title = when {
-        result.kind is SessionKind.VocabularyReview || result.kind is SessionKind.GrammarReview -> R.string.end_review_title
+        result.kind !is SessionKind.Lesson -> R.string.end_review_title
         result.isExam -> if (result.passed) R.string.end_exam_passed else R.string.end_exam_failed
         result.isGraded -> if (result.passed) R.string.end_test_passed else R.string.end_test_failed
         !result.isQuiz -> R.string.end_title
@@ -922,6 +926,7 @@ private fun EndScreen(
             if (grammarOutcomes.isNotEmpty()) {
                 GrammarSummary(grammarOutcomes, onOpenLesson)
             }
+            if (corrections.isNotEmpty()) CorrectionsSummary(corrections)
             Spacer(Modifier.height(8.dp))
             if (failedQuiz) {
                 BigButton(
@@ -974,6 +979,17 @@ private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((Strin
                     }
                 }
             }
+        }
+    }
+}
+
+/** Fin d'un entraînement de conjugaison : les formes ratées, avec la bonne réponse. */
+@Composable
+private fun CorrectionsSummary(corrections: List<String>) {
+    Text(stringResource(R.string.end_conjugation_missed), style = MaterialTheme.typography.titleMedium)
+    Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            corrections.forEach { RichText(it, style = MaterialTheme.typography.bodyLarge, keepHarakat = true) }
         }
     }
 }

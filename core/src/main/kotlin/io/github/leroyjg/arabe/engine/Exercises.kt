@@ -141,7 +141,7 @@ class PreparedSpot(val screen: SpotScreen) : PreparedExercise {
 /** [tiles] : les lettres du mot et les lettres en plus, mélangées. */
 class PreparedBuild(val screen: BuildScreen, val target: Item, val tiles: List<String>) : PreparedExercise {
     /** Lettres du mot, sans harakat, dans l'ordre. */
-    val letters: String = Audio.buildLetters(target.ar)
+    val letters: String = screen.parts?.joinToString("") ?: Audio.buildLetters(target.ar)
 
     /** [picked] : indices des étiquettes touchées, dans l'ordre. */
     fun check(picked: List<Int>): Boolean = picked.joinToString("") { tiles[it] } == letters
@@ -162,10 +162,14 @@ class ExerciseFactory(
     private val course: Course,
     private val index: CourseIndex,
     private val random: Random = Random.Default,
+    /** Éléments fabriqués pour la séance (formes conjuguées), qui ne sont pas dans le cours. */
+    private val extra: Map<String, Item> = emptyMap(),
 ) {
+    private fun item(id: String): Item? = extra[id] ?: course.item(id)
+
     fun mcq(screen: McqScreen): PreparedMcq {
-        val target = course.item(screen.item) ?: error("élément inconnu ${screen.item}")
-        val distractors = screen.distractors?.mapNotNull { course.item(it) } ?: automaticDistractors(target, screen.id)
+        val target = item(screen.item) ?: error("élément inconnu ${screen.item}")
+        val distractors = screen.distractors?.mapNotNull { item(it) } ?: automaticDistractors(target, screen.id)
         return PreparedMcq(screen, target, (distractors + target).shuffled(random))
     }
 
@@ -180,7 +184,7 @@ class ExerciseFactory(
     }
 
     fun match(screen: MatchScreen): PreparedMatch {
-        val items = screen.items.mapNotNull { course.item(it) }
+        val items = screen.items.mapNotNull { item(it) }
         val left = items.shuffled(random)
         var right = items.shuffled(random)
         // Évite que les deux colonnes soient alignées (associations trop évidentes).
@@ -228,22 +232,23 @@ class ExerciseFactory(
 
     fun sort(screen: SortScreen): PreparedSort {
         val cards = screen.cards.shuffled(random)
-        return PreparedSort(screen, cards, cards.map { c -> c.item?.let { course.item(it) } })
+        return PreparedSort(screen, cards, cards.map { c -> c.item?.let { item(it) } })
     }
 
     fun spot(screen: SpotScreen) = PreparedSpot(screen)
 
     fun build(screen: BuildScreen): PreparedBuild {
-        val target = course.item(screen.item) ?: error("élément inconnu ${screen.item}")
-        val tiles = Audio.buildLetters(target.ar).map { it.toString() } + screen.extra
+        val target = item(screen.item) ?: error("élément inconnu ${screen.item}")
+        val pieces = screen.parts ?: Audio.buildLetters(target.ar).map { it.toString() }
+        val tiles = pieces + screen.extra
         var shuffled = tiles.shuffled(random)
         // Évite de proposer les lettres déjà dans l'ordre.
-        repeat(5) { if (shuffled.joinToString("").startsWith(Audio.buildLetters(target.ar))) shuffled = tiles.shuffled(random) }
+        repeat(5) { if (shuffled.joinToString("").startsWith(pieces.joinToString(""))) shuffled = tiles.shuffled(random) }
         return PreparedBuild(screen, target, shuffled)
     }
 
     fun memory(screen: MemoryScreen): PreparedMemory {
-        val items = screen.items.mapNotNull { course.item(it) }
+        val items = screen.items.mapNotNull { item(it) }
         val other = if (screen.mode == MemoryMode.ICON_AR) MemoryFace.ICON else MemoryFace.FRENCH
         val cards = items.flatMap { listOf(MemoryCard(it, MemoryFace.ARABIC), MemoryCard(it, other)) }
         return PreparedMemory(screen, cards.shuffled(random))

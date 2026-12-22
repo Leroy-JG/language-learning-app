@@ -50,8 +50,8 @@ object TimeEstimate {
         is MultiScreen -> 15
         is MatchScreen -> 8 + 6 * screen.items.size
         is SortScreen -> 8 + 4 * screen.cards.size
-        is SpotScreen -> 12
-        is BuildScreen -> 20
+        is SpotScreen -> if (screen.labels != null) 20 else 12
+        is BuildScreen -> if (screen.parts != null) 15 else 20
         is MemoryScreen -> 10 + 8 * screen.items.size
     }
 

@@ -1,7 +1,7 @@
 package io.github.leroyjg.arabe.engine
 
-/** Ce que compte le temps d'étude : les leçons (et les défis), la révision du vocabulaire, celle de la grammaire. */
-enum class StudyKind { LESSONS, VOCABULARY, GRAMMAR }
+/** Ce que compte le temps d'étude : les leçons (et les défis), la révision du vocabulaire, celle de la grammaire, la conjugaison. */
+enum class StudyKind { LESSONS, VOCABULARY, GRAMMAR, CONJUGATION }
 
 /** Temps d'étude d'une journée, en millisecondes ; [epochDay] : jours depuis le 1er janvier 1970 (date locale). */
 data class StudyDay(
@@ -9,19 +9,22 @@ data class StudyDay(
     val lessonsMillis: Long = 0,
     val vocabularyMillis: Long = 0,
     val grammarMillis: Long = 0,
+    val conjugationMillis: Long = 0,
 ) {
-    val totalMillis: Long get() = lessonsMillis + vocabularyMillis + grammarMillis
+    val totalMillis: Long get() = lessonsMillis + vocabularyMillis + grammarMillis + conjugationMillis
 
     fun millis(kind: StudyKind): Long = when (kind) {
         StudyKind.LESSONS -> lessonsMillis
         StudyKind.VOCABULARY -> vocabularyMillis
         StudyKind.GRAMMAR -> grammarMillis
+        StudyKind.CONJUGATION -> conjugationMillis
     }
 
     fun plus(kind: StudyKind, millis: Long): StudyDay = when (kind) {
         StudyKind.LESSONS -> copy(lessonsMillis = lessonsMillis + millis)
         StudyKind.VOCABULARY -> copy(vocabularyMillis = vocabularyMillis + millis)
         StudyKind.GRAMMAR -> copy(grammarMillis = grammarMillis + millis)
+        StudyKind.CONJUGATION -> copy(conjugationMillis = conjugationMillis + millis)
     }
 }
 

@@ -136,11 +136,13 @@ object VocabularyFilter {
     }
 }
 
-/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et tableaux de conjugaison. */
+/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et conjugaison. */
 @Composable
 fun ReviewScreen(
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
+    /** Un verbe (ou null) et le filtre : [ReviewKind.EXTRA], un nombre de minutes, ou null pour la conjugaison du jour. */
+    onStartConjugation: (verb: String?, filter: String?) -> Unit,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -263,11 +265,14 @@ fun ReviewScreen(
                         ConjugationTab(
                             course = course,
                             index = conjugations,
-                            learned = remember(all) { planner.itemCards(all).mapTo(mutableSetOf()) { it.key } },
+                            cards = all,
+                            today = today,
+                            typing = typing,
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onOpen = { openVerb = it.item },
+                            onStart = { filter -> onStartConjugation(null, filter) },
                             onGoLearn = onGoLearn,
                         )
                     } else {
@@ -289,7 +294,15 @@ fun ReviewScreen(
                 }
             }
             openVerb?.let { conjugations?.ofItem(it) }?.let { verb ->
-                VerbSheet(course, verb, onDismiss = { openVerb = null })
+                VerbSheet(
+                    course,
+                    verb,
+                    onDismiss = { openVerb = null },
+                    onTrain = { minutes ->
+                        openVerb = null
+                        onStartConjugation(verb.item, "$minutes")
+                    },
+                )
             }
             if (showStats && reviewStats != null) {
                 StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
@@ -480,7 +493,7 @@ private fun DueBanner(title: String, text: String) {
 
 /** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
 @Composable
-private fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
+internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
     when {
         daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
         daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
@@ -490,7 +503,7 @@ private fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, 
 
 /** Lien discret pour revoir, si on le souhaite, ce qui reste à revoir aujourd'hui une fois le bloc fini. */
 @Composable
-private fun MoreLink(text: String, onClick: () -> Unit) {
+internal fun MoreLink(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         TextButton(onClick = onClick) {
             Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
@@ -712,7 +725,7 @@ private fun NewChip() {
 }
 
 @Composable
-private fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     ExtendedFloatingActionButton(
         onClick = onClick,
         modifier = modifier,

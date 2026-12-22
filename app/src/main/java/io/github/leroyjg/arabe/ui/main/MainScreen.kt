@@ -49,6 +49,7 @@ fun MainScreen(
     onOpenActivity: (String) -> Unit,
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
+    onStartConjugation: (String?, String?) -> Unit,
     onOpenBadges: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(Tab.LEARN.ordinal) }
@@ -105,6 +106,7 @@ fun MainScreen(
                     Tab.REVIEW -> ReviewScreen(
                         onStartVocabulary = onStartVocabulary,
                         onStartGrammar = onStartGrammar,
+                        onStartConjugation = onStartConjugation,
                         onOpenActivity = onOpenActivity,
                         onGoLearn = { tab = Tab.LEARN.ordinal },
                     )

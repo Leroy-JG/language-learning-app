@@ -46,7 +46,13 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
     val progress: Float
         get() = if (completed + queue.size == 0) 1f else completed.toFloat() / (completed + queue.size)
 
-    val exerciseCount: Int = screens.count { it is Exercise }
+    var exerciseCount: Int = screens.count { it is Exercise }
+        private set
+
+    private val seen = mutableSetOf<String>()
+
+    /** Ids des écrans déjà passés au moins une fois. */
+    val seenScreens: Set<String> get() = seen
 
     val firstTryCorrect: Int get() = exerciseCount - missed.size
 
@@ -59,6 +65,7 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
     fun advance(outcome: Outcome) {
         val index = queue.removeFirstOrNull() ?: return
         val screen = screens[index]
+        seen += screen.id
         when (outcome) {
             Outcome.WRONG -> {
                 missed += screen.id
@@ -70,6 +77,12 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
             }
             Outcome.VIEWED, Outcome.CORRECT -> completed++
         }
+    }
+
+    /** Termine la séance tout de suite (temps écoulé) : seuls comptent les exercices déjà faits. */
+    fun stop() {
+        queue.clear()
+        exerciseCount = screens.count { it is Exercise && it.id in seen }
     }
 
     /**

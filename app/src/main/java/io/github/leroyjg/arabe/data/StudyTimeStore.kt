@@ -12,8 +12,8 @@ import java.time.temporal.TemporalAdjusters
 
 /**
  * Temps d'étude, jour par jour (fichier de réglages « temps_etude » : une clé par date locale, « 2026-12-12 »,
- * et pour valeur les millisecondes des leçons, de la révision du vocabulaire et de celle de la grammaire,
- * séparées par des virgules). Il fait partie de la sauvegarde de la progression.
+ * et pour valeur les millisecondes des leçons, de la révision du vocabulaire, de celle de la grammaire et de la
+ * conjugaison, séparées par des virgules ; trois valeurs seulement avant l'arrivée de la conjugaison). Il fait partie de la sauvegarde de la progression.
  */
 class StudyTimeStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -48,8 +48,8 @@ class StudyTimeStore(context: Context) {
     private fun decode(date: String, value: String?): StudyRecord? {
         if (value == null || runCatching { LocalDate.parse(date) }.isFailure) return null
         val parts = value.split(',').map { it.toLongOrNull() ?: return null }
-        if (parts.size != 3 || parts.any { it < 0 }) return null
-        return StudyRecord(date, parts[0], parts[1], parts[2])
+        if (parts.size !in 3..4 || parts.any { it < 0 }) return null
+        return StudyRecord(date, parts[0], parts[1], parts[2], parts.getOrElse(3) { 0 })
     }
 
     companion object {
@@ -58,21 +58,28 @@ class StudyTimeStore(context: Context) {
 }
 
 /** Le temps d'étude d'une journée, en millisecondes, tel qu'il est enregistré. */
-data class StudyRecord(val localDate: String, val lessonsMillis: Long, val vocabularyMillis: Long, val grammarMillis: Long) {
+data class StudyRecord(
+    val localDate: String,
+    val lessonsMillis: Long,
+    val vocabularyMillis: Long,
+    val grammarMillis: Long,
+    val conjugationMillis: Long = 0,
+) {
     fun plus(kind: StudyKind, millis: Long): StudyRecord = when (kind) {
         StudyKind.LESSONS -> copy(lessonsMillis = lessonsMillis + millis)
         StudyKind.VOCABULARY -> copy(vocabularyMillis = vocabularyMillis + millis)
         StudyKind.GRAMMAR -> copy(grammarMillis = grammarMillis + millis)
+        StudyKind.CONJUGATION -> copy(conjugationMillis = conjugationMillis + millis)
     }
 
-    fun encode(): String = "$lessonsMillis,$vocabularyMillis,$grammarMillis"
+    fun encode(): String = "$lessonsMillis,$vocabularyMillis,$grammarMillis,$conjugationMillis"
 }
 
 /** Les totaux (en tout, par sorte, aujourd'hui, cette semaine depuis lundi) calculés à la date du jour. */
 fun studyTotals(records: List<StudyRecord>, today: LocalDate = LocalDate.now()): StudyTotals {
     val days = records.mapNotNull { r ->
         runCatching { LocalDate.parse(r.localDate).toEpochDay() }.getOrNull()
-            ?.let { StudyDay(it, r.lessonsMillis, r.vocabularyMillis, r.grammarMillis) }
+            ?.let { StudyDay(it, r.lessonsMillis, r.vocabularyMillis, r.grammarMillis, r.conjugationMillis) }
     }
     val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
     return StudyTotals(days, today.toEpochDay(), monday.toEpochDay())

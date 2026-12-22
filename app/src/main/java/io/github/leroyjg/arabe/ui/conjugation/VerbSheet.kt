@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.audio.Sound
+import io.github.leroyjg.arabe.conjugation.ConjugationDeck
 import io.github.leroyjg.arabe.conjugation.ConjugationIndex
 import io.github.leroyjg.arabe.conjugation.ConjugationUnlock
 import io.github.leroyjg.arabe.conjugation.Person
@@ -72,10 +74,10 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
  * Le tableau d'un verbe (docs/conjugaison.md) : passé, présent, impératif. Une feuille glissante, pour s'ouvrir de
  * partout (liste des verbes, carte d'un mot, bulle d'un dialogue) sans quitter l'écran. Les formes que l'élève n'a pas
  * encore apprises sont grisées. [from] : la forme touchée dans un dialogue ; elle est montrée même si sa leçon n'est
- * pas faite, puisqu'on vient de la lire.
+ * pas faite, puisqu'on vient de la lire. [onTrain] (dans Réviser seulement) : s'entraîner sur ce verbe, tant de minutes.
  */
 @Composable
-fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, from: VerbForm? = null) {
+fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, from: VerbForm? = null, onTrain: ((Int) -> Unit)? = null) {
     // Ouverte depuis une réplique (de droite à gauche), la feuille se lit quand même de gauche à droite.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         ModalBottomSheet(
@@ -83,13 +85,13 @@ fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, from: Verb
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = MaterialTheme.colorScheme.surface,
         ) {
-            VerbTableContent(course, verb, from?.tense ?: Tense.PAST, from)
+            VerbTableContent(course, verb, from?.tense ?: Tense.PAST, from, onTrain)
         }
     }
 }
 
 @Composable
-internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Tense, from: VerbForm? = null) {
+internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Tense, from: VerbForm? = null, onTrain: ((Int) -> Unit)? = null) {
     val container = LocalAppContainer.current
     val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
     val unlock = remember(course, completed) { ConjugationUnlock(course, completed.orEmpty()) }
@@ -99,6 +101,14 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         VerbHeader(course, verb, unlock)
+        if (onTrain != null) {
+            val index by container.content.conjugations.collectAsStateWithLifecycle()
+            // Rien à travailler tant qu'aucune forme de ce verbe n'est apprise.
+            val trainable = remember(index, unlock) {
+                index?.let { ConjugationDeck(it, unlock, setOf(verb.item)).cardsOf(verb).isNotEmpty() } ?: false
+            }
+            if (trainable) TrainButton(onTrain)
+        }
         PrimaryTabRow(selectedTabIndex = tense.ordinal, containerColor = MaterialTheme.colorScheme.surface) {
             Tense.entries.forEach { t ->
                 Tab(selected = tense == t, onClick = { tense = t }, text = { Text(stringResource(t.label()), fontWeight = FontWeight.Bold) })
@@ -132,6 +142,28 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
         }
         val missing = persons.mapNotNull { unlock.missingLesson(verb, tense, it) }.distinct()
         if (missing.isNotEmpty()) LockedNote(course, missing, if (learned) R.string.conjugation_locked_note else R.string.conjugation_locked_tense)
+    }
+}
+
+/** « S'entraîner sur ce verbe » ; un appui propose la durée. */
+@Composable
+private fun TrainButton(onTrain: (Int) -> Unit) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    if (!choosing) {
+        Button(onClick = { choosing = true }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+            Text(stringResource(R.string.conjugation_train))
+        }
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.conjugation_train_how_long), style = MaterialTheme.typography.titleSmall)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            VERB_MINUTES.forEach { minutes ->
+                Button(onClick = { onTrain(minutes) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) {
+                    Text(stringResource(R.string.conjugation_train_minutes, minutes))
+                }
+            }
+        }
     }
 }
 
@@ -259,7 +291,7 @@ internal fun Tense.label(): Int = when (this) {
 }
 
 @StringRes
-private fun Person.label(): Int = when (this) {
+internal fun Person.label(): Int = when (this) {
     Person.ANA -> R.string.person_ana
     Person.NAHNU -> R.string.person_nahnu
     Person.ANTA -> R.string.person_anta

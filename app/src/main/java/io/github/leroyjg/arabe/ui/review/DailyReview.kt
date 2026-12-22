@@ -1,5 +1,6 @@
 package io.github.leroyjg.arabe.ui.review
 
+import io.github.leroyjg.arabe.conjugation.ConjugationPlanner
 import io.github.leroyjg.arabe.data.DailyReviewStore
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewPlanner
@@ -16,6 +17,13 @@ object DailyReview {
     /** Les points de grammaire du jour (8 minutes au plus), parmi [cards] (toutes les cartes). */
     fun grammarBlock(store: DailyReviewStore, planner: ReviewPlanner, cards: List<ReviewCard>, today: Long): List<String> =
         store.block(DailyReviewStore.GRAMMAR, today) { planner.grammarBlock(cards, today) }
+
+    /**
+     * La conjugaison du jour (5 minutes au plus). Un bloc vide n'est pas gardé : les formes d'une leçon faite dans la
+     * journée peuvent s'entraîner aussitôt.
+     */
+    fun conjugationBlock(store: DailyReviewStore, planner: ConjugationPlanner, today: Long): List<String> =
+        store.block(DailyReviewStore.CONJUGATION, today, keepEmpty = false) { planner.dailyBlock() }
 }
 
 /** Où en est le bloc du jour : ce qu'il reste à faire dedans, ce qui reste à revoir en dehors, la durée estimée. */

@@ -49,6 +49,18 @@ class ConjugationIndex(val file: ConjugationFile) {
         return null
     }
 
+    /** Toutes les places d'une forme (temps et personne), d'un seul verbe ou de plusieurs ; indicatif seulement. */
+    fun placesOf(form: String): List<VerbForm> = byForm[key(form)].orEmpty()
+
+    private val byForm: Map<String, List<VerbForm>> by lazy {
+        val out = HashMap<String, MutableList<VerbForm>>()
+        for (v in verbs) for (tense in Tense.entries) for (person in Person.entries) {
+            val forms = listOfNotNull(v.form(tense, person)) + v.variants(tense, person)
+            for (k in forms.mapTo(mutableSetOf()) { key(it) }) out.getOrPut(k) { mutableListOf() } += VerbForm(v, tense, person)
+        }
+        out
+    }
+
     companion object {
         private const val FATHA = '\u064E'
         private const val DAMMA = '\u064F'
@@ -59,7 +71,7 @@ class ConjugationIndex(val file: ConjugationFile) {
             .map(Conjugations::canonical)
 
         /** Clé de comparaison : marques dans le même ordre, alif de liaison avec ou sans sa voyelle. */
-        private fun key(s: String): String {
+        fun key(s: String): String {
             val c = Conjugations.canonical(s)
             return if (c.startsWith('ا') && c.length > 1 && isMark(c[1])) c.removeRange(1, 2) else c
         }
@@ -181,7 +193,7 @@ class ConjugationUnlock(course: Course, completed: Set<String>) {
     private val activities: Map<String, Activity> = course.activities.associateBy { it.id }
     private val furthest: Int = completed.maxOfOrNull { order[it] ?: -1 } ?: -1
 
-    private fun reached(activityId: String): Boolean = furthest >= (order[activityId] ?: 0)
+    fun reached(activityId: String): Boolean = furthest >= (order[activityId] ?: 0)
 
     /** Les noms des familles (`الْأَجْوَفُ`…) ne s'affichent qu'une fois présentés. */
     val familiesKnown: Boolean get() = reached(FAMILIES)

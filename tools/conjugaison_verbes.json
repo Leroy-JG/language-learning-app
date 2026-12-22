@@ -1,5 +1,5 @@
 {
- "_regle": "Ce que l'outil tools/conjugaison.py ne peut pas déduire du contenu : présent « il » des verbes de la mesure I sans note « Présent » (vérifié dans le contenu et au dictionnaire), lettre du milieu des verbes creux, verbes exclus (sans présent ni impératif d'usage, ou impersonnels) et verbes sans impératif.",
+ "_regle": "Ce que l'outil tools/conjugaison.py ne peut pas déduire du contenu : présent « il » des verbes de la mesure I sans note « Présent » (vérifié dans le contenu et au dictionnaire), lettre du milieu des verbes creux, verbes exclus (sans présent ni impératif d'usage, ou impersonnels) et verbes sans impératif. Exercice « Le présent du verbe » : `faux_present_exclu` (voyelle qu'il ne faut pas proposer comme erreur, parce qu'un présent avec cette voyelle existe pour ce verbe ou pour un homonyme) et `faux_presents: false` (pas d'exercice).",
  "خَرَجَ": {
   "present": "يَخْرُجُ"
  },
@@ -41,7 +41,8 @@
   "present": "يَلْقَى"
  },
  "شَفَى": {
-  "present": "يَشْفِي"
+  "present": "يَشْفِي",
+  "faux_present_exclu": "ُ"
  },
  "هَدَى": {
   "present": "يَهْدِي"
@@ -51,7 +52,8 @@
  },
  "سَارَ": {
   "present": "يَسِيرُ",
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_present_exclu": "ُ"
  },
  "مَشَى": {
   "present": "يَمْشِي"
@@ -70,7 +72,8 @@
  },
  "قَالَ": {
   "present": "يَقُولُ",
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ِ"
  },
  "دَخَلَ": {
   "present": "يَدْخُلُ"
@@ -97,11 +100,13 @@
   "present": "يَخْطُبُ"
  },
  "دَعَا": {
-  "present": "يَدْعُو"
+  "present": "يَدْعُو",
+  "faux_present_exclu": "ِ"
  },
  "نَامَ": {
   "present": "يَنَامُ",
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ُ"
  },
  "ذَكَرَ": {
   "present": "يَذْكُرُ"
@@ -110,20 +115,25 @@
   "present": "يَتْلُو"
  },
  "طَلَعَ": {
-  "present": "يَطْلُعُ"
+  "present": "يَطْلُعُ",
+  "faux_presents": false
  },
  "ضَرَبَ": {
-  "present": "يَضْرِبُ"
+  "present": "يَضْرِبُ",
+  "faux_present_exclu": "ُ"
  },
  "دَرَسَ": {
-  "present": "يَدْرُسُ"
+  "present": "يَدْرُسُ",
+  "faux_present_exclu": "ِ"
  },
  "جَاءَ": {
   "present": "يَجِيءُ",
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_presents": false
  },
  "رَأَى": {
-  "present": "يَرَى"
+  "present": "يَرَى",
+  "faux_presents": false
  },
  "فَتَحَ": {
   "present": "يَفْتَحُ"
@@ -165,7 +175,8 @@
  },
  "زَادَ": {
   "present": "يَزِيدُ",
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_present_exclu": "ُ"
  },
  "أَخَذَ": {
   "present": "يَأْخُذُ"
@@ -190,7 +201,8 @@
   "present": "يَخْلُقُ"
  },
  "عَرَفَ": {
-  "present": "يَعْرِفُ"
+  "present": "يَعْرِفُ",
+  "faux_present_exclu": "ُ"
  },
  "سَأَلَ": {
   "variants": {
@@ -222,17 +234,20 @@
   "present": "يَشْكُرُ"
  },
  "كَنَسَ": {
-  "present": "يَكْنُسُ"
+  "present": "يَكْنُسُ",
+  "faux_present_exclu": "ِ"
  },
  "طَبَخَ": {
   "present": "يَطْبُخُ",
-  "present_variante": "يَطْبِخُ"
+  "present_variante": "يَطْبَخُ",
+  "faux_presents": false
  },
  "قَطَعَ": {
   "present": "يَقْطَعُ"
  },
  "حَلَقَ": {
-  "present": "يَحْلِقُ"
+  "present": "يَحْلِقُ",
+  "faux_present_exclu": "ُ"
  },
  "نَظَرَ": {
   "present": "يَنْظُرُ"
@@ -261,18 +276,21 @@
  },
  "مَاتَ": {
   "present": "يَمُوتُ",
-  "milieu": "و"
+  "milieu": "و",
+  "faux_presents": false
  },
  "كَادَ": {
   "present": "يَكَادُ",
   "milieu": "و",
-  "imperatif": false
+  "imperatif": false,
+  "faux_presents": false
  },
  "كَذَبَ": {
   "present": "يَكْذِبُ"
  },
  "بَكَى": {
-  "present": "يَبْكِي"
+  "present": "يَبْكِي",
+  "faux_present_exclu": "ُ"
  },
  "نَسِيَ": {
   "present": "يَنْسَى"
@@ -298,7 +316,8 @@
   "present": "يَجْزِي"
  },
  "صَبَرَ": {
-  "present": "يَصْبِرُ"
+  "present": "يَصْبِرُ",
+  "faux_present_exclu": "ُ"
  },
  "تَرَكَ": {
   "present": "يَتْرُكُ"
@@ -311,7 +330,8 @@
  },
  "خَافَ": {
   "present": "يَخَافُ",
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ُ"
  },
  "وَقَعَ": {
   "present": "يَقَعُ"
@@ -327,7 +347,8 @@
  },
  "ضَاعَ": {
   "present": "يَضِيعُ",
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_present_exclu": "ُ"
  },
  "شَرَعَ": {
   "exclu": "verbe de commencement (« il a commencé à ») : seulement au passé dans ce sens"
@@ -336,13 +357,15 @@
   "present": "يَهْزِمُ"
  },
  "هَلَكَ": {
-  "present": "يَهْلِكُ"
+  "present": "يَهْلِكُ",
+  "faux_present_exclu": "َ"
  },
  "ظَهَرَ": {
   "present": "يَظْهَرُ"
  },
  "قَلَبَ": {
-  "present": "يَقْلِبُ"
+  "present": "يَقْلِبُ",
+  "faux_present_exclu": "ُ"
  },
  "زَحَمَ": {
   "present": "يَزْحَمُ"
@@ -380,13 +403,15 @@
   "present": "يَحْظُرُ"
  },
  "بَغَى": {
-  "present": "يَبْغِي"
+  "present": "يَبْغِي",
+  "faux_present_exclu": "ُ"
  },
  "زَجَرَ": {
   "present": "يَزْجُرُ"
  },
  "بَاعَ": {
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_present_exclu": "ُ"
  },
  "عَاشَ": {
   "milieu": "ي"
@@ -398,7 +423,8 @@
   "milieu": "و"
  },
  "طَافَ": {
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ِ"
  },
  "تَابَ": {
   "milieu": "و"
@@ -413,7 +439,8 @@
   "milieu": "و"
  },
  "نَابَ": {
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ِ"
  },
  "سَاقَ": {
   "milieu": "و"
@@ -422,11 +449,13 @@
   "milieu": "و"
  },
  "مَالَ": {
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_presents": false
  },
  "سَالَ": {
   "milieu": "ي",
-  "imperatif": false
+  "imperatif": false,
+  "faux_present_exclu": "َ"
  },
  "صَانَ": {
   "milieu": "و"
@@ -443,10 +472,12 @@
   "imperatif": false
  },
  "كَانَ": {
-  "milieu": "و"
+  "milieu": "و",
+  "faux_present_exclu": "ِ"
  },
  "صَارَ": {
-  "milieu": "ي"
+  "milieu": "ي",
+  "faux_present_exclu": "ُ"
  },
  "فَازَ": {
   "milieu": "و"
@@ -457,7 +488,8 @@
  },
  "شَاءَ": {
   "milieu": "ي",
-  "imperatif": false
+  "imperatif": false,
+  "faux_presents": false
  },
  "طَفِقَ": {
   "exclu": "verbe d'amorce sans présent ni impératif d'usage"
@@ -510,10 +542,12 @@
  },
  "وَدَّ": {
   "present": "يَوَدُّ",
-  "imperatif": false
+  "imperatif": false,
+  "faux_presents": false
  },
  "عَضَّ": {
-  "present": "يَعَضُّ"
+  "present": "يَعَضُّ",
+  "faux_present_exclu": "ُ"
  },
  "اِشْمَأَزَّ": {
   "present": "يَشْمَئِزُّ"
@@ -704,7 +738,8 @@
   "present_variante": "يَشَمُّ"
  },
  "قَرَّ": {
-  "present_variante": "يَقِرُّ"
+  "present_variante": "يَقِرُّ",
+  "faux_presents": false
  },
  "نَسَبَ": {
   "present_variante": "يَنْسُبُ"
@@ -738,7 +773,8 @@
   "present_variante": "يَنْكَحُ"
  },
  "مَحَا": {
-  "present_variante": "يَمْحَى"
+  "present_variante": "يَمْحَى",
+  "faux_presents": false
  },
  "غَرَبَ": {
   "imperatif": false
@@ -747,10 +783,12 @@
   "imperatif": false
  },
  "زَهَا": {
-  "imperatif": false
+  "imperatif": false,
+  "faux_present_exclu": "َ"
  },
  "تَمَّ": {
-  "imperatif": false
+  "imperatif": false,
+  "faux_presents": false
  },
  "نَفِدَ": {
   "imperatif": false
@@ -760,5 +798,110 @@
  },
  "بَدَا": {
   "imperatif": false
+ },
+ "نَطَقَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "عَرَجَ": {
+  "faux_presents": false
+ },
+ "صَلَبَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "نَصَبَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "نَشَرَ": {
+  "faux_present_exclu": "ِ"
+ },
+ "غَرَفَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "كَفَرَ": {
+  "faux_present_exclu": "ِ"
+ },
+ "عَقَلَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "لَدَغَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "فَقَدَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "عَرَضَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "أَمَرَ": {
+  "faux_present_exclu": "ِ"
+ },
+ "حَلَّ": {
+  "faux_present_exclu": "ِ"
+ },
+ "مَسَّ": {
+  "faux_present_exclu": "ُ"
+ },
+ "دَلَّ": {
+  "faux_presents": false
+ },
+ "سَدَّ": {
+  "faux_present_exclu": "ِ"
+ },
+ "شَكَا": {
+  "faux_present_exclu": "ِ"
+ },
+ "أَبَى": {
+  "faux_presents": false
+ },
+ "لَهَا": {
+  "faux_present_exclu": "َ"
+ },
+ "مَضَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "أَتَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "قَلَى": {
+  "faux_presents": false
+ },
+ "كَسَا": {
+  "faux_present_exclu": "َ"
+ },
+ "فَرَّ": {
+  "faux_present_exclu": "ُ"
+ },
+ "صَبَّ": {
+  "faux_presents": false
+ },
+ "بَرَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "نَفَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "نَهَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "بَنَى": {
+  "faux_present_exclu": "ُ"
+ },
+ "قَرِبَ": {
+  "faux_present_exclu": "ُ"
+ },
+ "نَصَّ": {
+  "faux_present_exclu": "ِ"
+ },
+ "عَفَا": {
+  "faux_present_exclu": "ِ"
+ },
+ "مَرَّ": {
+  "faux_present_exclu": "َ"
+ },
+ "جَرَّ": {
+  "faux_present_exclu": "َ"
+ },
+ "سَرَّ": {
+  "faux_present_exclu": "َ"
  }
 }

@@ -77,10 +77,11 @@ class StudyTimeTest {
             StudyDay(104, grammarMillis = 3 * minute),
             StudyDay(106, lessonsMillis = 2 * minute, grammarMillis = 1 * minute),
             // Jour « dans le futur » (horloge remise à l'heure) : dans le total seulement.
-            StudyDay(110, vocabularyMillis = 4 * minute),
+            StudyDay(110, vocabularyMillis = 4 * minute, conjugationMillis = 2 * minute),
         )
         val totals = StudyTotals(days, today = 106, weekStart = 103)
-        assertEquals(25 * minute, totals.totalMillis)
+        assertEquals(27 * minute, totals.totalMillis)
+        assertEquals(2 * minute, totals.millis(StudyKind.CONJUGATION))
         assertEquals(12 * minute, totals.millis(StudyKind.LESSONS))
         assertEquals(9 * minute, totals.millis(StudyKind.VOCABULARY))
         assertEquals(4 * minute, totals.millis(StudyKind.GRAMMAR))

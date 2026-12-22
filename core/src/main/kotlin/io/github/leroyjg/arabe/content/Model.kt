@@ -419,6 +419,8 @@ data class QuestionScreen(
     val points: Int = 1,
     /** Traduction française de l'énoncé quand il est en arabe ; s'ouvre sur un appui (bouton « FR »). */
     val hint: String? = null,
+    /** Énoncé arabe à écouter, pas affiché (entraînement de conjugaison seulement, docs/conjugaison.md § 4). */
+    val listen: Boolean = false,
     override val instruction: String? = null,
     override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
@@ -475,6 +477,8 @@ data class SpotScreen(
     val words: List<String>,
     val answers: List<Int>,
     val fr: String? = null,
+    /** Une étiquette par mot : l'écran devient un tableau, une ligne par mot (entraînement de conjugaison seulement). */
+    val labels: List<String>? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -486,6 +490,8 @@ data class BuildScreen(
     override val id: String,
     val item: String,
     val extra: List<String> = emptyList(),
+    /** Morceaux vocalisés du mot (début, radical, fin) au lieu de ses lettres (entraînement de conjugaison seulement). */
+    val parts: List<String>? = null,
     override val instruction: String? = null,
     override val instructionAr: String? = null,
     override val context: ScreenContext? = null,

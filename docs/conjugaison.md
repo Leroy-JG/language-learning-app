@@ -2,7 +2,7 @@
 
 Demande de l'utilisateur (17 décembre) : un module pour apprendre et réviser la conjugaison, étape par étape.
 Maquette des écrans validée par l'utilisateur (canevas « Loura — maquette du module de conjugaison ») ;
-fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Étapes 1 et 2 faites (§ 7 et 8).
+fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Étapes 1 à 3 faites (§ 7 à 9).
 
 ## 1. Où il se trouve
 
@@ -50,7 +50,7 @@ Le niveau dépend de la stabilité de la carte, comme pour le vocabulaire (`RECO
 | 1 | **Qui fait l'action ?** Une forme → la personne (4 choix) | `mcq` | 1 | 1 | 10 s |
 | 2 | **Écoute** : on entend une forme → la personne (4 choix) | `mcq` (audio) | 1 | 1 | 10 s |
 | 3 | **Vrai ou faux** : « نَكْتُبُ = nous écrivons » | `true_false` | 1 | 1 | 8 s |
-| 4 | **Trie** : 6 formes à ranger en Passé / Présent / Impératif | `sort` | 1 | 6 | 30 s |
+| 4 | **Trie** : 6 formes à ranger en Passé / Présent / Impératif | `sort` | 1 | 0 (ne note rien) | 30 s |
 | 5 | **Conjugue** : verbe + temps + personne → la forme (4 choix) | `mcq` | 2 | 1 | 10 s |
 | 6 | **Associe** : 4 personnes ↔ 4 formes | `match` | 2 | 4 | 25 s |
 | 7 | **La phrase du cours** : une phrase des leçons, le verbe en blanc (4 choix) | `fill_gap` | 2 | 1 | 15 s |
@@ -111,7 +111,7 @@ Règles :
   `طَفِقَ` et `شَرَعَ` (« il a commencé à », seulement au passé dans ce sens) ; sans impératif : `كَادَ`, `أَوْشَكَ`,
   `وَدَّ` et 25 verbes dont le sujet est une chose ou qui disent un état (`اِنْكَسَرَ`, `غَرَبَ`, `سَالَ`, `تَمَّ`,
   `جَمُلَ`, `شَاءَ`…) ; un second présent juste est une variante (`شَمَّ` : `يَشُمُّ` et `يَشَمُّ` avec `شَمِمْتُ` ;
-  `طَبَخَ`, `حَلَبَ`, `قَاسَ`, `اِسْتَحْيَا` : `يَسْتَحِي`…).
+  `طَبَخَ` : `يَطْبُخُ` et `يَطْبَخُ` (`يَطْبِخُ`, publié en v0.1.945, était faux : corrigé à l'étape 3), `حَلَبَ`, `قَاسَ`, `اِسْتَحْيَا` : `يَسْتَحِي`…).
 - **Orthographe retenue** (celle du contenu de l'app) : la voyelle puis la shadda ; l'alif de liaison avec sa
   voyelle (`اُكْتُبْ`) ; `جَاءُوا` (variante `جَاؤُوا`) ; `قَرَؤُوا` (variante `قَرَءُوا`) ; l'impératif du doublé
   `رُدَّ` (variante `اُرْدُدْ`) ; `اِسْأَلْ` (variante `سَلْ`) ; `اِئْتِ` ; `آكُلُ`. Les variantes sont des réponses
@@ -145,10 +145,43 @@ Règles :
   ouvrira les formes grisées.
 - `conjugaison.json` est lu juste après le cours (`ContentRepository.conjugations`), pour ne pas retarder le démarrage.
 
-## 9. Les étapes
+## 9. Étape 3 : l'entraînement (22 décembre)
+
+Moteur (`core/.../conjugation/`, testé sur les 609 verbes par `ConjugationTrainingTest`) :
+
+- **`ConjugationDeck.kt`** : les cartes. Clés définitives : `conj:<famille>:<temps>:<personne>`
+  (`conj:salim:present:anti`) et `conj:<élément>` pour le présent d'un verbe (`conj:w:jalasa`) ; sorte de carte
+  `CardKind.CONJUGATION`. Le passé d'un verbe comme `وَصَلَ` se conjugue comme un verbe sain : il est dans la famille
+  « sain ». Les verbes augmentés comptent dès que la leçon de leur mesure est faite (`MEASURE_LESSONS`). `رَأَى` et
+  `وَقَى` (impératif d'une seule lettre) restent hors des cartes « terminaison ». En tout : 169 terminaisons.
+- **`ConjugationExercises.kt`** : les 13 exercices du § 4. Une personne à qui la forme convient aussi n'est jamais
+  proposée comme mauvaise réponse ; « Vrai ou faux » dit « `نَكْتُبُ` va avec « nous » » ; « Trie » ne note rien
+  (reconnaître le temps ne prouve pas qu'on sait la personne) ; « La phrase du cours » reprend 261 phrases à trou déjà
+  publiées dont tous les choix sont des formes d'un même verbe ; « Construis la forme » écarte les formes où la
+  terminaison se fond dans le verbe (`سَكَنَّ`, `مِتُّ`) ; « Écoute » attend une voix arabe et des choix aux lettres
+  différentes ; `هُمَا` n'est pas dans le tableau à remplir (il vaut deux personnes).
+- **« Le présent du verbe »** : les mauvais présents viennent de `wrongPresents` (`conjugaison.json`), calculés par
+  l'outil puis relus par deux relecteurs. Tout présent attesté, même rare, a été retiré des mauvaises réponses
+  (`faux_present_exclu`, `faux_presents: false` dans `tools/conjugaison_verbes.json`) : 268 verbes ont l'exercice.
+- **`ConjugationPlanner.kt`** : les séances. Bloc du jour : cartes dues, puis 5 nouvelles au plus (3 terminaisons pour
+  2 présents ; une carte nouvelle passe deux fois), 300 s estimées au plus. « Réviser plus » : les autres formes dues,
+  sinon de nouvelles cartes et les plus fragiles. Séance d'un verbe : 2, 5 ou 10 minutes. Jamais deux fois de suite le
+  même exercice ; un tri au milieu et un Mémory à la fin s'il reste du temps.
+- **`ConjugationGrader`** : une carte pas encore due ne s'enregistre que ratée ; une paire ratée vaut `HARD` ; chaque
+  case d'un tableau a sa note ; « Repère l'erreur » raté ne touche que la ligne fausse.
+- **La pastille** d'un verbe : son présent et les terminaisons de sa famille déjà travaillés.
+
+App : `ui/conjugation/ConjugationSession.kt` (séance, arrêtée après l'exercice en cours quand le temps est écoulé, au
+plus une minute comptée par écran ; à la fin, « À retenir » liste les formes ratées), `ConjugationTab.kt` (bandeau,
+« Réviser les N autres formes », pastilles), `VerbSheet.kt` (« S'entraîner sur ce verbe », depuis Réviser seulement).
+Champs d'écran réservés à cet entraînement, refusés dans les cours par la validation : `listen` (question), `labels`
+(spot), `parts` (build). Le temps d'étude a une quatrième sorte (`conjugationMillis`), et les cartes entrent dans la
+sauvegarde comme les autres ; la conjugaison compte dans la série des révisions, pas dans les missions des badges.
+
+## 10. Les étapes
 
 1. **Les tableaux** (fait, § 7) : données et outil, recoupement, relecture.
 2. **La consultation** (faite, § 8) : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
    d'un mot et la bulle d'un dialogue.
-3. **L'entraînement** : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
-4. **Les finitions** : audio des formes (voix Google), badges éventuels, sauvegarde.
+3. **L'entraînement** (fait, § 9) : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
+4. **Les finitions** : audio des formes (voix Google), badges éventuels.
