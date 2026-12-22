@@ -104,8 +104,9 @@ class CapturesTest {
         capture("00-accueil")
         compose.onNode(welcome).performClick()
 
-        // L'en-tête montre la pastille 🔥 dès que le cours et l'historique sont chargés (série de 5 jours).
-        val chip = hasContentDescription(app.getString(R.string.stats_chip_lessons)) and hasText("5")
+        // L'en-tête montre la pastille 🔥 dès que le cours et l'historique sont chargés (la série fictive de 5 jours est
+        // celle des révisions : elle se voit dans Réviser).
+        val chip = hasContentDescription(app.getString(R.string.stats_chip_lessons))
         compose.waitUntil(timeoutMillis = 120_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
         capture("01-apprendre")
 
