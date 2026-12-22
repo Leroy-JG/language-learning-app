@@ -81,6 +81,16 @@ class Activity(
 ) {
     val id: String get() = file.id
     val screens: List<Screen> get() = file.screens
+
+    /**
+     * Point de grammaire de Réviser : une leçon de grammaire, ou une leçon d'exercices qui a au moins un exercice hors
+     * d'un texte (ceux qui portent sur un dialogue ne se révisent pas seuls).
+     */
+    val isGrammarTopic: Boolean get() = when (file.type) {
+        ActivityType.GRAMMAR -> true
+        ActivityType.PRACTICE -> screens.any { it is Exercise && it.context?.dialogue == null }
+        else -> false
+    }
 }
 
 class LoadResult(val course: Course?, val issues: List<ContentIssue>)

@@ -8,38 +8,77 @@
       "id": "medine-t1.r01.dialogue-1#1",
       "type": "dialogue",
       "title": "Le résultat de l'examen",
+      "translation": false,
       "intro": "Le professeur parle avec Zayd, un de ses étudiants.",
       "speakers": { "A": { "name": "Le professeur", "voice": "m1" }, "B": { "name": "Zayd", "voice": "m2" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "السَّلَامُ عَلَيْكَ يَا زَيْدُ. كَيْفَ أَنْتَ الْيَوْمَ؟",
-          "fr": "Que la paix soit sur toi, Zayd. Comment vas-tu aujourd'hui ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "عَلَيْكَ السَّلَامُ وَرَحْمَةُ اللَّهِ يَا أُسْتَاذُ. أَنَا بِخَيْرٍ، الْحَمْدُ لِلَّهِ.",
-          "fr": "Sur toi la paix et la miséricorde d'Allah, professeur. Je vais bien, louange à Allah."
-        },
-        { "speaker": "A", "ar": "نَجَحْتَ فِي الِاخْتِبَارِ يَا زَيْدُ.", "fr": "Tu as réussi à l'examen, Zayd." },
-        {
-          "speaker": "B",
-          "ar": "الْحَمْدُ لِلَّهِ، أَنَا فَرِحٌ. أَنَجَحَ يَاسِرٌ؟",
-          "fr": "Louange à Allah, je suis content. Yāsir a-t-il réussi ?"
-        },
-        { "speaker": "A", "ar": "لَا، فَشِلَ يَاسِرٌ.", "fr": "Non, Yāsir a échoué." },
-        { "speaker": "B", "ar": "لِمَاذَا فَشِلَ يَا أُسْتَاذُ؟", "fr": "Pourquoi a-t-il échoué, professeur ?" },
-        {
-          "speaker": "A",
-          "ar": "لِأَنَّهُ مَا رَاجَعَ الدُّرُوسَ جَيِّدًا.",
-          "fr": "Parce qu'il n'a pas bien révisé les leçons."
-        },
-        { "speaker": "B", "ar": "أَلِهٰذَا هُوَ حَزِينٌ؟", "fr": "C'est pour cela qu'il est triste ?" },
-        {
-          "speaker": "A",
-          "ar": "نَعَمْ. اِجْلِسْ مَعَ الطُّلَّابِ يَا زَيْدُ.",
-          "fr": "Oui. Assieds-toi avec les étudiants, Zayd."
-        }
+        { "speaker": "A", "ar": "السَّلَامُ عَلَيْكَ يَا زَيْدُ. كَيْفَ أَنْتَ الْيَوْمَ؟", "fr": "Que la paix soit sur toi, Zayd. Comment vas-tu aujourd'hui ?", "glosses": [
+          { "w": 0, "fr": "la paix", "tags": "n m nom" },
+          { "w": 1, "fr": "sur toi", "tags": "prep", "note": "{ar|عَلَى} + {ar|كَ} « toi »" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "Zayd", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" },
+          { "w": 4, "fr": "comment", "tags": "interr" },
+          { "w": 5, "fr": "tu (à un homme)", "tags": "pron 2 m sg" },
+          { "w": 6, "fr": "aujourd'hui", "tags": "adv acc" }
+        ] },
+        { "speaker": "B", "ar": "عَلَيْكَ السَّلَامُ وَرَحْمَةُ اللَّهِ يَا أُسْتَاذُ. أَنَا بِخَيْرٍ، الْحَمْدُ لِلَّهِ.", "fr": "Sur toi la paix et la miséricorde d'Allah, professeur. Je vais bien, louange à Allah.", "glosses": [
+          { "w": 0, "fr": "sur toi", "tags": "prep" },
+          { "w": 1, "fr": "la paix", "tags": "n m nom" },
+          { "w": 2, "fr": "et la miséricorde de", "tags": "n f nom" },
+          { "w": 3, "fr": "Allah", "tags": "npr gen" },
+          { "w": 4, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 5, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" },
+          { "w": 6, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 7, "fr": "bien", "tags": "n m gen", "note": "{ar|بِ} + {ar|خَيْرٍ} « du bien », au génitif après {ar|بِ}" },
+          { "w": 8, "fr": "la louange", "tags": "n m nom" },
+          { "w": 9, "fr": "à Allah", "tags": "npr gen", "note": "{ar|لِ} « à » + {ar|اللَّهِ}" }
+        ] },
+        { "speaker": "A", "ar": "نَجَحْتَ فِي الِاخْتِبَارِ يَا زَيْدُ.", "fr": "Tu as réussi à l'examen, Zayd.", "glosses": [
+          { "w": 0, "fr": "tu as réussi", "tags": "v passe 2 m sg", "note": "{ar|تَ} « tu »" },
+          { "w": 1, "fr": "à", "tags": "prep", "note": "{ar|نَجَحَ فِي} « réussir à »" },
+          { "w": 2, "fr": "l'examen", "tags": "n m gen" },
+          { "w": 3, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 4, "fr": "Zayd", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "الْحَمْدُ لِلَّهِ، أَنَا فَرِحٌ. أَنَجَحَ يَاسِرٌ؟", "fr": "Louange à Allah, je suis content. Yāsir a-t-il réussi ?", "glosses": [
+          { "w": 0, "fr": "la louange", "tags": "n m nom" },
+          { "w": 1, "fr": "à Allah", "tags": "npr gen", "note": "{ar|لِ} « à » + {ar|اللَّهِ}" },
+          { "w": 2, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 3, "fr": "content", "tags": "adj m nom" },
+          { "w": 4, "fr": "a-t-il réussi", "tags": "v passe 3 m sg", "note": "{ar|أَ} (la question) + {ar|نَجَحَ}" },
+          { "w": 5, "fr": "Yāsir (un prénom)", "tags": "npr nom" }
+        ] },
+        { "speaker": "A", "ar": "لَا، فَشِلَ يَاسِرٌ.", "fr": "Non, Yāsir a échoué.", "glosses": [
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "il a échoué", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "Yāsir (un prénom)", "tags": "npr nom" }
+        ] },
+        { "speaker": "B", "ar": "لِمَاذَا فَشِلَ يَا أُسْتَاذُ؟", "fr": "Pourquoi a-t-il échoué, professeur ?", "glosses": [
+          { "w": 0, "fr": "pourquoi", "tags": "interr" },
+          { "w": 1, "fr": "il a échoué", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "A", "ar": "لِأَنَّهُ مَا رَاجَعَ الدُّرُوسَ جَيِّدًا.", "fr": "Parce qu'il n'a pas bien révisé les leçons.", "glosses": [
+          { "w": 0, "fr": "parce qu'il", "tags": "part", "note": "{ar|لِأَنَّ} « parce que » + {ar|هُ} « il »" },
+          { "w": 1, "fr": "ne… pas", "tags": "part", "note": "ici, {ar|مَا} nie le passé : « il n'a pas révisé »" },
+          { "w": 2, "fr": "il a révisé", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "les leçons", "tags": "n m pl acc", "note": "pluriel de {ar|دَرْسٌ}" },
+          { "w": 4, "fr": "bien", "tags": "adj m acc" }
+        ] },
+        { "speaker": "B", "ar": "أَلِهٰذَا هُوَ حَزِينٌ؟", "fr": "C'est pour cela qu'il est triste ?", "glosses": [
+          { "w": 0, "fr": "pour cela ?", "tags": "dem m sg", "note": "{ar|أَ} (la question) + {ar|لِ} « pour » + {ar|هٰذَا}" },
+          { "w": 1, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 2, "fr": "triste", "tags": "adj m nom" }
+        ] },
+        { "speaker": "A", "ar": "نَعَمْ. اِجْلِسْ مَعَ الطُّلَّابِ يَا زَيْدُ.", "fr": "Oui. Assieds-toi avec les étudiants, Zayd.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "assieds-toi", "tags": "v imp 2 m sg" },
+          { "w": 2, "fr": "avec", "tags": "adv acc" },
+          { "w": 3, "fr": "les étudiants", "tags": "n m pl gen" },
+          { "w": 4, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 5, "fr": "Zayd", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] }
       ]
     },
     {

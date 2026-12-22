@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
@@ -55,6 +56,7 @@ fun WithContent(content: @Composable (ContentState.Ready) -> Unit) {
 fun ActivityType.label(): Int = when (this) {
     ActivityType.VOCABULARY -> R.string.activity_type_vocabulary
     ActivityType.GRAMMAR -> R.string.activity_type_grammar
+    ActivityType.PRACTICE -> R.string.activity_type_practice
     ActivityType.DIALOGUE -> R.string.activity_type_dialogue
     ActivityType.REVIEW -> R.string.activity_type_review
     ActivityType.QUIZ -> R.string.activity_type_quiz
@@ -66,6 +68,7 @@ fun ActivityType.label(): Int = when (this) {
 fun ActivityType.icon(): ImageVector = when (this) {
     ActivityType.VOCABULARY -> Icons.Filled.Star
     ActivityType.GRAMMAR -> Icons.Filled.Build
+    ActivityType.PRACTICE -> Icons.Filled.Edit
     ActivityType.DIALOGUE -> Icons.Filled.Face
     ActivityType.REVIEW -> Icons.Filled.Refresh
     ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> Icons.Filled.CheckCircle

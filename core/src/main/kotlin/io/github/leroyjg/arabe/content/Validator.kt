@@ -632,6 +632,7 @@ class Validator(
         }
 
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
+            if (screen.listen) err(w, "listen est réservé à l'entraînement de conjugaison")
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
             checkHint(w, screen.prompt, screen.hint)
@@ -714,6 +715,7 @@ class Validator(
         }
 
         fun checkSpot(w: String, screen: SpotScreen) {
+            if (screen.labels != null) err(w, "labels est réservé à l'entraînement de conjugaison")
             fr("$w.instruction", screen.instruction)
             screen.fr?.let { fr("$w.fr", it) }
             if (screen.words.size !in 2..12) err(w, "il faut 2 à 12 mots")
@@ -726,6 +728,7 @@ class Validator(
         }
 
         fun checkBuild(w: String, screen: BuildScreen, pos: Position) {
+            if (screen.parts != null) err(w, "parts est réservé à l'entraînement de conjugaison")
             val item = presented(w, screen.item, pos) ?: return
             if (' ' in item.ar.trim()) err(w, "un seul mot à écrire, sans espace")
             val n = Audio.buildLetters(item.ar).length

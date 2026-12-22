@@ -8,44 +8,88 @@
       "id": "medine-t1.l07.dialogue-1#1",
       "type": "dialogue",
       "title": "Sur la photo",
+      "translation": false,
       "intro": "Saʿīd regarde une photo avec Maryam.",
       "speakers": { "A": { "name": "Saʿīd", "voice": "m10" }, "B": { "name": "Maryam", "voice": "f1" } },
       "lines": [
-        { "speaker": "A", "ar": "مَنْ هٰذَا؟", "fr": "Qui est-ce ?" },
-        { "speaker": "B", "ar": "هٰذَا حَامِدٌ.", "fr": "C'est Ḥāmid." },
-        { "speaker": "A", "ar": "وَمَنْ ذٰلِكَ؟", "fr": "Et qui est-ce, là-bas ?" },
-        { "speaker": "B", "ar": "ذٰلِكَ عَلِيٌّ.", "fr": "C'est ʿAlī, là-bas." },
-        { "speaker": "A", "ar": "وَمَنْ هٰذِهِ؟", "fr": "Et qui est-ce ?" },
-        { "speaker": "B", "ar": "هٰذِهِ آمِنَةُ.", "fr": "C'est Āmina." },
-        { "speaker": "A", "ar": "وَمَنْ تِلْكَ؟", "fr": "Et qui est-ce, là-bas ?" },
-        { "speaker": "B", "ar": "تِلْكَ فَاطِمَةُ.", "fr": "C'est Fāṭima, là-bas." }
+        { "speaker": "A", "ar": "مَنْ هٰذَا؟", "fr": "Qui est-ce ?", "glosses": [
+          { "w": 0, "fr": "qui", "tags": "interr" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" }
+        ] },
+        { "speaker": "B", "ar": "هٰذَا حَامِدٌ.", "fr": "C'est Ḥāmid.", "glosses": [
+          { "w": 0, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" },
+          { "w": 1, "fr": "Ḥāmid (un prénom)", "tags": "npr nom" }
+        ] },
+        { "speaker": "A", "ar": "وَمَنْ ذٰلِكَ؟", "fr": "Et qui est-ce, là-bas ?", "glosses": [
+          { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ}" },
+          { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin" }
+        ] },
+        { "speaker": "B", "ar": "ذٰلِكَ عَلِيٌّ.", "fr": "C'est ʿAlī, là-bas.", "glosses": [
+          { "w": 0, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin" },
+          { "w": 1, "fr": "ʿAlī (un prénom)", "tags": "npr nom" }
+        ] },
+        { "speaker": "A", "ar": "وَمَنْ هٰذِهِ؟", "fr": "Et qui est-ce ?", "glosses": [
+          { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ}" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" }
+        ] },
+        { "speaker": "B", "ar": "هٰذِهِ آمِنَةُ.", "fr": "C'est Āmina.", "glosses": [
+          { "w": 0, "fr": "ceci, c'est", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" },
+          { "w": 1, "fr": "Āmina", "tags": "npr nom", "note": "nom propre féminin terminé par {ar|ة} : pas de tanwin" }
+        ] },
+        { "speaker": "A", "ar": "وَمَنْ تِلْكَ؟", "fr": "Et qui est-ce, là-bas ?", "glosses": [
+          { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ}" },
+          { "w": 1, "fr": "cela, c'est", "tags": "dem f sg", "note": "pour ce qui est loin, au féminin ({ar|ذٰلِكَ} au masculin)" }
+        ] },
+        { "speaker": "B", "ar": "تِلْكَ فَاطِمَةُ.", "fr": "C'est Fāṭima, là-bas.", "glosses": [
+          { "w": 0, "fr": "cela, c'est", "tags": "dem f sg", "note": "pour ce qui est loin, au féminin ({ar|ذٰلِكَ} au masculin)" },
+          { "w": 1, "fr": "Fāṭima", "tags": "npr nom", "note": "nom propre féminin terminé par {ar|ة} : pas de tanwin" }
+        ] }
       ]
     },
     {
       "id": "medine-t1.l07.dialogue-1#2",
       "type": "dialogue",
       "title": "Qui est qui ?",
+      "translation": false,
       "intro": "Saʿīd veut en savoir plus sur Āmina (celle qui est proche) et Fāṭima (celle qui est loin).",
       "speakers": { "A": { "name": "Saʿīd", "voice": "m10" }, "B": { "name": "Maryam", "voice": "f1" } },
       "lines": [
-        { "speaker": "A", "ar": "أَهٰذِهِ طَبِيبَةٌ؟", "fr": "Est-ce une femme médecin ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ، هٰذِهِ طَبِيبَةٌ وَتِلْكَ مُمَرِّضَةٌ.",
-          "fr": "Oui, celle-ci est médecin et celle-là est infirmière."
-        },
-        { "speaker": "A", "ar": "أَهِيَ مِنَ الْهِنْدِ؟", "fr": "Est-elle d'Inde ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ، هٰذِهِ مِنَ الْهِنْدِ وَتِلْكَ مِنَ الْيَابَانِ.",
-          "fr": "Oui, celle-ci est d'Inde et celle-là est du Japon."
-        },
-        { "speaker": "A", "ar": "أَهِيَ طَوِيلَةٌ؟", "fr": "Est-elle grande ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ، هٰذِهِ طَوِيلَةٌ وَتِلْكَ قَصِيرَةٌ.",
-          "fr": "Oui, celle-ci est grande et celle-là est petite."
-        }
+        { "speaker": "A", "ar": "أَهٰذِهِ طَبِيبَةٌ؟", "fr": "Est-ce une femme médecin ?", "glosses": [
+          { "w": 0, "fr": "est-ce (ceci)", "tags": "dem f sg", "note": "{ar|أَ} (la question) + {ar|هٰذِهِ}" },
+          { "w": 1, "fr": "médecin (une femme)", "tags": "n f nom" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ، هٰذِهِ طَبِيبَةٌ وَتِلْكَ مُمَرِّضَةٌ.", "fr": "Oui, celle-ci est médecin et celle-là est infirmière.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "celle-ci", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" },
+          { "w": 2, "fr": "médecin (une femme)", "tags": "n f nom" },
+          { "w": 3, "fr": "et celle-là", "tags": "dem f sg", "note": "{ar|وَ} « et » + {ar|تِلْكَ}" },
+          { "w": 4, "fr": "une infirmière", "tags": "n f nom" }
+        ] },
+        { "speaker": "A", "ar": "أَهِيَ مِنَ الْهِنْدِ؟", "fr": "Est-elle d'Inde ?", "glosses": [
+          { "w": 0, "fr": "est-elle", "tags": "pron 3 f sg", "note": "{ar|أَ} (la question) + {ar|هِيَ}" },
+          { "w": 1, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 2, "fr": "l'Inde", "tags": "npr gen" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ، هٰذِهِ مِنَ الْهِنْدِ وَتِلْكَ مِنَ الْيَابَانِ.", "fr": "Oui, celle-ci est d'Inde et celle-là est du Japon.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "celle-ci", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" },
+          { "w": 2, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 3, "fr": "l'Inde", "tags": "npr gen" },
+          { "w": 4, "fr": "et celle-là", "tags": "dem f sg", "note": "{ar|وَ} « et » + {ar|تِلْكَ}" },
+          { "w": 5, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 6, "fr": "le Japon", "tags": "npr gen" }
+        ] },
+        { "speaker": "A", "ar": "أَهِيَ طَوِيلَةٌ؟", "fr": "Est-elle grande ?", "glosses": [
+          { "w": 0, "fr": "est-elle", "tags": "pron 3 f sg", "note": "{ar|أَ} (la question) + {ar|هِيَ} « elle »" },
+          { "w": 1, "fr": "grande", "tags": "adj f nom", "note": "féminin de {ar|طَوِيلٌ}" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ، هٰذِهِ طَوِيلَةٌ وَتِلْكَ قَصِيرَةٌ.", "fr": "Oui, celle-ci est grande et celle-là est petite.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "celle-ci", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" },
+          { "w": 2, "fr": "grande", "tags": "adj f nom" },
+          { "w": 3, "fr": "et celle-là", "tags": "dem f sg", "note": "{ar|وَ} « et » + {ar|تِلْكَ}" },
+          { "w": 4, "fr": "petite", "tags": "adj f nom", "note": "féminin de {ar|قَصِيرٌ}" }
+        ] }
       ]
     },
     {

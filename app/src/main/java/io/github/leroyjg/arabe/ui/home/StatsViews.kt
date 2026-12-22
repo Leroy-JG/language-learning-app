@@ -1,5 +1,6 @@
 package io.github.leroyjg.arabe.ui.home
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -46,25 +47,23 @@ import java.time.LocalDate
 private const val CALENDAR_WEEKS = 12
 
 /**
- * Pastille de l'en-tête : la série des leçons (🔥) et celle des révisions (🔁), côte à côte. Chaque icône est pâle
- * tant que rien n'a été fait aujourd'hui dans sa catégorie.
+ * Pastille d'une série : celle des leçons (🔥) en tête d'Apprendre, celle des révisions (🔁) en tête de Réviser.
+ * L'icône est pâle tant que rien n'a été fait aujourd'hui.
  */
 @Composable
-fun StreakChip(lessons: ActivityStats, reviews: ActivityStats, onClick: () -> Unit) {
+fun StreakChip(emoji: String, stats: ActivityStats, @StringRes description: Int, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val pill = RoundedCornerShape(50)
-    val description = stringResource(R.string.stats_chip_description)
+    val text = stringResource(description)
     Row(
         Modifier.clip(pill)
             .background(scheme.secondaryContainer.copy(alpha = 0.6f))
             .clickable(onClick = onClick)
-            .semantics { contentDescription = description }
+            .semantics { contentDescription = text }
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ChipStreak("🔥", lessons)
-        ChipStreak("🔁", reviews)
+        ChipStreak(emoji, stats)
     }
 }
 
@@ -80,9 +79,12 @@ private fun ChipStreak(emoji: String, stats: ActivityStats) {
     }
 }
 
-/** Fenêtre « Ma régularité » : la série des leçons, celle des révisions (chacune avec son calendrier), puis le temps d'étude. */
+/**
+ * Fenêtre « Ma régularité » : la série des leçons et le temps d'étude (depuis Apprendre), ou la série des révisions
+ * (depuis Réviser), chacune avec son calendrier.
+ */
 @Composable
-fun StatsDialog(lessons: ActivityStats, reviews: ActivityStats, study: StudyTotals, onDismiss: () -> Unit) {
+fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTotals?, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp) {
             Column(
@@ -90,9 +92,9 @@ fun StatsDialog(lessons: ActivityStats, reviews: ActivityStats, study: StudyTota
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.headlineSmall)
-                StreakBlock("🔥", stringResource(R.string.stats_lessons), lessons, stringResource(R.string.stats_keep_lessons), stringResource(R.string.stats_start_lessons))
-                StreakBlock("🔁", stringResource(R.string.stats_reviews), reviews, stringResource(R.string.stats_keep_reviews), stringResource(R.string.stats_start_reviews))
-                StudyTimeSection(study)
+                lessons?.let { StreakBlock("🔥", stringResource(R.string.stats_lessons), it, stringResource(R.string.stats_keep_lessons), stringResource(R.string.stats_start_lessons)) }
+                reviews?.let { StreakBlock("🔁", stringResource(R.string.stats_reviews), it, stringResource(R.string.stats_keep_reviews), stringResource(R.string.stats_start_reviews)) }
+                study?.let { StudyTimeSection(it) }
                 CalendarLegend()
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }

@@ -22,6 +22,7 @@ private fun SessionKind.studyKind(): StudyKind = when (this) {
     is SessionKind.Lesson -> StudyKind.LESSONS
     SessionKind.VocabularyReview -> StudyKind.VOCABULARY
     is SessionKind.GrammarReview -> StudyKind.GRAMMAR
+    SessionKind.ConjugationReview -> StudyKind.CONJUGATION
 }
 
 /**

@@ -58,7 +58,14 @@ data class BackupLog(val cardKey: String, val reviewedAt: Long, val day: Long, v
 data class BackupSaved(val itemId: String, val savedAt: Long)
 
 @Serializable
-data class BackupStudyDay(val localDate: String, val lessonsMillis: Long, val vocabularyMillis: Long, val grammarMillis: Long)
+data class BackupStudyDay(
+    val localDate: String,
+    val lessonsMillis: Long,
+    val vocabularyMillis: Long,
+    val grammarMillis: Long,
+    /** Absent des sauvegardes faites avant l'entraînement de conjugaison. */
+    val conjugationMillis: Long = 0,
+)
 
 /** Export et import de toute la progression (leçons, révisions, favoris, temps d'étude) dans un fichier JSON. */
 class BackupManager(
@@ -86,7 +93,7 @@ class BackupManager(
             },
             logs = review.allLogs().map { BackupLog(it.cardKey, it.reviewedAt, it.day, it.grade, it.source) },
             saved = review.allSaved().map { BackupSaved(it.itemId, it.savedAt) },
-            studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) },
+            studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis) },
             badges = badges.snapshot().copy(pending = emptyList()),
         )
         out.bufferedWriter(Charsets.UTF_8).use { it.write(json.encodeToString(BackupFile.serializer(), file)) }
@@ -112,7 +119,7 @@ class BackupManager(
             logs = file.logs.map { ReviewLogEntity(cardKey = it.cardKey, reviewedAt = it.reviewedAt, day = it.day, grade = it.grade, source = it.source) },
             saved = file.saved.map { SavedItemEntity(it.itemId, it.savedAt) },
         )
-        studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) })
+        studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis) })
         dailyReview.clear()
         // Une sauvegarde d'avant les badges : ils seront retrouvés en silence dans l'historique importé.
         badges.replace(file.badges ?: BadgeBackup())
@@ -197,7 +204,8 @@ internal object BackupReader {
     private fun BackupSaved.isValid(): Boolean = isId(itemId) && savedAt >= 0
 
     private fun BackupStudyDay.isValid(): Boolean =
-        isDate(localDate) && lessonsMillis in 0..MAX_DAY_MILLIS && vocabularyMillis in 0..MAX_DAY_MILLIS && grammarMillis in 0..MAX_DAY_MILLIS
+        isDate(localDate) && lessonsMillis in 0..MAX_DAY_MILLIS && vocabularyMillis in 0..MAX_DAY_MILLIS &&
+            grammarMillis in 0..MAX_DAY_MILLIS && conjugationMillis in 0..MAX_DAY_MILLIS
 
     private fun isId(text: String): Boolean = text.isNotBlank() && text.length <= MAX_ID_LENGTH
 

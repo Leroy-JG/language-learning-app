@@ -31,6 +31,7 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.ReviewSessionScreen
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationSessionScreen
 import io.github.leroyjg.arabe.ui.badges.BadgesScreen
 import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
@@ -101,7 +102,10 @@ internal data class ActivityRoute(val activityId: String, val fromReview: Boolea
 @Serializable
 internal data object BadgesRoute
 
-/** Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif). */
+/**
+ * Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif),
+ * ou « conjugaison » ([topicId] : un verbe, [filter] : « suite » ou un nombre de minutes).
+ */
 @Serializable
 internal data class ReviewRoute(val kind: String, val topicId: String? = null, val filter: String? = null)
 
@@ -117,6 +121,9 @@ private fun AppNavHost() {
                     onOpenActivity = { nav.navigate(ActivityRoute(it)) { launchSingleTop = true } },
                     onStartVocabulary = { filter -> nav.navigate(ReviewRoute(ReviewKind.VOCABULARY, filter = filter)) { launchSingleTop = true } },
                     onStartGrammar = { topic -> nav.navigate(ReviewRoute(ReviewKind.GRAMMAR, topicId = topic)) { launchSingleTop = true } },
+                    onStartConjugation = { verb, filter ->
+                        nav.navigate(ReviewRoute(ReviewKind.CONJUGATION, topicId = verb, filter = filter)) { launchSingleTop = true }
+                    },
                     onOpenBadges = { nav.navigate(BadgesRoute) { launchSingleTop = true } },
                 )
             }
@@ -126,6 +133,10 @@ private fun AppNavHost() {
             }
             composable<ReviewRoute> { entry ->
                 val route = entry.toRoute<ReviewRoute>()
+                if (route.kind == ReviewKind.CONJUGATION) {
+                    ConjugationSessionScreen(verb = route.topicId, filter = route.filter, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
+                    return@composable
+                }
                 ReviewSessionScreen(
                     kind = route.kind,
                     topicId = route.topicId,

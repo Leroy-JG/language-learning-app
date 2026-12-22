@@ -6,7 +6,8 @@ toutes validées à l'écoute, remplacent les voix d'Azure. Elles prononcent la 
 phrase, et la liaison (« raḥmatu llāhi ») ; les questions gardent le simple « ؟ » (essai « A »).
 
 Ce qui est enregistré : le mot (ou la phrase) de chaque élément, les lignes et les mots nouveaux des
-compréhensions orales, les répliques des dialogues, et la phrase des dictées sans élément (`Audio.recorded` dans
+compréhensions orales, les répliques des dialogues, les formes des tableaux de conjugaison
+(`Conjugations.recorded`), et la phrase des dictées sans élément (`Audio.recorded` dans
 core). Tout le reste est lu par la voix du téléphone. Format : Opus dans un conteneur WebM (`.webm`) ; l'app lit
 encore les anciens MP3.
 
@@ -15,6 +16,8 @@ encore les anciens MP3.
   2. python3 tools/generate_audio.py            génère les audios manquants dans app/src/main/assets/audio/
                                                 (déjà présents : sautés ; on peut relancer)
   3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (lisible, durée plausible)
+     python3 tools/generate_audio.py --suspects  repère les mots seuls mal dits (beaucoup trop longs ou courts, blanc au
+                                                milieu) ; avec --refaire, en demande d'autres prises et garde la meilleure
   4. python3 tools/generate_audio.py --nettoyer  supprime les audios qui ne servent plus (mot corrigé ou retiré, MP3 remplacé)
 
 La clé : dans l'environnement cloud, c'est un « secret réseau » (en-tête X-Goog-Api-Key) que le proxy ajoute
@@ -31,7 +34,10 @@ import argparse
 import base64
 import datetime
 import json
+import math
 import os
+import re
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -187,6 +193,77 @@ def verifier(manifeste: list[dict]) -> int:
     return 1 if problemes else 0
 
 
+# Un mot seul est « suspect » quand Google a hésité : durée très loin de celle des mots de même longueur, ou blanc au
+# milieu du mot (mot répété, coupé, suivi d'un bruit). Seuils réglés sur les 17 152 formes conjuguées (22 décembre).
+TROP_LONG, TROP_COURT, BLANC_MAX = 1.6, 0.6, 0.2
+PRISES = 6
+
+
+def lettres_dites(texte: str) -> int:
+    return lettres(texte) + texte.count("\u0651")
+
+
+def mesure(son: Path) -> tuple[float, float]:
+    """Durée (s) et plus long blanc à l'intérieur du son (s)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(son), "-af", "silencedetect=noise=-38dB:d=0.12",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r)
+    d = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
+    debuts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r)]
+    fins = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    return d, max([b - a for a, b in zip(debuts, fins) if a > 0.15 and b < d - 0.15], default=0.0)
+
+
+def suspects(manifeste: list[dict], refaire: bool, cle: str, paralleles: int) -> int:
+    mots = [e for e in manifeste if " " not in e["text"] and fichier(e) is not None]
+    with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+        mesures = dict(zip((e["file"] for e in mots), pool.map(lambda e: mesure(fichier(e)), mots)))
+    par_longueur: dict[tuple[str, int], list[float]] = {}
+    for e in mots:
+        par_longueur.setdefault((e["voice"], lettres_dites(e["text"])), []).append(mesures[e["file"]][0])
+    medianes = {k: statistics.median(v) for k, v in par_longueur.items() if len(v) >= 30}
+
+    def ecart(e: dict, d: float, blanc: float) -> float | None:
+        """0 : comme les autres ; plus c'est grand, plus c'est suspect ; None : trop peu de mots pour comparer."""
+        repere = medianes.get((e["voice"], lettres_dites(e["text"])))
+        return None if repere is None or d <= 0 else abs(math.log(d / repere)) + (10 if blanc >= BLANC_MAX else 0)
+
+    def douteux(e: dict, d: float, blanc: float) -> bool:
+        repere = medianes.get((e["voice"], lettres_dites(e["text"])))
+        return repere is not None and (d > TROP_LONG * repere or d < TROP_COURT * repere or blanc >= BLANC_MAX)
+
+    a_voir = [e for e in mots if douteux(e, *mesures[e["file"]])]
+    print(f"{len(mots)} mots seuls mesurés, {len(a_voir)} suspects.")
+    if not refaire:
+        for e in a_voir:
+            d, blanc = mesures[e["file"]]
+            print(f"  {d:.2f} s, blanc {blanc:.2f} s : {fichier(e).name} « {e['text']} »")
+        return 1 if a_voir else 0
+    session, compteur = requests.Session(), Compteur()
+
+    def reprendre(e: dict) -> str | None:
+        meilleur, reste = ecart(e, *mesures[e["file"]]), True
+        for _ in range(PRISES):
+            essai = fichier(e).with_suffix(".part")
+            essai.write_bytes(synthese(session, cle, compteur, e, "webm"))
+            d, blanc = mesure(essai)
+            note = ecart(e, d, blanc)
+            if note is not None and note < meilleur:
+                meilleur = note
+                essai.rename(fichier(e).with_suffix(".webm"))
+                reste = douteux(e, d, blanc)
+            else:
+                essai.unlink()
+            if not reste:
+                return None
+        return f"{fichier(e).name} « {e['text']} »"
+
+    with ThreadPoolExecutor(paralleles) as pool:
+        restants = [x for x in pool.map(reprendre, a_voir) if x]
+    print(f"{len(a_voir) - len(restants)} refaits, {len(restants)} encore suspects après {PRISES} prises : {restants}")
+    return 1 if restants else 0
+
+
 def nettoyer(manifeste: list[dict]) -> None:
     attendus = {Path(e["file"]).stem for e in manifeste}
     presents = {f.stem for f in SORTIE.glob("*.webm")}
@@ -206,6 +283,8 @@ def main() -> int:
     p.add_argument("--dossier-essai", type=Path, default=Path("essai-audio"))
     p.add_argument("--paralleles", type=int, default=4)
     p.add_argument("--verifier", action="store_true")
+    p.add_argument("--suspects", action="store_true", help="repérer les mots seuls mal dits")
+    p.add_argument("--refaire", action="store_true", help="avec --suspects : les refaire")
     p.add_argument("--nettoyer", action="store_true")
     p.add_argument("--remplacer-mp3", action="store_true",
                    help="régénérer aussi les audios qui n'existent qu'en MP3 (au format WebM ; puis --nettoyer)")
@@ -218,6 +297,8 @@ def main() -> int:
         nettoyer(manifeste)
         return 0
     cle = os.environ.get("GOOGLE_TTS_KEY", "cle-ajoutee-par-le-proxy")
+    if args.suspects:
+        return suspects(manifeste, args.refaire, cle, args.paralleles)
     session = requests.Session()
     compteur = Compteur()
 
@@ -247,13 +328,24 @@ def main() -> int:
         return cible.name
 
     faits = 0
+    rates: list[str] = []
     with ThreadPoolExecutor(max_workers=args.paralleles) as pool:
-        for futur in as_completed([pool.submit(un, e) for e in a_faire]):
-            futur.result()
+        futurs = {pool.submit(un, e): e for e in a_faire}
+        for futur in as_completed(futurs):
+            try:
+                futur.result()
+            except RuntimeError as err:  # une forme refusée n'arrête pas les autres ; relancer l'outil la reprend
+                rates.append(futurs[futur]["text"])
+                print(f"  ÉCHEC « {futurs[futur]['text']} » : {err}", file=sys.stderr, flush=True)
+                if len(rates) >= 20:
+                    pool.shutdown(cancel_futures=True)
+                    raise SystemExit("Trop d'échecs : arrêt.")
             faits += 1
             if faits % 100 == 0 or faits == len(a_faire):
                 print(f"  {faits}/{len(a_faire)}", flush=True)
-    return 0
+    if rates:
+        print(f"{len(rates)} audio(s) non générés : {rates}")
+    return 1 if rates else 0
 
 
 if __name__ == "__main__":

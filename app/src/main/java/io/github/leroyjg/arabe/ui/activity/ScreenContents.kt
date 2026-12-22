@@ -2,6 +2,17 @@
 
 package io.github.leroyjg.arabe.ui.activity
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -531,6 +542,30 @@ private fun DialogueReminder(dialogue: DialogueScreen, playback: Playback) {
     }
 }
 
+/**
+ * L'illustration de la scène, en haut d'un dialogue (tomes 1 et 2, demande de l'utilisateur du 16 décembre) : une
+ * bannière large et basse, `assets/scenes/<id de l'écran, « . » et « # » remplacés par « _ »>.webp`, dessinée par
+ * tools/scenes_dialogues.js. Rien ne s'affiche s'il n'y a pas d'image pour cet écran.
+ */
+@Composable
+private fun SceneBanner(screenId: String) {
+    val context = LocalContext.current
+    val image by produceState<ImageBitmap?>(initialValue = null, screenId) {
+        value = withContext(Dispatchers.IO) {
+            val path = "scenes/" + screenId.replace('.', '_').replace('#', '_') + ".webp"
+            runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+        }
+    }
+    image?.let { bitmap ->
+        Image(
+            bitmap = bitmap,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().aspectRatio(1200f / 460f).clip(RoundedCornerShape(20.dp)),
+        )
+    }
+}
+
 /** Joue toutes les répliques, l'une après l'autre ; [onLine] reçoit la réplique en cours (null à la fin). */
 private fun playLines(dialogue: DialogueScreen, playback: Playback, onLine: (Int?) -> Unit) {
     playback.playSequence(dialogue.lines.map { lineSound(dialogue, it) }, onLine)
@@ -548,6 +583,7 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
     var translation by remember(screen.id) { mutableStateOf(false) }
     DisposableEffect(screen.id) { onDispose { playback.stop() } }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SceneBanner(screen.id)
         RichText(screen.title, style = MaterialTheme.typography.titleLarge)
         screen.intro?.let { RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -665,7 +701,18 @@ fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(p.screen.instruction, R.string.instruction_question, R.string.consigne_ar_question, p.screen.instructionAr)
         ContextView(p.screen, playback)
-        TxtView(p.screen.prompt, playback, prompt = true)
+        val prompt = p.screen.prompt
+        if (p.screen.listen) {
+            BigPlayButton(onClick = { prompt.ar?.let { playback.play(Sound.OfText(it)) } })
+        } else {
+            TxtView(prompt, playback, prompt = true)
+            // Conjugaison : le verbe en arabe, puis son sens et la forme demandée (aucun exercice des cours n'a les deux).
+            prompt.fr?.let { fr ->
+                if (prompt.ar != null) {
+                    RichText(fr, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                }
+            }
+        }
         p.screen.hint?.let { hint -> if (p.screen.prompt.ar != null) HintLine(hint) }
         Spacer(Modifier.height(4.dp))
         p.order.forEachIndexed { position, choiceIndex ->

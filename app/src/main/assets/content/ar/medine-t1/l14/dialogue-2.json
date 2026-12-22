@@ -8,6 +8,7 @@
       "id": "medine-t1.l14.dialogue-2#1",
       "type": "dialogue",
       "title": "Le camarade venu d'Angleterre",
+      "translation": false,
       "intro": "Ḥāmid remarque un jeune homme dans la voiture des frères et interroge Maḥmūd.",
       "speakers": {
         "A": { "name": "Ḥāmid", "voice": "m2" },
@@ -15,33 +16,68 @@
         "C": { "name": "Yūsuf", "voice": "m6" }
       },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "مَنْ ذٰلِكَ الْفَتَى الَّذِي فِي سَيَّارَتِكُمْ؟",
-          "fr": "Qui est ce jeune homme qui est dans votre voiture ?"
-        },
-        { "speaker": "B", "ar": "هُوَ زَمِيلِي.", "fr": "C'est mon camarade." },
-        { "speaker": "A", "ar": "مِنْ أَيْنَ هُوَ؟", "fr": "D'où vient-il ?" },
-        { "speaker": "B", "ar": "هُوَ مِنْ إِنْكِلْتِرَا.", "fr": "Il vient d'Angleterre." },
-        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?" },
-        { "speaker": "B", "ar": "اِسْمُهُ وِلْيَمُ.", "fr": "Son nom est William." },
-        { "speaker": "A", "ar": "أَمُسْلِمٌ هُوَ؟", "fr": "Est-il musulman ?" },
-        {
-          "speaker": "B",
-          "ar": "لَا. هُوَ نَصْرَانِيٌّ. أَبُوهُ أُسْتَاذِي. اِسْمُهُ الدُّكْتُورُ إِدْوَرْدُ.",
-          "fr": "Non. Il est chrétien. Son père est mon professeur. Son nom est le docteur Edward."
-        },
-        {
-          "speaker": "B",
-          "ar": "يَهْدِيهِمَا اللَّهُ إِلَى الْإِسْلَامِ.",
-          "fr": "Qu'Allah les guide tous les deux vers l'islam."
-        },
-        {
-          "speaker": "A",
-          "ar": "أَذَهَبْتُمْ إِلَى الْمُسْتَشْفَى لِزِيَارَةِ عَمِّكُمُ الْيَوْمَ؟",
-          "fr": "Êtes-vous allés à l'hôpital rendre visite à votre oncle aujourd'hui ?"
-        },
-        { "speaker": "C", "ar": "نَعَمْ. ذَهَبْنَا.", "fr": "Oui. Nous y sommes allés." }
+        { "speaker": "A", "ar": "مَنْ ذٰلِكَ الْفَتَى الَّذِي فِي سَيَّارَتِكُمْ؟", "fr": "Qui est ce jeune homme qui est dans votre voiture ?", "glosses": [
+          { "w": 0, "fr": "qui", "tags": "interr" },
+          { "w": 1, "fr": "ce…-là", "tags": "dem m sg", "note": "devant un nom avec l'article" },
+          { "w": 2, "fr": "le jeune homme", "tags": "n m nom" },
+          { "w": 3, "fr": "qui", "tags": "rel m sg" },
+          { "w": 4, "fr": "dans", "tags": "prep" },
+          { "w": 5, "fr": "votre voiture", "tags": "n f gen", "note": "{ar|سَيَّارَةٌ} + {ar|كُمْ} « votre », au génitif après {ar|فِي}" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ زَمِيلِي.", "fr": "C'est mon camarade.", "glosses": [
+          { "w": 0, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 1, "fr": "mon camarade", "tags": "n m nom" }
+        ] },
+        { "speaker": "A", "ar": "مِنْ أَيْنَ هُوَ؟", "fr": "D'où vient-il ?", "glosses": [
+          { "w": 0, "fr": "de", "tags": "prep" },
+          { "w": 1, "fr": "où", "tags": "interr" },
+          { "w": 2, "fr": "il, lui", "tags": "pron 3 m sg" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ مِنْ إِنْكِلْتِرَا.", "fr": "Il vient d'Angleterre.", "glosses": [
+          { "w": 0, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 1, "fr": "de", "tags": "prep" },
+          { "w": 2, "fr": "l'Angleterre", "tags": "npr gen", "note": "son alif final ne change pas : le cas ne se voit pas" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "son nom", "tags": "n m nom" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمُهُ وِلْيَمُ.", "fr": "Son nom est William.", "glosses": [
+          { "w": 0, "fr": "son nom", "tags": "n m nom" },
+          { "w": 1, "fr": "William", "tags": "npr nom", "note": "nom propre non arabe de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "A", "ar": "أَمُسْلِمٌ هُوَ؟", "fr": "Est-il musulman ?", "glosses": [
+          { "w": 0, "fr": "est-il musulman", "tags": "n m nom", "note": "{ar|أَ} (la question) + {ar|مُسْلِمٌ}, placé devant {ar|هُوَ}" },
+          { "w": 1, "fr": "il, lui", "tags": "pron 3 m sg" }
+        ] },
+        { "speaker": "B", "ar": "لَا. هُوَ نَصْرَانِيٌّ. أَبُوهُ أُسْتَاذِي. اِسْمُهُ الدُّكْتُورُ إِدْوَرْدُ.", "fr": "Non. Il est chrétien. Son père est mon professeur. Son nom est le docteur Edward.", "glosses": [
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 2, "fr": "chrétien", "tags": "n m nom" },
+          { "w": 3, "fr": "son père", "tags": "n m nom", "note": "{ar|أَبٌ} avec le pronom collé {ar|هُ} : au nominatif, il prend un {ar|و}" },
+          { "w": 4, "fr": "mon professeur", "tags": "n m nom", "note": "{ar|أُسْتَاذٌ} + {ar|ي} « mon »" },
+          { "w": 5, "fr": "son nom", "tags": "n m nom" },
+          { "w": 6, "fr": "le docteur", "tags": "n m nom" },
+          { "w": 7, "fr": "Edward", "tags": "npr nom", "note": "nom propre non arabe de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "B", "ar": "يَهْدِيهِمَا اللَّهُ إِلَى الْإِسْلَامِ.", "fr": "Qu'Allah les guide tous les deux vers l'islam.", "glosses": [
+          { "w": 0, "fr": "(qu'Allah) les guide", "tags": "v present 3 m sg", "note": "{ar|يَهْدِي} « il guide » + {ar|هِمَا} « eux deux »" },
+          { "w": 1, "fr": "Allah", "tags": "npr nom", "note": "sujet du verbe" },
+          { "w": 2, "fr": "vers, à", "tags": "prep" },
+          { "w": 3, "fr": "l'islam", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "أَذَهَبْتُمْ إِلَى الْمُسْتَشْفَى لِزِيَارَةِ عَمِّكُمُ الْيَوْمَ؟", "fr": "Êtes-vous allés à l'hôpital rendre visite à votre oncle aujourd'hui ?", "glosses": [
+          { "w": 0, "fr": "êtes-vous allés", "tags": "v passe 2 m pl", "note": "{ar|أَ} (la question) + {ar|ذَهَبْتُمْ} : {ar|تُمْ} « vous »" },
+          { "w": 1, "fr": "vers, à", "tags": "prep" },
+          { "w": 2, "fr": "l'hôpital", "tags": "n m gen" },
+          { "w": 3, "fr": "pour rendre visite à", "tags": "n f gen", "note": "{ar|لِ} « pour » + {ar|زِيَارَةِ} « la visite de », annexé à {ar|عَمِّكُمُ}" },
+          { "w": 4, "fr": "votre oncle", "tags": "n m gen" },
+          { "w": 5, "fr": "aujourd'hui", "tags": "adv acc" }
+        ] },
+        { "speaker": "C", "ar": "نَعَمْ. ذَهَبْنَا.", "fr": "Oui. Nous y sommes allés.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "nous sommes allés", "tags": "v passe 1 pl", "note": "{ar|نَا} « nous »" }
+        ] }
       ]
     },
     {

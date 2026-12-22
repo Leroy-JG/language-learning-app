@@ -81,7 +81,7 @@ cas (`nom`, `acc`, `gen`, `inv`). L'app (`ui/activity/DialogueWords.kt`) soulign
 prononce seul (voix du personnage, audio enregistré : un mot seul garde sa fin, « kitābun ») et ouvre une bulle :
 sens, analyse abrégée (« v. passé · 3ᵉ p. m. sing. », « n. f. plur. · nom. »), note, légende des abréviations sur un
 bouton. **Code couleur** (demande de l'utilisateur, 16 décembre) : nom (`اِسْمٌ`) bleu, verbe (`فِعْلٌ`) orange,
-particule (`حَرْفٌ`) violet, sur le pointillé, le mot de la bulle et une pastille « Nom · اسم » ; la partie du discours
+particule (`حَرْفٌ`) violet, sur le mot touché, le mot de la bulle et une pastille « Nom · اسم » (le pointillé reste toujours gris, 16 décembre : sa couleur trahissait la nature du mot) ; la partie du discours
 vient de la nature en tête de l'analyse (`GlossTag.wordClass`) : pronom, démonstratif, relatif, adverbe et interrogatif
 (sauf `هَلْ`) sont des noms ; `expr` n'a pas de couleur (vert de l'app). `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
 
@@ -121,4 +121,42 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
+**Tome 1 (16 et 17 décembre, demande de l'utilisateur)** : mots cliquables pour les 66 dialogues ; **le 17 décembre,
+la case « Traduction » est retirée aussi au tome 1** (l'élève doit comprendre par l'arabe) et **tous les mots sont
+cliquables** (2 166 mots), les mots très courants compris (« dans », « ô », « où », « ceci », « oui »), les prénoms
+(« Zayd (un prénom) ») et les pays. Pas de cas avant le chapitre 5 (les trois cas) ; pas de cas pour le présent ; un
+nom appelé après `يَا` : `inv` à partir du chapitre 11 (invariable), sans cas avant, sans cas s'il est annexé
+(`يَا أَخِي`) ; « nom propre féminin de plus de trois lettres : pas de tanwin » (`هِنْدٌ` le prend). Relu par des
+relecteurs indépendants. **Audio des mots seuls à générer** dans une session ouverte sur l'environnement
+« language-learning-app » (clé Google) : `./gradlew -p core audioManifest` puis `python3 tools/generate_audio.py` ;
+d'ici là, la voix du téléphone les lit.
+
 **État** : tomes 2, 3 et 4 entièrement écrits (pas de dialogue au chapitre 13 du tome 2 ni au chapitre 1 du tome 3) ; tout est relu et corrigé. Les cours bonus n'ont pas de dialogue. Au tome 3, on glose les mots nouveaux (cartes du chapitre ou d'un chapitre plus loin, mots absents des cartes ; `tools/mots_dialogues.py` marque parfois ✓ un mot proche, comme `أَيْ` pris pour `أَيُّ`) et les formes difficiles, avec moins de notes. Validation stricte avant chaque envoi : vérifier le code de sortie de Gradle, et, si la commande de validation passe par un tube (`| tail`), mettre `set -o pipefail` (sans lui, un échec est parti sur GitHub trois fois).
+
+## 6. Les illustrations des scènes (16 décembre)
+
+Demande de l'utilisateur : une bannière large et basse en haut de chaque dialogue des tomes 1 et 2, qui montre la
+scène (classe, rue, marché, maison…) en dessin simple et arrondi, **sans aucun visage** ; les formes sont celles de Loura, mais les couleurs sont celles d'une vraie scène (thobes blancs, abayas sombres, tapis, fruits, bus…), pas la palette de l'app (demande du 17 décembre) (têtes
+pleines, sans traits). Les textes d'introduction des dialogues (`intro`) sont retirés des tomes 2 à 4 ; le tome 1 les
+garde.
+
+- Dessin : `tools/scenes_dialogues.js` (décors, personnages, objets) ; une scène par écran `dialogue` dans
+  `tools/scenes_dialogues.json` (décor, personnages, objets). Rendu : `node tools/scenes_dialogues.js <dossier_png>`,
+  puis conversion en WebP (qualité 76, 1200 × 460) dans `app/src/main/assets/scenes/<id de l'écran, « . » et « # »
+  remplacés par « _ »>.webp` (121 images, 2,5 Mo).
+- Demandes du 17 décembre (deuxième version du dessin) : **de la profondeur** (une caméra à un point de fuite :
+  pièces avec mur du fond, murs latéraux, plafond et carrelage ou parquet qui fuient ; meubles en boîtes 3D ;
+  dehors, une ville lointaine pâlie par l'air, des maisons au milieu, un trottoir en perspective et un élément au
+  premier plan ; la taille des personnes suit leur place au sol) ; **des personnages de dos** (en classe avec le
+  professeur, les étudiants sont assis de dos au premier plan, d'autres étudiants aux tables du milieu, le
+  professeur au fond près du tableau ; champ `dos` pour les autres scènes) ; **des tenues variées** (hommes :
+  thobe, chemise, pull ou veste avec pantalon, ceinture et chaussures ; femmes : abaya, ou tunique et jupe longue,
+  voile de couleur sobre : les couleurs des femmes, jugées bonnes par l'utilisateur, sont gardées) ; **des
+  palmiers dattiers dessinés comme de vrais** (tronc à écailles, palmes pennées qui retombent, dattes) et des
+  arbres feuillus ; **pas seulement des pays arabes** (champ `style: "tempere"` : rue ou école aux toits de
+  tuiles et aux arbres ; dix scènes, choisies parmi celles dont le dialogue ne nomme ni mosquée ni ville arabe ;
+  la rue du dialogue sur William « d'Angleterre » en fait partie).
+- App : `SceneBanner` (`ui/activity/ScreenContents.kt`) affiche l'image si elle existe pour l'écran (rien sinon).
+- Histoire d'Ibrāhīm (`medine-t2/r03`, `r04`) : aucun prophète ni idole dessiné, seulement des paysages (une cité
+  ancienne, le ciel de nuit avec l'astre et la lune, le soleil).
+- Un nouveau dialogue des tomes 1 et 2 : lui ajouter sa scène dans le JSON et régénérer.

@@ -8,37 +8,84 @@
       "id": "medine-t1.l12.dialogue-1#1",
       "type": "dialogue",
       "title": "Suʿād et Āmina",
+      "translation": false,
       "intro": "Suʿād rencontre une jeune fille et lui pose des questions.",
       "speakers": { "A": { "name": "Suʿād", "voice": "f2" }, "B": { "name": "Āmina", "voice": "f3" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "السَّلَامُ عَلَيْكِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
-          "fr": "Que la paix soit sur toi, ainsi que la miséricorde d'Allah et ses bénédictions."
-        },
-        {
-          "speaker": "B",
-          "ar": "وَعَلَيْكِ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
-          "fr": "Et sur toi la paix, ainsi que la miséricorde d'Allah et ses bénédictions."
-        },
-        { "speaker": "A", "ar": "كَيْفَ حَالُكِ يَا بِنْتُ؟", "fr": "Comment vas-tu, jeune fille ?" },
-        { "speaker": "B", "ar": "أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Je vais bien, louange à Allah." },
-        { "speaker": "A", "ar": "مِنْ أَيْنَ أَنْتِ؟", "fr": "D'où viens-tu ?" },
-        { "speaker": "B", "ar": "أَنَا مِنَ الرِّيَاضِ.", "fr": "Je viens de Riyad." },
-        { "speaker": "A", "ar": "مَا اسْمُكِ؟", "fr": "Quel est ton nom ?" },
-        { "speaker": "B", "ar": "اِسْمِي آمِنَةُ.", "fr": "Mon nom est Āmina." },
-        { "speaker": "A", "ar": "أَيْنَ أَبُوكِ؟", "fr": "Où est ton père ?" },
-        {
-          "speaker": "B",
-          "ar": "أَبِي هُنَا فِي الْمَدِينَةِ الْمُنَوَّرَةِ. هُوَ مُوَجِّهٌ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ.",
-          "fr": "Mon père est ici, à Médine. Il est conseiller au lycée."
-        },
-        { "speaker": "A", "ar": "وَأَيْنَ أُمُّكِ؟", "fr": "Et où est ta mère ?" },
-        {
-          "speaker": "B",
-          "ar": "هِيَ أَيْضًا هُنَا. هِيَ طَبِيبَةٌ فِي مُسْتَشْفَى الْوِلَادَةِ.",
-          "fr": "Elle aussi est ici. Elle est médecin à la maternité."
-        }
+        { "speaker": "A", "ar": "السَّلَامُ عَلَيْكِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.", "fr": "Que la paix soit sur toi, ainsi que la miséricorde d'Allah et ses bénédictions.", "glosses": [
+          { "w": 0, "fr": "la paix", "tags": "n m nom" },
+          { "w": 1, "fr": "sur toi", "tags": "prep", "note": "{ar|عَلَى} « sur » + {ar|كِ} « toi » (à une femme)" },
+          { "w": 2, "fr": "et la miséricorde de", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|رَحْمَةُ}, annexé à {ar|اللَّهِ} : « la miséricorde d'Allah »" },
+          { "w": 3, "fr": "Allah", "tags": "npr gen" },
+          { "w": 4, "fr": "et ses bénédictions", "tags": "n f pl nom", "note": "pluriel de {ar|بَرَكَةٌ}, avec {ar|هُ} « ses » (à lui)" }
+        ] },
+        { "speaker": "B", "ar": "وَعَلَيْكِ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.", "fr": "Et sur toi la paix, ainsi que la miséricorde d'Allah et ses bénédictions.", "glosses": [
+          { "w": 0, "fr": "et sur toi", "tags": "prep", "note": "{ar|وَ} « et » + {ar|عَلَى} + {ar|كِ} « toi » (à une femme)" },
+          { "w": 1, "fr": "la paix", "tags": "n m nom" },
+          { "w": 2, "fr": "et la miséricorde de", "tags": "n f nom" },
+          { "w": 3, "fr": "Allah", "tags": "npr gen" },
+          { "w": 4, "fr": "et ses bénédictions", "tags": "n f pl nom" }
+        ] },
+        { "speaker": "A", "ar": "كَيْفَ حَالُكِ يَا بِنْتُ؟", "fr": "Comment vas-tu, jeune fille ?", "glosses": [
+          { "w": 0, "fr": "comment", "tags": "interr" },
+          { "w": 1, "fr": "ton état", "tags": "n m nom", "note": "{ar|حَالٌ} + {ar|كِ} « ton » (à une femme) : « comment vas-tu ? »" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "jeune fille", "tags": "n f inv", "note": "appelée après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Je vais bien, louange à Allah.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "bien", "tags": "n m gen", "note": "{ar|بِ} + {ar|خَيْرٍ} « du bien », au génitif après {ar|بِ}" },
+          { "w": 2, "fr": "et la louange", "tags": "n m nom" },
+          { "w": 3, "fr": "à Allah", "tags": "npr gen", "note": "{ar|لِ} « à » + {ar|اللَّهِ}" }
+        ] },
+        { "speaker": "A", "ar": "مِنْ أَيْنَ أَنْتِ؟", "fr": "D'où viens-tu ?", "glosses": [
+          { "w": 0, "fr": "de", "tags": "prep" },
+          { "w": 1, "fr": "où", "tags": "interr" },
+          { "w": 2, "fr": "tu (à une femme)", "tags": "pron 2 f sg" }
+        ] },
+        { "speaker": "B", "ar": "أَنَا مِنَ الرِّيَاضِ.", "fr": "Je viens de Riyad.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 2, "fr": "Riyad", "tags": "npr gen" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُكِ؟", "fr": "Quel est ton nom ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "ton nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|كِ} « ton » (à une femme)" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمِي آمِنَةُ.", "fr": "Mon nom est Āmina.", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|ي} « mon »" },
+          { "w": 1, "fr": "Āmina", "tags": "npr nom", "note": "nom propre féminin terminé par {ar|ة} : pas de tanwin" }
+        ] },
+        { "speaker": "A", "ar": "أَيْنَ أَبُوكِ؟", "fr": "Où est ton père ?", "glosses": [
+          { "w": 0, "fr": "où", "tags": "interr" },
+          { "w": 1, "fr": "ton père", "tags": "n m nom", "note": "{ar|أَبٌ} avec le pronom collé {ar|كِ} : au nominatif, il prend un {ar|و}" }
+        ] },
+        { "speaker": "B", "ar": "أَبِي هُنَا فِي الْمَدِينَةِ الْمُنَوَّرَةِ. هُوَ مُوَجِّهٌ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ.", "fr": "Mon père est ici, à Médine. Il est conseiller au lycée.", "glosses": [
+          { "w": 0, "fr": "mon père", "tags": "n m nom", "note": "{ar|أَبٌ} + {ar|ي} « mon »" },
+          { "w": 1, "fr": "ici", "tags": "adv" },
+          { "w": 2, "fr": "dans", "tags": "prep" },
+          { "w": 3, "fr": "Médine", "tags": "npr gen" },
+          { "w": 4, "fr": "l'Illuminée", "tags": "adj f gen" },
+          { "w": 5, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 6, "fr": "un conseiller", "tags": "n m nom" },
+          { "w": 7, "fr": "dans", "tags": "prep" },
+          { "w": 8, "fr": "l'école", "tags": "n f gen" },
+          { "w": 9, "fr": "secondaire", "tags": "adj f gen", "note": "{ar|الْمَدْرَسَةُ الثَّانَوِيَّةُ} « l'école secondaire » : le lycée" }
+        ] },
+        { "speaker": "A", "ar": "وَأَيْنَ أُمُّكِ؟", "fr": "Et où est ta mère ?", "glosses": [
+          { "w": 0, "fr": "et où", "tags": "interr", "note": "{ar|وَ} « et » + {ar|أَيْنَ}" },
+          { "w": 1, "fr": "ta mère", "tags": "n f nom", "note": "{ar|أُمٌّ} + {ar|كِ} « ta » (à une femme)" }
+        ] },
+        { "speaker": "B", "ar": "هِيَ أَيْضًا هُنَا. هِيَ طَبِيبَةٌ فِي مُسْتَشْفَى الْوِلَادَةِ.", "fr": "Elle aussi est ici. Elle est médecin à la maternité.", "glosses": [
+          { "w": 0, "fr": "elle", "tags": "pron 3 f sg" },
+          { "w": 1, "fr": "aussi", "tags": "adv" },
+          { "w": 2, "fr": "ici", "tags": "adv" },
+          { "w": 3, "fr": "elle", "tags": "pron 3 f sg" },
+          { "w": 4, "fr": "médecin (une femme)", "tags": "n f nom" },
+          { "w": 5, "fr": "dans", "tags": "prep" },
+          { "w": 6, "fr": "l'hôpital de", "tags": "n m gen", "note": "annexé à {ar|الْوِلَادَةِ} : « l'hôpital de l'accouchement », la maternité ; son {ar|ى} final ne change pas" },
+          { "w": 7, "fr": "l'accouchement", "tags": "n f gen" }
+        ] }
       ]
     },
     {

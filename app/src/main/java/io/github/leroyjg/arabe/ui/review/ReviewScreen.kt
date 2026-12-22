@@ -79,12 +79,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.ui.home.StatsDialog
+import io.github.leroyjg.arabe.ui.home.StreakChip
+import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
+import io.github.leroyjg.arabe.conjugation.ConjugationIndex
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
@@ -102,6 +109,8 @@ import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
+import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -127,11 +136,13 @@ object VocabularyFilter {
     }
 }
 
-/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément. */
+/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et conjugaison. */
 @Composable
 fun ReviewScreen(
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
+    /** Un verbe (ou null) et le filtre : [ReviewKind.EXTRA], un nombre de minutes, ou null pour la conjugaison du jour. */
+    onStartConjugation: (verb: String?, filter: String?) -> Unit,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -169,6 +180,13 @@ fun ReviewScreen(
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
+            val conjugations by container.content.conjugations.collectAsStateWithLifecycle()
+            // Le verbe dont le tableau est ouvert (son élément).
+            var openVerb by rememberSaveable { mutableStateOf<String?>(null) }
+            // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
+            val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
+            val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
+            var showStats by rememberSaveable { mutableStateOf(false) }
             // Badges : « Curieux » (une recherche), « Mon premier favori » et « Coup de cœur » (les favoris).
             LaunchedEffect(query.isNotBlank()) {
                 if (query.isNotBlank() && !container.badges.store.counters().searched) container.badges.mark { it.copy(searched = true) }
@@ -181,30 +199,54 @@ fun ReviewScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(if (tab == 0) R.string.review_vocabulary else R.string.review_grammar),
+                        stringResource(TAB_TITLES[tab]),
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    if (tab == 0) {
-                        IconButton(onClick = {
-                            searching = !searching
-                            if (!searching) query = ""
-                        }) {
-                            Icon(
-                                if (searching) Icons.Filled.Close else Icons.Filled.Search,
-                                contentDescription = stringResource(R.string.review_search),
-                                tint = MaterialTheme.colorScheme.primary,
+                    reviewStats?.let { stats ->
+                        StreakChip("🔁", stats, R.string.stats_chip_reviews, onClick = { showStats = true })
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    IconButton(onClick = {
+                        searching = !searching
+                        if (!searching) query = ""
+                    }) {
+                        Icon(
+                            if (searching) Icons.Filled.Close else Icons.Filled.Search,
+                            contentDescription = stringResource(TAB_SEARCHES[tab]),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+                // Changer d'onglet referme la recherche : un mot et une règle ne se cherchent pas pareil.
+                val selectTab = { t: Int ->
+                    if (t != tab) {
+                        tab = t
+                        searching = false
+                        query = ""
+                    }
+                }
+                PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
+                    // Trois onglets sur un petit écran : lettres plus petites et marges réduites.
+                    TAB_TITLES.forEachIndexed { i, title ->
+                        Tab(selected = tab == i, onClick = { selectTab(i) }) {
+                            Text(
+                                stringResource(title).uppercase(),
+                                fontSize = 13.sp,
+                                letterSpacing = 0.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp),
                             )
                         }
                     }
                 }
-                PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
-                    Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.review_vocabulary).uppercase(), fontWeight = FontWeight.Bold) })
-                    Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.review_grammar).uppercase(), fontWeight = FontWeight.Bold) })
-                }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (tab == 0) {
                         VocabularyTab(
+                            conjugations = conjugations,
+                            onOpenVerb = { openVerb = it },
                             course = course,
                             planner = planner,
                             scheduler = scheduler,
@@ -219,6 +261,20 @@ fun ReviewScreen(
                             onToggleSaved = { id, value -> container.review.setSaved(id, value) },
                             onGoLearn = onGoLearn,
                         )
+                    } else if (tab == 2) {
+                        ConjugationTab(
+                            course = course,
+                            index = conjugations,
+                            cards = all,
+                            today = today,
+                            typing = typing,
+                            searching = searching,
+                            query = query,
+                            onQuery = { query = it },
+                            onOpen = { openVerb = it.item },
+                            onStart = { filter -> onStartConjugation(null, filter) },
+                            onGoLearn = onGoLearn,
+                        )
                     } else {
                         GrammarTab(
                             course = course,
@@ -227,6 +283,9 @@ fun ReviewScreen(
                             cards = planner.grammarCards(all),
                             today = today,
                             daily = grammarDaily,
+                            searching = searching,
+                            query = query,
+                            onQuery = { query = it },
                             onStart = onStartGrammar,
                             onOpenActivity = onOpenActivity,
                             onGoLearn = onGoLearn,
@@ -234,9 +293,26 @@ fun ReviewScreen(
                     }
                 }
             }
+            openVerb?.let { conjugations?.ofItem(it) }?.let { verb ->
+                VerbSheet(
+                    course,
+                    verb,
+                    onDismiss = { openVerb = null },
+                    onTrain = { minutes ->
+                        openVerb = null
+                        onStartConjugation(verb.item, "$minutes")
+                    },
+                )
+            }
+            if (showStats && reviewStats != null) {
+                StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
+            }
         }
     }
 }
+
+private val TAB_TITLES = listOf(R.string.review_vocabulary, R.string.review_grammar, R.string.review_conjugation)
+private val TAB_SEARCHES = listOf(R.string.review_search, R.string.review_search_grammar, R.string.conjugation_search)
 
 // ---------------------------------------------------------------- vocabulaire
 
@@ -252,6 +328,8 @@ private class WordEntry(
 
 @Composable
 private fun VocabularyTab(
+    conjugations: ConjugationIndex?,
+    onOpenVerb: (String) -> Unit,
     course: Course,
     planner: ReviewPlanner,
     scheduler: ReviewScheduler,
@@ -377,6 +455,7 @@ private fun VocabularyTab(
                     expanded = expanded == entry.item.id,
                     onToggle = { expanded = if (expanded == entry.item.id) null else entry.item.id },
                     onToggleSaved = { onToggleSaved(entry.item.id, entry.item.id !in saved) },
+                    onOpenVerb = { onOpenVerb(entry.item.id) }.takeIf { conjugations?.ofItem(entry.item.id) != null },
                 )
             }
         }
@@ -392,7 +471,7 @@ private fun VocabularyTab(
 
 private val COMBINING_MARKS = Regex("\\p{Mn}+")
 
-private fun normalize(s: String): String =
+internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
@@ -414,7 +493,7 @@ private fun DueBanner(title: String, text: String) {
 
 /** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
 @Composable
-private fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
+internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
     when {
         daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
         daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
@@ -424,7 +503,7 @@ private fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, 
 
 /** Lien discret pour revoir, si on le souhaite, ce qui reste à revoir aujourd'hui une fois le bloc fini. */
 @Composable
-private fun MoreLink(text: String, onClick: () -> Unit) {
+internal fun MoreLink(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         TextButton(onClick = onClick) {
             Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
@@ -520,6 +599,8 @@ private fun WordRow(
     expanded: Boolean,
     onToggle: () -> Unit,
     onToggleSaved: () -> Unit,
+    /** Ouvre le tableau de conjugaison ; null si le mot n'est pas un verbe. */
+    onOpenVerb: (() -> Unit)?,
 ) {
     val container = LocalAppContainer.current
     val prefs = LocalReadingPrefs.current
@@ -594,6 +675,11 @@ private fun WordRow(
                             RichText(ex.fr, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         }
                     }
+                    if (onOpenVerb != null) {
+                        OutlinedButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                            Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
             }
         }
@@ -639,7 +725,7 @@ private fun NewChip() {
 }
 
 @Composable
-private fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     ExtendedFloatingActionButton(
         onClick = onClick,
         modifier = modifier,
@@ -653,7 +739,7 @@ private fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 }
 
 @Composable
-private fun EmptyState(text: String, action: String, onAction: () -> Unit) {
+internal fun EmptyState(text: String, action: String, onAction: () -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -675,6 +761,9 @@ private fun GrammarTab(
     cards: List<ReviewCard>,
     today: Long,
     daily: DailyProgress,
+    searching: Boolean,
+    query: String,
+    onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
@@ -692,6 +781,24 @@ private fun GrammarTab(
     // Un accordéon par cours : on ne déplie que celui qu'on veut réviser (par défaut, le cours en cours).
     val levels = course.levels.filter { l -> l.chapters.any { c -> topics.any { it.chapterId == c.id } } }
     var openLevel by rememberSaveable { mutableStateOf<String?>(levels.lastOrNull()?.id) }
+    // Recherche : dans le titre du point, les titres de ses astuces et le titre du chapitre (français ou arabe).
+    val searchTexts = remember(topics) {
+        topics.associate { topic ->
+            val text = (listOf(topic.file.title) + topicSummary(topic) + listOfNotNull(course.chapter(topic.chapterId)?.file?.title?.fr))
+                .joinToString(" ")
+            topic.id to Pair(normalize(Markup.plainText(text)), ArabicScript.lettersOnly(text))
+        }
+    }
+    val needle = normalize(query)
+    val arabicNeedle = ArabicScript.lettersOnly(query)
+    val found = if (searching && query.isNotBlank()) {
+        topics.filter { t ->
+            val (fr, ar) = searchTexts.getValue(t.id)
+            (needle.isNotEmpty() && fr.contains(needle)) || (arabicNeedle.isNotEmpty() && ar.contains(arabicNeedle))
+        }
+    } else {
+        null
+    }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -699,6 +806,47 @@ private fun GrammarTab(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (searching) {
+                item(key = "search") {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = onQuery,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        placeholder = { Text(stringResource(R.string.review_search_grammar_hint)) },
+                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                }
+            }
+            if (found != null) {
+                if (found.isEmpty()) {
+                    item(key = "none") {
+                        Text(
+                            stringResource(R.string.review_search_none),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 12.dp, start = 4.dp),
+                        )
+                    }
+                }
+                items(found, key = { "r-" + it.id }) { topic ->
+                    val chapter = course.chapter(topic.chapterId)
+                    Column(Modifier.fillMaxWidth()) {
+                        if (chapter != null) {
+                            val levelTitle = Markup.plainText(course.levelOf(chapter).file.title)
+                            Text(
+                                levelTitle + " · " + (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+                            )
+                        }
+                        TopicRow(topic, byKey[topic.id]?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                    }
+                }
+                return@LazyColumn
+            }
             item(key = "banner") {
                 DailyBanner(
                     daily = daily,

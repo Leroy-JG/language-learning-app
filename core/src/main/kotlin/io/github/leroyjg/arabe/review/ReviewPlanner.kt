@@ -2,7 +2,6 @@ package io.github.leroyjg.arabe.review
 
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.content.Activity
-import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Item
@@ -83,7 +82,7 @@ object ReviewRules {
             }
             out += GradedKey(id, CardKind.ITEM, grade)
         }
-        if (activity.file.type == ActivityType.GRAMMAR) out += GradedKey(activity.id, CardKind.GRAMMAR, gradeForScore(score))
+        if (activity.isGrammarTopic) out += GradedKey(activity.id, CardKind.GRAMMAR, gradeForScore(score))
         return out
     }
 
@@ -100,7 +99,7 @@ object ReviewRules {
                 if (screen !is PresentScreen || course.item(screen.item)?.review != true) continue
                 if (added.add(screen.item)) out += GradedKey(screen.item, CardKind.ITEM, Grade.GOOD) to completion.day
             }
-            if (activity.file.type == ActivityType.GRAMMAR && added.add(activity.id)) {
+            if (activity.isGrammarTopic && added.add(activity.id)) {
                 out += GradedKey(activity.id, CardKind.GRAMMAR, gradeForScore(completion.bestScore)) to completion.day
             }
         }
@@ -115,7 +114,7 @@ class ReviewPlanner(
     private val random: Random = Random.Default,
 ) {
     /** Points de grammaire : les activités de type `grammar`, dans l'ordre du cours. */
-    val grammarTopics: List<Activity> = course.activities.filter { it.file.type == ActivityType.GRAMMAR }
+    val grammarTopics: List<Activity> = course.activities.filter { it.isGrammarTopic }
 
     /** Les cartes dues d'abord (les plus effacées en premier), puis les plus fragiles. */
     fun prioritize(cards: List<ReviewCard>, today: Long): List<ReviewCard> {

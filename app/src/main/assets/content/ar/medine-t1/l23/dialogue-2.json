@@ -8,6 +8,7 @@
       "id": "medine-t1.l23.dialogue-2#1",
       "type": "dialogue",
       "title": "Où sont-ils allés ?",
+      "translation": false,
       "intro": "Suite du texte du livre : le professeur demande si le livre est à Muḥammad, puis où sont ʿAlī, Yaʿqūb et Isḥāq.",
       "speakers": {
         "T": { "name": "Le professeur", "voice": "m1" },
@@ -15,16 +16,57 @@
         "H": { "name": "Ḥāmid", "voice": "m2" }
       },
       "lines": [
-        { "speaker": "T", "ar": "أَهٰذَا كِتَابُكَ يَا مُحَمَّدُ؟", "fr": "Est-ce ton livre, Muḥammad ?" },
-        { "speaker": "M", "ar": "لَا. هٰذَا كِتَابُ حَمْزَةَ.", "fr": "Non. C'est le livre de Ḥamza." },
-        { "speaker": "T", "ar": "أَيْنَ عَلِيٌّ يَا إِخْوَانُ؟", "fr": "Où est ʿAlī, mes frères ?" },
-        { "speaker": "H", "ar": "ذَهَبَ إِلَى الرِّيَاضِ.", "fr": "Il est allé à Riyad." },
-        { "speaker": "T", "ar": "وَأَيْنَ يَعْقُوبُ؟", "fr": "Et où est Yaʿqūb ?" },
-        { "speaker": "H", "ar": "ذَهَبَ إِلَى مَكَّةَ.", "fr": "Il est allé à La Mecque." },
-        { "speaker": "T", "ar": "أَيْنَ إِسْحَاقُ؟", "fr": "Où est Isḥāq ?" },
-        { "speaker": "M", "ar": "خَرَجَ إِلَى الْمُدِيرِ.", "fr": "Il est sorti voir le directeur." },
-        { "speaker": "T", "ar": "مَتَى خَرَجَ؟", "fr": "Quand est-il sorti ?" },
-        { "speaker": "M", "ar": "خَرَجَ قَبْلَ خَمْسِ دَقَائِقَ.", "fr": "Il est sorti il y a cinq minutes." }
+        { "speaker": "T", "ar": "أَهٰذَا كِتَابُكَ يَا مُحَمَّدُ؟", "fr": "Est-ce ton livre, Muḥammad ?", "glosses": [
+          { "w": 0, "fr": "est-ce (ceci)", "tags": "dem m sg", "note": "{ar|أَ} (la question) + {ar|هٰذَا}" },
+          { "w": 1, "fr": "ton livre", "tags": "n m nom" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "Muḥammad", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "M", "ar": "لَا. هٰذَا كِتَابُ حَمْزَةَ.", "fr": "Non. C'est le livre de Ḥamza.", "glosses": [
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" },
+          { "w": 2, "fr": "le livre de", "tags": "n m nom" },
+          { "w": 3, "fr": "Ḥamza", "tags": "npr gen", "note": "au génitif avec une fatha : ce nom ne prend pas de tanwin" }
+        ] },
+        { "speaker": "T", "ar": "أَيْنَ عَلِيٌّ يَا إِخْوَانُ؟", "fr": "Où est ʿAlī, mes frères ?", "glosses": [
+          { "w": 0, "fr": "où", "tags": "interr" },
+          { "w": 1, "fr": "ʿAlī (un prénom)", "tags": "npr nom" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "frères", "tags": "n m pl inv", "note": "pluriel de {ar|أَخٌ} ; appelés après {ar|يَا}, sans article et non annexés : la damma, sans tanwin" }
+        ] },
+        { "speaker": "H", "ar": "ذَهَبَ إِلَى الرِّيَاضِ.", "fr": "Il est allé à Riyad.", "glosses": [
+          { "w": 0, "fr": "il est allé", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "vers, à", "tags": "prep" },
+          { "w": 2, "fr": "Riyad", "tags": "npr gen" }
+        ] },
+        { "speaker": "T", "ar": "وَأَيْنَ يَعْقُوبُ؟", "fr": "Et où est Yaʿqūb ?", "glosses": [
+          { "w": 0, "fr": "et où", "tags": "interr", "note": "{ar|وَ} « et » + {ar|أَيْنَ}" },
+          { "w": 1, "fr": "Yaʿqūb", "tags": "npr nom", "note": "nom propre non arabe de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "H", "ar": "ذَهَبَ إِلَى مَكَّةَ.", "fr": "Il est allé à La Mecque.", "glosses": [
+          { "w": 0, "fr": "il est allé", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "vers, à", "tags": "prep" },
+          { "w": 2, "fr": "La Mecque", "tags": "npr gen", "note": "au génitif avec une fatha : ce nom ne prend pas de tanwin" }
+        ] },
+        { "speaker": "T", "ar": "أَيْنَ إِسْحَاقُ؟", "fr": "Où est Isḥāq ?", "glosses": [
+          { "w": 0, "fr": "où", "tags": "interr" },
+          { "w": 1, "fr": "Isḥāq", "tags": "npr nom", "note": "nom propre non arabe de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "M", "ar": "خَرَجَ إِلَى الْمُدِيرِ.", "fr": "Il est sorti voir le directeur.", "glosses": [
+          { "w": 0, "fr": "il est sorti", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "vers, à", "tags": "prep" },
+          { "w": 2, "fr": "le directeur", "tags": "n m gen" }
+        ] },
+        { "speaker": "T", "ar": "مَتَى خَرَجَ؟", "fr": "Quand est-il sorti ?", "glosses": [
+          { "w": 0, "fr": "quand", "tags": "interr" },
+          { "w": 1, "fr": "il est sorti", "tags": "v passe 3 m sg" }
+        ] },
+        { "speaker": "M", "ar": "خَرَجَ قَبْلَ خَمْسِ دَقَائِقَ.", "fr": "Il est sorti il y a cinq minutes.", "glosses": [
+          { "w": 0, "fr": "il est sorti", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "il y a", "tags": "adv acc", "note": "{ar|قَبْلَ} « avant » : « il y a cinq minutes »" },
+          { "w": 2, "fr": "cinq", "tags": "n gen", "note": "au génitif : {ar|قَبْلَ} lui est annexé ; sans {ar|ة}, car le singulier compté ({ar|دَقِيقَةٌ}) est féminin" },
+          { "w": 3, "fr": "minutes", "tags": "n f pl gen", "note": "pluriel de {ar|دَقِيقَةٌ}, au génitif après le nombre ; sans tanwin, il prend une fatha" }
+        ] }
       ]
     },
     {

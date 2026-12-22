@@ -27,6 +27,12 @@ Mieux vaut une leçon de moins qu'une seule erreur.
    leçons précédentes seulement si nécessaire). Une nouvelle leçon ne peut
    s'appuyer que là-dessus et sur ce qu'elle enseigne elle-même, **avant** l'exercice concerné.
 
+5. **Verbes et module de conjugaison** (`docs/conjugaison.md`) : chaque verbe présenté (élément `w:…` dont la
+   traduction commence par « il … ») reçoit son tableau dans `conjugaison.json`. Après avoir écrit le chapitre :
+   `python3 tools/conjugaison.py --inventaire` (un verbe de la mesure I sans note « Présent : {ar|…} » a besoin
+   de son présent dans `tools/conjugaison_verbes.json`), puis `--controle`, puis `--ecrire` ; `validateContent`
+   vérifie le fichier (élément, chapitre, 31 formes vocalisées).
+
 ## 1. Plan du chapitre
 
 Copier la structure des leçons existantes (`l01` à `l03`), qui marche bien :
@@ -237,7 +243,7 @@ Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tome
 
 - **Palier 5 (« les règles en arabe »)** : `"immersion": 5` ; les activités de **rappel** (`review`) s'ouvrent par une astuce dont les premiers blocs sont des **`RAPPEL(ar, fr)`** (générateur : `from generateur_contenu import *`) : l'arabe est de préférence la phrase du professeur (définition, règle), entièrement vocalisée, sans balise, avec des termes **déjà enseignés** ; le `fr` la traduit exactement (balises `{ar|…}` permises). Une règle **nouvelle** reste un paragraphe français, avec un `RES(ar, fr)` (résumé) quand l'arabe est sûr. Le validateur refuse un `rappel` dans un chapitre de palier inférieur à 5. Les phrases arabes qu'on écrit soi-même (paraphrases) doivent être très courtes, sans mot rare (`يَخْتَصُّ`, `شَدَّةٌ`, `الْحَقِيقَةُ` ne sont pas enseignés) : vérifier chaque mot avec `grep` dans les chapitres précédents.
 - **Un cours qui commence par un rappel du tome précédent** (ici les pages 3 à 23, qui redonnent le cours 16 du tome 3) : trois activités `review` sans aucune carte ; ne jamais copier une ligne d'exemple dont le verbe n'est pas enseigné (`كَفَّرَ`).
-- **Type d'activité** : les activités de vocabulaire sont de type `vocabulary` (pas `vocab`) ; les exercices du livre de type `grammar`. Une activité `grammar` dont **tous** les exercices ont un `context.dialogue` n'a aucun exercice pour `ReviewPlannerTest` : mettre au moins un exercice sans contexte dans chaque `practice`.
+- **Type d'activité** : les activités de vocabulaire sont de type `vocabulary` (pas `vocab`) ; les exercices du livre (`practice-N`) de type `practice` (« Exercices », depuis le 16 décembre ; avant : `grammar`) ; ordre des leçons : jamais trois de la même sorte à la suite, jamais deux dialogues (`tools/ordre_lecons.py`). Une activité `grammar` ou `practice` dont **tous** les exercices ont un `context.dialogue` n'a aucun exercice pour `ReviewPlannerTest` : mettre au moins un exercice sans contexte dans chaque `practice`.
 - **Questions du livre déjà posées dans un texte** : ne pas poser deux fois la même question (texte, puis exercice 1) ; les questions du texte (`dialogue-N`) portent sur d'autres détails, celles du livre vont dans `practice-1`.
 - **Caractères interdits, même dans une explication** : le tatweel (`{ar|ـكُمْ}`, `{ar|اِلْتَحَقَ بِـ}` : écrire `{ar|كُمْ}`, `{ar|بِ}` ou `{ar|◌ُونَ}`), `…`, la virgule latine, une lettre d'arabe hors `{ar|…}` (même dans le champ `fr` d'une carte : `(même sens que {ar|ذَوُو})`). Un `sort` refuse deux cartes de même squelette (`مُرَاسِلٌ` / `مُرَاسَلٌ`). Un en-tête de tableau vide est refusé.
 - **Questions de vocabulaire « B2 »** : énoncé arabe (`prompt.ar`) **et** `hint` français (le test `ImmersionTest` le contrôle, y compris dans le bilan) ; un seul mot de la liste du professeur parmi les choix, distracteurs d'une autre famille ; ne demander un synonyme que s'il est dans une note de carte.

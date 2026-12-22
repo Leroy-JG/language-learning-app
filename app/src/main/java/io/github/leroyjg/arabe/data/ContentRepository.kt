@@ -1,6 +1,8 @@
 package io.github.leroyjg.arabe.data
 
 import android.content.res.AssetManager
+import io.github.leroyjg.arabe.conjugation.ConjugationIndex
+import io.github.leroyjg.arabe.conjugation.Conjugations
 import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.ContentLoader
 import io.github.leroyjg.arabe.content.ContentSource
@@ -38,8 +40,15 @@ class ContentRepository(private val source: ContentSource, private val courseDir
     private val _state = MutableStateFlow<ContentState>(ContentState.Loading)
     val state: StateFlow<ContentState> = _state.asStateFlow()
 
+    private val _conjugations = MutableStateFlow<ConjugationIndex?>(null)
+    /** Les tableaux de conjugaison, lus juste après le cours pour ne pas retarder le démarrage ; null en attendant. */
+    val conjugations: StateFlow<ConjugationIndex?> = _conjugations.asStateFlow()
+
     init {
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { _state.value = load() }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            _state.value = load()
+            _conjugations.value = Conjugations.load(source, courseDir, mutableListOf())?.let(::ConjugationIndex)
+        }
     }
 
     // Les fichiers sont décodés en parallèle sur tous les cœurs : c'est l'essentiel du temps de démarrage.

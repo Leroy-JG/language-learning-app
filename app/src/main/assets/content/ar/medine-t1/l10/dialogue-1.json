@@ -8,36 +8,89 @@
       "id": "medine-t1.l10.dialogue-1#1",
       "type": "dialogue",
       "title": "Qui es-tu ?",
+      "translation": false,
       "intro": "Ḥāmid rencontre Muḥammad, un nouvel étudiant.",
       "speakers": { "A": { "name": "Ḥāmid", "voice": "m2" }, "B": { "name": "Muḥammad", "voice": "m6" } },
       "lines": [
-        { "speaker": "A", "ar": "مَنْ أَنْتَ؟", "fr": "Qui es-tu ?" },
-        { "speaker": "B", "ar": "أَنَا طَالِبٌ بِالْجَامِعَةِ.", "fr": "Je suis étudiant à l'université." },
-        { "speaker": "A", "ar": "أَأَنْتَ طَالِبٌ جَدِيدٌ؟", "fr": "Es-tu un nouvel étudiant ?" },
-        { "speaker": "B", "ar": "نَعَمْ. أَنَا طَالِبٌ جَدِيدٌ.", "fr": "Oui. Je suis un nouvel étudiant." },
-        { "speaker": "A", "ar": "مِنْ أَيْنَ أَنْتَ؟", "fr": "D'où viens-tu ?" },
-        { "speaker": "B", "ar": "أَنَا مِنَ الْهِنْدِ.", "fr": "Je viens d'Inde." },
-        { "speaker": "A", "ar": "مَا اسْمُكَ؟", "fr": "Quel est ton nom ?" },
-        { "speaker": "B", "ar": "اِسْمِي مُحَمَّدٌ.", "fr": "Mon nom est Muḥammad." }
+        { "speaker": "A", "ar": "مَنْ أَنْتَ؟", "fr": "Qui es-tu ?", "glosses": [
+          { "w": 0, "fr": "qui", "tags": "interr" },
+          { "w": 1, "fr": "tu (à un homme)", "tags": "pron 2 m sg" }
+        ] },
+        { "speaker": "B", "ar": "أَنَا طَالِبٌ بِالْجَامِعَةِ.", "fr": "Je suis étudiant à l'université.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "un étudiant", "tags": "n m nom" },
+          { "w": 2, "fr": "à l'université", "tags": "n f gen", "note": "{ar|بِ} « à, dans » + {ar|الْجَامِعَةِ}" }
+        ] },
+        { "speaker": "A", "ar": "أَأَنْتَ طَالِبٌ جَدِيدٌ؟", "fr": "Es-tu un nouvel étudiant ?", "glosses": [
+          { "w": 0, "fr": "es-tu", "tags": "pron 2 m sg", "note": "{ar|أَ} (la question) + {ar|أَنْتَ}" },
+          { "w": 1, "fr": "un étudiant", "tags": "n m nom" },
+          { "w": 2, "fr": "nouveau", "tags": "adj m nom" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ. أَنَا طَالِبٌ جَدِيدٌ.", "fr": "Oui. Je suis un nouvel étudiant.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 2, "fr": "un étudiant", "tags": "n m nom" },
+          { "w": 3, "fr": "nouveau", "tags": "adj m nom" }
+        ] },
+        { "speaker": "A", "ar": "مِنْ أَيْنَ أَنْتَ؟", "fr": "D'où viens-tu ?", "glosses": [
+          { "w": 0, "fr": "de", "tags": "prep" },
+          { "w": 1, "fr": "où", "tags": "interr" },
+          { "w": 2, "fr": "tu (à un homme)", "tags": "pron 2 m sg" }
+        ] },
+        { "speaker": "B", "ar": "أَنَا مِنَ الْهِنْدِ.", "fr": "Je viens d'Inde.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 2, "fr": "l'Inde", "tags": "npr gen" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُكَ؟", "fr": "Quel est ton nom ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "ton nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|كَ} « ton »" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمِي مُحَمَّدٌ.", "fr": "Mon nom est Muḥammad.", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|ي} « mon » ; au début de la phrase, l'alif se prononce avec une kasra" },
+          { "w": 1, "fr": "Muḥammad (un prénom)", "tags": "npr nom" }
+        ] }
       ]
     },
     {
       "id": "medine-t1.l10.dialogue-1#2",
       "type": "dialogue",
       "title": "Ton camarade",
+      "translation": false,
       "intro": "Ḥāmid remarque le jeune homme qui est avec Muḥammad.",
       "speakers": { "A": { "name": "Ḥāmid", "voice": "m2" }, "B": { "name": "Muḥammad", "voice": "m6" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "وَمَنْ هٰذَا الْفَتَى الَّذِي مَعَكَ؟",
-          "fr": "Et qui est ce jeune homme qui est avec toi ?"
-        },
-        { "speaker": "B", "ar": "هُوَ زَمِيلِي.", "fr": "C'est mon camarade." },
-        { "speaker": "A", "ar": "أَهُوَ أَيْضًا مِنَ الْهِنْدِ؟", "fr": "Est-il aussi d'Inde ?" },
-        { "speaker": "B", "ar": "لَا. هُوَ مِنَ الْيَابَانِ.", "fr": "Non. Il est du Japon." },
-        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?" },
-        { "speaker": "B", "ar": "اِسْمُهُ حَمْزَةُ.", "fr": "Son nom est Ḥamza." }
+        { "speaker": "A", "ar": "وَمَنْ هٰذَا الْفَتَى الَّذِي مَعَكَ؟", "fr": "Et qui est ce jeune homme qui est avec toi ?", "glosses": [
+          { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ}" },
+          { "w": 1, "fr": "ce", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce jeune homme »" },
+          { "w": 2, "fr": "le jeune homme", "tags": "n m nom", "note": "son {ar|ى} final ne change pas : le cas ne se voit pas" },
+          { "w": 3, "fr": "qui", "tags": "rel m sg", "note": "{ar|الَّذِي} « qui », au masculin singulier" },
+          { "w": 4, "fr": "avec toi", "tags": "adv", "note": "{ar|مَعَ} « avec » + {ar|كَ} « toi »" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ زَمِيلِي.", "fr": "C'est mon camarade.", "glosses": [
+          { "w": 0, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 1, "fr": "mon camarade", "tags": "n m nom", "note": "{ar|زَمِيلٌ} + {ar|ي} « mon »" }
+        ] },
+        { "speaker": "A", "ar": "أَهُوَ أَيْضًا مِنَ الْهِنْدِ؟", "fr": "Est-il aussi d'Inde ?", "glosses": [
+          { "w": 0, "fr": "est-il", "tags": "pron 3 m sg", "note": "{ar|أَ} (la question) + {ar|هُوَ}" },
+          { "w": 1, "fr": "aussi", "tags": "adv" },
+          { "w": 2, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 3, "fr": "l'Inde", "tags": "npr gen" }
+        ] },
+        { "speaker": "B", "ar": "لَا. هُوَ مِنَ الْيَابَانِ.", "fr": "Non. Il est du Japon.", "glosses": [
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 2, "fr": "de", "tags": "prep", "note": "{ar|مِنْ} : le {ar|ن} prend une fatha devant l'article" },
+          { "w": 3, "fr": "le Japon", "tags": "npr gen" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هُ} « son » (à lui)" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمُهُ حَمْزَةُ.", "fr": "Son nom est Ḥamza.", "glosses": [
+          { "w": 0, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هُ} « son »" },
+          { "w": 1, "fr": "Ḥamza", "tags": "npr nom", "note": "nom propre terminé par {ar|ة} : pas de tanwin, même pour un homme" }
+        ] }
       ]
     },
     {

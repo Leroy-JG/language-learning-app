@@ -28,6 +28,25 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import io.github.leroyjg.arabe.conjugation.ConjugationCard
+import io.github.leroyjg.arabe.conjugation.ConjugationDeck
+import io.github.leroyjg.arabe.conjugation.ConjugationExercises
+import io.github.leroyjg.arabe.conjugation.ConjugationType
+import io.github.leroyjg.arabe.conjugation.ConjugationUnlock
+import io.github.leroyjg.arabe.conjugation.Person
+import io.github.leroyjg.arabe.conjugation.Tense
+import io.github.leroyjg.arabe.conjugation.VerbFamily
+import io.github.leroyjg.arabe.content.QuestionScreen
+import io.github.leroyjg.arabe.content.SpotScreen
+import io.github.leroyjg.arabe.review.CardKind
+import io.github.leroyjg.arabe.review.Grade
+import io.github.leroyjg.arabe.review.Memory
+import io.github.leroyjg.arabe.review.ReviewCard
+import io.github.leroyjg.arabe.ui.activity.Player
+import io.github.leroyjg.arabe.ui.activity.PlayerViewModel
+import io.github.leroyjg.arabe.ui.activity.SessionKind
+import io.github.leroyjg.arabe.ui.conjugation.AppConjugationTexts
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationSessionScreen
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
@@ -37,9 +56,13 @@ import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.DialogueContent
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
+import io.github.leroyjg.arabe.ui.conjugation.VerbTableContent
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.random.Random
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -101,8 +124,9 @@ class CapturesTest {
         capture("00-accueil")
         compose.onNode(welcome).performClick()
 
-        // L'en-tête montre la pastille 🔥 dès que le cours et l'historique sont chargés (série de 5 jours).
-        val chip = hasContentDescription(app.getString(R.string.stats_chip_description)) and hasText("5")
+        // L'en-tête montre la pastille 🔥 dès que le cours et l'historique sont chargés (la série fictive de 5 jours est
+        // celle des révisions : elle se voit dans Réviser).
+        val chip = hasContentDescription(app.getString(R.string.stats_chip_lessons))
         compose.waitUntil(timeoutMillis = 120_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }
         capture("01-apprendre")
 
@@ -112,6 +136,12 @@ class CapturesTest {
 
         compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
         capture("03-reviser")
+        runCatching {
+            // Le badge de la première révision s'affiche par-dessus : on le ferme.
+            runCatching { compose.onNode(hasContentDescription(app.getString(R.string.close))).performClick() }
+            compose.onNode(hasText(app.getString(R.string.review_conjugation).uppercase())).performClick()
+            capture("03b-reviser-conjugaison")
+        }.onFailure { println("Capture de l'onglet Conjugaison : $it") }
 
         compose.onNode(hasText(app.getString(R.string.tab_settings)) and isSelectable()).performClick()
         compose.waitForIdle()
@@ -202,8 +232,151 @@ class CapturesTest {
             compose.onNode(hasText(app.getString(R.string.gloss_show_legend))).performClick()
             compose.waitForIdle()
             capture("13-dialogue-legende")
+            // La bulle d'un verbe et son lien vers la conjugaison.
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
+                        DialogueContent(dialogue, playback)
+                    }
+                }
+            }
+            compose.waitUntil(timeoutMillis = 30_000) { app.container.content.conjugations.value != null }
+            compose.onNode(hasText("أُحِبُّكَ")).performScrollTo().performClick()
+            compose.waitForIdle()
+            capture("13b-dialogue-verbe")
+            compose.onNode(hasText(app.getString(R.string.conjugation_open))).performClick()
+            compose.waitForIdle()
+            capture("13c-dialogue-tableau")
         }.onFailure { println("Captures du dialogue : $it") }
+
+        // Les tableaux de conjugaison : un verbe sain à mi-parcours (présent ouvert, impératif grisé), un verbe à deux formes.
+        runCatching {
+            val ready = app.container.content.state.value as ContentState.Ready
+            compose.waitUntil(timeoutMillis = 30_000) { app.container.content.conjugations.value != null }
+            val index = app.container.content.conjugations.value!!
+            fun table(item: String, tense: Tense) = show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.statusBarsPadding().padding(top = 20.dp)) { VerbTableContent(ready.course, index.ofItem(item)!!, tense) }
+                }
+            }
+            table("w:kataba", Tense.PRESENT)
+            capture("14-conjugaison-grisee")
+            runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t2.l11.grammar-4"))) }
+            table("w:kataba", Tense.PRESENT)
+            // La leçon ajoutée arrive un instant plus tard dans l'écran.
+            fun waitFor(text: String) = compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+            waitFor("تَكْتُبِينَ")
+            capture("15-conjugaison-present")
+            compose.onNode(hasText(app.getString(R.string.conjugation_imperative))).performClick()
+            capture("16-conjugaison-imperatif")
+            // Un verbe creux avant la leçon de sa famille : une partie des formes seulement.
+            table("w:qala", Tense.PAST)
+            waitFor("قَالُوا")
+            capture("16b-conjugaison-creux")
+            runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t3.l01.grammar-1"))) }
+            table("w:radda", Tense.IMPERATIVE)
+            // Il arrive que l'écran déjà affiché ne soit pas prévenu de la leçon ajoutée par le test : on le photographie,
+            // puis on le rouvre, comme le ferait l'élève. S'il manque encore la forme, c'est un vrai défaut.
+            runCatching { waitFor("رُدِّي") }.onFailure {
+                capture("17-attente-expiree")
+                println("Capture 17 : forme absente au premier affichage, on rouvre la feuille ; leçons en base : " +
+                    runBlocking { app.container.progress.completed.first() }.filter { "medine-t" in it })
+                show { Box(Modifier.fillMaxSize()) }
+                compose.waitForIdle()
+                table("w:radda", Tense.IMPERATIVE)
+                waitFor("رُدِّي")
+            }
+            capture("17-conjugaison-double")
+            // La fiche d'un verbe ouverte depuis Réviser : « S'entraîner sur ce verbe » et ses trois durées.
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.statusBarsPadding().padding(top = 20.dp)) {
+                        VerbTableContent(ready.course, index.ofItem("w:kataba")!!, Tense.PRESENT, onTrain = {})
+                    }
+                }
+            }
+            val train = app.getString(R.string.conjugation_train)
+            waitFor(train)
+            capture("17b-conjugaison-entrainer")
+            compose.onNode(hasText(train)).performClick()
+            capture("17c-conjugaison-duree")
+            table("w:qaraa", Tense.PAST)
+            waitFor("قَرَأْتُ")
+            capture("18-conjugaison-hamza")
+            // Quarante verbes appris ; quelques terminaisons solides, moyennes ou fragiles, pour les pastilles.
+            val today = LocalDate.now().toEpochDay()
+            val words = index.verbs.take(40).map { ReviewCard(it.item, CardKind.ITEM, Memory(10.0, 5.0), today - 2, today + 5, 2, 0, Grade.GOOD) }
+            val studied = Person.entries.mapIndexed { i, p ->
+                val key = ConjugationCard.Ending(VerbFamily.SALIM, Tense.PAST, p).key
+                ReviewCard(key, CardKind.CONJUGATION, Memory(if (i < 4) 2.0 else 40.0, 5.0), today - 3, today + (if (i < 4) -1 else 9), 2, 0, Grade.GOOD)
+            }
+            val cards = words + studied
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    ConjugationTab(ready.course, index, cards, today, true, false, "", {}, {}, {}, {})
+                }
+            }
+            waitFor("كَتَبَ")
+            capture("19-conjugaison-verbes")
+        }.onFailure { println("Captures de la conjugaison : $it") }
+
+        // Les treize exercices de conjugaison (docs/conjugaison.md § 4), tous affichés avant la réponse.
+        val ready = app.container.content.state.value as ContentState.Ready
+        val deck = ConjugationDeck(
+            app.container.content.conjugations.value!!,
+            ConjugationUnlock(ready.course, setOf(ready.course.activities.last { it.id.startsWith("medine-t4") }.id)),
+            app.container.content.conjugations.value!!.verbs.mapTo(mutableSetOf()) { it.item },
+        )
+        val made = ConjugationExercises(ready.course, deck, AppConjugationTexts(app.resources), Random(11))
+        val nahnu = ConjugationCard.Ending(VerbFamily.SALIM, Tense.PRESENT, Person.NAHNU)
+        val several = listOf(Person.ANA, Person.ANTI, Person.HUM, Person.NAHNU).map { nahnu.copy(person = it) }
+        val kataba = deck.index.ofItem("w:kataba")!!
+        for (type in ConjugationType.entries) runCatching {
+            val exercise = when (type) {
+                ConjugationType.SORT -> made.sort("x")
+                ConjugationType.MEMORY -> made.memory("x", kataba)
+                ConjugationType.MATCH, ConjugationType.TABLE, ConjugationType.SPOT -> made.group(type, several, "x", kataba)
+                ConjugationType.PRESENT -> made.single(type, ConjugationCard.Present("w:jalasa"), "x")
+                ConjugationType.SENTENCE -> deck.endings.firstNotNullOf { made.single(type, it, "x") }
+                else -> made.single(type, nahnu, "x", kataba)
+            }!!
+            val vm = PlayerViewModel(
+                ready.course, ready.index, listOf(exercise.screen), SessionKind.ConjugationReview,
+                extraItems = exercise.items.associateBy { it.id },
+            ) {}
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Player(vm, Playback(ready.course, app.container.audio), onClose = {}, corrections = { listOfNotNull(exercise.screen.explain) })
+                }
+            }
+            val name = "2${'a' + type.ordinal}-conjugaison-${type.name.lowercase()}"
+            capture(name)
+            // Une réponse fausse, sa correction, puis le bilan.
+            if (type == ConjugationType.CONJUGATE) {
+                val wrong = (exercise.screen as QuestionScreen).choices[1].ar!!
+                compose.onNode(hasText(wrong)).performClick()
+                compose.onNode(hasText(app.getString(R.string.check))).performClick()
+                capture("$name-correction")
+            }
+            if (type == ConjugationType.SPOT) {
+                val spot = exercise.screen as SpotScreen
+                compose.onNode(hasText(spot.words[spot.answers[0]])).performClick()
+                compose.onNode(hasText(app.getString(R.string.check))).performClick()
+                capture("$name-correction")
+            }
+        }.onFailure { println("Capture de l'exercice $type : $it") }
+
+        // Une vraie séance, composée par l'app.
+        runCatching {
+            show { ConjugationSessionScreen(verb = "w:kataba", filter = "2", onClose = {}) }
+            val check = hasText(app.getString(R.string.check))
+            compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(check).fetchSemanticsNodes().isNotEmpty() }
+            capture("2z-conjugaison-seance")
+        }.onFailure { println("Capture de la séance de conjugaison : $it") }
     }
+
+    /** Une leçon terminée aujourd'hui. */
+    private fun done(activityId: String): ActivityResultEntity = history(LocalDate.now()).first().copy(activityId = activityId)
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */
     private fun history(today: LocalDate): List<ActivityResultEntity> {

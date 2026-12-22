@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -47,9 +48,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -87,14 +94,58 @@ private fun levelName(level: Int): String = stringResource(
 @Composable
 fun BadgesButton(onClick: () -> Unit) {
     val badges = LocalAppContainer.current.badges
-    IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
-        BadgeCoin(
-            icon = badges.icons["vitrine"],
-            level = 3,
-            locked = false,
-            description = stringResource(R.string.badges_title),
-            modifier = Modifier.size(30.dp),
+    val earned by badges.store.earned.collectAsStateWithLifecycle()
+    val scheme = MaterialTheme.colorScheme
+    val pill = RoundedCornerShape(50)
+    val description = stringResource(R.string.badges_title)
+    // Une pastille comme celle de la série : la médaille de Loura et le nombre de badges gagnés.
+    Row(
+        Modifier.padding(start = 8.dp)
+            .clip(pill)
+            .background(scheme.secondaryContainer.copy(alpha = 0.6f))
+            .clickable(onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description }
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        MedalIcon(Modifier.size(width = 18.dp, height = 22.dp))
+        Text(
+            "${earned.size}",
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = scheme.onSecondaryContainer,
         )
+    }
+}
+
+/** Petite médaille dessinée : deux rubans verts en V et une pièce dorée cerclée, aux formes arrondies. */
+@Composable
+private fun MedalIcon(modifier: Modifier = Modifier) {
+    val green = MaterialTheme.colorScheme.primary
+    val gold = MaterialTheme.colorScheme.secondary
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val left = Path().apply {
+            moveTo(w * 0.14f, 0f)
+            lineTo(w * 0.44f, 0f)
+            lineTo(w * 0.62f, h * 0.52f)
+            lineTo(w * 0.34f, h * 0.52f)
+            close()
+        }
+        val right = Path().apply {
+            moveTo(w * 0.86f, 0f)
+            lineTo(w * 0.56f, 0f)
+            lineTo(w * 0.38f, h * 0.52f)
+            lineTo(w * 0.66f, h * 0.52f)
+            close()
+        }
+        drawPath(left, green.copy(alpha = 0.75f))
+        drawPath(right, green)
+        val center = Offset(w / 2, h * 0.64f)
+        val radius = w * 0.42f
+        drawCircle(gold, radius = radius, center = center)
+        drawCircle(Color.White.copy(alpha = 0.55f), radius = radius * 0.58f, center = center, style = Stroke(width = w * 0.08f))
     }
 }
 

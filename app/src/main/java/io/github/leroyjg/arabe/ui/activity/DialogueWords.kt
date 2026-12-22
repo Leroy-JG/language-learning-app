@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,21 +48,26 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.Sound
+import io.github.leroyjg.arabe.conjugation.VerbForm
 import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
 import io.github.leroyjg.arabe.content.GlossTag
 import io.github.leroyjg.arabe.content.WordClass
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 
 /**
  * Le texte arabe d'une réplique. Ses mots cliquables (docs/dialogues.md § 5) sont soulignés en pointillé : on les
- * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse. La
- * couleur du pointillé dit déjà si c'est un nom, un verbe ou une particule (comme la bulle).
+ * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse. Le
+ * pointillé est toujours gris (demande de l'utilisateur, 16 décembre : sa couleur aurait trahi la nature du mot) ;
+ * la couleur nom / verbe / particule n'apparaît qu'une fois le mot touché, sur le mot et dans la bulle.
  */
 @Composable
 internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: Playback) {
@@ -76,6 +82,10 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
         }
     }
     var open by remember(line) { mutableStateOf<Int?>(null) }
+    val conjugations by LocalAppContainer.current.content.conjugations.collectAsStateWithLifecycle()
+    // Le tableau du verbe touché s'ouvre par-dessus le dialogue, sur la forme du mot.
+    var table by remember(line) { mutableStateOf<VerbForm?>(null) }
+    table?.let { VerbSheet(playback.course, it.verb, onDismiss = { table = null }, from = it) }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -94,7 +104,7 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             size = 26.sp,
                             color = if (open == i) accent else Color.Unspecified,
                             modifier = Modifier
-                                .dottedUnderline(accent)
+                                .dottedUnderline(MaterialTheme.colorScheme.outline)
                                 .clickable {
                                     open = i
                                     playback.play(Sound.OfText(spoken, voiceKey))
@@ -108,7 +118,19 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             ) {
                                 // La bulle est en français : elle se lit de gauche à droite.
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    GlossBubble(spoken, gloss, classes[i]) { playback.play(Sound.OfText(spoken, voiceKey)) }
+                                    val found = remember(conjugations, gloss) { conjugations?.ofGloss(spoken, gloss.tags) }
+                                    GlossBubble(
+                                        spoken,
+                                        gloss,
+                                        classes[i],
+                                        onOpenTable = found?.let { form ->
+                                            {
+                                                open = null
+                                                table = form
+                                            }
+                                        },
+                                        onReplay = { playback.play(Sound.OfText(spoken, voiceKey)) },
+                                    )
                                 }
                             }
                         }
@@ -168,7 +190,7 @@ private class BelowWord(private val gapPx: Int) : PopupPositionProvider {
 }
 
 @Composable
-private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onReplay: () -> Unit) {
+private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpenTable: (() -> Unit)?, onReplay: () -> Unit) {
     val tags = remember(gloss.tags) { GlossTag.parse(gloss.tags).orEmpty() }
     val accent = wordClassColor(wordClass)
     var legend by remember(gloss) { mutableStateOf(false) }
@@ -212,6 +234,11 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onRep
             }
             gloss.note?.let {
                 RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (onOpenTable != null) {
+                OutlinedButton(onClick = onOpenTable, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
+                    Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
+                }
             }
             if (tags.isNotEmpty()) {
                 if (legend) {

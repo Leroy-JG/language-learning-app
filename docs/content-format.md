@@ -234,7 +234,9 @@ dont un écran `present` te l'a montré (voir §12).
 }
 ```
 
-- `type` : `vocabulary`, `grammar`, `dialogue`, `review`, `quiz`, `test`, `exam` ou `listening`. Il détermine la
+- `type` : `vocabulary`, `grammar`, `practice`, `dialogue`, `review`, `quiz`, `test`, `exam` ou `listening`.
+  `practice` (« Exercices », 16 décembre) : une leçon qui fait pratiquer sans règle nouvelle (les exercices du livre,
+  l'entraînement d'une règle déjà vue) ; pour Réviser et les badges, elle compte comme `grammar` (point de grammaire). Il détermine la
   couleur de l'activité ; le contenu est libre (une activité de vocabulaire peut contenir une astuce), sauf pour
   `listening` (compréhension orale, forme imposée : voir §9.18).
   `test` et `exam` sont les **défis notés** (repris des quiz du professeur, voir §9.15).
@@ -734,3 +736,8 @@ la probabilité de s'en souvenir descend à 90 %.
   (ses astuces) quand le point est fragile ou jamais révisé.
 - **Maîtrise affichée** : à travailler (oubli récent, souvenir très fragile ou déjà effacé), à revoir,
   acquis (souvenir solide au moins trois semaines et encore frais).
+
+### Champs réservés à l'entraînement de conjugaison
+
+`listen` (`question`), `labels` (`spot`) et `parts` (`build`) n'existent que pour les exercices composés par l'app
+(`core/.../conjugation/ConjugationExercises.kt`, `docs/conjugaison.md` § 9). La validation les refuse dans un cours.

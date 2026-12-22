@@ -8,6 +8,7 @@
       "id": "medine-t1.r02.dialogue-4#1",
       "type": "dialogue",
       "title": "En classe avec le professeur",
+      "translation": false,
       "intro": "Le professeur parle avec Zayd et Muḥammad, puis ils parlent de l'examen de demain.",
       "speakers": {
         "T": { "name": "Le professeur", "voice": "m1" },
@@ -15,39 +16,90 @@
         "M": { "name": "Muḥammad", "voice": "m6" }
       },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "كَيْفَ أَنْتَ يَا زَيْدُ؟ اِجْلِسْ مَعَ الطُّلَّابِ.",
-          "fr": "Comment vas-tu, Zayd ? Assieds-toi avec les étudiants."
-        },
-        { "speaker": "Z", "ar": "أَيْنَ يَاسِرٌ يَا أُسْتَاذُ؟", "fr": "Où est Yāsir, professeur ?" },
-        {
-          "speaker": "T",
-          "ar": "هُوَ مَرِيضٌ الْيَوْمَ. مَنْ كَتَبَ تَمَارِينَهُ؟",
-          "fr": "Il est malade aujourd'hui. Qui a écrit ses exercices ?"
-        },
-        { "speaker": "M", "ar": "أَنَا يَا أُسْتَاذُ.", "fr": "Moi, professeur." },
-        { "speaker": "T", "ar": "وَمَا كَتَبْتَ مِنْهَا؟", "fr": "Et qu'en as-tu écrit ?" },
-        { "speaker": "M", "ar": "كَتَبْتُ كُلَّهَا.", "fr": "Je les ai tous écrits." },
-        { "speaker": "T", "ar": "حَسَنًا، هَاتِ دَفْتَرَكَ.", "fr": "D'accord, donne ton cahier." },
-        { "speaker": "Z", "ar": "مَتَى الِاخْتِبَارُ يَا أُسْتَاذُ؟", "fr": "Quand est l'examen, professeur ?" },
-        { "speaker": "T", "ar": "غَدًا إِنْ شَاءَ اللَّهُ.", "fr": "Demain, si Allah le veut." },
-        {
-          "speaker": "Z",
-          "ar": "أَيُّ دَرْسٍ مَوْضُوعُ الِاخْتِبَارِ؟ وَكَمْ سُؤَالًا فِيهِ؟",
-          "fr": "Quelle leçon est le sujet de l'examen ? Et combien de questions y a-t-il dedans ?"
-        },
-        {
-          "speaker": "T",
-          "ar": "فِيهِ عَشَرَةُ أَسْئِلَةٍ وَمَوْضُوعُهُ النَّحْوُ.",
-          "fr": "Il y a dix questions et son sujet est la grammaire."
-        },
-        {
-          "speaker": "Z",
-          "ar": "مَا رَأْيُكُمْ فِي مُرَاجَعَةٍ الْيَوْمَ يَا أُسْتَاذُ؟",
-          "fr": "Que pensez-vous d'une révision aujourd'hui, professeur ?"
-        },
-        { "speaker": "T", "ar": "حَسَنًا، اِفْتَحُوا دَفَاتِرَكُمْ.", "fr": "D'accord, ouvrez vos cahiers." }
+        { "speaker": "T", "ar": "كَيْفَ أَنْتَ يَا زَيْدُ؟ اِجْلِسْ مَعَ الطُّلَّابِ.", "fr": "Comment vas-tu, Zayd ? Assieds-toi avec les étudiants.", "glosses": [
+          { "w": 0, "fr": "comment", "tags": "interr" },
+          { "w": 1, "fr": "tu (à un homme)", "tags": "pron 2 m sg" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "Zayd", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" },
+          { "w": 4, "fr": "assieds-toi", "tags": "v imp 2 m sg" },
+          { "w": 5, "fr": "avec", "tags": "adv acc", "note": "le nom qui suit est au génitif" },
+          { "w": 6, "fr": "les étudiants", "tags": "n m pl gen", "note": "pluriel de {ar|طَالِبٌ}" }
+        ] },
+        { "speaker": "Z", "ar": "أَيْنَ يَاسِرٌ يَا أُسْتَاذُ؟", "fr": "Où est Yāsir, professeur ?", "glosses": [
+          { "w": 0, "fr": "où", "tags": "interr" },
+          { "w": 1, "fr": "Yāsir (un prénom)", "tags": "npr nom" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "T", "ar": "هُوَ مَرِيضٌ الْيَوْمَ. مَنْ كَتَبَ تَمَارِينَهُ؟", "fr": "Il est malade aujourd'hui. Qui a écrit ses exercices ?", "glosses": [
+          { "w": 0, "fr": "il, lui", "tags": "pron 3 m sg" },
+          { "w": 1, "fr": "malade", "tags": "adj m nom" },
+          { "w": 2, "fr": "aujourd'hui", "tags": "adv acc" },
+          { "w": 3, "fr": "qui", "tags": "interr" },
+          { "w": 4, "fr": "il a écrit", "tags": "v passe 3 m sg" },
+          { "w": 5, "fr": "ses exercices", "tags": "n m pl acc", "note": "pluriel de {ar|تَمْرِينٌ}, avec {ar|هُ} « ses »" }
+        ] },
+        { "speaker": "M", "ar": "أَنَا يَا أُسْتَاذُ.", "fr": "Moi, professeur.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 2, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "T", "ar": "وَمَا كَتَبْتَ مِنْهَا؟", "fr": "Et qu'en as-tu écrit ?", "glosses": [
+          { "w": 0, "fr": "et qu'est-ce que", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَا}" },
+          { "w": 1, "fr": "tu as écrit", "tags": "v passe 2 m sg" },
+          { "w": 2, "fr": "d'eux", "tags": "prep", "note": "{ar|مِنْ} + {ar|هَا} : les exercices ; un pluriel de choses est repris le plus souvent par « elle »" }
+        ] },
+        { "speaker": "M", "ar": "كَتَبْتُ كُلَّهَا.", "fr": "Je les ai tous écrits.", "glosses": [
+          { "w": 0, "fr": "j'ai écrit", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "tous (eux)", "tags": "n m acc", "note": "{ar|كُلَّ} + {ar|هَا} : les exercices, repris par « elle » comme un pluriel de choses" }
+        ] },
+        { "speaker": "T", "ar": "حَسَنًا، هَاتِ دَفْتَرَكَ.", "fr": "D'accord, donne ton cahier.", "glosses": [
+          { "w": 0, "fr": "d'accord", "tags": "expr" },
+          { "w": 1, "fr": "donne", "tags": "v imp 2 m sg" },
+          { "w": 2, "fr": "ton cahier", "tags": "n m acc" }
+        ] },
+        { "speaker": "Z", "ar": "مَتَى الِاخْتِبَارُ يَا أُسْتَاذُ؟", "fr": "Quand est l'examen, professeur ?", "glosses": [
+          { "w": 0, "fr": "quand", "tags": "interr" },
+          { "w": 1, "fr": "l'examen", "tags": "n m nom" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "T", "ar": "غَدًا إِنْ شَاءَ اللَّهُ.", "fr": "Demain, si Allah le veut.", "glosses": [
+          { "w": 0, "fr": "demain", "tags": "adv acc" },
+          { "w": 1, "fr": "si", "tags": "part" },
+          { "w": 2, "fr": "il a voulu", "tags": "v passe 3 m sg", "note": "{ar|إِنْ شَاءَ اللَّهُ} « si Allah le veut »" },
+          { "w": 3, "fr": "Allah", "tags": "npr nom" }
+        ] },
+        { "speaker": "Z", "ar": "أَيُّ دَرْسٍ مَوْضُوعُ الِاخْتِبَارِ؟ وَكَمْ سُؤَالًا فِيهِ؟", "fr": "Quelle leçon est le sujet de l'examen ? Et combien de questions y a-t-il dedans ?", "glosses": [
+          { "w": 0, "fr": "quelle", "tags": "interr nom", "note": "{ar|أَيُّ} « quelle », annexé à {ar|دَرْسٍ}" },
+          { "w": 1, "fr": "leçon", "tags": "n m gen" },
+          { "w": 2, "fr": "le sujet de", "tags": "n m nom" },
+          { "w": 3, "fr": "l'examen", "tags": "n m gen" },
+          { "w": 4, "fr": "et combien", "tags": "interr" },
+          { "w": 5, "fr": "de questions", "tags": "n m acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 6, "fr": "il y a dedans", "tags": "prep" }
+        ] },
+        { "speaker": "T", "ar": "فِيهِ عَشَرَةُ أَسْئِلَةٍ وَمَوْضُوعُهُ النَّحْوُ.", "fr": "Il y a dix questions et son sujet est la grammaire.", "glosses": [
+          { "w": 0, "fr": "il y a dedans", "tags": "prep" },
+          { "w": 1, "fr": "dix", "tags": "n nom", "note": "avec {ar|ة} : le singulier compté ({ar|سُؤَالٌ}) est masculin" },
+          { "w": 2, "fr": "questions", "tags": "n m pl gen", "note": "pluriel de {ar|سُؤَالٌ}" },
+          { "w": 3, "fr": "et son sujet", "tags": "n m nom" },
+          { "w": 4, "fr": "la grammaire", "tags": "n m nom" }
+        ] },
+        { "speaker": "Z", "ar": "مَا رَأْيُكُمْ فِي مُرَاجَعَةٍ الْيَوْمَ يَا أُسْتَاذُ؟", "fr": "Que pensez-vous d'une révision aujourd'hui, professeur ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "votre avis", "tags": "n m nom", "note": "{ar|رَأْيٌ} + {ar|كُمْ} « votre »" },
+          { "w": 2, "fr": "sur, de", "tags": "prep", "note": "{ar|رَأْيٌ فِي} « l'avis sur »" },
+          { "w": 3, "fr": "une révision", "tags": "n f gen" },
+          { "w": 4, "fr": "aujourd'hui", "tags": "adv acc" },
+          { "w": 5, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 6, "fr": "professeur", "tags": "n m inv", "note": "appelé après {ar|يَا} : une personne précise, sans article et non annexée, prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "T", "ar": "حَسَنًا، اِفْتَحُوا دَفَاتِرَكُمْ.", "fr": "D'accord, ouvrez vos cahiers.", "glosses": [
+          { "w": 0, "fr": "d'accord", "tags": "expr" },
+          { "w": 1, "fr": "ouvrez", "tags": "v imp 2 m pl" },
+          { "w": 2, "fr": "vos cahiers", "tags": "n m pl acc", "note": "pluriel de {ar|دَفْتَرٌ}, avec {ar|كُمْ} « vos »" }
+        ] }
       ]
     },
     {

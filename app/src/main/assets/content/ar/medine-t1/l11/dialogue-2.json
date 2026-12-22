@@ -8,39 +8,65 @@
       "id": "medine-t1.l11.dialogue-2#1",
       "type": "dialogue",
       "title": "Ma famille",
+      "translation": false,
       "intro": "Le narrateur parle de la chambre de son frère et de sa sœur, puis de ses parents (texte du livre).",
       "speakers": { "N": { "name": "Récit", "voice": "f1" } },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "هٰذِهِ غُرْفَةُ أَخِي. وَتِلْكَ غُرْفَةُ أُخْتِي.",
-          "fr": "Voici la chambre de mon frère. Et celle-là est la chambre de ma sœur."
-        },
-        {
-          "speaker": "N",
-          "ar": "غُرْفَةُ أَخِي كَبِيرَةٌ وَغُرْفَةُ أُخْتِي صَغِيرَةٌ.",
-          "fr": "La chambre de mon frère est grande, et la chambre de ma sœur est petite."
-        },
-        {
-          "speaker": "N",
-          "ar": "غُرْفَةُ أَخِي أَمَامَ غُرْفَتِي وَغُرْفَةُ أُخْتِي أَمَامَ الْمَطْبَخِ.",
-          "fr": "La chambre de mon frère est devant ma chambre, et la chambre de ma sœur est devant la cuisine."
-        },
-        {
-          "speaker": "N",
-          "ar": "لِي أَخٌ وَاحِدٌ اسْمُهُ أُسَامَةُ، وَلِي أُخْتٌ وَاحِدَةٌ اسْمُهَا سُعَادُ.",
-          "fr": "J'ai un seul frère : son nom est Usāma. Et j'ai une seule sœur : son nom est Suʿād."
-        },
-        {
-          "speaker": "N",
-          "ar": "أَبِي وَأُمِّي فِي تِلْكَ الْغُرْفَةِ الْكَبِيرَةِ.",
-          "fr": "Mon père et ma mère sont dans cette grande chambre-là."
-        },
-        {
-          "speaker": "N",
-          "ar": "أَنَا أُحِبُّ أَبِي وَأُمِّي. وَأُحِبُّ أَخِي وَأُخْتِي.",
-          "fr": "J'aime mon père et ma mère. Et j'aime mon frère et ma sœur."
-        }
+        { "speaker": "N", "ar": "هٰذِهِ غُرْفَةُ أَخِي. وَتِلْكَ غُرْفَةُ أُخْتِي.", "fr": "Voici la chambre de mon frère. Et celle-là est la chambre de ma sœur.", "glosses": [
+          { "w": 0, "fr": "ceci, c'est", "tags": "dem f sg", "note": "pour ce qui est proche, au féminin" },
+          { "w": 1, "fr": "la chambre de", "tags": "n f nom" },
+          { "w": 2, "fr": "mon frère", "tags": "n m gen", "note": "{ar|أَخٌ} + {ar|ي} « mon »" },
+          { "w": 3, "fr": "et celle-là", "tags": "dem f sg" },
+          { "w": 4, "fr": "la chambre de", "tags": "n f nom" },
+          { "w": 5, "fr": "ma sœur", "tags": "n f gen", "note": "{ar|أُخْتٌ} + {ar|ي} « ma »" }
+        ] },
+        { "speaker": "N", "ar": "غُرْفَةُ أَخِي كَبِيرَةٌ وَغُرْفَةُ أُخْتِي صَغِيرَةٌ.", "fr": "La chambre de mon frère est grande, et la chambre de ma sœur est petite.", "glosses": [
+          { "w": 0, "fr": "la chambre de", "tags": "n f nom" },
+          { "w": 1, "fr": "mon frère", "tags": "n m gen" },
+          { "w": 2, "fr": "grande", "tags": "adj f nom" },
+          { "w": 3, "fr": "et la chambre de", "tags": "n f nom" },
+          { "w": 4, "fr": "ma sœur", "tags": "n f gen" },
+          { "w": 5, "fr": "petite", "tags": "adj f nom" }
+        ] },
+        { "speaker": "N", "ar": "غُرْفَةُ أَخِي أَمَامَ غُرْفَتِي وَغُرْفَةُ أُخْتِي أَمَامَ الْمَطْبَخِ.", "fr": "La chambre de mon frère est devant ma chambre, et la chambre de ma sœur est devant la cuisine.", "glosses": [
+          { "w": 0, "fr": "la chambre de", "tags": "n f nom", "note": "annexé au nom qui suit" },
+          { "w": 1, "fr": "mon frère", "tags": "n m gen", "note": "{ar|أَخٌ} + {ar|ي} « mon »" },
+          { "w": 2, "fr": "devant", "tags": "adv acc" },
+          { "w": 3, "fr": "ma chambre", "tags": "n f gen" },
+          { "w": 4, "fr": "et la chambre de", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|غُرْفَةُ}" },
+          { "w": 5, "fr": "ma sœur", "tags": "n f gen", "note": "{ar|أُخْتٌ} + {ar|ي} « ma »" },
+          { "w": 6, "fr": "devant", "tags": "adv acc" },
+          { "w": 7, "fr": "la cuisine", "tags": "n m gen" }
+        ] },
+        { "speaker": "N", "ar": "لِي أَخٌ وَاحِدٌ اسْمُهُ أُسَامَةُ، وَلِي أُخْتٌ وَاحِدَةٌ اسْمُهَا سُعَادُ.", "fr": "J'ai un seul frère : son nom est Usāma. Et j'ai une seule sœur : son nom est Suʿād.", "glosses": [
+          { "w": 0, "fr": "j'ai", "tags": "prep", "note": "{ar|لِ} « à » + {ar|ي} « moi »" },
+          { "w": 1, "fr": "un frère", "tags": "n m nom" },
+          { "w": 2, "fr": "un seul", "tags": "adj m nom" },
+          { "w": 3, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هُ} « son » (à lui)" },
+          { "w": 4, "fr": "Usāma", "tags": "npr nom", "note": "nom propre terminé par {ar|ة} : pas de tanwin" },
+          { "w": 5, "fr": "et j'ai", "tags": "prep" },
+          { "w": 6, "fr": "une sœur", "tags": "n f nom" },
+          { "w": 7, "fr": "une seule", "tags": "adj f nom" },
+          { "w": 8, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هَا} « son » (à elle)" },
+          { "w": 9, "fr": "Suʿād", "tags": "npr nom", "note": "nom propre féminin de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "N", "ar": "أَبِي وَأُمِّي فِي تِلْكَ الْغُرْفَةِ الْكَبِيرَةِ.", "fr": "Mon père et ma mère sont dans cette grande chambre-là.", "glosses": [
+          { "w": 0, "fr": "mon père", "tags": "n m nom", "note": "{ar|أَبٌ} + {ar|ي} « mon »" },
+          { "w": 1, "fr": "et ma mère", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|أُمٌّ} + {ar|ي} « ma »" },
+          { "w": 2, "fr": "dans", "tags": "prep" },
+          { "w": 3, "fr": "cette…-là", "tags": "dem f sg", "note": "devant un nom avec l'article : « cette chambre-là »" },
+          { "w": 4, "fr": "la chambre", "tags": "n f gen" },
+          { "w": 5, "fr": "grande", "tags": "adj f gen" }
+        ] },
+        { "speaker": "N", "ar": "أَنَا أُحِبُّ أَبِي وَأُمِّي. وَأُحِبُّ أَخِي وَأُخْتِي.", "fr": "J'aime mon père et ma mère. Et j'aime mon frère et ma sœur.", "glosses": [
+          { "w": 0, "fr": "je, moi", "tags": "pron 1 sg" },
+          { "w": 1, "fr": "j'aime", "tags": "v present 1 sg", "note": "{ar|أُحِبُّ} « j'aime »" },
+          { "w": 2, "fr": "mon père", "tags": "n m acc", "note": "{ar|أَبٌ} + {ar|ي} « mon »" },
+          { "w": 3, "fr": "et ma mère", "tags": "n f acc", "note": "{ar|وَ} « et » + {ar|أُمٌّ} + {ar|ي} « ma »" },
+          { "w": 4, "fr": "et j'aime", "tags": "v present 1 sg" },
+          { "w": 5, "fr": "mon frère", "tags": "n m acc" },
+          { "w": 6, "fr": "et ma sœur", "tags": "n f acc" }
+        ] }
       ]
     },
     {

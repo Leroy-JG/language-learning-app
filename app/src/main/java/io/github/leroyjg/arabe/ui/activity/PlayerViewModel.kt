@@ -1,5 +1,6 @@
 package io.github.leroyjg.arabe.ui.activity
 
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -81,6 +82,8 @@ sealed interface SessionKind {
     data object VocabularyReview : SessionKind
     /** Révision de grammaire : un point choisi, ou le bloc du jour (plusieurs points à la suite). */
     data class GrammarReview(val topics: List<Activity>) : SessionKind
+    /** Entraînement de conjugaison : la conjugaison du jour, la suite, ou un verbe (docs/conjugaison.md). */
+    data object ConjugationReview : SessionKind
 }
 
 /** Bilan affiché à la fin d'une activité ou d'une révision. */
@@ -133,13 +136,18 @@ class PlayerViewModel(
     val kind: SessionKind,
     /**
      * Appelé à chaque exercice dès sa première réponse terminée (raté ou non, juste avec une remarque ou non) :
-     * une révision enregistre ainsi chaque mot tout de suite, et l'on peut la quitter sans rien perdre.
+     * une révision enregistre ainsi chaque mot tout de suite, et l'on peut la quitter sans rien perdre. [wrongParts] : ce
+     * qui est faux dans un exercice à plusieurs réponses (éléments mal associés, numéros des cases d'un tableau).
      */
-    private val onAnswered: ((screen: Screen, missed: Boolean, remark: Boolean) -> Unit)? = null,
+    private val onAnswered: ((screen: Screen, missed: Boolean, remark: Boolean, wrongParts: Set<String>) -> Unit)? = null,
+    /** Éléments fabriqués pour la séance (formes conjuguées), en plus de ceux du cours. */
+    extraItems: Map<String, Item> = emptyMap(),
+    /** Durée de jeu après laquelle la séance s'arrête, une fois l'exercice en cours terminé ; null : pas de limite. */
+    private val limitMillis: Long? = null,
     /** Appelé une fois à chaque fin de séance (enregistrement de la progression). */
     private val onFinished: (ActivityResult) -> Unit,
 ) : ViewModel() {
-    private val factory = ExerciseFactory(course, index)
+    private val factory = ExerciseFactory(course, index, extra = extraItems)
 
     /** Quiz noté ou examen : une seule tentative par question. */
     private val graded = (kind as? SessionKind.Lesson)?.activity?.file?.type?.isGraded == true
@@ -148,6 +156,9 @@ class PlayerViewModel(
     private val itemResults = mutableMapOf<String, Boolean>()
     private val remarkScreens = mutableSetOf<String>()
     private var bestCombo = 0
+    private val wrongMatches = mutableSetOf<String>()
+    private var spentMillis = 0L
+    private var shownAt = 0L
 
     /** Change à chaque nouvel écran : sert de clé pour réinitialiser l'affichage. */
     var turn by mutableIntStateOf(0)
@@ -235,6 +246,7 @@ class PlayerViewModel(
         matchRight = null
         matchDone.clear()
         matchMistakes = 0
+        wrongMatches.clear()
         matchWrong = null
         sortDone.clear()
         sortMistakes = 0
@@ -255,6 +267,7 @@ class PlayerViewModel(
         analysisPick = null
         analysisWrong.clear()
         turn++
+        shownAt = SystemClock.elapsedRealtime()
         if (current == null) finish()
     }
 
@@ -361,14 +374,22 @@ class PlayerViewModel(
                 answerAr = p.fullSentence, answerFr = p.screen.fr, sound = Sound.OfText(p.fullSentence),
                 explain = p.screen.explain,
             )
-            is PreparedSpot -> Feedback(
-                verdict = verdict(p.check(spotSelected.toList())),
-                answerAr = p.sentence, answerFr = p.screen.fr, sound = Sound.OfText(p.sentence),
-                explain = p.screen.explain,
-            )
+            // Un tableau de formes n'est pas une phrase : seule l'explication dit la forme juste.
+            is PreparedSpot -> if (p.screen.labels != null) {
+                Feedback(verdict = verdict(p.check(spotSelected.toList())), explain = p.screen.explain)
+            } else {
+                Feedback(
+                    verdict = verdict(p.check(spotSelected.toList())),
+                    answerAr = p.sentence, answerFr = p.screen.fr, sound = Sound.OfText(p.sentence),
+                    explain = p.screen.explain,
+                )
+            }
             is PreparedBuild -> Feedback(
                 verdict = verdict(p.check(buildPicked.toList())),
-                answerAr = p.target.ar, answerFr = p.target.fr, sound = Sound.OfItem(p.target),
+                answerAr = p.target.ar,
+                // Une forme conjuguée : la personne est déjà dans l'explication.
+                answerFr = p.target.fr.takeIf { p.screen.parts == null },
+                sound = Sound.OfItem(p.target),
                 explain = p.screen.explain,
             ).also { recordItem(p.target.id, it.verdict != AnswerMatcher.Verdict.WRONG) }
             is PreparedMatch, is PreparedSort, is PreparedMemory, is PreparedAnalysis, null -> return
@@ -407,6 +428,7 @@ class PlayerViewModel(
         } else {
             matchMistakes++
             matchWrong = l to r
+            wrongMatches += p.left[l].id
             recordItem(p.left[l].id, false)
         }
         matchLeft = null
@@ -488,6 +510,8 @@ class PlayerViewModel(
     /** Repérer : sélectionne ou désélectionne un mot. */
     fun toggleSpot(word: Int) {
         if (feedback != null) return
+        // Dans un tableau de formes, une seule est fausse : toucher une ligne remplace la précédente.
+        if ((prepared as? PreparedSpot)?.screen?.labels != null && word !in spotSelected) spotSelected.clear()
         if (word in spotSelected) spotSelected.remove(word) else spotSelected.add(word)
     }
 
@@ -526,10 +550,20 @@ class PlayerViewModel(
         val current = screen
         if (current != null && prepared != null && !isRetry) {
             val missed = outcome == Outcome.WRONG || outcome == Outcome.COMPLETED_WITH_MISTAKES
-            onAnswered?.invoke(current, missed, current.id in remarkScreens)
+            onAnswered?.invoke(current, missed, current.id in remarkScreens, wrongParts())
         }
         session.advance(outcome)
+        // Au plus une minute comptée par écran : un téléphone posé ne mange pas le temps de la séance.
+        spentMillis += (SystemClock.elapsedRealtime() - shownAt).coerceIn(0, MAX_SCREEN_MILLIS)
+        if (limitMillis != null && spentMillis >= limitMillis) session.stop()
         showCurrent()
+    }
+
+    /** Ce qui est faux dans l'exercice à plusieurs réponses en cours. */
+    private fun wrongParts(): Set<String> = when (prepared) {
+        is PreparedMatch -> wrongMatches.toSet()
+        is PreparedTable -> tableResults.orEmpty().withIndex().filter { it.value.verdict == AnswerMatcher.Verdict.WRONG }.mapTo(mutableSetOf()) { "${it.index}" }
+        else -> emptySet()
     }
 
     fun restart() {
@@ -538,6 +572,7 @@ class PlayerViewModel(
         remarkScreens.clear()
         combo = 0
         bestCombo = 0
+        spentMillis = 0
         result = null
         showCurrent()
     }
@@ -558,7 +593,7 @@ class PlayerViewModel(
                     else -> null
                 }
             }
-            is SessionKind.GrammarReview -> emptyList()
+            is SessionKind.GrammarReview, SessionKind.ConjugationReview -> emptyList()
         }
         val r = ActivityResult(
             kind = kind,
@@ -574,9 +609,13 @@ class PlayerViewModel(
             bestCombo = bestCombo,
             earnedPoints = earnedPoints,
             totalPoints = totalPoints,
-            correctScreens = screens.filter { it is Exercise && it.id !in s.missedScreens },
+            correctScreens = screens.filter { it is Exercise && it.id in s.seenScreens && it.id !in s.missedScreens },
         )
         result = r
         onFinished(r)
+    }
+
+    private companion object {
+        const val MAX_SCREEN_MILLIS = 60_000L
     }
 }

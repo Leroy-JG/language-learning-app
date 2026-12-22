@@ -8,30 +8,54 @@
       "id": "medine-t1.l11.dialogue-1#1",
       "type": "dialogue",
       "title": "Ma maison",
+      "translation": false,
       "intro": "Le narrateur présente sa maison et sa chambre (texte du livre).",
       "speakers": { "N": { "name": "Récit", "voice": "f1" } },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "هٰذَا بَيْتِي. بَيْتِي أَمَامَ الْمَسْجِدِ. بَيْتِي جَمِيلٌ. فِيهِ حَدِيقَةٌ صَغِيرَةٌ.",
-          "fr": "Voici ma maison. Ma maison est devant la mosquée. Ma maison est belle. Il y a dedans un petit jardin."
-        },
-        {
-          "speaker": "N",
-          "ar": "هٰذِهِ غُرْفَتِي. فِيهَا نَافِذَةٌ كَبِيرَةٌ وَمِرْوَحَةٌ جَمِيلَةٌ.",
-          "fr": "Voici ma chambre. Il y a dedans une grande fenêtre et un joli ventilateur."
-        },
-        {
-          "speaker": "N",
-          "ar": "هٰذَا سَرِيرِي وَهٰذَا كُرْسِيِّي وَهٰذَا مَكْتَبِي.",
-          "fr": "Voici mon lit, voici ma chaise et voici mon bureau."
-        },
-        {
-          "speaker": "N",
-          "ar": "سَاعَتِي وَقَلَمِي وَكِتَابِي عَلَى الْمَكْتَبِ. وَحَقِيبَتِي تَحْتَ الْمَكْتَبِ.",
-          "fr": "Ma montre, mon stylo et mon livre sont sur le bureau. Et mon sac est sous le bureau."
-        },
-        { "speaker": "N", "ar": "نَافِذَةُ غُرْفَتِي مَفْتُوحَةٌ.", "fr": "La fenêtre de ma chambre est ouverte." }
+        { "speaker": "N", "ar": "هٰذَا بَيْتِي. بَيْتِي أَمَامَ الْمَسْجِدِ. بَيْتِي جَمِيلٌ. فِيهِ حَدِيقَةٌ صَغِيرَةٌ.", "fr": "Voici ma maison. Ma maison est devant la mosquée. Ma maison est belle. Il y a dedans un petit jardin.", "glosses": [
+          { "w": 0, "fr": "voici", "tags": "dem m sg" },
+          { "w": 1, "fr": "ma maison", "tags": "n m nom", "note": "{ar|بَيْتٌ} + {ar|ي} « ma »" },
+          { "w": 2, "fr": "ma maison", "tags": "n m nom" },
+          { "w": 3, "fr": "devant", "tags": "adv acc", "note": "le nom qui suit est au génitif" },
+          { "w": 4, "fr": "la mosquée", "tags": "n m gen" },
+          { "w": 5, "fr": "ma maison", "tags": "n m nom" },
+          { "w": 6, "fr": "belle", "tags": "adj m nom", "note": "au masculin, comme {ar|بَيْتٌ}" },
+          { "w": 7, "fr": "dedans (il y a)", "tags": "prep", "note": "{ar|فِي} « dans » + {ar|هِ} « lui » (la maison)" },
+          { "w": 8, "fr": "un jardin", "tags": "n f nom" },
+          { "w": 9, "fr": "petit", "tags": "adj f nom", "note": "au féminin, comme {ar|حَدِيقَةٌ}" }
+        ] },
+        { "speaker": "N", "ar": "هٰذِهِ غُرْفَتِي. فِيهَا نَافِذَةٌ كَبِيرَةٌ وَمِرْوَحَةٌ جَمِيلَةٌ.", "fr": "Voici ma chambre. Il y a dedans une grande fenêtre et un joli ventilateur.", "glosses": [
+          { "w": 0, "fr": "voici", "tags": "dem f sg" },
+          { "w": 1, "fr": "ma chambre", "tags": "n f nom", "note": "{ar|غُرْفَةٌ} + {ar|ي} « ma » : le {ar|ة} s'écrit {ar|ت}" },
+          { "w": 2, "fr": "dedans (il y a)", "tags": "prep", "note": "{ar|فِي} + {ar|هَا} « elle » (la chambre)" },
+          { "w": 3, "fr": "une fenêtre", "tags": "n f nom" },
+          { "w": 4, "fr": "grande", "tags": "adj f nom" },
+          { "w": 5, "fr": "et un ventilateur", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|مِرْوَحَةٌ}" },
+          { "w": 6, "fr": "beau, joli", "tags": "adj f nom", "note": "au féminin, comme {ar|مِرْوَحَةٌ}" }
+        ] },
+        { "speaker": "N", "ar": "هٰذَا سَرِيرِي وَهٰذَا كُرْسِيِّي وَهٰذَا مَكْتَبِي.", "fr": "Voici mon lit, voici ma chaise et voici mon bureau.", "glosses": [
+          { "w": 0, "fr": "voici", "tags": "dem m sg", "note": "pour ce qui est proche" },
+          { "w": 1, "fr": "mon lit", "tags": "n m nom", "note": "{ar|سَرِيرٌ} + {ar|ي} « mon »" },
+          { "w": 2, "fr": "et voici", "tags": "dem m sg" },
+          { "w": 3, "fr": "ma chaise", "tags": "n m nom", "note": "{ar|كُرْسِيٌّ} + {ar|ي} « ma » : les deux {ar|ي} se suivent" },
+          { "w": 4, "fr": "et voici", "tags": "dem m sg" },
+          { "w": 5, "fr": "mon bureau", "tags": "n m nom" }
+        ] },
+        { "speaker": "N", "ar": "سَاعَتِي وَقَلَمِي وَكِتَابِي عَلَى الْمَكْتَبِ. وَحَقِيبَتِي تَحْتَ الْمَكْتَبِ.", "fr": "Ma montre, mon stylo et mon livre sont sur le bureau. Et mon sac est sous le bureau.", "glosses": [
+          { "w": 0, "fr": "ma montre", "tags": "n f nom" },
+          { "w": 1, "fr": "et mon stylo", "tags": "n m nom" },
+          { "w": 2, "fr": "et mon livre", "tags": "n m nom" },
+          { "w": 3, "fr": "sur", "tags": "prep" },
+          { "w": 4, "fr": "le bureau", "tags": "n m gen" },
+          { "w": 5, "fr": "et mon sac", "tags": "n f nom" },
+          { "w": 6, "fr": "sous", "tags": "adv acc" },
+          { "w": 7, "fr": "le bureau", "tags": "n m gen" }
+        ] },
+        { "speaker": "N", "ar": "نَافِذَةُ غُرْفَتِي مَفْتُوحَةٌ.", "fr": "La fenêtre de ma chambre est ouverte.", "glosses": [
+          { "w": 0, "fr": "la fenêtre de", "tags": "n f nom", "note": "annexé à {ar|غُرْفَتِي}" },
+          { "w": 1, "fr": "ma chambre", "tags": "n f gen", "note": "le cas ne se voit pas devant {ar|ي} « ma »" },
+          { "w": 2, "fr": "ouverte", "tags": "adj f nom" }
+        ] }
       ]
     },
     {

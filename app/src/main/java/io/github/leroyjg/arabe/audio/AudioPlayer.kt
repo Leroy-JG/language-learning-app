@@ -17,6 +17,7 @@ import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.data.SettingsRepository
 import java.util.Locale
 import java.util.UUID
+import kotlin.concurrent.thread
 
 /** Un son à jouer : celui d'un élément, ou d'un texte arabe avec une voix. */
 sealed interface Sound {
@@ -35,12 +36,22 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     private val speech = PhoneSpeech(app)
     private var media: MediaPlayer? = null
 
+    init {
+        // Des dizaines de milliers de fichiers : la liste se lit en arrière-plan, pas au premier son.
+        thread(isDaemon = true, name = "liste-audio") { bundled.size }
+    }
+
     /** Son en cours (numéro croissant) et ce qu'il faut faire s'il est interrompu avant sa fin. */
     private var token = 0
     private var onStopped: (() -> Unit)? = null
 
     /** État de la voix du téléphone (utile seulement quand un MP3 manque). */
     val speechStatus: PhoneSpeech.Status get() = speech.status
+
+    /** Ce texte est-il enregistré dans l'app (voix par défaut) ? À appeler en arrière-plan. */
+    fun isRecorded(course: Course, text: String): Boolean =
+        Audio.variants(Audio.path(course, AudioNeed(ArabicScript.nfc(text), course.file.defaultVoice)))
+            .any { it.removePrefix("${Audio.DIR}/") in bundled }
 
     /** Suite de sons en cours (numéro croissant) : un autre son ou [stop] l'interrompt. */
     private var sequence = 0

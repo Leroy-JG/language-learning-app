@@ -56,6 +56,7 @@ data class AppColors(
     val remarkContainer: Color,
     val vocabulary: Color,
     val grammar: Color,
+    val practice: Color,
     val dialogue: Color,
     val review: Color,
     val quiz: Color,
@@ -71,6 +72,7 @@ data class AppColors(
     fun forType(type: ActivityType): Color = when (type) {
         ActivityType.VOCABULARY -> vocabulary
         ActivityType.GRAMMAR -> grammar
+        ActivityType.PRACTICE -> practice
         ActivityType.DIALOGUE -> dialogue
         ActivityType.REVIEW -> review
         ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> quiz
@@ -90,7 +92,7 @@ private val LightAppColors = AppColors(
     correct = Color(0xFF12864E), correctContainer = Color(0xFFD6F2E2),
     wrong = Color(0xFFC0392B), wrongContainer = Color(0xFFFBE3E0),
     remark = Color(0xFFB26A00), remarkContainer = Color(0xFFFCEFD6),
-    vocabulary = Color(0xFF0E8C7A), grammar = Color(0xFF6A4C93), dialogue = Color(0xFFC25A2E),
+    vocabulary = Color(0xFF0E8C7A), grammar = Color(0xFF6A4C93), practice = Color(0xFF3D5AB8), dialogue = Color(0xFFC25A2E),
     review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16), listening = Color(0xFFB03A6B),
     weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
     wordNoun = Color(0xFF2563C9), wordVerb = Color(0xFFC2510F), wordParticle = Color(0xFF7B4FB0),
@@ -100,7 +102,7 @@ private val DarkAppColors = AppColors(
     correct = Color(0xFF4FD08A), correctContainer = Color(0xFF173A27),
     wrong = Color(0xFFF08A80), wrongContainer = Color(0xFF3E1A17),
     remark = Color(0xFFF2B54A), remarkContainer = Color(0xFF3D2C0E),
-    vocabulary = Color(0xFF3FC7B2), grammar = Color(0xFFB49BDB), dialogue = Color(0xFFEE9466),
+    vocabulary = Color(0xFF3FC7B2), grammar = Color(0xFFB49BDB), practice = Color(0xFF93A8F2), dialogue = Color(0xFFEE9466),
     review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C), listening = Color(0xFFF08CB6),
     weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
     wordNoun = Color(0xFF8DB6F5), wordVerb = Color(0xFFF5A06B), wordParticle = Color(0xFFC3A4EC),

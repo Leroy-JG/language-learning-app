@@ -38,6 +38,7 @@
     <string name="content_error_title">Le contenu des cours n\'a pas pu être chargé</string>
     <string name="activity_type_vocabulary">Vocabulaire</string>
     <string name="activity_type_grammar">Grammaire</string>
+    <string name="activity_type_practice">Exercices</string>
     <string name="activity_type_dialogue">Dialogue</string>
     <string name="activity_type_review">Révision</string>
     <string name="activity_type_quiz">Quiz</string>
@@ -51,7 +52,87 @@
     <string name="review_grammar">Grammaire</string>
     <string name="review_search">Rechercher un mot</string>
     <string name="review_search_hint">Un mot en français ou en arabe</string>
+    <string name="review_search_grammar">Rechercher une règle</string>
+    <string name="review_search_grammar_hint">Une règle, en français ou en arabe</string>
+    <string name="review_search_none">Aucun résultat.</string>
     <string name="review_up_to_date">Tout est à jour\u00A0!</string>
+    <!-- Conjugaison (docs/conjugaison.md) -->
+    <string name="review_conjugation">Conjugaison</string>
+    <string name="conjugation_search">Rechercher un verbe</string>
+    <string name="conjugation_search_hint">Un verbe ou une de ses formes</string>
+    <plurals name="conjugation_verb_count">
+        <item quantity="one">%1$d verbe</item>
+        <item quantity="other">%1$d verbes</item>
+    </plurals>
+    <string name="conjugation_list_hint">Les verbes que tu as appris. Touche un verbe pour voir son tableau.</string>
+    <string name="conjugation_empty">Apprends tes premiers verbes dans les leçons\u00A0: leurs tableaux de conjugaison apparaîtront ici.</string>
+    <string name="conjugation_open">Voir la conjugaison</string>
+    <string name="conjugation_past">Passé</string>
+    <string name="conjugation_present">Présent</string>
+    <string name="conjugation_imperative">Impératif</string>
+    <string name="conjugation_locked">pas encore vu</string>
+    <string name="conjugation_also">aussi</string>
+    <string name="conjugation_no_imperative">Ce verbe ne s\'emploie pas à l\'impératif.</string>
+    <string name="conjugation_table_hint">En couleur\u00A0: ce qui marque la personne. Touche une forme pour l\'entendre.</string>
+    <string name="conjugation_locked_note">Les formes grisées s\'ouvrent avec la leçon «\u00A0%1$s\u00A0» (%2$s).</string>
+    <string name="conjugation_locked_tense">Ce temps s\'ouvre avec la leçon «\u00A0%1$s\u00A0» (%2$s).</string>
+    <!-- Entraînement de conjugaison : la conjugaison du jour (5 minutes au plus), la suite, un verbe. -->
+    <plurals name="conjugation_daily">
+        <item quantity="one">Conjugaison du jour\u00A0: %1$d forme</item>
+        <item quantity="other">Conjugaison du jour\u00A0: %1$d formes</item>
+    </plurals>
+    <string name="conjugation_daily_done">Conjugaison du jour terminée\u00A0✓</string>
+    <string name="conjugation_daily_idle">Quelques formes par jour suffisent pour ne plus hésiter.</string>
+    <plurals name="conjugation_daily_more">
+        <item quantity="one">Réviser l\'autre forme du jour ›</item>
+        <item quantity="other">Réviser les %1$d autres formes du jour ›</item>
+    </plurals>
+    <string name="conjugation_more">S\'entraîner encore 5\u00A0minutes ›</string>
+    <string name="conjugation_start">Réviser la conjugaison</string>
+    <string name="conjugation_train">S\'entraîner sur ce verbe</string>
+    <string name="conjugation_train_how_long">Combien de temps\u00A0?</string>
+    <string name="conjugation_train_minutes">%1$d\u00A0min</string>
+    <string name="end_conjugation_missed">À retenir</string>
+    <string name="conjugation_cell">%1$s, «\u00A0%2$s\u00A0»</string>
+    <string name="conjugation_person_quoted">«\u00A0%1$s\u00A0»</string>
+    <string name="conjugation_whose">{ar|%1$s}\u00A0: %2$s, %3$s.</string>
+    <string name="conjugation_form_statement">{ar|%1$s} va avec «\u00A0%2$s\u00A0».</string>
+    <string name="conjugation_present_statement">Le présent de {ar|%1$s} est {ar|%2$s}.</string>
+    <string name="conjugation_right_form">Avec «\u00A0%1$s\u00A0», on dit {ar|%2$s}.</string>
+    <string name="conjugation_also_sentence">On dit aussi %1$s.</string>
+    <string name="conjugation_ask_who">Avec quelle personne va cette forme\u00A0?</string>
+    <string name="conjugation_ask_listen">Écoute. Avec quelle personne va cette forme\u00A0?</string>
+    <string name="conjugation_ask_true_false">Vrai ou faux\u00A0?</string>
+    <string name="conjugation_ask_sort">Range chaque forme dans son temps.</string>
+    <string name="conjugation_ask_conjugate">Choisis la forme demandée.</string>
+    <string name="conjugation_ask_match">Associe chaque forme à sa personne.</string>
+    <string name="conjugation_ask_present">Quel est le présent de ce verbe\u00A0?</string>
+    <string name="conjugation_ask_build">Assemble la forme demandée.</string>
+    <string name="conjugation_ask_typing">Écris la forme demandée.</string>
+    <string name="conjugation_ask_typing_present">Écris le présent de ce verbe, avec ses voyelles.</string>
+    <string name="conjugation_ask_table">Complète le tableau.</string>
+    <string name="conjugation_ask_spot">Une forme de ce tableau est fausse. Touche-la.</string>
+    <string name="conjugation_ask_memory">Retrouve les paires\u00A0: une forme et sa personne.</string>
+    <string name="person_ana">je</string>
+    <string name="person_nahnu">nous</string>
+    <string name="person_anta">tu (un homme)</string>
+    <string name="person_anti">tu (une femme)</string>
+    <string name="person_antuma">vous (deux)</string>
+    <string name="person_antum">vous (des hommes)</string>
+    <string name="person_antunna">vous (des femmes)</string>
+    <string name="person_huwa">il</string>
+    <string name="person_hiya">elle</string>
+    <string name="person_huma">ils (deux)</string>
+    <string name="person_huma_f">elles (deux)</string>
+    <string name="person_hum">ils</string>
+    <string name="person_hunna">elles</string>
+    <string name="family_salim">Verbe sain</string>
+    <string name="family_mahmuz">Verbe à hamza</string>
+    <string name="family_mudaaf">Verbe doublé</string>
+    <string name="family_mithal">Lettre défectueuse au début</string>
+    <string name="family_ajwaf">Verbe creux</string>
+    <string name="family_naqis">Verbe à finale défectueuse</string>
+    <string name="family_lafif">Verbe à deux lettres défectueuses</string>
     <!-- Badges -->
     <string name="badges_title">Mes badges</string>
     <plurals name="badges_count">
@@ -494,7 +575,9 @@
 
     <string name="no_arabic_voice">Aucune voix arabe sur ce téléphone\u00A0: les mots enregistrés se font entendre quand même, mais pour entendre aussi les autres phrases, installe une voix arabe dans les réglages Android (synthèse vocale).</string>
     <!-- Régularité : série de jours, objectif du jour, calendrier -->
-    <string name="stats_chip_description">Tes séries de jours : leçons et révisions</string>
+    <string name="stats_chip_lessons">Ta série de jours de leçons</string>
+    <string name="stats_chip_reviews">Ta série de jours de révisions</string>
+    <string name="next_lesson_button">Leçon suivante</string>
     <string name="stats_title">Ma régularité</string>
     <string name="stats_lessons">Série des leçons</string>
     <string name="stats_reviews">Série des révisions</string>
