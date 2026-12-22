@@ -37,6 +37,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   `TipTable.kt`, Ranger, Associer, Mémoire, galeries : `FitText.kt`) ; la case d'écriture n'est plus cachée par le clavier ;
   l'arabe aligné à droite ; police Baloo 2 sans encoches ; le son s'arrête quand on quitte l'app et l'écran reste allumé
   pendant une écoute ; les rappels sonnent dans les dix minutes.
+- **Nouveau design (22 décembre) :** demandes de l'utilisateur et règles dans `docs/design.md`. Plus de pastilles ni de titres en
+  majuscules colorées, encadrés au titre surligné, icônes dessinées à la place des emojis, coupe au lām, textes des
+  réglages et de l'accueil raccourcis, médaillon de chaque leçon = le mot arabe qu'elle enseigne (`LessonArt.kt`), lieux
+  variés dans les dialogues.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

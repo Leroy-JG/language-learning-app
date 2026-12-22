@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -347,7 +348,7 @@ fun BuildContent(p: PreparedBuild, vm: PlayerViewModel, playback: Playback) {
                 enabled = !checked && vm.buildPicked.isNotEmpty(),
                 modifier = Modifier.semantics { contentDescription = eraseLabel },
             ) {
-                Text("⌫", fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(BackspaceIcon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             ArabicText(written, size = 40.sp, modifier = Modifier.weight(1f).semantics { contentDescription = written })
             Spacer(Modifier.width(48.dp))

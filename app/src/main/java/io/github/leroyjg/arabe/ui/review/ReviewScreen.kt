@@ -92,7 +92,6 @@ import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.ui.home.StatsDialog
-import io.github.leroyjg.arabe.ui.home.StreakChip
 import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.conjugation.ConjugationIndex
@@ -106,9 +105,11 @@ import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewScheduler
 import io.github.leroyjg.arabe.ui.CourseBadge
+import io.github.leroyjg.arabe.ui.DotItem
 import io.github.leroyjg.arabe.ui.GenderTag
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
@@ -117,6 +118,7 @@ import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.conjugation.learnedItems
+import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
@@ -215,13 +217,12 @@ fun ReviewScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(TAB_TITLES[tab]),
+                        stringResource(R.string.tab_review),
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
                     reviewStats?.let { stats ->
-                        StreakChip("🔁", stats, R.string.stats_chip_reviews, onClick = { showStats = true })
-                        Spacer(Modifier.width(4.dp))
+                        StreakCount(LouraIcon.LOOP, stats, R.string.stats_chip_reviews, onClick = { showStats = true })
                     }
                     if (searchable) {
                         IconButton(onClick = {
@@ -235,7 +236,7 @@ fun ReviewScreen(
                             )
                         }
                     } else {
-                        // Garde la hauteur de la ligne et la place de la pastille.
+                        // Garde la hauteur de la ligne et la place du compteur.
                         Spacer(Modifier.size(width = 12.dp, height = 48.dp))
                     }
                 }
@@ -252,10 +253,11 @@ fun ReviewScreen(
                     TAB_TITLES.forEachIndexed { i, title ->
                         Tab(selected = tab == i, onClick = { selectTab(i) }) {
                             Text(
-                                stringResource(title).uppercase(),
-                                fontSize = 13.sp,
+                                stringResource(title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontSize = 15.sp,
                                 letterSpacing = 0.sp,
-                                fontWeight = FontWeight.Bold,
+                                color = if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp),
@@ -431,7 +433,6 @@ private fun VocabularyTab(
                             daily = daily,
                             title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
                             doneTitle = stringResource(R.string.review_daily_done),
-                            idleText = stringResource(R.string.review_banner_text),
                         )
                     }
                     if (daily.remaining == 0 && daily.extra > 0) {
@@ -500,7 +501,7 @@ internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
-private fun DueBanner(title: String, text: String) {
+private fun DueBanner(title: String, text: String? = null) {
     val star = Color.White.copy(alpha = 0.13f)
     Box(
         Modifier.fillMaxWidth()
@@ -511,18 +512,18 @@ private fun DueBanner(title: String, text: String) {
     ) {
         Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f))
+            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f)) }
         }
     }
 }
 
 /** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
 @Composable
-internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
+internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String) {
     when {
         daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
         daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
-        else -> DueBanner(stringResource(R.string.review_up_to_date), idleText)
+        else -> DueBanner(stringResource(R.string.review_up_to_date))
     }
 }
 
@@ -646,7 +647,7 @@ private fun WordRow(
                     RichText(item.fr, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 2)
                 }
                 Spacer(Modifier.width(8.dp))
-                if (entry.mastery != null) MasteryBars(entry.mastery) else NewChip()
+                MasteryBars(entry.mastery)
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
@@ -740,13 +741,6 @@ private fun WordThumb(item: Item) {
                 color = MaterialTheme.colorScheme.primary,
             )
         }
-    }
-}
-
-@Composable
-private fun NewChip() {
-    Box(Modifier.background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp)) {
-        Text(stringResource(R.string.review_new), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
     }
 }
 
@@ -875,7 +869,6 @@ private fun GrammarTab(
                         daily = daily,
                         title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
                         doneTitle = stringResource(R.string.review_daily_done_grammar),
-                        idleText = stringResource(R.string.review_grammar_banner_text),
                     )
                 }
                 if (moreLink) {
@@ -1015,7 +1008,7 @@ private fun TopicRow(topic: Activity, mastery: Mastery?, onClick: () -> Unit) {
                 )
             }
             Spacer(Modifier.width(12.dp))
-            if (mastery != null) MasteryBars(mastery) else NewChip()
+            MasteryBars(mastery)
         }
     }
 }
@@ -1037,9 +1030,9 @@ private fun TopicSheet(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            RichText(topic.file.title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), keepHarakat = true)
+            RichText(topic.file.title, style = MaterialTheme.typography.headlineSmall, keepHarakat = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (mastery != null) MasteryBars(mastery) else NewChip()
+                MasteryBars(mastery)
                 Text(
                     when (mastery) {
                         null -> stringResource(R.string.review_not_studied)
@@ -1053,10 +1046,7 @@ private fun TopicSheet(
             if (card != null) Text(nextReviewText(card, today), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 topicSummary(topic).forEach { title ->
-                    Row(verticalAlignment = Alignment.Top) {
-                        Text("•  ", style = MaterialTheme.typography.bodyLarge, color = scheme.primary)
-                        RichText(title, style = MaterialTheme.typography.bodyLarge, keepHarakat = true)
-                    }
+                    DotItem { RichText(title, it, MaterialTheme.typography.bodyLarge, keepHarakat = true) }
                 }
             }
             Spacer(Modifier.height(4.dp))

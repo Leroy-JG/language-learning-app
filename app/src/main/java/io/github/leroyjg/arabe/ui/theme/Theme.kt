@@ -43,6 +43,8 @@ object Brand {
     val Emerald = Color(0xFF0B7A4B)
     val EmeraldDeep = Color(0xFF064A2E)
     val Gold = Color(0xFFE5BE5C)
+    val GoldPale = Color(0xFFF3D98B)
+    val GoldDeep = Color(0xFFC9971C)
 }
 
 /** Couleurs propres à l'app, en plus de celles de Material. */
@@ -68,6 +70,13 @@ data class AppColors(
     val wordNoun: Color,
     val wordVerb: Color,
     val wordParticle: Color,
+    /** L'or et le feu des icônes ([io.github.leroyjg.arabe.ui.LouraIcon]). */
+    val gold: Color,
+    val fire: Color,
+    /** Les surligneurs des encadrés : « Pour retenir », « Attention », « Le savais-tu ? ». */
+    val markerMemo: Color,
+    val markerWarning: Color,
+    val markerCulture: Color,
 ) {
     fun forType(type: ActivityType): Color = when (type) {
         ActivityType.VOCABULARY -> vocabulary
@@ -96,6 +105,8 @@ private val LightAppColors = AppColors(
     review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16), listening = Color(0xFFB03A6B),
     weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
     wordNoun = Color(0xFF2563C9), wordVerb = Color(0xFFC2510F), wordParticle = Color(0xFF7B4FB0),
+    gold = Color(0xFFDDA62F), fire = Color(0xFFE0752A),
+    markerMemo = Color(0xFFF7D978), markerWarning = Color(0xFFF7B9A6), markerCulture = Color(0xFFB5D8EC),
 )
 
 private val DarkAppColors = AppColors(
@@ -106,6 +117,8 @@ private val DarkAppColors = AppColors(
     review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C), listening = Color(0xFFF08CB6),
     weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
     wordNoun = Color(0xFF8DB6F5), wordVerb = Color(0xFFF5A06B), wordParticle = Color(0xFFC3A4EC),
+    gold = Color(0xFFE5BE5C), fire = Color(0xFFF08A44),
+    markerMemo = Color(0xFF6B5417), markerWarning = Color(0xFF73301F), markerCulture = Color(0xFF22506B),
 )
 
 private val LightScheme = lightColorScheme(
@@ -176,12 +189,19 @@ fun appSwitchColors(): SwitchColors {
 private val AppTypography = Typography().let { t ->
     t.copy(
         headlineMedium = t.headlineMedium.copy(fontWeight = FontWeight.Bold),
+        headlineSmall = t.headlineSmall.copy(fontWeight = FontWeight.Bold),
         titleLarge = t.titleLarge.copy(fontWeight = FontWeight.Bold),
-        titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        bodyLarge = t.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp),
+        titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp),
+        titleSmall = t.titleSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp),
+        // Les espaces entre lettres de Material conviennent à Roboto : Baloo 2, déjà large, n'en a pas besoin.
+        bodyLarge = t.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp, letterSpacing = 0.1.sp),
+        bodyMedium = t.bodyMedium.copy(letterSpacing = 0.05.sp),
+        bodySmall = t.bodySmall.copy(letterSpacing = 0.1.sp),
+        labelMedium = t.labelMedium.copy(letterSpacing = 0.1.sp),
+        labelSmall = t.labelSmall.copy(letterSpacing = 0.1.sp),
         // Hauteur de ligne fixée : Baloo 2 a de grandes marges verticales (prévues pour le
         // devanagari) qui, sans elle, grandiraient les boutons.
-        labelLarge = t.labelLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp, lineHeight = 20.sp),
+        labelLarge = t.labelLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.sp, lineHeight = 20.sp),
     )
 }.withFontFamily(Baloo2)
 

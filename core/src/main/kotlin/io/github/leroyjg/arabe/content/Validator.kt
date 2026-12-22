@@ -246,6 +246,10 @@ class Validator(
             id(w, f.id)
             fr("$w.title", f.title)
             f.icon?.let { if (it !in Icons.NAMES) err(w, "icône inconnue : $it") }
+            f.word?.let {
+                ar("$w.word", it, playable = false)
+                if (!LessonArt.fits(it)) err(w, "word : un seul mot, de ${LessonArt.MAX_LETTERS} lettres au plus")
+            }
             if (f.screens.isEmpty()) err(w, "aucun écran")
             if (f.screens.none { it is Exercise }) warn(w, "aucun exercice")
             if (f.type.isGraded) {

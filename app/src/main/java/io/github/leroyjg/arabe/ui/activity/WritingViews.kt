@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -188,7 +189,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
 @Composable
 fun WritingHint(hint: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
-        Text("💡", modifier = Modifier.padding(end = 6.dp, top = 2.dp))
+        LouraIcon(LouraIcon.BULB, Modifier.padding(end = 8.dp, top = 2.dp), size = 20.dp)
         RichText(
             hint,
             style = MaterialTheme.typography.bodyMedium,

@@ -7,7 +7,7 @@ fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1.
 ## 1. Où il se trouve
 
 - **Réviser › Conjugaison** : troisième onglet, à côté de Vocabulaire et Grammaire. En haut la « Conjugaison du
-  jour », dessous « Mes verbes » (pastille acquis / à revoir / à travailler / pas encore étudié).
+  jour », dessous « Mes verbes » (trois barres : acquis, à revoir, à travailler, pas encore étudié).
 - **La carte d'un verbe** (recherche dans Réviser) : bouton « Voir la conjugaison » (verbes seulement).
 - **Dans un dialogue**, la bulle d'un verbe cliquable : lien « Voir la conjugaison ».
 - **Le tableau d'un verbe** : onglets Passé, Présent, Impératif ; lettres ajoutées à la racine en couleur ; les
@@ -36,7 +36,7 @@ fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1.
 - **Déblocage selon le parcours** : un verbe n'existe qu'une fois vu dans une leçon ; une famille, un temps ou une
   personne (le duel, par exemple) qu'une fois la leçon qui l'enseigne faite. Les verbes déjà tous connus ne
   forment pas une avalanche : au plus 5 cartes nouvelles par jour.
-- « Mes verbes » : la pastille d'un verbe résume ses cartes « verbe » et les cartes « terminaison » de sa famille
+- « Mes verbes » : les barres d'un verbe résument ses cartes « verbe » et les cartes « terminaison » de sa famille
   pour les temps où il a été vu.
 
 ## 4. Le catalogue des exercices (fixé dès le début)
@@ -169,7 +169,7 @@ Moteur (`core/.../conjugation/`, testé sur les 609 verbes par `ConjugationTrain
   même exercice ; un tri au milieu et un Mémory à la fin s'il reste du temps.
 - **`ConjugationGrader`** : une carte pas encore due ne s'enregistre que ratée ; une paire ratée vaut `HARD` ; chaque
   case d'un tableau a sa note ; « Repère l'erreur » raté ne touche que la ligne fausse.
-- **La pastille** d'un verbe : son présent et les terminaisons de sa famille déjà travaillés.
+- **Les barres** d'un verbe : son présent et les terminaisons de sa famille déjà travaillés.
 
 App : `ui/conjugation/ConjugationSession.kt` (séance, arrêtée après l'exercice en cours quand le temps est écoulé, au
 plus une minute comptée par écran ; à la fin, « À retenir » liste les formes ratées), `ConjugationTab.kt` (bandeau,

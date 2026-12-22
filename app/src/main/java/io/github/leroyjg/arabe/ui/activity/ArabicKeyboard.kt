@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,10 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -57,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.KeyboardEditing
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.NotoNaskh
 import kotlinx.coroutines.Job
@@ -202,26 +201,17 @@ private val KEY_HEIGHT = 50.dp
 /** Bandeau au-dessus du clavier : les voyelles comptent-elles pour cette question ? */
 @Composable
 private fun HarakatBanner(required: Boolean) {
-    val colors = AppTheme.colors
-    val (fg, bg) = if (required) colors.remark to colors.remarkContainer else colors.correct to colors.correctContainer
-    val label = stringResource(if (required) R.string.kb_harakat_required else R.string.kb_harakat_optional)
-    val detail = stringResource(if (required) R.string.kb_harakat_required_detail else R.string.kb_harakat_optional_detail)
+    val color = if (required) AppTheme.colors.remark else MaterialTheme.colorScheme.onSurfaceVariant
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 2.dp)
-            .background(bg, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+        Modifier.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
-        Text(if (required) "🔒" else "✓", color = fg, fontSize = 14.sp)
+        if (required) LouraIcon(LouraIcon.LOCK, size = 17.dp, tint = color)
         Text(
-            buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(label) }
-                append("\u00A0: ")
-                append(detail)
-            },
-            color = fg,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(start = 8.dp),
+            stringResource(if (required) R.string.kb_harakat_required else R.string.kb_harakat_optional),
+            color = color,
+            style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, fontWeight = if (required) FontWeight.Bold else FontWeight.Medium),
         )
     }
 }
@@ -343,7 +333,7 @@ private fun RowScope.DeleteKey(colors: KeyboardColors, modifier: Modifier, onDel
 }
 
 /** Icône « effacer » (forme de Material Icons, absente du paquet d'icônes de base). */
-private val BackspaceIcon: ImageVector by lazy {
+internal val BackspaceIcon: ImageVector by lazy {
     ImageVector.Builder(name = "Effacer", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
         .addPath(
             pathData = addPathNodes(

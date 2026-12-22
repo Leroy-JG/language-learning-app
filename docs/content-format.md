@@ -243,6 +243,11 @@ dont un écran `present` te l'a montré (voir §12).
   `test` et `exam` sont les **défis notés** (repris des quiz du professeur, voir §9.15).
 - `icon` (facultatif) : image de l'activité dans le parcours de l'accueil ; sinon le symbole de
   son type. Une activité `quiz` s'affiche toujours comme la carte « Bilan du chapitre ».
+  Une image passe-partout (`book`, `star`, `puzzle`, `pen`…) ne s'affiche que si la leçon présente ce mot-là : l'app met
+  à sa place un mot arabe de la leçon, celui de son titre, sinon son premier mot (`content/LessonArt.kt`), pour que deux
+  leçons d'un chapitre ne se ressemblent pas.
+- `word` (facultatif) : ce mot, quand celui que l'app choisit seule ne convient pas (une leçon sur l'accusatif illustrée par
+  `الرَّفْعُ`). Un seul mot vocalisé de la leçon, de sept lettres au plus.
 - `keepHarakat` (facultatif, `false` par défaut) : `true` quand la leçon porte sur les voyelles (morphologie :
   `فَعِلَ` / `فَعُلَ`) ; l'app n'y masque jamais les voyelles, même si l'élève a choisi de les masquer dans les
   réglages (comme dans un défi noté). Le générateur le met sur toutes les activités du cours de sarf (`sarf-*`).

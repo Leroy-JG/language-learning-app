@@ -37,6 +37,10 @@ jobs:
       - name: Tests de la logique et validation du contenu
         run: ./gradlew -p core test validateContent
 
+      # Règle de l'utilisateur : l'app (textes, code, fichiers) ne mentionne pas les outils qui ont servi à l'écrire.
+      - name: Aucune mention des outils de développement dans l'app
+        run: "! grep -rniE 'claude|anthropic' app/src core/src app/build.gradle.kts core/build.gradle.kts"
+
       - name: Lexique des consignes arabes
         run: python3 tools/controle_lexique_consignes.py --strict
 

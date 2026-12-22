@@ -1,6 +1,5 @@
 package io.github.leroyjg.arabe.ui.conjugation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +49,7 @@ import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.review.DailyBanner
@@ -166,7 +166,6 @@ fun ConjugationTab(
                             daily = daily,
                             title = pluralStringResource(R.plurals.conjugation_daily, daily.remaining, daily.remaining),
                             doneTitle = stringResource(R.string.conjugation_daily_done),
-                            idleText = stringResource(R.string.conjugation_daily_idle),
                         )
                     }
                     if (daily.remaining == 0) {
@@ -181,14 +180,12 @@ fun ConjugationTab(
                     }
                 }
                 item(key = "title") {
-                    Column(Modifier.padding(start = 4.dp, top = 4.dp)) {
-                        Text(pluralStringResource(R.plurals.conjugation_verb_count, shown.size, shown.size), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            stringResource(if (shown.isEmpty()) R.string.review_search_none else R.string.conjugation_list_hint),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    Text(
+                        if (shown.isEmpty()) stringResource(R.string.review_search_none) else pluralStringResource(R.plurals.conjugation_verb_count, shown.size, shown.size),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp, top = 6.dp),
+                    )
                 }
                 items(shown, key = { it.verb.item }) { entry -> VerbRow(entry, state.unlock, state.mastery[entry.verb.item], onClick = { onOpen(entry.verb) }) }
             }
@@ -217,10 +214,11 @@ private fun VerbRow(entry: VerbEntry, unlock: ConjugationUnlock, mastery: Master
             Column(Modifier.weight(1f)) {
                 RichText(entry.item.fr, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
                 Text(tenses.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-                MasteryPill(mastery)
             }
             Spacer(Modifier.width(12.dp))
             ArabicText(entry.item.ar, size = 25.sp, color = AppTheme.colors.wordVerb)
+            Spacer(Modifier.width(12.dp))
+            MasteryBars(mastery)
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
@@ -231,23 +229,3 @@ private fun VerbRow(entry: VerbEntry, unlock: ConjugationUnlock, mastery: Master
     }
 }
 
-/** La maîtrise d'un verbe, en un mot et une couleur. */
-@Composable
-private fun MasteryPill(mastery: Mastery?) {
-    val scheme = MaterialTheme.colorScheme
-    val color = mastery?.let { AppTheme.colors.forMastery(it) }
-    val label = when (mastery) {
-        null -> R.string.review_not_studied
-        Mastery.WEAK -> R.string.mastery_weak
-        Mastery.MEDIUM -> R.string.mastery_medium
-        Mastery.STRONG -> R.string.mastery_strong
-    }
-    Text(
-        stringResource(label),
-        style = MaterialTheme.typography.labelMedium,
-        color = if (color == null) scheme.onSurfaceVariant else scheme.onSurface,
-        modifier = Modifier.padding(top = 5.dp)
-            .background(color?.copy(alpha = 0.22f) ?: scheme.surfaceVariant, RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 2.dp),
-    )
-}

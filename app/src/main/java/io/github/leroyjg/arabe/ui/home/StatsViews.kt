@@ -3,7 +3,6 @@ package io.github.leroyjg.arabe.ui.home
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,53 +31,34 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.StudyTotals
+import io.github.leroyjg.arabe.ui.Figure
+import io.github.leroyjg.arabe.ui.FigureRow
+import io.github.leroyjg.arabe.ui.HeaderCount
+import io.github.leroyjg.arabe.ui.LouraIcon
 import java.time.LocalDate
 
 /** Nombre de semaines du calendrier d'activité. */
 private const val CALENDAR_WEEKS = 12
 
 /**
- * Pastille d'une série : celle des leçons (🔥) en tête d'Apprendre, celle des révisions (🔁) en tête de Réviser.
+ * Une série de jours : celle des leçons (la flamme) en tête d'Apprendre, celle des révisions (la boucle) en tête de Réviser.
  * L'icône est pâle tant que rien n'a été fait aujourd'hui.
  */
 @Composable
-fun StreakChip(emoji: String, stats: ActivityStats, @StringRes description: Int, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val pill = RoundedCornerShape(50)
-    val text = stringResource(description)
-    Row(
-        Modifier.clip(pill)
-            .background(scheme.secondaryContainer.copy(alpha = 0.6f))
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = text }
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        ChipStreak(emoji, stats)
+fun StreakCount(icon: LouraIcon, stats: ActivityStats, @StringRes description: Int, onClick: () -> Unit) {
+    HeaderCount(stats.currentStreak, stringResource(description), onClick) {
+        LouraIcon(icon, Modifier.alpha(if (stats.activeToday) 1f else PALE), size = 24.dp)
     }
 }
 
-@Composable
-private fun ChipStreak(emoji: String, stats: ActivityStats) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(emoji, fontSize = 16.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
-        Text(
-            "${stats.currentStreak}",
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-        )
-    }
-}
+/** Opacité de l'icône d'une série tant que rien n'a été fait aujourd'hui. */
+private const val PALE = 0.4f
 
 /**
  * Fenêtre « Ma régularité » : la série des leçons et le temps d'étude (depuis Apprendre), ou la série des révisions
@@ -92,8 +73,8 @@ fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTo
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.headlineSmall)
-                lessons?.let { StreakBlock("🔥", stringResource(R.string.stats_lessons), it, stringResource(R.string.stats_keep_lessons), stringResource(R.string.stats_start_lessons)) }
-                reviews?.let { StreakBlock("🔁", stringResource(R.string.stats_reviews), it, stringResource(R.string.stats_keep_reviews), stringResource(R.string.stats_start_reviews)) }
+                lessons?.let { StreakBlock(LouraIcon.FLAME, it, R.string.stats_done_lessons, R.string.stats_keep_lessons, R.string.stats_start_lessons) }
+                reviews?.let { StreakBlock(LouraIcon.LOOP, it, R.string.stats_done_reviews, R.string.stats_keep_reviews, R.string.stats_start_reviews) }
                 study?.let { StudyTimeSection(it) }
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }
@@ -101,19 +82,19 @@ fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTo
     }
 }
 
-/** Une série : son titre, les jours d'affilée, la meilleure série, les jours d'étude et le calendrier des dernières semaines. */
+/** Une série : les jours d'affilée, la meilleure série, les jours d'étude et le calendrier des dernières semaines. */
 @Composable
-private fun StreakBlock(emoji: String, title: String, stats: ActivityStats, keepHint: String, startHint: String) {
-    Column(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), RoundedCornerShape(20.dp)).padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-        StreakSummary(emoji, stats, keepHint, startHint)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            NumberTile(stringResource(R.string.stats_best_streak), "${stats.bestStreak}", Modifier.weight(1f))
-            NumberTile(stringResource(R.string.stats_active_days), "${stats.activeDays}", Modifier.weight(1f))
-        }
+private fun StreakBlock(icon: LouraIcon, stats: ActivityStats, @StringRes done: Int, @StringRes keep: Int, @StringRes start: Int) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        StreakSummary(icon, stats, stringResource(if (stats.activeToday) done else if (stats.currentStreak > 0) keep else start))
+        val best = stringResource(R.string.stats_best_streak)
+        val days = stringResource(R.string.stats_active_days)
+        FigureRow(
+            figures = arrayOf(
+                { Figure("${stats.bestStreak}", best, it) },
+                { Figure("${stats.activeDays}", days, it) },
+            ),
+        )
         Text(stringResource(R.string.stats_calendar, CALENDAR_WEEKS), style = MaterialTheme.typography.titleSmall)
         ActivityCalendar(stats)
         CalendarLegend()
@@ -127,12 +108,10 @@ private fun StreakBlock(emoji: String, title: String, stats: ActivityStats, keep
 @Composable
 private fun StudyTimeSection(study: StudyTotals) {
     val scheme = MaterialTheme.colorScheme
-    Column(
-        Modifier.fillMaxWidth().background(scheme.surfaceVariant, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("⏳", fontSize = 24.sp)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        HorizontalDivider(Modifier.padding(bottom = 6.dp), color = scheme.outlineVariant)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LouraIcon(LouraIcon.CLOCK, size = 30.dp)
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.study_time_title), style = MaterialTheme.typography.titleSmall)
                 Text(
@@ -141,10 +120,7 @@ private fun StudyTimeSection(study: StudyTotals) {
                     color = scheme.onSurfaceVariant,
                 )
             }
-            Text(studyDuration(study.totalMillis), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-        }
-        if (study.totalMillis < 60_000) {
-            Text(stringResource(R.string.study_time_empty), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            Text(studyDuration(study.totalMillis), style = MaterialTheme.typography.titleLarge)
         }
     }
 }
@@ -163,39 +139,17 @@ fun studyDuration(millis: Long): String {
 }
 
 @Composable
-private fun StreakSummary(emoji: String, stats: ActivityStats, keepHint: String, startHint: String) {
+private fun StreakSummary(icon: LouraIcon, stats: ActivityStats, hint: String) {
     val streak = stats.currentStreak
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(emoji, fontSize = 34.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
+        LouraIcon(icon, Modifier.alpha(if (stats.activeToday) 1f else PALE), size = 48.dp)
         Column {
             Text(
                 if (streak > 0) pluralStringResource(R.plurals.stats_streak_days, streak, streak) else stringResource(R.string.stats_no_streak),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleLarge,
             )
-            val hint = when {
-                stats.activeToday -> stringResource(R.string.stats_done_today)
-                streak > 0 -> keepHint
-                else -> startHint
-            }
             Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-    }
-}
-
-@Composable
-private fun NumberTile(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier.background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp)).padding(vertical = 10.dp, horizontal = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(value, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-        Text(
-            label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-        )
     }
 }
 

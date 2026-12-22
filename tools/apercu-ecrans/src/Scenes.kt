@@ -1,0 +1,217 @@
+package lab
+
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.*
+import io.github.leroyjg.arabe.content.Level
+import io.github.leroyjg.arabe.data.ActivityResultEntity
+import io.github.leroyjg.arabe.data.StudyRecord
+import io.github.leroyjg.arabe.review.*
+import io.github.leroyjg.arabe.data.toEntity
+import io.github.leroyjg.arabe.ui.main.MainScreen
+import io.github.leroyjg.arabe.ui.activity.ActivityScreen
+import java.time.LocalDate
+import kotlinx.coroutines.runBlocking
+
+fun welcome() = container.settings.update { it.copy(welcomeSeen = true) }
+
+/** Marque comme réussies toutes les leçons des [n] premiers chapitres du cours [level]. */
+fun seedLessons(level: Level, n: Int, day: LocalDate = LocalDate.now().minusDays(1)) {
+    val rows = level.chapters.take(n).flatMap { it.activities }.mapIndexed { i, a ->
+        ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L + i, localDate = day.toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true)
+    }
+    runBlocking { Fakes.progress.insertAll(rows) }
+}
+
+fun plain(marked: String) = io.github.leroyjg.arabe.arabic.Markup.parse(marked).segments.joinToString("") { it.text }
+
+fun level(id: String) = ready.course.levels.first { it.id == id }
+
+@OptIn(ExperimentalTestApi::class)
+fun SkikoComposeUiTest.tap(text: String, substring: Boolean = true, index: Int = 0) {
+    onAllNodes(hasText(text, substring = substring) or hasContentDescription(text, substring = substring))[index].performClick()
+    pump(900)
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun SkikoComposeUiTest.dump(prefix: String = "") {
+    onAllNodes(isRoot()).fetchSemanticsNodes().forEach { root ->
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode, d: Int) {
+            val t = n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString("|") { it.text }
+            val c = n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString("|")
+            if (t != null || c != null) println(prefix + " ".repeat(d) + (t ?: "") + (c?.let { " [$it]" } ?: "") + " " + n.boundsInRoot)
+            n.children.forEach { walk(it, d + 1) }
+        }
+        walk(root, 0)
+    }
+}
+
+/** Cartes de révision variées pour les [n] premiers chapitres du tome 1 : faibles, moyennes, fortes. */
+fun seedCards(n: Int = 8, levelId: String = "medine-t1") {
+    val sch = container.review.scheduler
+    val today = container.review.today()
+    val cards = mutableListOf<ReviewCard>()
+    level(levelId).chapters.take(n).forEachIndexed { c, ch ->
+        ch.items.filter { it.review }.forEachIndexed { i, it0 ->
+            val grade = when (i % 5) { 0 -> Grade.AGAIN; 1 -> Grade.HARD; 2 -> Grade.GOOD; else -> Grade.EASY }
+            var card = sch.create(it0.id, CardKind.ITEM, grade, today - 12 + c)
+            if (i % 5 > 2) card = sch.review(card, Grade.EASY, today - 2)
+            cards += card
+        }
+        ch.activities.filter { it.isGrammarTopic }.forEachIndexed { i, a ->
+            cards += sch.create(a.id, CardKind.GRAMMAR, if (i % 3 == 0) Grade.AGAIN else Grade.GOOD, today - 10 + c)
+        }
+    }
+    runBlocking { Fakes.review.upsertCards(cards.map { it.toEntity() }) }
+}
+
+fun seedReviewDays(vararg ago: Long) {
+    val rows = ago.map { d -> ActivityResultEntity(activityId = "revision:vocabulaire", finishedAt = 0, localDate = LocalDate.now().minusDays(d).toString(), score = 1.0, firstTryCorrect = 9, exerciseCount = 10, xp = 0, passed = true) }
+    runBlocking { Fakes.progress.insertAll(rows) }
+}
+
+fun find(id: String): Pair<io.github.leroyjg.arabe.content.Activity, io.github.leroyjg.arabe.content.Screen> =
+    ready.course.activities.firstNotNullOf { a -> a.screens.firstOrNull { it.id == id }?.let { a to it } }
+
+val main: @androidx.compose.runtime.Composable () -> Unit = { MainScreen({}, {}, {}, { _, _ -> }, {}) }
+
+@OptIn(ExperimentalTestApi::class)
+object Scenes {
+    /** nom[:option…] ; options : w360, h740, f1.3 (texte), a1.3 (arabe), nuit, faux, d1 (densité), y500 (défilement). */
+    fun run(spec: String) {
+        welcome()
+        val parts = spec.split(':')
+        val name = parts[0]
+        val o = parts.drop(1)
+        fun num(k: String, d: Float) = o.firstOrNull { it.startsWith(k) && it.drop(1).toFloatOrNull() != null }?.drop(1)?.toFloat() ?: d
+        val w = num("w", 411f).toInt(); val h = num("h", 891f).toInt(); val f = num("f", 1f); val d = num("d", 2f)
+        val dark = "nuit" in o
+        container.settings.update { it.copy(arabicScale = num("a", 1f)) }
+        val tag = spec.replace(Regex("[^A-Za-z0-9.-]+"), "_")
+        if (name.contains('#')) {
+            val (a, s) = find(name)
+            val one = One(a, s)
+            phone(w, h, d, f, dark, content = { OneScreen(one) }) {
+                if ("faux" in o) { runOnUiThread { answerWrong(one.vm) }; pump(900) }
+                shot(tag)
+            }
+            return
+        }
+        when (name) {
+            "tout-juste" -> toutJuste()
+            "fin-quiz-0" -> finLecon("medine-t1.l01.quiz", true, tag)
+            "fin-quiz" -> finLecon("medine-t1.l01.quiz", false, tag)
+            "fin-lecon" -> finLecon("medine-t1.l04.vocab-1", false, tag)
+            "fin-lecon-0" -> finLecon("medine-t1.l04.vocab-1", true, tag)
+            "accueil" -> phone(w, h, d, f, dark, content = main) { shot(tag) }
+            "accueil-plein" -> { seedLessons(level("medine-t1"), 14); phone(w, h, d, f, dark, content = main) { shot(tag) } }
+            "changer" -> {
+                seedLessons(level("medine-t1"), 14)
+                phone(content = main) {
+                    shot("changer-1-avant")
+                    tap("Tome de Médine 1")
+                    shot("changer-2-menu")
+                    tap("Morphologie 1")
+                    shot("changer-3-apres")
+                }
+            }
+            "vide" -> phone(w, h, d, f, dark, content = main) {
+                tap("Réviser"); shot("$tag-1")
+                tap("Rechercher un mot"); shot("$tag-2")
+            }
+            "reviser" -> {
+                seedCards(); seedReviewDays(0, 1, 2)
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Réviser"); shot("$tag-1-mots")
+                    tap("Grammaire"); shot("$tag-2-grammaire")
+                    tap("Conjugaison"); pump(1500); shot("$tag-3-conjugaison")
+                }
+            }
+            "mots" -> {
+                seedCards(); seedReviewDays(0, 1, 2)
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Réviser"); pump(600)
+                    shot("$tag-0")
+                    tap("un nom (sorte de mot)"); shot("$tag-1-ouvert")
+                    tap("Rechercher un mot"); pump(400)
+                    onAllNodes(hasSetTextAction())[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetText) { it(androidx.compose.ui.text.AnnotatedString("livre")) }; pump(600); shot("$tag-2-recherche")
+                                    }
+            }
+            "loupe" -> {
+                seedCards(); seedReviewDays(0, 1, 2)
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Réviser"); pump(600)
+                    for ((i, t) in listOf("Vocabulaire" to "Rechercher un mot", "Grammaire" to "Rechercher une règle", "Conjugaison" to "Rechercher un verbe").withIndex()) {
+                        tap(t.first); pump(900)
+                        tap(t.second); pump(900)
+                        val field = onAllNodes(hasSetTextAction()).fetchSemanticsNodes(atLeastOneRootRequired = false)
+                        println("${t.first} : champ ${if (field.isEmpty()) "absent de l'écran" else "${field[0].boundsInRoot} (hauteur réelle ${field[0].size.height}, position ${field[0].positionInRoot.y})"}")
+                        shot("$tag-$i")
+                    }
+                }
+            }
+            "accordeon" -> {
+                phone(w, h, d, f, dark, content = main) {
+                    pump(800); shot("$tag-0")
+                    fun top(t: String) = onAllNodes(hasText(t, substring = true)).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()?.positionInRoot?.y
+                    var n = 0
+                    while ((top("Chapitre 2") ?: 9999f) > h * d * 0.62f && n < 40) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipe(center, center.copy(y = center.y - 260f), 200) }; pump(700); n++ }
+                    println("avant : Chapitre 2 à y=${top("Chapitre 2")} après $n gestes"); shot("$tag-1")
+                    onAllNodes(hasText("Chapitre 2", substring = true))[0].performClick()
+                    val ys = (0..34).map { mainClock.advanceTimeByFrame(); top("Chapitre 2")?.toInt() }
+                    println("image par image : $ys"); pump(1500)
+                    println("après : Chapitre 2 à y=${top("Chapitre 2")}"); shot("$tag-2")
+                }
+            }
+            "accordeon-gram" -> {
+                seedCards(6); seedCards(4, "medine-t2"); seedReviewDays(0, 1, 2)
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Réviser"); pump(600); tap("Grammaire"); pump(900); shot("$tag-0")
+                    fun top(t: String) = onAllNodes(hasText(t, substring = true)).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()?.positionInRoot?.y
+                    tap("Tome de Médine 1"); pump(1200); shot("$tag-1")
+                    var n = 0
+                    while ((top("Tome de Médine 2") ?: 9999f) > h * d * 0.62f && n < 60) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipe(center, center.copy(y = center.y - 400f), 200) }; pump(500); n++ }
+                    println("avant : Tome 2 à y=${top("Tome de Médine 2")} après $n gestes"); shot("$tag-2")
+                    tap("Tome de Médine 2"); pump(1500)
+                    println("après : Tome 2 à y=${top("Tome de Médine 2")}"); shot("$tag-3")
+                }
+            }
+            "bulle" -> {
+                val (a, sc) = find("medine-t2.l25.dialogue-1#1")
+                val one = One(a, sc)
+                phone(w, h, d, f, dark, content = { OneScreen(one) }) {
+                    val words = onAllNodes(hasClickAction() and hasText("", substring = true), useUnmergedTree = false).fetchSemanticsNodes()
+                    val list = words.filter { n -> n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.firstOrNull()?.text?.any { it in '\u0600'..'\u06ff' } == true && n.boundsInRoot.height > 10 && n.size.width < 300 }
+                    println("mots cliquables visibles : ${list.size}")
+                    val left = list.minByOrNull { it.positionInRoot.x }!!; val right = list.maxByOrNull { it.positionInRoot.x + it.size.width }!!; val low = list.maxByOrNull { it.boundsInRoot.bottom }!!
+                    for ((i, n) in listOf(left, right, low).withIndex()) {
+                        val c = n.boundsInRoot.center
+                        onAllNodes(isRoot())[0].performTouchInput { click(c) }; pump(700); shot("$tag-$i")
+                        onAllNodes(isRoot()).onLast().performTouchInput { click(androidx.compose.ui.geometry.Offset(5f, 5f)) }; pump(500)
+                    }
+                }
+            }
+            "stats" -> { seedLessons(level("medine-t1"), 3); phone(w, h, d, f, dark, content = main) { tap("Ta série"); shot(tag) } }
+            "feuille" -> { seedLessons(level("medine-t1"), 9); phone(w, h, d, f, dark, content = main) { tap(plain(level("medine-t1").chapters[9].activities.first().file.title), index = 0); pump(1500); shot(tag) } }
+            "badge" -> { seedLessons(level("medine-t1"), 14); container.badges.attach(ready.course); Thread.sleep(1500); phone(w, h, d, f, dark, content = { io.github.leroyjg.arabe.ui.badges.BadgesScreen(onBack = {}) }) { tap("Chapitre parfait"); shot(tag) } }
+            "reglages-bas" -> phone(w, h, d, f, dark, content = main) {
+                tap("Paramètres")
+                for (k in 1..5) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(1200); shot("$tag-$k") }
+            }
+            "reglages" -> phone(w, h, d, f, dark, content = main) { tap("Paramètres"); shot(tag) }
+            "badges" -> { seedLessons(level("medine-t1"), 14); phone(w, h, d, f, dark, content = { io.github.leroyjg.arabe.ui.badges.BadgesScreen(onBack = {}) }) { shot(tag) } }
+            "bienvenue" -> phone(w, h, d, f, dark, content = { main(); io.github.leroyjg.arabe.ui.main.WelcomeDialog {} }) { shot(tag) }
+            "signaler" -> phone(w, h, d, f, dark, content = { main(); io.github.leroyjg.arabe.ui.report.ReportProblemDialog("medine-t1.l01.vocab-1#2") {} }) { shot(tag) }
+            "liste" -> { // liste:<niveau>.<chapitre> : les leçons d'un chapitre ouvert, en longueur
+                val (lv, ch) = o.first { it.contains('.') }.split('.')
+                val l = level(lv); val k = l.chapters.indexOfFirst { it.id == "$lv.$ch" }
+                seedLessons(l, k); container.settings.update { it.copy() }
+                ctx.getSharedPreferences("accueil", 0).edit().putString("tome", lv).apply()
+                phone(w, h, d, f, dark, content = main) {
+                    if (lv != "medine-t1") { tap("Choisir le tome"); tap(plain(l.file.title).substringAfter("• ").trim()); pump(900) }
+                    shot(tag)
+                }
+            }
+            else -> error("scène inconnue : $name")
+        }
+    }
+}

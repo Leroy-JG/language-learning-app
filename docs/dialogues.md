@@ -81,7 +81,7 @@ cas (`nom`, `acc`, `gen`, `inv`). L'app (`ui/activity/DialogueWords.kt`) soulign
 prononce seul (voix du personnage, audio enregistré : un mot seul garde sa fin, « kitābun ») et ouvre une bulle :
 sens, analyse abrégée (« v. passé · 3ᵉ p. m. sing. », « n. f. plur. · nom. »), note, légende des abréviations sur un
 bouton. **Code couleur** (demande de l'utilisateur, 16 décembre) : nom (`اِسْمٌ`) bleu, verbe (`فِعْلٌ`) orange,
-particule (`حَرْفٌ`) violet, sur le mot touché, le mot de la bulle et une pastille « Nom · اسم » (le pointillé reste toujours gris, 16 décembre : sa couleur trahissait la nature du mot) ; la partie du discours
+particule (`حَرْفٌ`) violet, sur le mot touché, le mot de la bulle et la mention « Nom · اسم » (le pointillé reste toujours gris, 16 décembre : sa couleur trahissait la nature du mot) ; la partie du discours
 vient de la nature en tête de l'analyse (`GlossTag.wordClass`) : pronom, démonstratif, relatif, adverbe et interrogatif
 (sauf `هَلْ`) sont des noms ; `expr` n'a pas de couleur (vert de l'app). `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
 
@@ -156,6 +156,10 @@ garde.
   arbres feuillus ; **pas seulement des pays arabes** (champ `style: "tempere"` : rue ou école aux toits de
   tuiles et aux arbres ; dix scènes, choisies parmi celles dont le dialogue ne nomme ni mosquée ni ville arabe ;
   la rue du dialogue sur William « d'Angleterre » en fait partie).
+- Lieux variés (22 décembre) : 81 scènes sur 121 se passaient dans quatre décors identiques. Cinq salles de classe, quatre
+  salons, trois rues et trois écoles de Médine (dont une au soleil couchant), une rue et une école en automne, et un chapitre
+  sur deux en miroir : `VARIANTES` et `choisirLieux` dans le script. Les scènes d'un même chapitre gardent leur lieu ;
+  `"variante"` et `"miroir"` dans le JSON imposent un choix (à faire si le dialogue parle de l'heure ou de la saison).
 - App : `SceneBanner` (`ui/activity/ScreenContents.kt`) affiche l'image si elle existe pour l'écran (rien sinon).
 - Histoire d'Ibrāhīm (`medine-t2/r03`, `r04`) : aucun prophète ni idole dessiné, seulement des paysages (une cité
   ancienne, le ciel de nuit avec l'astre et la lune, le soleil).

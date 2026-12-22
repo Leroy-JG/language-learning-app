@@ -58,6 +58,8 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ListeningFormat
 import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
+import io.github.leroyjg.arabe.ui.LouraIcon
+import io.github.leroyjg.arabe.ui.SectionTitle
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -79,29 +81,20 @@ private fun vectorIcon(name: String, path: String): ImageVector =
         .addPath(pathData = addPathNodes(path), fill = SolidColor(Color.Black))
         .build()
 
-/** Icône « casque » (tracé Material Icons, licence Apache 2.0) : la compréhension orale dans le parcours. */
-val HeadphonesIcon: ImageVector by lazy {
-    vectorIcon(
-        "headphones",
-        "M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3" +
-            "c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z",
-    )
-}
-
 // Tracés Material Icons (licence Apache 2.0).
 private val PlayIcon: ImageVector by lazy { vectorIcon("play", "M8,5v14l11,-7z") }
 private val PauseIcon: ImageVector by lazy { vectorIcon("pause", "M6,19h4V5H6v14zM14,5v14h4V5h-4z") }
 private val PreviousIcon: ImageVector by lazy { vectorIcon("previous", "M6,6h2v12H6zM9.5,12l8.5,6V6z") }
 
-/** Emoji du genre de document. */
-fun ListeningFormat.emoji(): String = when (this) {
-    ListeningFormat.VOICE_MESSAGE -> "🎙️"
-    ListeningFormat.PHONE_CALL -> "📞"
-    ListeningFormat.CONVERSATION -> "💬"
-    ListeningFormat.PODCAST -> "🎧"
-    ListeningFormat.RADIO -> "📻"
-    ListeningFormat.ANNOUNCEMENT -> "📢"
-    ListeningFormat.GUIDED_TOUR -> "🗺️"
+/** Image du genre de document. */
+private fun ListeningFormat.icon(): LouraIcon = when (this) {
+    ListeningFormat.VOICE_MESSAGE -> LouraIcon.MIC
+    ListeningFormat.PHONE_CALL -> LouraIcon.PHONE
+    ListeningFormat.CONVERSATION -> LouraIcon.CHAT
+    ListeningFormat.PODCAST -> LouraIcon.HEADPHONES
+    ListeningFormat.RADIO -> LouraIcon.RADIO
+    ListeningFormat.ANNOUNCEMENT -> LouraIcon.MEGAPHONE
+    ListeningFormat.GUIDED_TOUR -> LouraIcon.MAP
 }
 
 @StringRes
@@ -219,14 +212,11 @@ fun ListeningContent(screen: ListeningScreen, playback: Playback) {
     val accent = AppTheme.colors.listening
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(56.dp).clip(CircleShape).background(accent.copy(alpha = 0.16f)),
-                contentAlignment = Alignment.Center,
-            ) { Text(screen.format.emoji(), fontSize = 28.sp) }
-            Spacer(Modifier.width(14.dp))
+            LouraIcon(screen.format.icon(), size = 44.dp)
+            Spacer(Modifier.width(16.dp))
             Column {
-                Text(stringResource(screen.format.label()).uppercase(), style = MaterialTheme.typography.labelLarge, color = accent)
                 RichText(screen.title, style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(screen.format.label()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         RichText(screen.intro, style = MaterialTheme.typography.bodyLarge)
@@ -258,7 +248,10 @@ fun ListeningContent(screen: ListeningScreen, playback: Playback) {
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("💡 " + stringResource(R.string.listening_tip_title), style = MaterialTheme.typography.titleSmall)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LouraIcon(LouraIcon.BULB, size = 20.dp)
+                    Text(stringResource(R.string.listening_tip_title), style = MaterialTheme.typography.titleSmall)
+                }
                 Text(
                     stringResource(R.string.listening_tip),
                     style = MaterialTheme.typography.bodyMedium,
@@ -373,10 +366,7 @@ fun ListeningReplay(screen: ListeningScreen, playback: Playback) {
     ) {
         PlayPauseButton(player, accent, 48.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                screen.format.emoji() + "  " + stringResource(R.string.listening_replay),
-                style = MaterialTheme.typography.labelLarge,
-            )
+            Text(stringResource(R.string.listening_replay), style = MaterialTheme.typography.labelLarge)
             ProgressLine(player.progress, accent)
         }
         IconButton(onClick = { player.previous() }, enabled = player.position > 0) {
@@ -396,11 +386,7 @@ fun TranscriptContent(screen: TranscriptScreen, playback: Playback) {
         DialogueScreen(screen.id, listening.title, intro, listening.speakers, listening.lines)
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(
-            listening.format.emoji() + "  " + stringResource(R.string.transcript_title).uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            color = accent,
-        )
+        SectionTitle(stringResource(R.string.transcript_title))
         DialogueContent(text, playback, playAllLabel = R.string.transcript_play_all)
         if (screen.glossary.isNotEmpty()) {
             Card(

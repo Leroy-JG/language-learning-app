@@ -66,6 +66,35 @@ private fun FitText(text: AnnotatedString, style: TextStyle, modifier: Modifier,
     }
 }
 
+/** Le texte arabe d'une case large de [width] pixels : un peu plus petit s'il faut, plutôt qu'un mot coupé. */
+@Composable
+fun ArabicCell(
+    text: String,
+    width: Int,
+    size: TextUnit,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight = FontWeight.Normal,
+) {
+    val prefs = LocalReadingPrefs.current
+    val shown = AnnotatedString(displayArabic(text, prefs.hideHarakat))
+    CellText(shown, arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
+}
+
+/** Comme [ArabicCell], pour une traduction. */
+@Composable
+fun FrenchCell(text: String, width: Int, style: TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    val shown = rememberRichText(text)
+    CellText(shown, richTextStyle(shown, style, TextAlign.Center), width, modifier, color)
+}
+
+@Composable
+private fun CellText(text: AnnotatedString, style: TextStyle, width: Int, modifier: Modifier, color: Color) {
+    val measurer = rememberTextMeasurer()
+    val scale = remember(text, style, width, measurer) { measurer.fit(text, style, width).scale }
+    Text(text, modifier, color, style = style.scaled(scale))
+}
+
 /** [ArabicText] qui rapetisse un peu plutôt que de couper un mot en deux ou de dépasser de sa case. */
 @Composable
 fun FitArabicText(

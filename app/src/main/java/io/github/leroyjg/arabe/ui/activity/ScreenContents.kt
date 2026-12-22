@@ -4,6 +4,7 @@ package io.github.leroyjg.arabe.ui.activity
 
 import android.graphics.BitmapFactory
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,19 +15,19 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
@@ -35,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -58,13 +60,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
@@ -102,18 +101,16 @@ import io.github.leroyjg.arabe.engine.PreparedOrder
 import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
 import io.github.leroyjg.arabe.engine.PreparedTyping
+import io.github.leroyjg.arabe.ui.DotItem
 import io.github.leroyjg.arabe.ui.GenderTag
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.highlighted
+import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.FrenchCell
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
-import io.github.leroyjg.arabe.ui.text.arabicStyle
-import io.github.leroyjg.arabe.ui.text.displayArabic
-import io.github.leroyjg.arabe.ui.text.fit
-import io.github.leroyjg.arabe.ui.text.rememberRichText
-import io.github.leroyjg.arabe.ui.text.richTextStyle
-import io.github.leroyjg.arabe.ui.text.scaled
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.appSwitchColors
 import kotlinx.coroutines.Dispatchers
@@ -347,28 +344,25 @@ private fun ResumeView(block: ResumeBlock, playback: Playback) {
     }
 }
 
-/** Encadré : neutre, « Attention », « Pour retenir » ou « Le savais-tu ? ». */
+/**
+ * Une remarque : en passant (une puce), ou mise en avant sur une carte au titre surligné (« Attention », « Pour retenir »,
+ * « Le savais-tu ? »).
+ */
 @Composable
 private fun NoteBox(block: NoteBlock) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
-    val (label, accent, background) = when (block.tone) {
-        NoteTone.INFO -> Triple(null, colors.remark, colors.remarkContainer)
-        NoteTone.WARNING -> Triple(R.string.note_warning, colors.wrong, colors.wrongContainer)
-        NoteTone.MEMO -> Triple(R.string.note_memo, scheme.secondary, scheme.secondaryContainer)
-        NoteTone.CULTURE -> Triple(R.string.note_culture, scheme.tertiary, scheme.tertiaryContainer)
+    val text = @Composable { modifier: Modifier -> RichText(block.text, modifier, MaterialTheme.typography.bodyMedium, keepHarakat = true) }
+    val (title, marker) = when (block.tone) {
+        NoteTone.INFO -> return DotItem(content = text)
+        NoteTone.WARNING -> R.string.note_warning to colors.markerWarning
+        NoteTone.MEMO -> R.string.note_memo to colors.markerMemo
+        NoteTone.CULTURE -> R.string.note_culture to colors.markerCulture
     }
-    Row(
-        Modifier.fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .background(background, RoundedCornerShape(14.dp)),
-    ) {
-        if (label != null) {
-            Box(Modifier.width(5.dp).fillMaxHeight().background(accent, RoundedCornerShape(topStart = 14.dp, bottomStart = 14.dp)))
-        }
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            label?.let { Text(stringResource(it), style = MaterialTheme.typography.labelLarge, color = accent) }
-            RichText(block.text, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
+    Surface(shape = RoundedCornerShape(18.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(title), Modifier.highlighted(marker), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+            text(Modifier)
         }
     }
 }
@@ -383,7 +377,7 @@ private fun CompareView(block: CompareBlock, playback: Playback) {
             Column(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CompareSide(row.from, playback, scheme.surface, Modifier.weight(1f))
-                    Text("→", style = MaterialTheme.typography.titleLarge, color = scheme.primary, modifier = Modifier.padding(horizontal = 8.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = scheme.primary, modifier = Modifier.padding(horizontal = 8.dp).size(20.dp))
                     CompareSide(row.to, playback, scheme.primaryContainer, Modifier.weight(1f))
                 }
                 row.label?.let {
@@ -413,7 +407,6 @@ private fun CompareSide(text: BiText, playback: Playback, background: Color, mod
 @Composable
 private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
     val scheme = MaterialTheme.colorScheme
-    val tints = listOf(scheme.primaryContainer, scheme.secondaryContainer, scheme.tertiaryContainer)
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -425,14 +418,17 @@ private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
             RichText(block.fr, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             RtlFlow {
                 block.parts.forEachIndexed { i, part ->
-                    if (i > 0) Text("+", style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 18.dp))
-                    Column(
-                        Modifier.background(tints[i % tints.size], RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        ArabicText(part.ar, size = 28.sp, keepHarakat = true)
-                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            RichText(part.fr, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 140.dp))
+                    // Le « + » va à la ligne avec le morceau qu'il ajoute.
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (i > 0) Text("+", style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant)
+                        Column(
+                            Modifier.background(scheme.background, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            ArabicText(part.ar, size = 28.sp, keepHarakat = true)
+                            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                RichText(part.fr, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 140.dp))
+                            }
                         }
                     }
                 }
@@ -466,8 +462,8 @@ private fun GalleryView(block: GalleryBlock, playback: Playback) {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 if (pictures) ContentIcon(item.icon, size = 48.dp)
-                                CellArabic(item.ar, inner, 22.sp)
-                                CellFrench(item.fr, inner, MaterialTheme.typography.labelMedium, scheme.onSurfaceVariant)
+                                ArabicCell(item.ar, inner, 22.sp)
+                                FrenchCell(item.fr, inner, MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -975,7 +971,7 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
                                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium)
                                 }
                             } else {
-                                CellArabic(left.ar, inner, 24.sp)
+                                ArabicCell(left.ar, inner, 24.sp)
                             }
                         }
                         val right = p.right[i]
@@ -987,9 +983,9 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
                             },
                         ) {
                             when (mode) {
-                                MatchMode.AR_FR -> CellFrench(right.fr, inner, MaterialTheme.typography.bodyLarge)
-                                MatchMode.AUDIO_AR -> CellArabic(right.ar, inner, 24.sp)
-                                MatchMode.SING_PLUR -> CellArabic(right.plural.orEmpty(), inner, 24.sp)
+                                MatchMode.AR_FR -> FrenchCell(right.fr, inner, MaterialTheme.typography.bodyLarge)
+                                MatchMode.AUDIO_AR -> ArabicCell(right.ar, inner, 24.sp)
+                                MatchMode.SING_PLUR -> ArabicCell(right.plural.orEmpty(), inner, 24.sp)
                             }
                         }
                     }
@@ -1001,25 +997,6 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
 
 private val MATCH_GAP = 12.dp
 private val MATCH_PADDING = 8.dp
-
-/** Le texte arabe d'une case large de [width] pixels : un peu plus petit s'il faut, plutôt qu'un mot coupé. */
-@Composable
-private fun CellArabic(text: String, width: Int, size: TextUnit) {
-    val prefs = LocalReadingPrefs.current
-    val shown = AnnotatedString(displayArabic(text, prefs.hideHarakat))
-    val style = arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center)
-    val measurer = rememberTextMeasurer()
-    Text(shown, style = style.scaled(remember(shown, style, width, measurer) { measurer.fit(shown, style, width).scale }))
-}
-
-/** Comme [CellArabic], pour une traduction. */
-@Composable
-private fun CellFrench(text: String, width: Int, textStyle: TextStyle, color: Color = Color.Unspecified) {
-    val shown = rememberRichText(text)
-    val style = richTextStyle(shown, textStyle, TextAlign.Center)
-    val measurer = rememberTextMeasurer()
-    Text(shown, color = color, style = style.scaled(remember(shown, style, width, measurer) { measurer.fit(shown, style, width).scale }))
-}
 
 private fun matchState(item: Item, done: List<String>, selected: Boolean, wrong: Boolean): ChoiceState = when {
     item.id in done -> ChoiceState.CORRECT

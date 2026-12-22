@@ -78,6 +78,15 @@ internal fun TipTable(block: TableBlock) {
         val side = with(density) { (plan.margin / 2).toDp() }
         val scroll = rememberScrollState()
         Column {
+            // Un tableau trop large (très rare) : rien ne montrerait sinon qu'il a une colonne de plus à droite.
+            if (plan.scrolls) {
+                Text(
+                    stringResource(R.string.table_swipe),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 6.dp).alpha(if (scroll.canScrollForward) 1f else 0f),
+                )
+            }
             Column(Modifier.clip(shape).border(1.dp, scheme.outline, shape).then(if (plan.scrolls) Modifier.horizontalScroll(scroll) else Modifier)) {
                 rows.forEachIndexed { r, row ->
                     Row(
@@ -91,15 +100,6 @@ internal fun TipTable(block: TableBlock) {
                         }
                     }
                 }
-            }
-            // Un tableau trop large (très rare) : rien ne montrerait sinon qu'il a une colonne de plus à droite.
-            if (plan.scrolls) {
-                Text(
-                    stringResource(R.string.table_swipe),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp).alpha(if (scroll.canScrollForward) 1f else 0f),
-                )
             }
         }
     }

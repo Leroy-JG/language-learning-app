@@ -150,7 +150,7 @@ class CapturesTest {
         runCatching {
             // Le badge de la première révision s'affiche par-dessus : on le ferme.
             runCatching { compose.onNode(hasContentDescription(app.getString(R.string.close))).performClick() }
-            compose.onNode(hasText(app.getString(R.string.review_conjugation).uppercase())).performClick()
+            compose.onNode(hasText(app.getString(R.string.review_conjugation))).performClick()
             capture("03b-reviser-conjugaison")
         }.onFailure { println("Capture de l'onglet Conjugaison : $it") }
 
@@ -194,7 +194,7 @@ class CapturesTest {
         // La compréhension orale elle-même, ouverte directement : le lecteur, une question avec son petit lecteur, la correction.
         runCatching {
             show { ActivityScreen(activityId = "medine-t4.l12.ecoute", onClose = {}) }
-            val format = hasText(app.getString(R.string.listening_format_podcast).uppercase())
+            val format = hasText(app.getString(R.string.listening_format_podcast))
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(format).fetchSemanticsNodes().isNotEmpty() }
             capture("06-ecoute")
             compose.onNode(hasText(app.getString(R.string.continue_))).performClick()

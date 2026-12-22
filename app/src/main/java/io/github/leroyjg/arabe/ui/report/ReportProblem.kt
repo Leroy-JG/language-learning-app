@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -38,7 +37,7 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.AppIcons
 
 /**
- * « Signaler un problème » : l'adresse du développeur, ce qu'il est utile de dire, et un bouton qui ouvre l'app de
+ * « Signaler un problème » : l'adresse du développeur et un bouton qui ouvre l'app de
  * messagerie avec un e-mail prérempli (version de l'app, téléphone, et l'écran en cours si on vient d'un exercice).
  * L'app n'envoie rien elle-même : c'est l'utilisateur qui envoie l'e-mail, après l'avoir relu.
  */
@@ -68,10 +67,7 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
                         copied = true
                     }) { Text(stringResource(if (copied) R.string.report_copied else R.string.report_copy)) }
                 }
-                Text(stringResource(R.string.report_tips_title), style = MaterialTheme.typography.titleSmall)
-                listOf(R.string.report_tip_where, R.string.report_tip_did, R.string.report_tip_what, R.string.report_tip_capture).forEach { tip ->
-                    Text("• " + stringResource(tip), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 4.dp))
-                }
+                Text(stringResource(R.string.report_tip_capture), style = MaterialTheme.typography.bodyMedium)
                 Text(
                     stringResource(if (screenId != null) R.string.report_auto_info_screen else R.string.report_auto_info),
                     style = MaterialTheme.typography.bodySmall,

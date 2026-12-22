@@ -70,6 +70,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -88,7 +89,7 @@ import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.reminder.ReminderKind
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
-import io.github.leroyjg.arabe.ui.backup.BackupActions
+import io.github.leroyjg.arabe.ui.SectionTitle
 import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.home.studyDuration
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
@@ -97,10 +98,6 @@ import io.github.leroyjg.arabe.ui.text.oneLineScale
 import io.github.leroyjg.arabe.ui.text.scaled
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.appSwitchColors
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -203,6 +200,13 @@ fun SettingsScreen() {
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             ArabicText("هٰذَا كِتَابٌ.", size = 28.sp)
+                            if (settings.showTranslit) {
+                                Text(
+                                    stringResource(R.string.settings_preview_translit),
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                             Text(
                                 stringResource(R.string.settings_preview_translation),
                                 style = MaterialTheme.typography.bodySmall,
@@ -213,12 +217,12 @@ fun SettingsScreen() {
                     }
                     SwitchRow(
                         stringResource(R.string.settings_harakat),
-                        stringResource(R.string.settings_harakat_hint),
+                        if (settings.showHarakat) null else stringResource(R.string.settings_harakat_hint),
                         settings.showHarakat,
                     ) { v -> repo.update { it.copy(showHarakat = v) } }
                     SwitchRow(
                         stringResource(R.string.settings_translit),
-                        stringResource(R.string.settings_translit_hint),
+                        null,
                         settings.showTranslit,
                     ) { v -> repo.update { it.copy(showTranslit = v) } }
                     ChoiceRow(
@@ -241,17 +245,14 @@ fun SettingsScreen() {
                             stringResource(R.string.settings_instructions_arabic),
                         ),
                         selected = settings.instructionSetting,
+                        hint = if (settings.instructionSetting == InstructionSetting.AUTO) stringResource(R.string.settings_instructions_hint) else null,
                     ) { v -> repo.update { it.copy(instructionSetting = v) } }
-                    InfoRow(
-                        stringResource(R.string.settings_instructions_title),
-                        stringResource(R.string.settings_instructions_hint),
-                    )
                 }
 
                 Section(stringResource(R.string.settings_section_audio)) {
                     SwitchRow(
                         stringResource(R.string.settings_autoplay),
-                        stringResource(R.string.settings_autoplay_hint),
+                        null,
                         settings.autoPlay,
                     ) { v -> repo.update { it.copy(autoPlay = v) } }
                     ChoiceRow(
@@ -266,12 +267,12 @@ fun SettingsScreen() {
                     ) { v -> repo.update { it.copy(speechRate = v) } }
                     SwitchRow(
                         stringResource(R.string.settings_sounds),
-                        stringResource(R.string.settings_sounds_hint),
+                        null,
                         settings.soundEffects,
                     ) { v -> repo.update { it.copy(soundEffects = v) } }
                     SwitchRow(
                         stringResource(R.string.settings_haptics),
-                        stringResource(R.string.settings_haptics_hint),
+                        null,
                         settings.haptics,
                     ) { v -> repo.update { it.copy(haptics = v) } }
                 }
@@ -279,7 +280,7 @@ fun SettingsScreen() {
                 Section(stringResource(R.string.settings_section_review)) {
                     SwitchRow(
                         stringResource(R.string.settings_typing),
-                        stringResource(R.string.settings_typing_hint),
+                        null,
                         settings.typingInReview,
                     ) { v -> repo.update { it.copy(typingInReview = v) } }
                     ChoiceRow(
@@ -291,13 +292,6 @@ fun SettingsScreen() {
                 }
 
                 Section(stringResource(R.string.settings_section_goal)) {
-                    // Temps d'étude (le « temps de jeu ») : le total ici, le détail dans « Ma régularité ».
-                    val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
-                    val studyTotal = remember(studyDays) { studyTotals(studyDays).totalMillis }
-                    InfoRow(
-                        stringResource(R.string.study_time_title),
-                        stringResource(R.string.settings_study_time, studyDuration(studyTotal)),
-                    )
                     ReminderRows(
                         title = stringResource(R.string.settings_reminder),
                         hint = stringResource(R.string.settings_reminder_hint),
@@ -316,6 +310,13 @@ fun SettingsScreen() {
                         onToggle = { on -> toggleReminder(ReminderKind.REVIEWS, on) },
                         onTime = { h, m -> setReminder(ReminderKind.REVIEWS, true, h, m) },
                     )
+                    // Temps d'étude (le « temps de jeu ») : le total ici, le détail dans « Ma régularité ».
+                    val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+                    val studyTotal = remember(studyDays) { studyTotals(studyDays).totalMillis }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                        Text(stringResource(R.string.study_time_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Text(studyDuration(studyTotal), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
 
                 Section(stringResource(R.string.settings_section_appearance)) {
@@ -340,7 +341,7 @@ fun SettingsScreen() {
                     }
                     ActionRow(
                         stringResource(R.string.settings_reset),
-                        stringResource(R.string.settings_reset_hint),
+                        null,
                         color = AppTheme.colors.wrong,
                         last = true,
                     ) { confirmReset = true }
@@ -349,7 +350,6 @@ fun SettingsScreen() {
                 // Repliée par défaut : inutile de tout afficher d'un coup.
                 CollapsibleSection(stringResource(R.string.settings_section_about)) {
                     InfoRow(stringResource(R.string.app_name), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME))
-                    InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
                     InfoRow(stringResource(R.string.settings_about_free), stringResource(R.string.settings_about_free_text))
                     val site = stringResource(R.string.settings_about_sources_site)
                     LinkInfoRow(
@@ -409,12 +409,7 @@ fun SettingsScreen() {
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
     Column {
-        Text(
-            title.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 8.dp, bottom = 6.dp),
-        )
+        SectionTitle(title, Modifier.padding(start = 6.dp, bottom = 8.dp))
         Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 6.dp)) { content() }
         }
@@ -428,16 +423,11 @@ private fun CollapsibleSection(title: String, content: @Composable () -> Unit) {
     val rotation by animateFloatAsState(if (open) 180f else 0f, label = "flèche")
     Column {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { open = !open }.padding(start = 8.dp, top = 4.dp, bottom = 6.dp, end = 4.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { open = !open }.padding(start = 6.dp, top = 4.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                title.uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.rotate(rotation))
+            SectionTitle(title, Modifier.weight(1f))
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.rotate(rotation))
         }
         AnimatedVisibility(visible = open, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
@@ -520,7 +510,7 @@ private fun ReminderRows(
 }
 
 @Composable
-private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>, selected: T, onSelect: (T) -> Unit) {
+private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>, selected: T, hint: String? = null, onSelect: (T) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -541,6 +531,7 @@ private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>,
                 }
             }
         }
+        hint?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 
@@ -548,10 +539,10 @@ private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>,
 private val SEGMENT_MARGIN = 28.dp
 
 @Composable
-private fun ActionRow(title: String, subtitle: String, color: Color = Color.Unspecified, last: Boolean = false, onClick: () -> Unit) {
+private fun ActionRow(title: String, subtitle: String?, color: Color = Color.Unspecified, last: Boolean = false, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = if (color == Color.Unspecified) MaterialTheme.colorScheme.onSurface else color)
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     // Un trait sépare deux lignes : pas après la dernière.
     if (!last) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)

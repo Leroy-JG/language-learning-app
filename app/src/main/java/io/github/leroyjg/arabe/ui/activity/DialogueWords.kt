@@ -4,7 +4,6 @@ package io.github.leroyjg.arabe.ui.activity
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,6 +56,7 @@ import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
 import io.github.leroyjg.arabe.content.GlossTag
 import io.github.leroyjg.arabe.content.WordClass
+import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -217,12 +217,10 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
                             stringResource(wordClass.label()),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                             color = accent,
-                            modifier = Modifier
-                                .background(accent.copy(alpha = 0.14f), RoundedCornerShape(50))
-                                .padding(horizontal = 10.dp, vertical = 2.dp),
                         )
                     }
                     if (tags.isNotEmpty()) {
+                        if (wordClass != null) CalamDot(MaterialTheme.colorScheme.outline)
                         Text(
                             glossLabel(tags),
                             style = MaterialTheme.typography.labelLarge,

@@ -1,0 +1,32 @@
+# Voir les vrais écrans de l'app sans téléphone
+
+Le SDK Android n'est pas accessible dans l'environnement du cloud, mais **tout le code de l'interface** (`app/src/main/java`, sauf
+`MainActivity`, les rappels et le son) se compile et s'affiche ici avec Compose pour ordinateur : les classes d'Android dont il a
+besoin sont remplacées par celles de `remplacants/`. Ce dossier ne fait pas partie de l'app.
+
+```bash
+tools/apercu-ecrans/run.sh accueil feuille reviser:nuit
+```
+
+Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène est un nom, suivi d'options séparées par « : » :
+
+- `accueil`, `accueil-plein`, `accordeon`, `changer`, `feuille` (une leçon), `liste:medine-t4.l17` (les leçons d'un chapitre),
+  `stats`, `vide`, `reviser`, `mots`, `loupe`, `reglages`, `reglages-bas`, `badges`, `badge`, `bienvenue`, `signaler`, `bulle`,
+  `fin-lecon`, `fin-quiz`, `fin-quiz-0` (bilan raté), `tout-juste` (chaque exercice répondu juste) ;
+- ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` pour voir sa correction ;
+- options : `w360`, `h740` (taille de l'écran), `f1.3` (texte agrandi), `a1.3` (arabe agrandi), `nuit` (thème sombre), `d1` (image
+  deux fois plus petite).
+
+`python3 planche.py planche.png 1800 out/a.png out/b.png` met des images côte à côte.
+
+```bash
+tools/apercu-ecrans/controle.sh 360 740 1 1 1 0
+```
+
+affiche les 29 784 écrans des cours un à un (quatre à cinq minutes ; `1` avant le dernier `0` = tous, `10` = un sur dix) et note dans
+`out/controle-*.tsv` ce qui ne va pas : `mot-coupe`, `coupe-en-bas`, `abrege`, `hors-ecran`, `tableau-defile` (un tableau trop
+large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire est une fausse alerte (cartes qui se retournent).
+
+Pièges : ne jamais laisser l'horloge d'un test avancer seule (`mainClock.autoAdvance = false`, certaines animations ne finissent
+pas) ; une classe d'Android nouvelle dans l'interface se déclare dans `remplacants/`. Ce que cet outil ne montre pas : un vrai
+téléphone, le son, les notifications, et la compilation d'Android elle-même (la CI).

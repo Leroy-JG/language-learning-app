@@ -134,6 +134,8 @@ data class ActivityFile(
     val title: String,
     /** Image de la leçon dans le parcours (nom d'icône) ; sinon le symbole de son type. */
     val icon: String? = null,
+    /** Mot arabe qui illustre la leçon dans le parcours, quand celui que l'app choisit seule ne convient pas ([LessonArt]). */
+    val word: String? = null,
     /**
      * Les voyelles restent affichées dans toute l'activité, même si l'élève a choisi de les masquer : la leçon porte
      * sur elles (morphologie : `فَعِلَ` / `فَعُلَ`). Voir aussi [needsHarakat] (décision écran par écran).

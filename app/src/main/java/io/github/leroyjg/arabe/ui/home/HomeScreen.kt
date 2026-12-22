@@ -19,11 +19,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -51,7 +51,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -74,6 +73,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -84,6 +84,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -95,6 +96,7 @@ import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.content.LessonArt
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.data.studyTotals
@@ -104,12 +106,18 @@ import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraFlag
+import io.github.leroyjg.arabe.ui.LouraIcon
+import io.github.leroyjg.arabe.ui.LouraTrophy
+import io.github.leroyjg.arabe.ui.MetaLine
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
-import io.github.leroyjg.arabe.ui.icon
 import io.github.leroyjg.arabe.ui.label
 import io.github.leroyjg.arabe.ui.badges.BadgesButton
+import io.github.leroyjg.arabe.ui.calamDot
+import io.github.leroyjg.arabe.ui.symbol
+import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -212,6 +220,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                         }
                         itemsIndexed(level.chapters, key = { _, it -> it.id }) { index, chapter ->
                             ChapterCard(
+                                course = course,
                                 chapter = chapter,
                                 progress = progress,
                                 next = next,
@@ -245,6 +254,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
             val sheetChapter = sheetActivity?.let { course.chapter(it.chapterId) }
             if (sheetActivity != null && sheetChapter != null) {
                 LessonSheet(
+                    course = course,
                     activity = sheetActivity,
                     chapter = sheetChapter,
                     completed = progress.isCompleted(sheetActivity),
@@ -378,6 +388,7 @@ private fun shortLevelTitle(title: String): String {
  */
 @Composable
 private fun LessonSheet(
+    course: Course,
     activity: Activity,
     chapter: Chapter,
     completed: Boolean,
@@ -386,68 +397,33 @@ private fun LessonSheet(
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scheme = MaterialTheme.colorScheme
-    val typeColor = AppTheme.colors.forType(activity.file.type)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = scheme.surface) {
         // Défile si besoin : en très gros caractères, « Commencer » serait sinon hors de l'écran.
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(60.dp).clip(CircleShape).background(typeColor.copy(alpha = 0.16f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    val image = IconImages.of(activity.file.icon)
-                    if (image != null) {
-                        Image(painterResource(image), contentDescription = null, modifier = Modifier.size(38.dp))
-                    } else {
-                        Icon(activity.file.type.icon(), contentDescription = null, tint = typeColor, modifier = Modifier.size(30.dp))
-                    }
-                }
+                LessonMedal(activity.file.type, remember(activity.id) { LessonArt.of(chapter, course).getValue(activity.id) })
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    TypePill(activity.file.type)
-                    Spacer(Modifier.height(4.dp))
                     RichText(
                         activity.file.title,
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 21.sp),
                     )
+                    val type = stringResource(activity.file.type.label())
+                    val duration = durationText(TimeEstimate.minutes(activity))
+                    if (completed) MetaLine(type, duration, stringResource(R.string.lesson_done_tag)) else MetaLine(type, duration)
                 }
             }
-            Spacer(Modifier.height(14.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.background(scheme.surfaceVariant, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 5.dp)) {
-                    Text(
-                        "\u23F1\u00A0" + durationText(TimeEstimate.minutes(activity)),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = scheme.onSurfaceVariant,
-                    )
-                }
-                if (completed) {
-                    Row(
-                        Modifier.background(scheme.primary, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            stringResource(R.string.lesson_done_tag),
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                            color = scheme.onPrimary,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(18.dp))
-            HorizontalDivider(color = scheme.outlineVariant)
             Spacer(Modifier.height(20.dp))
+            HorizontalDivider(color = scheme.outlineVariant)
+            Spacer(Modifier.height(18.dp))
             Text(
-                (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)).uppercase(),
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp),
-                color = scheme.primary,
+                chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number),
+                style = MaterialTheme.typography.titleMedium,
+                color = scheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(6.dp))
             RichText(
                 chapter.file.title.fr,
-                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold, fontSize = 22.sp),
+                style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp),
             )
             chapter.file.summary?.let { summary ->
                 Spacer(Modifier.height(10.dp))
@@ -487,33 +463,22 @@ private fun LevelHeader(
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f, fill = false)) {
-                val scheme = MaterialTheme.colorScheme
-                val pill = RoundedCornerShape(50)
                 Row(
-                    Modifier.clip(pill)
-                        .background(scheme.primary.copy(alpha = 0.09f))
-                        .border(1.dp, scheme.primary.copy(alpha = 0.28f), pill)
-                        .clickable { menu = true }
-                        .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+                    Modifier.clip(RoundedCornerShape(14.dp)).clickable { menu = true }.padding(end = 4.dp, top = 4.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    CourseBadge(level.id)
+                    CourseBadge(level.id, size = 36.dp)
                     // Le nom prend la place qui reste ; il rapetisse, puis devient « Tome 1 », s'il en manque : sur un
                     // petit téléphone, le numéro du tome et la flèche du menu restent toujours visibles.
                     val name = shortLevelTitle(level.file.title)
                     OneLineText(
                         name,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
                         modifier = Modifier.weight(1f, fill = false),
                         short = name.replace(" de Médine", ""),
                     )
-                    Icon(
-                        Icons.Filled.KeyboardArrowDown,
-                        contentDescription = stringResource(R.string.level_choose),
-                        tint = scheme.primary,
-                        modifier = Modifier.size(22.dp),
-                    )
+                    Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.level_choose), modifier = Modifier.size(22.dp))
                 }
                 // Menu élargi : le titre du cours, puis l'avancement (anneau et pourcentage) et la coche du cours en cours.
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.widthIn(min = 320.dp)) {
@@ -551,10 +516,7 @@ private fun LevelHeader(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (lessonStats != null) {
-                    Spacer(Modifier.width(8.dp))
-                    StreakChip("🔥", lessonStats, R.string.stats_chip_lessons, onClick = onOpenStats)
-                }
+                if (lessonStats != null) StreakCount(LouraIcon.FLAME, lessonStats, R.string.stats_chip_lessons, onClick = onOpenStats)
                 // Mes badges (« Signaler un problème » reste dans chaque séance et dans Paramètres).
                 BadgesButton(onClick = onBadges)
             }
@@ -569,8 +531,8 @@ private fun LevelHeader(
                 )
             }
         }
-        Spacer(Modifier.height(12.dp))
-        ProgressWithBadge(fraction)
+        Spacer(Modifier.height(10.dp))
+        CourseProgressBar(fraction)
     }
 }
 
@@ -586,30 +548,15 @@ private fun durationText(minutes: Int): String {
     }
 }
 
-/** Barre de progression du tome, avec le pourcentage dans une pastille au bout du remplissage. */
+/** Barre de progression du tome, et le pourcentage au bout. */
 @Composable
-private fun ProgressWithBadge(fraction: Float) {
-    val green = MaterialTheme.colorScheme.primary
+private fun CourseProgressBar(fraction: Float) {
     val animated by animateFloatAsState(fraction.coerceIn(0f, 1f), spring(stiffness = 120f), label = "tome")
-    val percent = (fraction * 100).toInt()
-    BoxWithConstraints(Modifier.fillMaxWidth().height(34.dp)) {
-        val badgeWidth = 64.dp
-        Box(
-            Modifier.align(Alignment.CenterStart).fillMaxWidth().height(14.dp)
-                .clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant),
-        )
-        Box(
-            Modifier.align(Alignment.CenterStart).fillMaxWidth(animated).height(14.dp)
-                .clip(RoundedCornerShape(50)).background(green),
-        )
-        val x = (maxWidth * animated - badgeWidth / 2).coerceIn(0.dp, (maxWidth - badgeWidth).coerceAtLeast(0.dp))
-        Box(
-            Modifier.align(Alignment.CenterStart).offset(x = x).width(badgeWidth).height(30.dp)
-                .background(green, RoundedCornerShape(50)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.level_progress, percent), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.weight(1f).height(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant)) {
+            Box(Modifier.fillMaxWidth(animated).fillMaxHeight().background(MaterialTheme.colorScheme.primary, CircleShape))
         }
+        Text(stringResource(R.string.level_progress, (fraction * 100).toInt()), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
     }
 }
 
@@ -633,7 +580,7 @@ private fun LevelSoon() {
             Spacer(Modifier.height(64.dp))
             Text(
                 stringResource(R.string.level_soon_title),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
             Text(
@@ -651,6 +598,7 @@ private fun LevelSoon() {
 /** Carte d'un chapitre : son en-tête, et le fil de ses leçons quand elle est ouverte. */
 @Composable
 private fun ChapterCard(
+    course: Course,
     chapter: Chapter,
     progress: CourseProgress,
     next: Activity?,
@@ -693,7 +641,7 @@ private fun ChapterCard(
                         }
                         Text(
                             (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
-                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.headlineMedium,
                         )
                     }
                     Text(
@@ -724,7 +672,7 @@ private fun ChapterCard(
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 18.dp)) {
                     HorizontalDivider(color = scheme.outlineVariant, modifier = Modifier.padding(bottom = 12.dp))
-                    ChapterPath(chapter, progress, next, tracker, onOpenActivity)
+                    ChapterPath(course, chapter, progress, next, tracker, onOpenActivity)
                 }
             }
         }
@@ -792,12 +740,21 @@ private fun ChapterRing(fraction: Float, expanded: Boolean) {
  * 16 décembre : ils n'aidaient pas) ; ils restent dans le contenu pour l'ordre et pour Réviser.
  */
 @Composable
-private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activity?, tracker: NextTracker, onOpenActivity: (String) -> Unit) {
+private fun ChapterPath(
+    course: Course,
+    chapter: Chapter,
+    progress: CourseProgress,
+    next: Activity?,
+    tracker: NextTracker,
+    onOpenActivity: (String) -> Unit,
+) {
     val lessons = chapter.activities.filter { it.file.type != ActivityType.QUIZ }
     val quizzes = chapter.activities.filter { it.file.type == ActivityType.QUIZ }
+    val arts = remember(chapter.id) { LessonArt.of(chapter, course) }
     lessons.forEachIndexed { i, activity ->
         LessonRow(
             activity = activity,
+            art = arts.getValue(activity.id),
             completed = progress.isCompleted(activity),
             isNext = next == activity,
             connectorBelow = i < lessons.lastIndex,
@@ -818,11 +775,12 @@ private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activi
 }
 
 private val NodeSize = 74.dp
-private val ImageSize = 60.dp
+private val MedalSize = 60.dp
 
 @Composable
 private fun LessonRow(
     activity: Activity,
+    art: LessonArt,
     completed: Boolean,
     isNext: Boolean,
     connectorBelow: Boolean,
@@ -835,38 +793,43 @@ private fun LessonRow(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LessonNode(activity, completed, isNext)
+            LessonNode(activity.file.type, art, completed, isNext)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    TypePill(activity.file.type)
-                    if (isNext) NextPill()
-                }
-                Spacer(Modifier.height(4.dp))
                 RichText(activity.file.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 19.sp))
-                Text(
-                    durationText(TimeEstimate.minutes(activity)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                MetaLine(stringResource(activity.file.type.label()), durationText(TimeEstimate.minutes(activity)))
             }
         }
-        if (connectorBelow) {
-            Box(
-                Modifier.padding(start = NodeSize / 2 - 3.dp, top = 2.dp, bottom = 2.dp)
-                    .width(6.dp).height(22.dp)
-                    .background(if (completed) green else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(3.dp)),
+        if (connectorBelow) PathDots(if (completed) green else MaterialTheme.colorScheme.outline)
+    }
+}
+
+/** Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature. */
+@Composable
+private fun LessonMedal(type: ActivityType, art: LessonArt) {
+    val color = AppTheme.colors.forType(type)
+    val image = (art as? LessonArt.Picture)?.let { IconImages.of(it.icon) }
+    Box(Modifier.size(MedalSize).clip(CircleShape).background(color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+        when {
+            image != null -> Image(painterResource(image), contentDescription = null, modifier = Modifier.size(40.dp))
+            // Muet pour un lecteur d'écran : le titre de la leçon suffit.
+            art is LessonArt.Word -> ArabicCell(
+                art.ar,
+                width = with(LocalDensity.current) { 48.dp.roundToPx() },
+                size = 21.sp,
+                modifier = Modifier.clearAndSetSemantics { },
+                color = color,
+                fontWeight = FontWeight.Bold,
             )
+            else -> LouraIcon(type.symbol(), size = 30.dp)
         }
     }
 }
 
-/** Image ronde de la leçon : anneau vert si terminée, doré si c'est la leçon proposée. */
+/** Le médaillon et son anneau : vert si la leçon est terminée, doré si c'est la leçon proposée. */
 @Composable
-private fun LessonNode(activity: Activity, completed: Boolean, isNext: Boolean) {
-    val colors = AppTheme.colors
+private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, isNext: Boolean) {
     val scheme = MaterialTheme.colorScheme
-    val typeColor = colors.forType(activity.file.type)
     val ring = when {
         completed -> scheme.primary
         isNext -> scheme.secondary
@@ -874,17 +837,7 @@ private fun LessonNode(activity: Activity, completed: Boolean, isNext: Boolean) 
     }
     Box(Modifier.size(NodeSize), contentAlignment = Alignment.Center) {
         Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
-        Box(
-            Modifier.size(ImageSize).clip(CircleShape).background(typeColor.copy(alpha = 0.16f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            val image = IconImages.of(activity.file.icon)
-            if (image != null) {
-                Image(painterResource(image), contentDescription = null, modifier = Modifier.size(40.dp))
-            } else {
-                Icon(activity.file.type.icon(), contentDescription = null, tint = typeColor, modifier = Modifier.size(30.dp))
-            }
-        }
+        LessonMedal(type, art)
         val badge = when {
             completed -> scheme.primary
             isNext -> scheme.secondary
@@ -908,26 +861,12 @@ private fun LessonNode(activity: Activity, completed: Boolean, isNext: Boolean) 
     }
 }
 
+/** Le chemin d'une leçon à la suivante : deux points de calame. */
 @Composable
-private fun TypePill(type: ActivityType) {
-    val color = AppTheme.colors.forType(type)
-    Box(Modifier.background(color.copy(alpha = 0.14f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp)) {
-        Text(
-            stringResource(type.label()).uppercase(),
-            color = color,
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
-        )
-    }
-}
-
-@Composable
-private fun NextPill() {
-    Box(Modifier.background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp)) {
-        Text(
-            stringResource(R.string.lesson_next).uppercase(),
-            color = MaterialTheme.colorScheme.onSecondary,
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
-        )
+private fun PathDots(color: Color) {
+    Canvas(Modifier.padding(start = NodeSize / 2 - 5.dp).width(10.dp).height(26.dp)) {
+        val radius = 4.2.dp.toPx()
+        for (y in listOf(0.27f, 0.73f)) calamDot(Offset(size.width / 2, size.height * y), radius, color)
     }
 }
 
@@ -953,15 +892,11 @@ private fun CheckpointCard(done: Boolean, isNext: Boolean, minutes: Int, modifie
                 .background(scheme.secondary.copy(alpha = 0.3f)),
             contentAlignment = Alignment.Center,
         ) {
-            Image(
-                painterResource(if (done) R.drawable.ui_trophy else R.drawable.ui_flag),
-                contentDescription = null,
-                modifier = Modifier.size(40.dp),
-            )
+            if (done) LouraTrophy(size = 42.dp) else LouraFlag(size = 40.dp)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.checkpoint_title), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+            Text(stringResource(R.string.checkpoint_title), style = MaterialTheme.typography.titleLarge)
             Text(
                 stringResource(if (done) R.string.checkpoint_done else R.string.checkpoint_text),
                 style = MaterialTheme.typography.bodyMedium,
