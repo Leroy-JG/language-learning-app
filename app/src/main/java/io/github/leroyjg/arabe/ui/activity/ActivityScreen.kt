@@ -14,7 +14,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -74,7 +73,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -138,6 +136,7 @@ import io.github.leroyjg.arabe.review.ReviewExercise
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewRules
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.Figure
 import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -429,7 +428,7 @@ internal fun NothingToReview(onClose: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        Image(painterResource(R.drawable.icon_books), contentDescription = null, modifier = Modifier.size(96.dp))
+        CourseBadge("medine-t1", size = 88.dp)
         Text(stringResource(R.string.review_nothing), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Button(onClick = onClose, shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.back)) }
     }

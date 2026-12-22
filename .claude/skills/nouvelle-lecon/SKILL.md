@@ -56,7 +56,8 @@ Copier la structure des leçons existantes (`l01` à `l03`), qui marche bien :
 - `id` stable `w:<translit>` / `p:<…>` (jamais réutiliser un id existant, même supprimé).
 - `ar` entièrement vocalisé (y compris tanwin, shadda, sukun, hamza de liaison écrite comme dans les
   leçons existantes : `اِسْمٌ`, `الْكِتَابُ` ; `هٰذَا` avec alif suscrit). `fr` exact (« un/une » pour le tanwin, « du/de la » pour
-  une matière). `translit` saisie à la main, cohérente avec les leçons précédentes.
+  une matière). `translit` saisie à la main, selon la convention écrite en tête de `tools/controle_translit.py`
+  (terminaisons écrites, hamza du début non notée, liaisons, `as·halu`), que la CI vérifie.
 - `gender` (`m`/`f`) pour **chaque nom** ; jamais pour adjectifs, particules, phrases.
 - `plural` si le PDF le donne (vérifié dans un dictionnaire de référence), `icon` si une icône
   existe (`core/.../content/Icons.kt`), `note` pour ce qu'il faut savoir, `example` court.
@@ -688,7 +689,7 @@ python3 tools/preview_content.py app/src/main/assets/content/ar <scratchpad>/ape
 Le validateur doit dire `OK`. Lire l'aperçu HTML en entier, écran par écran, comme un élève.
 
 Ajouter : `python3 tools/controle_qualite.py` (typographie française, nombre d'écrans, bilan en
-dernier, voyelles, translit) : doit afficher « Aucun avertissement ».
+dernier, voyelles, translit) : doit afficher « Aucun avertissement » ; et `python3 tools/controle_translit.py` : « 0 écart(s) ».
 
 ## Socle de qualité (non négociable, même si l'usage est limité)
 

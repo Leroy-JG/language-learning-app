@@ -47,6 +47,9 @@ jobs:
       - name: Lexique des compréhensions orales
         run: python3 tools/controle_lexique_ecoutes.py --strict
 
+      - name: Prononciation en lettres latines
+        run: python3 tools/controle_translit.py --strict
+
       - name: Clé de signature
         env:
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}

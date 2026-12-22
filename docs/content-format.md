@@ -204,7 +204,7 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
 | `kind` | oui | `word` ou `phrase` |
 | `ar` | oui | texte arabe vocalisé |
 | `fr` | oui | traduction affichée ; unique parmi les éléments d'un même chapitre (sinon un QCM pourrait avoir deux bonnes réponses) |
-| `translit` | non | translittération écrite à la main (jamais générée) |
+| `translit` | non | translittération écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py` |
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
 | `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
 | `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |

@@ -765,7 +765,7 @@ internal fun EmptyState(text: String, action: String, onAction: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        Image(painterResource(R.drawable.icon_books), contentDescription = null, modifier = Modifier.size(96.dp))
+        CourseBadge("medine-t1", size = 88.dp)
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Button(onClick = onAction, shape = RoundedCornerShape(16.dp)) { Text(action) }
     }

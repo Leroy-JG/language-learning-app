@@ -35,6 +35,9 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - **Un encadré** (`note`) : une remarque en passant est une simple puce ; seuls « Attention », « Pour retenir » et « Le
   savais-tu ? » ont une carte, au titre surligné.
 - **Une icône** : prendre ou dessiner une `LouraIcon` (carré de 24, formes pleines, vert et or) ; pas d'emoji dans l'app.
+- **Les images à contour noir** (OpenMoji) illustrent un mot de vocabulaire, jamais l'interface : un écran vide montre la pastille
+  du cours (`CourseBadge`).
+- **Les couleurs du thème** sont toutes fixées dans `Theme.kt` : un rôle oublié garde la lavande ou le rose d'usine d'Android.
 - **Le médaillon d'une leçon** montre ce qu'elle enseigne : son image, sinon un mot arabe de la leçon (`content/LessonArt.kt`,
   champ `word` de `docs/content-format.md`), sinon le symbole de sa nature.
 - **Les textes** (`strings.xml`) : d'abord un titre qui se suffit. Une phrase seulement si elle apprend quelque chose d'utile à ce
