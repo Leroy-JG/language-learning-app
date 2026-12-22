@@ -520,6 +520,10 @@ après le chapitre indiqué. Chacun a une seule partie et une seule activité (`
 final, dont la réussite **valide le tome**). Une telle activité ne contient que des écrans `question` et `multi`.
 
 Règles propres à ces activités :
+- **Ordre des questions** : dans un `exam`, l'app mélange les questions à chaque démarrage (`sessionOrder`, 22 décembre) :
+  chaque question doit se comprendre seule, sans renvoi à une autre (« seconde partie », « même phrase »… ; vérifié par
+  `ExamTest`). Un `test` garde l'ordre du fichier. Quitter un défi ou un examen fait tout recommencer (choix de
+  l'utilisateur : pas de reprise).
 - **Une seule tentative** par question : une question ratée ne revient pas.
 - **Les voyelles sont toujours affichées**, quel que soit le réglage (beaucoup de questions portent sur elles) ;
   deux choix peuvent donc ne différer que par les harakat.

@@ -57,6 +57,7 @@ import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.QUIZ_PASS_SCORE
 import io.github.leroyjg.arabe.engine.TestScoring
+import io.github.leroyjg.arabe.engine.sessionOrder
 
 /** Résultat affiché dans le panneau de correction. */
 data class Feedback(
@@ -151,7 +152,7 @@ class PlayerViewModel(
 
     /** Quiz noté ou examen : une seule tentative par question. */
     private val graded = (kind as? SessionKind.Lesson)?.activity?.file?.type?.isGraded == true
-    private var session = ActivitySession(screens, retryMissed = !graded)
+    private var session = newSession()
     private var pendingOutcome: Outcome = Outcome.VIEWED
     private val itemResults = mutableMapOf<String, Boolean>()
     private val remarkScreens = mutableSetOf<String>()
@@ -566,8 +567,14 @@ class PlayerViewModel(
         else -> emptySet()
     }
 
+    /** Une séance neuve ; un examen mélange ses questions à chaque fois (l'ordre reste le même si l'écran tourne). */
+    private fun newSession(): ActivitySession {
+        val type = (kind as? SessionKind.Lesson)?.activity?.file?.type
+        return ActivitySession(sessionOrder(type, screens), retryMissed = !graded)
+    }
+
     fun restart() {
-        session = ActivitySession(screens, retryMissed = !graded)
+        session = newSession()
         itemResults.clear()
         remarkScreens.clear()
         combo = 0
