@@ -11,7 +11,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeEvaluator.kt` (463 l.) — BadgeEvaluator:29
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeInput.kt` (140 l.) — SessionRecord:16, BadgeCounters:45, CardFacts:72, BadgeInput:135
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/Calendar.kt` (25 l.) — CivilDate:7
-- `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/Conjugation.kt` (164 l.) — ConjugationFile:17, Person:25, Tense:38, VerbFamily:42, VerbTable:54, Conjugations:82
+- `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/Conjugation.kt` (176 l.) — ConjugationFile:19, Person:27, Tense:40, VerbFamily:44, VerbTable:56, Conjugations:84
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationDeck.kt` (130 l.) — ConjugationCard:7, ConjugationDeck:43
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationExercises.kt` (497 l.) — ConjugationType:30, ConjugationExercise:36, ConjugationTexts:46, ConjugationSentence:76, ConjugationExercises:79
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationIndex.kt` (266 l.) — FormParts:8, VerbForm:11, ConjugationIndex:14, ConjugationUnlock:191
@@ -36,10 +36,10 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/Fsrs.kt` (116 l.) — Grade:10, Memory:30, Fsrs:42
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewCard.kt` (106 l.) — CardKind:4, ReviewCard:24, Mastery:36, ReviewScheduler:48
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewPlanner.kt` (315 l.) — ReviewExercise:20, GradedKey:23, Completion:26, ReviewRules:29, ReviewPlanner:111
-- `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (108 l.) — main:19, courseDirs:31, audioRoot:34, validate:36, validateConjugations:70, ManifestEntry:81, audioManifest:89
+- `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (122 l.) — main:21, courseDirs:33, audioRoot:36, validate:38, recorded:72, validateConjugations:78, ManifestEntry:95, audioManifest:103
 - `app/src/main/java/io/github/leroyjg/arabe/ArabeApp.kt` (47 l.) — ArabeApp:21, AppContainer:35
 - `app/src/main/java/io/github/leroyjg/arabe/MainActivity.kt` (156 l.) — MainActivity:43, MainRoute:95, ActivityRoute:99, BadgesRoute:103, ReviewRoute:110, AppNavHost:113
-- `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (255 l.) — Sound:22, AudioPlayer:31, PhoneSpeech:175
+- `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (266 l.) — Sound:23, AudioPlayer:32, PhoneSpeech:186
 - `app/src/main/java/io/github/leroyjg/arabe/audio/SoundEffects.kt` (72 l.) — SoundEffects:17, Haptics:55, rememberHaptics:68
 - `app/src/main/java/io/github/leroyjg/arabe/data/Backup.kt` (216 l.) — BackupFile:15, BackupResult:30, BackupCard:42, BackupLog:55, BackupSaved:58, BackupStudyDay:61, BackupManager:71, BackupReader:150
 - `app/src/main/java/io/github/leroyjg/arabe/data/BadgeRepository.kt` (206 l.) — IconPart:33, SessionFacts:36, BadgeRepository:60
@@ -74,7 +74,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupActions.kt` (49 l.) — BackupActions:18, rememberBackupActions:25
 - `app/src/main/java/io/github/leroyjg/arabe/ui/badges/BadgeArt.kt` (159 l.) — Metal:34, Metals:36, PreparedIcon:58, DrawScope.drawBadgeCoin:80, DrawScope.drawIcon:122, BadgeCoin:143, badgeBitmap:152
 - `app/src/main/java/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt` (393 l.) — levelName:82, BadgesButton:95, MedalIcon:123, BadgesScreen:154, SectionTitle:202, BadgeCell:212, BadgeDialog:241, NewBadgeHost:347, formatDay:371, shareBadge:378
-- `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/ConjugationSession.kt` (235 l.) — learnedItems:66, ConjugationSession:70, ConjugationSessionHolder:76, ConjugationSessionScreen:132, AppConjugationTexts:198
+- `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/ConjugationSession.kt` (245 l.) — learnedItems:67, ConjugationSession:71, ConjugationSessionHolder:77, ConjugationSessionScreen:142, AppConjugationTexts:208
 - `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/ConjugationTab.kt` (256 l.) — VerbEntry:68, ConjugationProgress:77, ConjugationTab:86, VerbRow:210, MasteryPill:239
 - `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/VerbSheet.kt` (319 l.) — VerbSheet:80, VerbTableContent:94, TrainButton:150, VerbHeader:171, PersonRow:199, FormText:247, NoteText:261, LockedNote:267, place:275, VerbTable.otherForms:280, Tense.label:287, Person.label:294, VerbFamily.label:311
 - `app/src/main/java/io/github/leroyjg/arabe/ui/home/HomeScreen.kt` (956 l.) — levelOf:114, LearnScreen:122, NextTracker:256, Modifier.trackedBy:281, NextLessonButton:289, LouraCheck:329, shortLevelTitle:349, LessonSheet:365, LevelHeader:454, durationText:559, ProgressWithBadge:571, LevelSoon:598, ChapterCard:633, LevelRing:718, ChapterRing:745, ChapterPath:775, LessonRow:804, LessonNode:846, TypePill:892, NextPill:904, CheckpointCard:916

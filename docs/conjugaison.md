@@ -178,10 +178,21 @@ Champs d'écran réservés à cet entraînement, refusés dans les cours par la 
 (spot), `parts` (build). Le temps d'étude a une quatrième sorte (`conjugationMillis`), et les cartes entrent dans la
 sauvegarde comme les autres ; la conjugaison compte dans la série des révisions, pas dans les missions des badges.
 
-## 10. Les étapes
+## 10. Étape 4 : les voix (22 décembre)
+
+- Toutes les formes des tableaux (17 152 formes différentes, dont 766 déjà enregistrées avec les leçons) ont leur audio :
+  `Conjugations.recorded`, voix par défaut du cours (`m1`), même fabrication que les autres (`docs/comprehension-orale.md`
+  § 5). Les variantes (« aussi … ») sont écrites, jamais lues : pas d'audio. Coût : environ 163 000 caractères, dans le
+  million gratuit du mois ; poids : environ 60 Mo de plus dans l'APK.
+- L'exercice « Écoute » ne dépend plus de la voix du téléphone quand toutes les formes des verbes appris sont
+  enregistrées (`canListen`, `ConjugationSession.kt`). Restent lues par le téléphone : les phrases à trou des leçons.
+- Une forme corrigée dans `conjugaison.json` donne un nouveau nom de fichier : relancer `audioManifest`, puis
+  `generate_audio.py` et `--nettoyer`. `validateContent` signale les formes sans audio (avertissement).
+
+## 11. Les étapes
 
 1. **Les tableaux** (fait, § 7) : données et outil, recoupement, relecture.
 2. **La consultation** (faite, § 8) : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
    d'un mot et la bulle d'un dialogue.
 3. **L'entraînement** (fait, § 9) : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
-4. **Les finitions** : audio des formes (voix Google), badges éventuels.
+4. **Les finitions** (§ 10) : audio des formes (voix Google), badges éventuels.
