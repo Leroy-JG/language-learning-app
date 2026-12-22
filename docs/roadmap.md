@@ -41,9 +41,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   majuscules colorées, encadrés au titre surligné, icônes dessinées à la place des emojis, coupe au lām, textes des
   réglages et de l'accueil raccourcis, médaillon de chaque leçon = le mot arabe qu'elle enseigne (`LessonArt.kt`), lieux
   variés dans les dialogues.
-- **À faire : 111 enregistrements à redemander (22 décembre).** La voix dit « a » au lieu de « i » au début de mots à alif de
+- **À faire : 116 enregistrements à redemander (22 décembre).** La voix dit « a » au lieu de « i » au début de mots à alif de
   liaison, surtout devant ح et ع (« aʿtadhara » pour اِعْتَذَرَ) : 7 cartes de mots (اِعْتَذَرَ, اِعْتَمَرَ, اِحْتَرَقَ, اِعْوَجَّ, اِعْشَوْشَبَ,
-  اِحْلَوْلَى, اِحْرَنْبَى) et des formes conjuguées. Mesuré avec `tools/voyelles_audio.py` (résonances de la première voyelle), pas
+  اِحْلَوْلَى, اِحْرَنْبَى), des formes conjuguées et cinq mots de dialogues. Mesuré avec `tools/voyelles_audio.py` (résonances de la première voyelle), pas
   écouté. Pour les refaire, avec la clé Google (environnement « language-learning-app ») : `./gradlew -p core audioManifest`,
   `python3 tools/generate_audio.py` (le son de اِلْتِقَاءُ السَّاكِنَيْنِ manque), puis `python3 tools/generate_audio.py --voyelles`. L'outil
   envoie maintenant l'alif de tête comme une hamza (`a_dire`), que la voix lit toujours bien.

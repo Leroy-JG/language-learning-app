@@ -21,10 +21,45 @@ from pathlib import Path
 FATHA, DAMMA, KASRA = "\u064e", "\u064f", "\u0650"
 HZ = 16000
 
+# Chaque voix a son timbre : F1 et F2 de son « a », médianes de ses enregistrements (22 décembre). Les seuils sont réglés
+# sur Charon, la voix des mots, et suivent ces repères pour les voix des dialogues.
+A_DE_CHARON = (576, 1447)
+A_DES_VOIX = {
+    "Achernar": (790, 2053), "Achird": (657, 1678), "Algenib": (557, 1530), "Algieba": (512, 1512), "Alnilam": (668, 1691),
+    "Aoede": (770, 2026), "Autonoe": (712, 1817), "Despina": (868, 2033), "Enceladus": (551, 1526), "Fenrir": (697, 1696),
+    "Iapetus": (574, 1623), "Kore": (816, 1727), "Laomedeia": (764, 1841), "Leda": (790, 1900), "Orus": (656, 1639),
+    "Puck": (688, 1754), "Pulcherrima": (741, 1739), "Rasalgethi": (687, 1646), "Sadachbia": (594, 1507),
+    "Sadaltager": (637, 1584), "Schedar": (640, 1596), "Sulafat": (835, 1843), "Umbriel": (669, 1612),
+    "Vindemiatrix": (799, 1783), "Zephyr": (793, 1985), "Zubenelgenubi": (622, 1445),
+}
+
+
+# Noms à alif de liaison dont la troisième lettre peut porter la damma du nominatif : ils commencent toujours par « i ».
+NOMS_EN_I = ("اسْم", "ابْن", "امْر", "اثْن")
+
+
+def a_dire(texte: str) -> str:
+    """Le texte envoyé à Google : un alif de liaison en tête s'y écrit comme une hamza (اِحْمَرَّ → إِحْمَرَّ).
+
+    Au début d'une phrase les deux se prononcent pareil, mais la voix lisait parfois l'alif « a », sur le modèle
+    de أَحْمَرُ (22 décembre). L'article et le reste du texte ne changent pas, ni le nom du fichier.
+    """
+    texte = unicodedata.normalize("NFC", texte)
+    m = re.match("([«(\\s]*)ا([\u064e-\u0650]?)(?=[\u0621-\u064a][\u064b-\u0650]*[\u0651\u0652])", texte)
+    if not m:
+        return texte
+    mot, voyelle = texte[m.start(2) - 1:], m[2]
+    if not voyelle:
+        if mot.startswith("ال") and not re.match("الْت[\u064e\u0650]", mot):
+            return texte  # l'article
+        ordre = re.match("ا[\u0621-\u064a]\u0652[\u0621-\u064a]\u064f", mot) and not mot.startswith(NOMS_EN_I)
+        voyelle = "\u064f" if ordre else "\u0650"  # اُكْتُبْ, mais اِسْمُهُ
+    return m[1] + ("إ" if voyelle == "\u0650" else "أ") + voyelle + texte[m.end():]
+
 
 def attendue(texte: str) -> str | None:
     """« i » ou « u » quand le texte commence par l'une de ces voyelles ; None sinon (le « a » n'est pas contrôlé)."""
-    m = re.match("[«(\\s]*[أإا]([" + FATHA + DAMMA + KASRA + "])", unicodedata.normalize("NFC", texte))
+    m = re.match("[«(\\s]*[أإ]([" + FATHA + DAMMA + KASRA + "])", a_dire(texte))
     return {DAMMA: "u", KASRA: "i"}.get(m[1]) if m else None
 
 
@@ -80,11 +115,12 @@ def debut(son: Path) -> tuple[int, int] | None:
     return int(m[0]), int(m[1])
 
 
-def mal_dite(voyelle: str, mesure: tuple[int, int] | None) -> bool:
+def mal_dite(voyelle: str, mesure: tuple[int, int] | None, voix: str) -> bool:
     """Seuils prudents : aucun mot à hamza écrite n'est signalé. Un « u » devant un nūn (اُنْصُرْ) garde un F1 moyen."""
     if mesure is None:
         return False
-    f1, f2 = mesure
+    a = A_DES_VOIX.get(voix.split("-")[-1], A_DE_CHARON)
+    f1, f2 = mesure[0] * A_DE_CHARON[0] / a[0], mesure[1] * A_DE_CHARON[1] / a[1]
     return f1 > 520 and f2 < 1600 if voyelle == "i" else f1 > 640 or (f1 < 390 and f2 > 1600)
 
 
@@ -93,22 +129,22 @@ def _un(args: tuple[str, str, str]) -> tuple[str, str, tuple[int, int] | None]:
     return chemin, texte, debut(Path(chemin))
 
 
-def fautes(entrees: list[tuple[str, str]], processus: int = 4) -> list[tuple[str, str, tuple[int, int]]]:
-    """Parmi des (fichier, texte), ceux dont la première voyelle est mal dite."""
-    travail = [(f, t, v) for f, t in entrees if (v := attendue(t))]
-    voyelles = {f: v for f, _, v in travail}
+def fautes(entrees: list[tuple[str, str, str]], processus: int = 4) -> list[tuple[str, str, tuple[int, int]]]:
+    """Parmi des (fichier, texte, voix), ceux dont la première voyelle est mal dite."""
+    travail = [(f, t, v) for f, t, _ in entrees if (v := attendue(t))]
+    voyelles, voix = {f: v for f, _, v in travail}, {f: x for f, _, x in entrees}
     with ProcessPoolExecutor(processus) as pool:
-        return [(f, t, m) for f, t, m in pool.map(_un, travail, chunksize=25) if mal_dite(voyelles[f], m)]
+        return [(f, t, m) for f, t, m in pool.map(_un, travail, chunksize=25) if mal_dite(voyelles[f], m, voix[f])]
 
 
 def main() -> int:
     import generate_audio as g
     manifeste = json.loads(g.MANIFESTE.read_text(encoding="utf-8"))
-    presents = [(str(f), e["text"]) for e in manifeste if (f := g.fichier(e)) is not None]
+    presents = [(str(f), e["text"], e["voice"]) for e in manifeste if (f := g.fichier(e)) is not None]
     trouvees = fautes(presents)
     for f, texte, (f1, f2) in trouvees:
         print(f"{Path(f).name} « {texte} » : F1 {f1}, F2 {f2}")
-    print(f"{sum(1 for _, t in presents if attendue(t))} enregistrements écoutés, {len(trouvees)} mal dits.")
+    print(f"{sum(1 for _, t, _ in presents if attendue(t))} enregistrements écoutés, {len(trouvees)} mal dits.")
     return 1 if trouvees else 0
 
 

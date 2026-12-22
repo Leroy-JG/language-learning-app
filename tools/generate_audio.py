@@ -45,11 +45,12 @@ import sys
 import tempfile
 import threading
 import time
-import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
+
+from voyelles_audio import a_dire
 
 RACINE = Path(__file__).resolve().parent.parent
 MANIFESTE = RACINE / "core/build/audio-manifest.json"
@@ -105,29 +106,6 @@ def en_mp3(wav: bytes) -> bytes:
 def vitesse(rate: str) -> float:
     """« -10% » (course.json) → 0,9 (speakingRate de Google)."""
     return round(1 + int(rate.rstrip("%")) / 100, 3)
-
-
-# Noms à alif de liaison dont la troisième lettre peut porter la damma du nominatif : ils commencent toujours par « i ».
-NOMS_EN_I = ("اسْم", "ابْن", "امْر", "اثْن")
-
-
-def a_dire(texte: str) -> str:
-    """Le texte envoyé à Google : un alif de liaison en tête s'y écrit comme une hamza (اِحْمَرَّ → إِحْمَرَّ).
-
-    Au début d'une phrase les deux se prononcent pareil, mais la voix lisait parfois l'alif « a », sur le modèle
-    de أَحْمَرُ (22 décembre). L'article et le reste du texte ne changent pas, ni le nom du fichier.
-    """
-    texte = unicodedata.normalize("NFC", texte)
-    m = re.match("([«(\\s]*)ا([\u064e-\u0650]?)(?=[\u0621-\u064a][\u064b-\u0650]*[\u0651\u0652])", texte)
-    if not m:
-        return texte
-    mot, voyelle = texte[m.start(2) - 1:], m[2]
-    if not voyelle:
-        if mot.startswith("ال") and not re.match("الْت[\u064e\u0650]", mot):
-            return texte  # l'article
-        ordre = re.match("ا[\u0621-\u064a]\u0652[\u0621-\u064a]\u064f", mot) and not mot.startswith(NOMS_EN_I)
-        voyelle = "\u064f" if ordre else "\u0650"  # اُكْتُبْ, mais اِسْمُهُ
-    return m[1] + ("إ" if voyelle == "\u0650" else "أ") + voyelle + texte[m.end():]
 
 
 class Compteur:
@@ -294,7 +272,7 @@ def refaire_voyelles(manifeste: list[dict], cle: str, paralleles: int) -> int:
     """Redemande les mots dont la première voyelle est mal dite, jusqu'à une prise juste."""
     import voyelles_audio as v
     entrees = {str(f): e for e in manifeste if (f := fichier(e)) is not None}
-    a_refaire = v.fautes([(f, e["text"]) for f, e in entrees.items()], os.cpu_count() or 4)
+    a_refaire = v.fautes([(f, e["text"], e["voice"]) for f, e in entrees.items()], os.cpu_count() or 4)
     print(f"{len(a_refaire)} mots à refaire.")
     session, compteur = requests.Session(), Compteur()
 
@@ -303,7 +281,7 @@ def refaire_voyelles(manifeste: list[dict], cle: str, paralleles: int) -> int:
         for _ in range(PRISES):
             essai = Path(f).with_suffix(".part")
             essai.write_bytes(synthese(session, cle, compteur, entrees[f], "webm"))
-            if not v.mal_dite(v.attendue(texte), v.debut(essai)):
+            if not v.mal_dite(v.attendue(texte), v.debut(essai), entrees[f]["voice"]):
                 essai.rename(Path(f).with_suffix(".webm"))
                 return None
             essai.unlink()
