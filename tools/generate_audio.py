@@ -6,7 +6,8 @@ toutes validées à l'écoute, remplacent les voix d'Azure. Elles prononcent la 
 phrase, et la liaison (« raḥmatu llāhi ») ; les questions gardent le simple « ؟ » (essai « A »).
 
 Ce qui est enregistré : le mot (ou la phrase) de chaque élément, les lignes et les mots nouveaux des
-compréhensions orales, les répliques des dialogues, et la phrase des dictées sans élément (`Audio.recorded` dans
+compréhensions orales, les répliques des dialogues, les formes des tableaux de conjugaison
+(`Conjugations.recorded`), et la phrase des dictées sans élément (`Audio.recorded` dans
 core). Tout le reste est lu par la voix du téléphone. Format : Opus dans un conteneur WebM (`.webm`) ; l'app lit
 encore les anciens MP3.
 
@@ -247,13 +248,24 @@ def main() -> int:
         return cible.name
 
     faits = 0
+    rates: list[str] = []
     with ThreadPoolExecutor(max_workers=args.paralleles) as pool:
-        for futur in as_completed([pool.submit(un, e) for e in a_faire]):
-            futur.result()
+        futurs = {pool.submit(un, e): e for e in a_faire}
+        for futur in as_completed(futurs):
+            try:
+                futur.result()
+            except RuntimeError as err:  # une forme refusée n'arrête pas les autres ; relancer l'outil la reprend
+                rates.append(futurs[futur]["text"])
+                print(f"  ÉCHEC « {futurs[futur]['text']} » : {err}", file=sys.stderr, flush=True)
+                if len(rates) >= 20:
+                    pool.shutdown(cancel_futures=True)
+                    raise SystemExit("Trop d'échecs : arrêt.")
             faits += 1
             if faits % 100 == 0 or faits == len(a_faire):
                 print(f"  {faits}/{len(a_faire)}", flush=True)
-    return 0
+    if rates:
+        print(f"{len(rates)} audio(s) non générés : {rates}")
+    return 1 if rates else 0
 
 
 if __name__ == "__main__":

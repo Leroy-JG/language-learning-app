@@ -1,6 +1,9 @@
 package io.github.leroyjg.arabe.conjugation
 
 import io.github.leroyjg.arabe.TestContent
+import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.content.Audio
+import io.github.leroyjg.arabe.content.AudioNeed
 import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.FileContentSource
@@ -26,6 +29,18 @@ class ConjugationTest {
         val issues = Conjugations.validate(file, TestContent.course)
         assertTrue(issues.isEmpty(), issues.take(20).joinToString("\n"))
         assertTrue(file.verbs.size > 500)
+    }
+
+    @Test
+    fun `chaque forme d'un tableau est dans la liste des audios à enregistrer`() {
+        val course = TestContent.course
+        val recorded = Conjugations.recorded(file, course).mapTo(mutableSetOf()) { Audio.path(course, it) }
+        assertTrue(recorded.size > 15_000, "${recorded.size} formes")
+        // Le chemin que cherche l'app quand on touche une forme.
+        fun path(form: String) = Audio.path(course, AudioNeed(ArabicScript.nfc(form), course.file.defaultVoice))
+        for (v in file.verbs) for (t in Tense.entries) for (p in Person.entries) {
+            v.form(t, p)?.let { assertTrue(path(it) in recorded, "${v.item} $t $p") }
+        }
     }
 
     @Test

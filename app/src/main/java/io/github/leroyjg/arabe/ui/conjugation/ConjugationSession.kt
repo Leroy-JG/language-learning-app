@@ -31,6 +31,7 @@ import io.github.leroyjg.arabe.conjugation.ConjugationPlanner
 import io.github.leroyjg.arabe.conjugation.ConjugationTexts
 import io.github.leroyjg.arabe.conjugation.ConjugationType
 import io.github.leroyjg.arabe.conjugation.ConjugationUnlock
+import io.github.leroyjg.arabe.conjugation.Conjugations
 import io.github.leroyjg.arabe.conjugation.Person
 import io.github.leroyjg.arabe.conjugation.Tense
 import io.github.leroyjg.arabe.content.Course
@@ -89,14 +90,11 @@ class ConjugationSessionHolder(
 
     init {
         viewModelScope.launch {
-            // La voix du téléphone met un instant à démarrer ; sans elle, pas d'exercice d'écoute.
-            val audio = container.audio
-            withTimeoutOrNull(VOICE_WAIT_MILLIS) { snapshotFlow { audio.speechStatus }.first { it != PhoneSpeech.Status.STARTING } }
-            val listening = audio.speechStatus == PhoneSpeech.Status.READY
             val index = container.content.conjugations.filterNotNull().first()
             container.review.idle()
             val cards = container.review.cards.first()
             val done = container.progress.completed.first()
+            val listening = canListen(container, course, index, learnedItems(cards) + listOfNotNull(verb))
             session = withContext(Dispatchers.Default) {
                 val today = container.review.today()
                 val learned = learnedItems(cards) + listOfNotNull(verb)
@@ -117,6 +115,18 @@ class ConjugationSessionHolder(
             }
             loading = false
         }
+    }
+
+    /** L'exercice d'écoute demande que chaque forme s'entende : enregistrée dans l'app, sinon lue par le téléphone. */
+    private suspend fun canListen(container: AppContainer, course: Course, index: ConjugationIndex, learned: Set<String>): Boolean {
+        val audio = container.audio
+        val recorded = withContext(Dispatchers.Default) {
+            learned.all { item -> index.ofItem(item)?.let { v -> Conjugations.spoken(v).all { audio.isRecorded(course, it) } } ?: true }
+        }
+        if (recorded) return true
+        // La voix du téléphone met un instant à démarrer.
+        withTimeoutOrNull(VOICE_WAIT_MILLIS) { snapshotFlow { audio.speechStatus }.first { it != PhoneSpeech.Status.STARTING } }
+        return audio.speechStatus == PhoneSpeech.Status.READY
     }
 
     private companion object {

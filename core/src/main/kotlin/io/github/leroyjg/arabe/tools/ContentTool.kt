@@ -2,8 +2,10 @@ package io.github.leroyjg.arabe.tools
 
 import io.github.leroyjg.arabe.conjugation.Conjugations
 import io.github.leroyjg.arabe.content.Audio
+import io.github.leroyjg.arabe.content.AudioNeed
 import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.ContentLoader
+import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.FileContentSource
 import io.github.leroyjg.arabe.content.Validator
 import kotlinx.serialization.Serializable
@@ -51,14 +53,14 @@ private fun validate(content: File): Int {
         report.errors.forEach { println("  ERREUR $it") }
         println(if (report.ok) "  OK" else "  ${report.errors.size} erreur(s)")
         failed = failed || !report.ok
-        failed = validateConjugations(content, dir) || failed
+        failed = validateConjugations(content, dir, audioExists) || failed
     }
     // Les audios qui ne servent plus (mot corrigé ou retiré) alourdissent l'APK : on les signale.
     val files = audioRoot.listFiles()?.filter { it.isFile }?.map { it.name }.orEmpty()
     if (files.isNotEmpty()) {
         val expected = courses.flatMap { dir ->
             val course = ContentLoader(FileContentSource(content)).load(dir).course ?: return@flatMap emptyList()
-            Audio.recorded(course).map { Audio.stem(Audio.path(course, it).removePrefix("${Audio.DIR}/")) }
+            recorded(content, dir, course).map { Audio.stem(Audio.path(course, it).removePrefix("${Audio.DIR}/")) }
         }.toSet()
         val extra = files.filterNot { Audio.stem(it) in expected }.sorted()
         if (extra.isNotEmpty()) println("  AVERTISSEMENT ${extra.size} audio(s) qui ne servent plus (tools/generate_audio.py --nettoyer), ex. ${extra.take(3)}")
@@ -66,14 +68,26 @@ private fun validate(content: File): Int {
     return if (failed) 1 else 0
 }
 
+/** Tous les audios à enregistrer d'un cours : ceux des leçons et les formes des tableaux de conjugaison. */
+private fun recorded(content: File, dir: String, course: Course): Set<AudioNeed> {
+    val conjugations = Conjugations.load(FileContentSource(content), dir, mutableListOf())
+    return Audio.recorded(course) + conjugations?.let { Conjugations.recorded(it, course) }.orEmpty()
+}
+
 /** Les tableaux du module de conjugaison (`<cours>/conjugaison.json`), s'il y en a : renvoie true en cas d'erreur. */
-private fun validateConjugations(content: File, dir: String): Boolean {
+private fun validateConjugations(content: File, dir: String, audioExists: ((String) -> Boolean)?): Boolean {
     val issues = mutableListOf<ContentIssue>()
     val file = Conjugations.load(FileContentSource(content), dir, issues) ?: return issues.isNotEmpty().also { issues.forEach { println("  ERREUR $it") } }
     val course = ContentLoader(FileContentSource(content)).load(dir).course ?: return true
     issues += Conjugations.validate(file, course)
     println("  Conjugaison : ${file.verbs.size} verbes")
     issues.forEach { println("  ERREUR $it") }
+    if (audioExists != null) {
+        val missing = Conjugations.recorded(file, course).filterNot { need -> Audio.variants(Audio.path(course, need)).any(audioExists) }
+        if (missing.isNotEmpty()) {
+            println("  AVERTISSEMENT ${missing.size} forme(s) sans audio, lues par la voix du téléphone (tools/generate_audio.py), ex. ${missing.take(3).map { it.text }}")
+        }
+    }
     return issues.isNotEmpty()
 }
 
@@ -95,7 +109,7 @@ private fun audioManifest(content: File, out: File): Int {
             load.issues.forEach { System.err.println("ERREUR $it") }
             return 1
         }
-        for (need in Audio.recorded(course)) {
+        for (need in recorded(content, dir, course)) {
             val voice = course.voice(need.voiceKey)
             entries += ManifestEntry(Audio.path(course, need), voice.provider, voice.name, voice.rate, need.text)
         }

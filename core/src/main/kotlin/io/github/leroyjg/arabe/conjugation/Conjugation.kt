@@ -1,5 +1,7 @@
 package io.github.leroyjg.arabe.conjugation
 
+import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.content.AudioNeed
 import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.ContentJson
 import io.github.leroyjg.arabe.content.ContentSource
@@ -98,6 +100,16 @@ object Conjugations {
             null
         }
     }
+
+    /**
+     * Les formes enregistrées (étape 4) : les trois tableaux de chaque verbe, dans la voix par défaut du cours. Les
+     * variantes (« aussi … ») sont seulement écrites, jamais lues.
+     */
+    fun recorded(file: ConjugationFile, course: Course): Set<AudioNeed> =
+        file.verbs.flatMap(::spoken).mapTo(linkedSetOf()) { AudioNeed(ArabicScript.nfc(it), course.file.defaultVoice) }
+
+    /** Les formes d'un verbe que l'app peut lire à voix haute. */
+    fun spoken(verb: VerbTable): List<String> = verb.past + verb.present + verb.imperative.orEmpty()
 
     /** Erreurs du fichier : verbes reliés au cours, tableaux complets et vocalisés. */
     fun validate(file: ConjugationFile, course: Course): List<ContentIssue> {
