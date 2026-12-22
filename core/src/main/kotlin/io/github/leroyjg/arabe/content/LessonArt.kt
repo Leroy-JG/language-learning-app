@@ -52,11 +52,12 @@ sealed interface LessonArt {
             arabicOf(activity.file.title).firstOrNull { fits(it) }?.let { return Word(it) }
             // Un dialogue ou des exercices n'enseignent pas de mot : leur titre seul peut en citer un.
             if (activity.file.type !in TEACHING) return null
-            val taught = itemsOf(activity, course).map { it.ar } + activity.screens.filterIsInstance<TipScreen>().flatMap { tip ->
-                arabicOf(tip.title) + tip.blocks.flatMap { arabicOf(it) }
-            }
-            // Un mot seul d'abord ; à défaut, un mot d'une phrase.
-            val words = (taught + taught.flatMap { it.split(' ') }).filter { fits(it) && ArabicScript.lettersOnly(it).length > 1 }.map { Word(it) }
+            // D'abord les mots que la leçon présente (même d'une lettre : « وَ ») ; puis ceux de ses explications, seuls ou dans une phrase.
+            val presented = itemsOf(activity, course).map { it.ar }
+            val quoted = activity.screens.filterIsInstance<TipScreen>().flatMap { tip -> arabicOf(tip.title) + tip.blocks.flatMap { arabicOf(it) } }
+            val phrases = presented + quoted
+            val words = (presented + (quoted + phrases.flatMap { it.split(' ') }).filter { ArabicScript.lettersOnly(it).length > 1 })
+                .filter { fits(it) }.map { Word(it) }
             return words.firstOrNull { it !in shown } ?: words.firstOrNull()
         }
 
