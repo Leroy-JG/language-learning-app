@@ -55,6 +55,7 @@ import io.github.leroyjg.arabe.conjugation.ConjugationUnlock
 import io.github.leroyjg.arabe.conjugation.Person
 import io.github.leroyjg.arabe.conjugation.Tense
 import io.github.leroyjg.arabe.conjugation.VerbFamily
+import io.github.leroyjg.arabe.conjugation.VerbForm
 import io.github.leroyjg.arabe.conjugation.VerbTable
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Chapter
@@ -70,10 +71,11 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 /**
  * Le tableau d'un verbe (docs/conjugaison.md) : passé, présent, impératif. Une feuille glissante, pour s'ouvrir de
  * partout (liste des verbes, carte d'un mot, bulle d'un dialogue) sans quitter l'écran. Les formes que l'élève n'a pas
- * encore apprises sont grisées. [initialTense] : le temps du mot touché dans un dialogue.
+ * encore apprises sont grisées. [from] : la forme touchée dans un dialogue ; elle est montrée même si sa leçon n'est
+ * pas faite, puisqu'on vient de la lire.
  */
 @Composable
-fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, initialTense: Tense = Tense.PAST) {
+fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, from: VerbForm? = null) {
     // Ouverte depuis une réplique (de droite à gauche), la feuille se lit quand même de gauche à droite.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         ModalBottomSheet(
@@ -81,13 +83,13 @@ fun VerbSheet(course: Course, verb: VerbTable, onDismiss: () -> Unit, initialTen
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = MaterialTheme.colorScheme.surface,
         ) {
-            VerbTableContent(course, verb, initialTense)
+            VerbTableContent(course, verb, from?.tense ?: Tense.PAST, from)
         }
     }
 }
 
 @Composable
-internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Tense = Tense.PAST) {
+internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Tense, from: VerbForm? = null) {
     val container = LocalAppContainer.current
     val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
     val unlock = remember(course, completed) { ConjugationUnlock(course, completed.orEmpty()) }
@@ -112,20 +114,24 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
             )
             return@Column
         }
-        Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.background) {
-            Column {
-                persons.forEachIndexed { i, person ->
-                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    PersonRow(verb, tense, person, open = unlock.isOpen(verb, tense, person)) { form ->
-                        container.audio.play(course, Sound.OfText(form))
+        if (completed == null) return@Column
+        fun isOpen(person: Person) = unlock.isOpen(verb, tense, person) || from == VerbForm(verb, tense, person)
+        val learned = persons.any { unlock.isOpen(verb, tense, it) }
+        // Un temps pas encore appris : une phrase suffit, avec la forme du dialogue d'où l'on vient.
+        val shown = if (learned) persons else persons.filter(::isOpen)
+        if (shown.isNotEmpty()) {
+            Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.background) {
+                Column {
+                    shown.forEachIndexed { i, person ->
+                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        PersonRow(verb, tense, person, open = isOpen(person)) { form -> container.audio.play(course, Sound.OfText(form)) }
                     }
                 }
             }
+            NoteText(stringResource(R.string.conjugation_table_hint))
         }
-        val open = persons.any { unlock.isOpen(verb, tense, it) }
-        if (open) NoteText(stringResource(R.string.conjugation_table_hint))
         val missing = persons.mapNotNull { unlock.missingLesson(verb, tense, it) }.distinct()
-        if (completed != null && missing.isNotEmpty()) LockedNote(course, missing)
+        if (missing.isNotEmpty()) LockedNote(course, missing, if (learned) R.string.conjugation_locked_note else R.string.conjugation_locked_tense)
     }
 }
 
@@ -197,7 +203,7 @@ private fun PersonRow(verb: VerbTable, tense: Tense, person: Person, open: Boole
             person.pronoun,
             size = 18.sp,
             color = scheme.onSurfaceVariant,
-            textAlign = TextAlign.End,
+            textAlign = TextAlign.Start, // le début d'un texte arabe : à droite
             keepHarakat = true,
             modifier = Modifier.padding(start = 12.dp).widthIn(min = 58.dp),
         )
@@ -226,10 +232,10 @@ private fun NoteText(text: String) {
 
 /** Dit quelle leçon ouvrira les formes grisées (la dernière, s'il en faut plusieurs). */
 @Composable
-private fun LockedNote(course: Course, missing: List<Activity>) {
+private fun LockedNote(course: Course, missing: List<Activity>, @StringRes text: Int) {
     val lesson = missing.maxByOrNull { course.activities.indexOf(it) } ?: return
     val chapter = course.chapter(lesson.chapterId) ?: return
-    NoteText(stringResource(R.string.conjugation_locked_note, lesson.file.title, place(course, chapter)))
+    NoteText(stringResource(text, lesson.file.title, place(course, chapter)))
 }
 
 /** « Tome de Médine 2 · Chapitre 11 ». */

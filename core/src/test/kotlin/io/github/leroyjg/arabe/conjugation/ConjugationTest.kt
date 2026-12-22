@@ -76,7 +76,7 @@ class ConjugationTest {
 
     @Test
     fun `un mot de dialogue retrouve son verbe`() {
-        fun past(word: String, tags: String) = index.ofGloss(word, tags)?.past?.get(Person.HUWA.ordinal)?.let(Conjugations::canonical)
+        fun past(word: String, tags: String) = index.ofGloss(word, tags)?.verb?.past?.get(Person.HUWA.ordinal)?.let(Conjugations::canonical)
         val kataba = Conjugations.canonical("كَتَبَ")
         assertEquals(kataba, past("تَكْتُبُ", "v present 2 m sg nom"))
         assertEquals(kataba, past("وَسَأَكْتُبُهَا", "v present 1 sg nom"))
@@ -85,6 +85,7 @@ class ConjugationTest {
         assertEquals(kataba, past("اكْتُبْ", "v imp 2 m sg"))
         assertEquals(Conjugations.canonical("قَالَ"), past("يَقُلْ", "v present 3 m sg jus"))
         assertEquals(Conjugations.canonical("كَانَ"), past("يَكُنْ", "v present 3 m sg jus"))
+        assertEquals(VerbForm(verb("أَحَبَّ"), Tense.PRESENT, Person.ANA), index.ofGloss("أُحِبُّكَ", "v present 1 sg"))
         assertEquals(null, past("كُتِبَ", "v passe passif 3 m sg"))
         assertEquals(null, past("كِتَابٌ", "n m sg nom"))
     }

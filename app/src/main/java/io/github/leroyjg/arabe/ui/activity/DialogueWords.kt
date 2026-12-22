@@ -51,9 +51,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.Sound
-import io.github.leroyjg.arabe.conjugation.ConjugationIndex
-import io.github.leroyjg.arabe.conjugation.Tense
-import io.github.leroyjg.arabe.conjugation.VerbTable
+import io.github.leroyjg.arabe.conjugation.VerbForm
 import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
@@ -85,9 +83,9 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
     }
     var open by remember(line) { mutableStateOf<Int?>(null) }
     val conjugations by LocalAppContainer.current.content.conjugations.collectAsStateWithLifecycle()
-    // Le tableau du verbe touché s'ouvre par-dessus le dialogue, au temps du mot.
-    var table by remember(line) { mutableStateOf<Pair<VerbTable, Tense>?>(null) }
-    table?.let { (verb, tense) -> VerbSheet(playback.course, verb, onDismiss = { table = null }, initialTense = tense) }
+    // Le tableau du verbe touché s'ouvre par-dessus le dialogue, sur la forme du mot.
+    var table by remember(line) { mutableStateOf<VerbForm?>(null) }
+    table?.let { VerbSheet(playback.course, it.verb, onDismiss = { table = null }, from = it) }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -120,18 +118,15 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             ) {
                                 // La bulle est en français : elle se lit de gauche à droite.
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    val found = remember(conjugations, gloss) {
-                                        val tense = ConjugationIndex.tense(gloss.tags)
-                                        conjugations?.ofGloss(spoken, gloss.tags)?.let { verb -> tense?.let { verb to it } }
-                                    }
+                                    val found = remember(conjugations, gloss) { conjugations?.ofGloss(spoken, gloss.tags) }
                                     GlossBubble(
                                         spoken,
                                         gloss,
                                         classes[i],
-                                        onOpenTable = found?.let { cell ->
+                                        onOpenTable = found?.let { form ->
                                             {
                                                 open = null
-                                                table = cell
+                                                table = form
                                             }
                                         },
                                         onReplay = { playback.play(Sound.OfText(spoken, voiceKey)) },

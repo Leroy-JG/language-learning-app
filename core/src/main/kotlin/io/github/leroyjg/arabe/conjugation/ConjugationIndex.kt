@@ -7,6 +7,9 @@ import io.github.leroyjg.arabe.content.GlossTag
 /** Une forme coupée pour l'affichage : ce qui marque la personne ([prefix], [suffix]) et le reste ([stem]). */
 data class FormParts(val prefix: String, val stem: String, val suffix: String)
 
+/** Le verbe d'un mot de dialogue, avec le temps et la personne de ce mot. */
+data class VerbForm(val verb: VerbTable, val tense: Tense, val person: Person)
+
 /** Les tableaux de conjugaison d'un cours, retrouvés par élément ou par mot d'un dialogue. */
 class ConjugationIndex(val file: ConjugationFile) {
     /** Dans l'ordre du parcours. */
@@ -29,13 +32,18 @@ class ConjugationIndex(val file: ConjugationFile) {
      * (`وَ`, `سَ`…) ou pronom collé derrière. Null si le mot n'est pas un verbe à l'actif, s'il n'a pas de tableau
      * ou si deux verbes conviennent.
      */
-    fun ofGloss(word: String, tags: String): VerbTable? {
+    fun ofGloss(word: String, tags: String): VerbForm? {
         val parsed = GlossTag.parse(tags) ?: return null
         if (GlossTag.VERB !in parsed || GlossTag.PASSIVE in parsed) return null
-        val tense = tense(tags) ?: return null
+        val tense = when {
+            GlossTag.PAST in parsed -> Tense.PAST
+            GlossTag.PRESENT in parsed -> Tense.PRESENT
+            GlossTag.IMPERATIVE in parsed -> Tense.IMPERATIVE
+            else -> return null
+        }
         val persons = persons(parsed)
         for (candidate in detached(word)) {
-            val found = persons.flatMap { byCell[Triple(tense, it, key(candidate))].orEmpty() }.toSet()
+            val found = persons.flatMap { p -> byCell[Triple(tense, p, key(candidate))].orEmpty().map { VerbForm(it, tense, p) } }
             if (found.isNotEmpty()) return found.singleOrNull()
         }
         return null
@@ -54,17 +62,6 @@ class ConjugationIndex(val file: ConjugationFile) {
         private fun key(s: String): String {
             val c = Conjugations.canonical(s)
             return if (c.startsWith('ا') && c.length > 1 && isMark(c[1])) c.removeRange(1, 2) else c
-        }
-
-        /** Le temps d'un mot cliquable, d'après son analyse ; null si ce n'est pas un verbe. */
-        fun tense(tags: String): Tense? {
-            val parsed = GlossTag.parse(tags).orEmpty()
-            return when {
-                GlossTag.PAST in parsed -> Tense.PAST
-                GlossTag.PRESENT in parsed -> Tense.PRESENT
-                GlossTag.IMPERATIVE in parsed -> Tense.IMPERATIVE
-                else -> null
-            }
         }
 
         private fun isMark(c: Char) = c in '\u064B'..'\u0652' || c == '\u0670'

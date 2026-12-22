@@ -117,6 +117,8 @@ class CapturesTest {
         compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
         capture("03-reviser")
         runCatching {
+            // Le badge de la première révision s'affiche par-dessus : on le ferme.
+            runCatching { compose.onNode(hasContentDescription(app.getString(R.string.close))).performClick() }
             compose.onNode(hasText(app.getString(R.string.review_conjugation).uppercase())).performClick()
             capture("03b-reviser-conjugaison")
         }.onFailure { println("Capture de l'onglet Conjugaison : $it") }
@@ -241,19 +243,29 @@ class CapturesTest {
             capture("14-conjugaison-grisee")
             runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t2.l11.grammar-4"))) }
             table("w:kataba", Tense.PRESENT)
+            // La leçon ajoutée arrive un instant plus tard dans l'écran.
+            fun waitFor(text: String) = compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+            waitFor("تَكْتُبِينَ")
             capture("15-conjugaison-present")
             compose.onNode(hasText(app.getString(R.string.conjugation_imperative))).performClick()
             capture("16-conjugaison-imperatif")
+            // Un verbe creux avant la leçon de sa famille : une partie des formes seulement.
+            table("w:qala", Tense.PAST)
+            waitFor("قَالُوا")
+            capture("16b-conjugaison-creux")
             runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t3.l01.grammar-1"))) }
             table("w:radda", Tense.IMPERATIVE)
+            waitFor("رُدِّي")
             capture("17-conjugaison-double")
             table("w:qaraa", Tense.PAST)
+            waitFor("قَرَأْتُ")
             capture("18-conjugaison-hamza")
             show {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     ConjugationTab(ready.course, index, index.verbs.take(40).mapTo(mutableSetOf()) { it.item }, true, "", {}, {}, {})
                 }
             }
+            waitFor("كَتَبَ")
             capture("19-conjugaison-verbes")
         }.onFailure { println("Captures de la conjugaison : $it") }
     }

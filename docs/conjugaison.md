@@ -135,7 +135,7 @@ Règles :
   couleur ; toucher une forme la fait entendre (voix du téléphone tant que les formes ne sont pas enregistrées,
   étape 4) ; les seconds présents et impératifs justes sont montrés (« aussi … »).
 - **Les liens** « Voir la conjugaison » : carte d'un verbe (Réviser › Vocabulaire) et bulle d'un verbe dans un
-  dialogue. Le verbe d'un mot de dialogue est retrouvé par son analyse et ses lettres (`ConjugationIndex.ofGloss`) :
+  dialogue ; la forme touchée est montrée même si sa leçon n'est pas faite. Le verbe d'un mot de dialogue est retrouvé par son analyse et ses lettres (`ConjugationIndex.ofGloss`) :
   les verbes au passif, sans tableau (`لَيْسَ`, `يُمْكِنُ`…) ou douteux n'ont pas de lien.
 - **« pas encore vu »** (`ConjugationUnlock`) : une forme s'ouvre une fois faite la leçon qui l'enseigne, ou une
   leçon plus avancée du parcours. Passé : « il » d'emblée, « elle » avec `medine-t1.l12.grammar-2`, le reste avec
