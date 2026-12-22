@@ -744,6 +744,8 @@ def variantes(t, m):
             alt = []
             if 'ؤُو' in f_:
                 alt.append(f_.replace('ؤُو', 'ءُو'))
+                if 'َؤُو' in f_:
+                    alt.append(f_.replace('َؤُو', 'َأُو'))      # تَقْرَأُونَ, écrit aussi ainsi dans l'app
             if 'اءُو' in f_:
                 alt.append(f_.replace('اءُو', 'اؤُو'))
             if alt:

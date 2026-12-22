@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import io.github.leroyjg.arabe.conjugation.Tense
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
@@ -37,6 +38,8 @@ import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.DialogueContent
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
+import io.github.leroyjg.arabe.ui.conjugation.VerbTableContent
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import java.time.LocalDate
 import java.time.ZoneId
@@ -112,6 +115,10 @@ class CapturesTest {
 
         compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
         capture("03-reviser")
+        runCatching {
+            compose.onNode(hasText(app.getString(R.string.review_conjugation).uppercase())).performClick()
+            capture("03b-reviser-conjugaison")
+        }.onFailure { println("Capture de l'onglet Conjugaison : $it") }
 
         compose.onNode(hasText(app.getString(R.string.tab_settings)) and isSelectable()).performClick()
         compose.waitForIdle()
@@ -202,8 +209,56 @@ class CapturesTest {
             compose.onNode(hasText(app.getString(R.string.gloss_show_legend))).performClick()
             compose.waitForIdle()
             capture("13-dialogue-legende")
+            // La bulle d'un verbe et son lien vers la conjugaison.
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
+                        DialogueContent(dialogue, playback)
+                    }
+                }
+            }
+            compose.waitUntil(timeoutMillis = 30_000) { app.container.content.conjugations.value != null }
+            compose.onNode(hasText("أُحِبُّكَ")).performScrollTo().performClick()
+            compose.waitForIdle()
+            capture("13b-dialogue-verbe")
+            compose.onNode(hasText(app.getString(R.string.conjugation_open))).performClick()
+            compose.waitForIdle()
+            capture("13c-dialogue-tableau")
         }.onFailure { println("Captures du dialogue : $it") }
+
+        // Les tableaux de conjugaison : un verbe sain à mi-parcours (présent ouvert, impératif grisé), un verbe à deux formes.
+        runCatching {
+            val ready = app.container.content.state.value as ContentState.Ready
+            compose.waitUntil(timeoutMillis = 30_000) { app.container.content.conjugations.value != null }
+            val index = app.container.content.conjugations.value!!
+            fun table(item: String, tense: Tense) = show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.statusBarsPadding().padding(top = 20.dp)) { VerbTableContent(ready.course, index.ofItem(item)!!, tense) }
+                }
+            }
+            table("w:kataba", Tense.PRESENT)
+            capture("14-conjugaison-grisee")
+            runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t2.l11.grammar-4"))) }
+            table("w:kataba", Tense.PRESENT)
+            capture("15-conjugaison-present")
+            compose.onNode(hasText(app.getString(R.string.conjugation_imperative))).performClick()
+            capture("16-conjugaison-imperatif")
+            runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t3.l01.grammar-1"))) }
+            table("w:radda", Tense.IMPERATIVE)
+            capture("17-conjugaison-double")
+            table("w:qaraa", Tense.PAST)
+            capture("18-conjugaison-hamza")
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    ConjugationTab(ready.course, index, index.verbs.take(40).mapTo(mutableSetOf()) { it.item }, true, "", {}, {}, {})
+                }
+            }
+            capture("19-conjugaison-verbes")
+        }.onFailure { println("Captures de la conjugaison : $it") }
     }
+
+    /** Une leçon terminée aujourd'hui. */
+    private fun done(activityId: String): ActivityResultEntity = history(LocalDate.now()).first().copy(activityId = activityId)
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */
     private fun history(today: LocalDate): List<ActivityResultEntity> {

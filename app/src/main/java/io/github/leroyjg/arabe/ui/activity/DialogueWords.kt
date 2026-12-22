@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,13 +48,19 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.Sound
+import io.github.leroyjg.arabe.conjugation.ConjugationIndex
+import io.github.leroyjg.arabe.conjugation.Tense
+import io.github.leroyjg.arabe.conjugation.VerbTable
 import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
 import io.github.leroyjg.arabe.content.GlossTag
 import io.github.leroyjg.arabe.content.WordClass
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -77,6 +84,10 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
         }
     }
     var open by remember(line) { mutableStateOf<Int?>(null) }
+    val conjugations by LocalAppContainer.current.content.conjugations.collectAsStateWithLifecycle()
+    // Le tableau du verbe touché s'ouvre par-dessus le dialogue, au temps du mot.
+    var table by remember(line) { mutableStateOf<Pair<VerbTable, Tense>?>(null) }
+    table?.let { (verb, tense) -> VerbSheet(playback.course, verb, onDismiss = { table = null }, initialTense = tense) }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -109,7 +120,22 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             ) {
                                 // La bulle est en français : elle se lit de gauche à droite.
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    GlossBubble(spoken, gloss, classes[i]) { playback.play(Sound.OfText(spoken, voiceKey)) }
+                                    val found = remember(conjugations, gloss) {
+                                        val tense = ConjugationIndex.tense(gloss.tags)
+                                        conjugations?.ofGloss(spoken, gloss.tags)?.let { verb -> tense?.let { verb to it } }
+                                    }
+                                    GlossBubble(
+                                        spoken,
+                                        gloss,
+                                        classes[i],
+                                        onOpenTable = found?.let { cell ->
+                                            {
+                                                open = null
+                                                table = cell
+                                            }
+                                        },
+                                        onReplay = { playback.play(Sound.OfText(spoken, voiceKey)) },
+                                    )
                                 }
                             }
                         }
@@ -169,7 +195,7 @@ private class BelowWord(private val gapPx: Int) : PopupPositionProvider {
 }
 
 @Composable
-private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onReplay: () -> Unit) {
+private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpenTable: (() -> Unit)?, onReplay: () -> Unit) {
     val tags = remember(gloss.tags) { GlossTag.parse(gloss.tags).orEmpty() }
     val accent = wordClassColor(wordClass)
     var legend by remember(gloss) { mutableStateOf(false) }
@@ -213,6 +239,11 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onRep
             }
             gloss.note?.let {
                 RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (onOpenTable != null) {
+                OutlinedButton(onClick = onOpenTable, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
+                    Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
+                }
             }
             if (tags.isNotEmpty()) {
                 if (legend) {

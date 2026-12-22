@@ -2,7 +2,9 @@ package io.github.leroyjg.arabe.conjugation
 
 import io.github.leroyjg.arabe.TestContent
 import io.github.leroyjg.arabe.content.ContentIssue
+import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.FileContentSource
+import io.github.leroyjg.arabe.content.GlossTag
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -50,6 +52,83 @@ class ConjugationTest {
         assertEquals("كُلْ", verb("أَكَلَ").form(Tense.IMPERATIVE, Person.ANTA))
         assertEquals("يَسْكُنَّ", verb("سَكَنَ").form(Tense.PRESENT, Person.HUNNA))
         assertEquals(null, verb("كَادَ").imperative)
+    }
+
+    private val index by lazy { ConjugationIndex(file) }
+
+    @Test
+    fun `ce qui marque la personne est séparé du radical`() {
+        fun parts(past: String, tense: Tense, person: Person) =
+            ConjugationIndex.parts(verb(past).form(tense, person)!!, tense, person)
+        assertEquals(FormParts("تَ", "كْتُبِ", "ينَ"), parts("كَتَبَ", Tense.PRESENT, Person.ANTI))
+        assertEquals(FormParts("", "كَتَبَ", ""), parts("كَتَبَ", Tense.PAST, Person.HUWA))
+        assertEquals(FormParts("", "كَتَبُ", "وا"), parts("كَتَبَ", Tense.PAST, Person.HUM))
+        assertEquals(FormParts("", "اُكْتُبِ", "ي"), parts("كَتَبَ", Tense.IMPERATIVE, Person.ANTI))
+        assertEquals(FormParts("آ", "كُلُ", ""), parts("أَكَلَ", Tense.PRESENT, Person.ANA))
+        // Coupée puis recollée, chaque forme reste la même.
+        for (v in file.verbs) for (t in Tense.entries) for (p in Person.entries) {
+            val form = v.form(t, p) ?: continue
+            val cut = ConjugationIndex.parts(form, t, p)
+            assertEquals(form, cut.prefix + cut.stem + cut.suffix)
+            assertTrue(cut.stem.isNotEmpty(), form)
+        }
+    }
+
+    @Test
+    fun `un mot de dialogue retrouve son verbe`() {
+        fun past(word: String, tags: String) = index.ofGloss(word, tags)?.past?.get(Person.HUWA.ordinal)?.let(Conjugations::canonical)
+        val kataba = Conjugations.canonical("كَتَبَ")
+        assertEquals(kataba, past("تَكْتُبُ", "v present 2 m sg nom"))
+        assertEquals(kataba, past("وَسَأَكْتُبُهَا", "v present 1 sg nom"))
+        assertEquals(kataba, past("يَكْتُبُوا", "v present 3 m pl acc"))
+        assertEquals(kataba, past("كَتَبُوهُ", "v passe 3 m pl"))
+        assertEquals(kataba, past("اكْتُبْ", "v imp 2 m sg"))
+        assertEquals(Conjugations.canonical("قَالَ"), past("يَقُلْ", "v present 3 m sg jus"))
+        assertEquals(Conjugations.canonical("كَانَ"), past("يَكُنْ", "v present 3 m sg jus"))
+        assertEquals(null, past("كُتِبَ", "v passe passif 3 m sg"))
+        assertEquals(null, past("كِتَابٌ", "n m sg nom"))
+    }
+
+    @Test
+    fun `la plupart des verbes actifs des dialogues ont leur tableau`() {
+        val lines = TestContent.course.activities.flatMap { it.screens }.filterIsInstance<DialogueScreen>().flatMap { it.lines }
+        val verbs = lines.flatMap { l -> l.glosses.map { GlossTag.spoken(l.words[it.w]) to it.tags } }
+            .filter { (_, tags) -> GlossTag.parse(tags).orEmpty().let { GlossTag.VERB in it && GlossTag.PASSIVE !in it } }
+        val missing = verbs.filter { (w, tags) -> index.ofGloss(w, tags) == null }
+        assertTrue(missing.size * 5 < verbs.size, "${missing.size} sans tableau sur ${verbs.size}")
+    }
+
+    @Test
+    fun `une forme s'ouvre avec la leçon qui l'enseigne`() {
+        val course = TestContent.course
+        for (v in file.verbs) for (t in Tense.entries) for (p in Person.entries) {
+            ConjugationUnlock.lessons(v, t, p).forEach { assertNotNull(course.activity(it), it) }
+        }
+        val kataba = verb("كَتَبَ")
+        val start = ConjugationUnlock(course, emptySet())
+        assertTrue(start.isOpen(kataba, Tense.PAST, Person.HUWA))
+        assertTrue(!start.isOpen(kataba, Tense.PAST, Person.ANA))
+        assertEquals("medine-t2.l02.grammar-4", start.missingLesson(kataba, Tense.PAST, Person.ANA)?.id)
+        val afterPast = ConjugationUnlock(course, setOf("medine-t2.l02.grammar-4"))
+        assertTrue(afterPast.isOpen(kataba, Tense.PAST, Person.ANTUMA))
+        assertTrue(!afterPast.isOpen(kataba, Tense.PRESENT, Person.HUWA))
+        assertTrue(afterPast.isOpen(verb("قَالَ"), Tense.PAST, Person.HUM))
+        assertTrue(!afterPast.isOpen(verb("قَالَ"), Tense.PAST, Person.ANA))
+        // Aller plus loin ouvre tout ce qui précède.
+        val tome3 = ConjugationUnlock(course, setOf("medine-t3.l01.grammar-1"))
+        assertTrue(file.verbs.all { v -> Tense.entries.all { t -> Person.entries.all { tome3.isOpen(v, t, it) } } })
+        assertTrue(tome3.familiesKnown && !afterPast.familiesKnown)
+    }
+
+    @Test
+    fun `la famille qui change la conjugaison`() {
+        assertEquals(VerbFamily.AJWAF, ConjugationUnlock.weakness(verb("قَالَ")))
+        assertEquals(VerbFamily.AJWAF, ConjugationUnlock.weakness(verb("أَرَادَ")))
+        assertEquals(VerbFamily.MITHAL, ConjugationUnlock.weakness(verb("وَجَدَ")))
+        assertEquals(VerbFamily.MUDAAF, ConjugationUnlock.weakness(verb("رَدَّ")))
+        assertEquals(VerbFamily.NAQIS, ConjugationUnlock.weakness(verb("دَعَا")))
+        assertEquals(null, ConjugationUnlock.weakness(verb("حَاوَلَ")))
+        assertEquals(null, ConjugationUnlock.weakness(verb("كَتَبَ")))
     }
 
     @Test

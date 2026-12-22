@@ -79,6 +79,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -90,6 +91,7 @@ import io.github.leroyjg.arabe.ui.home.StatsDialog
 import io.github.leroyjg.arabe.ui.home.StreakChip
 import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
+import io.github.leroyjg.arabe.conjugation.ConjugationIndex
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
@@ -107,6 +109,8 @@ import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
+import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
+import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -132,7 +136,7 @@ object VocabularyFilter {
     }
 }
 
-/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément. */
+/** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et tableaux de conjugaison. */
 @Composable
 fun ReviewScreen(
     onStartVocabulary: (String?) -> Unit,
@@ -174,6 +178,9 @@ fun ReviewScreen(
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
+            val conjugations by container.content.conjugations.collectAsStateWithLifecycle()
+            // Le verbe dont le tableau est ouvert (son élément).
+            var openVerb by rememberSaveable { mutableStateOf<String?>(null) }
             // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
             val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
             val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
@@ -190,7 +197,7 @@ fun ReviewScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(if (tab == 0) R.string.review_vocabulary else R.string.review_grammar),
+                        stringResource(TAB_TITLES[tab]),
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
@@ -204,7 +211,7 @@ fun ReviewScreen(
                     }) {
                         Icon(
                             if (searching) Icons.Filled.Close else Icons.Filled.Search,
-                            contentDescription = stringResource(if (tab == 0) R.string.review_search else R.string.review_search_grammar),
+                            contentDescription = stringResource(TAB_SEARCHES[tab]),
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     }
@@ -218,12 +225,26 @@ fun ReviewScreen(
                     }
                 }
                 PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
-                    Tab(selected = tab == 0, onClick = { selectTab(0) }, text = { Text(stringResource(R.string.review_vocabulary).uppercase(), fontWeight = FontWeight.Bold) })
-                    Tab(selected = tab == 1, onClick = { selectTab(1) }, text = { Text(stringResource(R.string.review_grammar).uppercase(), fontWeight = FontWeight.Bold) })
+                    // Trois onglets sur un petit écran : lettres plus petites et marges réduites.
+                    TAB_TITLES.forEachIndexed { i, title ->
+                        Tab(selected = tab == i, onClick = { selectTab(i) }) {
+                            Text(
+                                stringResource(title).uppercase(),
+                                fontSize = 13.sp,
+                                letterSpacing = 0.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp),
+                            )
+                        }
+                    }
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (tab == 0) {
                         VocabularyTab(
+                            conjugations = conjugations,
+                            onOpenVerb = { openVerb = it },
                             course = course,
                             planner = planner,
                             scheduler = scheduler,
@@ -236,6 +257,17 @@ fun ReviewScreen(
                             onQuery = { query = it },
                             onStart = onStartVocabulary,
                             onToggleSaved = { id, value -> container.review.setSaved(id, value) },
+                            onGoLearn = onGoLearn,
+                        )
+                    } else if (tab == 2) {
+                        ConjugationTab(
+                            course = course,
+                            index = conjugations,
+                            learned = remember(all) { planner.itemCards(all).mapTo(mutableSetOf()) { it.key } },
+                            searching = searching,
+                            query = query,
+                            onQuery = { query = it },
+                            onOpen = { openVerb = it.item },
                             onGoLearn = onGoLearn,
                         )
                     } else {
@@ -256,12 +288,18 @@ fun ReviewScreen(
                     }
                 }
             }
+            openVerb?.let { conjugations?.ofItem(it) }?.let { verb ->
+                VerbSheet(course, verb, onDismiss = { openVerb = null })
+            }
             if (showStats && reviewStats != null) {
                 StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
             }
         }
     }
 }
+
+private val TAB_TITLES = listOf(R.string.review_vocabulary, R.string.review_grammar, R.string.review_conjugation)
+private val TAB_SEARCHES = listOf(R.string.review_search, R.string.review_search_grammar, R.string.conjugation_search)
 
 // ---------------------------------------------------------------- vocabulaire
 
@@ -277,6 +315,8 @@ private class WordEntry(
 
 @Composable
 private fun VocabularyTab(
+    conjugations: ConjugationIndex?,
+    onOpenVerb: (String) -> Unit,
     course: Course,
     planner: ReviewPlanner,
     scheduler: ReviewScheduler,
@@ -402,6 +442,7 @@ private fun VocabularyTab(
                     expanded = expanded == entry.item.id,
                     onToggle = { expanded = if (expanded == entry.item.id) null else entry.item.id },
                     onToggleSaved = { onToggleSaved(entry.item.id, entry.item.id !in saved) },
+                    onOpenVerb = { onOpenVerb(entry.item.id) }.takeIf { conjugations?.ofItem(entry.item.id) != null },
                 )
             }
         }
@@ -417,7 +458,7 @@ private fun VocabularyTab(
 
 private val COMBINING_MARKS = Regex("\\p{Mn}+")
 
-private fun normalize(s: String): String =
+internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
@@ -545,6 +586,8 @@ private fun WordRow(
     expanded: Boolean,
     onToggle: () -> Unit,
     onToggleSaved: () -> Unit,
+    /** Ouvre le tableau de conjugaison ; null si le mot n'est pas un verbe. */
+    onOpenVerb: (() -> Unit)?,
 ) {
     val container = LocalAppContainer.current
     val prefs = LocalReadingPrefs.current
@@ -619,6 +662,11 @@ private fun WordRow(
                             RichText(ex.fr, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         }
                     }
+                    if (onOpenVerb != null) {
+                        OutlinedButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                            Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
             }
         }
@@ -678,7 +726,7 @@ private fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 }
 
 @Composable
-private fun EmptyState(text: String, action: String, onAction: () -> Unit) {
+internal fun EmptyState(text: String, action: String, onAction: () -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

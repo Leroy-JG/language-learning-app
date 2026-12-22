@@ -2,7 +2,7 @@
 
 Demande de l'utilisateur (17 décembre) : un module pour apprendre et réviser la conjugaison, étape par étape.
 Maquette des écrans validée par l'utilisateur (canevas « Loura — maquette du module de conjugaison ») ;
-fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Rien n'est codé.
+fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Étapes 1 et 2 faites (§ 7 et 8).
 
 ## 1. Où il se trouve
 
@@ -125,10 +125,30 @@ Règles :
 - **Pas de traduction française de chaque forme** : 610 verbes conjugués en français feraient trop d'erreurs
   possibles ; l'app dira la personne (« nous », « tu (une femme) ») et le sens du verbe (« écrire »).
 
-## 8. Les étapes
+## 8. Étape 2 : la consultation (22 décembre)
 
-1. **Les tableaux** : données et outil, recoupement, relecture.
-2. **La consultation** : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
+- **Réviser › Conjugaison** (`ui/conjugation/ConjugationTab.kt`) : les verbes appris (ceux dont l'élément a sa carte
+  de révision), dans l'ordre du parcours ; recherche en français, en arabe, ou par une forme conjuguée (`يكتبون`).
+  Pas encore de pastille ni de « Conjugaison du jour » : elles viennent avec les cartes, à l'étape 3.
+- **Le tableau** (`ui/conjugation/VerbSheet.kt`) : une feuille glissante (et non un écran à part comme sur la
+  maquette) pour s'ouvrir de partout sans quitter la leçon. Une ligne par personne ; ce qui marque la personne est en
+  couleur ; toucher une forme la fait entendre (voix du téléphone tant que les formes ne sont pas enregistrées,
+  étape 4) ; les seconds présents et impératifs justes sont montrés (« aussi … »).
+- **Les liens** « Voir la conjugaison » : carte d'un verbe (Réviser › Vocabulaire) et bulle d'un verbe dans un
+  dialogue. Le verbe d'un mot de dialogue est retrouvé par son analyse et ses lettres (`ConjugationIndex.ofGloss`) :
+  les verbes au passif, sans tableau (`لَيْسَ`, `يُمْكِنُ`…) ou douteux n'ont pas de lien.
+- **« pas encore vu »** (`ConjugationUnlock`) : une forme s'ouvre une fois faite la leçon qui l'enseigne, ou une
+  leçon plus avancée du parcours. Passé : « il » d'emblée, « elle » avec `medine-t1.l12.grammar-2`, le reste avec
+  `medine-t2.l02.grammar-4` ; présent : `medine-t2.l11.grammar-4` ; impératif : `medine-t2.l14.grammar-2` ; puis la
+  leçon de la famille (tome 2, cours 26 à 29) pour les formes dont elle change les lettres. Un verbe augmenté qui se
+  conjugue comme un verbe sain (`حَاوَلَ`) n'attend pas sa famille. Sous le tableau, une phrase dit quelle leçon
+  ouvrira les formes grisées.
+- `conjugaison.json` est lu juste après le cours (`ContentRepository.conjugations`), pour ne pas retarder le démarrage.
+
+## 9. Les étapes
+
+1. **Les tableaux** (fait, § 7) : données et outil, recoupement, relecture.
+2. **La consultation** (faite, § 8) : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
    d'un mot et la bulle d'un dialogue.
 3. **L'entraînement** : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
 4. **Les finitions** : audio des formes (voix Google), badges éventuels, sauvegarde.
