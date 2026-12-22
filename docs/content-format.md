@@ -736,3 +736,8 @@ la probabilité de s'en souvenir descend à 90 %.
   (ses astuces) quand le point est fragile ou jamais révisé.
 - **Maîtrise affichée** : à travailler (oubli récent, souvenir très fragile ou déjà effacé), à revoir,
   acquis (souvenir solide au moins trois semaines et encore frais).
+
+### Champs réservés à l'entraînement de conjugaison
+
+`listen` (`question`), `labels` (`spot`) et `parts` (`build`) n'existent que pour les exercices composés par l'app
+(`core/.../conjugation/ConjugationExercises.kt`, `docs/conjugaison.md` § 9). La validation les refuse dans un cours.
