@@ -2,7 +2,7 @@
 
 Demande de l'utilisateur (17 décembre) : un module pour apprendre et réviser la conjugaison, étape par étape.
 Maquette des écrans validée par l'utilisateur (canevas « Loura — maquette du module de conjugaison ») ;
-fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Étapes 1 à 3 faites (§ 7 à 9).
+fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Étapes 1 à 4 faites (§ 7 à 10).
 
 ## 1. Où il se trouve
 
@@ -186,6 +186,9 @@ sauvegarde comme les autres ; la conjugaison compte dans la série des révision
   million gratuit du mois ; poids : environ 60 Mo de plus dans l'APK.
 - L'exercice « Écoute » ne dépend plus de la voix du téléphone quand toutes les formes des verbes appris sont
   enregistrées (`canListen`, `ConjugationSession.kt`). Restent lues par le téléphone : les phrases à trou des leçons.
+- Contrôle (`generate_audio.py --suspects --refaire`) : 412 mots seuls beaucoup trop longs ou courts, ou avec un blanc au
+  milieu, refaits (surtout des formes conjuguées, quelques mots des leçons et des dialogues). Durées et blancs sont
+  mesurés ; personne n'a écouté les 17 152 formes une à une.
 - Une forme corrigée dans `conjugaison.json` donne un nouveau nom de fichier : relancer `audioManifest`, puis
   `generate_audio.py` et `--nettoyer`. `validateContent` signale les formes sans audio (avertissement).
 
@@ -195,4 +198,4 @@ sauvegarde comme les autres ; la conjugaison compte dans la série des révision
 2. **La consultation** (faite, § 8) : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
    d'un mot et la bulle d'un dialogue.
 3. **L'entraînement** (fait, § 9) : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
-4. **Les finitions** (§ 10) : audio des formes (voix Google), badges éventuels.
+4. **Les finitions** (fait, § 10) : audio des formes (voix Google), pas de badges (pas demandés).
