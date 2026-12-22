@@ -1,11 +1,26 @@
 package io.github.leroyjg.arabe.engine
 
+import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TranscriptScreen
+import kotlin.random.Random
 
 /** Seuil de réussite d'un quiz (docs/content-format.md §8). */
 const val QUIZ_PASS_SCORE = 0.7
+
+/**
+ * L'ordre des écrans d'une séance : celui du fichier, sauf pour l'examen final, dont les questions sont mélangées à
+ * chaque démarrage (demande de l'utilisateur, 22 décembre). Ses questions doivent donc se comprendre seules : aucune ne
+ * renvoie à une autre (« seconde partie », « même phrase »…). Les défis gardent leur ordre.
+ */
+fun sessionOrder(type: ActivityType?, screens: List<Screen>, random: Random = Random.Default): List<Screen> {
+    if (type != ActivityType.EXAM || screens.size < 2) return screens
+    var mixed = screens.shuffled(random)
+    // Jamais l'ordre du fichier, même par hasard.
+    repeat(5) { if (mixed == screens) mixed = screens.shuffled(random) }
+    return mixed
+}
 
 /** Ce qui s'est passé sur l'écran qu'on quitte. */
 enum class Outcome {

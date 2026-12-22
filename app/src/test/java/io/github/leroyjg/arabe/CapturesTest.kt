@@ -26,6 +26,17 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import io.github.leroyjg.arabe.arabic.AnswerMatcher
+import io.github.leroyjg.arabe.content.ActivityType
+import io.github.leroyjg.arabe.engine.PreparedMulti
+import io.github.leroyjg.arabe.engine.PreparedQuestion
+import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import io.github.leroyjg.arabe.conjugation.ConjugationCard
@@ -373,6 +384,112 @@ class CapturesTest {
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(check).fetchSemanticsNodes().isNotEmpty() }
             capture("2z-conjugaison-seance")
         }.onFailure { println("Capture de la séance de conjugaison : $it") }
+    }
+
+    /** Répond à la question affichée ; [right] : juste ou faux. */
+    private fun answer(vm: PlayerViewModel, right: Boolean) = compose.runOnUiThread {
+        when (val p = vm.prepared) {
+            is PreparedQuestion -> vm.choice = p.order.indices.first { (it == p.correctPosition) == right }
+            is PreparedMulti -> {
+                val picked = if (right) p.correctPositions else p.order.indices.toSet() - p.correctPositions + p.correctPositions.drop(1)
+                picked.forEach { vm.toggleMulti(it) }
+            }
+            else -> error("Pas une question : ${vm.screen}")
+        }
+    }
+
+    /**
+     * Un examen passé en entier dans l'app, avec ses vrais boutons : tout faux, « Retenter le défi », puis tout juste.
+     * Les questions changent d'ordre à chaque démarrage, pas quand l'écran tourne ; la note et l'enregistrement sont justes.
+     */
+    @Test
+    fun examens() {
+        compose.waitUntil(timeoutMillis = 60_000) { app.container.content.state.value is ContentState.Ready }
+        val ready = app.container.content.state.value as ContentState.Ready
+        val exams = ready.course.activities.filter { it.file.type == ActivityType.EXAM }
+        val exam = exams.first()
+        val questions = exam.screens.map { it.id }
+        val check = app.getString(R.string.check)
+        val next = app.getString(R.string.continue_)
+        fun open() = show { ActivityScreen(exam.id, onClose = {}) }
+        fun model(): PlayerViewModel = ViewModelProvider(
+            compose.activity.viewModelStore,
+            object : ViewModelProvider.Factory {
+                override fun <T : ViewModel> create(modelClass: Class<T>): T = error("La séance n'existe pas")
+            },
+        )["lecon-${exam.id}", PlayerViewModel::class.java]
+
+        fun play(right: Boolean, turnAt: Int? = null): List<String> {
+            var vm = model()
+            val order = mutableListOf<String>()
+            while (vm.result == null) {
+                if (order.size == turnAt) {
+                    val before = vm.screen?.id
+                    compose.activityRule.scenario.recreate()
+                    open()
+                    compose.waitForIdle()
+                    assertSame(vm, model(), "la séance survit à la rotation")
+                    vm = model()
+                    assertEquals(before, vm.screen?.id, "la même question après la rotation")
+                }
+                order += vm.screen!!.id
+                answer(vm, right)
+                compose.waitForIdle()
+                compose.onNode(hasText(check)).performClick()
+                compose.waitForIdle()
+                assertEquals(right, vm.feedback?.verdict == AnswerMatcher.Verdict.CORRECT, order.last())
+                compose.onNode(hasText(next)).performClick()
+                compose.waitForIdle()
+            }
+            return order
+        }
+
+        open()
+        compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(hasText(check)).fetchSemanticsNodes().isNotEmpty() }
+        capture("30-examen-question")
+        val first = play(right = false, turnAt = 5)
+        assertEquals(questions.toSet(), first.toSet())
+        assertEquals(questions.size, first.size, "chaque question une seule fois")
+        assertNotEquals(questions, first)
+        assertEquals(0.0, model().result!!.mark)
+        compose.onNode(hasText(app.getString(R.string.end_exam_failed))).assertExists()
+        capture("31-examen-rate")
+
+        compose.onNode(hasText(app.getString(R.string.end_retry_test))).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertNull(model().result)
+        assertEquals(0f, model().progress, "on repart de zéro")
+        val second = play(right = true)
+        assertEquals(questions.toSet(), second.toSet())
+        assertNotEquals(first, second, "un nouvel ordre")
+        assertEquals(20.0, model().result!!.mark)
+        compose.onNode(hasText(app.getString(R.string.end_exam_passed))).assertExists()
+        capture("32-examen-reussi")
+
+        fun saved() = runBlocking { app.container.progress.dao.all() }.filter { it.activityId == exam.id }
+        compose.waitUntil(timeoutMillis = 30_000) { saved().size == 2 }
+        assertEquals(listOf(false to 0.0, true to 1.0), saved().map { it.passed to it.score })
+        assertTrue(saved().all { it.exerciseCount == questions.size })
+
+        // Les six autres, sans l'affichage : du début à la note.
+        for (other in exams.drop(1)) {
+            val orders = List(2) {
+                lateinit var vm: PlayerViewModel
+                val seen = mutableListOf<String>()
+                compose.runOnUiThread { vm = PlayerViewModel(ready.course, ready.index, other.screens, SessionKind.Lesson(other)) {} }
+                while (vm.result == null) {
+                    seen += vm.screen!!.id
+                    answer(vm, right = true)
+                    compose.runOnUiThread { vm.check(); vm.next() }
+                }
+                assertEquals(20.0, vm.result!!.mark, other.id)
+                assertEquals(other.screens.map { it.id }.toSet(), seen.toSet(), other.id)
+                assertEquals(other.screens.size, seen.size, other.id)
+                seen
+            }
+            assertNotEquals(orders[0], orders[1], other.id)
+        }
+        println("EXAMENS : ${exams.size} passés en entier, sans erreur")
     }
 
     /** Une leçon terminée aujourd'hui. */
