@@ -53,10 +53,15 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   dernière »), citations arabes coupées, « alif » toujours au masculin. Le même jour, seconde partie : toutes les phrases des
   exercices et des dialogues lues une à une avec leur traduction, dans les sept cours ; environ 200 écrans corrigés (français mot
   à mot, traduction incomplète, « aller » sans lieu, lettres d'un seul mot séparées, majuscules quand on parle d'Allah), plus
-  28 502 enregistrements contrôlés. Puis les 4 700 questions (arabe et français) lues avec leur bonne réponse : trois
+  28 501 enregistrements contrôlés. Puis les 4 700 questions (arabe et français) lues avec leur bonne réponse : trois
   questions fausses corrigées dans l'examen de Morphologie 2 (la mesure de `جَوْرَبَ` n'est pas la mesure à laquelle il est rattaché).
   Un seul mot pour le cas d'un verbe dans tous les cours : nominatif, accusatif, jussif (plus d'« indicatif » ni de « subjonctif »).
-  Contrôlées par programme seulement : les mauvaises réponses des exercices.
+  Puis lus en entier : les 1 542 tris (chaque carte dans sa colonne), les 1 526 « touche le mot » et les 273 questions à
+  plusieurs réponses avec leurs mauvaises réponses ; aucune erreur de classement. Sept exercices refusaient une forme permise
+  par les grammairiens (`فُتِحَ الْمَكْتَبَةُ`, `مُنْذُ أُسْبُوعَانِ`, `لَا مُسْلِمُونَ`) : corrigés. Un nom cité seul porte son tanwin
+  (`عَيْنٌ`, `وَزْنٌ`) ; la hamza de liaison porte sa voyelle au début d'une phrase, d'un choix ou d'une carte, jamais au milieu.
+  Les autres mauvaises réponses (trous, choix simples) sont contrôlées par programme, et lues pour les familles à risque
+  (accord du verbe, exception, condition, `إِنَّ` / `أَنَّ`, particules proches, formes d'un même mot).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
