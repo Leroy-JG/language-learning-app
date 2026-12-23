@@ -21,7 +21,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -41,6 +40,7 @@ import io.github.leroyjg.arabe.ui.Figure
 import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LouraIcon
+import io.github.leroyjg.arabe.ui.QuietButton
 import java.time.LocalDate
 
 /** Nombre de semaines du calendrier d'activité. */
@@ -76,7 +76,7 @@ fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTo
                 lessons?.let { StreakBlock(LouraIcon.FLAME, it, R.string.stats_done_lessons, R.string.stats_keep_lessons, R.string.stats_start_lessons) }
                 reviews?.let { StreakBlock(LouraIcon.LOOP, it, R.string.stats_done_reviews, R.string.stats_keep_reviews, R.string.stats_start_reviews) }
                 study?.let { StudyTimeSection(it) }
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
+                QuietButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }
         }
     }

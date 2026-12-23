@@ -99,10 +99,10 @@ object Scenes {
         }
         when (name) {
             "tout-juste" -> toutJuste()
-            "fin-quiz-0" -> finLecon("medine-t1.l01.quiz", true, tag)
-            "fin-quiz" -> finLecon("medine-t1.l01.quiz", false, tag)
-            "fin-lecon" -> finLecon("medine-t1.l04.vocab-1", false, tag)
-            "fin-lecon-0" -> finLecon("medine-t1.l04.vocab-1", true, tag)
+            "fin-quiz-0" -> finLecon("medine-t1.l01.quiz", true, tag, dark = dark)
+            "fin-quiz" -> finLecon("medine-t1.l01.quiz", false, tag, dark = dark)
+            "fin-lecon" -> finLecon("medine-t1.l04.vocab-1", false, tag, dark = dark)
+            "fin-lecon-0" -> finLecon("medine-t1.l04.vocab-1", true, tag, dark = dark)
             "accueil" -> phone(w, h, d, f, dark, content = main) { shot(tag) }
             // Trois leçons faites dans le premier chapitre : leçon faite, leçon proposée, leçons à venir.
             "chemin" -> {
@@ -125,6 +125,8 @@ object Scenes {
                 tap("Réviser"); shot("$tag-1")
                 tap("Rechercher un mot"); shot("$tag-2")
             }
+            // La fiche d'un verbe : son tableau de conjugaison.
+            "verbe" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("Conjugaison"); pump(1500); tap("il est sorti"); pump(1500); shot(tag) } }
             // Un des trois chiffres de Réviser touché : la liste ne montre plus que ces mots.
             "reviser-filtre" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("À revoir"); shot(tag) } }
             "reviser" -> {

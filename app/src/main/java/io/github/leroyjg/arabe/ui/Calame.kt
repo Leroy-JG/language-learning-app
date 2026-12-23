@@ -127,6 +127,27 @@ fun Modifier.highlighted(color: Color): Modifier = drawBehind {
     drawPath(stroke, color)
 }
 
+/**
+ * La nuit, un mot dont la couleur apprend quelque chose (nom, verbe ou particule ; la réponse attendue) s'écrit en blanc sur son
+ * encre [ink] : posée telle quelle sur le noir, l'encre du jour se lirait mal. Le jour, ne fait rien. À donner avec la couleur de
+ * texte [io.github.leroyjg.arabe.ui.theme.AppColors.text]. Au ras du mot : l'encre ne doit pas recouvrir ses voisins.
+ */
+@Composable
+fun Modifier.inkLabel(ink: Color): Modifier = if (!AppTheme.colors.dark) this else drawBehind {
+    val edge = 3.5.dp.toPx()
+    val lean = 4.dp.toPx()
+    val top = size.height * 0.24f
+    val bottom = size.height * 0.97f
+    val label = Path().apply {
+        moveTo(lean - edge, top)
+        lineTo(size.width + edge, top)
+        lineTo(size.width + edge - lean, bottom)
+        lineTo(-edge, bottom)
+        close()
+    }
+    drawPath(label, ink)
+}
+
 // ---------------------------------------------------------------- compteurs et chiffres
 
 /** Un compteur de l'en-tête (série de jours, badges) : une image et son nombre ; un appui ouvre le détail. */

@@ -112,7 +112,8 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
         }
         PrimaryTabRow(selectedTabIndex = tense.ordinal, containerColor = MaterialTheme.colorScheme.surface) {
             Tense.entries.forEach { t ->
-                Tab(selected = tense == t, onClick = { tense = t }, text = { Text(stringResource(t.label()), fontWeight = FontWeight.Bold) })
+                val color = if (tense == t) AppTheme.colors.accent else MaterialTheme.colorScheme.onSurfaceVariant
+                Tab(selected = tense == t, onClick = { tense = t }, text = { Text(stringResource(t.label()), color = color, fontWeight = FontWeight.Bold) })
             }
         }
         val persons = if (tense == Tense.IMPERATIVE) Person.IMPERATIVE else Person.entries

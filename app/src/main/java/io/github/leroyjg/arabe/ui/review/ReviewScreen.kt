@@ -49,12 +49,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -96,6 +94,8 @@ import io.github.leroyjg.arabe.ui.CALAM_LEAN
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFloatingButton
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
@@ -239,7 +239,7 @@ fun ReviewScreen(
                             Icon(
                                 if (searching) Icons.Filled.Close else Icons.Filled.Search,
                                 contentDescription = stringResource(TAB_SEARCHES[tab]),
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = AppTheme.colors.accent,
                             )
                         }
                     } else {
@@ -264,7 +264,7 @@ fun ReviewScreen(
                                 style = MaterialTheme.typography.titleMedium,
                                 fontSize = 15.sp,
                                 letterSpacing = 0.sp,
-                                color = if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (tab == i) AppTheme.colors.accent else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp),
@@ -538,8 +538,8 @@ internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String)
 @Composable
 internal fun MoreLink(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        TextButton(onClick = onClick) {
-            Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        QuietButton(onClick = onClick) {
+            Text(text, style = MaterialTheme.typography.titleSmall, color = AppTheme.colors.accent)
         }
     }
 }
@@ -591,7 +591,7 @@ private fun MasteryFigure(entry: ChartEntry, selected: Boolean, stacked: Boolean
             entry.label,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
             color = if (selected) scheme.onSurface else scheme.onSurfaceVariant,
-            modifier = if (selected) Modifier.highlighted(entry.color.copy(alpha = 0.28f)) else Modifier,
+            modifier = if (selected) Modifier.highlighted(entry.color.copy(alpha = if (AppTheme.colors.dark) 0.6f else 0.28f)) else Modifier,
         )
     }
     if (stacked) {
@@ -726,7 +726,7 @@ private fun WordRow(
                         }
                     }
                     if (onOpenVerb != null) {
-                        OutlinedButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                        OutlineButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                             Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
                         }
                     }
@@ -761,7 +761,7 @@ private fun WordThumb(item: Item) {
                 ArabicScript.lettersOnly(item.ar).take(1),
                 fontFamily = NotoNaskh,
                 fontSize = 24.sp,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.accent,
             )
         }
     }
@@ -1067,7 +1067,7 @@ private fun TopicSheet(
             }
             Spacer(Modifier.height(4.dp))
             LouraButton(stringResource(R.string.review_practice), onClick = onPractice, modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = onOpenLesson, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
+            OutlineButton(onClick = onOpenLesson, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
                 Text(stringResource(R.string.review_open_lesson), style = MaterialTheme.typography.labelLarge)
             }
         }

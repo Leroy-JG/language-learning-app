@@ -1,8 +1,6 @@
 package io.github.leroyjg.arabe.ui.main
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
@@ -39,7 +36,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ContentState
-import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.home.LearnScreen
@@ -113,11 +109,10 @@ fun MainScreen(
     }
 }
 
-/** Un onglet : ouvert, son icône prend ses couleurs et la plume pose un point doré au-dessus. */
+/** Un onglet ; ouvert, son icône prend ses couleurs. */
 @Composable
 private fun RowScope.TabItem(tab: Tab, selected: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val dot by animateFloatAsState(if (selected) 1f else 0f, spring(dampingRatio = 0.5f, stiffness = 500f), label = "point")
     Column(
         Modifier.weight(1f)
             .heightIn(min = 80.dp)
@@ -125,16 +120,15 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onClick: () -> Unit) {
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        CalamDot(AppTheme.colors.gold, Modifier.scale(dot.coerceAtLeast(0f)), size = 9.dp)
         // Fermé : d'une seule teinte, opaque pour que les formes qui se croisent ne se voient pas.
         LouraIcon(tab.icon, size = 27.dp, tint = if (selected) Color.Unspecified else lerp(scheme.onSurfaceVariant, scheme.surface, 0.3f))
         Text(
             stringResource(tab.label),
             // Les gros caractères du téléphone sont suivis jusqu'où trois mots tiennent côte à côte.
             style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp * (1.4f / LocalDensity.current.fontScale).coerceAtMost(1f), fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
-            color = if (selected) scheme.primary else scheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.accent else scheme.onSurfaceVariant,
             maxLines = 1,
         )
     }

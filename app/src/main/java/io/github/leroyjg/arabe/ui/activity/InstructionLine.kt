@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.InstructionStyle
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 
@@ -106,7 +106,7 @@ private fun ArabicInstruction(arabic: String, french: String, style: Instruction
                 textAlign = TextAlign.Center,
             )
         } else {
-            TextButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+            QuietButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
         }
     }
 }
@@ -127,7 +127,7 @@ fun HintLine(hint: String) {
             textAlign = TextAlign.Center,
         )
     } else {
-        TextButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+        QuietButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
     }
 }
 
@@ -149,7 +149,7 @@ fun StatementHintLine(french: String) {
             textAlign = TextAlign.Center,
         )
     } else {
-        TextButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+        QuietButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
     }
 }
 

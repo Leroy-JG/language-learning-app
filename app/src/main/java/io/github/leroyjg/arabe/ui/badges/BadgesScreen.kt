@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,7 +51,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -69,7 +67,9 @@ import io.github.leroyjg.arabe.badges.BadgeDef
 import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.OutlineButton
 import io.github.leroyjg.arabe.ui.SectionTitle
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import java.io.File
 import java.text.Collator
@@ -236,7 +236,7 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                         Text(
                             stringResource(R.string.badge_new),
                             style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = AppTheme.colors.accent,
                         )
                         Spacer(Modifier.height(8.dp))
                     } else {
@@ -245,12 +245,11 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                     BadgeCoin(badges.icons[badge.icone], badge.niveau, locked, badge.nom, Modifier.size(140.dp))
                     Spacer(Modifier.height(12.dp))
                     Text(badge.nom, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-                    // Le nom du métal, dans sa couleur : sa teinte foncée sur fond clair, sa teinte claire sur fond sombre.
-                    val scheme = MaterialTheme.colorScheme
+                    // Le nom du métal, dans sa teinte foncée ; en blanc la nuit.
                     Text(
                         level,
                         style = MaterialTheme.typography.titleMedium,
-                        color = if (locked) scheme.onSurfaceVariant else if (scheme.surface.luminance() > 0.5f) metal.engraved else metal.mid,
+                        color = if (locked) MaterialTheme.colorScheme.onSurfaceVariant else AppTheme.colors.text(metal.engraved),
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(badge.condition, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
@@ -277,7 +276,7 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                             LouraButton(stringResource(R.string.badge_see_all), onClick = onSeeAll, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
                         }
-                        OutlinedButton(
+                        OutlineButton(
                             onClick = {
                                 shareBadge(context, badge, badges.icons[badge.icone], shareText, shareTitle)
                                 badges.mark { it.copy(shared = true) }

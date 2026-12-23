@@ -47,36 +47,42 @@ object Brand {
     val GoldDeep = Color(0xFFC9971C)
 }
 
-/** Couleurs propres à l'app, en plus de celles de Material. */
+/**
+ * Couleurs propres à l'app, en plus de celles de Material. Ce qui est vraiment une couleur (vert, rouge, or, encres…) n'est écrit
+ * qu'une fois : ce sont les mêmes de jour et de nuit (demande de l'utilisateur, 23 décembre). Seuls changent les fonds, et les
+ * textes : posés sur le noir, ils sont blancs ([text]).
+ */
 @Immutable
 data class AppColors(
-    val correct: Color,
+    val dark: Boolean,
     val correctContainer: Color,
-    val wrong: Color,
     val wrongContainer: Color,
-    val remark: Color,
     val remarkContainer: Color,
-    val vocabulary: Color,
-    val grammar: Color,
-    val practice: Color,
-    val dialogue: Color,
-    val review: Color,
-    val quiz: Color,
-    val listening: Color,
-    val weak: Color,
-    val medium: Color,
-    val strong: Color,
-    /** Les trois parties du discours des mots cliquables : nom, verbe, particule. */
-    val wordNoun: Color,
-    val wordVerb: Color,
-    val wordParticle: Color,
-    /** L'or et le feu des icônes ([io.github.leroyjg.arabe.ui.LouraIcon]). */
-    val gold: Color,
-    val fire: Color,
-    /** Les surligneurs des encadrés : « Pour retenir », « Attention », « Le savais-tu ? ». */
+    /** Les surligneurs des encadrés : « Pour retenir », « Attention », « Le savais-tu ? » ; la nuit, l'encre pleine sous un titre blanc. */
     val markerMemo: Color,
     val markerWarning: Color,
     val markerCulture: Color,
+    val correct: Color = Color(0xFF12864E),
+    val wrong: Color = Color(0xFFC0392B),
+    val remark: Color = Color(0xFFB26A00),
+    // Chaque sorte de leçon a l'encre d'un vieux manuscrit : émeraude, lapis, or, vermillon, brun, garance.
+    val vocabulary: Color = Color(0xFF0B7A4B),
+    val grammar: Color = Color(0xFF1F4F82),
+    val practice: Color = Color(0xFFA87412),
+    val dialogue: Color = Color(0xFFB5482A),
+    val review: Color = Color(0xFF6B5236),
+    val quiz: Color = Color(0xFFA87412),
+    val listening: Color = Color(0xFF8C2F45),
+    val weak: Color = Color(0xFFD0503F),
+    val medium: Color = Color(0xFFE0A526),
+    val strong: Color = Color(0xFF12864E),
+    /** Les trois parties du discours des mots cliquables : nom, verbe, particule. */
+    val wordNoun: Color = Color(0xFF2563C9),
+    val wordVerb: Color = Color(0xFFC2510F),
+    val wordParticle: Color = Color(0xFF7B4FB0),
+    /** L'or et le feu des icônes ([io.github.leroyjg.arabe.ui.LouraIcon]). */
+    val gold: Color = Color(0xFFDDA62F),
+    val fire: Color = Color(0xFFE0752A),
 ) {
     fun forType(type: ActivityType): Color = when (type) {
         ActivityType.VOCABULARY -> vocabulary
@@ -93,33 +99,29 @@ data class AppColors(
         Mastery.MEDIUM -> medium
         Mastery.STRONG -> strong
     }
+
+    /** La couleur d'un petit texte de couleur [ink] : elle-même sur un fond clair, blanc la nuit (trop foncée pour y être lue). */
+    fun text(ink: Color): Color = if (dark) NightText else ink
+
+    /** Un texte de la couleur de l'app : un lien, un bouton discret, l'onglet ouvert. */
+    val accent: Color get() = text(Brand.Emerald)
 }
 
-// Palette : vert émeraude (couleur associée à l'arabe) et or, sur un fond ivoire. Chaque sorte de leçon a l'encre d'un vieux
-// manuscrit : émeraude (vocabulaire), lapis (grammaire), or (exercices, bilan), vermillon (dialogue), brun (révision), garance (écoute).
+/** Le blanc des textes mis en avant sur le fond sombre. */
+private val NightText = Color(0xFFF2F5F2)
+
+// Palette : vert émeraude (couleur associée à l'arabe) et or, sur un fond ivoire.
 
 private val LightAppColors = AppColors(
-    correct = Color(0xFF12864E), correctContainer = Color(0xFFD6F2E2),
-    wrong = Color(0xFFC0392B), wrongContainer = Color(0xFFFBE3E0),
-    remark = Color(0xFFB26A00), remarkContainer = Color(0xFFFCEFD6),
-    vocabulary = Color(0xFF0B7A4B), grammar = Color(0xFF1F4F82), practice = Color(0xFFA87412), dialogue = Color(0xFFB5482A),
-    review = Color(0xFF6B5236), quiz = Color(0xFFA87412), listening = Color(0xFF8C2F45),
-    weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
-    wordNoun = Color(0xFF2563C9), wordVerb = Color(0xFFC2510F), wordParticle = Color(0xFF7B4FB0),
-    gold = Color(0xFFDDA62F), fire = Color(0xFFE0752A),
+    dark = false,
+    correctContainer = Color(0xFFD6F2E2), wrongContainer = Color(0xFFFBE3E0), remarkContainer = Color(0xFFFCEFD6),
     markerMemo = Color(0xFFF7D978), markerWarning = Color(0xFFF3BFAC), markerCulture = Color(0xFFBDD3EA),
 )
 
 private val DarkAppColors = AppColors(
-    correct = Color(0xFF4FD08A), correctContainer = Color(0xFF173A27),
-    wrong = Color(0xFFF08A80), wrongContainer = Color(0xFF3E1A17),
-    remark = Color(0xFFF2B54A), remarkContainer = Color(0xFF3D2C0E),
-    vocabulary = Color(0xFF5ED3A0), grammar = Color(0xFF93BAE8), practice = Color(0xFFE5BE5C), dialogue = Color(0xFFF09670),
-    review = Color(0xFFD0B08C), quiz = Color(0xFFE5BE5C), listening = Color(0xFFEE90A6),
-    weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
-    wordNoun = Color(0xFF8DB6F5), wordVerb = Color(0xFFF5A06B), wordParticle = Color(0xFFC3A4EC),
-    gold = Color(0xFFE5BE5C), fire = Color(0xFFF08A44),
-    markerMemo = Color(0xFF6B5417), markerWarning = Color(0xFF73301F), markerCulture = Color(0xFF264A73),
+    dark = true,
+    correctContainer = Color(0xFF173A27), wrongContainer = Color(0xFF3E1A17), remarkContainer = Color(0xFF3D2C0E),
+    markerMemo = Color(0xFFA87412), markerWarning = Color(0xFFB5482A), markerCulture = Color(0xFF1F4F82),
 )
 
 // Tous les rôles de couleur sont fixés : ceux qu'on oublie gardent les couleurs d'usine d'Android (lavande et rose).
@@ -136,6 +138,10 @@ private val LightScheme = lightColorScheme(
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFD6E3F2),
     onTertiaryContainer = Color(0xFF0C2A49),
+    error = Color(0xFFC0392B),
+    onError = Color.White,
+    errorContainer = Color(0xFFFBE3E0),
+    onErrorContainer = Color(0xFF5E1914),
     background = Color(0xFFF6F4EE),
     onBackground = Color(0xFF1B1F1C),
     surface = Color.White,
@@ -151,24 +157,30 @@ private val LightScheme = lightColorScheme(
     surfaceDim = Color(0xFFE3DFD4),
     inverseSurface = Color(0xFF1E2B24),
     inverseOnSurface = Color(0xFFF1F4F1),
-    inversePrimary = Color(0xFF5ED3A0),
+    inversePrimary = NightText,
     outline = Color(0xFFCBC7BB),
     outlineVariant = Color(0xFFE3DFD4),
 )
 
+// La nuit : les mêmes couleurs, sur des fonds sombres et sous des textes blancs. `primary` est le vert des aplats (boutons, barres,
+// interrupteurs) ; un texte vert le jour prend [AppColors.accent].
 private val DarkScheme = darkColorScheme(
-    primary = Color(0xFF5ED3A0),
-    onPrimary = Color(0xFF003822),
+    primary = Color(0xFF0B7A4B),
+    onPrimary = Color.White,
     primaryContainer = Color(0xFF0F5236),
-    onPrimaryContainer = Color(0xFFC9F2DD),
-    secondary = Color(0xFFE5BE5C),
-    onSecondary = Color(0xFF3D2A00),
+    onPrimaryContainer = NightText,
+    secondary = Color(0xFFB07D16),
+    onSecondary = Color.White,
     secondaryContainer = Color(0xFF5A4310),
-    onSecondaryContainer = Color(0xFFF8E6B8),
-    tertiary = Color(0xFF93BAE8),
-    onTertiary = Color(0xFF0C2A49),
+    onSecondaryContainer = NightText,
+    tertiary = Color(0xFF1F4F82),
+    onTertiary = Color.White,
     tertiaryContainer = Color(0xFF264A73),
-    onTertiaryContainer = Color(0xFFD6E3F2),
+    onTertiaryContainer = NightText,
+    error = Color(0xFFC0392B),
+    onError = Color.White,
+    errorContainer = Color(0xFF3E1A17),
+    onErrorContainer = NightText,
     background = Color(0xFF0E1411),
     onBackground = Color(0xFFE3E8E4),
     surface = Color(0xFF161E1A),

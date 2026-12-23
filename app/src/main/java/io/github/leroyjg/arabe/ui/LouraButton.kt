@@ -3,6 +3,7 @@ package io.github.leroyjg.arabe.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -13,8 +14,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,17 +25,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 
 /*
  * Le bouton principal d'un écran : un aplat vert qui finit par la pointe dorée du logo, séparée de lui par la même coupe en
- * biais. Un seul par écran ; les autres boutons (« Voir la leçon », « Fermer ») restent en contour ou en texte.
+ * biais. Un seul par écran ; les autres boutons (« Voir la leçon », « Fermer ») sont en contour ([OutlineButton]) ou en texte ([QuietButton]).
  */
 
 private val Corners = RoundedCornerShape(16.dp)
@@ -108,3 +113,13 @@ fun LouraFloatingButton(icon: ImageVector, onClick: () -> Unit, modifier: Modifi
         }
     }
 }
+
+/** Un bouton discret, fait d'un seul texte (« Fermer », « Pourquoi ? ») : vert le jour, blanc la nuit. */
+@Composable
+fun QuietButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) =
+    TextButton(onClick, modifier, colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.accent), content = content)
+
+/** Un bouton en contour, pour une seconde action (« Voir la leçon ») : son texte est vert le jour, blanc la nuit. */
+@Composable
+fun OutlineButton(onClick: () -> Unit, modifier: Modifier = Modifier, shape: Shape = Corners, content: @Composable RowScope.() -> Unit) =
+    OutlinedButton(onClick, modifier, shape = shape, colors = ButtonDefaults.outlinedButtonColors(contentColor = AppTheme.colors.accent), content = content)

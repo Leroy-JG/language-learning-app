@@ -54,7 +54,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -72,6 +71,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -110,6 +110,7 @@ import io.github.leroyjg.arabe.ui.LouraFloatingButton
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
 import io.github.leroyjg.arabe.ui.MetaLine
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
@@ -336,9 +337,10 @@ private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
 private fun LouraCheck(modifier: Modifier = Modifier, contentDescription: String? = null) {
     val green = MaterialTheme.colorScheme.primary
     val gold = MaterialTheme.colorScheme.secondary
+    val dark = AppTheme.colors.dark
     Canvas(modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)) {
         val w = size.minDimension
-        drawCircle(green.copy(alpha = 0.14f), radius = w / 2)
+        drawCircle(green.copy(alpha = if (dark) 0.3f else 0.14f), radius = w / 2)
         val stroke = w * 0.15f
         val elbow = Offset(w * 0.43f, w * 0.70f)
         drawLine(green, elbow, Offset(w * 0.78f, w * 0.30f), strokeWidth = stroke, cap = StrokeCap.Round)
@@ -413,7 +415,7 @@ private fun LessonSheet(
             }
             Spacer(Modifier.height(28.dp))
             LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
-            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+            QuietButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.lesson_close))
             }
         }
@@ -507,7 +509,7 @@ private fun LevelHeader(
                 Text(
                     stringResource(if (level.file.bonus) R.string.level_validated_bonus else R.string.level_validated),
                     style = MaterialTheme.typography.titleMedium,
-                    color = AppTheme.colors.correct,
+                    color = AppTheme.colors.text(AppTheme.colors.correct),
                 )
             }
         }
@@ -593,11 +595,12 @@ private fun ChapterCard(
     // Un chapitre « Défi » ou « Le grand défi » ne contient qu'un test noté.
     val graded = chapter.activities.isNotEmpty() && chapter.activities.all { it.file.type.isGraded }
     val scheme = MaterialTheme.colorScheme
-    val star = scheme.primary.copy(alpha = 0.10f)
+    val dark = AppTheme.colors.dark
+    val star = scheme.primary.copy(alpha = if (dark) 0.24f else 0.10f)
     Surface(
         shape = RoundedCornerShape(26.dp),
         color = scheme.surface,
-        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = 0.35f) else scheme.outlineVariant),
+        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = if (dark) 0.8f else 0.35f) else scheme.outlineVariant),
         shadowElevation = if (expanded) 3.dp else 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -631,7 +634,7 @@ private fun ChapterCard(
                             stringResource(R.string.lessons_done, doneCount, lessons.size)
                         },
                         style = MaterialTheme.typography.titleMedium,
-                        color = if (chapterDone) AppTheme.colors.correct else scheme.onSurfaceVariant,
+                        color = if (chapterDone) AppTheme.colors.text(AppTheme.colors.correct) else scheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     RichText(chapter.file.title.fr, style = MaterialTheme.typography.bodyLarge)
@@ -779,12 +782,20 @@ private fun LessonRow(
     }
 }
 
-/** Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature. */
+/**
+ * Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature, sur l'encre de cette nature. La
+ * nuit, un mot s'écrit en blanc sur l'encre pleine : l'encre elle-même serait trop foncée pour être lue sur le noir.
+ */
 @Composable
 private fun LessonMedal(type: ActivityType, art: LessonArt) {
-    val color = AppTheme.colors.forType(type)
+    val ink = AppTheme.colors.forType(type)
+    val dark = AppTheme.colors.dark
     val image = (art as? LessonArt.Picture)?.let { IconImages.of(it.icon) }
-    Box(Modifier.size(MedalSize).clip(CircleShape).background(color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+    val fill = when {
+        dark && image == null && art is LessonArt.Word -> ink
+        else -> ink.copy(alpha = if (dark) 0.34f else 0.16f)
+    }
+    Box(Modifier.size(MedalSize).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
         when {
             image != null -> Image(painterResource(image), contentDescription = null, modifier = Modifier.size(40.dp))
             // Muet pour un lecteur d'écran : le titre de la leçon suffit.
@@ -793,7 +804,7 @@ private fun LessonMedal(type: ActivityType, art: LessonArt) {
                 width = with(LocalDensity.current) { 48.dp.roundToPx() },
                 size = 21.sp,
                 modifier = Modifier.clearAndSetSemantics { },
-                color = color,
+                color = if (dark) Color.White else ink,
                 fontWeight = FontWeight.Bold,
             )
             else -> LouraIcon(type.symbol(), size = 30.dp)

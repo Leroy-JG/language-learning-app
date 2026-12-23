@@ -35,11 +35,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -105,6 +103,8 @@ import io.github.leroyjg.arabe.ui.DotItem
 import io.github.leroyjg.arabe.ui.GenderTag
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
@@ -313,7 +313,7 @@ private fun RappelView(block: RappelBlock, playback: Playback) {
                 keepHarakat = true,
             )
         } else {
-            TextButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+            QuietButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
         }
     }
 }
@@ -333,12 +333,12 @@ private fun ResumeView(block: ResumeBlock, playback: Playback) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            ArabicText(stringResource(R.string.resume_title_ar), size = 20.sp, color = scheme.primary, keepHarakat = true)
+            ArabicText(stringResource(R.string.resume_title_ar), size = 20.sp, color = AppTheme.colors.accent, keepHarakat = true)
             SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 28)
             if (showFrench) {
                 RichText(block.fr, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, keepHarakat = true)
             } else {
-                TextButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+                QuietButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
             }
         }
     }
@@ -377,7 +377,7 @@ private fun CompareView(block: CompareBlock, playback: Playback) {
             Column(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CompareSide(row.from, playback, scheme.surface, Modifier.weight(1f))
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = scheme.primary, modifier = Modifier.padding(horizontal = 8.dp).size(20.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = AppTheme.colors.accent, modifier = Modifier.padding(horizontal = 8.dp).size(20.dp))
                     CompareSide(row.to, playback, scheme.primaryContainer, Modifier.weight(1f))
                 }
                 row.label?.let {
@@ -526,10 +526,10 @@ private fun DialogueReminder(dialogue: DialogueScreen, playback: Playback) {
     var playing by remember(dialogue.id) { mutableStateOf<Int?>(null) }
     DisposableEffect(dialogue.id) { onDispose { playback.stop() } }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        OutlinedButton(onClick = { playLines(dialogue, playback) { playing = it } }) {
+        OutlineButton(onClick = { playLines(dialogue, playback) { playing = it } }) {
             RichText(stringResource(R.string.dialogue_replay, dialogue.title))
         }
-        TextButton(onClick = { showText = !showText }) {
+        QuietButton(onClick = { showText = !showText }) {
             Text(stringResource(if (showText) R.string.dialogue_hide_text else R.string.dialogue_show_text))
         }
         if (showText) DialogueLines(dialogue, playback, playing, showTranslation = false) { playing = it }
@@ -582,7 +582,7 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
         RichText(screen.title, style = MaterialTheme.typography.titleLarge)
         screen.intro?.let { RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = {
+            OutlineButton(onClick = {
                 if (playing != null) {
                     playback.stop()
                     playing = null
@@ -632,7 +632,11 @@ private fun DialogueLines(
                     }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
-                Text(screen.speakers[line.speaker]?.name ?: line.speaker, color = color, style = MaterialTheme.typography.labelLarge)
+                Text(
+                    screen.speakers[line.speaker]?.name ?: line.speaker,
+                    color = AppTheme.colors.text(color),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 DialogueLineText(line, screen.speakers[line.speaker]?.voice, playback)
                 if (showTranslation) RichText(line.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -966,7 +970,7 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
                         ) {
                             if (mode == MatchMode.AUDIO_AR) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    MaterialTheme.colorScheme.primary.let { SpeakerGlyph(24.dp, body = it, waves = it) }
+                                    AppTheme.colors.accent.let { SpeakerGlyph(24.dp, body = it, waves = it) }
                                     Spacer(Modifier.width(6.dp))
                                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium)
                                 }

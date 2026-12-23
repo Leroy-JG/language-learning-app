@@ -51,10 +51,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -69,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -141,6 +140,8 @@ import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFlag
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.review.DailyReview
@@ -478,12 +479,12 @@ internal fun Player(
             title = { Text(stringResource(R.string.quit_title)) },
             text = { Text(stringResource(quitMessage)) },
             confirmButton = {
-                TextButton(onClick = {
+                QuietButton(onClick = {
                     confirmQuit = false
                     onClose()
                 }) { Text(stringResource(R.string.quit_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text(stringResource(R.string.quit_cancel)) } },
+            dismissButton = { QuietButton(onClick = { confirmQuit = false }) { Text(stringResource(R.string.quit_cancel)) } },
         )
     }
 
@@ -740,6 +741,8 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
         Verdict.CORRECT_WITH_REMARK -> colors.remark to colors.remarkContainer
         Verdict.WRONG -> colors.wrong to colors.wrongContainer
     }
+    // Le titre et les petits mots du panneau ; le rond et le bouton gardent la couleur.
+    val ink = colors.text(accent)
     val praise = stringArrayResource(R.array.praise)
     // L'élève a écrit un autre mot, juste aussi : on le lui dit, puis on montre celui qu'on travaille.
     val otherWord = AnswerMatcher.Remark.OTHER_WORD in feedback.remarks
@@ -772,21 +775,21 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                     Icon(
                         if (feedback.verdict == Verdict.WRONG) Icons.Filled.Close else Icons.Filled.Check,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = Color.White,
                         modifier = Modifier.size(22.dp),
                     )
                 }
                 Spacer(Modifier.width(10.dp))
-                Text(title, style = MaterialTheme.typography.titleLarge, color = accent, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.titleLarge, color = ink, modifier = Modifier.weight(1f))
             }
             if (feedback.combo == 3 || (feedback.combo >= 5 && feedback.combo % 5 == 0)) {
                 Text(
                     stringResource(R.string.feedback_combo, feedback.combo),
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = colors.text(MaterialTheme.colorScheme.secondary),
                 )
             }
-            feedback.remarks.forEach { Text(stringResource(it.label()), color = accent, style = MaterialTheme.typography.bodyMedium) }
+            feedback.remarks.forEach { Text(stringResource(it.label()), color = ink, style = MaterialTheme.typography.bodyMedium) }
             feedback.trueFalseAnswer?.let {
                 Text(stringResource(if (it) R.string.feedback_it_was_true else R.string.feedback_it_was_false), style = MaterialTheme.typography.bodyMedium)
             }
@@ -795,7 +798,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                     Text(
                         stringResource(if (otherWord) R.string.feedback_word_asked else R.string.feedback_answer),
                         style = MaterialTheme.typography.labelLarge,
-                        color = accent,
+                        color = ink,
                     )
                 }
                 feedback.answerAr?.let { ar ->
@@ -814,7 +817,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                 if (!LocalExplanationOnDemand.current || whyOpen) {
                     RichText(explain, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
                 } else {
-                    TextButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = accent) }
+                    QuietButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = ink) }
                 }
             }
         }
@@ -824,7 +827,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
             onClick = onContinue,
             modifier = Modifier.fillMaxWidth(),
             color = accent,
-            onColor = MaterialTheme.colorScheme.surface,
+            onColor = Color.White,
         )
     }
 }
@@ -886,7 +889,7 @@ private fun EndScreen(
             Text(
                 stringResource(title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (failedQuiz) colors.wrong else colors.correct,
+                color = colors.text(if (failedQuiz) colors.wrong else colors.correct),
                 textAlign = TextAlign.Center,
             )
             Text(stringResource(encouragement), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -900,7 +903,7 @@ private fun EndScreen(
                 }
             }
             if (praiseAr != null) {
-                ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.correct, keepHarakat = true)
+                ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.text(colors.correct), keepHarakat = true)
             }
             if (result.exerciseCount > 0) {
                 val score = if (result.isGraded) stringResource(R.string.end_mark_value, TestScoring.format(result.mark)) else "${(result.score * 100).toInt()}\u00A0%"
@@ -944,7 +947,7 @@ private fun EndScreen(
                     onClick = onRetry,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
+                OutlineButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
                     Text(stringResource(R.string.continue_))
                 }
             } else {
@@ -982,7 +985,7 @@ private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((Strin
                             Text(
                                 stringResource(R.string.end_open_lesson),
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = AppTheme.colors.accent,
                                 modifier = Modifier.padding(top = 2.dp).clickable { onOpenLesson(outcome.topic.id) },
                             )
                         }
@@ -1020,7 +1023,7 @@ private fun NoVoiceWarning(status: PhoneSpeech.Status) {
         AlertDialog(
             onDismissRequest = close,
             text = { Text(stringResource(R.string.no_arabic_voice)) },
-            confirmButton = { TextButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
+            confirmButton = { QuietButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
         )
     }
 }

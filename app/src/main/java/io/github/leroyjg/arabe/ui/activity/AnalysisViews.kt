@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +39,7 @@ import io.github.leroyjg.arabe.content.AnalysisChip
 import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -196,12 +196,12 @@ private fun FormulaCard(
                     stepContent.lead?.let {
                         ArabicText(it, size = 22.sp, color = scheme.onSurfaceVariant, keepHarakat = true)
                     }
-                    // En vert quand l'élève a trouvé, en couleur de remarque quand la réponse lui a été montrée.
+                    // En vert (en blanc la nuit) quand l'élève a trouvé, en couleur de remarque quand la réponse lui a été montrée.
                     val wrong = wrongFlags.getOrNull(firstStep + s) == true
                     ArabicText(
                         stepContent.choices[stepContent.answer].ar,
                         size = 22.sp,
-                        color = if (wrong) colors.remark else colors.correct,
+                        color = if (wrong) colors.remark else colors.text(colors.correct),
                         fontWeight = FontWeight.Bold,
                         keepHarakat = true,
                     )
@@ -215,7 +215,7 @@ private fun FormulaCard(
         if (complete) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SpeakerButton(onClick = { playback.play(Sound.OfText(screen.formula(target))) }, size = 36.dp)
-                TextButton(onClick = { translated = !translated }) {
+                QuietButton(onClick = { translated = !translated }) {
                     Text(stringResource(if (translated) R.string.analysis_hide_translation else R.string.analysis_translate))
                 }
             }
@@ -244,7 +244,7 @@ private fun StepQuestion(p: PreparedAnalysis, vm: PlayerViewModel, step: Int, pi
             style = MaterialTheme.typography.labelLarge,
             color = scheme.onSurfaceVariant,
         )
-        ChipLabel(entry.step.ask, size = 26.sp, color = scheme.primary, bold = true)
+        ChipLabel(entry.step.ask, size = 26.sp, color = AppTheme.colors.accent, bold = true)
         (0 until count).chunked(2).forEach { positions ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 positions.forEach { position ->

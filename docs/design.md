@@ -20,7 +20,7 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 
 | Marque | À quoi elle sert | Dans le code |
 |---|---|---|
-| Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », point de l'onglet ouvert, damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
+| Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
 | Le **trait de calame** aux bouts coupés en biais | maîtrise dans Réviser : le grand trait partagé en trois encres, et la petite jauge à côté d'un mot | `calamStroke`, `MasteryStroke`, `MasteryGauge` |
 | Le **trait de surligneur**, coupé pareil | titre d'un encadré : or pour « Pour retenir », corail pour « Attention », bleu pour « Le savais-tu ? » | `Modifier.highlighted` |
 | Les **icônes vertes et dorées**, en formes pleines | flamme (série des leçons), boucle (révisions), livre et glissières (barre du bas), horloge, ampoule, calame (exercices), bulles (dialogue), casque, micro, téléphone… | `LouraIcon` |
@@ -71,7 +71,7 @@ au bec doré, Baloo 2, émeraude, or, ivoire). La page de choix est dans `docs/m
 | 1 | Écriture arabe | **A, garder** : Noto Naskh partout | `NotoNaskh` |
 | 2 | Couleurs des leçons | **C, les encres d'un manuscrit** : émeraude (vocabulaire), lapis (grammaire), or (exercices, bilan, défis), vermillon (dialogue), brun (révision), garance (écoute) | `AppColors` |
 | 3 | Bouton principal | **B, le bec doré** : la pointe du logo, coupée en biais, au bout du bouton ; au-dessus d'une liste, elle porte une flèche | `LouraButton`, `LouraFloatingButton` |
-| 4 | Barre du bas | **B, le point du calame** : icônes vertes et dorées, un point doré se pose au-dessus de l'onglet ouvert ; plus de pastille | `TabItem` (`MainScreen.kt`) |
+| 4 | Barre du bas | **B** : l'icône de l'onglet ouvert passe en vert et or ; plus de pastille. Le point doré au-dessus de l'onglet a été **retiré à sa demande** le soir même : ne pas le remettre | `TabItem` (`MainScreen.kt`) |
 | 5 | Images des mots | **C, redessinées** : formes pleines, sans contour ni visage | `tools/images_mots/` |
 | 6 | Correction | **A, garder** : le grand panneau vert ou rouge | `FeedbackPanel` |
 | 7 | Chiffres de Réviser | **B, un trait, trois encres** : un trait de calame partagé selon le nombre ; toucher un chiffre filtre la liste | `MasteryStroke` |
@@ -86,26 +86,26 @@ Même méthode, pour les détails qui restaient : page `docs/maquettes/petits-ch
 | N° | Élément | Choix | Dans le code |
 |---|---|---|---|
 | 1 | Bruitages | **B, le bois et la plume** : des coups de bois et un trait de plume, aucun instrument de musique | `tools/make_sounds.py`, `res/raw/sfx_*.wav` |
-| 2 | Couleurs de la nuit | **A, garder** le fond presque noir ; il a demandé à voir le même vert qu'en plein jour sur ce fond (maquettes, voir plus bas) | `DarkScheme` |
+| 2 | Couleurs de la nuit | **A, garder** le fond presque noir, avec les vraies couleurs du jour (voir plus bas) | `DarkScheme`, `AppColors` |
 | 3 | Chemin des leçons | **B, plus léger** : un anneau vert si la leçon est faite, doré si c'est la suivante, rien sinon ; plus de losanges entre les leçons | `LessonNode` (`HomeScreen.kt`) |
 | 4 | Barre d'avancement | **A, garder** la barre arrondie | `PlayerTopBar`, `CourseProgressBar` |
 | 5 | Haut-parleur | **C, le rond plein** : vert de Loura de jour comme de nuit, haut-parleur blanc, ondes dorées | `SpeakerButton`, `SpeakerGlyph` |
 | 6 | Jauge à côté des mots | **B, le petit trait** : le trait de Réviser en miniature, en trois parts | `MasteryGauge` |
 | 7 | Titres des encadrés | **A, garder** le surligneur | `Modifier.highlighted` |
 
-## Le mode sombre avec le vert du jour (maquettes du 23 décembre, en attente de sa réponse)
+## Le mode sombre : les mêmes couleurs que le jour (23 décembre)
 
-Il garde le fond presque noir, mais a demandé à voir **les mêmes couleurs qu'en plein jour** à la place du vert clair, avec des textes
-blancs sur le fond sombre. Maquettes : `docs/maquettes/nuit/index.html` ; le code qui les fabrique : `variantes.patch` (à appliquer sur une
-copie du code, avec `Essai.kt` à côté de `tools/apercu-ecrans/src/` ; scène `chemin:nuit:v.nuit=loura`). **Rien dans l'app avant sa réponse.**
+Demande de l'utilisateur, après des maquettes (`docs/maquettes/nuit/index.html`) : pas de « couleurs pastel clair bizarres » la nuit. **Tout ce
+qui est vraiment une couleur (vert, rouge, or, encres…) est le même de jour et de nuit** ; seuls changent les fonds et les textes.
 
-- **A** : aujourd'hui (vert clair `#5ED3A0`, texte foncé dessus).
-- **B, « loura »** (le conseil) : tout ce qui est plein (boutons, anneaux, barres, interrupteurs, icônes, traits de maîtrise, bouton et
-  coche ou croix de la correction) prend la couleur du mode clair ; les petits textes qui étaient verts deviennent blancs, et le rond
-  d'une leçon prend l'encre pleine sous un mot blanc.
-  Vérifié aussi sur un dialogue, le clavier, les encadrés, « Ma régularité » et la grammaire. Reste à faire si elle est choisie : le bouton
-  de lecture des écoutes, encore rose, prendra la garance du jour.
-- **C, « loura2 »** : pareil, mais les petits textes gardent le vert clair.
-
-Dans le code, cela demande de séparer la couleur des aplats (`fill`) de celle des textes (`primary`) : le vert du jour, posé en petit sur
-le noir, n'a qu'un contraste de 3,4 (il en faut 4,5 pour lire).
+- **Une couleur ne s'écrit qu'une fois**, comme valeur par défaut de `AppColors` (`Theme.kt`). Ne jamais ajouter de version « claire »
+  pour la nuit ; les deux thèmes ne donnent que leurs fonds (`…Container`) et leurs surligneurs.
+- **Ce qui est plein** (bouton, anneau, barre, interrupteur, icône, trait) : la couleur telle quelle, `colorScheme.primary` pour le vert ;
+  dessus, du blanc.
+- **Un texte coloré** posé sur le fond sombre serait illisible (le vert de Loura n'y a qu'un contraste de 3,5 pour 4,5 attendus) : il
+  devient blanc avec `AppTheme.colors.text(couleur)`, ou `AppTheme.colors.accent` pour un texte vert (lien, onglet ouvert…). Les
+  boutons en texte et en contour sont `QuietButton` et `OutlineButton`, jamais ceux de Material, qui écriraient en vert foncé.
+- **Un mot dont la couleur apprend quelque chose** (nom, verbe ou particule touché dans un dialogue ; réponse attendue dans un tableau) :
+  en blanc sur son encre, `Modifier.inkLabel(encre)`. Un grand mot arabe orange (les verbes de Conjugaison) garde sa couleur : il se lit.
+- **Le médaillon d'une leçon** : la nuit, le mot en blanc sur l'encre pleine ; derrière une image, la même encre en plus appuyé.
+- À vérifier après tout changement : `tools/apercu-ecrans/run.sh chemin:nuit reviser:nuit verbe:nuit 'medine-t1.l01.vocab-1#4:faux:nuit'`.

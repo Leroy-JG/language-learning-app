@@ -51,6 +51,7 @@ import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.text.arabicStyle
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /** Lettres qui ne s'attachent jamais à la lettre suivante (pas de trait de liaison après elles). */
 private const val NON_JOINING = "اأإآٱدذرزوؤءة"
@@ -80,7 +81,7 @@ private fun typedWithCaret(typed: String, caret: Color): AnnotatedString = build
 fun AnswerField(typed: String, active: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val size = 30.sp * LocalReadingPrefs.current.arabicScale
-    val caret = scheme.primary.copy(alpha = caretAlpha(active))
+    val caret = AppTheme.colors.accent.copy(alpha = caretAlpha(active))
     Box(
         modifier.fillMaxWidth()
             .heightIn(min = 72.dp)
@@ -160,7 +161,7 @@ fun GapSentence(sentence: String, translation: String, typed: String, active: Bo
 private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
     val gold = MaterialTheme.colorScheme.secondary
     val fill = MaterialTheme.colorScheme.secondaryContainer
-    val caret = MaterialTheme.colorScheme.primary.copy(alpha = caretAlpha(active))
+    val caret = AppTheme.colors.accent.copy(alpha = caretAlpha(active))
     val scaled = size * LocalReadingPrefs.current.arabicScale
     Box(
         Modifier
