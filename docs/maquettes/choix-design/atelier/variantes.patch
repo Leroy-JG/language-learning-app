@@ -1,0 +1,260 @@
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -71,6 +71,7 @@
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.scale
++import androidx.compose.ui.draw.shadow
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.StrokeCap
+ import androidx.compose.ui.res.pluralStringResource
+@@ -734,6 +735,7 @@
+ 
+ @Composable
+ private fun BigButton(text: String, enabled: Boolean, onClick: () -> Unit, color: Color? = null) {
++    if (lab.Essai.bouton.isNotEmpty()) { lab.EssaiBouton(text, enabled, onClick, color); return }
+     Button(
+         onClick = onClick,
+         enabled = enabled,
+@@ -746,11 +748,13 @@
+ @Composable
+ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onContinue: () -> Unit) {
+     val colors = AppTheme.colors
++    val essai = lab.Essai.correction
+     val (accent, background) = when (feedback.verdict) {
+         Verdict.CORRECT -> colors.correct to colors.correctContainer
+         Verdict.CORRECT_WITH_REMARK -> colors.remark to colors.remarkContainer
+         Verdict.WRONG -> colors.wrong to colors.wrongContainer
+-    }
++    }.let { (a, b) -> if (essai.isEmpty()) a to b else a to MaterialTheme.colorScheme.surface }
++    val encre = if (essai.isEmpty()) accent else MaterialTheme.colorScheme.onSurface
+     val praise = stringArrayResource(R.array.praise)
+     // L'élève a écrit un autre mot, juste aussi : on le lui dit, puis on montre celui qu'on travaille.
+     val otherWord = AnswerMatcher.Remark.OTHER_WORD in feedback.remarks
+@@ -765,6 +769,7 @@
+     LaunchedEffect(Unit) { iconScale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMedium)) }
+     Column(
+         Modifier.fillMaxWidth()
++            .then(if (essai.isEmpty()) Modifier else Modifier.shadow(14.dp, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)))
+             .background(background, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+             .navigationBarsPadding()
+             .padding(20.dp),
+@@ -775,7 +780,8 @@
+             Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+             verticalArrangement = Arrangement.spacedBy(8.dp),
+         ) {
+-            Row(verticalAlignment = Alignment.CenterVertically) {
++            if (essai.isNotEmpty()) lab.EssaiTitre(essai, title, feedback.verdict != Verdict.WRONG, accent, if (feedback.verdict == Verdict.WRONG) colors.markerWarning else Color(0xFFBFE6D0))
++            else Row(verticalAlignment = Alignment.CenterVertically) {
+                 Box(
+                     Modifier.size(34.dp).scale(iconScale.value).background(accent, CircleShape),
+                     contentAlignment = Alignment.Center,
+@@ -806,7 +812,7 @@
+                     Text(
+                         stringResource(if (otherWord) R.string.feedback_word_asked else R.string.feedback_answer),
+                         style = MaterialTheme.typography.labelLarge,
+-                        color = accent,
++                        color = encre,
+                     )
+                 }
+                 feedback.answerAr?.let { ar ->
+@@ -830,7 +836,7 @@
+             }
+         }
+         Spacer(Modifier.height(4.dp))
+-        BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue, color = accent)
++        BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue, color = if (essai.isEmpty()) accent else null)
+     }
+ }
+ 
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -97,6 +97,7 @@
+             size = 22.sp,
+             color = MaterialTheme.colorScheme.onSurfaceVariant,
+             keepHarakat = true,
++            titre = true,
+         )
+         if (style == InstructionStyle.BOTH || helpOpen) {
+             RichText(
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -660,6 +660,7 @@
+                         size = 21.sp,
+                         textAlign = TextAlign.Start,
+                         color = scheme.onSurfaceVariant,
++                        titre = true,
+                     )
+                 }
+                 Spacer(Modifier.width(12.dp))
+@@ -820,6 +821,7 @@
+                 modifier = Modifier.clearAndSetSemantics { },
+                 color = color,
+                 fontWeight = FontWeight.Bold,
++                titre = true,
+             )
+             else -> LouraIcon(type.symbol(), size = 30.dp)
+         }
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -80,7 +80,8 @@
+         containerColor = MaterialTheme.colorScheme.background,
+         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+         bottomBar = {
+-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
++            if (lab.Essai.barre.isNotEmpty()) lab.EssaiBarre(Tab.entries.map { stringResource(it.label) }, tab) { tab = it }
++            else NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                 Tab.entries.forEach { t ->
+                     NavigationBarItem(
+                         selected = tab == t.ordinal,
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -542,6 +542,7 @@
+ /** Trois colonnes dont la hauteur suit le nombre d'éléments ; toucher une colonne filtre la liste. */
+ @Composable
+ private fun MasteryChart(entries: List<ChartEntry>, selected: String?, onSelect: ((String) -> Unit)?) {
++    if (lab.Essai.blocs.isNotEmpty()) { lab.EssaiBlocs(entries.map { Triple(it.label, it.count, it.color) }); return }
+     val max = entries.maxOf { it.count }.coerceAtLeast(1)
+     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
+         entries.forEach { e ->
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -27,6 +27,7 @@
+ import androidx.compose.ui.unit.sp
+ import io.github.leroyjg.arabe.arabic.ArabicScript
+ import io.github.leroyjg.arabe.arabic.Markup
++import io.github.leroyjg.arabe.ui.theme.ArabeTitre
+ import io.github.leroyjg.arabe.ui.theme.NotoNaskh
+ 
+ /** Préférences de lecture de l'arabe (réglages de l'app). */
+@@ -56,6 +57,7 @@
+     color: Color = Color.Unspecified,
+     textAlign: TextAlign = TextAlign.Center,
+     fontWeight: FontWeight = FontWeight.Normal,
++    titre: Boolean = false,
+     keepHarakat: Boolean = false,
+ ) {
+     val prefs = LocalReadingPrefs.current
+@@ -64,13 +66,13 @@
+         text = displayArabic(text, prefs.hideHarakat && !keepHarakat),
+         modifier = modifier,
+         color = if (color == Color.Unspecified) LocalContentColor.current else color,
+-        style = arabicStyle(scaled).copy(textAlign = textAlign, fontWeight = fontWeight),
++        style = arabicStyle(scaled, titre).copy(textAlign = textAlign, fontWeight = fontWeight),
+     )
+ }
+ 
+-fun arabicStyle(size: TextUnit): TextStyle = TextStyle(
+-    fontFamily = NotoNaskh,
+-    fontSize = size,
++fun arabicStyle(size: TextUnit, titre: Boolean = false): TextStyle = TextStyle(
++    fontFamily = if (titre) ArabeTitre else NotoNaskh,
++    fontSize = size * (if (titre) lab.Essai.titreEchelle() else lab.Essai.texteEchelle()),
+     lineHeight = size * 1.8f,
+     textDirection = TextDirection.Rtl,
+     platformStyle = PlatformTextStyle(includeFontPadding = true),
+@@ -97,14 +99,14 @@
+ }
+ 
+ /** Construit le texte affiché d'un texte français balisé (`{ar|…}`, `**gras**`). */
+-fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): AnnotatedString {
++fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f, titre: Boolean = false): AnnotatedString {
+     val parsed = Markup.parse(text)
+     return buildAnnotatedString {
+         for (segment in parsed.segments) {
+             val weight = if (segment.bold) FontWeight.Bold else null
+             if (segment.arabic) {
+                 append(FSI)
+-                withStyle(SpanStyle(fontFamily = NotoNaskh, fontSize = (1.2f * arabicScale).em, fontWeight = weight)) {
++                withStyle(SpanStyle(fontFamily = if (titre) ArabeTitre else NotoNaskh, fontSize = (1.2f * arabicScale * (if (titre) lab.Essai.titreEchelle() else lab.Essai.texteEchelle())).em, fontWeight = weight)) {
+                     append(rootTogether(displayArabic(segment.text, hideHarakat)))
+                 }
+                 append(PDI)
+@@ -119,10 +121,10 @@
+ 
+ /** Le texte affiché d'un texte français balisé, selon les réglages de lecture. */
+ @Composable
+-fun rememberRichText(text: String, keepHarakat: Boolean = false): AnnotatedString {
++fun rememberRichText(text: String, keepHarakat: Boolean = false, titre: Boolean = false): AnnotatedString {
+     val prefs = LocalReadingPrefs.current
+     val hide = prefs.hideHarakat && !keepHarakat
+-    return remember(text, hide, prefs.arabicScale) { richText(text, hide, prefs.arabicScale) }
++    return remember(text, hide, prefs.arabicScale, titre) { richText(text, hide, prefs.arabicScale, titre) }
+ }
+ 
+ /**
+@@ -157,7 +159,7 @@
+     keepHarakat: Boolean = false,
+     maxLines: Int = Int.MAX_VALUE,
+ ) {
+-    val annotated = rememberRichText(text, keepHarakat)
++    val annotated = rememberRichText(text, keepHarakat, titre = (style.fontWeight?.weight ?: 400) >= 600)
+     Text(
+         text = annotated,
+         modifier = modifier,
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -75,10 +75,11 @@
+     modifier: Modifier = Modifier,
+     color: Color = Color.Unspecified,
+     fontWeight: FontWeight = FontWeight.Normal,
++    titre: Boolean = false,
+ ) {
+     val prefs = LocalReadingPrefs.current
+     val shown = AnnotatedString(displayArabic(text, prefs.hideHarakat))
+-    CellText(shown, arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
++    CellText(shown, arabicStyle(size * prefs.arabicScale, titre).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
+ }
+ 
+ /** Comme [ArabicCell], pour une traduction. */
+diff -ruN --label a --label b a b
+--- a
++++ b
+@@ -20,7 +20,7 @@
+ import io.github.leroyjg.arabe.review.Mastery
+ 
+ /** Police arabe embarquée : rendu identique sur tous les téléphones. */
+-val NotoNaskh = FontFamily(
++private val NaskhApp = FontFamily(
+     Font(R.font.noto_naskh_arabic_regular, FontWeight.Normal),
+     Font(R.font.noto_naskh_arabic_bold, FontWeight.Bold),
+ )
+@@ -38,6 +38,12 @@
+     Font(R.font.baloo2_extrabold, FontWeight.ExtraBold),
+ )
+ 
++/** Écriture des mots et des phrases à lire. */
++val NotoNaskh: FontFamily get() = lab.Essai.texteFamille() ?: NaskhApp
++
++/** Écriture des titres, des consignes et des médaillons. */
++val ArabeTitre: FontFamily get() = lab.Essai.titreFamille() ?: NaskhApp
++
+ /** Couleurs de la marque, identiques en thème clair et sombre (bandeaux en dégradé). */
+ object Brand {
+     val Emerald = Color(0xFF0B7A4B)
+@@ -249,7 +255,17 @@
+ 
+ @Composable
+ fun ArabeTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
+-    CompositionLocalProvider(LocalAppColors provides if (darkTheme) DarkAppColors else LightAppColors) {
++    val base = if (darkTheme) DarkAppColors else LightAppColors
++    val vert = if (darkTheme) Color(0xFF5ED3A0) else Color(0xFF0B7A4B)
++    val or = if (darkTheme) Color(0xFFE5BE5C) else Color(0xFFA87412)
++    val palette = when (lab.Essai.couleurs) {
++        // Deux encres : vert pour ce qu'on apprend, or pour ce qu'on s'exerce à faire.
++        "deux" -> base.copy(vocabulary = vert, grammar = vert, dialogue = vert, review = vert, listening = vert, practice = or, quiz = or, markerCulture = Color(0xFFC3E7D4))
++        // Les encres d'un manuscrit : émeraude, lapis, or, vermillon, garance, brun.
++        "manuscrit" -> base.copy(vocabulary = Color(0xFF0B7A4B), grammar = Color(0xFF1F4F82), practice = Color(0xFFA87412), dialogue = Color(0xFFB5482A), review = Color(0xFF6B5236), quiz = Color(0xFFA87412), listening = Color(0xFF8C2F45), markerWarning = Color(0xFFF3BFAC), markerCulture = Color(0xFFBDD3EA))
++        else -> base
++    }
++    CompositionLocalProvider(LocalAppColors provides palette) {
+         MaterialTheme(
+             colorScheme = if (darkTheme) DarkScheme else LightScheme,
+             typography = AppTypography,
