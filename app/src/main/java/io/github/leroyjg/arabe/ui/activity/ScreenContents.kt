@@ -966,7 +966,7 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
                         ) {
                             if (mode == MatchMode.AUDIO_AR) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(SpeakerIcon, contentDescription = null)
+                                    MaterialTheme.colorScheme.primary.let { SpeakerGlyph(24.dp, body = it, waves = it) }
                                     Spacer(Modifier.width(6.dp))
                                     Text("${i + 1}", style = MaterialTheme.typography.titleMedium)
                                 }

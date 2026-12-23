@@ -38,8 +38,8 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /*
  * Les marques de Loura, tirées de la calligraphie arabe : le point du calame (la nuqṭa, un losange : la plume posée une
- * fois) et le trait aux bouts coupés en biais, comme le bec doré du logo. Elles servent de puce, de séparateur, de chemin
- * entre deux leçons et de surligneur.
+ * fois) et le trait aux bouts coupés en biais, comme le bec doré du logo. Elles servent de puce, de séparateur, de jauge et de
+ * surligneur.
  */
 
 /** Dessine un point de calame centré sur [center] ; [radius] : la moitié de sa hauteur. */
@@ -50,6 +50,22 @@ fun DrawScope.calamDot(center: Offset, radius: Float, color: Color) {
         lineTo(center.x + radius, center.y + lean)
         lineTo(center.x - lean, center.y + radius)
         lineTo(center.x - radius, center.y - lean)
+        close()
+    }
+    drawPath(path, color)
+}
+
+/** La pente des bouts d'un trait de calame, celle du bec du logo. */
+const val CALAM_LEAN = 0.44f
+
+/** Dessine un morceau de trait de calame de [from] à [to], haut comme le dessin, aux bouts coupés en biais. */
+fun DrawScope.calamStroke(from: Float, to: Float, color: Color) {
+    val lean = size.height * CALAM_LEAN
+    val path = Path().apply {
+        moveTo(from + lean, 0f)
+        lineTo(to + lean, 0f)
+        lineTo(to, size.height)
+        lineTo(from, size.height)
         close()
     }
     drawPath(path, color)

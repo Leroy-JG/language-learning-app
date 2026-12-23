@@ -1,15 +1,11 @@
 package io.github.leroyjg.arabe.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -32,7 +28,7 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
-/** Icônes de la barre de navigation (tracés dessinés pour l'app). */
+/** Icônes d'une seule teinte. */
 object AppIcons {
     /** Drapeau (tracé « outlined flag » de Material Icons, licence Apache 2.0) : « Signaler un problème ». */
     val Flag: ImageVector by lazy {
@@ -99,9 +95,9 @@ fun DrawScope.lamLogo(
     }
 }
 
-/** Trois barres de maîtrise, à la Busuu : rouge (à travailler), jaune (à revoir), vert (acquis). */
+/** La maîtrise d'un mot : le trait de Réviser en petit, une part rouge (à travailler), deux jaunes (à revoir), trois vertes (acquis). */
 @Composable
-fun MasteryBars(mastery: Mastery?, modifier: Modifier = Modifier) {
+fun MasteryGauge(mastery: Mastery?, modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
     val filled = when (mastery) {
         null -> 0
@@ -110,7 +106,7 @@ fun MasteryBars(mastery: Mastery?, modifier: Modifier = Modifier) {
         Mastery.STRONG -> 3
     }
     val color = mastery?.let { colors.forMastery(it) } ?: Color.Transparent
-    val empty = MaterialTheme.colorScheme.outline
+    val empty = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
     val label = stringResource(
         when (mastery) {
             null -> R.string.review_not_studied
@@ -119,15 +115,12 @@ fun MasteryBars(mastery: Mastery?, modifier: Modifier = Modifier) {
             Mastery.STRONG -> R.string.mastery_strong
         },
     )
-    Row(
-        modifier.semantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        listOf(9, 14, 19).forEachIndexed { i, h ->
-            Box(
-                Modifier.width(5.dp).height(h.dp).background(if (i < filled) color else empty, RoundedCornerShape(2.dp)),
-            )
+    Canvas(modifier.size(38.dp, 11.dp).semantics { contentDescription = label }) {
+        val slit = 2.5.dp.toPx()
+        val part = (size.width - size.height * CALAM_LEAN - 2 * slit) / 3
+        for (i in 0..2) {
+            val x = i * (part + slit)
+            calamStroke(x, x + part, if (i < filled) color else empty)
         }
     }
 }

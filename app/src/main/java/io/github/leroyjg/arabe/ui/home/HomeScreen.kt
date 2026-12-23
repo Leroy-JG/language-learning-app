@@ -72,7 +72,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -116,7 +115,6 @@ import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.label
 import io.github.leroyjg.arabe.ui.badges.BadgesButton
-import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.symbol
 import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
@@ -734,12 +732,12 @@ private fun ChapterPath(
     val quizzes = chapter.activities.filter { it.file.type == ActivityType.QUIZ }
     val arts = remember(chapter.id) { LessonArt.of(chapter, course) }
     lessons.forEachIndexed { i, activity ->
+        if (i > 0) Spacer(Modifier.height(16.dp))
         LessonRow(
             activity = activity,
             art = arts.getValue(activity.id),
             completed = progress.isCompleted(activity),
             isNext = next == activity,
-            connectorBelow = i < lessons.lastIndex,
             modifier = if (next == activity) Modifier.trackedBy(tracker) else Modifier,
             onClick = { onOpenActivity(activity.id) },
         )
@@ -765,24 +763,19 @@ private fun LessonRow(
     art: LessonArt,
     completed: Boolean,
     isNext: Boolean,
-    connectorBelow: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val green = MaterialTheme.colorScheme.primary
-    Column(modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            LessonNode(activity.file.type, art, completed, isNext)
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                RichText(activity.file.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 19.sp))
-                MetaLine(stringResource(activity.file.type.label()), durationText(TimeEstimate.minutes(activity)))
-            }
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LessonNode(activity.file.type, art, completed, isNext)
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f)) {
+            RichText(activity.file.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 19.sp))
+            MetaLine(stringResource(activity.file.type.label()), durationText(TimeEstimate.minutes(activity)))
         }
-        if (connectorBelow) PathDots(if (completed) green else MaterialTheme.colorScheme.outline)
     }
 }
 
@@ -808,17 +801,17 @@ private fun LessonMedal(type: ActivityType, art: LessonArt) {
     }
 }
 
-/** Le médaillon et son anneau : vert si la leçon est terminée, doré si c'est la leçon proposée. */
+/** Le médaillon ; un anneau seulement là où il dit quelque chose : vert si la leçon est terminée, doré si c'est la leçon proposée. */
 @Composable
 private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, isNext: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val ring = when {
         completed -> scheme.primary
-        isNext -> scheme.secondary
-        else -> scheme.outline
+        isNext -> AppTheme.colors.gold
+        else -> null
     }
     Box(Modifier.size(NodeSize), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
+        if (ring != null) Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
         LessonMedal(type, art)
         val badge = when {
             completed -> scheme.primary
@@ -840,15 +833,6 @@ private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, i
                 )
             }
         }
-    }
-}
-
-/** Le chemin d'une leçon à la suivante : deux points de calame. */
-@Composable
-private fun PathDots(color: Color) {
-    Canvas(Modifier.padding(start = NodeSize / 2 - 5.dp).width(10.dp).height(26.dp)) {
-        val radius = 4.2.dp.toPx()
-        for (y in listOf(0.27f, 0.73f)) calamDot(Offset(size.width / 2, size.height * y), radius, color)
     }
 }
 

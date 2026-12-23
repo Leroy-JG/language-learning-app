@@ -49,7 +49,7 @@ import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.ui.LocalAppContainer
-import io.github.leroyjg.arabe.ui.MasteryBars
+import io.github.leroyjg.arabe.ui.MasteryGauge
 import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.review.DailyBanner
@@ -218,7 +218,7 @@ private fun VerbRow(entry: VerbEntry, unlock: ConjugationUnlock, mastery: Master
             Spacer(Modifier.width(12.dp))
             ArabicText(entry.item.ar, size = 25.sp, color = AppTheme.colors.wordVerb)
             Spacer(Modifier.width(12.dp))
-            MasteryBars(mastery)
+            MasteryGauge(mastery)
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,

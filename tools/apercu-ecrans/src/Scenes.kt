@@ -103,6 +103,12 @@ object Scenes {
             "fin-lecon" -> finLecon("medine-t1.l04.vocab-1", false, tag)
             "fin-lecon-0" -> finLecon("medine-t1.l04.vocab-1", true, tag)
             "accueil" -> phone(w, h, d, f, dark, content = main) { shot(tag) }
+            // Trois leçons faites dans le premier chapitre : leçon faite, leçon proposée, leçons à venir.
+            "chemin" -> {
+                val rows = level("medine-t1").chapters.first().activities.take(3).mapIndexed { i, a -> ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L + i, localDate = LocalDate.now().toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
+                runBlocking { Fakes.progress.insertAll(rows) }
+                phone(w, h, d, f, dark, content = main) { shot(tag) }
+            }
             "accueil-plein" -> { seedLessons(level("medine-t1"), 14); phone(w, h, d, f, dark, content = main) { shot(tag) } }
             "changer" -> {
                 seedLessons(level("medine-t1"), 14)

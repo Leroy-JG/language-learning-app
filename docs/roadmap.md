@@ -57,7 +57,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Fait (23 décembre) : les choix de design de l'utilisateur.** Sept éléments décidés sans lui, avec des options tirées du logo :
   bouton au bec doré, encres de manuscrit pour les sortes de leçon, barre du bas au point de calame, 85 images des mots redessinées
   (sans contour ni visage), trait de Réviser ; l'écriture arabe et le panneau de correction restent (`docs/design.md`).
-  Sept petits choix (sons, nuit, chemin des leçons…) lui sont proposés : `docs/maquettes/petits-choix/`, en attente de sa réponse.
+  Puis sept petits choix : bruitages de bois et de plume, chemin des leçons allégé, haut-parleur en rond plein, petite jauge en trait ; la
+  barre d'avancement et les titres surlignés restent. Pour la nuit, il a demandé des maquettes avec le même vert qu'en plein jour.
 - **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
   sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors

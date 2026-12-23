@@ -20,8 +20,9 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 
 | Marque | À quoi elle sert | Dans le code |
 |---|---|---|
-| Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », chemin entre deux leçons, damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
-| Le **trait de surligneur** aux bouts coupés en biais | titre d'un encadré : or pour « Pour retenir », corail pour « Attention », bleu pour « Le savais-tu ? » | `Modifier.highlighted` |
+| Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », point de l'onglet ouvert, damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
+| Le **trait de calame** aux bouts coupés en biais | maîtrise dans Réviser : le grand trait partagé en trois encres, et la petite jauge à côté d'un mot | `calamStroke`, `MasteryStroke`, `MasteryGauge` |
+| Le **trait de surligneur**, coupé pareil | titre d'un encadré : or pour « Pour retenir », corail pour « Attention », bleu pour « Le savais-tu ? » | `Modifier.highlighted` |
 | Les **icônes vertes et dorées**, en formes pleines | flamme (série des leçons), boucle (révisions), livre et glissières (barre du bas), horloge, ampoule, calame (exercices), bulles (dialogue), casque, micro, téléphone… | `LouraIcon` |
 | La **coupe au lām** et le **drapeau** à points de calame | fin de leçon, bilan du chapitre | `LouraTrophy`, `LouraFlag` |
 
@@ -31,7 +32,8 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - **Nature et durée** : une ligne discrète sous le titre (`MetaLine`), pas d'étiquette au-dessus.
 - **Un chiffre** (score, série) : `Figure`, le chiffre puis ce qu'il compte dessous, séparés par un filet (`FigureRow`) ; pas de case
   colorée.
-- **La maîtrise** : les trois barres (`MasteryBars`), partout pareilles, sans mot à côté.
+- **La maîtrise** : le petit trait en trois parts (`MasteryGauge`), partout pareil, sans mot à côté.
+- **Écouter** : `SpeakerButton`, un rond du vert de Loura, partout pareil.
 - **Un encadré** (`note`) : une remarque en passant est une simple puce ; seuls « Attention », « Pour retenir » et « Le
   savais-tu ? » ont une carte, au titre surligné.
 - **Une icône** : prendre ou dessiner une `LouraIcon` (carré de 24, formes pleines, vert et or) ; pas d'emoji dans l'app.
@@ -77,20 +79,16 @@ au bec doré, Baloo 2, émeraude, or, ivoire). La page de choix est dans `docs/m
 **Un seul bouton au bec doré par écran** : c'est l'action attendue. Les autres sont en contour (`OutlinedButton`) ou en texte ; des
 choix équivalents côte à côte (2, 5 ou 10 minutes) restent de simples boutons verts.
 
-## Les petits choix (page du 23 décembre, en attente de sa réponse)
+## Les sept petits choix du 23 décembre
 
-Page à écouter et à regarder : `docs/maquettes/petits-choix/index.html` ; essais dans `atelier/`. **Ne rien changer dans l'app avant sa
-réponse.** L'option A garde l'app comme elle est.
+Même méthode, pour les détails qui restaient : page `docs/maquettes/petits-choix/index.html` (les sons s'y écoutent). Ses réponses :
 
-| N° | Élément | Option B | Option C | Conseil |
-|---|---|---|---|---|
-| 1 | Bruitages | bois et plume, sans instrument de musique | cordes de l'oud | B |
-| 2 | Couleurs de la nuit | émeraude profond, textes ivoire | brun d'encre, textes couleur de papier | B |
-| 3 | Chemin des leçons | un anneau seulement si la leçon est faite ou proposée | un trait de plume relie les leçons | B |
-| 4 | Barre d'avancement | trait coupé en biais, la pointe dorée avance | points de calame | B |
-| 5 | Haut-parleur | vert et or, sans rond | rond vert plein, ondes dorées | B |
-| 6 | Jauge à côté des mots | le trait de Réviser en petit | trois points de calame | B |
-| 7 | Titres des encadrés | trait de plume dessous | icône devant | A (le surligneur) |
-
-Les losanges restent : il a pris le point de calame pour la barre du bas. S'il garde les bruitages actuels, adoucir la fin de
-chaque note dans `tools/make_sounds.py` (coupée net, elle fait un petit clic).
+| N° | Élément | Choix | Dans le code |
+|---|---|---|---|
+| 1 | Bruitages | **B, le bois et la plume** : des coups de bois et un trait de plume, aucun instrument de musique | `tools/make_sounds.py`, `res/raw/sfx_*.wav` |
+| 2 | Couleurs de la nuit | **A, garder** le fond presque noir ; il a demandé à voir le même vert qu'en plein jour sur ce fond (maquettes, voir plus bas) | `DarkScheme` |
+| 3 | Chemin des leçons | **B, plus léger** : un anneau vert si la leçon est faite, doré si c'est la suivante, rien sinon ; plus de losanges entre les leçons | `LessonNode` (`HomeScreen.kt`) |
+| 4 | Barre d'avancement | **A, garder** la barre arrondie | `PlayerTopBar`, `CourseProgressBar` |
+| 5 | Haut-parleur | **C, le rond plein** : vert de Loura de jour comme de nuit, haut-parleur blanc, ondes dorées | `SpeakerButton`, `SpeakerGlyph` |
+| 6 | Jauge à côté des mots | **B, le petit trait** : le trait de Réviser en miniature, en trois parts | `MasteryGauge` |
+| 7 | Titres des encadrés | **A, garder** le surligneur | `Modifier.highlighted` |

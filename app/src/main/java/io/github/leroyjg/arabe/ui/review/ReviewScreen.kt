@@ -73,7 +73,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
@@ -93,9 +92,11 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.ui.CALAM_LEAN
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFloatingButton
+import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import java.time.LocalDate
@@ -117,7 +118,7 @@ import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.SearchField
-import io.github.leroyjg.arabe.ui.MasteryBars
+import io.github.leroyjg.arabe.ui.MasteryGauge
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
@@ -602,20 +603,9 @@ private fun MasteryFigure(entry: ChartEntry, selected: Boolean, stacked: Boolean
 
 /** Un trait de calame aux bouts coupés en biais, partagé selon [counts] ; sans rien à compter, un trait pâle ([empty]). */
 private fun DrawScope.sharedStroke(counts: List<Float>, colors: List<Color>, empty: Color) {
-    val lean = size.height * 0.44f
-    fun piece(from: Float, to: Float, color: Color) = drawPath(
-        Path().apply {
-            moveTo(from + lean, 0f)
-            lineTo(to + lean, 0f)
-            lineTo(to, size.height)
-            lineTo(from, size.height)
-            close()
-        },
-        color,
-    )
-    val length = size.width - lean
+    val length = size.width - size.height * CALAM_LEAN
     val total = counts.sum()
-    if (total < 0.5f) return piece(0f, length, empty)
+    if (total < 0.5f) return calamStroke(0f, length, empty)
     // Une part, même petite, garde une largeur qui se voit ; le reste se partage selon le nombre.
     val slit = 4.dp.toPx()
     val least = 10.dp.toPx()
@@ -624,7 +614,7 @@ private fun DrawScope.sharedStroke(counts: List<Float>, colors: List<Color>, emp
     var x = 0f
     shown.forEach { i ->
         val end = x + least + spare * counts[i] / total
-        piece(x, end, colors[i])
+        calamStroke(x, end, colors[i])
         x = end + slit
     }
 }
@@ -680,7 +670,7 @@ private fun WordRow(
                     RichText(item.fr, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 2)
                 }
                 Spacer(Modifier.width(8.dp))
-                MasteryBars(entry.mastery)
+                MasteryGauge(entry.mastery)
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
@@ -1034,7 +1024,7 @@ private fun TopicRow(topic: Activity, mastery: Mastery?, onClick: () -> Unit) {
                 )
             }
             Spacer(Modifier.width(12.dp))
-            MasteryBars(mastery)
+            MasteryGauge(mastery)
         }
     }
 }
@@ -1058,7 +1048,7 @@ private fun TopicSheet(
         ) {
             RichText(topic.file.title, style = MaterialTheme.typography.headlineSmall, keepHarakat = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MasteryBars(mastery)
+                MasteryGauge(mastery)
                 Text(
                     when (mastery) {
                         null -> stringResource(R.string.review_not_studied)
