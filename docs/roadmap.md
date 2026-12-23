@@ -6,6 +6,11 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 
 - **Ce qui compte maintenant :** les retours des testeurs (bugs, erreurs de contenu, ce qui gêne ou manque).
   Chaque retour est vérifié, corrigé par une petite modification relue, puis publié (lien de l'APK).
+- **À faire dès que GitHub compile de nouveau : lancer une compilation de `main` et donner le lien.** Depuis le 23 décembre (run 979),
+  GitHub refuse de démarrer les compilations : le dépôt est privé et ses 2 000 minutes gratuites du mois sont épuisées (299 compilations
+  en décembre, environ 7 minutes chacune). Elles reviennent début janvier ; sinon, l'utilisateur rend le dépôt public ou autorise une
+  dépense. La version 977, la dernière donnée, contient quatre mots faux dans les défis (`لَمَّا` écrit `لَمٌّ`, `رَبَّا` écrit `رَبٌّ`), corrigés
+  depuis. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet d'en lancer une à la main).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -45,6 +50,32 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   liaison (« aʿtadhara » pour اِعْتَذَرَ). 112 ont été redemandés à la voix ; quatre formes conjuguées résistaient après douze prises
   (اِعْتَمَرَا, اِعْتَمِرَا, اِعْتَمَرْتُمْ, اِعْتَذَرْتُمْ) : leur début vient d'une forme voisine, dite par la même voix à la même hauteur, raccordé
   dans le silence du ت (`tools/voyelles_audio.py --raccord`). Vérifié avec `tools/voyelles_audio.py` (une mesure, pas une écoute).
+- **Fait (23 décembre) : dernière relecture complète du contenu, demandée par l'utilisateur.** Lus en entier : les règles, les
+  fiches de vocabulaire, les vrai / faux et les explications d'exercices de tous les cours, et les formes de base des 609 verbes.
+  Contrôlés par programme : les voyelles de tout l'arabe, les cas après les particules, les versets, l'analyse des mots des
+  dialogues, les genres et les pluriels. Une centaine de textes corrigés : impératifs à damma (اُدْعُوَنَّ, اُكْتُبَنَّ), voyelle de trop
+  sur l'alif de liaison au milieu d'une phrase, mauvaise place d'une voyelle dans une explication (« la lettre avant la
+  dernière »), citations arabes coupées, « alif » toujours au masculin. Le même jour, seconde partie : toutes les phrases des
+  exercices et des dialogues lues une à une avec leur traduction, dans les sept cours ; environ 200 écrans corrigés (français mot
+  à mot, traduction incomplète, « aller » sans lieu, lettres d'un seul mot séparées, majuscules quand on parle d'Allah), plus
+  28 501 enregistrements contrôlés. Puis les 4 700 questions (arabe et français) lues avec leur bonne réponse : trois
+  questions fausses corrigées dans l'examen de Morphologie 2 (la mesure de `جَوْرَبَ` n'est pas la mesure à laquelle il est rattaché).
+  Un seul mot pour le cas d'un verbe dans tous les cours : nominatif, accusatif, jussif (plus d'« indicatif » ni de « subjonctif »).
+  Puis lus en entier : les 1 542 tris (chaque carte dans sa colonne), les 1 526 « touche le mot » et les 273 questions à
+  plusieurs réponses avec leurs mauvaises réponses ; aucune erreur de classement. Sept exercices refusaient une forme permise
+  par les grammairiens (`فُتِحَ الْمَكْتَبَةُ`, `مُنْذُ أُسْبُوعَانِ`, `لَا مُسْلِمُونَ`) : corrigés. Un nom cité seul porte son tanwin
+  (`عَيْنٌ`, `وَزْنٌ`) ; la hamza de liaison porte sa voyelle au début d'une phrase, d'un choix ou d'une carte, jamais au milieu.
+  Les mauvaises réponses des exercices à trous sont contrôlées par programme, et lues pour les familles à risque
+  (accord du verbe, exception, condition, `إِنَّ` / `أَنَّ`, particules proches, formes d'un même mot).
+  Les 2 682 questions à réponses françaises sont toutes lues avec leurs mauvaises réponses : aucune mauvaise réponse
+  acceptable, une dizaine d'énoncés précisés. Cette lecture a fait trouver une vraie faute, passée inaperçue avant : au présent
+  `يَضَعُ`, c'est le `ض` qui porte la fatha, et non le `ع` (tome 2, chapitre 25). Toutes les affirmations du même genre ont donc
+  été vérifiées par programme contre les mots cités, puis lues : voyelle annoncée d'une lettre (1 300 phrases), « présent de,
+  pluriel de, participe de… » (764), cas annoncé et fin du mot (2 918), mesure (305), nombres en français et en arabe (885), genre
+  annoncé (307), négation et question (14 975 phrases avec leur traduction), traduction des 5 151 bulles de mots des dialogues :
+  rien d'autre de faux. « 2ᵉ lettre » est devenu « 2ᵉ lettre de la racine » quand le mot commence par une lettre ajoutée.
+  Ordre des mots : 877 exercices (« remets dans l'ordre » et phrases à écrire) refusaient un ordre juste et de même sens ;
+  1 329 réponses ajoutées, relues une à une, avec une seule règle partout (`docs/content-format.md` § 9.6).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

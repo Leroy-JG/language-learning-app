@@ -50,7 +50,7 @@
           "type": "table",
           "header": ["Distance", "Particule", "Exemple", "Sens"],
           "rows": [
-            ["le proche", "{ar|أَ}", "{ar|أَ هِنْدُ اكْتُبِي}", "Hind, écris !"],
+            ["le proche", "{ar|أَ}", "{ar|أَهِنْدُ اكْتُبِي}", "Hind, écris !"],
             ["le proche", "{ar|أَيْ}", "{ar|أَيْ عُمَرُ اقْرَأْ}", "ʿUmar, lis !"],
             ["le lointain", "{ar|يَا}", "{ar|يَا زَيْدُ تَعَلَّمْ}", "Ô Zayd, apprends !"],
             ["le lointain", "{ar|هَيَا}", "{ar|هَيَا أَخِي أَقْبِلْ}", "Ô mon frère, viens !"]
@@ -96,19 +96,19 @@
     {
       "id": "ajroumiya.l23.grammar-6#9",
       "type": "fill_gap",
-      "sentence": "{0} عُمَرُ اقْرَأْ.",
+      "sentence": "{0} اقْرَأْ.",
       "fr": "ʿUmar, lis ! (il est tout près)",
-      "gaps": [ { "answers": ["أَيْ", "أَ"] } ],
-      "options": ["أَيْ", "أَ", "هَيَا"],
-      "explain": "Pour appeler quelqu'un de proche : {ar|أَ} ou {ar|أَيْ}. {ar|هَيَا} sert pour le lointain."
+      "gaps": [ { "answers": ["أَيْ عُمَرُ", "أَعُمَرُ"] } ],
+      "options": ["أَيْ عُمَرُ", "أَعُمَرُ", "هَيَا عُمَرُ"],
+      "explain": "Pour appeler quelqu'un de proche : {ar|أَ} (collé au nom) ou {ar|أَيْ}. {ar|هَيَا} sert pour le lointain."
     },
     {
       "id": "ajroumiya.l23.grammar-6#10",
       "type": "order",
-      "fr": "Hind, écris !",
-      "answers": [["أَ", "هِنْدُ", "اكْتُبِي"]],
+      "fr": "Hind, écris la leçon !",
+      "answers": [["أَهِنْدُ", "اكْتُبِي", "الدَّرْسَ"]],
       "punctuation": "!",
-      "explain": "La particule du proche, le nom interpellé, puis l'ordre."
+      "explain": "La particule du proche {ar|أَ}, collée au nom interpellé, puis l'ordre et son complément d'objet."
     }
   ]
 }

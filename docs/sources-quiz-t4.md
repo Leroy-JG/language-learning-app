@@ -72,7 +72,7 @@ affichées, note sur 20, réussi à 12/20). Le tome 4 a un grand défi final (`e
 - **`رَبِّ`** : le formulaire propose sept formes ; les cinq justes sont celles du livre (`رَبِّ`, `رَبِّيْ`, `رَبَّ`, `رَبَّا`, `رَبِّيَ`), le choix à damma (`رَبُّ`, signalé par certains grammairiens) est **remplacé** par `رَبِّا`, et `رَبُّو` est faux. La question précise « nom appelé » (`يَا رَبِّ`), comme la note du chapitre 9.
 - **Pronom de séparation** : « sans place dans l'analyse » (choix du professeur) ; l'autre choix « état » est faux.
 - **Sens de `فَعْلَلَ`** : `جَعْلُ شَيْءٍ فِي شَيْءٍ` et `اِخْتِصَارُ كَلَامٍ` ; `الْمُطَاوَعَةُ` est un sens de `تَفَعْلَلَ`.
-- **Mesures du verbe de quatre lettres** : « une mesure pour le dépouillé » ; « une lettre ajoutée : `تَفَعْلَلَ` » (question posée au singulier) ; « deux lettres ajoutées : `اِفْعَلَلَّ` et `اِفْعَنْلَلَ` ». Noms d'action : `فَعْلَلَةً`, `تَفَعْلُلًا`, `اِفْعِنْلَالًا`, `اِفْعِلَّالًا` (repris du tome 3).
+- **Mesures du verbe de quatre lettres** : « une mesure pour le dépouillé » ; « une lettre ajoutée : `تَفَعْلَلَ` » (question posée au singulier) ; « deux lettres ajoutées : `اِفْعَلَلَّ` et `اِفْعَنْلَلَ` ». Noms d'action (tous passés au nominatif le 23 décembre, `فَعْلَلَةٌ`, dans les quiz des tomes 3 et 4 : c'est la réponse à une question, pas la troisième forme d'une liste `فَعْلَلَ يُفَعْلِلُ فَعْلَلَةً`) : `فَعْلَلَةً`, `تَفَعْلُلًا`, `اِفْعِنْلَالًا`, `اِفْعِلَّالًا` (repris du tome 3).
 - **`سَامَ`** : « faire subir » (`سَامَهُ الْعَذَابَ`).
 
 ### Défi 6

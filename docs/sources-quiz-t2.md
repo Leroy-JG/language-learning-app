@@ -92,7 +92,7 @@ affichées, note sur 20, réussi à 12/20).
 - **Vocabulaire** : `صَاحِبٌ` (« Patron » est un sens possible : « le propriétaire, le maître de ») ; le mauvais choix est
   « Un voisin ». `مُفِيدٌ` : « Utile » (le cours) au lieu de « Profitable » ; `أَلَّفَ` : « Composer, rédiger (un livre) » au
   lieu de « Écrire » (qui est `كَتَبَ`) ; `مَسَافَةٌ` : « Touché » est devenu « Un contact ».
-- **3763 et 4598** : les trois choix du formulaire sont repris avec leurs harakat ; 4598 est précisé « du plus petit au plus
+- **3763 et 4598** : les trois choix du formulaire sont repris avec leurs harakat (depuis le 23 décembre avec `ثَلَاثَةٌ وَسِتُّونَ` et `ثَمَانِيَةٌ وَتِسْعُونَ` : un nombre dit seul, sans dénombré, prend le `ة`) ; 4598 est précisé « du plus petit au plus
   grand » (le cours enseigne les deux sens de lecture ; l'un des choix n'est dans aucun des deux ordres).
 
 ## Décisions prises avec l'utilisateur, et points restant à confirmer avec le professeur
