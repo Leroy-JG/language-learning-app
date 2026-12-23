@@ -90,6 +90,12 @@ fun frenchSpacing(text: String): String = text
     .replace(Regex(" (?=[?!:;»])"), NBSP.toString())
     .replace("« ", "«$NBSP")
 
+/** Les lettres d'une racine (`ك ت ب`) ne se séparent jamais sur deux lignes. */
+private fun rootTogether(arabic: String): String {
+    val letters = arabic.split(' ')
+    return if (letters.size in 2..5 && letters.all { ArabicScript.lettersOnly(it).length == 1 }) letters.joinToString(NBSP.toString()) else arabic
+}
+
 /** Construit le texte affiché d'un texte français balisé (`{ar|…}`, `**gras**`). */
 fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): AnnotatedString {
     val parsed = Markup.parse(text)
@@ -99,7 +105,7 @@ fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): Annot
             if (segment.arabic) {
                 append(FSI)
                 withStyle(SpanStyle(fontFamily = NotoNaskh, fontSize = (1.2f * arabicScale).em, fontWeight = weight)) {
-                    append(displayArabic(segment.text, hideHarakat))
+                    append(rootTogether(displayArabic(segment.text, hideHarakat)))
                 }
                 append(PDI)
             } else if (weight != null) {

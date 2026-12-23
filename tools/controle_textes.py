@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôle des textes affichés dans les cours (tous les niveaux d'un coup, 2 secondes).
+"""Contrôle des textes affichés dans les cours (tous les niveaux d'un coup, 5 secondes).
 
 Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie 1 s'il y a une erreur ; lancé par la CI)
 
@@ -9,6 +9,9 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
    (« il n'y a pas d'exercice dessus »). Ces remarques se notent dans `docs/sources-….md`.
 2. Renvois : « chapitre N » est le numéro **affiché** (`number` / `label` de `chapter.json`), pas le
    dossier. Le chapitre doit exister et être déjà passé, sauf si le texte l'annonce (« tu verras »…).
+3. Numéros : « la phrase 8 » ne veut rien dire si l'écran ne numérote pas ses phrases.
+4. Arabe : deux passages `{ar|…}` que seule une espace sépare s'affichent comme un seul, de droite à gauche. Bien pour une racine
+   (`{ar|ك} {ar|ت} {ar|ب}`) ou un couple passé et présent ; sinon, un mot ou un signe entre eux.
 """
 import json, pathlib, re, sys
 
@@ -21,13 +24,17 @@ NOTES = [
      "dit qu'il manque une traduction : la donner si elle est sûre, sinon ne rien dire"),
     (r"(?:celui|ceux) des dictionnaires\b|\bselon la grammaire\)", "dit d'où vient le sens ou la vocalisation"),
     (r"[Ee]n plus du professeur|hors du livre|pas un passage du livre", "compare le texte au support"),
-    (r"pas d'exercice dessus|en faire d'exercice|fait pas d'exercice|[Aa]ucun exercice (?:de ce cours|ne porte|ne le porte)",
+    (r"dans le tableau du professeur\)|comme dans le tableau du professeur|ce que donne le tableau du professeur|"
+     r"[Ll]e professeur ne donne (?:ici )?que (?:l'exemple|\w+ exemples)", "compare le texte au support"),
+    (r"on l'adapte\b|[Ll]a correction (?:puisse|sache)|pas d'exercice dessus|en faire d'exercice|fait pas d'exercice|[Aa]ucun exercice (?:de ce cours|ne porte|ne le porte)",
      "parle de la fabrication des exercices"),
     (r"\bTODO\b|à trancher|\brelecteurs?\b|\b(?:Précision|Explication) d'oral|on (?:a pris|prend)(?: ici)? un (?:verbe|exemple)|"
      r"n'a pas de carte|[Ll]a carte ne garde|a été ajoutée? :|croix rouge", "note de travail"),
 ]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
+PHRASE = re.compile(r"\b[Pp]hrases? (\d+)((?:(?:, | et | à )\d+)*)(?! ?:)")
+SUITE = re.compile(r"(\+ )?(\{ar\|[^}]*\}(?: \{ar\|[^}]*\})+)( \+)?")
 RENVOI = re.compile(r"\b(chapitres?|[Rr]évision) (\d+)((?:(?:, | et | à | ou )\d+)*)")
 
 def lire(f): return json.loads(f.read_text(encoding="utf-8"))
@@ -49,6 +56,17 @@ def textes(o, ou):
         for v in o: yield from textes(v, ou)
     elif isinstance(o, str): yield ou, o
 
+def montre(t):
+    """Le numéro qu'un texte affiche : « (5) … », « 5. … », une case « 5 », « Phrase 5 : … »."""
+    m = re.match(r"\**(?:\(?(\d{1,2})[).]|(\d{1,2})\**$|Phrase (\d{1,2}) :)", t)
+    return m and int(m[1] or m[2] or m[3])
+
+def mal_separes(m):
+    """Vrai si ces passages arabes collés ne forment ni une suite de lettres, ni un couple passé et présent."""
+    mots = re.findall(r"\{ar\|([^}]*)\}", m[2])
+    if all(len(re.sub("[\u064b-\u0652\u0670]", "", x)) == 1 for x in mots): return len(mots) == 2 and bool(m[1] or m[3])
+    return not (len(mots) == 2 and mots[1].startswith(("يَ", "يُ")))
+
 def niveau_vise(avant, apres, niveau):
     """« tome 3, chapitre 7 », « au tome 4 (chapitre 7) », « chapitre 4 de la Morphologie 1 » ; sinon, le même cours."""
     avant = re.sub(r"\([^()]*\)", "", avant).split(". ")[-1]
@@ -61,6 +79,7 @@ erreurs = []
 fichiers = [(None, None, RACINE / "course.json")] + [(n, None, RACINE / n / "level.json") for n in dict.fromkeys(n for n, _ in chapitres)]
 fichiers += [(n, ici, f) for (n, d), ici in chapitres.items() for f in sorted((RACINE / n / d).glob("*.json"))]
 for niveau, ici, f in fichiers:
+    affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):
             extrait = t[max(0, m.start() - 60):m.end() + 40].replace("\u00a0", " ")
@@ -68,6 +87,10 @@ for niveau, ici, f in fichiers:
         t2 = t.replace("\u00a0", " ")
         for motif, quoi in NOTES:
             for m in re.finditer(motif, t2): signaler(m, quoi)
+        for m in PHRASE.finditer(t2) if not re.match(r"Exercice \d", t2) else ():
+            if not {int(x) for x in re.findall(r"\d+", m[0])} <= affiches: signaler(m, "numéro de phrase que l'écran ne montre pas")
+        for m in SUITE.finditer(t2):
+            if mal_separes(m): signaler(m, "deux passages arabes que rien ne sépare : en faire un seul, ou mettre un mot ou un signe entre eux")
         for m in RENVOI.finditer(t2) if ici is not None else ():
             if t2[:m.start()].endswith("Bilan du "): continue
             vise = niveau_vise(t2[:m.start()], t2[m.end():], niveau)

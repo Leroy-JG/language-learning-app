@@ -6,7 +6,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/AnswerMatcher.kt` (176 l.) — AnswerMatcher:19
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/ArabicScript.kt` (98 l.) — ArabicScript:6
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/KeyboardEditing.kt` (52 l.) — KeyboardEditing:13
-- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/Markup.kt` (64 l.) — Markup:7
+- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/Markup.kt` (74 l.) — Markup:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeCatalog.kt` (56 l.) — BadgeDef:12, BadgeCatalogFile:36, BadgeCatalog:39
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeEvaluator.kt` (463 l.) — BadgeEvaluator:29
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeInput.kt` (140 l.) — SessionRecord:16, BadgeCounters:45, CardFacts:72, BadgeInput:135
@@ -23,7 +23,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/HarakatNeed.kt` (31 l.) — mentionsVowels:5, Screen.needsHarakat:16
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Icons.kt` (40 l.) — Icons:7
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Immersion.kt` (97 l.) — InstructionSetting:4, InstructionStyle:16, Immersion:46
-- `core/src/main/kotlin/io/github/leroyjg/arabe/content/LessonArt.kt` (86 l.) — LessonArt:11
+- `core/src/main/kotlin/io/github/leroyjg/arabe/content/LessonArt.kt` (87 l.) — LessonArt:11
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Listening.kt` (30 l.) — Listening:6
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Meanings.kt` (83 l.) — Meanings:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Model.kt` (678 l.) — CourseFile:12, Voice:22, LevelFile:25, ChapterFile:36, BiText:52, Section:55, ItemKind:63, Gender:69, Item:75, ActivityType:103, ActivityFile:131, ScreenContext:149, Txt:159, Screen:162, Exercise:167, PresentScreen:181, TipScreen:185, McqMode:188, McqScreen:197, MatchMode:209, MatchScreen:217, Gap:228, FillGapScreen:232, OrderScreen:246, TypingAsk:259, TypingScreen:270, TableCell:297, TableRow:304, FillTableScreen:317, AnalysisChip:340, AnalysisStep:348, AnalysisTarget:360, AnalysisScreen:374, Statement:404, TrueFalseScreen:408, QuestionScreen:420, MultiScreen:441, SortCard:458, SortScreen:468, SpotScreen:481, BuildScreen:497, MemoryMode:510, MemoryScreen:518, Speaker:529, DialogueLine:536, Gloss:552, DialogueScreen:556, ListeningFormat:571, ListeningScreen:587, TranscriptScreen:599, Block:607, ParagraphBlock:611, ExampleBlock:615, TableBlock:619, NoteTone:622, NoteBlock:638, CompareRow:642, CompareBlock:646, Part:650, BreakdownBlock:655, ResumeBlock:663, RappelBlock:673, GalleryBlock:678
@@ -92,6 +92,6 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/review/DailyReview.kt` (33 l.) — DailyReview:12, DailyProgress:30
 - `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (1064 l.) — VocabularyFilter:134, ReviewScreen:150, WordEntry:343, VocabularyTab:353, normalize:500, DueBanner:504, DailyBanner:522, MoreLink:532, ChartEntry:540, MasteryChart:544, Hatching:587, SavedRow:600, WordRow:621, nextReviewText:717, WordThumb:728, StartButton:748, EmptyState:762, GrammarTab:777, LevelHeader:966, topicSummary:992, TopicRow:995, TopicSheet:1017
 - `app/src/main/java/io/github/leroyjg/arabe/ui/settings/SettingsScreen.kt` (580 l.) — SettingsScreen:107, Section:410, CollapsibleSection:421, ReportCard:442, SwitchRow:464, ReminderRows:479, <T>:513, ActionRow:542, LinkInfoRow:553, InfoRow:575
-- `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (175 l.) — ReadingPrefs:33, displayArabic:43, ArabicText:52, arabicStyle:71, frenchSpacing:89, richText:94, rememberRichText:116, richTextStyle:126, isArabicOnly:138, RichText:145, Modifier.firstBaselineAt:170
+- `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (181 l.) — ReadingPrefs:33, displayArabic:43, ArabicText:52, arabicStyle:71, frenchSpacing:89, rootTogether:94, richText:100, rememberRichText:122, richTextStyle:132, isArabicOnly:144, RichText:151, Modifier.firstBaselineAt:176
 - `app/src/main/java/io/github/leroyjg/arabe/ui/text/FitText.kt` (151 l.) — Fit:31, TextMeasurer.fit:37, TextMeasurer.oneLineScale:47, TextStyle.scaled:51, FitText:59, ArabicCell:71, FrenchCell:86, CellText:92, FitArabicText:100, FitRichText:116, OneLineText:133
 - `app/src/main/java/io/github/leroyjg/arabe/ui/theme/Theme.kt` (264 l.) — Brand:42, AppColors:52, appSwitchColors:200, Typography.withFontFamily:232, ArabeTheme:251, AppTheme:261

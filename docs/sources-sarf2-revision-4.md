@@ -45,3 +45,6 @@ Trois relecteurs indépendants (arabe et sens des verbes, exercices, français e
 
 - **22 décembre** : `مَيْمَنَ` (introuvable dans les dictionnaires) et `خَضْرَمَ` (transitif dans les dictionnaires) sont retirés du tableau des verbes
   intransitifs (`grammar-1`) ; restent `بَسْمَلَ` et `هَيْنَمَ`, avec leur sens, et `قَهْقَهَ` (tome 4).
+- **23 décembre** : le professeur range `هَيْنَمَ` parmi les verbes dépouillés de quatre lettres, mais son `ي` est ajouté (racine `ه ن م`, Lisān
+  al-ʿArab : « والياء زائدة ») : c'est un verbe rattaché, comme `بَيْطَرَ`. Il n'est plus dans le tableau de `grammar-1` ; sa carte et la note de
+  `grammar-7` le disent.

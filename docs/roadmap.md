@@ -51,7 +51,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   `اِفْعَوَّلَ` rétabli avec sa shadda (`اِفْعِوَّالٌ`). `tools/controle_textes.py --strict` empêche leur retour (CI).
 - **Corrigé (23 décembre) : des mots arabes affichés à l'envers.** Dans environ 550 textes, des lettres ou des mots arabes séparés par une
   simple espace (`{ar|ك} {ar|ت} {ar|ب}`, `{ar|اِسْمِي} {ar|مُنِيرٌ}`) suivaient le sens du français : la racine de كَتَبَ se lisait « ب ت ك ». Ils
-  forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris).
+  forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris), et une racine ne se coupe plus en fin de ligne.
+  Même jour, seconde relecture des textes : « verbe doublé » réservé aux racines à deux lettres identiques, `هَيْنَمَ` (son `ي` est ajouté), renvois à
+  « la phrase 8 » quand rien n'est numéroté, dernières notes de travail. Trois nouvelles règles dans `tools/controle_textes.py`.
 - **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
   sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors

@@ -89,3 +89,6 @@ Remarques non retenues ou à vérifier :
 - **22 décembre** : `practice-1#4` comptait quatre lettres de racine à `اِقْعَنْسَسَ` ; les dictionnaires le rangent sous `ق ع س` (le `س` est
   répété). La question porte maintenant sur `اِفْرَنْقَعَ` (`ف ر ق ع`). Les explications de `practice-2#2` et du bilan `#16` ne parlent plus de
   « quatre lettres de racine » pour `تَجَلْبَبَ` et `اِقْعَنْسَسَ`.
+- **23 décembre** : `اِحْمَرَّ`, `اِطْمَأَنَّ`, `اِشْمَأَزَّ` ne sont plus appelés « verbes doublés » : ce nom est réservé aux racines à deux lettres identiques
+  (`سَدَّ`, tome 2). On dit « la dernière lettre est doublée ». `revue-7` : dans `اِطْمِئْنَانٌ`, l'alif sépare la dernière lettre de la racine et sa
+  répétition (les deux `ن`), pas les deux dernières lettres de la racine (`أ`, `ن`).

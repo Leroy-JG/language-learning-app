@@ -95,7 +95,9 @@ exercice est toujours possible : seul l'id reste figé.
 - Dans tout texte français (traductions, consignes, astuces, titres), un passage arabe est balisé :
   `{ar|كِتَابٌ}`. Il s'affiche alors dans la police arabe et dans le bon sens, sans désordonner
   la phrase française. Deux passages que seule une espace sépare n'en font qu'un : `{ar|ك} {ar|ت} {ar|ب}` s'affiche comme
-  `{ar|ك ت ب}`, de droite à gauche (`Markup.parse`). Séparés par une virgule, un « + » ou une flèche, ils suivent la phrase française.
+  `{ar|ك ت ب}`, de droite à gauche (`Markup.parse`). Séparés par une virgule, un « + » ou une flèche, ils suivent la phrase française :
+  mettre toujours un mot ou un signe entre deux éléments distincts (« ce {ar|ن} s'appelle {ar|نُونُ الرَّفْعِ} », contrôlé par
+  `tools/controle_textes.py`). Les lettres d'une racine restent ensemble en fin de ligne.
 - Seule autre mise en forme autorisée : `**gras**`. Pas de HTML.
 
 ---

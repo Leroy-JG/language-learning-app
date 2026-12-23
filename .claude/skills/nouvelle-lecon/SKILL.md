@@ -694,7 +694,11 @@ dernier, voyelles, translit) : doit afficher « Aucun avertissement » ; `python
 de diapositive, de page ni de « leçon N » du professeur, pas de « il ne le traduit pas, le sens est celui des dictionnaires », pas de « il
 n'y a pas d'exercice dessus ». Donner le sens quand il est sûr, sinon ne rien dire ; ce qu'on a écarté ou complété se note dans
 `docs/sources-….md`. Il refuse aussi un renvoi « chapitre N » faux : N est le numéro **affiché** (`number`, `label`), pas le dossier, et
-un chapitre à venir s'annonce (« tu le verras au chapitre 16 »).
+un chapitre à venir s'annonce (« tu le verras au chapitre 16 »). Il refuse enfin « la phrase 8 » quand l'écran ne numérote pas ses phrases
+(« la troisième phrase », ou la phrase citée), et deux passages arabes distincts que rien ne sépare.
+
+**« Verbe doublé »** ne se dit que d'une racine à deux lettres identiques (`سَدَّ`, `اِسْتَمَرَّ` : `الْمُضَعَّفُ`). Pour `اِحْمَرَّ`, `اِحْمَارَّ`
+et `اِطْمَأَنَّ` : « la dernière lettre est doublée » ; pour `فَعَّلَ` : « le doublement ».
 
 ## Socle de qualité (non négociable, même si l'usage est limité)
 

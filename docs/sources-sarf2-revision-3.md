@@ -48,3 +48,5 @@ Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français
   exemples comme des exceptions à la règle du professeur. Les réponses des exercices sont des formes justes.
 - **22 décembre, la marche** (`grammar-3`) : l'exemple classique est `ذَمَلَ الْبَعِيرُ ذَمِيلًا`, avec un `ذ` (`ذَمَلَ ذَمِيلًا وَرَحَلَ رَحِيلًا`, Ibn ʿAqīl) ; le support
   écrit `زَمَلَ`. L'app écrit `ذَمَلَ` et donne le sens (une allure douce).
+- **23 décembre** (`grammar-7`) : l'explication du classement disait « le nom d'action garde la voyelle du présent », ce qui est faux pour une damma
+  (`يَقْعُدُ` donne `مَقْعَدٌ`). « Toujours `مَفْعَلٌ` » pour un verbe à finale défectueuse devient « en général » (`مَعْصِيَةٌ`).
