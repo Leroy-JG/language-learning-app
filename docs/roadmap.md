@@ -54,6 +54,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris), et une racine ne se coupe plus en fin de ligne.
   Même jour, seconde relecture des textes : « verbe doublé » réservé aux racines à deux lettres identiques, `هَيْنَمَ` (son `ي` est ajouté), renvois à
   « la phrase 8 » quand rien n'est numéroté, dernières notes de travail. Trois nouvelles règles dans `tools/controle_textes.py`.
+- **Fait (23 décembre) : les choix de design de l'utilisateur.** Sept éléments décidés sans lui, avec des options tirées du logo :
+  bouton au bec doré, encres de manuscrit pour les sortes de leçon, barre du bas au point de calame, 85 images des mots redessinées
+  (sans contour ni visage), trait de Réviser ; l'écriture arabe et le panneau de correction restent (`docs/design.md`).
+  Sept petits choix (sons, nuit, chemin des leçons…) lui sont proposés : `docs/maquettes/petits-choix/`, en attente de sa réponse.
 - **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
   sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
