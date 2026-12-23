@@ -103,6 +103,8 @@ copie du code, avec `Essai.kt` à côté de `tools/apercu-ecrans/src/` ; scène 
 - **B, « loura »** (le conseil) : tout ce qui est plein (boutons, anneaux, barres, interrupteurs, icônes, traits de maîtrise, bouton et
   coche ou croix de la correction) prend la couleur du mode clair ; les petits textes qui étaient verts deviennent blancs, et le rond
   d'une leçon prend l'encre pleine sous un mot blanc.
+  Vérifié aussi sur un dialogue, le clavier, les encadrés, « Ma régularité » et la grammaire. Reste à faire si elle est choisie : le bouton
+  de lecture des écoutes, encore rose, prendra la garance du jour.
 - **C, « loura2 »** : pareil, mais les petits textes gardent le vert clair.
 
 Dans le code, cela demande de séparer la couleur des aplats (`fill`) de celle des textes (`primary`) : le vert du jour, posé en petit sur
