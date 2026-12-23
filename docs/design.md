@@ -76,3 +76,21 @@ au bec doré, Baloo 2, émeraude, or, ivoire). La page de choix est dans `docs/m
 
 **Un seul bouton au bec doré par écran** : c'est l'action attendue. Les autres sont en contour (`OutlinedButton`) ou en texte ; des
 choix équivalents côte à côte (2, 5 ou 10 minutes) restent de simples boutons verts.
+
+## Les petits choix (page du 23 décembre, en attente de sa réponse)
+
+Page à écouter et à regarder : `docs/maquettes/petits-choix/index.html` ; essais dans `atelier/`. **Ne rien changer dans l'app avant sa
+réponse.** L'option A garde l'app comme elle est.
+
+| N° | Élément | Option B | Option C | Conseil |
+|---|---|---|---|---|
+| 1 | Bruitages | bois et plume, sans instrument de musique | cordes de l'oud | B |
+| 2 | Couleurs de la nuit | émeraude profond, textes ivoire | brun d'encre, textes couleur de papier | B |
+| 3 | Chemin des leçons | un anneau seulement si la leçon est faite ou proposée | un trait de plume relie les leçons | B |
+| 4 | Barre d'avancement | trait coupé en biais, la pointe dorée avance | points de calame | B |
+| 5 | Haut-parleur | vert et or, sans rond | rond vert plein, ondes dorées | B |
+| 6 | Jauge à côté des mots | le trait de Réviser en petit | trois points de calame | B |
+| 7 | Titres des encadrés | trait de plume dessous | icône devant | A (le surligneur) |
+
+Les losanges restent : il a pris le point de calame pour la barre du bas. S'il garde les bruitages actuels, adoucir la fin de
+chaque note dans `tools/make_sounds.py` (coupée net, elle fait un petit clic).

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petits choix de Loura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--fond:light-dark(#F6F4EE,#0E1411);--carte:light-dark(#fff,#161E1A);--encre:light-dark(#1B1F1C,#E3E8E4);--gris:light-dark(#5A5E57,#A9B5AE);--filet:light-dark(#DDD8CB,#2C3631);--vert:light-dark(#0B7A4B,#5ED3A0);--plein:#0B7A4B;--nuit:#064A2E;--or:#E5BE5C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.bande{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.large{max-width:1160px;margin:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.12;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:62ch}
+.haut{background:var(--nuit);color:#fff;position:relative;overflow:hidden}
+.haut .large{display:grid;gap:30px;position:relative}
+.haut p{color:#DCEBE2;font-size:18px}
+.lam{display:block;height:74px;margin-bottom:18px}
+.onglets{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px}
+.onglets button{background:none;border:0;padding:9px 2px;min-height:44px;color:#BFD8CB;font-weight:600;border-bottom:3px solid transparent}
+.onglets [aria-pressed=true]{color:#fff;border-color:var(--or)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,22px)}
+figure{margin:0}
+figcaption{font-weight:600;padding-top:8px;text-align:center}
+.duo img{border-radius:clamp(14px,2.4vw,26px);width:100%}
+.duo figure:last-child img{outline:3px solid var(--or)}
+.garde{background:var(--carte)}
+.garde .large{display:grid;gap:22px 48px}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{padding:5px 0 5px 24px;position:relative}
+li::before,.conseil::before{content:"";position:absolute;left:3px;top:14px;width:9px;height:9px;background:#DDA62F;transform:rotate(52deg)}
+.choix{border-top:1px solid var(--filet)}
+.options{display:grid;gap:18px;margin-top:20px}
+.opt{display:flex;flex-direction:column;text-align:left;cursor:pointer;background:var(--carte);border:2px solid var(--filet);border-radius:22px;padding:0;overflow:hidden;position:relative;transition:opacity .15s}
+.opt img{width:100%;border-bottom:1px solid var(--filet);background:#F6F4EE}
+.opt span{display:block;padding:12px 18px 16px}
+.sons{display:grid;gap:8px;padding:16px;border-bottom:1px solid var(--filet);background:light-dark(#EFF6F1,#10241B)}
+.sons button{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px 6px 8px;border:0;border-radius:14px;background:var(--carte);font-weight:600;font-size:17px;text-align:left}
+.sons svg{width:38px;height:38px;flex:none}
+.sons .joue{box-shadow:0 0 0 2px var(--or)}
+.pick{display:block;width:100%;border:0;background:none;text-align:left;padding:0}
+.opt b{display:block;font-size:20px;line-height:1.2;font-weight:700;margin-bottom:3px}
+.opt i{font-style:normal;color:var(--gris);font-size:16px;line-height:1.42;display:block}
+.opt .conseil{position:relative;display:block;padding:7px 0 0 22px;font-weight:600;color:var(--vert);font-size:16px}
+.opt.on{border-color:#DDA62F;box-shadow:0 0 0 3px #DDA62F}
+.pris .opt:not(.on){opacity:.62}
+.coche{display:none;position:absolute;right:12px;top:12px;width:46px;height:46px;background:#fff;border-radius:50%;padding:7px;box-shadow:0 2px 10px #0003}
+.on>.coche{display:block}
+.barre{position:fixed;left:0;right:0;bottom:0;background:var(--carte);border-top:1px solid var(--filet);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.barre .large{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.barre output{font-weight:600;font-size:17px;line-height:1.25}
+.barre small{display:block;font-size:14px;font-weight:500;color:var(--gris)}
+.bec{position:relative;isolation:isolate;border:0;background:none;color:#fff;font-weight:700;height:52px;padding:0 62px 0 24px;flex:none}
+.bec::before,.bec::after{content:"";position:absolute;top:0;bottom:0;z-index:-1}
+.bec::before{left:0;right:0;background:var(--plein);border-radius:14px 0 0 14px;clip-path:polygon(0 0,calc(100% - 26px) 0,calc(100% - 49px) 100%,0 100%)}
+.bec::after{right:0;width:45px;background:var(--or);border-radius:0 14px 14px 0;clip-path:polygon(23px 0,100% 0,100% 100%,0 100%)}
+.bec:disabled{filter:grayscale(1) opacity(.45);cursor:default}
+.lien{background:none;border:0;padding:10px 0;min-height:44px;color:var(--or);font-weight:700;font-size:18px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(min-width:760px){
+ .haut .large{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:48px}
+ .garde .large{grid-template-columns:1fr 1fr}
+ .options{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){.barre output{font-size:15px}.bec{padding:0 54px 0 16px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bande haut">
+ <div class="large">
+  <div>
+   <svg class="lam" viewBox="0 0 125.4 168.2" fill="#fff" role="img" aria-label="Le logo de Loura"><path id="corps"/><path fill="#E5BE5C" d="M87.7 13.7L89.4 37L120.4 23.4L119 0Z"/></svg>
+   <h1>Sept petits choix, pour finir</h1>
+   <p>Tes grands choix sont dans l'app. Restent quelques détails que j'avais décidés seul : les sons, la nuit, et ce qu'on voit à chaque leçon.</p>
+   <p>Comme la première fois, l'option A garde l'app comme elle est. Touche ce que tu préfères, puis copie ta réponse.</p>
+   <button class="lien" id="tout">Prendre tous tes conseils</button>
+  </div>
+  <div>
+   <div class="onglets" id="onglets"></div>
+   <div class="duo">
+    <figure><img id="avant" width="560" height="1214" alt="L'écran d'aujourd'hui"><figcaption>Avec tes choix</figcaption></figure>
+    <figure><img id="apres" width="560" height="1214" alt="Le même écran avec mes conseils"><figcaption>Avec ces détails en plus</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main id="choix"></main>
+
+<section class="bande garde"><div class="large">
+ <div><h2>Je laisse les losanges</h2><p>Tu as pris le point de calame pour la barre du bas : je garde donc aussi les losanges entre les informations et devant les remarques.</p></div>
+ <div><h2>Autre chose te gêne ?</h2><p>Dis-le-moi avec tes mots, je te prépare des options de la même façon.</p></div>
+</div></section>
+
+<div class="barre"><div class="large"><output id="reponse"></output><button class="bec" id="copier">Copier</button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+$('corps').setAttribute('d',"M89.7 41.8L92.9 83.7L93.4 101.8L92.4 112.4L89.8 119.6L85.1 125.2L76.9 129.2L64.6 131.2L47.4 131.5L33.6 129L23 122.6L15.7 112.8L11.9 100.6L11.9 90.7L16 77.6L15.8 73.6L12.2 71.8L8.8 74L4 85.5L0.1 103.9L0.5 118L4.5 133.2L12.1 146L22.3 155.8L36.3 163.5L51.4 167.4L67.1 168.1L84.4 165L97.2 159.5L107.5 151.7L115.8 141.5L121.4 129.2L125.1 109.5L125 84.5L120.8 28.2Z");
+const T=[
+ {t:"Les bruitages",p:"On les entend à chaque réponse. Je les ai réglés par le calcul, sans pouvoir les écouter : c'est ton oreille qui décide.",r:'B',s:1,o:[
+  ["Garder","Des notes de clochette, comme dans beaucoup d'apps."],
+  ["Le bois et la plume","Des petits coups de bois et un trait de plume sur le papier. Aucun instrument de musique."],
+  ["Les cordes de l'oud","Quelques notes pincées, dans une gamme orientale."]]},
+ {t:"Les couleurs de la nuit",p:"Aujourd'hui, le mode nuit est presque noir. Il ressemble à celui de toutes les apps.",r:'B',o:[
+  ["Garder","Un noir à peine vert."],
+  ["Nuit d'émeraude","Le vert profond de ton logo, avec des textes ivoire."],
+  ["Encre et ivoire","Le brun très sombre d'une encre, avec des textes couleur de papier."]]},
+ {t:"Le chemin des leçons",p:"Toutes les leçons ont un anneau, même celles que tu n'as pas commencées.",r:'B',o:[
+  ["Garder","Un anneau partout, deux losanges entre les leçons."],
+  ["Plus léger","Un anneau vert quand c'est fait, doré pour la suivante, rien pour les autres. On voit plus de leçons d'un coup."],
+  ["Le trait d'encre","Un trait de plume relie les leçons et devient vert quand tu avances."]]},
+ {t:"La barre d'avancement",p:"Elle est en haut de chaque leçon et du parcours. C'est une barre ronde ordinaire.",r:'B',o:[
+  ["Garder","Une barre verte arrondie."],
+  ["La pointe qui avance","Un trait coupé en biais, comme ton bouton. Sa pointe dorée avance avec toi."],
+  ["Les points","Des points de calame qui se remplissent un par un."]]},
+ {t:"Le haut-parleur",p:"C'est le bouton le plus répété des leçons, et son dessin est celui de Google.",r:'B',o:[
+  ["Garder","L'icône de Google dans un rond vert clair."],
+  ["Vert et or","Dessiné comme les icônes des cours, sans rond derrière."],
+  ["Le rond plein","Plus visible, avec les ondes en doré."]]},
+ {t:"La jauge à côté des mots",p:"Dans Réviser, trois petites barres disent si un mot est su. C'est le style de Busuu.",r:'B',o:[
+  ["Garder","Trois barres qui montent."],
+  ["Le petit trait","Le même trait que celui que tu as choisi en haut de Réviser, en miniature."],
+  ["Trois points","Trois points de calame qui se remplissent."]]},
+ {t:"Les titres des encadrés",p:"Le surligneur a remplacé hier les majuscules colorées. Je l'ai choisi seul, mais je le trouve juste.",r:'A',o:[
+  ["Garder","Un trait de surligneur derrière le titre."],
+  ["Souligné","Un trait de plume sous le titre, plus discret."],
+  ["Une icône","Un petit dessin devant le titre, sans couleur derrière."]]}
+];
+const H={2:815,3:869,4:592,5:767,6:505,7:488};
+const coche='<svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DDA62F" d="M2.4 12.6L6.1 10.4L10.6 16.6L8.2 20.2Z"/><path fill="#0B7A4B" d="M9.2 21.2L11.4 17L19.2 3.4L22.6 5.2L12.2 21.6Z"/></svg>';
+const jouer='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0B7A4B"/><path fill="#fff" d="M15.500 11.500V28.500L29 20Z"/></svg>';
+const SONS=[['juste','Bonne réponse'],['faux','Erreur'],['fin','Fin de leçon']];
+$('choix').innerHTML=T.map((x,i)=>`<section class="bande choix" id="c${i+1}"><div class="large"><h2>${i+1}. ${x.t}</h2><p>${x.p}</p><div class="options">${x.o.map((o,k)=>{const l='ABC'[k],m=l.toLowerCase();return `<div class="opt" data-n="${i}" data-l="${l}">${x.s?`<div class="sons">${SONS.map(([f,t])=>`<button data-s="${m}-${f}">${jouer}${t}</button>`).join('')}</div>`:`<img src="img/${i+1}${m}.webp" width="760" height="${H[i+1]}" loading="${i<2?'eager':'lazy'}" alt="Option ${l} : ${o[0]}">`}${coche}<button class="pick" aria-pressed="false"><span><b>${l}. ${o[0]}</b><i>${o[1]}</i>${x.r===l?'<em class="conseil" style="font-style:normal">Mon conseil</em>':''}</span></button></div>`}).join('')}</div></div></section>`).join('');
+const cle='loura-petits-choix';let v={};try{v=JSON.parse(localStorage.getItem(cle))||{}}catch(e){}
+const texte=()=>T.map((_,i)=>v[i]?(i+1)+v[i]:'').filter(Boolean).join(', ');
+function dessine(){
+ for(const b of document.querySelectorAll('.opt')){const on=v[b.dataset.n]===b.dataset.l;b.classList.toggle('on',on);b.querySelector('.pick').setAttribute('aria-pressed',on)}
+ T.forEach((_,i)=>$('c'+(i+1)).classList.toggle('pris',!!v[i]));
+ const n=Object.keys(v).length;$('reponse').innerHTML=n?`<small>${n<7?'Ta réponse, encore '+(7-n)+' à choisir':'Ta réponse complète'}</small>${texte()}`:'<small>Ta réponse</small>Touche une option par choix';
+ $('copier').disabled=!n;$('copier').textContent='Copier';
+ try{localStorage.setItem(cle,JSON.stringify(v))}catch(e){}
+}
+let son=null;
+function ecoute(b){if(son)son.pause();document.querySelectorAll('.joue').forEach(x=>x.classList.remove('joue'));son=new Audio('son/'+b.dataset.s+'.mp3');b.classList.add('joue');son.onended=()=>b.classList.remove('joue');son.play().catch(()=>b.classList.remove('joue'))}
+$('choix').addEventListener('click',e=>{const q=e.target.closest('[data-s]');if(q)return ecoute(q);const b=e.target.closest('.opt');if(!b)return;const {n,l}=b.dataset;v[n]===l?delete v[n]:v[n]=l;dessine()});
+$('tout').addEventListener('click',()=>{T.forEach((x,i)=>v[i]=x.r);dessine();$('c1').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('copier').addEventListener('click',async()=>{const m='Mes petits choix pour Loura : '+texte()+'.';
+ try{await navigator.clipboard.writeText(m);$('copier').textContent='Copié'}catch(e){$('reponse').innerHTML='<small>Recopie-la dans la conversation</small>'+texte()}});
+const E=[['accueil','Accueil'],['mot','Un mot'],['nuit','La nuit'],['reviser','Réviser']];
+$('onglets').innerHTML=E.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+function ecran(k){$('avant').src=`img/avant-${k}.webp`;$('apres').src=`img/apres-${k}.webp`;for(const b of $('onglets').children)b.setAttribute('aria-pressed',b.dataset.k===k)}
+$('onglets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ecran(b.dataset.k)});
+ecran('accueil');dessine();
+}
+</script>
+</body>
+</html>
