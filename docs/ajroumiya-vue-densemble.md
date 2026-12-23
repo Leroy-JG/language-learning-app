@@ -273,3 +273,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 **Liste de contrôle** (`docs/pedagogie.md` § 4) : modèle (`Model.kt`, `AnalysisScreen`), validateur (`checkAnalysis`, bornes, pastilles uniques, `answer`, français tout ou rien), audio (`Audio.needs` : phrase + formules), moteur (`PreparedAnalysis`), tests (`AnalysisTest`, `AnalysisValidatorTest`, « tout le cours se joue »), app (`PlayerViewModel`, `AnalysisViews.kt`, aiguillage et barre du bas de `ActivityScreen`, `strings.xml`), aperçu (`tools/preview_content.py`), docs (`content-format.md` § 9.17, `pedagogie.md`), durée (`TimeEstimate`), générateur (`analyse`, `ana_word`, `ana_step`).
 
 **Reste** : essayer l'écran sur téléphone (APK d'essai), puis l'utiliser dès le chapitre 3 ; si le chapitre 3 montre un besoin non couvert (par exemple une étape à réponses multiples, ou toucher soi-même le mot à analyser), l'ajouter dans un commit séparé.
+
+**Notes de travail retirées (22 décembre)** : l'app ne parle plus des diapositives, des numéros de leçon ni de la vocalisation du support. Là où
+une fiche `docs/sources-ajroumiya-lecon-*.md` dit encore « la note le dit », cette note n'est plus dans l'app. Quatre passages du livre gardent la
+version du professeur, un peu différente du texte courant (`l07` : `الْكَسْرَةُ، الْيَاءُ` sans `وَ`, `الِاسْمِ الْمُفْرَدِ` sans `الْمُنْصَرِفِ` ; `l14` : `أَنَا نَائِمٌ` pour `أَنَا قَائِمٌ` ;
+`l17` : des `وَ` en moins) : leur carte dit « tel que le professeur le cite ». Les aligner sur le texte courant demanderait de refaire l'audio.

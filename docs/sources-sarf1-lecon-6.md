@@ -95,3 +95,9 @@ Remarques non retenues : le relecteur « français » croyait que `سَبْحَ�
 ## Ce qu'il reste à faire
 
 - Chapitres 7 à 9 du cours, puis l'examen final maison (`docs/sarf1-vue-densemble.md` § 10).
+
+## Corrigé depuis
+
+- **22 décembre** : `practice-2#4` donnait `ج ل ب ب` comme racine de `تَجَلْبَبَ` et comptait `ج ل ب` faux. La racine est `ج ل ب`, le `ب` est
+  répété (dictionnaires, et Morphologie 2, chapitre 2). La question porte maintenant sur `عَقْرَبَ` (`ع ق ر ب`). La note de l'exercice ne
+  demande plus `فَعْلَلَةٌ` que pour `عَقْرَبَ` (`تَزَلْزَلَ`, `تَدَحْرَجَ`, `تَجَلْبَبَ` ont leur nom d'action sur `تَفَعْلُلٌ`).

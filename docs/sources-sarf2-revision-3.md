@@ -39,3 +39,12 @@ Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français
 - Voyelle du présent : « la `عَيْنُ` (2ᵉ lettre de la racine) » et non « la 2ᵉ lettre du présent » ; note sur le verbe creux (on lit la lettre longue : `يَمُوتُ` damma, `يَسِيرُ` kasra, `يَنَامُ` fatha) ; note sur le verbe à finale défectueuse (toujours `مَفْعَلٌ` : `رَمَى` → `مَرْمًى`, tome 3) ; « par règle `مَ` » au lieu de « jamais `مُ` » ; lien avec le tome 4.
 - `رَحَلَ` est donné « partir (verbe de marche) » (sinon `رُحُولٌ` serait défendable) ; `شَبِعَ` remplacé par `تَعِبَ` dans le rappel (`شِبَعٌ` existe aussi) ; `مَزَّقَ` : « il a mis en pièces » (pour ne pas le confondre avec `شَقَّ` du tome 2) et saisie remplacée par `مَصِيرٌ` ; ordres de mots acceptés ajoutés (verbe, objet, sujet) ; « le plus souvent » dans la note de `practice-1` et le bilan ; distracteurs de `grammar-1` pris dans des mots déjà connus ; `مَتَابٌ` relié à `تَوْبَةٌ` (tome 4).
 - Non repris : le distracteur `بَكَى` de `vocab-1` (un verbe face à un nom), le doublon de verbes (`ضَرَبَ`, `قَعَدَ`, `رَحَلَ`) dans les tableaux.
+
+## Corrigé depuis
+
+- **22 décembre, nom d'action à mīm** (`grammar-7`) : la règle « la voyelle du présent décide » est celle du professeur ; elle reste dans le
+  tableau. Mais la note disait qu'on attendrait `مَضْرِبٌ` pour `ضَرَبَ` : c'est faux. La règle classique du nom d'action à mīm est `مَفْعَلٌ` quel que
+  soit le présent (sauf wāw initial, `مَوْعِدٌ`) : `مَضْرَبٌ` (nom d'action) et `مَضْرِبٌ` (nom de lieu), `الْمَفَرُّ` (75:10). La note donne maintenant ces
+  exemples comme des exceptions à la règle du professeur. Les réponses des exercices sont des formes justes.
+- **22 décembre, la marche** (`grammar-3`) : l'exemple classique est `ذَمَلَ الْبَعِيرُ ذَمِيلًا`, avec un `ذ` (`ذَمَلَ ذَمِيلًا وَرَحَلَ رَحِيلًا`, Ibn ʿAqīl) ; le support
+  écrit `زَمَلَ`. L'app écrit `ذَمَلَ` et donne le sens (une allure douce).
