@@ -4,7 +4,6 @@ package io.github.leroyjg.arabe.ui.activity
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,6 +56,7 @@ import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
 import io.github.leroyjg.arabe.content.GlossTag
 import io.github.leroyjg.arabe.content.WordClass
+import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -72,7 +72,7 @@ import io.github.leroyjg.arabe.ui.text.RichText
 @Composable
 internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: Playback) {
     if (line.glosses.isEmpty()) {
-        ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+        ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
         return
     }
     val glosses = remember(line) { line.glosses.associateBy { it.w } }
@@ -217,12 +217,10 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
                             stringResource(wordClass.label()),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                             color = accent,
-                            modifier = Modifier
-                                .background(accent.copy(alpha = 0.14f), RoundedCornerShape(50))
-                                .padding(horizontal = 10.dp, vertical = 2.dp),
                         )
                     }
                     if (tags.isNotEmpty()) {
+                        if (wordClass != null) CalamDot(MaterialTheme.colorScheme.outline)
                         Text(
                             glossLabel(tags),
                             style = MaterialTheme.typography.labelLarge,

@@ -35,38 +35,42 @@ enum class ReminderKind(val action: String, val requestCode: Int, val notificati
 
 /**
  * Rappels quotidiens : des notifications locales (aucun Internet), à l'heure et à la minute choisies dans les
- * Paramètres, une pour les leçons et une pour les révisions. L'alarme est inexacte (Android peut la décaler de
- * quelques minutes pour économiser la batterie) et reprogrammée au démarrage du téléphone et à chaque lancement
- * de l'app. Un rappel ne s'affiche pas si la leçon (ou la révision) du jour est déjà faite.
+ * Paramètres, une pour les leçons et une pour les révisions. Chaque alarme sonne une fois, dans les dix minutes qui
+ * suivent l'heure choisie, puis programme celle du lendemain : une alarme « répétée » peut être décalée de plusieurs
+ * heures par Android. Elle est aussi reprogrammée au démarrage du téléphone et à chaque lancement de l'app. Un rappel
+ * ne s'affiche pas si la leçon (ou la révision) du jour est déjà faite.
  */
 object DailyReminder {
     private const val CHANNEL_ID = "rappel_quotidien"
 
-    /** Programme le rappel [kind] (ou l'annule) selon les réglages. */
-    fun sync(context: Context, kind: ReminderKind, enabled: Boolean, hour: Int, minute: Int) {
-        if (enabled) schedule(context, kind, hour, minute) else cancel(context, kind)
-    }
+    /** Retard accepté : dix minutes, le minimum qu'Android autorise sans permission spéciale. */
+    private const val WINDOW_MILLIS = 10 * 60 * 1000L
 
     /** Programme (ou annule) les deux rappels selon les réglages. */
-    fun syncAll(context: Context, s: Settings) {
-        sync(context, ReminderKind.LESSONS, s.reminderEnabled, s.reminderHour, s.reminderMinute)
-        sync(context, ReminderKind.REVIEWS, s.reviewReminderEnabled, s.reviewReminderHour, s.reviewReminderMinute)
+    fun syncAll(context: Context, s: Settings) = ReminderKind.entries.forEach { sync(context, it, s, LocalDateTime.now()) }
+
+    /** Programme le rappel [kind] (ou l'annule) selon les réglages : la première fois après [from]. */
+    fun sync(context: Context, kind: ReminderKind, s: Settings, from: LocalDateTime) {
+        when (kind) {
+            ReminderKind.LESSONS -> sync(context, kind, s.reminderEnabled, nextTrigger(from, s.reminderHour, s.reminderMinute))
+            ReminderKind.REVIEWS -> sync(context, kind, s.reviewReminderEnabled, nextTrigger(from, s.reviewReminderHour, s.reviewReminderMinute))
+        }
+    }
+
+    private fun sync(context: Context, kind: ReminderKind, enabled: Boolean, at: LocalDateTime) {
+        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+        val alarm = pendingIntent(context, kind)
+        if (enabled) {
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), WINDOW_MILLIS, alarm)
+        } else {
+            alarms.cancel(alarm)
+        }
     }
 
     /** Le moment du prochain rappel : aujourd'hui à [hour] h [minute], ou demain si l'heure est passée. */
     fun nextTrigger(now: LocalDateTime, hour: Int, minute: Int = 0): LocalDateTime {
         val today = now.toLocalDate().atTime(LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59)))
         return if (today.isAfter(now)) today else today.plusDays(1)
-    }
-
-    private fun schedule(context: Context, kind: ReminderKind, hour: Int, minute: Int) {
-        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-        val at = nextTrigger(LocalDateTime.now(), hour, minute).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        alarms.setInexactRepeating(AlarmManager.RTC_WAKEUP, at, AlarmManager.INTERVAL_DAY, pendingIntent(context, kind))
-    }
-
-    private fun cancel(context: Context, kind: ReminderKind) {
-        context.getSystemService(AlarmManager::class.java)?.cancel(pendingIntent(context, kind))
     }
 
     private fun pendingIntent(context: Context, kind: ReminderKind): PendingIntent {
@@ -138,6 +142,9 @@ class ReminderReceiver : BroadcastReceiver() {
         val settings = SettingsRepository(context).current
         val enabled = if (kind == ReminderKind.LESSONS) settings.reminderEnabled else settings.reviewReminderEnabled
         if (!enabled) return
+        // D'abord l'alarme de demain, qui ne doit pas dépendre de la suite. Une minute d'avance : si l'horloge du téléphone
+        // vient d'être retardée d'un rien, le même rappel sonnerait sinon deux fois.
+        DailyReminder.sync(context, kind, settings, LocalDateTime.now().plusMinutes(1))
         val app = context.applicationContext as? ArabeApp ?: return
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {

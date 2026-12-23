@@ -1,6 +1,5 @@
 package io.github.leroyjg.arabe.ui.conjugation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,17 +13,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -50,6 +49,8 @@ import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.MasteryBars
+import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.review.DailyBanner
 import io.github.leroyjg.arabe.ui.review.DailyProgress
@@ -145,63 +146,56 @@ fun ConjugationTab(
                 (arabicNeedle.isNotEmpty() && (e.arSearch.contains(arabicNeedle) || arabicNeedle in e.forms))
         }
     }
-    Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (searching) {
-                item(key = "search") {
-                    OutlinedTextField(
-                        value = query,
-                        onValueChange = onQuery,
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        placeholder = { Text(stringResource(R.string.conjugation_search_hint)) },
-                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                        shape = RoundedCornerShape(16.dp),
-                    )
-                }
-            }
-            if (daily != null) {
-                item(key = "banner") {
-                    DailyBanner(
-                        daily = daily,
-                        title = pluralStringResource(R.plurals.conjugation_daily, daily.remaining, daily.remaining),
-                        doneTitle = stringResource(R.string.conjugation_daily_done),
-                        idleText = stringResource(R.string.conjugation_daily_idle),
-                    )
-                }
-                if (daily.remaining == 0) {
-                    item(key = "more") {
-                        val text = if (daily.extra > 0) {
-                            pluralStringResource(R.plurals.conjugation_daily_more, daily.extra, daily.extra)
-                        } else {
-                            stringResource(R.string.conjugation_more)
+    val results = searching && query.isNotBlank()
+    val listState = rememberLazyListState()
+    // Chaque lettre tapée ramène en haut des résultats.
+    LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
+    Column(Modifier.fillMaxSize()) {
+        if (searching) SearchField(query, onQuery, stringResource(R.string.conjugation_search_hint))
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // Pendant une recherche, les résultats seuls.
+                if (daily != null && !results) {
+                    item(key = "banner") {
+                        DailyBanner(
+                            daily = daily,
+                            title = pluralStringResource(R.plurals.conjugation_daily, daily.remaining, daily.remaining),
+                            doneTitle = stringResource(R.string.conjugation_daily_done),
+                        )
+                    }
+                    if (daily.remaining == 0) {
+                        item(key = "more") {
+                            val text = if (daily.extra > 0) {
+                                pluralStringResource(R.plurals.conjugation_daily_more, daily.extra, daily.extra)
+                            } else {
+                                stringResource(R.string.conjugation_more)
+                            }
+                            MoreLink(text) { onStart(ReviewKind.EXTRA) }
                         }
-                        MoreLink(text) { onStart(ReviewKind.EXTRA) }
                     }
                 }
-            }
-            item(key = "title") {
-                Column(Modifier.padding(start = 4.dp, top = 4.dp)) {
-                    Text(pluralStringResource(R.plurals.conjugation_verb_count, shown.size, shown.size), style = MaterialTheme.typography.titleMedium)
+                item(key = "title") {
                     Text(
-                        stringResource(if (shown.isEmpty()) R.string.review_search_none else R.string.conjugation_list_hint),
-                        style = MaterialTheme.typography.bodyMedium,
+                        if (shown.isEmpty()) stringResource(R.string.review_search_none) else pluralStringResource(R.plurals.conjugation_verb_count, shown.size, shown.size),
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp, top = 6.dp),
                     )
                 }
+                items(shown, key = { it.verb.item }) { entry -> VerbRow(entry, state.unlock, state.mastery[entry.verb.item], onClick = { onOpen(entry.verb) }) }
             }
-            items(shown, key = { it.verb.item }) { entry -> VerbRow(entry, state.unlock, state.mastery[entry.verb.item], onClick = { onOpen(entry.verb) }) }
-        }
-        if (daily != null && daily.remaining > 0) {
-            StartButton(
-                text = stringResource(R.string.conjugation_start),
-                onClick = { onStart(null) },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            )
+            if (daily != null && daily.remaining > 0 && !results) {
+                StartButton(
+                    text = stringResource(R.string.conjugation_start),
+                    onClick = { onStart(null) },
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                )
+            }
         }
     }
 }
@@ -220,10 +214,11 @@ private fun VerbRow(entry: VerbEntry, unlock: ConjugationUnlock, mastery: Master
             Column(Modifier.weight(1f)) {
                 RichText(entry.item.fr, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
                 Text(tenses.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-                MasteryPill(mastery)
             }
             Spacer(Modifier.width(12.dp))
             ArabicText(entry.item.ar, size = 25.sp, color = AppTheme.colors.wordVerb)
+            Spacer(Modifier.width(12.dp))
+            MasteryBars(mastery)
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
@@ -234,23 +229,3 @@ private fun VerbRow(entry: VerbEntry, unlock: ConjugationUnlock, mastery: Master
     }
 }
 
-/** La maîtrise d'un verbe, en un mot et une couleur. */
-@Composable
-private fun MasteryPill(mastery: Mastery?) {
-    val scheme = MaterialTheme.colorScheme
-    val color = mastery?.let { AppTheme.colors.forMastery(it) }
-    val label = when (mastery) {
-        null -> R.string.review_not_studied
-        Mastery.WEAK -> R.string.mastery_weak
-        Mastery.MEDIUM -> R.string.mastery_medium
-        Mastery.STRONG -> R.string.mastery_strong
-    }
-    Text(
-        stringResource(label),
-        style = MaterialTheme.typography.labelMedium,
-        color = if (color == null) scheme.onSurfaceVariant else scheme.onSurface,
-        modifier = Modifier.padding(top = 5.dp)
-            .background(color?.copy(alpha = 0.22f) ?: scheme.surfaceVariant, RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 2.dp),
-    )
-}

@@ -85,6 +85,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as ArabeApp).container.setAudible(true)
+    }
+
+    /** On quitte l'app, ou l'écran s'éteint : une écoute ou un dialogue en cours s'arrête. */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) (application as ArabeApp).container.setAudible(false)
+    }
+
     private companion object {
         val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
         val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)

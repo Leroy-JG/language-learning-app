@@ -7,13 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,7 +22,6 @@ import io.github.leroyjg.arabe.AppContainer
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.data.ContentState
-import io.github.leroyjg.arabe.ui.activity.HeadphonesIcon
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer absent") }
 
@@ -65,12 +56,11 @@ fun ActivityType.label(): Int = when (this) {
     ActivityType.LISTENING -> R.string.activity_type_listening
 }
 
-fun ActivityType.icon(): ImageVector = when (this) {
-    ActivityType.VOCABULARY -> Icons.Filled.Star
-    ActivityType.GRAMMAR -> Icons.Filled.Build
-    ActivityType.PRACTICE -> Icons.Filled.Edit
-    ActivityType.DIALOGUE -> Icons.Filled.Face
-    ActivityType.REVIEW -> Icons.Filled.Refresh
-    ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> Icons.Filled.CheckCircle
-    ActivityType.LISTENING -> HeadphonesIcon
+/** Le symbole de la nature d'une leçon, quand elle n'a ni image ni mot à montrer. */
+fun ActivityType.symbol(): LouraIcon = when (this) {
+    ActivityType.VOCABULARY, ActivityType.GRAMMAR -> LouraIcon.BOOK
+    ActivityType.PRACTICE, ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> LouraIcon.PEN
+    ActivityType.DIALOGUE -> LouraIcon.CHAT
+    ActivityType.REVIEW -> LouraIcon.LOOP
+    ActivityType.LISTENING -> LouraIcon.HEADPHONES
 }

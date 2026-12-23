@@ -84,6 +84,12 @@ data class Item(
     /** Contraires arabes (`ضِدّ` du professeur), affichés comme les synonymes. */
     val antonyms: List<String> = emptyList(),
     val icon: String? = null,
+    /**
+     * L'image montre-t-elle exactement ce que dit le mot (un cheval pour « un cheval ») ? Faux quand elle l'évoque
+     * seulement (un cheval pour « il a henni ») : elle illustre alors sa carte, mais l'app ne demande jamais « Qu'est-ce
+     * que c'est ? » avec elle.
+     */
+    val iconExact: Boolean = true,
     val gender: Gender? = null,
     val note: String? = null,
     val example: BiText? = null,
@@ -128,6 +134,8 @@ data class ActivityFile(
     val title: String,
     /** Image de la leçon dans le parcours (nom d'icône) ; sinon le symbole de son type. */
     val icon: String? = null,
+    /** Mot arabe qui illustre la leçon dans le parcours, quand celui que l'app choisit seule ne convient pas ([LessonArt]). */
+    val word: String? = null,
     /**
      * Les voyelles restent affichées dans toute l'activité, même si l'élève a choisi de les masquer : la leçon porte
      * sur elles (morphologie : `فَعِلَ` / `فَعُلَ`). Voir aussi [needsHarakat] (décision écran par écran).

@@ -94,7 +94,10 @@ exercice est toujours possible : seul l'id reste figé.
 **Texte français contenant de l'arabe**
 - Dans tout texte français (traductions, consignes, astuces, titres), un passage arabe est balisé :
   `{ar|كِتَابٌ}`. Il s'affiche alors dans la police arabe et dans le bon sens, sans désordonner
-  la phrase française.
+  la phrase française. Deux passages que seule une espace sépare n'en font qu'un : `{ar|ك} {ar|ت} {ar|ب}` s'affiche comme
+  `{ar|ك ت ب}`, de droite à gauche (`Markup.parse`). Séparés par une virgule, un « + » ou une flèche, ils suivent la phrase française :
+  mettre toujours un mot ou un signe entre deux éléments distincts (« ce {ar|ن} s'appelle {ar|نُونُ الرَّفْعِ} », contrôlé par
+  `tools/controle_textes.py`). Les lettres d'une racine restent ensemble en fin de ligne.
 - Seule autre mise en forme autorisée : `**gras**`. Pas de HTML.
 
 ---
@@ -204,11 +207,12 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
 | `kind` | oui | `word` ou `phrase` |
 | `ar` | oui | texte arabe vocalisé |
 | `fr` | oui | traduction affichée ; unique parmi les éléments d'un même chapitre (sinon un QCM pourrait avoir deux bonnes réponses) |
-| `translit` | non | translittération écrite à la main (jamais générée) |
+| `translit` | non | translittération écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py` |
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
 | `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
 | `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |
 | `icon` | non | nom d'une icône de l'app (permet les exercices « image → mot ») |
+| `iconExact` | non | `false` quand l'image **évoque** seulement le mot (un cheval pour « il a henni », le drapeau de l'Inde pour « indien ») : elle illustre sa carte, mais Réviser ne demande jamais « Qu'est-ce que c'est ? » avec elle. Une image n'est exacte que pour un seul mot (le validateur l'exige, sauf `Icons.SHARED` : la maison et la demeure, la rue et la route) |
 | `gender` | non | `m` ou `f`, affiché sous la traduction (« masculin · مُذَكَّرٌ »). Obligatoire pour les noms ; absent pour les particules, adjectifs et phrases |
 | `note` | non | remarque en français affichée sous le mot |
 | `example` | non | phrase d'exemple `{ ar, fr }`, avec son audio |
@@ -242,6 +246,11 @@ dont un écran `present` te l'a montré (voir §12).
   `test` et `exam` sont les **défis notés** (repris des quiz du professeur, voir §9.15).
 - `icon` (facultatif) : image de l'activité dans le parcours de l'accueil ; sinon le symbole de
   son type. Une activité `quiz` s'affiche toujours comme la carte « Bilan du chapitre ».
+  Une image passe-partout (`book`, `star`, `puzzle`, `pen`…) ne s'affiche que si la leçon présente ce mot-là : l'app met
+  à sa place un mot arabe de la leçon, celui de son titre, sinon son premier mot (`content/LessonArt.kt`), pour que deux
+  leçons d'un chapitre ne se ressemblent pas.
+- `word` (facultatif) : ce mot, quand celui que l'app choisit seule ne convient pas (une leçon sur l'accusatif illustrée par
+  `الرَّفْعُ`). Un seul mot vocalisé de la leçon, de sept lettres au plus.
 - `keepHarakat` (facultatif, `false` par défaut) : `true` quand la leçon porte sur les voyelles (morphologie :
   `فَعِلَ` / `فَعُلَ`) ; l'app n'y masque jamais les voyelles, même si l'élève a choisi de les masquer dans les
   réglages (comme dans un défi noté). Le générateur le met sur toutes les activités du cours de sarf (`sarf-*`).
@@ -386,6 +395,9 @@ mélangés à chaque fois.
     en trop ;
   - **correct avec remarque** si la seule différence porte sur la hamza ou l'alif (أ إ آ ا),
     ة/ه, ى/ي, ou si des harakat ont été saisies et sont fausses ;
+  - **juste aussi** (avec remarque), avec `ask: "fr"` et un `item` : un autre mot du cours qui a exactement la même
+    traduction, ou un synonyme déclaré (`un jardin` : `حَدِيقَةٌ` et `جَنَّةٌ`). La correction montre le mot demandé. Rien à écrire
+    dans le contenu : l'app s'en charge (`content/Meanings.kt`) ;
   - **faux** sinon.
 - `ask: "gap"` : **phrase à trou à écrire**. `sentence` est la phrase arabe avec un seul `{0}` ;
   `answers` liste ce qui remplit le trou (au moins une lettre : jamais un signe seul) ; `fr` est la
@@ -735,7 +747,8 @@ la probabilité de s'en souvenir descend à 90 %.
   fragiles. Exercice selon la solidité du souvenir : reconnaître (arabe → français) quand il est
   fragile, retrouver l'arabe (français → arabe, écoute, image) ensuite, l'écrire quand il est solide.
   Les distracteurs viennent du même chapitre puis du même niveau, sans doublon de traduction ni de
-  texte arabe (même sans harakat).
+  texte arabe (même sans harakat), ni de mot qui serait juste aussi : même sens (`Meanings.close` : « en face de, vis-à-vis
+  de » et « en face de, en direction de ») ou image qu'on peut confondre (`Icons.alike`).
 - **Séance de grammaire** : exercices de la leçon du point, mélangés, précédés du rappel de la règle
   (ses astuces) quand le point est fragile ou jamais révisé.
 - **Maîtrise affichée** : à travailler (oubli récent, souvenir très fragile ou déjà effacé), à revoir,

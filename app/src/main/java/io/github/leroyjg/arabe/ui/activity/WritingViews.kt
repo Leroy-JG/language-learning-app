@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -76,12 +77,12 @@ private fun typedWithCaret(typed: String, caret: Color): AnnotatedString = build
 
 /** Zone de réponse : l'arabe tapé au clavier intégré, en grand, avec ses harakat toujours visibles. */
 @Composable
-fun AnswerField(typed: String, active: Boolean) {
+fun AnswerField(typed: String, active: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val size = 30.sp * LocalReadingPrefs.current.arabicScale
     val caret = scheme.primary.copy(alpha = caretAlpha(active))
     Box(
-        Modifier.fillMaxWidth()
+        modifier.fillMaxWidth()
             .heightIn(min = 72.dp)
             .background(scheme.surfaceContainerLow, RoundedCornerShape(16.dp))
             .border(2.dp, if (active) scheme.primary else scheme.outline, RoundedCornerShape(16.dp))
@@ -163,6 +164,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
     val scaled = size * LocalReadingPrefs.current.arabicScale
     Box(
         Modifier
+            .keepVisible(active, typed)
             .defaultMinSize(minWidth = 84.dp)
             .drawBehind {
                 val radius = CornerRadius(12.dp.toPx())
@@ -187,7 +189,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
 @Composable
 fun WritingHint(hint: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
-        Text("💡", modifier = Modifier.padding(end = 6.dp, top = 2.dp))
+        LouraIcon(LouraIcon.BULB, Modifier.padding(end = 8.dp, top = 2.dp), size = 20.dp)
         RichText(
             hint,
             style = MaterialTheme.typography.bodyMedium,

@@ -31,6 +31,29 @@ class MarkupTest {
     }
 
     @Test
+    fun `des passages arabes qui se suivent se lisent de droite a gauche`() {
+        assertEquals(
+            listOf(
+                Segment("la racine ", arabic = false, bold = false),
+                Segment("ك ت ب", arabic = true, bold = false),
+                Segment(".", arabic = false, bold = false),
+            ),
+            Markup.parse("la racine {ar|ك} {ar|ت} {ar|ب}.").segments,
+        )
+        assertEquals(listOf(Segment("اِسْمِي\u00A0مُنِيرٌ", arabic = true, bold = false)), Markup.parse("{ar|اِسْمِي}\u00A0{ar|مُنِيرٌ}").segments)
+    }
+
+    @Test
+    fun `une virgule, un signe ou du gras separent les passages arabes`() {
+        fun arabic(text: String) = Markup.parse(text).segments.filter { it.arabic }.map { it.text }
+        assertEquals(listOf("ك", "ت"), arabic("{ar|ك}, {ar|ت}"))
+        assertEquals(listOf("لِ", "كَ"), arabic("{ar|لِ} + {ar|كَ}"))
+        assertEquals(listOf("كَتَبَ", "يَكْتُبُ"), arabic("{ar|كَتَبَ} → {ar|يَكْتُبُ}"))
+        assertEquals(listOf("ذٰلِكَ", "هٰذَا"), arabic("**{ar|ذٰلِكَ}** {ar|هٰذَا}"))
+        assertEquals(listOf("ك", "ت"), Markup.parse("{ar|ك} {ar|ت}", joinArabic = false).segments.filter { it.arabic }.map { it.text })
+    }
+
+    @Test
     fun `erreurs de balisage`() {
         assertTrue(Markup.parse("{ar|هٰذَا").errors.isNotEmpty())
         assertTrue(Markup.parse("{ar|}").errors.isNotEmpty())

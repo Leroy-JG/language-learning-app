@@ -17,6 +17,9 @@
  *
  *   node tools/scenes_dialogues.js [sortie_png] [id…]
  *
+ * Lieux variés (22 décembre) : quand un décor a des variantes (VARIANTES), chaque chapitre a la sienne, et un chapitre sur deux
+ * est dessiné en miroir ; les scènes d'un même chapitre gardent leur lieu. « variante » (numéro) dans le JSON l'impose.
+ *
  * Personnes (« gens ») : k = h (homme), f (femme), g (garçon), j (jeune fille), prof (enseignant), v (vieil homme) ;
  * skin (teint), x, y (pieds sur le sol : plus bas = plus près, l'échelle suit la profondeur), s (taille relative,
  * 0.95 = normale), bras (down, up, point, book), assis, dos (vu de dos), coiffe (cheveux, calotte, keffieh),
@@ -261,7 +264,7 @@ function tree(x, y, h = 240, o = {}) {
   s += pathd(`M${x},${y - h * 0.42} Q${x - h * 0.08},${y - h * 0.55} ${x - h * 0.16},${y - h * 0.62}`, 'none', stroke(tc, w * 0.7));
   s += pathd(`M${x},${y - h * 0.46} Q${x + h * 0.1},${y - h * 0.58} ${x + h * 0.17},${y - h * 0.66}`, 'none', stroke(tc, w * 0.6));
   const cx = x, cy = y - h * 0.66, rx = h * 0.34, ry = h * 0.3;
-  const cols = (o.cols || ['#3F7436', '#4E8A3F', '#5F9E4A', '#78B25A']).map(hz);
+  const cols = (o.cols || (AMB.automne ? ['#A9562A', '#C4702F', '#D98C3A', '#E8AE55'] : ['#3F7436', '#4E8A3F', '#5F9E4A', '#78B25A'])).map(hz);
   const blobs = [];
   for (let i = 0; i < 22; i++) {
     const a = r() * Math.PI * 2, d = Math.sqrt(r());
@@ -285,6 +288,7 @@ function plant(x, y, s = 1) {
     pathd('M0,-50 Q40,-58 58,-78 Q22,-78 0,-50', R.leafDark), `translate(${x},${y}) scale(${s})`);
 }
 function cloud(x, y, s = 1, fill = C.white) {
+  if (AMB.soir) fill = '#FBDCC0';
   return g(ellipse(0, 4, 56, 16, shade(fill, 0.93)) + ellipse(-26, -2, 30, 20, fill) + ellipse(8, -12, 30, 24, fill) + ellipse(36, 0, 26, 16, fill), `translate(${x},${y}) scale(${s})`);
 }
 function sun(x, y, r = 34, col = '#F7C948') { return circle(x, y, r * 1.9, col, 'opacity="0.12"') + circle(x, y, r * 1.4, col, 'opacity="0.22"') + circle(x, y, r, col); }
@@ -298,7 +302,10 @@ function star(x, y, r = 8, fill = C.star) {
   for (let i = 0; i < 8; i++) { const a = Math.PI / 4 * i - Math.PI / 2, rr = i % 2 ? r * 0.38 : r; pts.push(`${f(x + rr * Math.cos(a))},${f(y + rr * Math.sin(a))}`); }
   return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${fill}" stroke-width="1.5" stroke-linejoin="round"/>`;
 }
+/** Ambiance de la scène en cours : ciel et lumière du soir, feuillages d'automne. */
+let AMB = {}, MIROIR = false;
 function skyGrad(top, bottom, y0 = 0, y1 = H) {
+  if (AMB.soir) { top = '#F0A877'; bottom = '#FCE6C4'; }
   const id = uid();
   return `<defs><linearGradient id="${id}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` + rect(0, 0, W, H, `url(#${id})`);
 }
@@ -388,7 +395,7 @@ function lamppost(x, y, h = 240, o = {}) {
     pathd(`M${x + 22},${y - h - 26} h26 l-6,14 h-14 z`, c) + ellipse(x + 35, y - h - 11, 8, 3, '#FFF3C4');
 }
 
-function desk3(cam, X, Z, w = 110, d = 55, col = '#C9A27A', leg = '#6E6A66') {
+function desk3(cam, X, Z, w = 110, d = 55, col = AMB.table || '#C9A27A', leg = '#6E6A66') {
   const Y = 72;
   let s = '';
   for (const [lx, lz] of [[X - w / 2 + 6, Z + d - 6], [X + w / 2 - 6, Z + d - 6]]) s += box(cam, lx - 2, lx + 2, 0, Y, lz - 2, lz + 2, leg);
@@ -437,13 +444,21 @@ function booksFace(x0, y0, x1, y1, rows = 4, seed = 1) {
   }
   return s;
 }
-function blackboard(x, y, w = 380, h = 160) {
-  let s = rect(x - 10, y - 10, w + 20, h + 20, C.boardFrame, 8) + rect(x, y, w, h, C.board, 4) + rect(x, y, w, h * 0.5, '#FFFFFF', 4, 'opacity="0.04"');
+const TABLEAUX = {
+  vert: { fond: C.board, cadre: C.boardFrame, traits: ['#FFFFFF'], force: 0.5 },
+  ardoise: { fond: '#3B4248', cadre: '#6B4F38', traits: ['#FFFFFF', '#F2D27A'], force: 0.55 },
+  blanc: { fond: '#FBFCFC', cadre: '#B4BAC1', traits: ['#3D72A8', '#3D72A8', '#C9473D'], force: 0.75 },
+};
+function blackboard(x, y, w = 380, h = 160, sorte = 'vert') {
+  const t = TABLEAUX[sorte];
+  let s = rect(x - 10, y - 10, w + 20, h + 20, t.cadre, 8) + rect(x, y, w, h, t.fond, 4) + rect(x, y, w, h * 0.5, '#FFFFFF', 4, 'opacity="0.04"');
   // Lignes d'écriture (sans vrai texte), de droite à gauche.
-  [[34, 34, 230], [34, 64, 280], [34, 94, 190], [34, 124, 250]].forEach(([lx, ly, lw]) => {
-    if (ly < h - 20) s += pathd(`M${x + w - lx},${y + ly} q${-lw * 0.25},-5 ${-lw * 0.5},0 t${-lw * 0.5},0`, 'none', stroke('#FFFFFF', 3, 'opacity="0.5"'));
+  [[34, 34, 230], [34, 64, 280], [34, 94, 190], [34, 124, 250]].forEach(([lx, ly, lw], i) => {
+    // Scène en miroir : les lignes partent de l'autre bord, pour rester alignées à droite une fois retournées.
+    const x0 = MIROIR ? x + lx : x + w - lx, d = MIROIR ? 1 : -1;
+    if (ly < h - 20) s += pathd(`M${x0},${y + ly} q${d * lw * 0.25},-5 ${d * lw * 0.5},0 t${d * lw * 0.5},0`, 'none', stroke(pick(t.traits, i), 3, `opacity="${t.force}"`));
   });
-  return s + rect(x - 4, y + h + 8, w + 8, 7, shade(C.boardFrame, 0.85), 3) + rect(x + 30, y + h + 4, 26, 5, '#FFFFFF', 2) + rect(x + 70, y + h + 4, 30, 6, '#5A7FA8', 2);
+  return s + rect(x - 4, y + h + 8, w + 8, 7, shade(t.cadre, 0.85), 3) + rect(x + 30, y + h + 4, 26, 5, '#FFFFFF', 2) + rect(x + 70, y + h + 4, 30, 6, '#5A7FA8', 2);
 }
 function clock(x, y, r = 22) {
   return circle(x, y, r + 3, '#3A3F44') + circle(x, y, r, C.white) + rect(x - 1.5, y - r + 6, 3, r - 6, C.ink, 1.5) + rect(x - 1.5, y - 1.5, r - 8, 3, C.ink, 1.5) + circle(x, y, 2.5, C.ink);
@@ -451,6 +466,41 @@ function clock(x, y, r = 22) {
 function frameOnWall(x, y, w = 120, h = 90, inner = '#CFE3EC') {
   return rect(x + 3, y + 4, w, h, '#000', 6, 'opacity="0.1"') + rect(x, y, w, h, C.woodDeep, 6) + rect(x + 8, y + 8, w - 16, h - 16, inner, 3) +
     pathd(`M${x + 10},${y + h - 10} l${(w - 20) * 0.35},-${(h - 20) * 0.55} l${(w - 20) * 0.25},${(h - 20) * 0.3} l${(w - 20) * 0.2},-${(h - 20) * 0.25} l${(w - 20) * 0.2},${(h - 20) * 0.5} z`, C.greenMid);
+}
+/** Une carte du monde, en taches de couleur. */
+function worldMap(x, y, w = 150, h = 96) {
+  // Dans une scène en miroir, la carte garde l'Afrique au milieu et les Amériques à gauche.
+  const t = (cx, cy, rx, ry, c) => ellipse(x + (MIROIR ? 1 - cx : cx) * w, y + cy * h, rx * w, ry * h, c);
+  return rect(x + 3, y + 4, w, h, '#000', 4, 'opacity="0.1"') + rect(x, y, w, h, '#F6F0E2', 4) + rect(x + 6, y + 6, w - 12, h - 12, '#BFDDEA', 2) +
+    t(0.22, 0.34, 0.1, 0.13, '#9CC08A') + t(0.3, 0.66, 0.06, 0.16, '#E6C44E') + t(0.51, 0.3, 0.06, 0.09, '#E89A7A') + t(0.53, 0.58, 0.075, 0.17, '#D9A85C') +
+    t(0.7, 0.34, 0.15, 0.14, '#9CC08A') + t(0.84, 0.7, 0.06, 0.08, '#E89A7A');
+}
+/** Un panneau d'étoiles à huit branches : le décor géométrique des mosquées et des écoles. */
+function starPanel(x, y, w = 104, h = 104, c1 = '#2F6B4A', c2 = '#D8B45A') {
+  let s = rect(x - 6, y - 6, w + 12, h + 12, '#9A6E47', 5) + rect(x, y, w, h, c1, 3);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    const cx = x + (i + 0.5) * w / 2, cy = y + (j + 0.5) * h / 2, k = w * 0.15;
+    s += rect(cx - k, cy - k, 2 * k, 2 * k, c2) + rect(cx - k, cy - k, 2 * k, 2 * k, c2, 0, `transform="rotate(45 ${f(cx)} ${f(cy)})"`) + circle(cx, cy, k * 0.62, c1);
+  }
+  return s;
+}
+/** Des lettres de couleur affichées au mur, sans texte : des carrés. */
+function letterTiles(x, y, w = 150, h = 96) {
+  const cols = ['#C9573E', '#3D72A8', '#E1A93A', '#5E8A4A', '#8A5E9A'];
+  let s = rect(x, y, w, h, '#F6F0E2', 4), k = 0;
+  for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) s += rect(x + 9 + i * (w - 14) / 5, y + 9 + j * (h - 14) / 3, (w - 14) / 5 - 6, (h - 14) / 3 - 6, pick(cols, k++ * 2 + j), 3, 'opacity="0.85"');
+  return s;
+}
+/** Une étagère de livres contre le mur du fond. */
+function wallShelf(x, y, w, h, seed = 5) {
+  return rect(x, y, w, h, '#7A5236', 5) + rect(x + 6, y + 6, w - 12, h - 12, '#9A6E47', 3) + booksFace(x + 6, y + 6, x + w - 6, y + h - 6, Math.round(h / 52), seed);
+}
+function roundMirror(x, y, r = 50) {
+  return circle(x + 3, y + 4, r, '#000', 'opacity="0.1"') + circle(x, y, r, R.brass) + circle(x, y, r - 8, '#DCE9EE') + pathd(`M${x - r * 0.5},${y + r * 0.2} L${x + r * 0.2},${y - r * 0.5}`, 'none', stroke('#FFFFFF', 7, 'opacity="0.7"'));
+}
+function floorLamp(x, y, h = 190) {
+  return ellipse(x, y, 26, 6, '#5E564C') + rect(x - 2.5, y - h + 30, 5, h - 30, '#5E564C') + pathd(`M${x - 34},${y - h + 48} L${x - 20},${y - h} H${x + 20} L${x + 34},${y - h + 48} Z`, '#F3E0B5') +
+    ellipse(x, y - h + 48, 34, 6, '#FFF3C4');
 }
 function curtainWindow(x, y, w, h, o = {}) {
   const cc = o.curtain || '#B58B6A';
@@ -748,14 +798,43 @@ function person(kind, x, y, opt = {}) {
 // ---------------------------------------------------------------- décors
 // Chaque décor : vy (horizon), draw(ctx) pour le fond, front(ctx) pour les éléments au premier plan.
 const ROOM = 170, OUT = 205;
+/** Les lieux qui changent d'un chapitre à l'autre ; le premier de chaque liste est le lieu d'origine. */
+const VARIANTES = {
+  classe: [
+    {},
+    { mur: '#DEE8DA', cote: '#CDD9C8', sol: '#C9A57E', joint: '#B7936C', bois: true, tableau: 'blanc', deco: 'carte', porte: '#6F9480', table: '#D9BE97' },
+    { mur: '#F4E1D2', cote: '#E7CFBC', sol: '#D9CDBD', joint: '#C8BBA9', tableau: 'vert', deco: 'etagere', porte: '#8A5A3C', table: '#B98A60' },
+    { mur: '#DBE6EE', cote: '#C9D8E3', sol: '#CFD4D8', joint: '#BDC4C9', tableau: 'ardoise', deco: 'lettres', porte: '#4F7390', table: '#D8C7AC' },
+    { mur: '#F3EBD6', cote: '#E3D8BB', sol: '#C4A47C', joint: '#B2926B', bois: true, tableau: 'vert', deco: 'arcs', porte: '#7A4E2D', table: '#C09468' },
+  ],
+  salon: [
+    {},
+    { mur: '#DDE6DB', cote: '#CCD8C9', sol: '#B98F66', joint: '#A67D55', rideau: '#D9A441', tapis: ['#2F4A6E', '#D8C3A0', '#C9573E'], canape: ['#4B7977', '#689694'], coussin: '#E6C58A', deco: 'etagere' },
+    { mur: '#F2DED4', cote: '#E4CBBF', sol: '#A8805C', joint: '#946E4C', rideau: '#8E4B57', tapis: ['#D9C6A2', '#8E2F37', '#2F4A6E'], canape: ['#3E4F6E', '#596B8D'], coussin: '#E9B8A0', deco: 'miroir' },
+    { mur: '#E4E7ED', cote: '#D2D8E1', sol: '#D3B48E', joint: '#C0A07A', rideau: '#7A8FA8', tapis: ['#4F7A5B', '#E8DCC8', '#A8482F'], canape: ['#BC863B', '#D6A458'], coussin: '#F3E6CE', deco: 'lampe' },
+  ],
+  rue: [{}, { soir: true, maisons: ['#EBD3B4', '#D98F6C', '#F3E0C6', '#D9B184'], plan: 1 }, { maisons: ['#F4F1EA', '#D5E2E0', '#F1E3CC', '#C6D8D6'], plan: 2 }],
+  'rue:tempere': [{}, { automne: true, maisons: ['#E9E3D5', '#D8B9A0', '#C3CFCB', '#E6D3A8'], plan: 1 }],
+  ecole: [{}, { batiment: '#E3B48D', bord: '#F1D9BF', porte: '#6B4630', soir: true }, { batiment: '#F7F5EF', bord: '#A9C7B2', porte: '#3E7A5A' }],
+  'ecole:tempere': [{}, { batiment: '#DCC79A', bord: '#F4EFE4', joints: '#CDB685', automne: true }],
+};
+const cleDecor = spec => spec.decor + (spec.style ? ':' + spec.style : '');
+
 function classRoom(cam, o = {}) {
-  const r = room(cam, { wall: '#EFE6D6', side: '#E3D7C3', floor: '#D6CCBC', floorLine: '#C7BCAA', tile: 50, by: 300, ty: 20 });
+  const v = AMB;
+  const r = room(cam, { wall: v.mur || '#EFE6D6', side: v.cote || '#E3D7C3', floor: v.sol || '#D6CCBC', floorLine: v.joint || '#C7BCAA', wood: v.bois, tile: 50, by: 300, ty: 20 });
   let s = r.s;
   s += sideWindow(cam, r.Xl, 1200, 950, 95, 235) + sideWindow(cam, r.Xl, 820, 560, 95, 235);
-  s += wallQuad(cam, r.Xr, 1180, 1060, 0, 205, '#A47A55') + wallQuad(cam, r.Xr, 1172, 1068, 6, 199, '#B98A60') + wallQuad(cam, r.Xr, 1150, 1140, 95, 105, R.brass);
+  const porte = v.porte || '#B98A60';
+  s += wallQuad(cam, r.Xr, 1180, 1060, 0, 205, shade(porte, 0.88)) + wallQuad(cam, r.Xr, 1172, 1068, 6, 199, porte) + wallQuad(cam, r.Xr, 1150, 1140, 95, 105, R.brass);
   s += wallQuad(cam, r.Xr, 900, 700, 110, 200, '#C9A77E') + wallQuad(cam, r.Xr, 892, 708, 116, 194, '#E8DDC6') +
     wallQuad(cam, r.Xr, 870, 830, 150, 185, '#E6C44E') + wallQuad(cam, r.Xr, 810, 760, 130, 180, '#9CC0D8') + wallQuad(cam, r.Xr, 745, 720, 140, 175, '#E89A7A');
-  s += blackboard(420, 66, 360, 150) + clock(930, 72) + rect(232, 92, 120, 86, '#F6F0E2', 4) + rect(240, 100, 104, 70, '#DCE7EC', 3) +
+  s += blackboard(420, 66, 360, 150, v.tableau);
+  if (v.deco === 'carte') s += worldMap(218, 84) + clock(930, 72);
+  else if (v.deco === 'etagere') s += wallShelf(206, 60, 170, 160, 7) + clock(930, 72);
+  else if (v.deco === 'lettres') s += letterTiles(218, 84) + clock(930, 72);
+  else if (v.deco === 'arcs') s += archWindow(236, 74, 104, 158) + archWindow(864, 74, 104, 158);
+  else s += clock(930, 72) + rect(232, 92, 120, 86, '#F6F0E2', 4) + rect(240, 100, 104, 70, '#DCE7EC', 3) +
     pathd('M252,150 q20,-30 40,-10 q20,-24 40,4 v16 h-80 z', '#9CC08A') + circle(316, 118, 8, '#E6C44E');
   // Bureau du professeur, à gauche du tableau.
   s += box(cam, -470, -330, 0, 76, 1180, 1250, '#A87B52', { top: '#C79A6C' }) + box(cam, -470, -330, 72, 76, 1176, 1252, '#B98A60', { top: '#D2A577' });
@@ -795,19 +874,24 @@ const DECORS = {
   },
   salon: {
     vy: ROOM, draw({ cam }) {
-      const r = room(cam, { wall: '#F0E4D2', side: '#E6D6BE', floor: '#C8A37C', floorLine: '#B48E68', wood: true, by: 300, ty: 20 });
+      const v = AMB, [t1, t2, t3] = v.tapis || ['#9E3A31', '#D8C3A0', '#2F4A6E'], [c1, c2] = v.canape || [R.sofa, R.sofaLight];
+      const r = room(cam, { wall: v.mur || '#F0E4D2', side: v.cote || '#E6D6BE', floor: v.sol || '#C8A37C', floorLine: v.joint || '#B48E68', wood: true, by: 300, ty: 20 });
       let s = r.s;
-      s += curtainWindow(530, 70, 140, 170, { curtain: '#A9805F' }) + frameOnWall(250, 90, 120, 90) + frameOnWall(860, 80, 110, 130, '#E9DCC0');
+      s += curtainWindow(530, 70, 140, 170, { curtain: v.rideau || '#A9805F' });
+      if (v.deco === 'etagere') s += frameOnWall(250, 90, 120, 90, '#E9DCC0') + wallShelf(840, 60, 150, 236, 11);
+      else if (v.deco === 'miroir') s += roundMirror(310, 130, 48) + starPanel(858, 86, 108, 108, '#8E4B57', '#E3C27A');
+      else if (v.deco === 'lampe') s += starPanel(256, 82, 100, 100, '#3E6B7A', '#E3C27A') + frameOnWall(860, 84, 120, 96) + floorLamp(800, 300);
+      else s += frameOnWall(250, 90, 120, 90) + frameOnWall(860, 80, 110, 130, '#E9DCC0');
       s += sideWindow(cam, r.Xl, 1000, 760, 90, 230);
       // Tapis en perspective, avec bordure et médaillon.
-      s += floorQuad(cam, -330, 330, 640, 1060, '#9E3A31') + floorQuad(cam, -300, 300, 670, 1030, 'none', 0, `stroke="#D8C3A0" stroke-width="5" fill="none"`) +
-        floorQuad(cam, -260, 260, 700, 1000, 'none', 0, `stroke="#2F4A6E" stroke-width="3" fill="none"`);
-      const [mx, my] = cam.P(0, 0, 840); s += ellipse(mx, my, 70, 14, '#D8C3A0', 'opacity="0.85"') + ellipse(mx, my, 40, 8, '#2F4A6E');
+      s += floorQuad(cam, -330, 330, 640, 1060, t1) + floorQuad(cam, -300, 300, 670, 1030, 'none', 0, `stroke="${t2}" stroke-width="5" fill="none"`) +
+        floorQuad(cam, -260, 260, 700, 1000, 'none', 0, `stroke="${t3}" stroke-width="3" fill="none"`);
+      const [mx, my] = cam.P(0, 0, 840); s += ellipse(mx, my, 70, 14, t2, 'opacity="0.85"') + ellipse(mx, my, 40, 8, t3);
       // Canapé contre le mur du fond, à gauche.
       const Zs = r.Zb - 90;
-      s += box(cam, -560, -160, 0, 44, Zs, r.Zb - 6, R.sofa, { top: R.sofaLight }) + box(cam, -560, -160, 44, 92, r.Zb - 30, r.Zb - 6, R.sofaLight) +
-        box(cam, -580, -556, 0, 64, Zs, r.Zb - 6, shade(R.sofa, 0.9)) + box(cam, -164, -140, 0, 64, Zs, r.Zb - 6, shade(R.sofa, 0.9));
-      for (const X of [-520, -420]) { const [cx, cy] = cam.P(X, 70, r.Zb - 34); s += rect(cx - 22, cy - 18, 44, 36, '#D8B98A', 10); }
+      s += box(cam, -560, -160, 0, 44, Zs, r.Zb - 6, c1, { top: c2 }) + box(cam, -560, -160, 44, 92, r.Zb - 30, r.Zb - 6, c2) +
+        box(cam, -580, -556, 0, 64, Zs, r.Zb - 6, shade(c1, 0.9)) + box(cam, -164, -140, 0, 64, Zs, r.Zb - 6, shade(c1, 0.9));
+      for (const X of [-520, -420]) { const [cx, cy] = cam.P(X, 70, r.Zb - 34); s += rect(cx - 22, cy - 18, 44, 36, v.coussin || '#D8B98A', 10); }
       // Table basse et service à thé.
       s += box(cam, -90, 90, 34, 40, 820, 900, '#7A5236', { top: '#9A6E47' }) + box(cam, -84, -76, 0, 34, 825, 833, '#5E3F28') + box(cam, 76, 84, 0, 34, 825, 833, '#5E3F28');
       const [tx, ty] = cam.P(-40, 40, 850); s += teaSet(tx, ty, 0.7);
@@ -1043,16 +1127,17 @@ const DECORS = {
       for (let X = -2000; X <= 2000; X += 110) s += line(...cam.P(X, 0, 1700), ...cam.P(X, 0, 280), temp ? '#B9B3A8' : '#C9B48E', 1.5);
       for (let Z = 1700; Z > 280; Z *= 0.85) s += line(0, cam.P(0, 0, Z)[1], W, cam.P(0, 0, Z)[1], temp ? '#B9B3A8' : '#C9B48E', 1.5);
       if (temp) {
-        s += rect(250, 96, 700, 206, '#B5654A', 4);
-        for (let y = 104; y < 300; y += 12) s += line(250, y, 950, y, '#A65A41', 1.2);
+        s += rect(250, 96, 700, 206, AMB.batiment || '#B5654A', 4);
+        for (let y = 104; y < 300; y += 12) s += line(250, y, 950, y, AMB.joints || '#A65A41', 1.2);
         s += pathd('M234,100 L280,62 H920 L966,100 Z', '#5E5A56') + rect(250, 160, 700, 6, '#E8DCC8');
         for (let i = 0; i < 7; i++) for (const y of [108, 186]) if (!(i === 3 && y === 186)) s += squareWindow(282 + i * 92, y, 50, 56, { frame: '#F4EFE4' });
         s += rect(560, 210, 80, 92, '#E8DCC8', 3) + rect(568, 218, 64, 84, '#3E5A6A', 2) + line(600, 218, 600, 302, '#2E4450', 2);
         s += tree(150, 300, 220, { seed: 2 }) + tree(1060, 300, 240, { seed: 5 });
       } else {
-        s += rect(250, 100, 700, 202, '#F4EBDA', 4) + rect(246, 92, 708, 16, '#E2D3B8', 4) + rect(250, 180, 700, 8, '#E2D3B8');
+        const bord = AMB.bord || '#E2D3B8', porte = AMB.porte || '#7A4E2D';
+        s += rect(250, 100, 700, 202, AMB.batiment || '#F4EBDA', 4) + rect(246, 92, 708, 16, bord, 4) + rect(250, 180, 700, 8, bord);
         for (let i = 0; i < 7; i++) { s += archWindow(278 + i * 94, 116, 44, 56, '#B8D7E3', '#FFFFFF'); if (i !== 3) s += archWindow(278 + i * 94, 204, 44, 70, '#B8D7E3', '#FFFFFF'); }
-        s += pathd('M560,302 V232 A40,40 0 0 1 640,232 V302 Z', '#8A5E3C') + pathd('M570,302 V236 A30,30 0 0 1 630,236 V302 Z', '#7A4E2D') + line(600, 206, 600, 302, '#5E3B22', 2);
+        s += pathd('M560,302 V232 A40,40 0 0 1 640,232 V302 Z', shade(porte, 1.14)) + pathd('M570,302 V236 A30,30 0 0 1 630,236 V302 Z', porte) + line(600, 206, 600, 302, shade(porte, 0.76), 2);
         s += palm(150, 300, 220, { seed: 4 }) + palm(1060, 300, 240, { seed: 6, lean: -0.1 });
       }
       s += bush(330, 304, 70) + bush(880, 304, 70);
@@ -1160,9 +1245,19 @@ function street(cam, style, spec, o = {}) {
   s += skyline(292, { seed: hash(spec.decor + style) % 97, style, trees: temp ? 6 : 4, tall: temp ? 50 : 70, sky: temp ? '#E9F0F2' : '#E7F3F3' });
   // Maisons de l'autre côté de la rue (profondeur moyenne).
   const yb = 296;
-  if (temp) {
+  const [m1, m2, m3, m4] = AMB.maisons || [];
+  if (temp && AMB.plan === 1) {
+    s += houseTemp(10, yb, 300, 180, m1, { seed: 11, door: true, doorCol: '#4F6B4A' }) + tree(350, yb + 2, 200, { seed: 13 }) + houseTemp(410, yb, 210, 230, m2, { seed: 12, roof: '#6A5148' }) +
+      houseTemp(640, yb, 220, 190, m3, { seed: 14, door: true, doorCol: '#8A4A38', roof: '#8E4636' }) + tree(905, yb + 2, 180, { seed: 15 }) + houseTemp(960, yb, 250, 210, m4, { seed: 16 });
+  } else if (temp) {
     s += houseTemp(20, yb, 230, 190, '#E8DCC8', { seed: 1, door: true }) + houseTemp(268, yb, 200, 220, '#C9D3D6', { seed: 2, roof: '#6E5A50' }) + tree(510, yb + 2, 190, { seed: 3 }) +
       houseTemp(580, yb, 250, 200, '#E3C9A0', { seed: 4, door: true, doorCol: '#7A3E36' }) + houseTemp(860, yb, 320, 180, '#D9DCCF', { seed: 5, roof: '#8A4A38' });
+  } else if (AMB.plan === 1) {
+    s += houseMed(-20, yb, 320, 190, m1, { seed: 11, door: true, doorX: 0.7 }) + palm(338, yb + 2, 200, { seed: 13 }) + houseMed(380, yb, 200, 250, m2, { seed: 12, mash: true }) +
+      houseMed(600, yb, 300, 180, m3, { seed: 14, door: true, ac: true }) + houseMed(920, yb, 280, 230, m4, { seed: 15, mash: true });
+  } else if (AMB.plan === 2) {
+    s += houseMed(0, yb, 210, 250, m1, { seed: 21, mash: true }) + houseMed(228, yb, 280, 200, m2, { seed: 22, door: true, doorX: 0.35, ac: true }) + palm(548, yb + 2, 190, { seed: 23 }) + palm(588, yb + 2, 220, { seed: 24, lean: 0.06 }) +
+      houseMed(630, yb, 240, 230, m3, { seed: 25, mash: true, door: true }) + houseMed(890, yb, 310, 190, m4, { seed: 26, ac: true });
   } else {
     s += houseMed(10, yb, 250, 210, C.sand, { seed: 1, door: true, mash: true }) + houseMed(270, yb, 220, 240, C.terra, { seed: 2, ac: true }) + palm(530, yb + 2, 210, { seed: 3 }) +
       houseMed(580, yb, 230, 190, '#F1E6D2', { seed: 4, door: true, doorX: 0.3 }) + houseMed(830, yb, 360, 220, '#E6CFA6', { seed: 5, mash: true, ac: true });
@@ -1198,8 +1293,24 @@ function hatFor(kind, o, tenue, seed) {
   return pick(['calotte', 'cheveux', 'keffieh', 'cheveux', 'calotte'], seed);
 }
 
+/** Donne à chaque chapitre son lieu : une variante du décor, et une fois sur deux son image en miroir. */
+function choisirLieux(specs) {
+  const chapitres = {};
+  for (const [id, spec] of Object.entries(specs)) {
+    if (id.startsWith('_')) continue;
+    const vus = (chapitres[cleDecor(spec)] ??= []), chapitre = id.split('.').slice(0, 2).join('.');
+    if (!vus.includes(chapitre)) vus.push(chapitre);
+    const n = vus.indexOf(chapitre);
+    spec.variante ??= n % (VARIANTES[cleDecor(spec)] || [0]).length;
+    spec.miroir ??= n % 2 === 1;
+  }
+  return specs;
+}
+
 function render(spec, id = '') {
   UID = 0;
+  AMB = (VARIANTES[cleDecor(spec)] || [{}])[spec.variante || 0];
+  MIROIR = !!spec.miroir;
   const D = DECORS[spec.decor];
   if (!D) throw new Error('décor inconnu : ' + spec.decor);
   const cam = camera(D.vy);
@@ -1286,13 +1397,15 @@ function render(spec, id = '') {
   });
   drawn.sort((a, b) => a[0] - b[0]).forEach(([, svg]) => { s += svg; });
   if (D.front) s += D.front(ctx);
+  if (AMB.soir) s += rect(0, 0, W, H, '#F08A4A', 0, 'opacity="0.12"');
+  if (spec.miroir) s = g(s, `translate(${W},0) scale(-1,1)`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`;
 }
 
 async function main() {
   const out = process.argv[2] || 'scenes-png';
   const only = new Set(process.argv.slice(3));
-  const specs = JSON.parse(fs.readFileSync(path.join(__dirname, 'scenes_dialogues.json'), 'utf8'));
+  const specs = choisirLieux(JSON.parse(fs.readFileSync(path.join(__dirname, 'scenes_dialogues.json'), 'utf8')));
   fs.mkdirSync(out, { recursive: true });
   const { chromium } = require('playwright');
   const browser = await chromium.launch();

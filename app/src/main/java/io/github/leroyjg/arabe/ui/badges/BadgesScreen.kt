@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -52,23 +53,23 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.badges.BadgeDef
+import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.SectionTitle
 import io.github.leroyjg.arabe.ui.theme.Brand
 import java.io.File
 import java.text.Collator
@@ -95,27 +96,7 @@ private fun levelName(level: Int): String = stringResource(
 fun BadgesButton(onClick: () -> Unit) {
     val badges = LocalAppContainer.current.badges
     val earned by badges.store.earned.collectAsStateWithLifecycle()
-    val scheme = MaterialTheme.colorScheme
-    val pill = RoundedCornerShape(50)
-    val description = stringResource(R.string.badges_title)
-    // Une pastille comme celle de la série : la médaille de Loura et le nombre de badges gagnés.
-    Row(
-        Modifier.padding(start = 8.dp)
-            .clip(pill)
-            .background(scheme.secondaryContainer.copy(alpha = 0.6f))
-            .clickable(onClick = onClick)
-            .semantics(mergeDescendants = true) { contentDescription = description }
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        MedalIcon(Modifier.size(width = 18.dp, height = 22.dp))
-        Text(
-            "${earned.size}",
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = scheme.onSecondaryContainer,
-        )
-    }
+    HeaderCount(earned.size, stringResource(R.string.badges_title), onClick) { MedalIcon(Modifier.size(width = 19.dp, height = 23.dp)) }
 }
 
 /** Petite médaille dessinée : deux rubans verts en V et une pièce dorée cerclée, aux formes arrondies. */
@@ -182,11 +163,11 @@ fun BadgesScreen(onBack: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (won.isNotEmpty()) {
-                    item(span = { GridItemSpan(maxLineSpan) }, key = "gagnes") { SectionTitle(stringResource(R.string.badges_earned)) }
+                    item(span = { GridItemSpan(maxLineSpan) }, key = "gagnes") { GridTitle(R.string.badges_earned) }
                     items(won, key = { it.id }) { BadgeCell(it, locked = false, onClick = { open = it.id }) }
                 }
                 if (toWin.isNotEmpty()) {
-                    item(span = { GridItemSpan(maxLineSpan) }, key = "a-gagner") { SectionTitle(stringResource(R.string.badges_to_win)) }
+                    item(span = { GridItemSpan(maxLineSpan) }, key = "a-gagner") { GridTitle(R.string.badges_to_win) }
                     items(toWin, key = { it.id }) { BadgeCell(it, locked = true, onClick = { open = it.id }) }
                 }
             }
@@ -199,14 +180,7 @@ fun BadgesScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text.uppercase(),
-        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp),
-    )
-}
+private fun GridTitle(@StringRes title: Int) = SectionTitle(stringResource(title), Modifier.padding(start = 6.dp, top = 14.dp, bottom = 2.dp))
 
 @Composable
 private fun BadgeCell(badge: BadgeDef, locked: Boolean, onClick: () -> Unit) {
@@ -260,8 +234,8 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                 ) {
                     if (isNew) {
                         Text(
-                            stringResource(R.string.badge_new).uppercase(),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp),
+                            stringResource(R.string.badge_new),
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Spacer(Modifier.height(8.dp))
@@ -270,13 +244,13 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                     }
                     BadgeCoin(badges.icons[badge.icone], badge.niveau, locked, badge.nom, Modifier.size(140.dp))
                     Spacer(Modifier.height(12.dp))
-                    Text(badge.nom, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), textAlign = TextAlign.Center)
-                    Spacer(Modifier.height(6.dp))
+                    Text(badge.nom, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                    // Le nom du métal, dans sa couleur : sa teinte foncée sur fond clair, sa teinte claire sur fond sombre.
+                    val scheme = MaterialTheme.colorScheme
                     Text(
                         level,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = androidx.compose.ui.graphics.Color.White,
-                        modifier = Modifier.background(if (locked) Metals.LOCKED.label else metal.label, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 2.dp),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (locked) scheme.onSurfaceVariant else if (scheme.surface.luminance() > 0.5f) metal.engraved else metal.mid,
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(badge.condition, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
@@ -322,8 +296,8 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                 if (badge.secret && !locked) {
                     // Ruban « Secret », le même pour tous les badges secrets, quel que soit leur niveau.
                     Text(
-                        stringResource(R.string.badge_secret).uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp),
+                        stringResource(R.string.badge_secret),
+                        style = MaterialTheme.typography.labelLarge,
                         color = Brand.Gold,
                         textAlign = TextAlign.Center,
                         modifier = Modifier

@@ -8,17 +8,17 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -73,27 +73,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.arabic.AnswerMatcher
 import io.github.leroyjg.arabe.arabic.AnswerMatcher.Verdict
 import io.github.leroyjg.arabe.audio.PhoneSpeech
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.badges.BadgeEvaluator
-import io.github.leroyjg.arabe.content.AnalysisScreen
-import io.github.leroyjg.arabe.content.TypingScreen
-import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.content.Activity
+import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
@@ -105,11 +104,13 @@ import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
+import io.github.leroyjg.arabe.content.TypingScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.needsHarakat
 import io.github.leroyjg.arabe.data.DailyReviewStore
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.engine.PreparedBuild
@@ -135,7 +136,13 @@ import io.github.leroyjg.arabe.review.ReviewExercise
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewRules
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.CourseBadge
+import io.github.leroyjg.arabe.ui.Figure
+import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraFlag
+import io.github.leroyjg.arabe.ui.LouraIcon
+import io.github.leroyjg.arabe.ui.LouraTrophy
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.review.DailyReview
@@ -421,7 +428,7 @@ internal fun NothingToReview(onClose: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        Image(painterResource(R.drawable.icon_books), contentDescription = null, modifier = Modifier.size(96.dp))
+        CourseBadge("medine-t1", size = 88.dp)
         Text(stringResource(R.string.review_nothing), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Button(onClick = onClose, shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.back)) }
     }
@@ -484,34 +491,54 @@ internal fun Player(
 
     val level = vm.screen?.let { screen -> immersionOf?.invoke(screen) }
     ImmersionLocals(level, instructionSetting) {
-    // Le haut et les côtés ici ; le bas est géré par la zone des boutons (clavier compris).
-    Column(Modifier.fillMaxSize().then(studyTouches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
-        PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = { confirmQuit = true }, onReport = { reportScreen = vm.screen?.id ?: "" })
-        key(vm.turn) {
-            Column(
-                Modifier.weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-            ) {
-                if (vm.isRetry) {
-                    Text(
-                        stringResource(R.string.retry_badge),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = AppTheme.colors.remark,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                    )
-                }
-                ScreenBody(vm, playback)
-                Spacer(Modifier.height(24.dp))
-            }
-        }
-        BottomArea(vm, playback)
-    }
+        PlayerLayout(
+            vm,
+            playback,
+            modifier = studyTouches,
+            onClose = { confirmQuit = true },
+            onReport = { reportScreen = vm.screen?.id ?: "" },
+        )
     }
     NoVoiceWarning(audio.speechStatus)
     reportScreen?.let { id ->
         ReportProblemDialog(screenId = id.ifEmpty { null }, onDismiss = { reportScreen = null })
+    }
+}
+
+/** L'écran d'une séance : la barre du haut, l'exercice (qui défile), puis les boutons et le clavier. */
+@Composable
+private fun PlayerLayout(vm: PlayerViewModel, playback: Playback, modifier: Modifier, onClose: () -> Unit, onReport: () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Petit téléphone : des touches un peu moins hautes laissent la place à la question et à la réponse.
+        val keyHeight = when {
+            maxHeight < 800.dp -> 42.dp
+            maxHeight < 860.dp -> 46.dp
+            else -> 50.dp
+        }
+        // Le haut et les côtés ici ; le bas est géré par la zone des boutons (clavier compris).
+        Column(Modifier.fillMaxSize().then(modifier).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+            PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = onClose, onReport = onReport)
+            key(vm.turn) {
+                Column(
+                    Modifier.weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                ) {
+                    if (vm.isRetry) {
+                        Text(
+                            stringResource(R.string.retry_badge),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = AppTheme.colors.remark,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
+                    }
+                    ScreenBody(vm, playback)
+                    Spacer(Modifier.height(24.dp))
+                }
+            }
+            BottomArea(vm, playback, keyHeight)
+        }
     }
 }
 
@@ -571,15 +598,9 @@ private fun ComboBadge(combo: Int) {
         pulse.snapTo(1.25f)
         pulse.animateTo(1f, spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessMediumLow))
     }
-    Row(
-        Modifier.scale(pulse.value)
-            .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(50))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("🔥", fontSize = 15.sp)
-        Spacer(Modifier.width(2.dp))
-        Text("$combo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+    Row(Modifier.scale(pulse.value).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        LouraIcon(LouraIcon.FLAME, size = 20.dp)
+        Text("$combo", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
     }
 }
 
@@ -631,7 +652,7 @@ private fun ScreenBodyContent(vm: PlayerViewModel, playback: Playback, screen: S
 }
 
 @Composable
-private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
+private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
     val feedback = vm.feedback
     val autoPlay = LocalReadingPrefs.current.autoPlay
     val sounds = LocalAppContainer.current.sounds
@@ -669,19 +690,27 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
                         onTextChange = { vm.typed = it },
                         punctuation = typing.answers.any { a -> a.trim().any { it == ' ' || it in "،؟!.:«»؛" } },
                         harakatRequired = typing.screen.harakat,
+                        keyHeight = keyHeight,
                     )
                 }
             } else if (table != null) {
-                // Tableau à remplir : le bouton, puis le clavier arabe qui écrit dans la case active.
+                // Tableau à remplir : le bouton, puis le clavier arabe qui écrit dans la case active. Tant qu'il reste
+                // une autre case vide, le bouton y mène ; il ne peut donc pas se trouver caché sous le clavier.
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
+                        val next = vm.nextEmptyCell
+                        BigButton(
+                            text = stringResource(if (next != null) R.string.table_next_cell else R.string.check),
+                            enabled = next != null || vm.canCheck,
+                            onClick = { if (next != null) vm.tableFocus = next else vm.check() },
+                        )
                     }
                     ArabicKeyboard(
                         text = { vm.tableInputs.getOrElse(vm.tableFocus) { "" } },
                         onTextChange = { value -> if (vm.tableFocus in vm.tableInputs.indices) vm.tableInputs[vm.tableFocus] = value },
                         punctuation = false,
                         harakatRequired = table.screen.harakat,
+                        keyHeight = keyHeight,
                     )
                 }
             } else if (!selfChecking) {
@@ -723,7 +752,10 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
         Verdict.WRONG -> colors.wrong to colors.wrongContainer
     }
     val praise = stringArrayResource(R.array.praise)
+    // L'élève a écrit un autre mot, juste aussi : on le lui dit, puis on montre celui qu'on travaille.
+    val otherWord = AnswerMatcher.Remark.OTHER_WORD in feedback.remarks
     val title = when {
+        otherWord -> stringResource(R.string.feedback_other_word)
         feedback.matchMistakes > 0 -> pluralStringResource(R.plurals.feedback_match_mistakes, feedback.matchMistakes, feedback.matchMistakes)
         feedback.verdict == Verdict.CORRECT -> praise[turn.mod(praise.size)]
         feedback.verdict == Verdict.CORRECT_WITH_REMARK -> stringResource(R.string.feedback_remark)
@@ -771,13 +803,17 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
             }
             if (feedback.answerAr != null || feedback.answerFr != null) {
                 if (feedback.verdict != Verdict.CORRECT) {
-                    Text(stringResource(R.string.feedback_answer), style = MaterialTheme.typography.labelLarge, color = accent)
+                    Text(
+                        stringResource(if (otherWord) R.string.feedback_word_asked else R.string.feedback_answer),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = accent,
+                    )
                 }
                 feedback.answerAr?.let { ar ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         feedback.sound?.let { s -> SpeakerButton(onClick = { playback.play(s) }, size = 38.dp) }
                         Spacer(Modifier.width(10.dp))
-                        ArabicText(ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                        ArabicText(ar, size = 26.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
                     }
                 }
                 feedback.answerFr?.let { RichText(it, style = MaterialTheme.typography.bodyLarge) }
@@ -831,6 +867,7 @@ private fun EndScreen(
     }
     val encouragement = when {
         failedQuiz && result.isGraded -> R.string.end_test_failed_hint
+        failedQuiz && result.score >= 0.5 -> R.string.end_quiz_failed_hint_close
         failedQuiz -> R.string.end_quiz_failed_hint
         result.isGraded -> R.string.end_test_passed_hint
         result.score >= 0.9 -> R.string.end_great
@@ -848,18 +885,9 @@ private fun EndScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Spacer(Modifier.height(16.dp))
-            Box(
-                Modifier.size(150.dp).scale(trophyScale.value)
-                    .background(if (failedQuiz) colors.remarkContainer else scheme.secondaryContainer, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painterResource(if (failedQuiz) R.drawable.ui_flag else R.drawable.ui_trophy),
-                    contentDescription = null,
-                    modifier = Modifier.size(96.dp),
-                )
-            }
+            Spacer(Modifier.height(24.dp))
+            val trophy = Modifier.scale(trophyScale.value)
+            if (failedQuiz) LouraFlag(trophy, size = 128.dp) else LouraTrophy(trophy, size = 136.dp)
             Text(
                 stringResource(title),
                 style = MaterialTheme.typography.headlineMedium,
@@ -879,30 +907,17 @@ private fun EndScreen(
             if (praiseAr != null) {
                 ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.correct, keepHarakat = true)
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (result.exerciseCount > 0) {
-                    if (result.isGraded) {
-                        StatTile(
-                            stringResource(R.string.end_stat_mark),
-                            stringResource(R.string.end_mark_value, TestScoring.format(result.mark)),
-                            if (result.passed) colors.correct else colors.wrong,
-                            Modifier.weight(1f),
-                        )
-                    } else {
-                        StatTile(stringResource(R.string.end_stat_accuracy), "${(result.score * 100).toInt()} %", colors.correct, Modifier.weight(1f))
-                    }
-                    StatTile(stringResource(R.string.end_stat_streak), "🔥 ${result.bestCombo}", colors.dialogue, Modifier.weight(1f))
-                }
-            }
             if (result.exerciseCount > 0) {
-                Text(
-                    stringResource(if (result.isGraded) R.string.end_test_score else R.string.end_score, result.firstTryCorrect, result.exerciseCount),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                )
-            }
-            if (result.isQuiz && result.passed) {
-                Text(stringResource(R.string.end_chapter_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                val score = if (result.isGraded) stringResource(R.string.end_mark_value, TestScoring.format(result.mark)) else "${(result.score * 100).toInt()}\u00A0%"
+                val detail = stringResource(if (result.isGraded) R.string.end_test_score else R.string.end_score, result.firstTryCorrect, result.exerciseCount)
+                val row = pluralStringResource(R.plurals.end_row, result.bestCombo)
+                Surface(shape = RoundedCornerShape(22.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+                    FigureRow(
+                        Modifier.padding(vertical = 14.dp),
+                        { Figure(score, detail, it) },
+                        { Figure("${result.bestCombo}", row, it, icon = LouraIcon.FLAME) },
+                    )
+                }
             }
             if (result.isExam && result.passed) {
                 Text(stringResource(if (bonus) R.string.end_exam_done_bonus else R.string.end_exam_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -991,18 +1006,6 @@ private fun CorrectionsSummary(corrections: List<String>) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             corrections.forEach { RichText(it, style = MaterialTheme.typography.bodyLarge, keepHarakat = true) }
         }
-    }
-}
-
-@Composable
-private fun StatTile(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
-    Column(
-        modifier.background(color.copy(alpha = 0.12f), RoundedCornerShape(18.dp)).padding(vertical = 12.dp, horizontal = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color)
-        Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 

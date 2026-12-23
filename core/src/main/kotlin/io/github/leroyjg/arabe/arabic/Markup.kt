@@ -3,13 +3,17 @@ package io.github.leroyjg.arabe.arabic
 /**
  * Texte français enrichi : `{ar|…}` marque un passage arabe, `**…**` du gras (docs/content-format.md §3).
  * Le même analyseur sert à l'affichage dans l'app et au validateur.
+ *
+ * Deux passages arabes que seule une espace sépare n'en font qu'un : `{ar|ك} {ar|ت} {ar|ب}` se lit de droite à gauche,
+ * comme `{ar|ك ت ب}`. Isolés l'un de l'autre, ils suivraient le sens du français et la racine s'afficherait à l'envers.
  */
 object Markup {
     data class Segment(val text: String, val arabic: Boolean, val bold: Boolean)
 
     data class Parsed(val segments: List<Segment>, val errors: List<String>)
 
-    fun parse(text: String): Parsed {
+    /** [joinArabic] : réunir les passages arabes qui se suivent (faux pour les garder tels qu'ils sont écrits). */
+    fun parse(text: String, joinArabic: Boolean = true): Parsed {
         val segments = mutableListOf<Segment>()
         val errors = mutableListOf<String>()
         val plain = StringBuilder()
@@ -34,8 +38,14 @@ object Markup {
                         ar.isEmpty() -> errors += "balise {ar|} vide : « $text »"
                         '{' in ar -> errors += "balise {ar|…} imbriquée : « $text »"
                         else -> {
-                            flush()
-                            segments += Segment(ArabicScript.nfc(ar), arabic = true, bold = bold)
+                            val last = segments.lastOrNull()?.takeIf { joinArabic && it.arabic && it.bold == bold }
+                            if (last != null && plain.isNotEmpty() && plain.isBlank()) {
+                                segments[segments.lastIndex] = last.copy(text = last.text + plain + ArabicScript.nfc(ar))
+                                plain.clear()
+                            } else {
+                                flush()
+                                segments += Segment(ArabicScript.nfc(ar), arabic = true, bold = bold)
+                            }
                         }
                     }
                     i = end + 1

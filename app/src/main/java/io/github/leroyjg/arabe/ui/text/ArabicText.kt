@@ -45,7 +45,8 @@ fun displayArabic(text: String, hideHarakat: Boolean): String =
 
 /**
  * Texte arabe seul : police Naskh, sens de droite à gauche, interligne large pour que les harakat
- * ne soient jamais coupées.
+ * ne soient jamais coupées. Le début d'une ligne est à droite : pour aligner à droite, c'est donc
+ * `TextAlign.Start` (`TextAlign.End` colle les lignes à gauche).
  */
 @Composable
 fun ArabicText(
@@ -89,6 +90,12 @@ fun frenchSpacing(text: String): String = text
     .replace(Regex(" (?=[?!:;»])"), NBSP.toString())
     .replace("« ", "«$NBSP")
 
+/** Les lettres d'une racine (`ك ت ب`) ne se séparent jamais sur deux lignes. */
+private fun rootTogether(arabic: String): String {
+    val letters = arabic.split(' ')
+    return if (letters.size in 2..5 && letters.all { ArabicScript.lettersOnly(it).length == 1 }) letters.joinToString(NBSP.toString()) else arabic
+}
+
 /** Construit le texte affiché d'un texte français balisé (`{ar|…}`, `**gras**`). */
 fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): AnnotatedString {
     val parsed = Markup.parse(text)
@@ -98,7 +105,7 @@ fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): Annot
             if (segment.arabic) {
                 append(FSI)
                 withStyle(SpanStyle(fontFamily = NotoNaskh, fontSize = (1.2f * arabicScale).em, fontWeight = weight)) {
-                    append(displayArabic(segment.text, hideHarakat))
+                    append(rootTogether(displayArabic(segment.text, hideHarakat)))
                 }
                 append(PDI)
             } else if (weight != null) {
@@ -108,6 +115,35 @@ fun richText(text: String, hideHarakat: Boolean, arabicScale: Float = 1f): Annot
             }
         }
     }
+}
+
+/** Le texte affiché d'un texte français balisé, selon les réglages de lecture. */
+@Composable
+fun rememberRichText(text: String, keepHarakat: Boolean = false): AnnotatedString {
+    val prefs = LocalReadingPrefs.current
+    val hide = prefs.hideHarakat && !keepHarakat
+    return remember(text, hide, prefs.arabicScale) { richText(text, hide, prefs.arabicScale) }
+}
+
+/**
+ * Le style d'un [RichText] : de la place pour les voyelles si [text] contient de l'arabe. [rtl] : un passage tout en arabe,
+ * à lire de droite à gauche ; ses lignes partent alors de la droite.
+ */
+fun richTextStyle(text: AnnotatedString, style: TextStyle, textAlign: TextAlign = TextAlign.Start, rtl: Boolean = false): TextStyle {
+    val hasArabic = text.text.contains(FSI)
+    return style.copy(
+        textAlign = textAlign,
+        textDirection = if (rtl) TextDirection.Rtl else TextDirection.Ltr,
+        lineHeight = if (hasArabic && style.fontSize != TextUnit.Unspecified) style.fontSize * 1.75f else style.lineHeight,
+        platformStyle = PlatformTextStyle(includeFontPadding = true),
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    )
+}
+
+/** Vrai si un texte balisé ne contient que de l'arabe (et de la ponctuation) : il se lit de droite à gauche. */
+fun isArabicOnly(text: String): Boolean {
+    val segments = Markup.parse(text).segments
+    return segments.any { it.arabic } && segments.none { s -> !s.arabic && s.text.any { it.isLetterOrDigit() } }
 }
 
 /** Texte français pouvant contenir de l'arabe balisé : chaque passage arabe est isolé et lisible. */
@@ -121,23 +157,14 @@ fun RichText(
     keepHarakat: Boolean = false,
     maxLines: Int = Int.MAX_VALUE,
 ) {
-    val prefs = LocalReadingPrefs.current
-    val hide = prefs.hideHarakat && !keepHarakat
-    val annotated = remember(text, hide, prefs.arabicScale) { richText(text, hide, prefs.arabicScale) }
-    val hasArabic = annotated.text.contains(FSI)
+    val annotated = rememberRichText(text, keepHarakat)
     Text(
         text = annotated,
         modifier = modifier,
         color = if (color == Color.Unspecified) LocalContentColor.current else color,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
-        style = style.copy(
-            textAlign = textAlign,
-            textDirection = TextDirection.Ltr,
-            lineHeight = if (hasArabic && style.fontSize != TextUnit.Unspecified) style.fontSize * 1.75f else style.lineHeight,
-            platformStyle = PlatformTextStyle(includeFontPadding = true),
-            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-        ),
+        style = richTextStyle(annotated, style, textAlign),
     )
 }
 

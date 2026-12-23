@@ -56,7 +56,8 @@ Copier la structure des leçons existantes (`l01` à `l03`), qui marche bien :
 - `id` stable `w:<translit>` / `p:<…>` (jamais réutiliser un id existant, même supprimé).
 - `ar` entièrement vocalisé (y compris tanwin, shadda, sukun, hamza de liaison écrite comme dans les
   leçons existantes : `اِسْمٌ`, `الْكِتَابُ` ; `هٰذَا` avec alif suscrit). `fr` exact (« un/une » pour le tanwin, « du/de la » pour
-  une matière). `translit` saisie à la main, cohérente avec les leçons précédentes.
+  une matière). `translit` saisie à la main, selon la convention écrite en tête de `tools/controle_translit.py`
+  (terminaisons écrites, hamza du début non notée, liaisons, `as·halu`), que la CI vérifie.
 - `gender` (`m`/`f`) pour **chaque nom** ; jamais pour adjectifs, particules, phrases.
 - `plural` si le PDF le donne (vérifié dans un dictionnaire de référence), `icon` si une icône
   existe (`core/.../content/Icons.kt`), `note` pour ce qu'il faut savoir, `example` court.
@@ -688,7 +689,16 @@ python3 tools/preview_content.py app/src/main/assets/content/ar <scratchpad>/ape
 Le validateur doit dire `OK`. Lire l'aperçu HTML en entier, écran par écran, comme un élève.
 
 Ajouter : `python3 tools/controle_qualite.py` (typographie française, nombre d'écrans, bilan en
-dernier, voyelles, translit) : doit afficher « Aucun avertissement ».
+dernier, voyelles, translit) : doit afficher « Aucun avertissement » ; `python3 tools/controle_translit.py` : « 0 écart(s) » ; et `python3 tools/controle_textes.py` :
+« 0 erreur(s) dans les textes ». Ce dernier refuse les **notes de travail** dans un texte affiché (l'élève n'a que l'app) : pas de PDF,
+de diapositive, de page ni de « leçon N » du professeur, pas de « il ne le traduit pas, le sens est celui des dictionnaires », pas de « il
+n'y a pas d'exercice dessus ». Donner le sens quand il est sûr, sinon ne rien dire ; ce qu'on a écarté ou complété se note dans
+`docs/sources-….md`. Il refuse aussi un renvoi « chapitre N » faux : N est le numéro **affiché** (`number`, `label`), pas le dossier, et
+un chapitre à venir s'annonce (« tu le verras au chapitre 16 »). Il refuse enfin « la phrase 8 » quand l'écran ne numérote pas ses phrases
+(« la troisième phrase », ou la phrase citée), et deux passages arabes distincts que rien ne sépare.
+
+**« Verbe doublé »** ne se dit que d'une racine à deux lettres identiques (`سَدَّ`, `اِسْتَمَرَّ` : `الْمُضَعَّفُ`). Pour `اِحْمَرَّ`, `اِحْمَارَّ`
+et `اِطْمَأَنَّ` : « la dernière lettre est doublée » ; pour `فَعَّلَ` : « le doublement ».
 
 ## Socle de qualité (non négociable, même si l'usage est limité)
 

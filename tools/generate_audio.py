@@ -18,6 +18,8 @@ encore les anciens MP3.
   3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (lisible, durée plausible)
      python3 tools/generate_audio.py --suspects  repère les mots seuls mal dits (beaucoup trop longs ou courts, blanc au
                                                 milieu) ; avec --refaire, en demande d'autres prises et garde la meilleure
+     python3 tools/generate_audio.py --voyelles  refait les mots dont la première voyelle est mal dite (« aḥmarra » pour
+                                                اِحْمَرَّ ; mesure : tools/voyelles_audio.py, qui les liste sans rien refaire)
   4. python3 tools/generate_audio.py --nettoyer  supprime les audios qui ne servent plus (mot corrigé ou retiré, MP3 remplacé)
 
 La clé : dans l'environnement cloud, c'est un « secret réseau » (en-tête X-Goog-Api-Key) que le proxy ajoute
@@ -47,6 +49,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
+
+from voyelles_audio import a_dire
 
 RACINE = Path(__file__).resolve().parent.parent
 MANIFESTE = RACINE / "core/build/audio-manifest.json"
@@ -126,7 +130,7 @@ def synthese(session: requests.Session, cle: str, compteur: Compteur, entree: di
     if entree.get("provider", "google") != "google":
         raise SystemExit(f"fournisseur inconnu : {entree.get('provider')}")
     corps = {
-        "input": {"text": entree["text"]},
+        "input": {"text": a_dire(entree["text"])},
         "voice": {"languageCode": "ar-XA", "name": entree["voice"]},
         "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": vitesse(entree["rate"])},
     }
@@ -264,6 +268,31 @@ def suspects(manifeste: list[dict], refaire: bool, cle: str, paralleles: int) ->
     return 1 if restants else 0
 
 
+def refaire_voyelles(manifeste: list[dict], cle: str, paralleles: int) -> int:
+    """Redemande les mots dont la première voyelle est mal dite, jusqu'à une prise juste."""
+    import voyelles_audio as v
+    entrees = {str(f): e for e in manifeste if (f := fichier(e)) is not None}
+    a_refaire = v.fautes([(f, e["text"], e["voice"]) for f, e in entrees.items()], os.cpu_count() or 4)
+    print(f"{len(a_refaire)} mots à refaire.")
+    session, compteur = requests.Session(), Compteur()
+
+    def reprendre(faute: tuple) -> str | None:
+        f, texte, _ = faute
+        for _ in range(PRISES):
+            essai = Path(f).with_suffix(".part")
+            essai.write_bytes(synthese(session, cle, compteur, entrees[f], "webm"))
+            if not v.mal_dite(v.attendue(texte), v.debut(essai), entrees[f]["voice"]):
+                essai.rename(Path(f).with_suffix(".webm"))
+                return None
+            essai.unlink()
+        return f"{Path(f).name} « {texte} »"
+
+    with ThreadPoolExecutor(paralleles) as pool:
+        restants = [x for x in pool.map(reprendre, a_refaire) if x]
+    print(f"{len(a_refaire) - len(restants)} refaits, {len(restants)} encore mal dits après {PRISES} prises : {restants}")
+    return 1 if restants else 0
+
+
 def nettoyer(manifeste: list[dict]) -> None:
     attendus = {Path(e["file"]).stem for e in manifeste}
     presents = {f.stem for f in SORTIE.glob("*.webm")}
@@ -285,6 +314,7 @@ def main() -> int:
     p.add_argument("--verifier", action="store_true")
     p.add_argument("--suspects", action="store_true", help="repérer les mots seuls mal dits")
     p.add_argument("--refaire", action="store_true", help="avec --suspects : les refaire")
+    p.add_argument("--voyelles", action="store_true", help="refaire les mots dont la première voyelle est mal dite")
     p.add_argument("--nettoyer", action="store_true")
     p.add_argument("--remplacer-mp3", action="store_true",
                    help="régénérer aussi les audios qui n'existent qu'en MP3 (au format WebM ; puis --nettoyer)")
@@ -299,6 +329,8 @@ def main() -> int:
     cle = os.environ.get("GOOGLE_TTS_KEY", "cle-ajoutee-par-le-proxy")
     if args.suspects:
         return suspects(manifeste, args.refaire, cle, args.paralleles)
+    if args.voyelles:
+        return refaire_voyelles(manifeste, cle, args.paralleles)
     session = requests.Session()
     compteur = Compteur()
 

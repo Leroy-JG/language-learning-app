@@ -48,7 +48,7 @@ Cours bonus `sarf-1` (plan, décisions de l'utilisateur et état : `docs/sarf1-v
 - **L'impératif des verbes doublés** (`اِشْمَأَزَّ`, `اِقْشَعَرَّ`) : le professeur écrit l'impératif comme le passé dans ses tableaux (`اِفْعَلَلَّ` : `اِفْعَلِلَّ`). L'app accepte les **deux formes fusionnées** : `اِشْمَئِزَّ` / `اِشْمَئِزِّ` et `اِقْشَعِرَّ` / `اِقْشَعِرِّ`. La forme non fusionnée n'est **pas** acceptée : une première version proposait `اِشْمَئِزِزْ` et `اِقْشَعِرِرْ` (calquées sur `اِحْمَرِرْ` du chapitre 5), qu'un relecteur a jugées fausses (le 3ᵉ radical garde le sukūn : `اِشْمَأْزِزْ`, `اِقْشَعْرِرْ`, d'après `اطْمَأْنَنتُمْ`, Coran 4:103) ; un autre relecteur les croyait justes : dans le doute, elles sont retirées.
 - **Corrigé de l'exercice : tranché par la grammaire** (le PDF n'en donne pas), avec les modèles du professeur (pages 13 à 29) :
   `اِحْرَنْجَمَ` → `يَحْرَنْجِمُ`, `اِحْرَنْجِمْ`, `اِحْرِنْجَامٌ` ; `اِشْمَأَزَّ` → `يَشْمَئِزُّ`, `اِشْمَئِزَّ`, `اِشْمِئْزَازٌ` ; `اِفْرَنْقَعَ` → `يَفْرَنْقِعُ`, `اِفْرَنْقِعْ`, `اِفْرِنْقَاعٌ` (ces trois : formes écrites par le professeur, pages 27 et 29) ;
-  `اِقْعَنْسَسَ` → `يَقْعَنْسِسُ`, `اِقْعَنْسِسْ`, `اِقْعِنْسَاسٌ` (`اِفْعَنْلَلَ`, racine `ق ع س س` : les deux `س` ne fusionnent pas, comme les deux `ل` du modèle `يَفْعَنْلِلُ`) ;
+  `اِقْعَنْسَسَ` → `يَقْعَنْسِسُ`, `اِقْعَنْسِسْ`, `اِقْعِنْسَاسٌ` (`اِفْعَنْلَلَ`, racine `ق ع س`, dont le `س` est répété : les deux `س` ne fusionnent pas, comme les deux `ل` du modèle `يَفْعَنْلِلُ`) ;
   `اِقْشَعَرَّ` → `يَقْشَعِرُّ`, `اِقْشَعِرَّ`, `اِقْشِعْرَارٌ` ; `تَجَلْبَبَ` → `يَتَجَلْبَبُ`, `تَجَلْبَبْ`, `تَجَلْبُبٌ` ; `عَقْرَبَ` → `يُعَقْرِبُ`, `عَقْرِبْ`, `عَقْرَبَةٌ` (comme au chapitre 6) ;
   `ضَعَّفَ` → `يُضَعِّفُ`, `ضَعِّفْ`, `تَضْعِيفٌ` ; `عَرْقَلَ` → `يُعَرْقِلُ`, `عَرْقِلْ`, `عَرْقَلَةٌ` ;
   `بَايَعَ` → `يُبَايِعُ`, `بَايِعْ`, `مُبَايَعَةٌ` ; `لَاوَمَ` → `يُلَاوِمُ`, `لَاوِمْ`, `مُلَاوَمَةٌ` ; `تَبَايَعَ` → `يَتَبَايَعُ`, `تَبَايَعْ`, `تَبَايُعٌ` ; `تَلَاوَمَ` → `يَتَلَاوَمُ`, `تَلَاوَمْ`, `تَلَاوُمٌ` ;
@@ -83,3 +83,12 @@ Remarques non retenues ou à vérifier :
 ## Ce qu'il reste à faire
 
 - Chapitres 8 et 9 du cours, puis l'examen final maison (`docs/sarf1-vue-densemble.md` § 10).
+
+## Corrigé depuis
+
+- **22 décembre** : `practice-1#4` comptait quatre lettres de racine à `اِقْعَنْسَسَ` ; les dictionnaires le rangent sous `ق ع س` (le `س` est
+  répété). La question porte maintenant sur `اِفْرَنْقَعَ` (`ف ر ق ع`). Les explications de `practice-2#2` et du bilan `#16` ne parlent plus de
+  « quatre lettres de racine » pour `تَجَلْبَبَ` et `اِقْعَنْسَسَ`.
+- **23 décembre** : `اِحْمَرَّ`, `اِطْمَأَنَّ`, `اِشْمَأَزَّ` ne sont plus appelés « verbes doublés » : ce nom est réservé aux racines à deux lettres identiques
+  (`سَدَّ`, tome 2). On dit « la dernière lettre est doublée ». `revue-7` : dans `اِطْمِئْنَانٌ`, l'alif sépare la dernière lettre de la racine et sa
+  répétition (les deux `ن`), pas les deux dernières lettres de la racine (`أ`, `ن`).

@@ -234,7 +234,7 @@ def mult(prompt, choices, answers, context=None, explain=None, shuffle=True, ins
     if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
 
-def activity(name, type_, title, icon, screens):
+def activity(name, type_, title, icon, screens, word=None):
     out = []
     for i, s in enumerate(screens, 1):
         code = s.pop("_code", str(i))
@@ -243,6 +243,7 @@ def activity(name, type_, title, icon, screens):
         out.append(d)
     obj = {"id": f"{CH}.{name}", "type": type_, "title": title}
     if icon: obj["icon"] = icon
+    if word: obj["word"] = word  # le mot arabe du médaillon, si celui que l'app choisit ne convient pas
     # Cours de sarf : la leçon porte sur les voyelles (فَعِلَ / فَعُلَ), l'app ne les masque jamais.
     # Al-Ajroumiya : les marques de l'iʿrāb sont des voyelles (la damma, la fatha, la kasra, le sukūn).
     if _NIVEAU.startswith("sarf") or _NIVEAU == "ajroumiya": obj["keepHarakat"] = True

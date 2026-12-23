@@ -24,7 +24,11 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
@@ -123,7 +127,19 @@ fun MasteryBars(mastery: Mastery?, modifier: Modifier = Modifier) {
     }
     val color = mastery?.let { colors.forMastery(it) } ?: Color.Transparent
     val empty = MaterialTheme.colorScheme.outline
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.Bottom) {
+    val label = stringResource(
+        when (mastery) {
+            null -> R.string.review_not_studied
+            Mastery.WEAK -> R.string.mastery_weak
+            Mastery.MEDIUM -> R.string.mastery_medium
+            Mastery.STRONG -> R.string.mastery_strong
+        },
+    )
+    Row(
+        modifier.semantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
         listOf(9, 14, 19).forEachIndexed { i, h ->
             Box(
                 Modifier.width(5.dp).height(h.dp).background(if (i < filled) color else empty, RoundedCornerShape(2.dp)),

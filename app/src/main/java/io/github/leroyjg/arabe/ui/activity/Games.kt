@@ -15,9 +15,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -26,9 +28,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,17 +41,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
@@ -65,8 +78,16 @@ import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.FitArabicText
+import io.github.leroyjg.arabe.ui.text.FitRichText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.text.arabicStyle
+import io.github.leroyjg.arabe.ui.text.displayArabic
+import io.github.leroyjg.arabe.ui.text.fit
+import io.github.leroyjg.arabe.ui.text.rememberRichText
+import io.github.leroyjg.arabe.ui.text.richTextStyle
+import io.github.leroyjg.arabe.ui.text.scaled
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
@@ -110,27 +131,42 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        AnimatedContent(
-            targetState = current,
-            transitionSpec = {
-                (slideInVertically(spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow)) { -it / 2 } + fadeIn())
-                    .togetherWith(fadeOut(tween(120)))
-            },
-            label = "carte",
-        ) { index ->
-            val card = p.cards.getOrNull(index)
-            Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) {
-                if (card != null) {
-                    val item = p.items[index]
-                    Surface(
-                        onClick = { sortSound(card, item)?.let { playback.play(it) } },
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
-                        shadowElevation = 4.dp,
-                        modifier = Modifier.fillMaxWidth(0.8f).height(108.dp),
-                    ) {
-                        Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) { SortCardText(card, item, size = 34) }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Une seule hauteur pour toutes les cartes, celle de la phrase la plus longue : rien n'est coupé, et les
+            // catégories ne bougent pas sous le doigt d'une carte à l'autre.
+            val width = maxWidth * 0.86f
+            val texts = p.cards.indices.map { sortCardText(p.cards[it], p.items[it], CARD_SIZE) }
+            val measurer = rememberTextMeasurer()
+            val inner = with(LocalDensity.current) { (width - CARD_PADDING * 2).roundToPx() }
+            // Deux lignes d'arabe au plus, quand c'est possible : une phrase plus longue s'écrit un peu plus petit.
+            val tallest = with(LocalDensity.current) { (CARD_SIZE * LocalReadingPrefs.current.arabicScale * 3.7f).roundToPx() }
+            val fits = remember(texts, inner, tallest, measurer) { texts.map { (text, style) -> measurer.fit(text, style, inner, tallest) } }
+            val height = with(LocalDensity.current) { fits.maxOf { it.height }.toDp() + CARD_PADDING * 2 }.coerceAtLeast(108.dp)
+            AnimatedContent(
+                targetState = current,
+                transitionSpec = {
+                    (slideInVertically(spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow)) { -it / 2 } + fadeIn())
+                        .togetherWith(fadeOut(tween(120)))
+                },
+                label = "carte",
+            ) { index ->
+                val card = p.cards.getOrNull(index)
+                Box(Modifier.fillMaxWidth().height(height + 12.dp), contentAlignment = Alignment.Center) {
+                    if (card != null) {
+                        val item = p.items[index]
+                        Surface(
+                            onClick = { sortSound(card, item)?.let { playback.play(it) } },
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                            shadowElevation = 4.dp,
+                            modifier = Modifier.size(width, height),
+                        ) {
+                            Box(Modifier.padding(CARD_PADDING), contentAlignment = Alignment.Center) {
+                                val (text, style) = texts[index]
+                                Text(text, style = style.scaled(fits[index].scale))
+                            }
+                        }
                     }
                 }
             }
@@ -142,6 +178,7 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
                         state = if (vm.sortWrong == k) ChoiceState.WRONG else ChoiceState.IDLE,
                         onClick = { vm.tapSort(k) },
                         modifier = Modifier.defaultMinSize(minHeight = 72.dp),
+                        padding = PaddingValues(horizontal = 6.dp, vertical = 10.dp),
                     ) { CategoryLabel(category) }
                     // Les cartes déjà rangées dans cette catégorie.
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -152,8 +189,8 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
                         ) {
                             vm.sortDone.forEachIndexed { i, chosen ->
                                 if (chosen == k) {
-                                    TokenChip(onClick = null, state = ChoiceState.CORRECT) {
-                                        SortCardText(p.cards[i], p.items[i], size = 20)
+                                    TokenChip(onClick = null, state = ChoiceState.CORRECT, padding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
+                                        SortedCardText(p.cards[i], p.items[i])
                                     }
                                 }
                             }
@@ -171,19 +208,33 @@ private fun sortSound(card: SortCard, item: Item?): Sound? = when {
     else -> null
 }
 
+/** Taille de l'arabe sur la carte à ranger, et marge autour du texte. */
+private val CARD_SIZE = 34.sp
+private val CARD_PADDING = 12.dp
+
+/** Le texte de la carte à ranger et son style, prêts à mesurer. */
 @Composable
-private fun SortCardText(card: SortCard, item: Item?, size: Int) {
-    when {
-        item != null -> ArabicText(item.ar, size = size.sp)
-        card.ar != null -> ArabicText(card.ar!!, size = size.sp)
-        else -> RichText(card.fr.orEmpty(), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+private fun sortCardText(card: SortCard, item: Item?, size: TextUnit): Pair<AnnotatedString, TextStyle> {
+    val prefs = LocalReadingPrefs.current
+    val arabic = item?.ar ?: card.ar
+    if (arabic != null) {
+        val style = arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, color = LocalContentColor.current)
+        return AnnotatedString(displayArabic(arabic, prefs.hideHarakat)) to style
     }
+    val text = rememberRichText(card.fr.orEmpty())
+    return text to richTextStyle(text, MaterialTheme.typography.titleMedium.copy(color = LocalContentColor.current), TextAlign.Center)
+}
+
+/** Une carte déjà rangée, en petit sous sa catégorie. */
+@Composable
+private fun SortedCardText(card: SortCard, item: Item?) {
+    val arabic = item?.ar ?: card.ar
+    if (arabic != null) FitArabicText(arabic, size = 20.sp) else FitRichText(card.fr.orEmpty(), style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable
 private fun CategoryLabel(t: Txt) {
-    if (t.ar != null) ArabicText(t.ar!!, size = 28.sp)
-    else RichText(t.fr.orEmpty(), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
+    if (t.ar != null) FitArabicText(t.ar!!, size = 28.sp) else FitRichText(t.fr.orEmpty(), style = MaterialTheme.typography.titleSmall)
 }
 
 // ---------------------------------------------------------------- repérer
@@ -297,7 +348,7 @@ fun BuildContent(p: PreparedBuild, vm: PlayerViewModel, playback: Playback) {
                 enabled = !checked && vm.buildPicked.isNotEmpty(),
                 modifier = Modifier.semantics { contentDescription = eraseLabel },
             ) {
-                Text("⌫", fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(BackspaceIcon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             ArabicText(written, size = 40.sp, modifier = Modifier.weight(1f).semantics { contentDescription = written })
             Spacer(Modifier.width(48.dp))
@@ -354,38 +405,65 @@ fun MemoryContent(p: PreparedMemory, vm: PlayerViewModel, playback: Playback) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            p.cards.indices.chunked(columns).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    row.forEach { i ->
-                        val card = p.cards[i]
-                        val found = card.item.id in vm.memoryFound
-                        MemoryTile(
-                            faceUp = found || i in vm.memoryOpen,
-                            found = found,
-                            onClick = {
-                                // Pas de son pour une troisième carte touchée pendant que deux sont ouvertes : elle ne se retourne pas.
-                                val accepted = vm.feedback == null && vm.memoryOpen.size < 2
-                                if (accepted && card.face == MemoryFace.ARABIC && !found && i !in vm.memoryOpen) {
-                                    playback.play(Sound.OfItem(card.item))
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val ratio = memoryRatio(p, (maxWidth - MEMORY_GAP * (columns - 1)) / columns)
+            Column(verticalArrangement = Arrangement.spacedBy(MEMORY_GAP)) {
+                p.cards.indices.chunked(columns).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(MEMORY_GAP)) {
+                        row.forEach { i ->
+                            val card = p.cards[i]
+                            val found = card.item.id in vm.memoryFound
+                            MemoryTile(
+                                faceUp = found || i in vm.memoryOpen,
+                                found = found,
+                                onClick = {
+                                    // Pas de son pour une troisième carte touchée pendant que deux sont ouvertes : elle ne se retourne pas.
+                                    val accepted = vm.feedback == null && vm.memoryOpen.size < 2
+                                    if (accepted && card.face == MemoryFace.ARABIC && !found && i !in vm.memoryOpen) {
+                                        playback.play(Sound.OfItem(card.item))
+                                    }
+                                    haptics.tick()
+                                    vm.tapMemory(i)
+                                },
+                                modifier = Modifier.weight(1f).aspectRatio(ratio),
+                            ) {
+                                when (card.face) {
+                                    MemoryFace.ARABIC -> FitArabicText(card.item.ar, size = 22.sp)
+                                    MemoryFace.FRENCH -> FitRichText(card.item.fr, style = MaterialTheme.typography.bodyMedium)
+                                    MemoryFace.ICON -> ContentIcon(card.item.icon, size = 52.dp)
                                 }
-                                haptics.tick()
-                                vm.tapMemory(i)
-                            },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            when (card.face) {
-                                MemoryFace.ARABIC -> ArabicText(card.item.ar, size = 22.sp)
-                                MemoryFace.FRENCH -> RichText(card.item.fr, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-                                MemoryFace.ICON -> ContentIcon(card.item.icon, size = 52.dp)
                             }
                         }
+                        // Dernière ligne incomplète : garde la largeur des cartes.
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
-                    // Dernière ligne incomplète : garde la largeur des cartes.
-                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
+    }
+}
+
+private val MEMORY_GAP = 8.dp
+private val MEMORY_PADDING_SIDE = 3.dp
+private val MEMORY_PADDING_TOP = 5.dp
+
+/** Largeur sur hauteur d'une carte ; la seconde pour les textes longs, qui devraient sinon s'écrire trop petit. */
+private const val MEMORY_RATIO = 0.82f
+private const val MEMORY_RATIO_TALL = 0.62f
+
+/** Sous cette échelle, une traduction est trop petite dans une carte ordinaire. */
+private const val MEMORY_SMALL = 0.9f
+
+@Composable
+private fun memoryRatio(p: PreparedMemory, width: Dp): Float {
+    val style = MaterialTheme.typography.bodyMedium
+    val measurer = rememberTextMeasurer()
+    val texts = p.cards.filter { it.face == MemoryFace.FRENCH }.map { rememberRichText(it.item.fr) }
+    val inner = with(LocalDensity.current) {
+        IntSize((width - MEMORY_PADDING_SIDE * 2).roundToPx(), (width / MEMORY_RATIO - MEMORY_PADDING_TOP * 2).roundToPx())
+    }
+    return remember(texts, style, inner, measurer) {
+        if (texts.any { measurer.fit(it, style, inner.width, inner.height).scale < MEMORY_SMALL }) MEMORY_RATIO_TALL else MEMORY_RATIO
     }
 }
 
@@ -408,7 +486,6 @@ private fun MemoryTile(
     val hidden = stringResource(R.string.memory_card_hidden)
     Box(
         modifier
-            .aspectRatio(0.82f)
             .graphicsLayer {
                 rotationY = rotation
                 cameraDistance = 12f * density
@@ -432,7 +509,7 @@ private fun MemoryTile(
                     .graphicsLayer { rotationY = 180f }
                     .background(if (found) colors.correctContainer else scheme.surface, RoundedCornerShape(14.dp))
                     .border(if (found) 2.5.dp else 1.5.dp, if (found) colors.correct else scheme.secondary, RoundedCornerShape(14.dp))
-                    .padding(6.dp),
+                    .padding(horizontal = MEMORY_PADDING_SIDE, vertical = MEMORY_PADDING_TOP),
                 contentAlignment = Alignment.Center,
             ) { content() }
         }

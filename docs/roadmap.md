@@ -30,6 +30,32 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
   « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Étape 4 faite : toutes les formes enregistrées avec les voix Google (`docs/conjugaison.md` § 10).
+- **Grande chasse aux bugs (22 décembre) :** les 29 784 écrans des cours affichés un à un, à plusieurs tailles d'écran et de texte.
+  Corrigé : le chapitre ouvert et le changement de cours arrivent en haut ; la recherche de Réviser reste sous les yeux ;
+  un autre mot juste (même traduction) est accepté à l'écrit et n'est plus proposé comme mauvais choix (`Meanings.kt`) ;
+  une image qui évoque seulement un mot n'est plus une question (`iconExact`) ; plus de mot coupé (tableaux
+  `TipTable.kt`, Ranger, Associer, Mémoire, galeries : `FitText.kt`) ; la case d'écriture n'est plus cachée par le clavier ;
+  l'arabe aligné à droite ; police Baloo 2 sans encoches ; le son s'arrête quand on quitte l'app et l'écran reste allumé
+  pendant une écoute ; les rappels sonnent dans les dix minutes.
+- **Nouveau design (22 décembre) :** demandes de l'utilisateur et règles dans `docs/design.md`. Plus de pastilles ni de titres en
+  majuscules colorées, encadrés au titre surligné, icônes dessinées à la place des emojis, coupe au lām, textes des
+  réglages et de l'accueil raccourcis, médaillon de chaque leçon = le mot arabe qu'elle enseigne (`LessonArt.kt`), lieux
+  variés dans les dialogues.
+- **Fait (22 décembre) : 116 enregistrements refaits.** La voix disait « a » au lieu de « i » au début de mots à alif de
+  liaison (« aʿtadhara » pour اِعْتَذَرَ). 112 ont été redemandés à la voix ; quatre formes conjuguées résistaient après douze prises
+  (اِعْتَمَرَا, اِعْتَمِرَا, اِعْتَمَرْتُمْ, اِعْتَذَرْتُمْ) : leur début vient d'une forme voisine, dite par la même voix à la même hauteur, raccordé
+  dans le silence du ت (`tools/voyelles_audio.py --raccord`). Vérifié avec `tools/voyelles_audio.py` (une mesure, pas une écoute).
+- **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
+  « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
+  douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
+  `اِفْعَوَّلَ` rétabli avec sa shadda (`اِفْعِوَّالٌ`). `tools/controle_textes.py --strict` empêche leur retour (CI).
+- **Corrigé (23 décembre) : des mots arabes affichés à l'envers.** Dans environ 550 textes, des lettres ou des mots arabes séparés par une
+  simple espace (`{ar|ك} {ar|ت} {ar|ب}`, `{ar|اِسْمِي} {ar|مُنِيرٌ}`) suivaient le sens du français : la racine de كَتَبَ se lisait « ب ت ك ». Ils
+  forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris), et une racine ne se coupe plus en fin de ligne.
+  Même jour, seconde relecture des textes : « verbe doublé » réservé aux racines à deux lettres identiques, `هَيْنَمَ` (son `ي` est ajouté), renvois à
+  « la phrase 8 » quand rien n'est numéroté, dernières notes de travail. Trois nouvelles règles dans `tools/controle_textes.py`.
+- **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
+  sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
@@ -66,7 +92,7 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
 - **Contrôles automatiques sur tout l'arabe** (19 497 écrans, 2 399 éléments), scripts gardés dans `tools/` :
   - `python3 tools/controle_arabe.py app/src/main/assets/content/ar` : orthographe mot par mot (deux voyelles sur une lettre, tanwin mal placé, tāʾ marbūṭa, hamza, alif, lettres sans voyelle, deux sukūn qui se rencontrent entre deux mots…). Beaucoup de fausses alertes (formes montrées exprès, morceaux de mots) : à lire à la main.
   - `python3 tools/controle_verbes.py tools/controle_arabe.py app/src/main/assets/content/ar` : pour chaque racine, la voyelle du passé, du présent et de l'impératif doit être la même partout (c'est ainsi qu'a été trouvé `كَنَسَ`).
-  - `tools/controle_translit.py` (à lancer depuis `app/src/main/assets/content/ar`) : compare la translittération de chaque élément à son arabe.
+  - `tools/controle_translit.py` : compare la translittération de chaque élément à son arabe, mot par mot, liaisons comprises (convention en tête du fichier) ; 0 écart depuis le 22 décembre, vérifié par la CI (`--strict`).
 - **Corrigé** : impératifs `اِجْلِسْ`, `اُحْصُلْ`, `اُنْعُسْ` ; `كَنَسَ` → `يَكْنُسُ` / `اُكْنُسْ` (tome 2, chapitres 14 et 15 : le tableau du professeur portait une kasra, sa propre phrase et les dictionnaires une damma) ; nom d'action `نَسَبًا` ; `سُوقٌ` féminin (le plus souvent) ; pluriel `بَوَالِيعُ` ; voyelles de liaison ; 17 translittérations ; une consigne arabe ; le terme « annexion ».
 - **Tome 4, chapitres 1 à 4** : relus par un relecteur indépendant, chaque remarque vérifiée puis corrigée (explications fausses, traductions, distracteurs qui pouvaient être justes, réponses justes refusées). Chapitre 1, texte du livre : `وَدَرَّسْتُ فِي بِلَادٍ كَثِيرَةٍ` (« j'ai enseigné ») **confirmé sur le PDF en décembre** (le livre porte la shadda à cet endroit).
 - **Code** : navigation (double appui sur « Continuer »), panneau de correction défilant, lecture automatique du jeu « ranger », champ `tts` lu par la voix du téléphone, tome choisi retenu d'un lancement à l'autre.

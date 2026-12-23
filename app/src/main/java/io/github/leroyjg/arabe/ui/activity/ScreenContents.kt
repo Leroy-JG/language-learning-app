@@ -3,37 +3,31 @@
 package io.github.leroyjg.arabe.ui.activity
 
 import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
@@ -42,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,14 +46,22 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -78,14 +81,14 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ExampleBlock
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.GalleryBlock
-import io.github.leroyjg.arabe.content.RappelBlock
-import io.github.leroyjg.arabe.content.ResumeBlock
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.MatchMode
 import io.github.leroyjg.arabe.content.McqMode
 import io.github.leroyjg.arabe.content.NoteBlock
 import io.github.leroyjg.arabe.content.NoteTone
 import io.github.leroyjg.arabe.content.ParagraphBlock
+import io.github.leroyjg.arabe.content.RappelBlock
+import io.github.leroyjg.arabe.content.ResumeBlock
 import io.github.leroyjg.arabe.content.TableBlock
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.Txt
@@ -98,14 +101,21 @@ import io.github.leroyjg.arabe.engine.PreparedOrder
 import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
 import io.github.leroyjg.arabe.engine.PreparedTyping
+import io.github.leroyjg.arabe.ui.DotItem
 import io.github.leroyjg.arabe.ui.GenderTag
+import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.highlighted
+import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.FrenchCell
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.appSwitchColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /** Ce dont les écrans ont besoin pour jouer les sons. */
 class Playback(val course: Course, val audio: AudioPlayer) {
@@ -117,7 +127,7 @@ class Playback(val course: Course, val audio: AudioPlayer) {
 
 @Composable
 internal fun Instruction(text: String) {
-    RichText(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    RichText(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
 }
 
 /** Joue automatiquement un son à l'affichage de l'écran (réglage « lecture automatique »). */
@@ -184,7 +194,7 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SpeakerButton(onClick = { playback.play(Sound.OfText(ex.ar, item.voice)) }, size = 36.dp)
                     Spacer(Modifier.width(8.dp))
-                    ArabicText(ex.ar, size = 24.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                    ArabicText(ex.ar, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
                 }
                 RichText(ex.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -201,8 +211,9 @@ private fun WordRelations(item: Item, playback: Playback, arabicLabels: Boolean)
         } else {
             InfoCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.plural_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                    ArabicText(plural, size = 24.sp)
+                    Text(stringResource(R.string.plural_label), style = MaterialTheme.typography.labelLarge)
+                    // Le pluriel prend toute la place qui reste : c'est lui qui va à la ligne, jamais le mot « Pluriel ».
+                    ArabicText(plural, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 12.dp))
                     Spacer(Modifier.width(8.dp))
                     SpeakerButton(onClick = { playback.play(Sound.OfText(plural, item.voice)) }, size = 36.dp)
                 }
@@ -244,7 +255,7 @@ private fun RelationCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SpeakerButton(onClick = { playback.play(Sound.OfText(word, item.voice)) }, size = 36.dp)
                 Spacer(Modifier.width(8.dp))
-                ArabicText(word, size = 24.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                ArabicText(word, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
             }
         }
     }
@@ -333,28 +344,25 @@ private fun ResumeView(block: ResumeBlock, playback: Playback) {
     }
 }
 
-/** Encadré : neutre, « Attention », « Pour retenir » ou « Le savais-tu ? ». */
+/**
+ * Une remarque : en passant (une puce), ou mise en avant sur une carte au titre surligné (« Attention », « Pour retenir »,
+ * « Le savais-tu ? »).
+ */
 @Composable
 private fun NoteBox(block: NoteBlock) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
-    val (label, accent, background) = when (block.tone) {
-        NoteTone.INFO -> Triple(null, colors.remark, colors.remarkContainer)
-        NoteTone.WARNING -> Triple(R.string.note_warning, colors.wrong, colors.wrongContainer)
-        NoteTone.MEMO -> Triple(R.string.note_memo, scheme.secondary, scheme.secondaryContainer)
-        NoteTone.CULTURE -> Triple(R.string.note_culture, scheme.tertiary, scheme.tertiaryContainer)
+    val text = @Composable { modifier: Modifier -> RichText(block.text, modifier, MaterialTheme.typography.bodyMedium, keepHarakat = true) }
+    val (title, marker) = when (block.tone) {
+        NoteTone.INFO -> return DotItem(content = text)
+        NoteTone.WARNING -> R.string.note_warning to colors.markerWarning
+        NoteTone.MEMO -> R.string.note_memo to colors.markerMemo
+        NoteTone.CULTURE -> R.string.note_culture to colors.markerCulture
     }
-    Row(
-        Modifier.fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .background(background, RoundedCornerShape(14.dp)),
-    ) {
-        if (label != null) {
-            Box(Modifier.width(5.dp).fillMaxHeight().background(accent, RoundedCornerShape(topStart = 14.dp, bottomStart = 14.dp)))
-        }
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            label?.let { Text(stringResource(it), style = MaterialTheme.typography.labelLarge, color = accent) }
-            RichText(block.text, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
+    Surface(shape = RoundedCornerShape(18.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(title), Modifier.highlighted(marker), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+            text(Modifier)
         }
     }
 }
@@ -369,7 +377,7 @@ private fun CompareView(block: CompareBlock, playback: Playback) {
             Column(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CompareSide(row.from, playback, scheme.surface, Modifier.weight(1f))
-                    Text("→", style = MaterialTheme.typography.titleLarge, color = scheme.primary, modifier = Modifier.padding(horizontal = 8.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = scheme.primary, modifier = Modifier.padding(horizontal = 8.dp).size(20.dp))
                     CompareSide(row.to, playback, scheme.primaryContainer, Modifier.weight(1f))
                 }
                 row.label?.let {
@@ -399,7 +407,6 @@ private fun CompareSide(text: BiText, playback: Playback, background: Color, mod
 @Composable
 private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
     val scheme = MaterialTheme.colorScheme
-    val tints = listOf(scheme.primaryContainer, scheme.secondaryContainer, scheme.tertiaryContainer)
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -411,14 +418,17 @@ private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
             RichText(block.fr, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             RtlFlow {
                 block.parts.forEachIndexed { i, part ->
-                    if (i > 0) Text("+", style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 18.dp))
-                    Column(
-                        Modifier.background(tints[i % tints.size], RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        ArabicText(part.ar, size = 28.sp, keepHarakat = true)
-                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            RichText(part.fr, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 140.dp))
+                    // Le « + » va à la ligne avec le morceau qu'il ajoute.
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (i > 0) Text("+", style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant)
+                        Column(
+                            Modifier.background(scheme.background, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            ArabicText(part.ar, size = 28.sp, keepHarakat = true)
+                            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                RichText(part.fr, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 140.dp))
+                            }
                         }
                     }
                 }
@@ -427,33 +437,45 @@ private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
     }
 }
 
-/** Galerie de mots déjà vus : image, arabe et traduction ; toucher pour écouter. */
+/**
+ * Galerie de mots déjà vus : image, arabe et traduction ; toucher pour écouter. Les images ne s'affichent que si tous les
+ * mots en ont une : une seule image au milieu des autres cases ferait un trou dans la grille.
+ */
 @Composable
 private fun GalleryView(block: GalleryBlock, playback: Playback) {
     val items = block.items.mapNotNull { playback.course.item(it) }
+    val pictures = items.all { IconImages.of(it.icon) != null }
+    val scheme = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         block.title?.let { RichText(it, style = MaterialTheme.typography.titleSmall) }
-        items.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { item ->
-                    Column(
-                        Modifier.weight(1f)
-                            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(14.dp))
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
-                            .clickable { playback.play(Sound.OfItem(item)) }
-                            .padding(8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        ContentIcon(item.icon, size = 48.dp)
-                        ArabicText(item.ar, size = 22.sp)
-                        RichText(item.fr, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 2)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val inner = with(LocalDensity.current) { ((maxWidth - GALLERY_GAP * (GALLERY_COLUMNS - 1)) / GALLERY_COLUMNS - GALLERY_PADDING * 2).roundToPx() - 1 }
+            Column(verticalArrangement = Arrangement.spacedBy(GALLERY_GAP)) {
+                items.chunked(GALLERY_COLUMNS).forEach { row ->
+                    EvenRow(spacing = GALLERY_GAP, columns = GALLERY_COLUMNS) {
+                        row.forEach { item ->
+                            Column(
+                                Modifier.background(scheme.surface, RoundedCornerShape(14.dp))
+                                    .border(1.dp, scheme.outlineVariant, RoundedCornerShape(14.dp))
+                                    .clickable { playback.play(Sound.OfItem(item)) }
+                                    .padding(GALLERY_PADDING),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                if (pictures) ContentIcon(item.icon, size = 48.dp)
+                                ArabicCell(item.ar, inner, 22.sp)
+                                FrenchCell(item.fr, inner, MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+                            }
+                        }
                     }
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
+
+private const val GALLERY_COLUMNS = 3
+private val GALLERY_GAP = 10.dp
+private val GALLERY_PADDING = 8.dp
 
 @Composable
 private fun ExampleCard(block: ExampleBlock, playback: Playback) {
@@ -467,36 +489,8 @@ private fun ExampleCard(block: ExampleBlock, playback: Playback) {
             SpeakerButton(onClick = { playback.play(Sound.OfText(block.ar)) }, size = 38.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                ArabicText(block.ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth(), keepHarakat = true)
+                ArabicText(block.ar, size = 26.sp, textAlign = TextAlign.Start, keepHarakat = true)
                 RichText(block.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, keepHarakat = true)
-            }
-        }
-    }
-}
-
-@Composable
-private fun TipTable(block: TableBlock) {
-    val line = MaterialTheme.colorScheme.outline
-    Column(Modifier.fillMaxWidth().border(1.dp, line, RoundedCornerShape(12.dp))) {
-        TableRow(block.header, header = true)
-        block.rows.forEach { TableRow(it, header = false) }
-    }
-}
-
-@Composable
-private fun TableRow(cells: List<String>, header: Boolean) {
-    Row(
-        Modifier.fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .then(if (header) Modifier.background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)) else Modifier),
-    ) {
-        cells.forEach { cell ->
-            Box(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 8.dp, vertical = 6.dp), contentAlignment = Alignment.CenterStart) {
-                RichText(
-                    cell,
-                    style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
-                    keepHarakat = true,
-                )
             }
         }
     }
@@ -582,6 +576,7 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
     // Décochée en arrivant sur chaque dialogue (choix de l'utilisateur : on écoute et on lit d'abord en arabe).
     var translation by remember(screen.id) { mutableStateOf(false) }
     DisposableEffect(screen.id) { onDispose { playback.stop() } }
+    KeepScreenOn(playing != null)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SceneBanner(screen.id)
         RichText(screen.title, style = MaterialTheme.typography.titleLarge)
@@ -831,7 +826,7 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
             TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, onPlay = { playback.play(Sound.OfText(q)) }, size = 32, keepHarakat = screen.harakat) }
             TypingAsk.GAP -> GapSentence(screen.sentence.orEmpty(), p.translation, vm.typed, active, keepHarakat = screen.harakat)
         }
-        if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active)
+        if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active, Modifier.keepVisible(active, vm.typed).padding(bottom = 6.dp))
         screen.hint?.let { WritingHint(it) }
     }
 }
@@ -952,43 +947,46 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
             haptics.tick()
         }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(p.screen.instruction, R.string.instruction_match, R.string.consigne_ar_match, p.screen.instructionAr)
         ContextView(p.screen, playback)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                p.left.forEachIndexed { i, item ->
-                    MatchTile(
-                        state = matchState(item, vm.matchDone, vm.matchLeft == i, vm.matchWrong?.first == i),
-                        onClick = {
-                            if (mode != MatchMode.SING_PLUR) playback.play(Sound.OfItem(item))
-                            vm.tapMatch(left = i, right = null)
-                        },
-                    ) {
-                        when (mode) {
-                            MatchMode.AUDIO_AR -> Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(SpeakerIcon, contentDescription = null)
-                                Spacer(Modifier.width(6.dp))
-                                Text("${i + 1}", style = MaterialTheme.typography.titleMedium)
+        // Les deux tuiles d'une ligne ont la même hauteur : les rangées restent en face l'une de l'autre.
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val inner = with(LocalDensity.current) { ((maxWidth - MATCH_GAP) / 2 - MATCH_PADDING * 2).roundToPx() - 1 }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                p.left.indices.forEach { i ->
+                    EvenRow(spacing = MATCH_GAP, columns = 2) {
+                        val left = p.left[i]
+                        MatchTile(
+                            state = matchState(left, vm.matchDone, vm.matchLeft == i, vm.matchWrong?.first == i),
+                            onClick = {
+                                if (mode != MatchMode.SING_PLUR) playback.play(Sound.OfItem(left))
+                                vm.tapMatch(left = i, right = null)
+                            },
+                        ) {
+                            if (mode == MatchMode.AUDIO_AR) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(SpeakerIcon, contentDescription = null)
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("${i + 1}", style = MaterialTheme.typography.titleMedium)
+                                }
+                            } else {
+                                ArabicCell(left.ar, inner, 24.sp)
                             }
-                            else -> ArabicText(item.ar, size = 24.sp)
                         }
-                    }
-                }
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                p.right.forEachIndexed { i, item ->
-                    MatchTile(
-                        state = matchState(item, vm.matchDone, vm.matchRight == i, vm.matchWrong?.second == i),
-                        onClick = {
-                            if (mode == MatchMode.SING_PLUR) playback.play(Sound.OfText(item.plural!!, item.voice))
-                            vm.tapMatch(left = null, right = i)
-                        },
-                    ) {
-                        when (mode) {
-                            MatchMode.AR_FR -> RichText(item.fr, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                            MatchMode.AUDIO_AR -> ArabicText(item.ar, size = 24.sp)
-                            MatchMode.SING_PLUR -> ArabicText(item.plural.orEmpty(), size = 24.sp)
+                        val right = p.right[i]
+                        MatchTile(
+                            state = matchState(right, vm.matchDone, vm.matchRight == i, vm.matchWrong?.second == i),
+                            onClick = {
+                                if (mode == MatchMode.SING_PLUR) playback.play(Sound.OfText(right.plural!!, right.voice))
+                                vm.tapMatch(left = null, right = i)
+                            },
+                        ) {
+                            when (mode) {
+                                MatchMode.AR_FR -> FrenchCell(right.fr, inner, MaterialTheme.typography.bodyLarge)
+                                MatchMode.AUDIO_AR -> ArabicCell(right.ar, inner, 24.sp)
+                                MatchMode.SING_PLUR -> ArabicCell(right.plural.orEmpty(), inner, 24.sp)
+                            }
                         }
                     }
                 }
@@ -996,6 +994,9 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
         }
     }
 }
+
+private val MATCH_GAP = 12.dp
+private val MATCH_PADDING = 8.dp
 
 private fun matchState(item: Item, done: List<String>, selected: Boolean, wrong: Boolean): ChoiceState = when {
     item.id in done -> ChoiceState.CORRECT
@@ -1021,7 +1022,7 @@ private fun MatchTile(state: ChoiceState, onClick: () -> Unit, content: @Composa
             .background(background, RoundedCornerShape(14.dp))
             .border(if (state == ChoiceState.IDLE) 1.5.dp else 2.5.dp, border, RoundedCornerShape(14.dp))
             .then(if (state != ChoiceState.CORRECT) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(8.dp),
+            .padding(MATCH_PADDING),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -1033,4 +1034,5 @@ fun AnswerMatcher.Remark.label(): Int = when (this) {
     AnswerMatcher.Remark.ALIF_MAQSURA -> R.string.remark_alif_maqsura
     AnswerMatcher.Remark.HARAKAT -> R.string.remark_harakat
     AnswerMatcher.Remark.HARAKAT_REQUIRED -> R.string.remark_harakat_required
+    AnswerMatcher.Remark.OTHER_WORD -> R.string.remark_other_word
 }
