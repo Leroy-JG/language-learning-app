@@ -50,6 +50,9 @@ jobs:
       - name: Prononciation en lettres latines
         run: python3 tools/controle_translit.py --strict
 
+      - name: Textes des cours (notes de travail, renvois aux chapitres)
+        run: python3 tools/controle_textes.py --strict
+
       - name: Clé de signature
         env:
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}

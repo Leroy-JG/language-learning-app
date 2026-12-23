@@ -41,10 +41,16 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   majuscules colorées, encadrés au titre surligné, icônes dessinées à la place des emojis, coupe au lām, textes des
   réglages et de l'accueil raccourcis, médaillon de chaque leçon = le mot arabe qu'elle enseigne (`LessonArt.kt`), lieux
   variés dans les dialogues.
-- **Fait (22 décembre) : 112 enregistrements refaits sur 116.** La voix disait « a » au lieu de « i » au début de mots à alif de
-  liaison (« aʿtadhara » pour اِعْتَذَرَ). Vérifié avec `tools/voyelles_audio.py` (une mesure, pas une écoute). Quatre formes conjuguées
-  restent mal dites après douze prises et gardent leur ancien son : اِعْتَمَرَا, اِعْتَمِرَا, اِعْتَمَرْتُمْ, اِعْتَذَرْتُمْ. Le son
-  manquant de اِلْتِقَاءُ السَّاكِنَيْنِ est enregistré.
+- **Fait (22 décembre) : 116 enregistrements refaits.** La voix disait « a » au lieu de « i » au début de mots à alif de
+  liaison (« aʿtadhara » pour اِعْتَذَرَ). 112 ont été redemandés à la voix ; quatre formes conjuguées résistaient après douze prises
+  (اِعْتَمَرَا, اِعْتَمِرَا, اِعْتَمَرْتُمْ, اِعْتَذَرْتُمْ) : leur début vient d'une forme voisine, dite par la même voix à la même hauteur, raccordé
+  dans le silence du ت (`tools/voyelles_audio.py --raccord`). Vérifié avec `tools/voyelles_audio.py` (une mesure, pas une écoute).
+- **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
+  « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
+  douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
+  `اِفْعَوَّلَ` rétabli avec sa shadda (`اِفْعِوَّالٌ`). `tools/controle_textes.py --strict` empêche leur retour (CI).
+- **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
+  sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

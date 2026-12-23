@@ -27,6 +27,9 @@ Pour tout ajout ou modification de contenu (`app/src/main/assets/content/`) :
   notion pas encore enseignée **à ce point du parcours** (ordre des sections de `chapter.json`).
   Si une autre réponse est juste, l'ajouter à `answers` plutôt que la refuser.
 - Rester fidèle aux supports du professeur (PDF des Tomes de Médine fournis par l'utilisateur).
+- Un texte affiché s'adresse à quelqu'un qui n'a **que l'app** : jamais de PDF, de diapositive, de page ni de « leçon N » du
+  professeur, ni de remarque sur ce qu'on a écarté ou trouvé ailleurs (cela se note dans `docs/sources-….md`). Contrôlé en CI
+  par `tools/controle_textes.py`, avec les renvois « chapitre N » (le numéro affiché, pas le dossier).
 - Chaque nom présenté porte son genre (`"gender": "m"` ou `"f"`) : l'app l'affiche sous la traduction.
   Pas de genre pour les adjectifs (il dépend du nom décrit), particules et phrases.
 - Compléter les supports du professeur par ce qu'un bon enseignant dirait à l'oral, **uniquement

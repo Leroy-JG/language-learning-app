@@ -4,6 +4,12 @@
     ./gradlew -p core audioManifest && python3 tools/voyelles_audio.py     liste les mots mal dits (numpy et ffmpeg)
 
 Pour les refaire : `python3 tools/generate_audio.py --voyelles`.
+Si la voix résiste (douze prises n'ont rien donné pour quatre formes de اِعْتَمَرَ et de اِعْتَذَرَ) :
+
+    python3 tools/voyelles_audio.py --raccord 964bae818b12e78e6ac8 20ac1aeb4905f1da812d     (à réparer, bien dit)
+
+prend le début d'un autre mot qui commence pareil, dit par la même voix à la même hauteur, et le raccorde dans le silence
+qui précède le ت (ou une autre consonne qui coupe le souffle).
 
 Une voyelle se reconnaît à ses deux premières résonances (formants F1 et F2, en hertz). Mesuré le 22 décembre sur les mots
 qui commencent par une hamza écrite, que la voix lit toujours bien : « i » = F1 entre 230 et 490, F2 au-dessus de 1650 ;
@@ -137,7 +143,43 @@ def fautes(entrees: list[tuple[str, str, str]], processus: int = 4) -> list[tupl
         return [(f, t, m) for f, t, m in pool.map(_un, travail, chunksize=25) if mal_dite(voyelles[f], m, voix[f])]
 
 
+def raccorder(cible: Path, donneur: Path) -> None:
+    """Remplace le début de `cible` par celui de `donneur`, au milieu du premier silence après la voyelle."""
+    import numpy as np
+    hz, pas = 24000, 120
+
+    def lire(f: Path):
+        brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ar", str(hz), "-ac", "1", "-f", "f32le", "-"],
+                              capture_output=True, check=True).stdout
+        x = np.frombuffer(brut, np.float32).copy()
+        db = 20 * np.log10(np.sqrt((x[:len(x) // pas * pas].reshape(-1, pas) ** 2).mean(1) + 1e-12) / np.abs(x).max())
+        depart = int(np.argmax(db > -28))
+        i = depart + 12
+        while not (db[i:i + 6] < -31).all():        # 30 ms de silence, au moins 60 ms après le début de la voix
+            i += 1
+            if i > len(db) - 6:
+                raise SystemExit(f"{f.name} : pas de silence où raccorder")
+        fin = i + int(np.argmax(db[i:] > -31))
+        voix = np.sqrt((x[(i - 12) * pas:i * pas] ** 2).max())
+        return x, depart * pas, (i + fin) * pas // 2, voix
+
+    (x, dx, cx, vx), (y, dy, cy, vy) = lire(cible), lire(donneur)
+    tete, queue, n = y[max(0, dy - dx):cy + 48] * (vx / vy), x[cx - 48:], 96      # la voix part au même moment qu'avant
+    pente = np.linspace(0, 1, n, dtype=np.float32)
+    son = np.concatenate([tete[:-n], tete[-n:] * (1 - pente) + queue[:n] * pente, queue[n:]])
+    sortie = cible.with_suffix(".raccord.webm")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(hz), "-ac", "1", "-i", "-", "-codec:a", "libopus",
+                    "-b:a", "32k", "-application", "audio", str(sortie)], input=son.astype(np.float32).tobytes(), check=True)
+    sortie.replace(cible)
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["--raccord"]:
+        dossier = Path(__file__).resolve().parent.parent / "app/src/main/assets/audio"
+        cible, donneur = (dossier / f"{x}.webm" for x in sys.argv[2:4])
+        raccorder(cible, donneur)
+        print(cible.name, "→", debut(cible))
+        return 0
     import generate_audio as g
     manifeste = json.loads(g.MANIFESTE.read_text(encoding="utf-8"))
     presents = [(str(f), e["text"], e["voice"]) for e in manifeste if (f := g.fichier(e)) is not None]

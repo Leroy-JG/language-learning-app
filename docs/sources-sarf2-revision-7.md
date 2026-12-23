@@ -22,8 +22,8 @@ Le PDF **n'a pas d'exercice** : tous les exercices sont de nous.
   - Diapositive 17 : le premier verbe de la flèche est écrit `قَتَلَ` (« tuer ») ; c'est une faute de frappe pour `قَاتَلَ`. Corrigé dans l'app, avec une note d'avertissement.
   - `اِنْفَتَحَتْ النَّافِذَةُ` est écrit avec un `تْ` suivi de l'article : devant `أَلْ`, le sukūn devient une kasra, `اِنْفَتَحَتِ`. Corrigé, avec une note.
   - `اِعْتَظَمَ` et `اِخْتَدَمَ` : exemples du professeur, cités dans le tableau avec leur glose, mais sans carte ni exercice (usage rare).
-  - `تَحَنَّثَ` : le professeur ajoute une seconde explication de son origine (`وَقِيلَ أَصْلُهُ تَحَنَّفَ`) ; non reprise, une note le dit.
-  - `اِعْمَشَّ` : cité sans traduction ; pas de carte, une note seulement.
+  - `تَحَنَّثَ` : le professeur ajoute une seconde explication de son origine (`وَقِيلَ أَصْلُهُ تَحَنَّفَ`) ; non reprise.
+  - `اِعْمَشَّ` : cité sans traduction par le professeur ; pas de carte. L'app donne depuis le 22 décembre le sens de la racine (`عَمِشَ`, `أَعْمَشُ` : la vue faible, les yeux qui coulent).
   - `اِكْتَتَبَ` : le sens « s'appliquer à écrire » est celui du professeur et de la carte du tome 4 ; seule cette glose est utilisée, sans autre sens.
   - Les noms d'action sont écrits à l'accusatif sur les diapositives ; l'app les cite au nominatif, comme sur une carte, et accepte les deux dans les exercices.
 - **Verset** : 3:106 (`grammar-8`), extrait recopié de le-coran.com (« Au jour où certains visages s'éclaireront, et que d'autres s'assombriront. »), suivi de deux exercices ; une note dit que les verbes veulent dire mot à mot « devenir blanc » et « devenir noir ».
