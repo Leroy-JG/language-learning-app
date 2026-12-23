@@ -74,8 +74,9 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
 - La progression de l'utilisateur ne doit jamais être perdue : pas de migration destructive
   (`fallbackToDestructiveMigration` interdit), même clé de signature pour chaque version.
 - Ne jamais committer la clé de signature en clair (seule `signing/release.keystore.enc` est versionnée).
-- Le dépôt est **public** : ne pas y mettre les PDF du professeur (droits d'auteur) ni de données
-  personnelles.
+- Ne pas mettre dans le dépôt les PDF du professeur (droits d'auteur) ni de données personnelles : il a été public et peut le
+  redevenir. Il est **privé** (constaté le 23 décembre) : le lien de l'APK ne s'ouvre que si l'on est connecté à un compte GitHub qui y a
+  accès ; un testeur sans accès voit « introuvable » (erreur 404), il faut lui envoyer le fichier.
 
 ## Environnement et commandes
 
