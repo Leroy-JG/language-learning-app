@@ -41,6 +41,7 @@ def ar(text, cls="ar"):
 def fr(text):
     """Texte français : balises {ar|…} et **gras**."""
     out, pos = [], 0
+    text = re.sub(r"\}([ \u00a0]+)\{ar\|", r"\1", text)   # deux passages arabes qui se suivent n'en font qu'un, comme dans l'app
     for m in re.finditer(r"\{ar\|([^{}]*)\}", text):
         out.append(html.escape(text[pos:m.start()]))
         out.append(ar(m.group(1)))

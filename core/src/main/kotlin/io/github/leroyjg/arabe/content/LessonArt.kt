@@ -64,7 +64,8 @@ sealed interface LessonArt {
         private fun itemsOf(activity: Activity, course: Course): List<Item> =
             activity.screens.filterIsInstance<PresentScreen>().mapNotNull { course.item(it.item) }
 
-        private fun arabicOf(text: String): List<String> = Markup.parse(text).segments.filter { it.arabic }.map { it.text }
+        private fun arabicOf(text: String): List<String> =
+            Markup.parse(text, joinArabic = false).segments.filter { it.arabic }.map { it.text }
 
         private fun arabicOf(block: Block): List<String> = when (block) {
             is ParagraphBlock -> arabicOf(block.text)

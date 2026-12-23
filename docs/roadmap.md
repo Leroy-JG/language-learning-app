@@ -49,6 +49,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
   `اِفْعَوَّلَ` rétabli avec sa shadda (`اِفْعِوَّالٌ`). `tools/controle_textes.py --strict` empêche leur retour (CI).
+- **Corrigé (23 décembre) : des mots arabes affichés à l'envers.** Dans environ 550 textes, des lettres ou des mots arabes séparés par une
+  simple espace (`{ar|ك} {ar|ت} {ar|ب}`, `{ar|اِسْمِي} {ar|مُنِيرٌ}`) suivaient le sens du français : la racine de كَتَبَ se lisait « ب ت ك ». Ils
+  forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris).
 - **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
   sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
