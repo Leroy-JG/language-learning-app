@@ -374,7 +374,16 @@ mélangés à chaque fois.
 ```
 - Les étiquettes sont **découpées à la main** : une particule collée reste collée (`أَهٰذَا`), une
   ponctuation intérieure reste sur son mot (`لَا،`).
-- `answers` : une ou plusieurs suites valides, qui utilisent toutes exactement les mêmes étiquettes.
+- `answers` : une ou plusieurs suites valides, qui utilisent toutes exactement les mêmes étiquettes. La première est
+  l'ordre habituel (montré dans la correction et lu à voix haute).
+- **Ordres à accepter** (règle du 23 décembre, la même partout) : toute suite juste et de même sens. Le verbe avant ou après
+  un sujet au singulier (`ذَهَبَ زَيْدٌ`, `زَيْدٌ ذَهَبَ`) ; le complément, le lieu ou l'état avant le sujet
+  (`كَتَبَ الدَّرْسَ زَيْدٌ`) ; le complément de temps déplacé ou en tête ; l'appel au début, au milieu ou à la fin ; le lieu
+  prédicat avant ou après son sujet (`عَلَى الْجَبَلِ زَيْدٌ`), aussi après `إِنَّ`.
+- **Ordres à refuser** : le complément avant le verbe (`زَيْدًا ضَرَبْتُ` : il insiste) ; un sujet au duel ou au pluriel devant un
+  verbe au singulier ; le complément de temps avant `مَا` de négation ; ce que l'explication ou la consigne écarte ; un autre
+  ordre que celui du texte pour un verset, un ḥadīth, une définition ou une phrase du livre ; un ordre qui rend fausse une
+  voyelle de liaison écrite sur l'étiquette (`ذَهَبَتِ` doit rester devant un mot en `ال`).
 - `punctuation` (facultatif) est ajoutée automatiquement à la fin, ce n'est pas une étiquette.
 - Les étiquettes s'affichent et se placent de droite à gauche.
 
@@ -386,6 +395,8 @@ mélangés à chaque fois.
 ```
 - La réponse attendue est soit le texte arabe de `item`, soit la liste `answers` (avec `fr`, la
   traduction montrée après la correction).
+- Une phrase à écrire accepte les mêmes ordres de mots qu'un `order` (§ 9.6) : les lister dans `answers`, chacun avec ses
+  voyelles exactes (`ذَهَبَتِ الْبِنْتُ` mais `الْبِنْتُ ذَهَبَتْ`), car la correction montre la réponse reconnue. Pas pour une dictée.
 - `ask` : ce qu'on te montre pour te faire écrire :
   - `fr` : la traduction française ;
   - `audio` : une dictée (on entend la première réponse) ;

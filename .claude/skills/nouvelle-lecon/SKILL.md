@@ -93,8 +93,8 @@ Les relecteurs les ont tous trouvés ; autant les éviter dès l'écriture.
 - **Traductions** : « salle de bains », « salle de classe », « d'Inde », « de la part de » ; une
   phrase française ambiguë (« à La Mecque ») doit être reformulée ; les pays n'ont pas de `gender`
   (point à trancher avec l'utilisateur, voir `docs/sources.md`).
-- **Réponses acceptées** : ajouter à `answers` toute autre réponse juste (dialogues) ; ne pas
-  accepter un ordre des mots non standard.
+- **Réponses acceptées** : ajouter à `answers` toute autre réponse juste (dialogues) ; les ordres
+  des mots à accepter et à refuser sont dans `docs/content-format.md` § 9.6.
 - **Fautes du PDF** : les corriger dans l'app et le noter dans `docs/sources.md`.
 - **Longueur** : un bilan de 16 écrans suffit ; ne pas répéter les mêmes mots entre deux écrans du
   bilan. Ids de bilan non contigus : normal, ne pas renuméroter.

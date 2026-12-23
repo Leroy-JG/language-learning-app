@@ -62,6 +62,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   (`عَيْنٌ`, `وَزْنٌ`) ; la hamza de liaison porte sa voyelle au début d'une phrase, d'un choix ou d'une carte, jamais au milieu.
   Les autres mauvaises réponses (trous, choix simples) sont contrôlées par programme, et lues pour les familles à risque
   (accord du verbe, exception, condition, `إِنَّ` / `أَنَّ`, particules proches, formes d'un même mot).
+  Ordre des mots : 877 exercices (« remets dans l'ordre » et phrases à écrire) refusaient un ordre juste et de même sens ;
+  1 329 réponses ajoutées, relues une à une, avec une seule règle partout (`docs/content-format.md` § 9.6).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
