@@ -50,8 +50,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   Contrôlés par programme : les voyelles de tout l'arabe, les cas après les particules, les versets, l'analyse des mots des
   dialogues, les genres et les pluriels. Une centaine de textes corrigés : impératifs à damma (اُدْعُوَنَّ, اُكْتُبَنَّ), voyelle de trop
   sur l'alif de liaison au milieu d'une phrase, mauvaise place d'une voyelle dans une explication (« la lettre avant la
-  dernière »), citations arabes coupées, « alif » toujours au masculin. Non relus un à un à la main : les mauvaises réponses
-  des exercices et les traductions des dialogues (contrôles automatiques seulement).
+  dernière »), citations arabes coupées, « alif » toujours au masculin. Le même jour, seconde partie : toutes les phrases des
+  exercices et des dialogues lues une à une avec leur traduction, dans les sept cours ; environ 200 écrans corrigés (français mot
+  à mot, traduction incomplète, « aller » sans lieu, lettres d'un seul mot séparées, majuscules quand on parle d'Allah), plus
+  28 502 enregistrements contrôlés. Contrôlés par programme seulement : les mauvaises réponses des exercices.
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
