@@ -13,11 +13,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +33,9 @@ import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
  * « Signaler un problème » : l'adresse du développeur et un bouton qui ouvre l'app de
@@ -53,16 +54,16 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
     var copied by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(AppIcons.Flag, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+        icon = { Icon(AppIcons.Flag, contentDescription = null, tint = AppTheme.colors.accent) },
         title = { Text(stringResource(R.string.report_title)) },
         text = {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.report_intro), style = MaterialTheme.typography.bodyMedium)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SelectionContainer(Modifier.weight(1f)) {
-                        Text(email, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.primary)
+                        Text(email, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = AppTheme.colors.accent)
                     }
-                    TextButton(onClick = {
+                    QuietButton(onClick = {
                         clipboard.setText(AnnotatedString(email))
                         copied = true
                     }) { Text(stringResource(if (copied) R.string.report_copied else R.string.report_copy)) }
@@ -79,7 +80,7 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            Button(onClick = {
+            LouraButton(stringResource(R.string.report_write), small = true, onClick = {
                 val opened = openEmail(context, email, subject, body)
                 noMailApp = !opened
                 if (opened) {
@@ -87,11 +88,9 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
                     badges.mark { it.copy(reported = true) }
                     onDismiss()
                 }
-            }) {
-                Text(stringResource(R.string.report_write))
-            }
+            })
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
+        dismissButton = { QuietButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )
 }
 

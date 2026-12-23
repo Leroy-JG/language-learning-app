@@ -46,17 +46,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -140,9 +136,12 @@ import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.Figure
 import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFlag
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.review.DailyReview
@@ -159,6 +158,9 @@ object ReviewKind {
     const val VOCABULARY = "vocabulaire"
     const val GRAMMAR = "grammaire"
     const val CONJUGATION = "conjugaison"
+
+    /** « Tout réviser » : les trois à la fois, mélangés. */
+    const val ALL = "tout"
 
     /** Filtre (vocabulaire) ou point (grammaire) : ce qui reste à revoir aujourd'hui une fois le bloc du jour fini. */
     const val EXTRA = "suite"
@@ -255,7 +257,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     onAnswered = { screen, missed, remark, _ ->
                         val key = cardOf[screen.id]
                         if (key != null && grammar) {
-                            holder.answerGrammar(key, missed)?.let { grade -> review.afterReview(listOf(GradedKey(key, CardKind.GRAMMAR, grade))) }
+                            holder.grader.answer(key, missed)?.let { grade -> review.afterReview(listOf(GradedKey(key, CardKind.GRAMMAR, grade))) }
                         } else if (key != null) {
                             review.afterReview(listOf(GradedKey(key, CardKind.ITEM, ReviewRules.itemGrade(missed = missed, remark = remark))))
                         }
@@ -284,14 +286,12 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val levels = remember(exercises) {
                 exercises.associate { ex ->
-                    ex.screen.id to if (grammar) {
-                        course.activity(ex.cardKey)?.let { course.chapter(it.chapterId)?.file?.immersion } ?: Immersion.MIN
-                    } else {
-                        Immersion.levelOfItem(course, ex.cardKey)
-                    }
+                    ex.screen.id to if (grammar) immersionOfTopic(course, ex.cardKey) else Immersion.levelOfItem(course, ex.cardKey)
                 }
             }
             val immersionOf: (Screen) -> Int = { screen -> levels[screen.id] ?: Immersion.MIN }
+            // Une leçon qui garde ses voyelles les garde aussi en révision.
+            val vowelled = remember(exercises) { exercises.filter { course.activity(it.cardKey)?.file?.keepHarakat == true }.map { it.screen.id }.toSet() }
             CompositionLocalProvider(
                 LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN, settings.instructionSetting),
                 LocalRulesInArabic provides Immersion.rulesInArabic(Immersion.MIN, settings.instructionSetting),
@@ -304,8 +304,9 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     onClose,
                     immersionOf,
                     settings.instructionSetting,
+                    keepHarakat = { it.id in vowelled },
                     quitMessage = R.string.quit_message_review,
-                    grammarOutcomes = holder.outcomes,
+                    grammarOutcomes = holder.grader.outcomes,
                     onOpenLesson = onOpenLesson,
                 )
             }
@@ -341,8 +342,17 @@ data class GrammarOutcome(val topic: Activity, val ok: Boolean, val openLesson: 
 /** Une séance de révision composée : ce qu'elle joue, ses écrans, et ses points de grammaire. */
 class ReviewPlan(val kind: SessionKind, val exercises: List<ReviewExercise>, val grammar: List<GrammarPlan> = emptyList())
 
-/** Garde la séance composée à l'ouverture, et note les points de grammaire au fil des réponses. */
+/** Le palier d'immersion de la leçon d'un point de grammaire. */
+internal fun immersionOfTopic(course: Course, topicId: String): Int =
+    course.activity(topicId)?.let { course.chapter(it.chapterId)?.file?.immersion } ?: Immersion.MIN
+
+/** Garde la séance composée à l'ouverture. */
 class ReviewPlanHolder(val plan: ReviewPlan?) : ViewModel() {
+    val grader = GrammarGrader(plan?.grammar.orEmpty())
+}
+
+/** Note les points de grammaire d'une séance au fil des réponses. */
+class GrammarGrader(private val plans: List<GrammarPlan>) {
     private val answered = mutableMapOf<String, Int>()
     private val correct = mutableMapOf<String, Int>()
 
@@ -350,8 +360,8 @@ class ReviewPlanHolder(val plan: ReviewPlan?) : ViewModel() {
     val outcomes = mutableStateListOf<GrammarOutcome>()
 
     /** Compte une réponse sur le point [topicId] ; rend sa note quand tous ses exercices sont faits. */
-    fun answerGrammar(topicId: String, missed: Boolean): Grade? {
-        val p = plan?.grammar?.firstOrNull { it.topic.id == topicId } ?: return null
+    fun answer(topicId: String, missed: Boolean): Grade? {
+        val p = plans.firstOrNull { it.topic.id == topicId } ?: return null
         val n = (answered[topicId] ?: 0) + 1
         answered[topicId] = n
         if (!missed) correct[topicId] = (correct[topicId] ?: 0) + 1
@@ -361,6 +371,25 @@ class ReviewPlanHolder(val plan: ReviewPlan?) : ViewModel() {
         outcomes += GrammarOutcome(p.topic, ok = grade != Grade.AGAIN, openLesson = grade == Grade.AGAIN && p.previous == Grade.AGAIN)
         return grade
     }
+}
+
+/** Les points de grammaire du jour pas encore faits ([extra] : les autres points dus) ; null s'il n'y en a pas. */
+internal fun grammarOfTheDay(course: Course, review: ReviewRepository, daily: DailyReviewStore, all: List<ReviewCard>, extra: Boolean): ReviewPlan? {
+    val scheduler = review.scheduler
+    val planner = ReviewPlanner(course, scheduler)
+    val today = review.today()
+    val block = DailyReview.grammarBlock(daily, planner, all, today).toSet()
+    val cards = planner.grammarCards(all)
+        .filter { scheduler.isDue(it, today) && (it.key in block) != extra }
+        .sortedBy { scheduler.retrievability(it, today) }
+    val topics = cards.mapNotNull { card -> course.activity(card.key)?.let { it to (scheduler.mastery(card, today) == Mastery.WEAK) } }
+    if (topics.isEmpty()) return null
+    val previous = cards.associate { it.key to it.lastGrade }
+    val exercises = planner.grammarDailySession(topics)
+    val plans = topics.map { (topic, full) ->
+        GrammarPlan(topic, full, previous[topic.id], exercises.count { it.cardKey == topic.id && it.screen is Exercise })
+    }
+    return ReviewPlan(SessionKind.GrammarReview(topics.map { it.first }), exercises, plans)
 }
 
 private fun planReview(
@@ -378,28 +407,13 @@ private fun planReview(
     val planner = ReviewPlanner(course, scheduler)
     val today = review.today()
     if (kind == ReviewKind.GRAMMAR) {
-        val byKey = planner.grammarCards(all).associateBy { it.key }
-        val weak = { card: ReviewCard? -> card == null || scheduler.mastery(card, today) == Mastery.WEAK }
-        if (topicId != null && topicId != ReviewKind.EXTRA) {
-            // Un point choisi : la révision complète, avec le rappel de la règle s'il est fragile.
-            val topic = course.activity(topicId) ?: return null
-            val card = byKey[topic.id]
-            val exercises = planner.grammarSession(topic, withReminder = weak(card))
-            val plan = GrammarPlan(topic, full = true, previous = card?.lastGrade, expected = exercises.count { it.screen is Exercise })
-            return ReviewPlan(SessionKind.GrammarReview(listOf(topic)), exercises, listOf(plan))
-        }
-        val block = DailyReview.grammarBlock(daily, planner, all, today).toSet()
-        val extra = topicId == ReviewKind.EXTRA
-        val topics = byKey.values
-            .filter { scheduler.isDue(it, today) && (it.key in block) != extra }
-            .sortedBy { scheduler.retrievability(it, today) }
-            .mapNotNull { card -> course.activity(card.key)?.let { it to weak(card) } }
-        if (topics.isEmpty()) return null
-        val exercises = planner.grammarDailySession(topics)
-        val plans = topics.map { (topic, full) ->
-            GrammarPlan(topic, full, byKey[topic.id]?.lastGrade, exercises.count { it.cardKey == topic.id && it.screen is Exercise })
-        }
-        return ReviewPlan(SessionKind.GrammarReview(topics.map { it.first }), exercises, plans)
+        if (topicId == null || topicId == ReviewKind.EXTRA) return grammarOfTheDay(course, review, daily, all, extra = topicId != null)
+        // Un point choisi : la révision complète, avec le rappel de la règle s'il est fragile.
+        val topic = course.activity(topicId) ?: return null
+        val card = planner.grammarCards(all).firstOrNull { it.key == topic.id }
+        val exercises = planner.grammarSession(topic, withReminder = card == null || scheduler.mastery(card, today) == Mastery.WEAK)
+        val plan = GrammarPlan(topic, full = true, previous = card?.lastGrade, expected = exercises.count { it.screen is Exercise })
+        return ReviewPlan(SessionKind.GrammarReview(listOf(topic)), exercises, listOf(plan))
     }
     val itemCards = planner.itemCards(all)
     val wanted = VocabularyFilter.mastery(filter)
@@ -430,7 +444,7 @@ internal fun NothingToReview(onClose: () -> Unit) {
     ) {
         CourseBadge("medine-t1", size = 88.dp)
         Text(stringResource(R.string.review_nothing), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onClose, shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.back)) }
+        LouraButton(stringResource(R.string.back), onClick = onClose, small = true)
     }
 }
 
@@ -446,6 +460,8 @@ internal fun Player(
     onClose: () -> Unit,
     immersionOf: ((Screen) -> Int)? = null,
     instructionSetting: InstructionSetting = InstructionSetting.AUTO,
+    /** Les écrans qui montrent toujours les voyelles, même si l'élève a choisi de les masquer. */
+    keepHarakat: (Screen) -> Boolean = { false },
     /** Message de la fenêtre « Quitter ? ». */
     quitMessage: Int = R.string.quit_message,
     /** Révision de grammaire : les points notés, montrés à la fin. */
@@ -468,7 +484,7 @@ internal fun Player(
         return
     }
     // Temps d'étude : compté en silence tant que la séance est à l'écran (pas l'écran de fin).
-    val studyTouches = rememberStudyTimer(vm.kind)
+    val studyTouches = rememberStudyTimer(vm.kind, vm.screen)
 
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     // Écran signalé (« » si aucun écran n'est en cours) ; null : la fenêtre « Signaler un problème » est fermée.
@@ -480,24 +496,29 @@ internal fun Player(
             title = { Text(stringResource(R.string.quit_title)) },
             text = { Text(stringResource(quitMessage)) },
             confirmButton = {
-                TextButton(onClick = {
+                QuietButton(onClick = {
                     confirmQuit = false
+                    vm.leave()
                     onClose()
                 }) { Text(stringResource(R.string.quit_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text(stringResource(R.string.quit_cancel)) } },
+            dismissButton = { QuietButton(onClick = { confirmQuit = false }) { Text(stringResource(R.string.quit_cancel)) } },
         )
     }
 
     val level = vm.screen?.let { screen -> immersionOf?.invoke(screen) }
-    ImmersionLocals(level, instructionSetting) {
-        PlayerLayout(
-            vm,
-            playback,
-            modifier = studyTouches,
-            onClose = { confirmQuit = true },
-            onReport = { reportScreen = vm.screen?.id ?: "" },
-        )
+    val prefs = LocalReadingPrefs.current
+    val shown = if (prefs.hideHarakat && vm.screen?.let(keepHarakat) == true) prefs.copy(hideHarakat = false) else prefs
+    CompositionLocalProvider(LocalReadingPrefs provides shown) {
+        ImmersionLocals(level, instructionSetting) {
+            PlayerLayout(
+                vm,
+                playback,
+                modifier = studyTouches,
+                onClose = { confirmQuit = true },
+                onReport = { reportScreen = vm.screen?.id ?: "" },
+            )
+        }
     }
     NoVoiceWarning(audio.speechStatus)
     reportScreen?.let { id ->
@@ -683,7 +704,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 // Écrire : le bouton, puis le clavier arabe intégré (qui gère le bas de l'écran).
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
+                        LouraButton(stringResource(R.string.check), onClick = { vm.check() }, modifier = Modifier.fillMaxWidth(), enabled = vm.canCheck)
                     }
                     ArabicKeyboard(
                         text = { vm.typed },
@@ -699,10 +720,11 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                         val next = vm.nextEmptyCell
-                        BigButton(
+                        LouraButton(
                             text = stringResource(if (next != null) R.string.table_next_cell else R.string.check),
-                            enabled = next != null || vm.canCheck,
                             onClick = { if (next != null) vm.tableFocus = next else vm.check() },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = next != null || vm.canCheck,
                         )
                     }
                     ArabicKeyboard(
@@ -715,10 +737,11 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 }
             } else if (!selfChecking) {
                 Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-                    BigButton(
+                    LouraButton(
                         text = stringResource(if (exercise) R.string.check else R.string.continue_),
-                        enabled = !exercise || vm.canCheck,
                         onClick = { if (exercise) vm.check() else vm.next() },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !exercise || vm.canCheck,
                     )
                 }
             }
@@ -733,17 +756,6 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
 }
 
 @Composable
-private fun BigButton(text: String, enabled: Boolean, onClick: () -> Unit, color: Color? = null) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth().height(54.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = if (color != null) ButtonDefaults.buttonColors(containerColor = color, contentColor = MaterialTheme.colorScheme.surface) else ButtonDefaults.buttonColors(),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
-}
-
-@Composable
 private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onContinue: () -> Unit) {
     val colors = AppTheme.colors
     val (accent, background) = when (feedback.verdict) {
@@ -751,6 +763,8 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
         Verdict.CORRECT_WITH_REMARK -> colors.remark to colors.remarkContainer
         Verdict.WRONG -> colors.wrong to colors.wrongContainer
     }
+    // Le titre et les petits mots du panneau ; le rond et le bouton gardent la couleur.
+    val ink = colors.text(accent)
     val praise = stringArrayResource(R.array.praise)
     // L'élève a écrit un autre mot, juste aussi : on le lui dit, puis on montre celui qu'on travaille.
     val otherWord = AnswerMatcher.Remark.OTHER_WORD in feedback.remarks
@@ -783,21 +797,21 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                     Icon(
                         if (feedback.verdict == Verdict.WRONG) Icons.Filled.Close else Icons.Filled.Check,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = Color.White,
                         modifier = Modifier.size(22.dp),
                     )
                 }
                 Spacer(Modifier.width(10.dp))
-                Text(title, style = MaterialTheme.typography.titleLarge, color = accent, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.titleLarge, color = ink, modifier = Modifier.weight(1f))
             }
             if (feedback.combo == 3 || (feedback.combo >= 5 && feedback.combo % 5 == 0)) {
                 Text(
                     stringResource(R.string.feedback_combo, feedback.combo),
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = colors.text(MaterialTheme.colorScheme.secondary),
                 )
             }
-            feedback.remarks.forEach { Text(stringResource(it.label()), color = accent, style = MaterialTheme.typography.bodyMedium) }
+            feedback.remarks.forEach { Text(stringResource(it.label()), color = ink, style = MaterialTheme.typography.bodyMedium) }
             feedback.trueFalseAnswer?.let {
                 Text(stringResource(if (it) R.string.feedback_it_was_true else R.string.feedback_it_was_false), style = MaterialTheme.typography.bodyMedium)
             }
@@ -806,7 +820,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                     Text(
                         stringResource(if (otherWord) R.string.feedback_word_asked else R.string.feedback_answer),
                         style = MaterialTheme.typography.labelLarge,
-                        color = accent,
+                        color = ink,
                     )
                 }
                 feedback.answerAr?.let { ar ->
@@ -825,12 +839,18 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                 if (!LocalExplanationOnDemand.current || whyOpen) {
                     RichText(explain, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
                 } else {
-                    TextButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = accent) }
+                    QuietButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = ink) }
                 }
             }
         }
         Spacer(Modifier.height(4.dp))
-        BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue, color = accent)
+        LouraButton(
+            stringResource(R.string.continue_),
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth(),
+            color = accent,
+            onColor = Color.White,
+        )
     }
 }
 
@@ -858,6 +878,7 @@ private fun EndScreen(
     val trophyScale = remember { Animatable(0f) }
     LaunchedEffect(Unit) { trophyScale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessLow)) }
     val title = when {
+        result.kind is SessionKind.FullReview -> R.string.end_full_review_title
         result.kind !is SessionKind.Lesson -> R.string.end_review_title
         result.isExam -> if (result.passed) R.string.end_exam_passed else R.string.end_exam_failed
         result.isGraded -> if (result.passed) R.string.end_test_passed else R.string.end_test_failed
@@ -891,7 +912,7 @@ private fun EndScreen(
             Text(
                 stringResource(title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (failedQuiz) colors.wrong else colors.correct,
+                color = colors.text(if (failedQuiz) colors.wrong else colors.correct),
                 textAlign = TextAlign.Center,
             )
             Text(stringResource(encouragement), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -905,7 +926,7 @@ private fun EndScreen(
                 }
             }
             if (praiseAr != null) {
-                ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.correct, keepHarakat = true)
+                ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.text(colors.correct), keepHarakat = true)
             }
             if (result.exerciseCount > 0) {
                 val score = if (result.isGraded) stringResource(R.string.end_mark_value, TestScoring.format(result.mark)) else "${(result.score * 100).toInt()}\u00A0%"
@@ -922,11 +943,19 @@ private fun EndScreen(
             if (result.isExam && result.passed) {
                 Text(stringResource(if (bonus) R.string.end_exam_done_bonus else R.string.end_exam_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             }
+            // « Tout réviser » : une longue séance ne montre à la fin que ce qui a été raté.
+            val full = result.kind is SessionKind.FullReview
+            val points = if (full) grammarOutcomes.filter { !it.ok } else grammarOutcomes
+            if (full && (result.items.isNotEmpty() || points.isNotEmpty() || corrections.isNotEmpty())) {
+                Text(stringResource(R.string.end_conjugation_missed), style = MaterialTheme.typography.titleMedium)
+            }
             if (result.items.isNotEmpty()) {
-                Text(
-                    stringResource(if (result.kind is SessionKind.VocabularyReview) R.string.end_words_reviewed else R.string.end_words),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                if (!full) {
+                    Text(
+                        stringResource(if (result.kind is SessionKind.VocabularyReview) R.string.end_words_reviewed else R.string.end_words),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     result.items.forEach { item ->
                         Surface(shape = RoundedCornerShape(12.dp), color = scheme.surfaceVariant) {
@@ -938,27 +967,25 @@ private fun EndScreen(
                     }
                 }
             }
-            if (grammarOutcomes.isNotEmpty()) {
-                GrammarSummary(grammarOutcomes, onOpenLesson)
-            }
-            if (corrections.isNotEmpty()) CorrectionsSummary(corrections)
+            if (points.isNotEmpty()) GrammarSummary(points, onOpenLesson, titled = !full)
+            if (corrections.isNotEmpty()) CorrectionsSummary(corrections, titled = !full)
             Spacer(Modifier.height(8.dp))
             if (failedQuiz) {
-                BigButton(
+                LouraButton(
                     stringResource(if (result.isGraded) R.string.end_retry_test else R.string.end_retry_quiz),
-                    enabled = true,
                     onClick = onRetry,
+                    modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
+                OutlineButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
                     Text(stringResource(R.string.continue_))
                 }
             } else {
-                BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue)
+                LouraButton(stringResource(R.string.continue_), onClick = onContinue, modifier = Modifier.fillMaxWidth())
             }
         }
         if (!failedQuiz) {
             Confetti(
-                colors = listOf(scheme.primary, scheme.secondary, colors.vocabulary, colors.dialogue, colors.grammar, colors.correct),
+                colors = listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary),
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -967,9 +994,9 @@ private fun EndScreen(
 
 /** Fin d'une révision de grammaire : chaque point, réussi ou non, et sa leçon à revoir s'il a été raté deux fois. */
 @Composable
-private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((String) -> Unit)?) {
+private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((String) -> Unit)?, titled: Boolean) {
     val colors = AppTheme.colors
-    Text(stringResource(R.string.end_grammar_points), style = MaterialTheme.typography.titleMedium)
+    if (titled) Text(stringResource(R.string.end_grammar_points), style = MaterialTheme.typography.titleMedium)
     Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             outcomes.forEach { outcome ->
@@ -987,7 +1014,7 @@ private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((Strin
                             Text(
                                 stringResource(R.string.end_open_lesson),
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = AppTheme.colors.accent,
                                 modifier = Modifier.padding(top = 2.dp).clickable { onOpenLesson(outcome.topic.id) },
                             )
                         }
@@ -1000,8 +1027,8 @@ private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((Strin
 
 /** Fin d'un entraînement de conjugaison : les formes ratées, avec la bonne réponse. */
 @Composable
-private fun CorrectionsSummary(corrections: List<String>) {
-    Text(stringResource(R.string.end_conjugation_missed), style = MaterialTheme.typography.titleMedium)
+private fun CorrectionsSummary(corrections: List<String>, titled: Boolean) {
+    if (titled) Text(stringResource(R.string.end_conjugation_missed), style = MaterialTheme.typography.titleMedium)
     Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             corrections.forEach { RichText(it, style = MaterialTheme.typography.bodyLarge, keepHarakat = true) }
@@ -1025,7 +1052,7 @@ private fun NoVoiceWarning(status: PhoneSpeech.Status) {
         AlertDialog(
             onDismissRequest = close,
             text = { Text(stringResource(R.string.no_arabic_voice)) },
-            confirmButton = { TextButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
+            confirmButton = { QuietButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
         )
     }
 }

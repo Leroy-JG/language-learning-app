@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le vert de Loura, la nuit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--fond:#053A25;--nuit:#064A2E;--vert:#0B7A4B;--or:#E5BE5C;--doux:#D3E5DA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--fond);color:#fff;font:400 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+body.fixe{overflow:hidden}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.bande{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.large{max-width:1160px;margin:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.12;font-weight:700;margin:0 0 4px}
+p{margin:0 0 12px;max-width:60ch;color:var(--doux)}
+.haut{background:var(--nuit)}
+.haut .large{display:grid;gap:26px}
+.lam{display:block;height:70px;margin-bottom:16px}
+.tel{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:clamp(14px,2.4vw,26px)}
+.tel img{border-radius:inherit;background:#0E1411}
+.tel.neuf img{box-shadow:0 0 0 3px var(--or)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+figure{margin:0}
+figcaption{padding-top:9px;text-align:center;font-weight:600;line-height:1.25}
+.ecrans{display:grid;gap:44px}
+.ecran p{margin-bottom:14px}
+.textes{background:var(--nuit)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#03130CF5;color:#fff}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+dialog img{width:auto;max-width:100%;max-height:calc(100dvh - 104px);min-height:0;flex:0 1 auto;object-fit:contain;border-radius:18px}
+.versions{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:center}
+.versions button{background:none;border:0;min-height:44px;padding:8px 2px;font-weight:600;color:#BFD8CB;border-bottom:3px solid transparent}
+.versions [aria-pressed=true]{color:#fff;border-color:var(--or)}
+.ferme{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:#0A3D28;display:grid;place-items:center}
+@media(min-width:820px){
+ .haut .large{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:52px}
+ .ecrans{grid-template-columns:1fr 1fr;gap:56px 64px}
+}
+</style>
+</head>
+<body>
+<header class="bande haut"><div class="large">
+ <div>
+  <svg class="lam" viewBox="0 0 125.4 168.2" fill="#fff" role="img" aria-label="Le logo de Loura"><path d="M89.7 41.8L92.9 83.7L93.4 101.8L92.4 112.4L89.8 119.6L85.1 125.2L76.9 129.2L64.6 131.2L47.4 131.5L33.6 129L23 122.6L15.7 112.8L11.9 100.6L11.9 90.7L16 77.6L15.8 73.6L12.2 71.8L8.8 74L4 85.5L0.1 103.9L0.5 118L4.5 133.2L12.1 146L22.3 155.8L36.3 163.5L51.4 167.4L67.1 168.1L84.4 165L97.2 159.5L107.5 151.7L115.8 141.5L121.4 129.2L125.1 109.5L125 84.5L120.8 28.2Z"/><path fill="#E5BE5C" d="M87.7 13.7L89.4 37L120.4 23.4L119 0Z"/></svg>
+  <h1>Le vert de Loura, la nuit</h1>
+  <p>Dans ces maquettes, les boutons, les anneaux, les barres et les icônes ont le même vert qu'en plein jour. Les textes posés sur le fond sombre sont blancs.</p>
+  <p>Touche une maquette pour l'agrandir et passer d'une version à l'autre.</p>
+ </div>
+ <div class="duo" data-e="accueil"></div>
+</div></header>
+<main class="bande"><div class="large ecrans" id="ecrans"></div></main>
+<section class="bande textes"><div class="large">
+ <h2>Et les petits textes&nbsp;?</h2>
+ <p>Certains mots sont verts en plein jour, comme «&nbsp;Vocabulaire&nbsp;» ou «&nbsp;Excellent&nbsp;!&nbsp;». Le vert de Loura est trop foncé pour être lu en petit sur du noir. Ils peuvent être blancs, ou garder le vert clair d'aujourd'hui.</p>
+ <div class="duo" id="petits"></div>
+</div></section>
+<dialog id="grand" aria-label="Maquette agrandie"><button class="ferme" id="ferme" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button><img id="vue" alt=""><div class="versions" id="versions"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const E=[['mot','Un mot',"Le bouton du bas est celui qui change le plus."],['juste','Une bonne réponse',"Le bouton et la coche ont le vert du jour."],['erreur','Une erreur',"Le rouge aussi redevient celui du jour, avec un texte blanc."],['reviser','Réviser',"Le trait, le cœur et le bouton reprennent leurs vraies couleurs."],['fiche',"La fiche d'une leçon","Le rond de la leçon prend l'encre pleine, avec le mot en blanc."],['reglages','Paramètres',"Les interrupteurs ont le vert du jour et un rond blanc."]];
+const V={jour:'En plein jour',a:"Aujourd'hui",b:'Vert de Loura',c:'Petits textes verts'};
+const nom=e=>e==='accueil'?'Accueil':E.find(x=>x[0]===e)[1];
+const tel=(e,v,t,tard)=>`<figure><button class="tel${v==='a'?'':' neuf'}" data-e="${e}" data-v="${v}"><img src="img/${e}-${v}.webp" width="720" height="1561" loading="${tard?'lazy':'eager'}" alt="${nom(e)}, ${t}"></button><figcaption>${t}</figcaption></figure>`;
+document.querySelector('header .duo').innerHTML=tel('accueil','a',V.a)+tel('accueil','b',V.b);
+$('ecrans').innerHTML=E.map(([e,t,p])=>`<section class="ecran"><h2>${t}</h2><p>${p}</p><div class="duo">${tel(e,'a',V.a,1)}${tel(e,'b',V.b,1)}</div></section>`).join('');
+$('petits').innerHTML=tel('reviser','b','Petits textes blancs',1)+tel('reviser','c','Petits textes en vert clair',1);
+let e0='accueil';
+const d=$('grand');
+function montre(e,v){e0=e;$('vue').src=`img/${e}-${v}.webp`;$('vue').alt=nom(e)+', '+V[v];$('versions').innerHTML=Object.entries(V).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}
+document.addEventListener('click',x=>{const b=x.target.closest('.tel');if(b){montre(b.dataset.e,b.dataset.v);d.showModal();document.body.classList.add('fixe')}});
+$('versions').addEventListener('click',x=>{const b=x.target.closest('button');if(b)montre(e0,b.dataset.k)});
+$('ferme').addEventListener('click',()=>d.close());
+d.addEventListener('click',x=>{if(x.target===d)d.close()});
+d.addEventListener('close',()=>document.body.classList.remove('fixe'));
+}
+</script>
+</body>
+</html>

@@ -19,9 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -58,7 +56,10 @@ import io.github.leroyjg.arabe.content.GlossTag
 import io.github.leroyjg.arabe.content.WordClass
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
+import io.github.leroyjg.arabe.ui.inkLabel
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -97,13 +98,14 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                     ArabicText(word, size = 26.sp)
                 } else {
                     val spoken = GlossTag.spoken(word)
-                    val accent = wordClassColor(classes[i])
+                    val ink = wordClassColor(classes[i])
                     Box {
                         ArabicText(
                             word,
                             size = 26.sp,
-                            color = if (open == i) accent else Color.Unspecified,
+                            color = if (open == i) AppTheme.colors.text(ink) else Color.Unspecified,
                             modifier = Modifier
+                                .then(if (open == i) Modifier.inkLabel(ink) else Modifier)
                                 .dottedUnderline(MaterialTheme.colorScheme.outline)
                                 .clickable {
                                     open = i
@@ -147,7 +149,7 @@ private fun wordClassColor(wordClass: WordClass?): Color = when (wordClass) {
     WordClass.NOUN -> AppTheme.colors.wordNoun
     WordClass.VERB -> AppTheme.colors.wordVerb
     WordClass.PARTICLE -> AppTheme.colors.wordParticle
-    null -> MaterialTheme.colorScheme.primary
+    null -> AppTheme.colors.accent
 }
 
 @StringRes
@@ -192,7 +194,7 @@ private class BelowWord(private val gapPx: Int) : PopupPositionProvider {
 @Composable
 private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpenTable: (() -> Unit)?, onReplay: () -> Unit) {
     val tags = remember(gloss.tags) { GlossTag.parse(gloss.tags).orEmpty() }
-    val accent = wordClassColor(wordClass)
+    val ink = wordClassColor(wordClass)
     var legend by remember(gloss) { mutableStateOf(false) }
     Card(
         modifier = Modifier.padding(horizontal = 12.dp).widthIn(min = 180.dp, max = 320.dp),
@@ -204,7 +206,7 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SpeakerButton(onClick = onReplay, size = 36.dp)
-                ArabicText(word, size = 28.sp, color = if (wordClass != null) accent else Color.Unspecified)
+                ArabicText(word, size = 28.sp, color = if (wordClass != null) AppTheme.colors.text(ink) else Color.Unspecified)
             }
             RichText(
                 stringResource(R.string.gloss_meaning, gloss.fr),
@@ -215,8 +217,9 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
                     if (wordClass != null) {
                         RichText(
                             stringResource(wordClass.label()),
+                            Modifier.inkLabel(ink),
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                            color = accent,
+                            color = AppTheme.colors.text(ink),
                         )
                     }
                     if (tags.isNotEmpty()) {
@@ -234,7 +237,7 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
                 RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (onOpenTable != null) {
-                OutlinedButton(onClick = onOpenTable, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
+                OutlineButton(onClick = onOpenTable, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
                     Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
                 }
             }
@@ -254,7 +257,7 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
                         }
                     }
                 } else {
-                    TextButton(onClick = { legend = true }, modifier = Modifier.align(Alignment.End)) {
+                    QuietButton(onClick = { legend = true }, modifier = Modifier.align(Alignment.End)) {
                         Text(stringResource(R.string.gloss_show_legend), style = MaterialTheme.typography.labelMedium)
                     }
                 }

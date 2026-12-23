@@ -3,17 +3,17 @@
 package io.github.leroyjg.arabe.ui.review
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,11 +43,9 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,7 +56,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -76,10 +74,14 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -91,6 +93,14 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.ui.CALAM_LEAN
+import io.github.leroyjg.arabe.ui.CalamDot
+import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.LouraFloatingButton
+import io.github.leroyjg.arabe.ui.OutlineButton
+import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.calamStroke
+import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
@@ -111,13 +121,14 @@ import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.SearchField
-import io.github.leroyjg.arabe.ui.MasteryBars
+import io.github.leroyjg.arabe.ui.MasteryGauge
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.conjugation.learnedItems
+import io.github.leroyjg.arabe.ui.conjugation.rememberConjugationProgress
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
@@ -148,6 +159,8 @@ object VocabularyFilter {
 /** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et conjugaison. */
 @Composable
 fun ReviewScreen(
+    /** « Tout réviser » : les trois révisions du jour dans une seule séance. */
+    onStartAll: () -> Unit,
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
     /** Un verbe (ou null) et le filtre : [ReviewKind.EXTRA], un nombre de minutes, ou null pour la conjugaison du jour. */
@@ -176,20 +189,24 @@ fun ReviewScreen(
                 val block = DailyReview.vocabularyBlock(container.dailyReview, planner, all, today, typing).toSet()
                 val due = planner.itemCards(all).filter { scheduler.isDue(it, today) }
                 val left = due.filter { it.key in block }
-                val seconds = left.sumOf { planner.vocabularyCost(it, today, typing) }
-                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.vocabularyCost(it, today, typing) })
             }
             val grammarDaily = remember(all, today) {
                 val block = DailyReview.grammarBlock(container.dailyReview, planner, all, today).toSet()
                 val due = planner.grammarCards(all).filter { scheduler.isDue(it, today) }
                 val left = due.filter { it.key in block }
-                val seconds = left.sumOf { planner.grammarCost(it, today) }
-                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.grammarCost(it, today) })
             }
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
             val conjugations by container.content.conjugations.collectAsStateWithLifecycle()
+            val conjugation = rememberConjugationProgress(course, conjugations, all, today, typing)
+            // Ce qui reste aujourd'hui, tous modules confondus : le grand bouton le révise d'un coup, le même sur les trois onglets.
+            val left = listOf(vocabularyDaily.remaining, grammarDaily.remaining, conjugation?.daily?.remaining ?: 0)
+            var showAll by rememberSaveable { mutableStateOf(false) }
+            val openAll = { showAll = true }.takeIf { left.sum() > 0 }
+            val othersOf = { t: Int -> left.indices.filter { it != t && left[it] > 0 }.map { MODULES[it] } }
             // Le verbe dont le tableau est ouvert (son élément).
             var openVerb by rememberSaveable { mutableStateOf<String?>(null) }
             // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
@@ -232,7 +249,7 @@ fun ReviewScreen(
                             Icon(
                                 if (searching) Icons.Filled.Close else Icons.Filled.Search,
                                 contentDescription = stringResource(TAB_SEARCHES[tab]),
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = AppTheme.colors.accent,
                             )
                         }
                     } else {
@@ -257,7 +274,7 @@ fun ReviewScreen(
                                 style = MaterialTheme.typography.titleMedium,
                                 fontSize = 15.sp,
                                 letterSpacing = 0.sp,
-                                color = if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (tab == i) AppTheme.colors.accent else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp),
@@ -277,10 +294,12 @@ fun ReviewScreen(
                             saved = saved,
                             today = today,
                             daily = vocabularyDaily,
+                            others = othersOf(0),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onStart = onStartVocabulary,
+                            onStartAll = openAll,
                             onToggleSaved = { id, value -> container.review.setSaved(id, value) },
                             onGoLearn = onGoLearn,
                         )
@@ -289,13 +308,14 @@ fun ReviewScreen(
                             course = course,
                             index = conjugations,
                             cards = all,
-                            today = today,
-                            typing = typing,
+                            progress = conjugation,
+                            others = othersOf(2),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onOpen = { openVerb = it.item },
                             onStart = { filter -> onStartConjugation(null, filter) },
+                            onStartAll = openAll,
                             onGoLearn = onGoLearn,
                         )
                     } else {
@@ -306,10 +326,12 @@ fun ReviewScreen(
                             cards = planner.grammarCards(all),
                             today = today,
                             daily = grammarDaily,
+                            others = othersOf(1),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onStart = onStartGrammar,
+                            onStartAll = openAll,
                             onOpenActivity = onOpenActivity,
                             onGoLearn = onGoLearn,
                         )
@@ -327,6 +349,18 @@ fun ReviewScreen(
                     },
                 )
             }
+            if (showAll && openAll != null) {
+                FullReviewSheet(
+                    vocabularyDaily,
+                    grammarDaily,
+                    conjugation?.daily,
+                    onDismiss = { showAll = false },
+                    onStart = {
+                        showAll = false
+                        onStartAll()
+                    },
+                )
+            }
             if (showStats && reviewStats != null) {
                 StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
             }
@@ -336,6 +370,9 @@ fun ReviewScreen(
 
 private val TAB_TITLES = listOf(R.string.review_vocabulary, R.string.review_grammar, R.string.review_conjugation)
 private val TAB_SEARCHES = listOf(R.string.review_search, R.string.review_search_grammar, R.string.conjugation_search)
+
+/** « le vocabulaire », « la grammaire », « la conjugaison » : ce qui reste, dans la phrase d'un bandeau. */
+private val MODULES = listOf(R.string.review_the_vocabulary, R.string.review_the_grammar, R.string.review_the_conjugation)
 
 // ---------------------------------------------------------------- vocabulaire
 
@@ -360,10 +397,14 @@ private fun VocabularyTab(
     saved: Set<String>,
     today: Long,
     daily: DailyProgress,
+    /** Ce qui reste à réviser aujourd'hui dans les autres onglets. */
+    others: List<Int>,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
+    /** « Tout réviser » ; null : il ne reste rien aujourd'hui. */
+    onStartAll: (() -> Unit)?,
     onToggleSaved: (String, Boolean) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -407,10 +448,10 @@ private fun VocabularyTab(
             (arabicNeedle.isNotEmpty() && e.arSearch.contains(arabicNeedle))
         inFilter && inSearch
     }
-    val canStart = when (filter) {
+    // Une liste choisie (« À travailler », favoris…) se révise seule ; sans choix, le bouton révise tout ce qui reste du jour.
+    val startFiltered = when (filter) {
+        null -> false
         VocabularyFilter.SAVED -> saved.any { course.item(it) != null }
-        // Sans filtre : le bloc du jour, tant qu'il en reste.
-        null -> daily.remaining > 0
         else -> (counts[wanted] ?: 0) > 0
     }
 
@@ -433,6 +474,10 @@ private fun VocabularyTab(
                             daily = daily,
                             title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
                             doneTitle = stringResource(R.string.review_daily_done),
+                            idleTitle = stringResource(R.string.review_up_to_date),
+                            action = stringResource(R.string.review_start_vocabulary),
+                            others = others,
+                            onStart = { onStart(null) },
                         )
                     }
                     if (daily.remaining == 0 && daily.extra > 0) {
@@ -441,7 +486,7 @@ private fun VocabularyTab(
                         }
                     }
                     item(key = "chart") {
-                        MasteryChart(
+                        MasteryStroke(
                             entries = listOf(
                                 ChartEntry(stringResource(R.string.mastery_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
                                 ChartEntry(stringResource(R.string.mastery_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
@@ -484,12 +529,13 @@ private fun VocabularyTab(
                     )
                 }
             }
-            if (canStart && !results) {
-                StartButton(
-                    text = stringResource(if (filter == null) R.string.review_start_vocabulary else R.string.review_start_filtered),
-                    onClick = { onStart(filter) },
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                )
+            val place = Modifier.align(Alignment.BottomEnd).padding(16.dp)
+            if (results) {
+                // Pendant une recherche, rien ne cache les résultats.
+            } else if (startFiltered) {
+                StartButton(stringResource(R.string.review_start_filtered), onClick = { onStart(filter) }, modifier = place)
+            } else if (filter == null && onStartAll != null) {
+                StartButton(stringResource(R.string.review_all), onClick = onStartAll, modifier = place)
             }
         }
     }
@@ -501,7 +547,7 @@ internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
-private fun DueBanner(title: String, text: String? = null) {
+private fun DueBanner(title: String, text: String? = null, action: String? = null, onAction: () -> Unit = {}) {
     val star = Color.White.copy(alpha = 0.13f)
     Box(
         Modifier.fillMaxWidth()
@@ -510,89 +556,127 @@ private fun DueBanner(title: String, text: String? = null) {
             .drawBehind { lamLogo(Offset(size.width - 44.dp.toPx(), size.height / 2), 132.dp.toPx(), star, 2.dp.toPx()) }
             .padding(20.dp),
     ) {
-        Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
-            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f)) }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Les textes laissent sa place au lām ; le bouton, lui, peut passer devant.
+            val aside = Modifier.padding(end = 56.dp)
+            Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = aside)
+            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), modifier = aside) }
+            // Ce module seulement : en contour, pour laisser la première place à « Tout réviser ».
+            action?.let {
+                OutlinedButton(
+                    onClick = onAction,
+                    modifier = Modifier.padding(top = 6.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)),
+                    contentPadding = PaddingValues(horizontal = 18.dp, vertical = 6.dp),
+                ) { Text(it, style = MaterialTheme.typography.labelLarge) }
+            }
         }
     }
 }
 
-/** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
+/**
+ * Le bandeau d'un module : ce qu'il reste aujourd'hui, la durée et de quoi le réviser seul ([action]) ; puis « terminé »
+ * ([doneTitle]), ou « à jour » s'il n'y avait rien ([idleTitle]). Une fois ce module fini, il rappelle ce qui reste dans les
+ * [others], pour qu'on ne croie pas avoir tout révisé.
+ */
 @Composable
-internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String) {
-    when {
-        daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
-        daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
-        else -> DueBanner(stringResource(R.string.review_up_to_date))
+internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleTitle: String, action: String, others: List<Int>, onStart: () -> Unit) {
+    if (daily.remaining > 0) {
+        DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes), action, onStart)
+        return
     }
+    val text = when (others.size) {
+        0 -> stringResource(R.string.review_daily_done_text).takeIf { daily.done }
+        1 -> stringResource(R.string.review_left_one, stringResource(others[0]))
+        else -> stringResource(R.string.review_left_two, stringResource(others[0]), stringResource(others[1]))
+    }
+    DueBanner(if (daily.done) doneTitle else idleTitle, text)
 }
 
 /** Lien discret pour revoir, si on le souhaite, ce qui reste à revoir aujourd'hui une fois le bloc fini. */
 @Composable
 internal fun MoreLink(text: String, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        TextButton(onClick = onClick) {
-            Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        QuietButton(onClick = onClick) {
+            Text(text, style = MaterialTheme.typography.titleSmall, color = AppTheme.colors.accent)
         }
     }
 }
 
 private class ChartEntry(val label: String, val count: Int, val color: Color, val filter: String)
 
-/** Trois colonnes dont la hauteur suit le nombre d'éléments ; toucher une colonne filtre la liste. */
+/**
+ * La maîtrise en un trait de calame, partagé entre trois encres selon le nombre d'éléments ; dessous, les trois chiffres.
+ * Toucher un chiffre filtre la liste ([onSelect]) : les deux autres encres pâlissent.
+ */
 @Composable
-private fun MasteryChart(entries: List<ChartEntry>, selected: String?, onSelect: ((String) -> Unit)?) {
-    val max = entries.maxOf { it.count }.coerceAtLeast(1)
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
-        entries.forEach { e ->
-            val target = 48.dp + 66.dp * (e.count.toFloat() / max)
-            val height by animateDpAsState(target, spring(stiffness = 200f), label = "barre")
-            val isSelected = selected == e.filter
-            Column(
-                Modifier.weight(1f)
-                    .clip(RoundedCornerShape(14.dp))
-                    .then(if (onSelect != null) Modifier.clickable { onSelect(e.filter) } else Modifier)
-                    .padding(4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Box(
-                    Modifier.fillMaxWidth().height(height)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (e.count > 0) e.color else e.color.copy(alpha = 0.12f))
-                        .then(if (isSelected) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, RoundedCornerShape(14.dp)) else Modifier),
-                    contentAlignment = Alignment.BottomStart,
-                ) {
-                    if (e.count == 0) Hatching(e.color)
-                    Text(
-                        "${e.count}",
-                        // Blanc sur une barre foncée, noir sur une barre claire (le jaune, et toutes en thème sombre).
-                        color = if (e.count == 0) e.color else if (e.color.luminance() < 0.25f) Color.White else Color(0xFF1B1F1C),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 26.sp,
-                        modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
-                    )
-                }
-                Text(
-                    e.label,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold),
-                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+private fun MasteryStroke(entries: List<ChartEntry>, selected: String?, onSelect: ((String) -> Unit)?) {
+    val scheme = MaterialTheme.colorScheme
+    val counts = entries.map { animateFloatAsState(it.count.toFloat(), spring(stiffness = 200f), label = "part").value }
+    val colors = entries.map { e ->
+        val faded = selected != null && selected != e.filter
+        animateColorAsState(if (faded) lerp(e.color, scheme.surface, 0.72f) else e.color, label = "encre").value
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(top = 6.dp).background(scheme.surface, RoundedCornerShape(18.dp)).padding(start = 10.dp, end = 10.dp, top = 18.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Canvas(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(22.dp)) { sharedStroke(counts, colors, scheme.outlineVariant) }
+        // En très gros caractères, les trois chiffres passent l'un sous l'autre : côte à côte, leurs mots seraient coupés.
+        val stacked = LocalDensity.current.fontScale > 1.35f
+        val figures: @Composable (Modifier) -> Unit = { slot ->
+            entries.forEach { MasteryFigure(it, selected == it.filter, stacked, onSelect, slot) }
         }
+        if (stacked) Column(Modifier.fillMaxWidth()) { figures(Modifier.fillMaxWidth()) } else Row(Modifier.fillMaxWidth()) { figures(Modifier.weight(1f)) }
     }
 }
 
-/** Hachures d'une colonne vide. */
+/** Un des trois chiffres : un point de l'encre du trait, le nombre et ce qu'il compte. */
 @Composable
-private fun Hatching(color: Color) {
-    Canvas(Modifier.fillMaxSize()) {
-        val step = 9.dp.toPx()
-        val line = color.copy(alpha = 0.35f)
-        var x = -size.height
-        while (x < size.width) {
-            drawLine(line, Offset(x, size.height), Offset(x + size.height, 0f), strokeWidth = 1.5.dp.toPx())
-            x += step
+private fun MasteryFigure(entry: ChartEntry, selected: Boolean, stacked: Boolean, onSelect: ((String) -> Unit)?, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val area = modifier
+        .clip(RoundedCornerShape(12.dp))
+        .then(if (onSelect != null) Modifier.selectable(selected, role = Role.Button) { onSelect(entry.filter) } else Modifier.semantics(mergeDescendants = true) { })
+        .padding(horizontal = 8.dp, vertical = 6.dp)
+    val number: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            CalamDot(entry.color, size = 12.dp)
+            Text("${entry.count}", style = MaterialTheme.typography.headlineSmall.copy(lineHeight = 30.sp))
         }
+    }
+    val label: @Composable () -> Unit = {
+        Text(
+            entry.label,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
+            color = if (selected) scheme.onSurface else scheme.onSurfaceVariant,
+            modifier = if (selected) Modifier.highlighted(entry.color.copy(alpha = if (AppTheme.colors.dark) 0.6f else 0.28f)) else Modifier,
+        )
+    }
+    if (stacked) {
+        Row(area, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { number(); label() }
+    } else {
+        Column(area) { number(); label() }
+    }
+}
+
+/** Un trait de calame aux bouts coupés en biais, partagé selon [counts] ; sans rien à compter, un trait pâle ([empty]). */
+private fun DrawScope.sharedStroke(counts: List<Float>, colors: List<Color>, empty: Color) {
+    val length = size.width - size.height * CALAM_LEAN
+    val total = counts.sum()
+    if (total < 0.5f) return calamStroke(0f, length, empty)
+    // Une part, même petite, garde une largeur qui se voit ; le reste se partage selon le nombre.
+    val slit = 4.dp.toPx()
+    val least = 10.dp.toPx()
+    val shown = counts.indices.filter { counts[it] > 0.01f }
+    val spare = length - slit * (shown.size - 1) - least * shown.size
+    var x = 0f
+    shown.forEach { i ->
+        val end = x + least + spare * counts[i] / total
+        calamStroke(x, end, colors[i])
+        x = end + slit
     }
 }
 
@@ -647,7 +731,7 @@ private fun WordRow(
                     RichText(item.fr, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 2)
                 }
                 Spacer(Modifier.width(8.dp))
-                MasteryBars(entry.mastery)
+                MasteryGauge(entry.mastery)
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
@@ -703,7 +787,7 @@ private fun WordRow(
                         }
                     }
                     if (onOpenVerb != null) {
-                        OutlinedButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                        OutlineButton(onClick = onOpenVerb, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                             Text(stringResource(R.string.conjugation_open), style = MaterialTheme.typography.labelLarge)
                         }
                     }
@@ -738,7 +822,7 @@ private fun WordThumb(item: Item) {
                 ArabicScript.lettersOnly(item.ar).take(1),
                 fontFamily = NotoNaskh,
                 fontSize = 24.sp,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.accent,
             )
         }
     }
@@ -746,16 +830,9 @@ private fun WordThumb(item: Item) {
 
 @Composable
 internal fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    ExtendedFloatingActionButton(
-        onClick = onClick,
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
-        shape = RoundedCornerShape(50),
-        text = { Text(text, style = MaterialTheme.typography.titleMedium) },
-        icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-        expanded = true,
-    )
+    LouraFloatingButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, onClick, modifier) {
+        Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp))
+    }
 }
 
 @Composable
@@ -767,7 +844,7 @@ internal fun EmptyState(text: String, action: String, onAction: () -> Unit) {
     ) {
         CourseBadge("medine-t1", size = 88.dp)
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onAction, shape = RoundedCornerShape(16.dp)) { Text(action) }
+        LouraButton(action, onClick = onAction, small = true)
     }
 }
 
@@ -781,10 +858,12 @@ private fun GrammarTab(
     cards: List<ReviewCard>,
     today: Long,
     daily: DailyProgress,
+    others: List<Int>,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
+    onStartAll: (() -> Unit)?,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -869,6 +948,10 @@ private fun GrammarTab(
                         daily = daily,
                         title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
                         doneTitle = stringResource(R.string.review_daily_done_grammar),
+                        idleTitle = stringResource(R.string.review_up_to_date_grammar),
+                        action = stringResource(R.string.review_start_grammar),
+                        others = others,
+                        onStart = { onStart(null) },
                     )
                 }
                 if (moreLink) {
@@ -877,7 +960,7 @@ private fun GrammarTab(
                     }
                 }
                 item(key = "chart") {
-                    MasteryChart(
+                    MasteryStroke(
                         entries = listOf(
                             ChartEntry(stringResource(R.string.mastery_grammar_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
                             ChartEntry(stringResource(R.string.mastery_grammar_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
@@ -930,11 +1013,10 @@ private fun GrammarTab(
                     }
                 }
             }
-            // Le bloc du jour, tant qu'il en reste ; un point précis se révise depuis sa fiche.
-            if (daily.remaining > 0 && found == null) {
+            if (onStartAll != null && found == null) {
                 StartButton(
-                    text = stringResource(R.string.review_start_grammar),
-                    onClick = { onStart(null) },
+                    text = stringResource(R.string.review_all),
+                    onClick = onStartAll,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }
@@ -1008,7 +1090,7 @@ private fun TopicRow(topic: Activity, mastery: Mastery?, onClick: () -> Unit) {
                 )
             }
             Spacer(Modifier.width(12.dp))
-            MasteryBars(mastery)
+            MasteryGauge(mastery)
         }
     }
 }
@@ -1032,7 +1114,7 @@ private fun TopicSheet(
         ) {
             RichText(topic.file.title, style = MaterialTheme.typography.headlineSmall, keepHarakat = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MasteryBars(mastery)
+                MasteryGauge(mastery)
                 Text(
                     when (mastery) {
                         null -> stringResource(R.string.review_not_studied)
@@ -1050,13 +1132,8 @@ private fun TopicSheet(
                 }
             }
             Spacer(Modifier.height(4.dp))
-            Button(
-                onClick = onPractice,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(),
-            ) { Text(stringResource(R.string.review_practice), style = MaterialTheme.typography.labelLarge) }
-            OutlinedButton(onClick = onOpenLesson, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
+            LouraButton(stringResource(R.string.review_practice), onClick = onPractice, modifier = Modifier.fillMaxWidth())
+            OutlineButton(onClick = onOpenLesson, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
                 Text(stringResource(R.string.review_open_lesson), style = MaterialTheme.typography.labelLarge)
             }
         }

@@ -36,9 +36,12 @@ import io.github.leroyjg.arabe.conjugation.Person
 import io.github.leroyjg.arabe.conjugation.Tense
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Immersion
+import io.github.leroyjg.arabe.content.Item
+import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.review.CardKind
+import io.github.leroyjg.arabe.review.GradedKey
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
@@ -70,8 +73,59 @@ internal fun learnedItems(cards: List<ReviewCard>): Set<String> =
 /** Une séance composée : ses exercices et ce qui note les réponses. */
 class ConjugationSession(val exercises: List<ConjugationExercise>, val seconds: Int, cards: List<ReviewCard>, today: Long) {
     val byScreen: Map<String, ConjugationExercise> = exercises.associateBy { it.screen.id }
-    val grader = ConjugationGrader(cards, today)
+
+    /** Les formes conjuguées fabriquées pour la séance. */
+    val items: Map<String, Item> = exercises.flatMap { it.items }.associateBy { it.id }
+    private val grader = ConjugationGrader(cards, today)
+
+    /** Les notes à enregistrer après une réponse. */
+    fun answer(screen: Screen, missed: Boolean, remark: Boolean, wrongParts: Set<String>): List<GradedKey> =
+        byScreen[screen.id]?.let { grader.answer(it, missed, remark, wrongParts) }.orEmpty()
+
+    /** Ce qu'il faut retenir des exercices ratés (texte balisé). */
+    fun corrections(missed: Set<String>): List<String> = exercises.filter { it.screen.id in missed }.mapNotNull { it.screen.explain }.distinct()
 }
+
+/** Ce qui compose les séances de conjugaison d'un élève : ses cartes, ses verbes et ce qu'il a déjà appris. */
+class ConjugationDay(val cards: List<ReviewCard>, val today: Long, val index: ConjugationIndex, val planner: ConjugationPlanner, val exercises: ConjugationExercises) {
+    fun session(made: List<ConjugationExercise>, seconds: Int = ConjugationPlanner.DAILY_SECONDS) = ConjugationSession(made, seconds, cards, today)
+}
+
+/** Prépare la conjugaison du jour, en arrière-plan ; [also] : un verbe à compter parmi les verbes appris. */
+internal suspend fun conjugationDay(
+    container: AppContainer,
+    course: Course,
+    index: ConjugationIndex,
+    texts: ConjugationTexts,
+    cards: List<ReviewCard>,
+    also: String? = null,
+): ConjugationDay {
+    val done = container.progress.completed.first()
+    val learned = learnedItems(cards) + listOfNotNull(also)
+    val listening = canListen(container, course, index, learned)
+    return withContext(Dispatchers.Default) {
+        val today = container.review.today()
+        val deck = ConjugationDeck(index, ConjugationUnlock(course, done), learned)
+        val planner = ConjugationPlanner(
+            deck, cards, today, typing = container.settings.current.typingInReview, listening = listening, scheduler = container.review.scheduler,
+        )
+        ConjugationDay(cards, today, index, planner, ConjugationExercises(course, deck, texts))
+    }
+}
+
+/** L'exercice d'écoute demande que chaque forme s'entende : enregistrée dans l'app, sinon lue par le téléphone. */
+private suspend fun canListen(container: AppContainer, course: Course, index: ConjugationIndex, learned: Set<String>): Boolean {
+    val audio = container.audio
+    val recorded = withContext(Dispatchers.Default) {
+        learned.all { item -> index.ofItem(item)?.let { v -> Conjugations.spoken(v).all { audio.isRecorded(course, it) } } ?: true }
+    }
+    if (recorded) return true
+    // La voix du téléphone met un instant à démarrer.
+    withTimeoutOrNull(VOICE_WAIT_MILLIS) { snapshotFlow { audio.speechStatus }.first { it != PhoneSpeech.Status.STARTING } }
+    return audio.speechStatus == PhoneSpeech.Status.READY
+}
+
+private const val VOICE_WAIT_MILLIS = 1_500L
 
 /** Compose la séance une fois, à l'ouverture, en arrière-plan ; elle survit à la rotation de l'écran. */
 class ConjugationSessionHolder(
@@ -92,45 +146,21 @@ class ConjugationSessionHolder(
         viewModelScope.launch {
             val index = container.content.conjugations.filterNotNull().first()
             container.review.idle()
-            val cards = container.review.cards.first()
-            val done = container.progress.completed.first()
-            val listening = canListen(container, course, index, learnedItems(cards) + listOfNotNull(verb))
+            val day = conjugationDay(container, course, index, texts, container.review.cards.first(), also = verb)
             session = withContext(Dispatchers.Default) {
-                val today = container.review.today()
-                val learned = learnedItems(cards) + listOfNotNull(verb)
-                val deck = ConjugationDeck(index, ConjugationUnlock(course, done), learned)
-                val planner = ConjugationPlanner(
-                    deck, cards, today, typing = container.settings.current.typingInReview, listening = listening, scheduler = container.review.scheduler,
-                )
-                val exercises = ConjugationExercises(course, deck, texts)
+                val planner = day.planner
                 val table = verb?.let(index::ofItem)
                 val seconds = minutes?.let { it * 60 } ?: ConjugationPlanner.DAILY_SECONDS
                 val made = if (table != null) {
-                    planner.verbSession(table, exercises, seconds)
+                    planner.verbSession(table, day.exercises, seconds)
                 } else {
-                    val block = DailyReview.conjugationBlock(container.dailyReview, planner, today)
-                    planner.session(if (extra) planner.more(block) else planner.remaining(block), exercises)
+                    val block = DailyReview.conjugationBlock(container.dailyReview, planner, day.today)
+                    planner.session(if (extra) planner.more(block) else planner.remaining(block), day.exercises)
                 }
-                ConjugationSession(made, seconds, cards, today)
+                day.session(made, seconds)
             }
             loading = false
         }
-    }
-
-    /** L'exercice d'écoute demande que chaque forme s'entende : enregistrée dans l'app, sinon lue par le téléphone. */
-    private suspend fun canListen(container: AppContainer, course: Course, index: ConjugationIndex, learned: Set<String>): Boolean {
-        val audio = container.audio
-        val recorded = withContext(Dispatchers.Default) {
-            learned.all { item -> index.ofItem(item)?.let { v -> Conjugations.spoken(v).all { audio.isRecorded(course, it) } } ?: true }
-        }
-        if (recorded) return true
-        // La voix du téléphone met un instant à démarrer.
-        withTimeoutOrNull(VOICE_WAIT_MILLIS) { snapshotFlow { audio.speechStatus }.first { it != PhoneSpeech.Status.STARTING } }
-        return audio.speechStatus == PhoneSpeech.Status.READY
-    }
-
-    private companion object {
-        const val VOICE_WAIT_MILLIS = 1_500L
     }
 }
 
@@ -164,12 +194,10 @@ fun ConjugationSessionScreen(verb: String?, filter: String?, onClose: () -> Unit
                     session.exercises.map { it.screen },
                     SessionKind.ConjugationReview,
                     onAnswered = { screen, missed, remark, wrongParts ->
-                        session.byScreen[screen.id]?.let { exercise ->
-                            val grades = session.grader.answer(exercise, missed, remark, wrongParts)
-                            if (grades.isNotEmpty()) container.review.afterReview(grades)
-                        }
+                        val grades = session.answer(screen, missed, remark, wrongParts)
+                        if (grades.isNotEmpty()) container.review.afterReview(grades)
                     },
-                    extraItems = session.exercises.flatMap { it.items }.associateBy { it.id },
+                    extraItems = session.items,
                     limitMillis = session.seconds * 1000L,
                 ) { r ->
                     val finishedAt = container.progress.record(
@@ -195,9 +223,7 @@ fun ConjugationSessionScreen(verb: String?, filter: String?, onClose: () -> Unit
                     Playback(course, container.audio),
                     onClose,
                     quitMessage = R.string.quit_message_review,
-                    corrections = { result ->
-                        session.exercises.filter { it.screen.id in result.missedScreens }.mapNotNull { it.screen.explain }.distinct()
-                    },
+                    corrections = { result -> session.corrections(result.missedScreens) },
                 )
             }
         }

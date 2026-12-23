@@ -47,7 +47,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -89,6 +88,7 @@ import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.reminder.ReminderKind
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.SectionTitle
 import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.home.studyDuration
@@ -371,7 +371,7 @@ fun SettingsScreen() {
             title = { Text(stringResource(R.string.settings_import_confirm_title)) },
             text = { Text(stringResource(R.string.settings_import_confirm_text, file.exportedAt.take(10), file.results.size, file.cards.size)) },
             confirmButton = {
-                TextButton(onClick = {
+                QuietButton(onClick = {
                     pendingImport = null
                     scope.launch {
                         val ok = withContext(Dispatchers.IO) { runCatching { container.backup.restore(file) }.isSuccess }
@@ -380,7 +380,7 @@ fun SettingsScreen() {
                     }
                 }) { Text(stringResource(R.string.settings_import_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { pendingImport = null }) { Text(stringResource(R.string.quit_cancel_generic)) } },
+            dismissButton = { QuietButton(onClick = { pendingImport = null }) { Text(stringResource(R.string.quit_cancel_generic)) } },
         )
     }
     if (showReport) {
@@ -392,7 +392,7 @@ fun SettingsScreen() {
             title = { Text(stringResource(R.string.settings_reset_confirm_title)) },
             text = { Text(stringResource(R.string.settings_reset_confirm_text)) },
             confirmButton = {
-                TextButton(onClick = {
+                QuietButton(onClick = {
                     confirmReset = false
                     scope.launch {
                         withContext(Dispatchers.IO) { container.backup.reset() }
@@ -401,7 +401,7 @@ fun SettingsScreen() {
                     }
                 }) { Text(stringResource(R.string.settings_reset_confirm), color = AppTheme.colors.wrong) }
             },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.quit_cancel_generic)) } },
+            dismissButton = { QuietButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.quit_cancel_generic)) } },
         )
     }
 }
@@ -499,12 +499,12 @@ private fun ReminderRows(
             title = { Text(stringResource(R.string.settings_reminder_time)) },
             text = { TimeInput(state = state) },
             confirmButton = {
-                TextButton(onClick = {
+                QuietButton(onClick = {
                     picking = false
                     onTime(state.hour, state.minute)
                 }) { Text(stringResource(R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.quit_cancel_generic)) } },
+            dismissButton = { QuietButton(onClick = { picking = false }) { Text(stringResource(R.string.quit_cancel_generic)) } },
         )
     }
 }
@@ -552,7 +552,7 @@ private fun ActionRow(title: String, subtitle: String?, color: Color = Color.Uns
 @Composable
 private fun LinkInfoRow(title: String, text: String, link: String, url: String) {
     val uriHandler = LocalUriHandler.current
-    val linkColor = MaterialTheme.colorScheme.primary
+    val linkColor = AppTheme.colors.accent
     val annotated = buildAnnotatedString {
         val at = text.indexOf(link)
         if (at < 0) {

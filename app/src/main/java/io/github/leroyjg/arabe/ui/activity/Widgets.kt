@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,7 +23,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,15 +34,20 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -50,33 +55,42 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.theme.AppTheme
+import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Icône « haut-parleur » (tracé Material Icons, licence Apache 2.0). */
-val SpeakerIcon: ImageVector by lazy {
-    ImageVector.Builder("speaker", 24.dp, 24.dp, 24f, 24f)
-        .addPath(
-            pathData = addPathNodes(
-                "M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02z" +
-                    "M14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z",
-            ),
-            fill = SolidColor(Color.Black),
-        )
-        .build()
+/** Le haut-parleur, dans un carré de 24 : le corps, plein, et deux ondes. */
+private object Speaker {
+    val body: Path by lazy {
+        PathParser().parsePathString(
+            "M3.4 9.2H7.2L12.4 4.6C13 4.1 13.8 4.5 13.8 5.3V18.7C13.8 19.5 13 19.9 12.4 19.4L7.2 14.8H3.4" +
+                "A1.4 1.4 0 0 1 2 13.4V10.6A1.4 1.4 0 0 1 3.4 9.2Z",
+        ).toPath()
+    }
+    val waves: Path by lazy { PathParser().parsePathString("M17 9.2A4 4 0 0 1 17 14.8M19.6 6.6A7.7 7.7 0 0 1 19.6 17.4").toPath() }
 }
 
+/** Dessine le haut-parleur ; [description] : ce que dit un lecteur d'écran (rien si le reste suffit). */
+@Composable
+fun SpeakerGlyph(size: Dp, body: Color, waves: Color, description: String? = null) {
+    Canvas(Modifier.size(size).then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)) {
+        scale(this.size.minDimension / 24f, pivot = Offset.Zero) {
+            drawPath(Speaker.body, body)
+            drawPath(Speaker.waves, waves, style = Stroke(2.5f, cap = StrokeCap.Round))
+        }
+    }
+}
+
+/** Le bouton pour écouter : un rond du vert de Loura, de jour comme de nuit, un haut-parleur blanc et ses ondes dorées. */
 @Composable
 fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     FilledIconButton(
         onClick = onClick,
         modifier = modifier.size(size),
-        colors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
+        shape = CircleShape,
+        colors = IconButtonDefaults.filledIconButtonColors(containerColor = Brand.Emerald, contentColor = Color.White),
     ) {
-        Icon(SpeakerIcon, contentDescription = stringResource(R.string.listen), modifier = Modifier.size(size * 0.5f))
+        SpeakerGlyph(size * 0.56f, body = Color.White, waves = Brand.Gold, description = stringResource(R.string.listen))
     }
 }
 
@@ -181,17 +195,9 @@ fun TokenChip(
     ) { content() }
 }
 
+/** Le même bouton en grand : une question à écouter. */
 @Composable
-fun BigPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledIconButton(
-        onClick = onClick,
-        modifier = modifier.size(96.dp),
-        shape = CircleShape,
-        colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary),
-    ) {
-        Icon(SpeakerIcon, contentDescription = stringResource(R.string.listen), modifier = Modifier.size(48.dp))
-    }
-}
+fun BigPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) = SpeakerButton(onClick, modifier, size = 96.dp)
 
 /** Une ligne de cases de même largeur et de même hauteur, celle de la plus haute. [columns] : le nombre de places. */
 @Composable

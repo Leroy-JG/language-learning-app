@@ -76,6 +76,8 @@ Règles :
   cartes (5 au plus par jour), jusqu'à remplir le budget avec les durées du § 4 (plus 8 s par erreur).
 - **Garde-fou** : si une séance dépasse quand même 5 minutes réelles (temps d'étude compté par `StudyClock`), elle
   s'arrête à la fin de l'exercice en cours ; ce qui reste reste pour plus tard.
+- Dans **« Tout réviser »** (23 décembre), les formes du jour se mélangent aux mots et aux points de grammaire : toutes celles du bloc,
+  sans les deux jeux, et sans l'arrêt à 5 minutes (`ConjugationPlanner.fullSession`, `docs/charge-revisions.md`).
 - **Réviser plus**, comme pour le vocabulaire et la grammaire : à la fin, « Réviser les N autres formes du jour ›»
   lance un nouveau bloc de 5 minutes au plus ; « S'entraîner sur ce verbe » propose Courte (2 min), 5 min ou
   10 min.

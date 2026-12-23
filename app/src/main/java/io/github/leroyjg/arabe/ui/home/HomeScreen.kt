@@ -45,7 +45,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
@@ -55,7 +54,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -106,16 +104,18 @@ import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFlag
+import io.github.leroyjg.arabe.ui.LouraFloatingButton
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
 import io.github.leroyjg.arabe.ui.MetaLine
+import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.label
 import io.github.leroyjg.arabe.ui.badges.BadgesButton
-import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.symbol
 import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
@@ -312,36 +312,19 @@ private fun Modifier.trackedBy(tracker: NextTracker): Modifier {
 /** Bouton flottant : il ouvre directement la fenêtre de présentation de la leçon à reprendre. */
 @Composable
 private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(50),
-        color = scheme.primary,
-        contentColor = scheme.onPrimary,
-        shadowElevation = 8.dp,
-        modifier = Modifier.widthIn(max = 380.dp),
-    ) {
-        Row(
-            Modifier.padding(start = 8.dp, end = 22.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(42.dp).background(scheme.secondary, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = scheme.onSecondary, modifier = Modifier.size(26.dp))
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f, fill = false)) {
-                Text(
-                    stringResource(R.string.next_lesson_button),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                )
-                RichText(
-                    activity.file.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onPrimary.copy(alpha = 0.88f),
-                    maxLines = 1,
-                )
-            }
+    LouraFloatingButton(Icons.Filled.PlayArrow, onClick, Modifier.widthIn(max = 380.dp)) {
+        Column {
+            Text(
+                stringResource(R.string.next_lesson_button),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                maxLines = 1,
+            )
+            RichText(
+                activity.file.title,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f),
+                maxLines = 1,
+            )
         }
     }
 }
@@ -354,9 +337,10 @@ private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
 private fun LouraCheck(modifier: Modifier = Modifier, contentDescription: String? = null) {
     val green = MaterialTheme.colorScheme.primary
     val gold = MaterialTheme.colorScheme.secondary
+    val dark = AppTheme.colors.dark
     Canvas(modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)) {
         val w = size.minDimension
-        drawCircle(green.copy(alpha = 0.14f), radius = w / 2)
+        drawCircle(green.copy(alpha = if (dark) 0.3f else 0.14f), radius = w / 2)
         val stroke = w * 0.15f
         val elbow = Offset(w * 0.43f, w * 0.70f)
         drawLine(green, elbow, Offset(w * 0.78f, w * 0.30f), strokeWidth = stroke, cap = StrokeCap.Round)
@@ -430,10 +414,8 @@ private fun LessonSheet(
                 Text(summary, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(28.dp))
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(27.dp)) {
-                Text(stringResource(R.string.lesson_start), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-            }
-            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+            LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
+            QuietButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.lesson_close))
             }
         }
@@ -527,7 +509,7 @@ private fun LevelHeader(
                 Text(
                     stringResource(if (level.file.bonus) R.string.level_validated_bonus else R.string.level_validated),
                     style = MaterialTheme.typography.titleMedium,
-                    color = AppTheme.colors.correct,
+                    color = AppTheme.colors.text(AppTheme.colors.correct),
                 )
             }
         }
@@ -613,11 +595,12 @@ private fun ChapterCard(
     // Un chapitre « Défi » ou « Le grand défi » ne contient qu'un test noté.
     val graded = chapter.activities.isNotEmpty() && chapter.activities.all { it.file.type.isGraded }
     val scheme = MaterialTheme.colorScheme
-    val star = scheme.primary.copy(alpha = 0.10f)
+    val dark = AppTheme.colors.dark
+    val star = scheme.primary.copy(alpha = if (dark) 0.24f else 0.10f)
     Surface(
         shape = RoundedCornerShape(26.dp),
         color = scheme.surface,
-        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = 0.35f) else scheme.outlineVariant),
+        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = if (dark) 0.8f else 0.35f) else scheme.outlineVariant),
         shadowElevation = if (expanded) 3.dp else 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -651,7 +634,7 @@ private fun ChapterCard(
                             stringResource(R.string.lessons_done, doneCount, lessons.size)
                         },
                         style = MaterialTheme.typography.titleMedium,
-                        color = if (chapterDone) AppTheme.colors.correct else scheme.onSurfaceVariant,
+                        color = if (chapterDone) AppTheme.colors.text(AppTheme.colors.correct) else scheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     RichText(chapter.file.title.fr, style = MaterialTheme.typography.bodyLarge)
@@ -752,12 +735,12 @@ private fun ChapterPath(
     val quizzes = chapter.activities.filter { it.file.type == ActivityType.QUIZ }
     val arts = remember(chapter.id) { LessonArt.of(chapter, course) }
     lessons.forEachIndexed { i, activity ->
+        if (i > 0) Spacer(Modifier.height(16.dp))
         LessonRow(
             activity = activity,
             art = arts.getValue(activity.id),
             completed = progress.isCompleted(activity),
             isNext = next == activity,
-            connectorBelow = i < lessons.lastIndex,
             modifier = if (next == activity) Modifier.trackedBy(tracker) else Modifier,
             onClick = { onOpenActivity(activity.id) },
         )
@@ -783,33 +766,36 @@ private fun LessonRow(
     art: LessonArt,
     completed: Boolean,
     isNext: Boolean,
-    connectorBelow: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val green = MaterialTheme.colorScheme.primary
-    Column(modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            LessonNode(activity.file.type, art, completed, isNext)
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                RichText(activity.file.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 19.sp))
-                MetaLine(stringResource(activity.file.type.label()), durationText(TimeEstimate.minutes(activity)))
-            }
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LessonNode(activity.file.type, art, completed, isNext)
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f)) {
+            RichText(activity.file.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 19.sp))
+            MetaLine(stringResource(activity.file.type.label()), durationText(TimeEstimate.minutes(activity)))
         }
-        if (connectorBelow) PathDots(if (completed) green else MaterialTheme.colorScheme.outline)
     }
 }
 
-/** Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature. */
+/**
+ * Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature, sur l'encre de cette nature. La
+ * nuit, un mot s'écrit en blanc sur l'encre pleine : l'encre elle-même serait trop foncée pour être lue sur le noir.
+ */
 @Composable
 private fun LessonMedal(type: ActivityType, art: LessonArt) {
-    val color = AppTheme.colors.forType(type)
+    val ink = AppTheme.colors.forType(type)
+    val dark = AppTheme.colors.dark
     val image = (art as? LessonArt.Picture)?.let { IconImages.of(it.icon) }
-    Box(Modifier.size(MedalSize).clip(CircleShape).background(color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+    val fill = when {
+        dark && image == null && art is LessonArt.Word -> ink
+        else -> ink.copy(alpha = if (dark) 0.34f else 0.16f)
+    }
+    Box(Modifier.size(MedalSize).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
         when {
             image != null -> Image(painterResource(image), contentDescription = null, modifier = Modifier.size(40.dp))
             // Muet pour un lecteur d'écran : le titre de la leçon suffit.
@@ -818,7 +804,7 @@ private fun LessonMedal(type: ActivityType, art: LessonArt) {
                 width = with(LocalDensity.current) { 48.dp.roundToPx() },
                 size = 21.sp,
                 modifier = Modifier.clearAndSetSemantics { },
-                color = color,
+                color = if (dark) Color.White else ink,
                 fontWeight = FontWeight.Bold,
             )
             else -> LouraIcon(type.symbol(), size = 30.dp)
@@ -826,17 +812,17 @@ private fun LessonMedal(type: ActivityType, art: LessonArt) {
     }
 }
 
-/** Le médaillon et son anneau : vert si la leçon est terminée, doré si c'est la leçon proposée. */
+/** Le médaillon ; un anneau seulement là où il dit quelque chose : vert si la leçon est terminée, doré si c'est la leçon proposée. */
 @Composable
 private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, isNext: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val ring = when {
         completed -> scheme.primary
-        isNext -> scheme.secondary
-        else -> scheme.outline
+        isNext -> AppTheme.colors.gold
+        else -> null
     }
     Box(Modifier.size(NodeSize), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
+        if (ring != null) Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
         LessonMedal(type, art)
         val badge = when {
             completed -> scheme.primary
@@ -858,15 +844,6 @@ private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, i
                 )
             }
         }
-    }
-}
-
-/** Le chemin d'une leçon à la suivante : deux points de calame. */
-@Composable
-private fun PathDots(color: Color) {
-    Canvas(Modifier.padding(start = NodeSize / 2 - 5.dp).width(10.dp).height(26.dp)) {
-        val radius = 4.2.dp.toPx()
-        for (y in listOf(0.27f, 0.73f)) calamDot(Offset(size.width / 2, size.height * y), radius, color)
     }
 }
 

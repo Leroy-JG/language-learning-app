@@ -54,6 +54,14 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   forment maintenant un seul passage, lu de droite à gauche (`Markup.parse`, test compris), et une racine ne se coupe plus en fin de ligne.
   Même jour, seconde relecture des textes : « verbe doublé » réservé aux racines à deux lettres identiques, `هَيْنَمَ` (son `ي` est ajouté), renvois à
   « la phrase 8 » quand rien n'est numéroté, dernières notes de travail. Trois nouvelles règles dans `tools/controle_textes.py`.
+- **Fait (23 décembre) : les choix de design de l'utilisateur.** Sept éléments décidés sans lui, avec des options tirées du logo :
+  bouton au bec doré, encres de manuscrit pour les sortes de leçon, barre du bas au point de calame, 85 images des mots redessinées
+  (sans contour ni visage), trait de Réviser ; l'écriture arabe et le panneau de correction restent (`docs/design.md`).
+  Puis sept petits choix : bruitages de bois et de plume, chemin des leçons allégé, haut-parleur en rond plein, petite jauge en trait ; la
+  barre d'avancement et les titres surlignés restent. Mode sombre
+  (même jour) : les mêmes couleurs qu'en plein jour, plus aucun pastel, textes blancs ; le point doré de la barre du bas est retiré.
+- **« Tout réviser » (23 décembre, codé) :** un seul bouton pour le vocabulaire, la grammaire et la conjugaison du jour, questions
+  mélangées (`docs/charge-revisions.md`, dernière partie).
 - **Piste, sons :** environ 7 % des enregistrements ne commencent qu'une demi-seconde après l'appui (silence au début, mesuré sur 900
   sons). On peut le couper sans réencoder (`ffmpeg -ss … -c copy`).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors

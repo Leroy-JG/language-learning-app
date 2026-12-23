@@ -63,6 +63,7 @@ import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -111,7 +112,8 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
         }
         PrimaryTabRow(selectedTabIndex = tense.ordinal, containerColor = MaterialTheme.colorScheme.surface) {
             Tense.entries.forEach { t ->
-                Tab(selected = tense == t, onClick = { tense = t }, text = { Text(stringResource(t.label()), fontWeight = FontWeight.Bold) })
+                val color = if (tense == t) AppTheme.colors.accent else MaterialTheme.colorScheme.onSurfaceVariant
+                Tab(selected = tense == t, onClick = { tense = t }, text = { Text(stringResource(t.label()), color = color, fontWeight = FontWeight.Bold) })
             }
         }
         val persons = if (tense == Tense.IMPERATIVE) Person.IMPERATIVE else Person.entries
@@ -150,9 +152,7 @@ internal fun VerbTableContent(course: Course, verb: VerbTable, initialTense: Ten
 private fun TrainButton(onTrain: (Int) -> Unit) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     if (!choosing) {
-        Button(onClick = { choosing = true }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-            Text(stringResource(R.string.conjugation_train))
-        }
+        LouraButton(stringResource(R.string.conjugation_train), onClick = { choosing = true }, modifier = Modifier.fillMaxWidth())
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.ui.DotItem
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
@@ -42,6 +42,6 @@ fun WelcomeDialog(onDone: () -> Unit) {
                 }
             }
         },
-        confirmButton = { Button(onClick = onDone) { Text(stringResource(R.string.welcome_ok)) } },
+        confirmButton = { LouraButton(stringResource(R.string.welcome_ok), onClick = onDone, small = true) },
     )
 }

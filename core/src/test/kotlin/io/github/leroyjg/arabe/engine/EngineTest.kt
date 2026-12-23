@@ -12,8 +12,10 @@ import io.github.leroyjg.arabe.content.MemoryScreen
 import io.github.leroyjg.arabe.content.MultiScreen
 import io.github.leroyjg.arabe.content.OrderScreen
 import io.github.leroyjg.arabe.content.QuestionScreen
+import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
+import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.ListeningFormat
@@ -87,6 +89,30 @@ class EngineTest {
         assertEquals(session.exerciseCount - 1, session.firstTryCorrect)
         assertEquals(1f, session.progress)
         assertTrue(session.score < 1.0)
+    }
+
+    @Test
+    fun `dans une longue séance, un exercice raté revient quelques écrans plus loin`() {
+        fun q(n: Int) = QuestionScreen("x#$n", Txt(fr = "Question $n ?"), listOf(Txt(fr = "a"), Txt(fr = "b")), 0)
+        val tip = TipScreen("x#rappel", "Rappel", emptyList())
+        /** Joue la séance ; chaque écran de [wrong] est raté la première fois. Rend l'ordre des écrans vus. */
+        fun play(screens: List<Screen>, vararg wrong: String): List<String> {
+            val session = ActivitySession(screens, retryAfter = 3)
+            val seen = mutableListOf<String>()
+            while (!session.finished) {
+                val id = session.current!!.id
+                val outcome = if (session.current !is Exercise) Outcome.VIEWED else if (id in wrong && id !in seen) Outcome.WRONG else Outcome.CORRECT
+                seen += id
+                session.advance(outcome)
+            }
+            assertEquals(1f, session.progress)
+            return seen.map { it.removePrefix("x#") }
+        }
+        assertEquals(listOf("1", "2", "3", "4", "1", "5", "6"), play((1..6).map(::q), "x#1"))
+        // Près de la fin, il attend simplement la fin.
+        assertEquals(listOf("1", "2", "3", "4", "5", "6", "5"), play((1..6).map(::q), "x#5"))
+        // Il ne se glisse pas entre le rappel d'une règle et sa question.
+        assertEquals(listOf("1", "2", "3", "rappel", "4", "1", "5"), play(listOf(q(1), q(2), q(3), tip, q(4), q(5)), "x#1"))
     }
 
     @Test

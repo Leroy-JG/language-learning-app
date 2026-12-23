@@ -98,8 +98,9 @@ Les relecteurs les ont tous trouvés ; autant les éviter dès l'écriture.
 - **Fautes du PDF** : les corriger dans l'app et le noter dans `docs/sources.md`.
 - **Longueur** : un bilan de 16 écrans suffit ; ne pas répéter les mêmes mots entre deux écrans du
   bilan. Ids de bilan non contigus : normal, ne pas renuméroter.
-- **Nouvelle icône** : PNG OpenMoji (`tools/render_icons.js`) + `Icons.kt` + `IconImages.kt` +
-  `docs/licenses/OpenMoji.txt` ; la CI compile l'app, elle seule vérifie les imports Compose.
+- **Nouvelle image de mot** : la dessiner dans `tools/images_mots/<nom>.svg` (style : `docs/design.md`, « Les images des
+  mots » : formes pleines, ni contour, ni visage, ni œil d'animal), `node tools/images_mots.js <nom>`, puis `Icons.kt` +
+  `IconImages.kt` ; la CI compile l'app, elle seule vérifie les imports Compose.
 - **Environnement** : Maven Central répond parfois 429 → relancer Gradle en boucle (`-q`). Une limite
   d'usage peut interrompre les relecteurs : les reprendre avec SendMessage. Chaque push crée une
   release : ne donner à l'utilisateur que le lien du **dernier** run réussi (les précédents sont

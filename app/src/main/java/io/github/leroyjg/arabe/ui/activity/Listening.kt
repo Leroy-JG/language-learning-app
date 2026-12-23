@@ -222,7 +222,7 @@ fun ListeningContent(screen: ListeningScreen, playback: Playback) {
         RichText(screen.intro, style = MaterialTheme.typography.bodyLarge)
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = accent.copy(alpha = 0.08f)),
+            colors = CardDefaults.cardColors(containerColor = accent.tint(0.08f)),
             shape = RoundedCornerShape(24.dp),
         ) {
             Column(
@@ -262,6 +262,10 @@ fun ListeningContent(screen: ListeningScreen, playback: Playback) {
     }
 }
 
+/** Une teinte légère de cette encre ; plus appuyée la nuit, où elle se perdrait dans le noir. */
+@Composable
+private fun Color.tint(alpha: Float): Color = copy(alpha = if (AppTheme.colors.dark) alpha * 2 else alpha)
+
 @Composable
 private fun PlayPauseButton(player: ListeningPlayer, accent: Color, size: Dp) {
     val label = when {
@@ -287,7 +291,7 @@ private fun PlayPauseButton(player: ListeningPlayer, accent: Color, size: Dp) {
 private fun ProgressLine(progress: Float, accent: Color) {
     val shown by animateFloatAsState(progress.coerceIn(0f, 1f), label = "avancement")
     Box(
-        Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(accent.copy(alpha = 0.18f)),
+        Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(accent.tint(0.18f)),
     ) {
         if (shown > 0f) Box(Modifier.fillMaxWidth(shown).fillMaxHeight().background(accent))
     }
@@ -305,7 +309,7 @@ private fun ListenCount(listens: Int, accent: Color) {
         repeat(3) { i ->
             Box(
                 Modifier.size(10.dp).clip(CircleShape)
-                    .background(if (i < listens) accent else accent.copy(alpha = 0.22f)),
+                    .background(if (i < listens) accent else accent.tint(0.22f)),
             )
         }
     }
@@ -341,7 +345,7 @@ private fun Equalizer(playing: Boolean, color: Color) {
                     Modifier.width(8.dp).fillMaxHeight()
                         .graphicsLayer { scaleY = STILL[i % STILL.size] }
                         .clip(RoundedCornerShape(4.dp))
-                        .background(color.copy(alpha = 0.45f)),
+                        .background(color.tint(0.45f)),
                 )
             }
         }
@@ -359,7 +363,7 @@ fun ListeningReplay(screen: ListeningScreen, playback: Playback) {
     val player = rememberListeningPlayer(screen, playback)
     val accent = AppTheme.colors.listening
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(accent.copy(alpha = 0.10f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(accent.tint(0.10f))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -391,10 +395,10 @@ fun TranscriptContent(screen: TranscriptScreen, playback: Playback) {
         if (screen.glossary.isNotEmpty()) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = accent.copy(alpha = 0.08f)),
+                colors = CardDefaults.cardColors(containerColor = accent.tint(0.08f)),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(stringResource(R.string.transcript_glossary), style = MaterialTheme.typography.titleSmall, color = accent)
+                    Text(stringResource(R.string.transcript_glossary), style = MaterialTheme.typography.titleSmall, color = AppTheme.colors.text(accent))
                     screen.glossary.forEach { word ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             SpeakerButton(onClick = { playback.play(Sound.OfText(word.ar)) }, size = 36.dp)

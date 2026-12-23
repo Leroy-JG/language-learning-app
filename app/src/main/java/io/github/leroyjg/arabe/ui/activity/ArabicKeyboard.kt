@@ -109,9 +109,9 @@ private fun keyboardColors(): KeyboardColors {
     return if (dark) {
         KeyboardColors(
             panel = Color(0xFF111814), letter = Color(0xFF26302B), letterText = scheme.onSurface, function = Color(0xFF34403A),
-            sign = Color(0xFF2E2742), signMark = Color(0xFFCDB8F2), signCircle = Color(0xFF8C8799),
-            hamza = Color(0xFF3A3020), hamzaText = Color(0xFFF2D9A0),
-            punctuation = Color(0xFF1C3328), punctuationText = scheme.primary, shadow = Color(0xFF000000),
+            sign = Color(0xFF2E2742), signMark = scheme.onSurface, signCircle = Color(0xFF8C8799),
+            hamza = Color(0xFF3A3020), hamzaText = scheme.onSurface,
+            punctuation = Color(0xFF1C3328), punctuationText = scheme.onSurface, shadow = Color(0xFF000000),
         )
     } else {
         KeyboardColors(

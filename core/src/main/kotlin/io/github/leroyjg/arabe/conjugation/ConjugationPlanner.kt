@@ -112,6 +112,10 @@ class ConjugationPlanner(
     fun session(keys: List<String>, exercises: ConjugationExercises, budget: Int = DAILY_SECONDS): List<ConjugationExercise> =
         Composer(exercises, budget, only = null).compose(keys)
 
+    /** Toutes ces cartes, sans les deux jeux, qui ne notent rien (« Tout réviser ») : rien ne reste de la conjugaison du jour. */
+    fun fullSession(keys: List<String>, exercises: ConjugationExercises): List<ConjugationExercise> =
+        Composer(exercises, Int.MAX_VALUE, only = null, withGames = false).compose(keys)
+
     /** « S'entraîner sur ce verbe » : toutes ses formes déjà apprises, les plus fragiles d'abord, jusqu'à remplir [budget]. */
     fun verbSession(verb: VerbTable, exercises: ConjugationExercises, budget: Int): List<ConjugationExercise> {
         val keys = deck.cardsOf(verb).map { it.key }.shuffled(random)
@@ -122,7 +126,12 @@ class ConjugationPlanner(
     private class Slot(val keys: List<String>, val group: ConjugationType? = null, val again: Boolean = false)
 
     /** [only] : tous les exercices portent sur ce verbe (sinon, un verbe différent à chaque fois, si possible). */
-    private inner class Composer(private val make: ConjugationExercises, private val budget: Int, private val only: VerbTable?) {
+    private inner class Composer(
+        private val make: ConjugationExercises,
+        private val budget: Int,
+        private val only: VerbTable?,
+        private val withGames: Boolean = true,
+    ) {
         private val out = mutableListOf<ConjugationExercise>()
         private val used = mutableMapOf<ConjugationType, Int>()
         private val verbs = mutableSetOf<String>()
@@ -145,7 +154,7 @@ class ConjugationPlanner(
                 // L'entraînement sur un verbe tourne jusqu'au bout du temps choisi.
                 if (only != null && slots.isEmpty() && seconds < budget - CHOICE_SECONDS && out.size < MAX_EXERCISES) slots.addAll(slots(keys.shuffled(random)))
             }
-            games()
+            if (withGames) games()
             return out
         }
 

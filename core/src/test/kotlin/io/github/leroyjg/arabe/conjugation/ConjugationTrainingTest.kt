@@ -285,6 +285,33 @@ class ConjugationTrainingTest {
     }
 
     @Test
+    fun `tout réviser, chaque forme du jour est travaillée et, tout juste, il n'en reste aucune`() {
+        val scheduler = ReviewScheduler()
+        val pool = (whole.endings + whole.presents).map { it.key }
+        for (seed in 1..150) {
+            val random = Random(seed)
+            val cards = pool.shuffled(random).take(random.nextInt(0, 200)).map { k ->
+                card(k, listOf(0.5, 2.0, 6.0, 12.0, 20.0, 60.0).random(random), dueIn = random.nextLong(-5, 6), if (random.nextInt(6) == 0) Grade.AGAIN else Grade.GOOD)
+            }
+            val typing = seed % 3 != 0
+            val planner = ConjugationPlanner(whole, cards, today, typing, listening = seed % 2 == 0, random = random)
+            val block = planner.dailyBlock()
+            val session = planner.fullSession(block, ConjugationExercises(course, whole, Texts, random))
+            assertEquals(block.toSet(), session.flatMap { it.cards.values }.toSet(), "graine $seed")
+            assertTrue(session.none { it.type == ConjugationType.SORT || it.type == ConjugationType.MEMORY })
+            val grader = ConjugationGrader(cards, today)
+            val after = cards.associateBy { it.key }.toMutableMap()
+            for (exercise in session) {
+                for (g in grader.answer(exercise, missed = false, remark = false, wrongParts = emptySet())) {
+                    after[g.key] = after[g.key]?.let { scheduler.review(it, g.grade, today) } ?: scheduler.create(g.key, g.kind, g.grade, today)
+                }
+            }
+            val left = ConjugationPlanner(whole, after.values.toList(), today, typing, listening = true, random = random).remaining(block)
+            assertTrue(left.isEmpty(), "graine $seed : il reste $left")
+        }
+    }
+
+    @Test
     fun `l'entraînement sur un verbe ne montre que lui et remplit son temps`() {
         val made = ConjugationExercises(course, whole, Texts, Random(4))
         val planner = ConjugationPlanner(whole, emptyList(), today, typing = true, listening = true, random = Random(4))

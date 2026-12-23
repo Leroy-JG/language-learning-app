@@ -41,8 +41,9 @@ enum class Outcome {
  * Déroulé d'une activité, à la Busuu : les écrans dans l'ordre, chaque exercice raté revient en fin
  * d'activité jusqu'à sa réussite ; le score compte les réussites du premier coup.
  * Dans un quiz noté ([retryMissed] faux), une question ratée ne revient pas : une seule tentative.
+ * Dans une longue séance, elle n'attend pas la fin : elle revient après [retryAfter] autres écrans.
  */
-class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolean = true) {
+class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolean = true, private val retryAfter: Int? = null) {
     private val queue = ArrayDeque<Int>(screens.indices.toList())
     private val missed = mutableSetOf<String>()
 
@@ -106,6 +107,10 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
      */
     private fun requeue(index: Int) {
         val transcript = queue.indexOfFirst { screens[it] is TranscriptScreen }
-        if (transcript < 0) queue.addLast(index) else queue.add(transcript, index)
+        val last = if (transcript < 0) queue.size else transcript
+        var at = minOf(retryAfter ?: last, last)
+        // Jamais entre le rappel d'une règle et la question qui le suit.
+        while (at in 1 until last && screens[queue[at - 1]] !is Exercise) at++
+        queue.add(at, index)
     }
 }

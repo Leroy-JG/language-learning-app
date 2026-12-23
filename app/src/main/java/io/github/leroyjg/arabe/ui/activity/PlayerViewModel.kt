@@ -58,6 +58,7 @@ import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.QUIZ_PASS_SCORE
 import io.github.leroyjg.arabe.engine.TestScoring
 import io.github.leroyjg.arabe.engine.sessionOrder
+import io.github.leroyjg.arabe.review.CardKind
 
 /** Résultat affiché dans le panneau de correction. */
 data class Feedback(
@@ -85,6 +86,8 @@ sealed interface SessionKind {
     data class GrammarReview(val topics: List<Activity>) : SessionKind
     /** Entraînement de conjugaison : la conjugaison du jour, la suite, ou un verbe (docs/conjugaison.md). */
     data object ConjugationReview : SessionKind
+    /** « Tout réviser » : les trois révisions du jour mélangées ; [modules] : ce que chaque écran fait réviser. */
+    data class FullReview(val modules: Map<String, CardKind>) : SessionKind
 }
 
 /** Bilan affiché à la fin d'une activité ou d'une révision. */
@@ -95,7 +98,7 @@ data class ActivityResult(
     val score: Double,
     val passed: Boolean,
     val xp: Int,
-    /** Mots vus (leçon) ou révisés (révision de vocabulaire). */
+    /** Mots vus (leçon), révisés (révision de vocabulaire) ou ratés (« Tout réviser »). */
     val items: List<Item>,
     /** Exercices ratés au premier essai. */
     val missedScreens: Set<String>,
@@ -145,6 +148,10 @@ class PlayerViewModel(
     extraItems: Map<String, Item> = emptyMap(),
     /** Durée de jeu après laquelle la séance s'arrête, une fois l'exercice en cours terminé ; null : pas de limite. */
     private val limitMillis: Long? = null,
+    /** Longue séance : un exercice raté revient après tant d'écrans, sans attendre la fin (null : à la fin). */
+    private val retryAfter: Int? = null,
+    /** Longue séance : quittée avant la fin, elle compte quand même à partir de tant de réponses (null : jamais). */
+    private val countsFrom: Int? = null,
     /** Appelé une fois à chaque fin de séance (enregistrement de la progression). */
     private val onFinished: (ActivityResult) -> Unit,
 ) : ViewModel() {
@@ -160,6 +167,7 @@ class PlayerViewModel(
     private val wrongMatches = mutableSetOf<String>()
     private var spentMillis = 0L
     private var shownAt = 0L
+    private var left = false
 
     /** Change à chaque nouvel écran : sert de clé pour réinitialiser l'affichage. */
     var turn by mutableIntStateOf(0)
@@ -553,18 +561,32 @@ class PlayerViewModel(
 
     /** Écran suivant (après la correction, ou pour un écran sans exercice). */
     fun next() {
-        if (screen == null) return
+        if (screen == null || left) return
         val outcome = if (prepared == null) Outcome.VIEWED else if (feedback == null) return else pendingOutcome
+        settle(outcome)
+        // Au plus une minute comptée par écran : un téléphone posé ne mange pas le temps de la séance.
+        spentMillis += (SystemClock.elapsedRealtime() - shownAt).coerceIn(0, MAX_SCREEN_MILLIS)
+        if (limitMillis != null && spentMillis >= limitMillis) session.stop()
+        showCurrent()
+    }
+
+    /** Compte la réponse de l'écran affiché, et avance. */
+    private fun settle(outcome: Outcome) {
         val current = screen
         if (current != null && prepared != null && !isRetry) {
             val missed = outcome == Outcome.WRONG || outcome == Outcome.COMPLETED_WITH_MISTAKES
             onAnswered?.invoke(current, missed, current.id in remarkScreens, wrongParts())
         }
         session.advance(outcome)
-        // Au plus une minute comptée par écran : un téléphone posé ne mange pas le temps de la séance.
-        spentMillis += (SystemClock.elapsedRealtime() - shownAt).coerceIn(0, MAX_SCREEN_MILLIS)
-        if (limitMillis != null && spentMillis >= limitMillis) session.stop()
-        showCurrent()
+    }
+
+    /** On quitte avant la fin : la réponse dont on lit la correction compte, et une longue séance vaut pour ce qui a été fait. */
+    fun leave() {
+        if (left || result != null) return
+        left = true
+        if (prepared != null && feedback != null) settle(pendingOutcome)
+        session.stop()
+        if (countsFrom != null && session.exerciseCount >= countsFrom) onFinished(summary())
     }
 
     /** Ce qui est faux dans l'exercice à plusieurs réponses en cours. */
@@ -577,7 +599,7 @@ class PlayerViewModel(
     /** Une séance neuve ; un examen mélange ses questions à chaque fois (l'ordre reste le même si l'écran tourne). */
     private fun newSession(): ActivitySession {
         val type = (kind as? SessionKind.Lesson)?.activity?.file?.type
-        return ActivitySession(sessionOrder(type, screens), retryMissed = !graded)
+        return ActivitySession(sessionOrder(type, screens), retryMissed = !graded, retryAfter = retryAfter)
     }
 
     fun restart() {
@@ -592,6 +614,12 @@ class PlayerViewModel(
     }
 
     private fun finish() {
+        val r = summary()
+        result = r
+        onFinished(r)
+    }
+
+    private fun summary(): ActivityResult {
         val s = session
         // Dans un quiz noté, une question ratée ne rapporte rien (elle ne revient pas).
         val xp = if (graded) s.firstTryCorrect * 10 else s.firstTryCorrect * 10 + (s.exerciseCount - s.firstTryCorrect) * 5
@@ -600,16 +628,11 @@ class PlayerViewModel(
         val earnedPoints = if (graded) TestScoring.earnedPoints(screens, s.missedScreens) else 0
         val items = when (kind) {
             is SessionKind.Lesson -> screens.filterIsInstance<PresentScreen>().mapNotNull { course.item(it.item) }
-            SessionKind.VocabularyReview -> screens.mapNotNull { sc ->
-                when (sc) {
-                    is McqScreen -> course.item(sc.item)
-                    is TypingScreen -> sc.item?.let { course.item(it) }
-                    else -> null
-                }
-            }
+            SessionKind.VocabularyReview -> screens.mapNotNull(::wordOf)
+            is SessionKind.FullReview -> screens.filter { it.id in s.missedScreens && kind.modules[it.id] == CardKind.ITEM }.mapNotNull(::wordOf)
             is SessionKind.GrammarReview, SessionKind.ConjugationReview -> emptyList()
         }
-        val r = ActivityResult(
+        return ActivityResult(
             kind = kind,
             exerciseCount = s.exerciseCount,
             firstTryCorrect = s.firstTryCorrect,
@@ -625,8 +648,13 @@ class PlayerViewModel(
             totalPoints = totalPoints,
             correctScreens = screens.filter { it is Exercise && it.id in s.seenScreens && it.id !in s.missedScreens },
         )
-        result = r
-        onFinished(r)
+    }
+
+    /** Le mot qu'un exercice de vocabulaire fait réviser. */
+    private fun wordOf(screen: Screen): Item? = when (screen) {
+        is McqScreen -> course.item(screen.item)
+        is TypingScreen -> screen.item?.let { course.item(it) }
+        else -> null
     }
 
     private companion object {

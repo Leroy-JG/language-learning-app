@@ -4,6 +4,7 @@ import io.github.leroyjg.arabe.TestContent
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.CourseIndex
+import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.ItemKind
 import io.github.leroyjg.arabe.content.McqMode
 import io.github.leroyjg.arabe.content.McqScreen
@@ -243,6 +244,49 @@ class ReviewPlannerTest {
         assertTrue(short.size <= ReviewPlanner.SHORT_GRAMMAR_EXERCISES && short.none { it.screen is TipScreen })
         assertEquals(weakTopic.screens.count { it is TipScreen }, session.count { it.cardKey == weakTopic.id && it.screen is TipScreen })
         assertTrue(session.takeWhile { it.cardKey == weakTopic.id }.size == session.count { it.cardKey == weakTopic.id })
+    }
+
+    @Test
+    fun `tout réviser, tous les mots, les plus menacés dans la première vague`() {
+        val old = reviewable.take(40).mapIndexed { i, item ->
+            scheduler.create(item.id, CardKind.ITEM, if (i % 2 == 0) Grade.GOOD else Grade.AGAIN, today = 0)
+        }
+        val session = planner.vocabularyFullSession(old, today = 20, allowTyping = true)
+        assertEquals(old.map { it.key }.toSet(), session.map { it.cardKey }.toSet())
+        assertEquals(40, session.map { it.screen.id }.toSet().size)
+        val byKey = old.associateBy { it.key }
+        val waves = session.map { scheduler.retrievability(byKey.getValue(it.cardKey), 20) }.chunked(ReviewPlanner.VOCABULARY_SESSION_SIZE)
+        waves.zipWithNext().forEach { (a, b) -> assertTrue(a.max() <= b.min()) }
+    }
+
+    @Test
+    fun `tout réviser, les trois suites se mêlent du début à la fin sans changer leur ordre`() {
+        for (seed in 1..200) {
+            val random = Random(seed)
+            val parts = listOf("mot" to 45, "règle" to 12, "forme" to 18).map { (name, n) -> List(n) { "$name ${it + 1}" } }
+            val mixed = ReviewMix.interleave(parts, random)
+            assertEquals(parts.flatten().toSet(), mixed.toSet())
+            assertEquals(75, mixed.size)
+            for (part in parts) {
+                assertEquals(part, mixed.filter { it in part })
+                // Chaque tiers de la séance a sa part de chaque suite.
+                mixed.chunked(25).forEach { third -> assertTrue(third.count { it in part } >= part.size / 6, "graine $seed") }
+            }
+        }
+        // Une ou deux suites vides : ce qui reste se joue tel quel.
+        assertEquals(listOf(1, 2, 3), ReviewMix.interleave(listOf(emptyList(), listOf(1, 2, 3), emptyList())))
+        assertEquals(emptyList(), ReviewMix.interleave(listOf(emptyList<Int>(), emptyList())))
+    }
+
+    @Test
+    fun `tout réviser, le rappel d'une règle reste devant sa première question`() {
+        val weak = planner.grammarTopics.first { t -> t.screens.count { it is TipScreen } >= 2 }
+        val other = planner.grammarTopics.first { it.id != weak.id }
+        val grammar = planner.grammarDailySession(listOf(weak to true, other to false))
+        val units = ReviewMix.units(grammar)
+        assertEquals(grammar, units.flatten())
+        assertTrue(units.all { unit -> unit.last().screen is Exercise && unit.dropLast(1).all { it.screen is TipScreen } })
+        assertEquals(weak.screens.count { it is TipScreen } + 1, units.first().size)
     }
 
     @Test

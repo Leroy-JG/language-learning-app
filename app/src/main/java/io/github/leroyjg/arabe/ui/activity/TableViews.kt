@@ -29,6 +29,7 @@ import io.github.leroyjg.arabe.arabic.AnswerMatcher
 import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.ui.text.FitArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.inkLabel
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
@@ -52,7 +53,7 @@ fun FillTableContent(p: PreparedTable, vm: PlayerViewModel, playback: Playback) 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     screen.columns.forEach { header ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            FitArabicText(header, size = 15.sp, color = scheme.primary, fontWeight = FontWeight.Bold)
+                            FitArabicText(header, size = 15.sp, color = AppTheme.colors.accent, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -138,7 +139,7 @@ private fun WritableCell(
         }
         // Une case fausse montre ce qui était attendu.
         if (checked && result?.verdict == AnswerMatcher.Verdict.WRONG) {
-            FitArabicText(expected, size = size, color = colors.correct, fontWeight = FontWeight.Bold, keepHarakat = true)
+            FitArabicText(expected, Modifier.inkLabel(colors.correct), size = size, color = colors.text(colors.correct), fontWeight = FontWeight.Bold, keepHarakat = true)
         }
     }
 }
