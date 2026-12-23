@@ -179,7 +179,10 @@ class CapturesTest {
         runCatching {
             compose.onNode(hasText(app.getString(R.string.tab_learn)) and isSelectable()).performClick()
             compose.waitForIdle()
-            compose.onNode(hasContentDescription(app.getString(R.string.level_choose))).performClick()
+            // L'onglet attend l'historique, lu en arrière-plan.
+            val choose = hasContentDescription(app.getString(R.string.level_choose))
+            compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(choose).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNode(choose).performClick()
             compose.waitForIdle()
             compose.onNode(hasText("Tome de Médine 4")).performClick()
             compose.waitForIdle()
@@ -416,25 +419,31 @@ class CapturesTest {
             app.container.review.dao.upsertCards(words + points)
         }
         fun waitFor(text: String) = compose.waitUntil(timeoutMillis = 60_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+        /** Les badges que cet historique inventé vient de donner s'affichent par-dessus : on les ferme avant l'image. */
+        fun clean(name: String) {
+            compose.waitForIdle()
+            compose.runOnUiThread { app.container.badges.store.let { store -> store.pending.value.toList().forEach(store::dismiss) } }
+            capture(name)
+        }
         val all = app.getString(R.string.review_all)
         val start = app.getString(R.string.review_all_start)
         compose.waitForIdle()
         compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
         waitFor(all)
-        capture("33-tout-reviser")
+        clean("33-tout-reviser")
         compose.onNode(hasText(all)).performClick()
         waitFor(start)
         waitFor(app.getString(R.string.review_grammar))
-        capture("34-tout-fiche")
+        clean("34-tout-fiche")
         compose.onNode(hasText(start)).performClick()
         waitFor(app.getString(R.string.check))
-        capture("35-tout-question")
+        clean("35-tout-question")
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         waitFor(app.getString(R.string.quit_confirm))
-        capture("36-tout-quitter")
+        clean("36-tout-quitter")
         compose.onNode(hasText(app.getString(R.string.quit_confirm))).performClick()
         waitFor(all)
-        capture("37-tout-retour")
+        clean("37-tout-retour")
     }
 
     /** Répond à la question affichée ; [right] : juste ou faux. */
