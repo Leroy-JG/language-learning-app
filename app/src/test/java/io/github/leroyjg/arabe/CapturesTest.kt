@@ -62,6 +62,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.ContentState
+import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.DialogueContent
@@ -69,6 +70,7 @@ import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbTableContent
+import io.github.leroyjg.arabe.ui.conjugation.rememberConjugationProgress
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import java.time.LocalDate
 import java.time.ZoneId
@@ -324,7 +326,11 @@ class CapturesTest {
             val cards = words + studied
             show {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    ConjugationTab(ready.course, index, cards, today, true, false, "", {}, {}, {}, {})
+                    val progress = rememberConjugationProgress(ready.course, index, cards, today, typing = true)
+                    ConjugationTab(
+                        ready.course, index, cards, progress, others = emptyList(), searching = false, query = "",
+                        onQuery = {}, onOpen = {}, onStart = {}, onStartAll = {}, onGoLearn = {},
+                    )
                 }
             }
             waitFor("كَتَبَ")
@@ -384,6 +390,51 @@ class CapturesTest {
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(check).fetchSemanticsNodes().isNotEmpty() }
             capture("2z-conjugaison-seance")
         }.onFailure { println("Capture de la séance de conjugaison : $it") }
+    }
+
+    /** « Tout réviser » dans la vraie app : le bouton, la fiche qui monte, la séance, puis on quitte et l'on retrouve Réviser. */
+    @Test
+    fun toutReviser() {
+        compose.waitUntil(timeoutMillis = 60_000) { app.container.content.state.value is ContentState.Ready && app.container.content.conjugations.value != null }
+        app.container.settings.update { it.copy(welcomeSeen = true) }
+        val ready = app.container.content.state.value as ContentState.Ready
+        val today = LocalDate.now().toEpochDay()
+        // Le tome 1 est fait ; vingt mots et trois points de grammaire sont à revoir aujourd'hui.
+        val chapters = ready.course.levels.first { it.id == "medine-t1" }.chapters
+        val lessons = chapters.flatMap { it.activities }.map { a ->
+            ActivityResultEntity(
+                activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L, localDate = LocalDate.now().minusDays(1).toString(),
+                score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 50, passed = true,
+            )
+        }
+        fun card(key: String, kind: CardKind, due: Boolean) =
+            ReviewCard(key, kind, Memory(10.0, 5.0), today - 11, if (due) today - 1 else today + 9, 3, 0, Grade.GOOD).toEntity()
+        val words = chapters.flatMap { it.items }.filter { it.review }.mapIndexed { i, item -> card(item.id, CardKind.ITEM, due = i < 20) }
+        val points = chapters.flatMap { it.activities }.filter { it.isGrammarTopic }.mapIndexed { i, a -> card(a.id, CardKind.GRAMMAR, due = i < 3) }
+        runBlocking {
+            app.container.progress.dao.insertAll(lessons)
+            app.container.review.dao.upsertCards(words + points)
+        }
+        fun waitFor(text: String) = compose.waitUntil(timeoutMillis = 60_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+        val all = app.getString(R.string.review_all)
+        val start = app.getString(R.string.review_all_start)
+        compose.waitForIdle()
+        compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
+        waitFor(all)
+        capture("33-tout-reviser")
+        compose.onNode(hasText(all)).performClick()
+        waitFor(start)
+        waitFor(app.getString(R.string.review_grammar))
+        capture("34-tout-fiche")
+        compose.onNode(hasText(start)).performClick()
+        waitFor(app.getString(R.string.check))
+        capture("35-tout-question")
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor(app.getString(R.string.quit_confirm))
+        capture("36-tout-quitter")
+        compose.onNode(hasText(app.getString(R.string.quit_confirm))).performClick()
+        waitFor(all)
+        capture("37-tout-retour")
     }
 
     /** Répond à la question affichée ; [right] : juste ou faux. */

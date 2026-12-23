@@ -75,12 +75,40 @@ private class VerbEntry(val verb: VerbTable, val item: Item) {
 }
 
 /** Où en est l'élève : la conjugaison du jour, et la maîtrise de chaque verbe (absent : pas encore étudié). */
-private class ConjugationProgress(
+class ConjugationProgress(
     val unlock: ConjugationUnlock,
     /** Null : aucune forme à travailler (les leçons de conjugaison ne sont pas encore faites). */
     val daily: DailyProgress?,
     val mastery: Map<String, Mastery>,
 )
+
+/**
+ * Où en est l'élève en conjugaison ; null tant que ce n'est pas calculé. Calculé en arrière-plan (des centaines de verbes et
+ * de formes) ; l'ancien état reste affiché en attendant. [cards] : toutes les cartes de révision.
+ */
+@Composable
+fun rememberConjugationProgress(course: Course, index: ConjugationIndex?, cards: List<ReviewCard>, today: Long, typing: Boolean): ConjugationProgress? {
+    val container = LocalAppContainer.current
+    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+    val done = completed
+    val progress by produceState<ConjugationProgress?>(null, index, cards, done, today, typing) {
+        if (index == null || done == null) return@produceState
+        value = withContext(Dispatchers.Default) {
+            val unlock = ConjugationUnlock(course, done)
+            val deck = ConjugationDeck(index, unlock, learnedItems(cards))
+            val planner = ConjugationPlanner(deck, cards, today, typing, listening = false, scheduler = container.review.scheduler)
+            val daily = if (deck.endings.isEmpty() && deck.presents.isEmpty()) {
+                null
+            } else {
+                val block = DailyReview.conjugationBlock(container.dailyReview, planner, today)
+                val left = planner.remaining(block)
+                DailyProgress(block.size, left.size, planner.others(block).size, left.sumOf(planner::cost))
+            }
+            ConjugationProgress(unlock, daily, deck.verbs.mapNotNull { v -> planner.mastery(v)?.let { v.item to it } }.toMap())
+        }
+    }
+    return progress
+}
 
 /** Onglet « Conjugaison » de Réviser : la conjugaison du jour, les verbes déjà appris et leurs tableaux. */
 @Composable
@@ -89,20 +117,20 @@ fun ConjugationTab(
     index: ConjugationIndex?,
     /** Toutes les cartes de révision (mots, grammaire, conjugaison). */
     cards: List<ReviewCard>,
-    today: Long,
-    typing: Boolean,
+    progress: ConjugationProgress?,
+    /** Ce qui reste à réviser aujourd'hui dans les autres onglets. */
+    others: List<Int>,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
     onOpen: (VerbTable) -> Unit,
     /** Lance la conjugaison du jour (null) ou la suite ([ReviewKind.EXTRA]). */
     onStart: (String?) -> Unit,
+    /** « Tout réviser » ; null : il ne reste rien aujourd'hui. */
+    onStartAll: (() -> Unit)?,
     onGoLearn: () -> Unit,
 ) {
-    val container = LocalAppContainer.current
-    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
-    val done = completed
-    if (index == null || done == null) {
+    if (index == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
@@ -114,28 +142,11 @@ fun ConjugationTab(
         EmptyState(text = stringResource(R.string.conjugation_empty), action = stringResource(R.string.review_go_learn), onAction = onGoLearn)
         return
     }
-    // Calculé en arrière-plan : des centaines de verbes et de formes. L'ancien état reste affiché en attendant.
-    val progress by produceState<ConjugationProgress?>(null, index, cards, done, today, typing) {
-        value = withContext(Dispatchers.Default) {
-            val unlock = ConjugationUnlock(course, done)
-            val deck = ConjugationDeck(index, unlock, learned)
-            val planner = ConjugationPlanner(deck, cards, today, typing, listening = false, scheduler = container.review.scheduler)
-            val daily = if (deck.endings.isEmpty() && deck.presents.isEmpty()) {
-                null
-            } else {
-                val block = DailyReview.conjugationBlock(container.dailyReview, planner, today)
-                val left = planner.remaining(block)
-                DailyProgress(block.size, left.size, planner.others(block).size, ((left.sumOf(planner::cost) + 59) / 60).coerceAtLeast(1))
-            }
-            ConjugationProgress(unlock, daily, deck.verbs.mapNotNull { v -> planner.mastery(v)?.let { v.item to it } }.toMap())
-        }
-    }
-    val state = progress
-    if (state == null) {
+    if (progress == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    val daily = state.daily
+    val daily = progress.daily
     val needle = normalize(query)
     val arabicNeedle = ArabicScript.lettersOnly(query)
     val shown = if (query.isBlank()) {
@@ -166,6 +177,10 @@ fun ConjugationTab(
                             daily = daily,
                             title = pluralStringResource(R.plurals.conjugation_daily, daily.remaining, daily.remaining),
                             doneTitle = stringResource(R.string.conjugation_daily_done),
+                            idleTitle = stringResource(R.string.conjugation_up_to_date),
+                            action = stringResource(R.string.conjugation_start),
+                            others = others,
+                            onStart = { onStart(null) },
                         )
                     }
                     if (daily.remaining == 0) {
@@ -187,12 +202,12 @@ fun ConjugationTab(
                         modifier = Modifier.padding(start = 4.dp, top = 6.dp),
                     )
                 }
-                items(shown, key = { it.verb.item }) { entry -> VerbRow(entry, state.unlock, state.mastery[entry.verb.item], onClick = { onOpen(entry.verb) }) }
+                items(shown, key = { it.verb.item }) { entry -> VerbRow(entry, progress.unlock, progress.mastery[entry.verb.item], onClick = { onOpen(entry.verb) }) }
             }
-            if (daily != null && daily.remaining > 0 && !results) {
+            if (onStartAll != null && !results) {
                 StartButton(
-                    text = stringResource(R.string.conjugation_start),
-                    onClick = { onStart(null) },
+                    text = stringResource(R.string.review_all),
+                    onClick = onStartAll,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }

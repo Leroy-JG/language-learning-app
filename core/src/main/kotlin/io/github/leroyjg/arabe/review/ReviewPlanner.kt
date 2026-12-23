@@ -150,10 +150,17 @@ class ReviewPlanner(
      * retrouver l'arabe ensuite, l'écrire quand il est solide.
      */
     fun vocabularySession(cards: List<ReviewCard>, today: Long, size: Int, allowTyping: Boolean): List<ReviewExercise> =
-        prioritize(itemCards(cards), today)
-            .take(size)
-            .shuffled(random)
-            .mapIndexedNotNull { n, card -> vocabularyExercise(card, "review#${n + 1}", allowTyping) }
+        vocabularyExercises(prioritize(itemCards(cards), today).take(size).shuffled(random), allowTyping)
+
+    /**
+     * Tous les mots de [cards], pour « Tout réviser » : par vagues de [VOCABULARY_SESSION_SIZE], les plus menacés d'oubli
+     * d'abord (une longue séance peut s'interrompre), mélangés dans chaque vague.
+     */
+    fun vocabularyFullSession(cards: List<ReviewCard>, today: Long, allowTyping: Boolean): List<ReviewExercise> =
+        vocabularyExercises(prioritize(itemCards(cards), today).chunked(VOCABULARY_SESSION_SIZE).flatMap { it.shuffled(random) }, allowTyping)
+
+    private fun vocabularyExercises(cards: List<ReviewCard>, allowTyping: Boolean): List<ReviewExercise> =
+        cards.mapIndexedNotNull { n, card -> vocabularyExercise(card, "review#${n + 1}", allowTyping) }
 
     private enum class Kind { AR_FR, FR_AR, AUDIO_AR, ICON_AR, TYPING }
 

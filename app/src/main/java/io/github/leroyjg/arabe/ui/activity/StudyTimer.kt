@@ -8,8 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.engine.StudyClock
 import io.github.leroyjg.arabe.engine.StudyKind
+import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import kotlinx.coroutines.delay
 
@@ -18,11 +20,17 @@ private const val SAVE_EVERY_MILLIS = 30_000L
 
 private fun now(): Long = SystemClock.elapsedRealtime()
 
-private fun SessionKind.studyKind(): StudyKind = when (this) {
+/** À quoi compte le temps passé sur [screen] : une séance mélangée change de sorte d'un écran à l'autre. */
+private fun SessionKind.studyKind(screen: Screen?): StudyKind = when (this) {
     is SessionKind.Lesson -> StudyKind.LESSONS
     SessionKind.VocabularyReview -> StudyKind.VOCABULARY
     is SessionKind.GrammarReview -> StudyKind.GRAMMAR
     SessionKind.ConjugationReview -> StudyKind.CONJUGATION
+    is SessionKind.FullReview -> when (modules[screen?.id]) {
+        CardKind.GRAMMAR -> StudyKind.GRAMMAR
+        CardKind.CONJUGATION -> StudyKind.CONJUGATION
+        CardKind.ITEM, null -> StudyKind.VOCABULARY
+    }
 }
 
 /**
@@ -32,9 +40,9 @@ private fun SessionKind.studyKind(): StudyKind = when (this) {
  * consomme aucun toucher.
  */
 @Composable
-fun rememberStudyTimer(kind: SessionKind): Modifier {
+fun rememberStudyTimer(kind: SessionKind, screen: Screen?): Modifier {
     val store = LocalAppContainer.current.studyTime
-    val studyKind = remember(kind) { kind.studyKind() }
+    val studyKind = kind.studyKind(screen)
     val clock = remember { StudyClock() }
     LifecycleResumeEffect(studyKind) {
         clock.resume(now())

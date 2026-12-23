@@ -1,5 +1,9 @@
 package lab
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import io.github.leroyjg.arabe.content.Level
@@ -8,7 +12,9 @@ import io.github.leroyjg.arabe.data.StudyRecord
 import io.github.leroyjg.arabe.review.*
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.main.MainScreen
+import androidx.lifecycle.viewmodel.compose.labViewModels
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
+import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
 
@@ -74,11 +80,15 @@ fun seedReviewDays(vararg ago: Long) {
 fun find(id: String): Pair<io.github.leroyjg.arabe.content.Activity, io.github.leroyjg.arabe.content.Screen> =
     ready.course.activities.firstNotNullOf { a -> a.screens.firstOrNull { it.id == id }?.let { a to it } }
 
-val main: @androidx.compose.runtime.Composable () -> Unit = { MainScreen({}, {}, {}, { _, _ -> }, {}) }
+/** L'app ; « Tout réviser » ouvre vraiment sa séance (la navigation d'Android n'existe pas ici). */
+val main: @androidx.compose.runtime.Composable () -> Unit = {
+    var all by remember { mutableStateOf(false) }
+    if (all) FullReviewScreen(onClose = { all = false; labViewModels.clear() }, onOpenLesson = {}) else MainScreen({}, { all = true }, {}, {}, { _, _ -> }, {})
+}
 
 @OptIn(ExperimentalTestApi::class)
 object Scenes {
-    /** nom[:option…] ; options : w360, h740, f1.3 (texte), a1.3 (arabe), nuit, faux, d1 (densité), y500 (défilement). */
+    /** nom[:option…] ; options : w360, h740, f1.3 (texte), a1.3 (arabe), nuit, faux, d1 (densité), y500 (défilement), sv (sans voyelles). */
     fun run(spec: String) {
         welcome()
         val parts = spec.split(':')
@@ -87,7 +97,7 @@ object Scenes {
         fun num(k: String, d: Float) = o.firstOrNull { it.startsWith(k) && it.drop(1).toFloatOrNull() != null }?.drop(1)?.toFloat() ?: d
         val w = num("w", 411f).toInt(); val h = num("h", 891f).toInt(); val f = num("f", 1f); val d = num("d", 2f)
         val dark = "nuit" in o
-        container.settings.update { it.copy(arabicScale = num("a", 1f)) }
+        container.settings.update { it.copy(arabicScale = num("a", 1f), showHarakat = "sv" !in o) }
         val tag = spec.replace(Regex("[^A-Za-z0-9.-]+"), "_")
         if (name.contains('#')) {
             val (a, s) = find(name)
@@ -129,6 +139,13 @@ object Scenes {
             }
             // La fiche d'un verbe : son tableau de conjugaison.
             "verbe" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("Conjugaison"); pump(1500); tap("il est sorti"); pump(1500); shot(tag) } }
+            // « Tout réviser » : la fiche, deux questions, puis la fin (une réponse sur sept est fausse).
+            "tout" -> { seedAll(); toutReviser(w, h, d, f, dark, tag) }
+            // La même séance pour plusieurs élèves, sans image : chaque réponse est-elle notée au bon endroit ?
+            "tout-controle" -> toutControle()
+            // Réviser quand les mots du jour (et la grammaire) sont déjà faits : le bandeau dit ce qui reste.
+            "reste-1" -> toutReste(setOf(CardKind.ITEM), w, h, d, f, dark, tag)
+            "reste-2" -> toutReste(setOf(CardKind.ITEM, CardKind.GRAMMAR), w, h, d, f, dark, tag)
             // Un des trois chiffres de Réviser touché : la liste ne montre plus que ces mots.
             "reviser-filtre" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("À revoir"); shot(tag) } }
             "reviser" -> {

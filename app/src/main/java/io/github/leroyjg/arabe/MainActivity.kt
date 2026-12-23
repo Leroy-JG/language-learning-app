@@ -35,6 +35,7 @@ import io.github.leroyjg.arabe.ui.conjugation.ConjugationSessionScreen
 import io.github.leroyjg.arabe.ui.badges.BadgesScreen
 import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
+import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.ReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
@@ -115,7 +116,7 @@ internal data object BadgesRoute
 
 /**
  * Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif),
- * ou « conjugaison » ([topicId] : un verbe, [filter] : « suite » ou un nombre de minutes).
+ * « conjugaison » ([topicId] : un verbe, [filter] : « suite » ou un nombre de minutes), ou « tout » (les trois mélangées).
  */
 @Serializable
 internal data class ReviewRoute(val kind: String, val topicId: String? = null, val filter: String? = null)
@@ -130,6 +131,7 @@ private fun AppNavHost() {
             composable<MainRoute> {
                 MainScreen(
                     onOpenActivity = { nav.navigate(ActivityRoute(it)) { launchSingleTop = true } },
+                    onStartAll = { nav.navigate(ReviewRoute(ReviewKind.ALL)) { launchSingleTop = true } },
                     onStartVocabulary = { filter -> nav.navigate(ReviewRoute(ReviewKind.VOCABULARY, filter = filter)) { launchSingleTop = true } },
                     onStartGrammar = { topic -> nav.navigate(ReviewRoute(ReviewKind.GRAMMAR, topicId = topic)) { launchSingleTop = true } },
                     onStartConjugation = { verb, filter ->
@@ -144,6 +146,12 @@ private fun AppNavHost() {
             }
             composable<ReviewRoute> { entry ->
                 val route = entry.toRoute<ReviewRoute>()
+                // La leçon s'ouvre par-dessus la révision ; la fermer ramène au parcours.
+                val openLesson: (String) -> Unit = { id -> nav.navigate(ActivityRoute(id, fromReview = true)) { launchSingleTop = true } }
+                if (route.kind == ReviewKind.ALL) {
+                    FullReviewScreen(onClose = { nav.popBackStack(MainRoute, inclusive = false) }, onOpenLesson = openLesson)
+                    return@composable
+                }
                 if (route.kind == ReviewKind.CONJUGATION) {
                     ConjugationSessionScreen(verb = route.topicId, filter = route.filter, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
                     return@composable
@@ -153,8 +161,7 @@ private fun AppNavHost() {
                     topicId = route.topicId,
                     filter = route.filter,
                     onClose = { nav.popBackStack(MainRoute, inclusive = false) },
-                    // La leçon s'ouvre par-dessus la révision ; la fermer ramène au parcours.
-                    onOpenLesson = { id -> nav.navigate(ActivityRoute(id, fromReview = true)) { launchSingleTop = true } },
+                    onOpenLesson = openLesson,
                 )
             }
             composable<BadgesRoute> {

@@ -53,6 +53,7 @@ private enum class Tab(val label: Int, val icon: LouraIcon) {
 @Composable
 fun MainScreen(
     onOpenActivity: (String) -> Unit,
+    onStartAll: () -> Unit,
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
     onStartConjugation: (String?, String?) -> Unit,
@@ -96,6 +97,7 @@ fun MainScreen(
                 when (Tab.entries[tab]) {
                     Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges)
                     Tab.REVIEW -> ReviewScreen(
+                        onStartAll = onStartAll,
                         onStartVocabulary = onStartVocabulary,
                         onStartGrammar = onStartGrammar,
                         onStartConjugation = onStartConjugation,

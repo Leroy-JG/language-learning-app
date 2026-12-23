@@ -10,6 +10,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -49,6 +51,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -125,6 +128,7 @@ import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.conjugation.learnedItems
+import io.github.leroyjg.arabe.ui.conjugation.rememberConjugationProgress
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
@@ -155,6 +159,8 @@ object VocabularyFilter {
 /** Onglet « Réviser » : vocabulaire et grammaire, avec la maîtrise de chaque élément, et conjugaison. */
 @Composable
 fun ReviewScreen(
+    /** « Tout réviser » : les trois révisions du jour dans une seule séance. */
+    onStartAll: () -> Unit,
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
     /** Un verbe (ou null) et le filtre : [ReviewKind.EXTRA], un nombre de minutes, ou null pour la conjugaison du jour. */
@@ -183,20 +189,24 @@ fun ReviewScreen(
                 val block = DailyReview.vocabularyBlock(container.dailyReview, planner, all, today, typing).toSet()
                 val due = planner.itemCards(all).filter { scheduler.isDue(it, today) }
                 val left = due.filter { it.key in block }
-                val seconds = left.sumOf { planner.vocabularyCost(it, today, typing) }
-                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.vocabularyCost(it, today, typing) })
             }
             val grammarDaily = remember(all, today) {
                 val block = DailyReview.grammarBlock(container.dailyReview, planner, all, today).toSet()
                 val due = planner.grammarCards(all).filter { scheduler.isDue(it, today) }
                 val left = due.filter { it.key in block }
-                val seconds = left.sumOf { planner.grammarCost(it, today) }
-                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.grammarCost(it, today) })
             }
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
             val conjugations by container.content.conjugations.collectAsStateWithLifecycle()
+            val conjugation = rememberConjugationProgress(course, conjugations, all, today, typing)
+            // Ce qui reste aujourd'hui, tous modules confondus : le grand bouton le révise d'un coup, le même sur les trois onglets.
+            val left = listOf(vocabularyDaily.remaining, grammarDaily.remaining, conjugation?.daily?.remaining ?: 0)
+            var showAll by rememberSaveable { mutableStateOf(false) }
+            val openAll = { showAll = true }.takeIf { left.sum() > 0 }
+            val othersOf = { t: Int -> left.indices.filter { it != t && left[it] > 0 }.map { MODULES[it] } }
             // Le verbe dont le tableau est ouvert (son élément).
             var openVerb by rememberSaveable { mutableStateOf<String?>(null) }
             // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
@@ -284,10 +294,12 @@ fun ReviewScreen(
                             saved = saved,
                             today = today,
                             daily = vocabularyDaily,
+                            others = othersOf(0),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onStart = onStartVocabulary,
+                            onStartAll = openAll,
                             onToggleSaved = { id, value -> container.review.setSaved(id, value) },
                             onGoLearn = onGoLearn,
                         )
@@ -296,13 +308,14 @@ fun ReviewScreen(
                             course = course,
                             index = conjugations,
                             cards = all,
-                            today = today,
-                            typing = typing,
+                            progress = conjugation,
+                            others = othersOf(2),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onOpen = { openVerb = it.item },
                             onStart = { filter -> onStartConjugation(null, filter) },
+                            onStartAll = openAll,
                             onGoLearn = onGoLearn,
                         )
                     } else {
@@ -313,10 +326,12 @@ fun ReviewScreen(
                             cards = planner.grammarCards(all),
                             today = today,
                             daily = grammarDaily,
+                            others = othersOf(1),
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
                             onStart = onStartGrammar,
+                            onStartAll = openAll,
                             onOpenActivity = onOpenActivity,
                             onGoLearn = onGoLearn,
                         )
@@ -334,6 +349,18 @@ fun ReviewScreen(
                     },
                 )
             }
+            if (showAll && openAll != null) {
+                FullReviewSheet(
+                    vocabularyDaily,
+                    grammarDaily,
+                    conjugation?.daily,
+                    onDismiss = { showAll = false },
+                    onStart = {
+                        showAll = false
+                        onStartAll()
+                    },
+                )
+            }
             if (showStats && reviewStats != null) {
                 StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
             }
@@ -343,6 +370,9 @@ fun ReviewScreen(
 
 private val TAB_TITLES = listOf(R.string.review_vocabulary, R.string.review_grammar, R.string.review_conjugation)
 private val TAB_SEARCHES = listOf(R.string.review_search, R.string.review_search_grammar, R.string.conjugation_search)
+
+/** « le vocabulaire », « la grammaire », « la conjugaison » : ce qui reste, dans la phrase d'un bandeau. */
+private val MODULES = listOf(R.string.review_the_vocabulary, R.string.review_the_grammar, R.string.review_the_conjugation)
 
 // ---------------------------------------------------------------- vocabulaire
 
@@ -367,10 +397,14 @@ private fun VocabularyTab(
     saved: Set<String>,
     today: Long,
     daily: DailyProgress,
+    /** Ce qui reste à réviser aujourd'hui dans les autres onglets. */
+    others: List<Int>,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
+    /** « Tout réviser » ; null : il ne reste rien aujourd'hui. */
+    onStartAll: (() -> Unit)?,
     onToggleSaved: (String, Boolean) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -414,10 +448,10 @@ private fun VocabularyTab(
             (arabicNeedle.isNotEmpty() && e.arSearch.contains(arabicNeedle))
         inFilter && inSearch
     }
-    val canStart = when (filter) {
+    // Une liste choisie (« À travailler », favoris…) se révise seule ; sans choix, le bouton révise tout ce qui reste du jour.
+    val startFiltered = when (filter) {
+        null -> false
         VocabularyFilter.SAVED -> saved.any { course.item(it) != null }
-        // Sans filtre : le bloc du jour, tant qu'il en reste.
-        null -> daily.remaining > 0
         else -> (counts[wanted] ?: 0) > 0
     }
 
@@ -440,6 +474,10 @@ private fun VocabularyTab(
                             daily = daily,
                             title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
                             doneTitle = stringResource(R.string.review_daily_done),
+                            idleTitle = stringResource(R.string.review_up_to_date),
+                            action = stringResource(R.string.review_start_vocabulary),
+                            others = others,
+                            onStart = { onStart(null) },
                         )
                     }
                     if (daily.remaining == 0 && daily.extra > 0) {
@@ -491,12 +529,13 @@ private fun VocabularyTab(
                     )
                 }
             }
-            if (canStart && !results) {
-                StartButton(
-                    text = stringResource(if (filter == null) R.string.review_start_vocabulary else R.string.review_start_filtered),
-                    onClick = { onStart(filter) },
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                )
+            val place = Modifier.align(Alignment.BottomEnd).padding(16.dp)
+            if (results) {
+                // Pendant une recherche, rien ne cache les résultats.
+            } else if (startFiltered) {
+                StartButton(stringResource(R.string.review_start_filtered), onClick = { onStart(filter) }, modifier = place)
+            } else if (filter == null && onStartAll != null) {
+                StartButton(stringResource(R.string.review_all), onClick = onStartAll, modifier = place)
             }
         }
     }
@@ -508,7 +547,7 @@ internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
-private fun DueBanner(title: String, text: String? = null) {
+private fun DueBanner(title: String, text: String? = null, action: String? = null, onAction: () -> Unit = {}) {
     val star = Color.White.copy(alpha = 0.13f)
     Box(
         Modifier.fillMaxWidth()
@@ -517,21 +556,43 @@ private fun DueBanner(title: String, text: String? = null) {
             .drawBehind { lamLogo(Offset(size.width - 44.dp.toPx(), size.height / 2), 132.dp.toPx(), star, 2.dp.toPx()) }
             .padding(20.dp),
     ) {
-        Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
-            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f)) }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Les textes laissent sa place au lām ; le bouton, lui, peut passer devant.
+            val aside = Modifier.padding(end = 56.dp)
+            Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = aside)
+            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), modifier = aside) }
+            // Ce module seulement : en contour, pour laisser la première place à « Tout réviser ».
+            action?.let {
+                OutlinedButton(
+                    onClick = onAction,
+                    modifier = Modifier.padding(top = 6.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)),
+                    contentPadding = PaddingValues(horizontal = 18.dp, vertical = 6.dp),
+                ) { Text(it, style = MaterialTheme.typography.labelLarge) }
+            }
         }
     }
 }
 
-/** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
+/**
+ * Le bandeau d'un module : ce qu'il reste aujourd'hui, la durée et de quoi le réviser seul ([action]) ; puis « terminé »
+ * ([doneTitle]), ou « à jour » s'il n'y avait rien ([idleTitle]). Une fois ce module fini, il rappelle ce qui reste dans les
+ * [others], pour qu'on ne croie pas avoir tout révisé.
+ */
 @Composable
-internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String) {
-    when {
-        daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
-        daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
-        else -> DueBanner(stringResource(R.string.review_up_to_date))
+internal fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleTitle: String, action: String, others: List<Int>, onStart: () -> Unit) {
+    if (daily.remaining > 0) {
+        DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes), action, onStart)
+        return
     }
+    val text = when (others.size) {
+        0 -> stringResource(R.string.review_daily_done_text).takeIf { daily.done }
+        1 -> stringResource(R.string.review_left_one, stringResource(others[0]))
+        else -> stringResource(R.string.review_left_two, stringResource(others[0]), stringResource(others[1]))
+    }
+    DueBanner(if (daily.done) doneTitle else idleTitle, text)
 }
 
 /** Lien discret pour revoir, si on le souhaite, ce qui reste à revoir aujourd'hui une fois le bloc fini. */
@@ -797,10 +858,12 @@ private fun GrammarTab(
     cards: List<ReviewCard>,
     today: Long,
     daily: DailyProgress,
+    others: List<Int>,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
+    onStartAll: (() -> Unit)?,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
 ) {
@@ -885,6 +948,10 @@ private fun GrammarTab(
                         daily = daily,
                         title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
                         doneTitle = stringResource(R.string.review_daily_done_grammar),
+                        idleTitle = stringResource(R.string.review_up_to_date_grammar),
+                        action = stringResource(R.string.review_start_grammar),
+                        others = others,
+                        onStart = { onStart(null) },
                     )
                 }
                 if (moreLink) {
@@ -946,11 +1013,10 @@ private fun GrammarTab(
                     }
                 }
             }
-            // Le bloc du jour, tant qu'il en reste ; un point précis se révise depuis sa fiche.
-            if (daily.remaining > 0 && found == null) {
+            if (onStartAll != null && found == null) {
                 StartButton(
-                    text = stringResource(R.string.review_start_grammar),
-                    onClick = { onStart(null) },
+                    text = stringResource(R.string.review_all),
+                    onClick = onStartAll,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }

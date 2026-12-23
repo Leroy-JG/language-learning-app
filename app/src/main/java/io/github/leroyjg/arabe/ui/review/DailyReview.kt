@@ -26,8 +26,15 @@ object DailyReview {
         store.block(DailyReviewStore.CONJUGATION, today, keepEmpty = false) { planner.dailyBlock() }
 }
 
-/** Où en est le bloc du jour : ce qu'il reste à faire dedans, ce qui reste à revoir en dehors, la durée estimée. */
-class DailyProgress(val blockSize: Int, val remaining: Int, val extra: Int, val minutes: Int) {
+/** Où en est le bloc du jour : ce qu'il reste à faire dedans, ce qui reste à revoir en dehors, la durée estimée ([seconds]). */
+class DailyProgress(val blockSize: Int, val remaining: Int, val extra: Int, val seconds: Int) {
+    val minutes: Int get() = minutesOf(seconds)
+
     /** Le bloc avait quelque chose à faire et tout est fait. */
     val done: Boolean get() = blockSize > 0 && remaining == 0
+
+    companion object {
+        /** Une durée en minutes, arrondie au-dessus. */
+        fun minutesOf(seconds: Int): Int = ((seconds + 59) / 60).coerceAtLeast(1)
+    }
 }

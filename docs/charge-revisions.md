@@ -135,3 +135,31 @@ Un premier bloc de 15 minutes de vocabulaire et 10 de grammaire : ramené à 12 
   (« Ce que tu as déjà révisé est enregistré. ») ; un point de grammaire est noté dès que ses exercices sont faits.
 - Fin d'une révision de grammaire : la liste des points (✓ / ✗) et « Revoir la leçon › » sous un point raté deux
   fois de suite.
+
+## « Tout réviser » : une seule séance pour les trois modules (demande de l'utilisateur, 23 décembre)
+
+Sa crainte : on arrive dans Réviser sur Vocabulaire, on appuie sur le gros bouton, on finit… et l'on croit avoir tout révisé, alors
+qu'il reste la grammaire et la conjugaison.
+
+- **Le grand bouton « Tout réviser »** (il s'appelait « Réviser maintenant ») est le même sur les trois onglets et révise **tout ce qui
+  reste des trois blocs du jour** (12 + 8 + 5 minutes au plus), questions mélangées. Il disparaît quand il ne reste rien.
+- **Avant la séance, une fiche monte du bas** : « Révisions du jour », « Questions mélangées, environ N minutes. », une ligne par module
+  qui a encore quelque chose (46 mots, 11 points, 5 formes), « Commencer ». Rien de plus : on la comprend vite avec l'habitude.
+- **Chaque onglet garde sa révision à lui**, dans son bandeau vert (« Réviser les mots », « Réviser la grammaire », « Réviser la
+  conjugaison ») ; les listes choisies (« À travailler », favoris…) aussi. Un module fini rappelle ce qui reste ailleurs : « Il reste la
+  grammaire et la conjugaison. »
+- **Le mélange** (`ReviewMix`, `core/review`) : chaque suite garde son ordre et s'étale du début à la fin, avec une part de hasard. Le
+  rappel d'une règle fragile reste collé à sa première question. Les mots passent par vagues de 12, les plus menacés d'oubli d'abord. Les
+  deux jeux de conjugaison (trier, Mémory), qui ne notent rien, n'y sont pas.
+- **Comme dans Anki** : chaque réponse est notée tout de suite dans la répétition espacée de son module (mot, point de grammaire, forme),
+  exactement comme dans les séances séparées ; une question ratée revient environ 15 questions plus loin, sans attendre la fin.
+- **On peut quitter à tout moment** : ce qui est répondu est fait, le bouton reprend le reste. À partir de 10 réponses, la séance quittée
+  compte dans la régularité.
+- **Enregistrement** : la séance s'écrit comme trois révisions (`revision:vocabulaire`, `revision:grammaire`, `revision:conjugaison`) ;
+  badges, régularité et temps d'étude comptent donc comme d'habitude, sans double compte.
+- **La fin** ne montre que ce qui a été raté (« À retenir ») : mots, points de grammaire, formes.
+- Le réglage « Mots par séance » ne concerne que « Réviser les mots ».
+- Mesuré ce jour-là : un point fragile prend environ 4 minutes (rappel d'une minute et 8 exercices), et non 2 ; un point en révision
+  courte, 40 secondes. Le bloc de 8 minutes contient donc un ou deux points fragiles, ou une douzaine de points sûrs.
+- Code : `ui/review/FullReview.kt` (fiche, composition, séance), `SessionKind.FullReview`. Contrôle : `tools/apercu-ecrans/run.sh
+  tout-controle` joue des séances entières et vérifie chaque note, ce qui reste et l'historique.

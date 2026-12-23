@@ -55,7 +55,9 @@
     <string name="review_search_grammar">Rechercher une règle</string>
     <string name="review_search_grammar_hint">Une règle, en français ou en arabe</string>
     <string name="review_search_none">Aucun résultat.</string>
-    <string name="review_up_to_date">Tout est à jour\u00A0!</string>
+    <string name="review_up_to_date">Vocabulaire à jour\u00A0!</string>
+    <string name="review_up_to_date_grammar">Grammaire à jour\u00A0!</string>
+    <string name="conjugation_up_to_date">Conjugaison à jour\u00A0!</string>
     <!-- Conjugaison (docs/conjugaison.md) -->
     <string name="review_conjugation">Conjugaison</string>
     <string name="conjugation_search">Rechercher un verbe</string>
@@ -77,10 +79,10 @@
     <string name="conjugation_locked_tense">Ce temps s\'ouvre avec la leçon «\u00A0%1$s\u00A0» (%2$s).</string>
     <!-- Entraînement de conjugaison : la conjugaison du jour (5 minutes au plus), la suite, un verbe. -->
     <plurals name="conjugation_daily">
-        <item quantity="one">Conjugaison du jour\u00A0: %1$d forme</item>
-        <item quantity="other">Conjugaison du jour\u00A0: %1$d formes</item>
+        <item quantity="one">%1$d forme à réviser</item>
+        <item quantity="other">%1$d formes à réviser</item>
     </plurals>
-    <string name="conjugation_daily_done">Conjugaison du jour terminée\u00A0!</string>
+    <string name="conjugation_daily_done">Conjugaison terminée\u00A0!</string>
     <plurals name="conjugation_daily_more">
         <item quantity="one">Réviser l\'autre forme du jour</item>
         <item quantity="other">Réviser les %1$d autres formes du jour</item>
@@ -157,20 +159,46 @@
     <string name="badge_share_text_secret">J\'ai gagné le badge secret %1$s «\u00A0%2$s\u00A0» sur Loura, l\'app pour apprendre l\'arabe\u00A0! %3$s.</string>
     <!-- Bloc de révision du jour : 12 minutes de vocabulaire, 8 minutes de grammaire au plus. -->
     <plurals name="review_daily_words">
-        <item quantity="one">Révisions du jour\u00A0: %1$d mot</item>
-        <item quantity="other">Révisions du jour\u00A0: %1$d mots</item>
+        <item quantity="one">%1$d mot à réviser</item>
+        <item quantity="other">%1$d mots à réviser</item>
     </plurals>
     <plurals name="review_daily_points">
-        <item quantity="one">Grammaire du jour\u00A0: %1$d point</item>
-        <item quantity="other">Grammaire du jour\u00A0: %1$d points</item>
+        <item quantity="one">%1$d point à réviser</item>
+        <item quantity="other">%1$d points à réviser</item>
     </plurals>
     <plurals name="review_daily_minutes">
         <item quantity="one">Environ %1$d minute.</item>
         <item quantity="other">Environ %1$d minutes.</item>
     </plurals>
-    <string name="review_daily_done">Révisions du jour terminées\u00A0!</string>
-    <string name="review_daily_done_grammar">Grammaire du jour terminée\u00A0!</string>
+    <string name="review_daily_done">Vocabulaire terminé\u00A0!</string>
+    <string name="review_daily_done_grammar">Grammaire terminée\u00A0!</string>
     <string name="review_daily_done_text">Reviens demain pour la suite.</string>
+    <!-- Un module est fini mais pas les autres : « Il reste la grammaire et la conjugaison. » -->
+    <string name="review_left_one">Il reste %1$s.</string>
+    <string name="review_left_two">Il reste %1$s et %2$s.</string>
+    <string name="review_the_vocabulary">le vocabulaire</string>
+    <string name="review_the_grammar">la grammaire</string>
+    <string name="review_the_conjugation">la conjugaison</string>
+    <!-- « Tout réviser » : les trois révisions du jour en une seule séance, et la fiche qui l'annonce. -->
+    <string name="review_all">Tout réviser</string>
+    <string name="review_all_title">Révisions du jour</string>
+    <plurals name="review_all_mixed">
+        <item quantity="one">Questions mélangées, environ %1$d minute.</item>
+        <item quantity="other">Questions mélangées, environ %1$d minutes.</item>
+    </plurals>
+    <plurals name="review_all_words">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <plurals name="review_all_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="review_all_forms">
+        <item quantity="one">%1$d forme</item>
+        <item quantity="other">%1$d formes</item>
+    </plurals>
+    <string name="review_all_start">Commencer</string>
     <plurals name="review_daily_more_words">
         <item quantity="one">Réviser l\'autre mot du jour</item>
         <item quantity="other">Réviser les %1$d autres mots du jour</item>
@@ -206,7 +234,7 @@
         <item quantity="one">Prochaine révision dans %1$d jour</item>
         <item quantity="other">Prochaine révision dans %1$d jours</item>
     </plurals>
-    <string name="review_start_vocabulary">Réviser maintenant</string>
+    <string name="review_start_vocabulary">Réviser les mots</string>
     <string name="review_start_filtered">Réviser ces mots</string>
     <string name="review_start_grammar">Réviser la grammaire</string>
     <string name="review_empty_vocabulary">Termine ta première leçon\u00A0: ses mots apparaîtront ici.</string>
@@ -444,6 +472,7 @@
     <!-- Fin de séance -->
     <string name="end_title">Leçon terminée\u00A0!</string>
     <string name="end_review_title">Révision terminée\u00A0!</string>
+    <string name="end_full_review_title">Révisions du jour terminées\u00A0!</string>
     <string name="end_quiz_passed">Bilan réussi\u00A0!</string>
     <string name="end_quiz_failed">Bilan à refaire</string>
     <string name="end_quiz_failed_hint">Il faut au moins 70\u00A0% de bonnes réponses du premier coup. Relis les leçons du chapitre et réessaie\u00A0!</string>
