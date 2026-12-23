@@ -45,6 +45,13 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   liaison (« aʿtadhara » pour اِعْتَذَرَ). 112 ont été redemandés à la voix ; quatre formes conjuguées résistaient après douze prises
   (اِعْتَمَرَا, اِعْتَمِرَا, اِعْتَمَرْتُمْ, اِعْتَذَرْتُمْ) : leur début vient d'une forme voisine, dite par la même voix à la même hauteur, raccordé
   dans le silence du ت (`tools/voyelles_audio.py --raccord`). Vérifié avec `tools/voyelles_audio.py` (une mesure, pas une écoute).
+- **Fait (23 décembre) : dernière relecture complète du contenu, demandée par l'utilisateur.** Lus en entier : les règles, les
+  fiches de vocabulaire, les vrai / faux et les explications d'exercices de tous les cours, et les formes de base des 609 verbes.
+  Contrôlés par programme : les voyelles de tout l'arabe, les cas après les particules, les versets, l'analyse des mots des
+  dialogues, les genres et les pluriels. Une centaine de textes corrigés : impératifs à damma (اُدْعُوَنَّ, اُكْتُبَنَّ), voyelle de trop
+  sur l'alif de liaison au milieu d'une phrase, mauvaise place d'une voyelle dans une explication (« la lettre avant la
+  dernière »), citations arabes coupées, « alif » toujours au masculin. Non relus un à un à la main : les mauvaises réponses
+  des exercices et les traductions des dialogues (contrôles automatiques seulement).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
