@@ -92,6 +92,7 @@ object Scenes {
             val one = One(a, s)
             phone(w, h, d, f, dark, content = { OneScreen(one) }) {
                 if ("faux" in o) { runOnUiThread { answerWrong(one.vm) }; pump(900) }
+                if ("juste" in o) { runOnUiThread { answerRight(one.vm) }; pump(900) }
                 shot(tag)
             }
             return

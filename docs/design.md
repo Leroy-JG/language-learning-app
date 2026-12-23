@@ -92,3 +92,18 @@ Même méthode, pour les détails qui restaient : page `docs/maquettes/petits-ch
 | 5 | Haut-parleur | **C, le rond plein** : vert de Loura de jour comme de nuit, haut-parleur blanc, ondes dorées | `SpeakerButton`, `SpeakerGlyph` |
 | 6 | Jauge à côté des mots | **B, le petit trait** : le trait de Réviser en miniature, en trois parts | `MasteryGauge` |
 | 7 | Titres des encadrés | **A, garder** le surligneur | `Modifier.highlighted` |
+
+## Le mode sombre avec le vert du jour (maquettes du 23 décembre, en attente de sa réponse)
+
+Il garde le fond presque noir, mais a demandé à voir **les mêmes couleurs qu'en plein jour** à la place du vert clair, avec des textes
+blancs sur le fond sombre. Maquettes : `docs/maquettes/nuit/index.html` ; le code qui les fabrique : `variantes.patch` (à appliquer sur une
+copie du code, avec `Essai.kt` à côté de `tools/apercu-ecrans/src/` ; scène `chemin:nuit:v.nuit=loura`). **Rien dans l'app avant sa réponse.**
+
+- **A** : aujourd'hui (vert clair `#5ED3A0`, texte foncé dessus).
+- **B, « loura »** (le conseil) : tout ce qui est plein (boutons, anneaux, barres, interrupteurs, icônes, traits de maîtrise, bouton et
+  coche ou croix de la correction) prend la couleur du mode clair ; les petits textes qui étaient verts deviennent blancs, et le rond
+  d'une leçon prend l'encre pleine sous un mot blanc.
+- **C, « loura2 »** : pareil, mais les petits textes gardent le vert clair.
+
+Dans le code, cela demande de séparer la couleur des aplats (`fill`) de celle des textes (`primary`) : le vert du jour, posé en petit sur
+le noir, n'a qu'un contraste de 3,4 (il en faut 4,5 pour lire).

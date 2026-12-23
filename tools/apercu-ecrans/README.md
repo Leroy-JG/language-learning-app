@@ -13,7 +13,7 @@ Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène
 - `accueil`, `accueil-plein`, `chemin` (trois leçons faites), `accordeon`, `changer`, `feuille` (une leçon), `suivante` (le bouton « Leçon suivante »), `liste:medine-t4.l17` (les leçons d'un chapitre),
   `stats`, `vide`, `reviser`, `mots`, `loupe`, `reglages`, `reglages-bas`, `badges`, `badge`, `bienvenue`, `signaler`, `bulle`,
   `fin-lecon`, `fin-quiz`, `fin-quiz-0` (bilan raté), `tout-juste` (chaque exercice répondu juste) ;
-- ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` pour voir sa correction ;
+- ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` ou `:juste` pour voir sa correction ;
 - options : `w360`, `h740` (taille de l'écran), `f1.3` (texte agrandi), `a1.3` (arabe agrandi), `nuit` (thème sombre), `d1` (image
   deux fois plus petite).
 

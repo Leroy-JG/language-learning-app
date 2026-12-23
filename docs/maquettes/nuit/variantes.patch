@@ -1,0 +1,499 @@
+diff -ruN a/io/github/leroyjg/arabe/ui/LouraButton.kt b/io/github/leroyjg/arabe/ui/LouraButton.kt
+--- a/io/github/leroyjg/arabe/ui/LouraButton.kt	2026-12-23 14:23:17.185276691 +0000
++++ b/io/github/leroyjg/arabe/ui/LouraButton.kt	2026-12-23 15:02:01.039129484 +0000
+@@ -28,6 +28,7 @@
+ import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
++import io.github.leroyjg.arabe.ui.theme.AppTheme
+ import io.github.leroyjg.arabe.ui.theme.Brand
+ 
+ /*
+@@ -66,8 +67,8 @@
+     onClick: () -> Unit,
+     modifier: Modifier = Modifier,
+     enabled: Boolean = true,
+-    color: Color = MaterialTheme.colorScheme.primary,
+-    onColor: Color = MaterialTheme.colorScheme.onPrimary,
++    color: Color = AppTheme.colors.fill,
++    onColor: Color = AppTheme.colors.onFill,
+     small: Boolean = false,
+ ) {
+     val off = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+@@ -96,10 +97,11 @@
+ @Composable
+ fun LouraFloatingButton(icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+     val scheme = MaterialTheme.colorScheme
++    val vert = AppTheme.colors.fill
+     // La fente est peinte : la liste qui défile dessous ne doit pas s'y voir.
+-    Surface(onClick = onClick, modifier = modifier, shape = Corners, color = scheme.background, contentColor = scheme.onPrimary, shadowElevation = 8.dp) {
++    Surface(onClick = onClick, modifier = modifier, shape = Corners, color = scheme.background, contentColor = AppTheme.colors.onFill, shadowElevation = 8.dp) {
+         Row(
+-            Modifier.drawBehind { body(scheme.primary, Brand.Gold, 36.dp) }.heightIn(min = 56.dp).padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
++            Modifier.drawBehind { body(vert, Brand.Gold, 36.dp) }.heightIn(min = 56.dp).padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+             verticalAlignment = Alignment.CenterVertically,
+         ) {
+             Box(Modifier.weight(1f, fill = false)) { content() }
+diff -ruN a/io/github/leroyjg/arabe/ui/LouraIcons.kt b/io/github/leroyjg/arabe/ui/LouraIcons.kt
+--- a/io/github/leroyjg/arabe/ui/LouraIcons.kt	2026-12-23 14:47:25.949850323 +0000
++++ b/io/github/leroyjg/arabe/ui/LouraIcons.kt	2026-12-23 15:02:01.040918651 +0000
+@@ -157,7 +157,7 @@
+ /** Affiche [icon] ; avec [tint], d'une seule couleur (sur un bouton, une touche). */
+ @Composable
+ fun LouraIcon(icon: LouraIcon, modifier: Modifier = Modifier, size: Dp = 22.dp, tint: Color = Color.Unspecified) {
+-    val green = MaterialTheme.colorScheme.primary
++    val green = AppTheme.colors.fill
+     val colors = AppTheme.colors
+     // Dessinée à part, puis posée : un trou perce l'icône, pas l'écran.
+     Canvas(modifier.size(size).graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)) {
+@@ -218,7 +218,7 @@
+ @Composable
+ fun LouraFlag(modifier: Modifier = Modifier, size: Dp = 96.dp) {
+     // Sur fond sombre, une hampe vert foncé ne se verrait pas.
+-    val pole = MaterialTheme.colorScheme.primary
++    val pole = AppTheme.colors.fill
+     Drawing(size, modifier) {
+         val line = Stroke(6f, cap = StrokeCap.Round)
+         drawLine(pole, Offset(25f, 12f), Offset(25f, 86f), line.width, line.cap)
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt b/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt
+--- a/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt	2026-12-23 14:24:00.881708083 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt	2026-12-23 15:02:01.030497066 +0000
+@@ -69,7 +69,9 @@
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.scale
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.StrokeCap
++import androidx.compose.ui.graphics.luminance
+ import androidx.compose.ui.res.pluralStringResource
+ import androidx.compose.ui.res.stringArrayResource
+ import androidx.compose.ui.res.stringResource
+@@ -564,7 +566,7 @@
+         LinearProgressIndicator(
+             progress = { animated },
+             modifier = Modifier.weight(1f).height(12.dp),
+-            color = MaterialTheme.colorScheme.primary,
++            color = AppTheme.colors.fill,
+             trackColor = MaterialTheme.colorScheme.surfaceVariant,
+             strokeCap = StrokeCap.Round,
+             gapSize = 0.dp,
+@@ -740,6 +742,8 @@
+         Verdict.CORRECT_WITH_REMARK -> colors.remark to colors.remarkContainer
+         Verdict.WRONG -> colors.wrong to colors.wrongContainer
+     }
++    val plein = when (feedback.verdict) { Verdict.CORRECT -> colors.correctFill; Verdict.CORRECT_WITH_REMARK -> colors.remarkFill; Verdict.WRONG -> colors.wrongFill }
++    val surPlein = if (plein.luminance() < 0.25f) Color.White else MaterialTheme.colorScheme.surface
+     val praise = stringArrayResource(R.array.praise)
+     // L'élève a écrit un autre mot, juste aussi : on le lui dit, puis on montre celui qu'on travaille.
+     val otherWord = AnswerMatcher.Remark.OTHER_WORD in feedback.remarks
+@@ -766,13 +770,13 @@
+         ) {
+             Row(verticalAlignment = Alignment.CenterVertically) {
+                 Box(
+-                    Modifier.size(34.dp).scale(iconScale.value).background(accent, CircleShape),
++                    Modifier.size(34.dp).scale(iconScale.value).background(plein, CircleShape),
+                     contentAlignment = Alignment.Center,
+                 ) {
+                     Icon(
+                         if (feedback.verdict == Verdict.WRONG) Icons.Filled.Close else Icons.Filled.Check,
+                         contentDescription = null,
+-                        tint = MaterialTheme.colorScheme.surface,
++                        tint = surPlein,
+                         modifier = Modifier.size(22.dp),
+                     )
+                 }
+@@ -823,8 +827,8 @@
+             stringResource(R.string.continue_),
+             onClick = onContinue,
+             modifier = Modifier.fillMaxWidth(),
+-            color = accent,
+-            onColor = MaterialTheme.colorScheme.surface,
++            color = plein,
++            onColor = surPlein,
+         )
+     }
+ }
+@@ -953,7 +957,7 @@
+         }
+         if (!failedQuiz) {
+             Confetti(
+-                colors = listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary),
++                colors = listOf(colors.fill, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary),
+                 modifier = Modifier.fillMaxSize(),
+             )
+         }
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/Games.kt b/io/github/leroyjg/arabe/ui/activity/Games.kt
+--- a/io/github/leroyjg/arabe/ui/activity/Games.kt	2026-12-22 17:23:07.917093940 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/Games.kt	2026-12-23 15:02:01.032877253 +0000
+@@ -158,7 +158,7 @@
+                             onClick = { sortSound(card, item)?.let { playback.play(it) } },
+                             shape = RoundedCornerShape(20.dp),
+                             color = MaterialTheme.colorScheme.surface,
+-                            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
++                            border = BorderStroke(2.dp, AppTheme.colors.fill),
+                             shadowElevation = 4.dp,
+                             modifier = Modifier.size(width, height),
+                         ) {
+@@ -496,7 +496,7 @@
+             // Dos de la carte : couleur de l'app et logo (lām) en contour.
+             Box(
+                 Modifier.fillMaxSize()
+-                    .background(scheme.primary, RoundedCornerShape(14.dp))
++                    .background(AppTheme.colors.fill, RoundedCornerShape(14.dp))
+                     .drawBehind {
+                         lamLogo(Offset(size.width / 2, size.height / 2), size.minDimension * 0.62f, starColor, 2.dp.toPx())
+                     }
+@@ -508,7 +508,7 @@
+                 Modifier.fillMaxSize()
+                     .graphicsLayer { rotationY = 180f }
+                     .background(if (found) colors.correctContainer else scheme.surface, RoundedCornerShape(14.dp))
+-                    .border(if (found) 2.5.dp else 1.5.dp, if (found) colors.correct else scheme.secondary, RoundedCornerShape(14.dp))
++                    .border(if (found) 2.5.dp else 1.5.dp, if (found) colors.correctFill else scheme.secondary, RoundedCornerShape(14.dp))
+                     .padding(horizontal = MEMORY_PADDING_SIDE, vertical = MEMORY_PADDING_TOP),
+                 contentAlignment = Alignment.Center,
+             ) { content() }
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt b/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt
+--- a/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt	2026-12-23 14:59:47.297279474 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt	2026-12-23 15:02:01.038174607 +0000
+@@ -1010,8 +1010,8 @@
+     val colors = AppTheme.colors
+     val scheme = MaterialTheme.colorScheme
+     val (border, background) = when (state) {
+-        ChoiceState.CORRECT -> colors.correct to colors.correctContainer
+-        ChoiceState.WRONG -> colors.wrong to colors.wrongContainer
++        ChoiceState.CORRECT -> colors.correctFill to colors.correctContainer
++        ChoiceState.WRONG -> colors.wrongFill to colors.wrongContainer
+         ChoiceState.SELECTED -> scheme.secondary to scheme.secondaryContainer
+         else -> scheme.outline to scheme.surface
+     }
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/TableViews.kt b/io/github/leroyjg/arabe/ui/activity/TableViews.kt
+--- a/io/github/leroyjg/arabe/ui/activity/TableViews.kt	2026-12-22 16:51:49.748806048 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/TableViews.kt	2026-12-23 15:02:01.034741702 +0000
+@@ -116,8 +116,8 @@
+     val (border, background) = when {
+         checked && result?.verdict == AnswerMatcher.Verdict.WRONG -> colors.wrong to colors.wrongContainer
+         checked && result?.verdict == AnswerMatcher.Verdict.CORRECT_WITH_REMARK -> colors.remark to colors.remarkContainer
+-        checked -> colors.correct to colors.correctContainer
+-        focused -> scheme.primary to scheme.surface
++        checked -> colors.correctFill to colors.correctContainer
++        focused -> colors.fill to scheme.surface
+         else -> scheme.outline to scheme.surface
+     }
+     Column(
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/Widgets.kt b/io/github/leroyjg/arabe/ui/activity/Widgets.kt
+--- a/io/github/leroyjg/arabe/ui/activity/Widgets.kt	2026-12-23 14:59:57.008969450 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/Widgets.kt	2026-12-23 15:02:01.036100159 +0000
+@@ -116,8 +116,8 @@
+     val (border, background) = when (state) {
+         ChoiceState.IDLE, ChoiceState.DISABLED -> scheme.outline to scheme.surface
+         ChoiceState.SELECTED -> scheme.secondary to scheme.secondaryContainer
+-        ChoiceState.CORRECT -> colors.correct to colors.correctContainer
+-        ChoiceState.WRONG -> colors.wrong to colors.wrongContainer
++        ChoiceState.CORRECT -> colors.correctFill to colors.correctContainer
++        ChoiceState.WRONG -> colors.wrongFill to colors.wrongContainer
+     }
+     val haptics = rememberHaptics()
+     Surface(
+@@ -179,8 +179,8 @@
+     val colors = AppTheme.colors
+     val scheme = MaterialTheme.colorScheme
+     val (border, background) = when (state) {
+-        ChoiceState.CORRECT -> colors.correct to colors.correctContainer
+-        ChoiceState.WRONG -> colors.wrong to colors.wrongContainer
++        ChoiceState.CORRECT -> colors.correctFill to colors.correctContainer
++        ChoiceState.WRONG -> colors.wrongFill to colors.wrongContainer
+         ChoiceState.SELECTED -> scheme.secondary to scheme.secondaryContainer
+         else -> scheme.outline to scheme.surface
+     }
+diff -ruN a/io/github/leroyjg/arabe/ui/activity/WritingViews.kt b/io/github/leroyjg/arabe/ui/activity/WritingViews.kt
+--- a/io/github/leroyjg/arabe/ui/activity/WritingViews.kt	2026-12-22 17:17:46.137580010 +0000
++++ b/io/github/leroyjg/arabe/ui/activity/WritingViews.kt	2026-12-23 15:02:01.038864319 +0000
+@@ -51,6 +51,7 @@
+ import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
+ import io.github.leroyjg.arabe.ui.text.RichText
+ import io.github.leroyjg.arabe.ui.text.arabicStyle
++import io.github.leroyjg.arabe.ui.theme.AppTheme
+ 
+ /** Lettres qui ne s'attachent jamais à la lettre suivante (pas de trait de liaison après elles). */
+ private const val NON_JOINING = "اأإآٱدذرزوؤءة"
+@@ -85,7 +86,7 @@
+         modifier.fillMaxWidth()
+             .heightIn(min = 72.dp)
+             .background(scheme.surfaceContainerLow, RoundedCornerShape(16.dp))
+-            .border(2.dp, if (active) scheme.primary else scheme.outline, RoundedCornerShape(16.dp))
++            .border(2.dp, if (active) AppTheme.colors.fill else scheme.outline, RoundedCornerShape(16.dp))
+             .padding(horizontal = 14.dp, vertical = 4.dp),
+         contentAlignment = Alignment.CenterEnd,
+     ) {
+diff -ruN a/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt b/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt
+--- a/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt	2026-12-23 14:24:00.882276229 +0000
++++ b/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt	2026-12-23 15:02:01.029237954 +0000
+@@ -70,6 +70,7 @@
+ import io.github.leroyjg.arabe.ui.LocalAppContainer
+ import io.github.leroyjg.arabe.ui.LouraButton
+ import io.github.leroyjg.arabe.ui.SectionTitle
++import io.github.leroyjg.arabe.ui.theme.AppTheme
+ import io.github.leroyjg.arabe.ui.theme.Brand
+ import java.io.File
+ import java.text.Collator
+@@ -102,7 +103,7 @@
+ /** Petite médaille dessinée : deux rubans verts en V et une pièce dorée cerclée, aux formes arrondies. */
+ @Composable
+ private fun MedalIcon(modifier: Modifier = Modifier) {
+-    val green = MaterialTheme.colorScheme.primary
++    val green = AppTheme.colors.fill
+     val gold = MaterialTheme.colorScheme.secondary
+     Canvas(modifier) {
+         val w = size.width
+diff -ruN a/io/github/leroyjg/arabe/ui/home/HomeScreen.kt b/io/github/leroyjg/arabe/ui/home/HomeScreen.kt
+--- a/io/github/leroyjg/arabe/ui/home/HomeScreen.kt	2026-12-23 14:59:57.013654044 +0000
++++ b/io/github/leroyjg/arabe/ui/home/HomeScreen.kt	2026-12-23 15:03:33.716827910 +0000
+@@ -72,6 +72,7 @@
+ import androidx.compose.ui.draw.rotate
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.StrokeCap
+ import androidx.compose.ui.layout.LayoutCoordinates
+ import androidx.compose.ui.layout.boundsInWindow
+@@ -80,6 +81,7 @@
+ import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.lerp
+ import androidx.compose.ui.res.painterResource
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.semantics.clearAndSetSemantics
+@@ -334,7 +336,7 @@
+  */
+ @Composable
+ private fun LouraCheck(modifier: Modifier = Modifier, contentDescription: String? = null) {
+-    val green = MaterialTheme.colorScheme.primary
++    val green = AppTheme.colors.fill
+     val gold = MaterialTheme.colorScheme.secondary
+     Canvas(modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)) {
+         val w = size.minDimension
+@@ -534,7 +536,7 @@
+     val animated by animateFloatAsState(fraction.coerceIn(0f, 1f), spring(stiffness = 120f), label = "tome")
+     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+         Box(Modifier.weight(1f).height(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant)) {
+-            Box(Modifier.fillMaxWidth(animated).fillMaxHeight().background(MaterialTheme.colorScheme.primary, CircleShape))
++            Box(Modifier.fillMaxWidth(animated).fillMaxHeight().background(AppTheme.colors.fill, CircleShape))
+         }
+         Text(stringResource(R.string.level_progress, (fraction * 100).toInt()), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+     }
+@@ -593,11 +595,11 @@
+     // Un chapitre « Défi » ou « Le grand défi » ne contient qu'un test noté.
+     val graded = chapter.activities.isNotEmpty() && chapter.activities.all { it.file.type.isGraded }
+     val scheme = MaterialTheme.colorScheme
+-    val star = scheme.primary.copy(alpha = 0.10f)
++    val star = (if (lab.Essai["nuit"].isEmpty()) scheme.primary else Color(0xFF2E9E6B)).copy(alpha = if (lab.Essai["nuit"].isEmpty()) 0.10f else 0.16f)
+     Surface(
+         shape = RoundedCornerShape(26.dp),
+         color = scheme.surface,
+-        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = 0.35f) else scheme.outlineVariant),
++        border = BorderStroke(1.dp, if (expanded) AppTheme.colors.fill.copy(alpha = if (lab.Essai["nuit"].isEmpty()) 0.35f else 0.8f) else scheme.outlineVariant),
+         shadowElevation = if (expanded) 3.dp else 1.dp,
+         modifier = Modifier.fillMaxWidth(),
+     ) {
+@@ -667,7 +669,7 @@
+     val scheme = MaterialTheme.colorScheme
+     val value = fraction.coerceIn(0f, 1f)
+     val track = scheme.surfaceVariant
+-    val fill = scheme.primary
++    val fill = AppTheme.colors.fill
+     Box(Modifier.size(LevelRingSize), contentAlignment = Alignment.Center) {
+         Canvas(Modifier.size(LevelRingSize)) {
+             val w = 4.5.dp.toPx()
+@@ -695,7 +697,7 @@
+     val animated by animateFloatAsState(fraction, spring(stiffness = 120f), label = "chapitre")
+     val rotation by animateFloatAsState(if (expanded) 180f else 0f, spring(stiffness = 400f), label = "flèche")
+     val track = scheme.surfaceVariant
+-    val fill = scheme.primary
++    val fill = AppTheme.colors.fill
+     Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
+         Canvas(Modifier.size(58.dp)) {
+             val w = 6.dp.toPx()
+@@ -779,12 +781,25 @@
+     }
+ }
+ 
++/** Maquette : les encres du mode clair, telles quelles, sous un mot blanc. */
++private val ENCRES = ActivityType.entries.associateWith { t ->
++    when (t) {
++        ActivityType.VOCABULARY -> Color(0xFF0B7A4B)
++        ActivityType.GRAMMAR -> Color(0xFF1F4F82)
++        ActivityType.DIALOGUE -> Color(0xFFB5482A)
++        ActivityType.REVIEW -> Color(0xFF6B5236)
++        ActivityType.LISTENING -> Color(0xFF8C2F45)
++        else -> Color(0xFFA87412)
++    }
++}
++
+ /** Le médaillon d'une leçon : son image, le mot arabe qu'elle enseigne, ou le symbole de sa nature. */
+ @Composable
+ private fun LessonMedal(type: ActivityType, art: LessonArt) {
++    val nuit = lab.Essai["nuit"].let { it == "loura" || it == "loura3" }
+     val color = AppTheme.colors.forType(type)
+     val image = (art as? LessonArt.Picture)?.let { IconImages.of(it.icon) }
+-    Box(Modifier.size(MedalSize).clip(CircleShape).background(color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
++    Box(Modifier.size(MedalSize).clip(CircleShape).background(if (nuit && image == null && art is LessonArt.Word) ENCRES.getValue(type) else if (lab.Essai["nuit"] == "loura3") lerp(Color(0xFFFBF8F0), ENCRES.getValue(type), 0.16f) else color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+         when {
+             image != null -> Image(painterResource(image), contentDescription = null, modifier = Modifier.size(40.dp))
+             // Muet pour un lecteur d'écran : le titre de la leçon suffit.
+@@ -793,7 +808,7 @@
+                 width = with(LocalDensity.current) { 48.dp.roundToPx() },
+                 size = 21.sp,
+                 modifier = Modifier.clearAndSetSemantics { },
+-                color = color,
++                color = if (nuit) Color.White else color,
+                 fontWeight = FontWeight.Bold,
+             )
+             else -> LouraIcon(type.symbol(), size = 30.dp)
+@@ -806,7 +821,7 @@
+ private fun LessonNode(type: ActivityType, art: LessonArt, completed: Boolean, isNext: Boolean) {
+     val scheme = MaterialTheme.colorScheme
+     val ring = when {
+-        completed -> scheme.primary
++        completed -> AppTheme.colors.fill
+         isNext -> AppTheme.colors.gold
+         else -> null
+     }
+@@ -814,7 +829,7 @@
+         if (ring != null) Box(Modifier.size(NodeSize).border(5.dp, ring, CircleShape))
+         LessonMedal(type, art)
+         val badge = when {
+-            completed -> scheme.primary
++            completed -> AppTheme.colors.fill
+             isNext -> scheme.secondary
+             else -> null
+         }
+@@ -828,7 +843,7 @@
+                 Icon(
+                     if (completed) Icons.Filled.Check else Icons.Filled.PlayArrow,
+                     contentDescription = stringResource(if (completed) R.string.lesson_done else R.string.lesson_next),
+-                    tint = if (completed) scheme.onPrimary else scheme.onSecondary,
++                    tint = if (completed) AppTheme.colors.onFill else scheme.onSecondary,
+                     modifier = Modifier.size(17.dp),
+                 )
+             }
+diff -ruN a/io/github/leroyjg/arabe/ui/home/StatsViews.kt b/io/github/leroyjg/arabe/ui/home/StatsViews.kt
+--- a/io/github/leroyjg/arabe/ui/home/StatsViews.kt	2026-12-22 17:23:07.897545186 +0000
++++ b/io/github/leroyjg/arabe/ui/home/StatsViews.kt	2026-12-23 15:02:01.047474672 +0000
+@@ -41,6 +41,7 @@
+ import io.github.leroyjg.arabe.ui.FigureRow
+ import io.github.leroyjg.arabe.ui.HeaderCount
+ import io.github.leroyjg.arabe.ui.LouraIcon
++import io.github.leroyjg.arabe.ui.theme.AppTheme
+ import java.time.LocalDate
+ 
+ /** Nombre de semaines du calendrier d'activité. */
+@@ -156,7 +157,7 @@
+ /** Couleur d'une case du calendrier : verte si une séance a été faite ce jour-là. */
+ @Composable
+ private fun dayColor(active: Boolean): Color =
+-    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
++    if (active) AppTheme.colors.fill else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+ 
+ /** Une colonne par semaine (du lundi au dimanche), la plus récente à droite. */
+ @Composable
+diff -ruN a/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt b/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt
+--- a/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt	2026-12-23 14:24:00.884172170 +0000
++++ b/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt	2026-12-23 15:02:01.049236899 +0000
+@@ -30,10 +30,11 @@
+ fun WelcomeDialog(onDone: () -> Unit) {
+     val scheme = MaterialTheme.colorScheme
+     val gold = AppTheme.colors.gold
++    val vert = AppTheme.colors.fill
+     AlertDialog(
+         onDismissRequest = {},
+         properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = false),
+-        icon = { Canvas(Modifier.size(56.dp)) { lamLogo(center, size.height, scheme.primary, nibColor = gold) } },
++        icon = { Canvas(Modifier.size(56.dp)) { lamLogo(center, size.height, vert, nibColor = gold) } },
+         title = { Text(stringResource(R.string.welcome_title), textAlign = TextAlign.Center) },
+         text = {
+             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+diff -ruN a/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt b/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt
+--- a/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt	2026-12-23 14:59:47.296077980 +0000
++++ b/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt	2026-12-23 15:02:01.043544010 +0000
+@@ -255,7 +255,11 @@
+                         query = ""
+                     }
+                 }
+-                PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
++                PrimaryTabRow(
++                    selectedTabIndex = tab,
++                    containerColor = MaterialTheme.colorScheme.background,
++                    indicator = { androidx.compose.material3.TabRowDefaults.PrimaryIndicator(Modifier.tabIndicatorOffset(tab, matchContentSize = true), width = androidx.compose.ui.unit.Dp.Unspecified, color = AppTheme.colors.fill) },
++                ) {
+                     // Trois onglets sur un petit écran : lettres plus petites et marges réduites.
+                     TAB_TITLES.forEachIndexed { i, title ->
+                         Tab(selected = tab == i, onClick = { selectTab(i) }) {
+@@ -630,8 +634,8 @@
+             .padding(horizontal = 14.dp, vertical = 12.dp),
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+-        Box(Modifier.size(40.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+-            Icon(Icons.Filled.Favorite, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
++        Box(Modifier.size(40.dp).background(AppTheme.colors.fill, CircleShape), contentAlignment = Alignment.Center) {
++            Icon(Icons.Filled.Favorite, contentDescription = null, tint = AppTheme.colors.onFill, modifier = Modifier.size(22.dp))
+         }
+         Spacer(Modifier.width(14.dp))
+         Text(stringResource(R.string.review_saved_words), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+diff -ruN a/io/github/leroyjg/arabe/ui/theme/Theme.kt b/io/github/leroyjg/arabe/ui/theme/Theme.kt
+--- a/io/github/leroyjg/arabe/ui/theme/Theme.kt	2026-12-23 14:24:00.890078450 +0000
++++ b/io/github/leroyjg/arabe/ui/theme/Theme.kt	2026-12-23 15:03:33.717278299 +0000
+@@ -77,6 +77,12 @@
+     val markerMemo: Color,
+     val markerWarning: Color,
+     val markerCulture: Color,
++    /** Les aplats verts (boutons, anneaux, barres, icônes) et ce qui se pose dessus. */
++    val fill: Color = Color(0xFF0B7A4B),
++    val onFill: Color = Color.White,
++    val correctFill: Color = Color(0xFF12864E),
++    val wrongFill: Color = Color(0xFFC0392B),
++    val remarkFill: Color = Color(0xFFB26A00),
+ ) {
+     fun forType(type: ActivityType): Color = when (type) {
+         ActivityType.VOCABULARY -> vocabulary
+@@ -201,9 +207,9 @@
+ fun appSwitchColors(): SwitchColors {
+     val c = MaterialTheme.colorScheme
+     return SwitchDefaults.colors(
+-        checkedThumbColor = c.onPrimary,
+-        checkedTrackColor = c.primary,
+-        checkedBorderColor = c.primary,
++        checkedThumbColor = AppTheme.colors.onFill,
++        checkedTrackColor = AppTheme.colors.fill,
++        checkedBorderColor = AppTheme.colors.fill,
+         uncheckedThumbColor = c.onSurfaceVariant,
+         uncheckedTrackColor = c.surfaceVariant,
+         uncheckedBorderColor = c.onSurfaceVariant,
+@@ -250,13 +256,22 @@
+ 
+ @Composable
+ fun ArabeTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
+-    CompositionLocalProvider(LocalAppColors provides if (darkTheme) DarkAppColors else LightAppColors) {
+-        MaterialTheme(
+-            colorScheme = if (darkTheme) DarkScheme else LightScheme,
+-            typography = AppTypography,
+-            content = content,
++    val nuit = if (darkTheme) lab.Essai["nuit"] else "clair"
++    val blanc = Color(0xFFF2F5F2)
++    val colors = when (nuit) {
++        "clair" -> LightAppColors
++        // Aujourd'hui : des verts clairs partout.
++        "" -> DarkAppColors.copy(fill = Color(0xFF5ED3A0), onFill = Color(0xFF003822), correctFill = DarkAppColors.correct, wrongFill = DarkAppColors.wrong, remarkFill = DarkAppColors.remark)
++        // Les couleurs du mode clair pour tout ce qui est plein ; « loura » : textes blancs ; « loura2 » : petits textes en vert clair.
++        else -> DarkAppColors.copy(
++            weak = LightAppColors.weak, medium = LightAppColors.medium, strong = LightAppColors.strong,
++            correct = if (nuit != "loura2") blanc else DarkAppColors.correct, wrong = if (nuit != "loura2") blanc else DarkAppColors.wrong, remark = if (nuit != "loura2") blanc else DarkAppColors.remark,
+         )
+     }
++    val scheme = when (nuit) { "clair" -> LightScheme; "loura", "loura3" -> DarkScheme.copy(primary = blanc, onPrimary = Color(0xFF16201B)); else -> DarkScheme }
++    CompositionLocalProvider(LocalAppColors provides colors) {
++        MaterialTheme(colorScheme = scheme, typography = AppTypography, content = content)
++    }
+ }
+ 
+ object AppTheme {
