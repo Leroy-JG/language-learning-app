@@ -45,7 +45,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
@@ -106,7 +105,9 @@ import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFlag
+import io.github.leroyjg.arabe.ui.LouraFloatingButton
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
 import io.github.leroyjg.arabe.ui.MetaLine
@@ -312,36 +313,19 @@ private fun Modifier.trackedBy(tracker: NextTracker): Modifier {
 /** Bouton flottant : il ouvre directement la fenêtre de présentation de la leçon à reprendre. */
 @Composable
 private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(50),
-        color = scheme.primary,
-        contentColor = scheme.onPrimary,
-        shadowElevation = 8.dp,
-        modifier = Modifier.widthIn(max = 380.dp),
-    ) {
-        Row(
-            Modifier.padding(start = 8.dp, end = 22.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(42.dp).background(scheme.secondary, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = scheme.onSecondary, modifier = Modifier.size(26.dp))
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f, fill = false)) {
-                Text(
-                    stringResource(R.string.next_lesson_button),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                )
-                RichText(
-                    activity.file.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onPrimary.copy(alpha = 0.88f),
-                    maxLines = 1,
-                )
-            }
+    LouraFloatingButton(Icons.Filled.PlayArrow, onClick, Modifier.widthIn(max = 380.dp)) {
+        Column {
+            Text(
+                stringResource(R.string.next_lesson_button),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                maxLines = 1,
+            )
+            RichText(
+                activity.file.title,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f),
+                maxLines = 1,
+            )
         }
     }
 }
@@ -430,9 +414,7 @@ private fun LessonSheet(
                 Text(summary, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(28.dp))
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(27.dp)) {
-                Text(stringResource(R.string.lesson_start), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-            }
+            LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
             TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.lesson_close))
             }

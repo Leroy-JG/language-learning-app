@@ -95,30 +95,31 @@ data class AppColors(
     }
 }
 
-// Palette : vert émeraude (couleur associée à l'arabe) et or, sur un fond ivoire.
+// Palette : vert émeraude (couleur associée à l'arabe) et or, sur un fond ivoire. Chaque sorte de leçon a l'encre d'un vieux
+// manuscrit : émeraude (vocabulaire), lapis (grammaire), or (exercices, bilan), vermillon (dialogue), brun (révision), garance (écoute).
 
 private val LightAppColors = AppColors(
     correct = Color(0xFF12864E), correctContainer = Color(0xFFD6F2E2),
     wrong = Color(0xFFC0392B), wrongContainer = Color(0xFFFBE3E0),
     remark = Color(0xFFB26A00), remarkContainer = Color(0xFFFCEFD6),
-    vocabulary = Color(0xFF0E8C7A), grammar = Color(0xFF6A4C93), practice = Color(0xFF3D5AB8), dialogue = Color(0xFFC25A2E),
-    review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16), listening = Color(0xFFB03A6B),
+    vocabulary = Color(0xFF0B7A4B), grammar = Color(0xFF1F4F82), practice = Color(0xFFA87412), dialogue = Color(0xFFB5482A),
+    review = Color(0xFF6B5236), quiz = Color(0xFFA87412), listening = Color(0xFF8C2F45),
     weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
     wordNoun = Color(0xFF2563C9), wordVerb = Color(0xFFC2510F), wordParticle = Color(0xFF7B4FB0),
     gold = Color(0xFFDDA62F), fire = Color(0xFFE0752A),
-    markerMemo = Color(0xFFF7D978), markerWarning = Color(0xFFF7B9A6), markerCulture = Color(0xFFB5D8EC),
+    markerMemo = Color(0xFFF7D978), markerWarning = Color(0xFFF3BFAC), markerCulture = Color(0xFFBDD3EA),
 )
 
 private val DarkAppColors = AppColors(
     correct = Color(0xFF4FD08A), correctContainer = Color(0xFF173A27),
     wrong = Color(0xFFF08A80), wrongContainer = Color(0xFF3E1A17),
     remark = Color(0xFFF2B54A), remarkContainer = Color(0xFF3D2C0E),
-    vocabulary = Color(0xFF3FC7B2), grammar = Color(0xFFB49BDB), practice = Color(0xFF93A8F2), dialogue = Color(0xFFEE9466),
-    review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C), listening = Color(0xFFF08CB6),
+    vocabulary = Color(0xFF5ED3A0), grammar = Color(0xFF93BAE8), practice = Color(0xFFE5BE5C), dialogue = Color(0xFFF09670),
+    review = Color(0xFFD0B08C), quiz = Color(0xFFE5BE5C), listening = Color(0xFFEE90A6),
     weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
     wordNoun = Color(0xFF8DB6F5), wordVerb = Color(0xFFF5A06B), wordParticle = Color(0xFFC3A4EC),
     gold = Color(0xFFE5BE5C), fire = Color(0xFFF08A44),
-    markerMemo = Color(0xFF6B5417), markerWarning = Color(0xFF73301F), markerCulture = Color(0xFF22506B),
+    markerMemo = Color(0xFF6B5417), markerWarning = Color(0xFF73301F), markerCulture = Color(0xFF264A73),
 )
 
 // Tous les rôles de couleur sont fixés : ceux qu'on oublie gardent les couleurs d'usine d'Android (lavande et rose).
@@ -131,10 +132,10 @@ private val LightScheme = lightColorScheme(
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFF6E7C1),
     onSecondaryContainer = Color(0xFF3D2A00),
-    tertiary = Color(0xFF2A6F93),
+    tertiary = Color(0xFF1F4F82),
     onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFD3E8F3),
-    onTertiaryContainer = Color(0xFF0B3045),
+    tertiaryContainer = Color(0xFFD6E3F2),
+    onTertiaryContainer = Color(0xFF0C2A49),
     background = Color(0xFFF6F4EE),
     onBackground = Color(0xFF1B1F1C),
     surface = Color.White,
@@ -164,10 +165,10 @@ private val DarkScheme = darkColorScheme(
     onSecondary = Color(0xFF3D2A00),
     secondaryContainer = Color(0xFF5A4310),
     onSecondaryContainer = Color(0xFFF8E6B8),
-    tertiary = Color(0xFF8CC4E2),
-    onTertiary = Color(0xFF07303F),
-    tertiaryContainer = Color(0xFF1D4257),
-    onTertiaryContainer = Color(0xFFD3E8F3),
+    tertiary = Color(0xFF93BAE8),
+    onTertiary = Color(0xFF0C2A49),
+    tertiaryContainer = Color(0xFF264A73),
+    onTertiaryContainer = Color(0xFFD6E3F2),
     background = Color(0xFF0E1411),
     onBackground = Color(0xFFE3E8E4),
     surface = Color(0xFF161E1A),

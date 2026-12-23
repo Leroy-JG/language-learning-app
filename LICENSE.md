@@ -28,6 +28,5 @@ Certains éléments appartiennent à d'autres auteurs et restent sous leur propr
 
 - police Noto Naskh Arabic : SIL Open Font License 1.1 (`docs/licenses/OFL-NotoNaskhArabic.txt`) ;
 - police Baloo 2 : SIL Open Font License 1.1 (`docs/licenses/OFL-Baloo2.txt`) ;
-- icônes OpenMoji : CC BY-SA 4.0 (`docs/licenses/OpenMoji.txt`) ;
 - traductions de certains versets du Coran : site le-coran.com ;
 - les cours s'appuient sur les supports des Tomes de Médine ; ces supports ne sont pas dans ce dépôt.

@@ -13,7 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,6 +34,7 @@ import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.LouraButton
 
 /**
  * « Signaler un problème » : l'adresse du développeur et un bouton qui ouvre l'app de
@@ -79,7 +79,7 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            Button(onClick = {
+            LouraButton(stringResource(R.string.report_write), small = true, onClick = {
                 val opened = openEmail(context, email, subject, body)
                 noMailApp = !opened
                 if (opened) {
@@ -87,9 +87,7 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
                     badges.mark { it.copy(reported = true) }
                     onDismiss()
                 }
-            }) {
-                Text(stringResource(R.string.report_write))
-            }
+            })
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )

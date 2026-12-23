@@ -46,8 +46,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -71,7 +69,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -140,6 +137,7 @@ import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.Figure
 import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.LouraFlag
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.LouraTrophy
@@ -430,7 +428,7 @@ internal fun NothingToReview(onClose: () -> Unit) {
     ) {
         CourseBadge("medine-t1", size = 88.dp)
         Text(stringResource(R.string.review_nothing), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onClose, shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.back)) }
+        LouraButton(stringResource(R.string.back), onClick = onClose, small = true)
     }
 }
 
@@ -683,7 +681,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 // Écrire : le bouton, puis le clavier arabe intégré (qui gère le bas de l'écran).
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
+                        LouraButton(stringResource(R.string.check), onClick = { vm.check() }, modifier = Modifier.fillMaxWidth(), enabled = vm.canCheck)
                     }
                     ArabicKeyboard(
                         text = { vm.typed },
@@ -699,10 +697,11 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 Column(Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                         val next = vm.nextEmptyCell
-                        BigButton(
+                        LouraButton(
                             text = stringResource(if (next != null) R.string.table_next_cell else R.string.check),
-                            enabled = next != null || vm.canCheck,
                             onClick = { if (next != null) vm.tableFocus = next else vm.check() },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = next != null || vm.canCheck,
                         )
                     }
                     ArabicKeyboard(
@@ -715,10 +714,11 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
                 }
             } else if (!selfChecking) {
                 Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-                    BigButton(
+                    LouraButton(
                         text = stringResource(if (exercise) R.string.check else R.string.continue_),
-                        enabled = !exercise || vm.canCheck,
                         onClick = { if (exercise) vm.check() else vm.next() },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !exercise || vm.canCheck,
                     )
                 }
             }
@@ -730,17 +730,6 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
             feedback?.let { FeedbackPanel(it, vm.turn, playback, onContinue = { vm.next() }) }
         }
     }
-}
-
-@Composable
-private fun BigButton(text: String, enabled: Boolean, onClick: () -> Unit, color: Color? = null) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth().height(54.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = if (color != null) ButtonDefaults.buttonColors(containerColor = color, contentColor = MaterialTheme.colorScheme.surface) else ButtonDefaults.buttonColors(),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
 }
 
 @Composable
@@ -830,7 +819,13 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
             }
         }
         Spacer(Modifier.height(4.dp))
-        BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue, color = accent)
+        LouraButton(
+            stringResource(R.string.continue_),
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth(),
+            color = accent,
+            onColor = MaterialTheme.colorScheme.surface,
+        )
     }
 }
 
@@ -944,21 +939,21 @@ private fun EndScreen(
             if (corrections.isNotEmpty()) CorrectionsSummary(corrections)
             Spacer(Modifier.height(8.dp))
             if (failedQuiz) {
-                BigButton(
+                LouraButton(
                     stringResource(if (result.isGraded) R.string.end_retry_test else R.string.end_retry_quiz),
-                    enabled = true,
                     onClick = onRetry,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
                     Text(stringResource(R.string.continue_))
                 }
             } else {
-                BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue)
+                LouraButton(stringResource(R.string.continue_), onClick = onContinue, modifier = Modifier.fillMaxWidth())
             }
         }
         if (!failedQuiz) {
             Confetti(
-                colors = listOf(scheme.primary, scheme.secondary, colors.vocabulary, colors.dialogue, colors.grammar, colors.correct),
+                colors = listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary),
                 modifier = Modifier.fillMaxSize(),
             )
         }

@@ -43,4 +43,4 @@ faire une autre app ou de la modifier. Conditions complètes : [`LICENSE.md`](LI
 
 - Police Noto Naskh Arabic : SIL Open Font License 1.1 (`docs/licenses/OFL-NotoNaskhArabic.txt`).
 - Police Baloo 2 : SIL Open Font License 1.1 (`docs/licenses/OFL-Baloo2.txt`).
-- Icônes OpenMoji : CC BY-SA 4.0 (`docs/licenses/OpenMoji.txt`).
+- Images des mots, icônes, badges et scènes : dessinés pour Loura (`tools/images_mots/`, `tools/icones_*.js`…).

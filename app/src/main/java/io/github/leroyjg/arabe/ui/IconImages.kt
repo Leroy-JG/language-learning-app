@@ -3,7 +3,7 @@ package io.github.leroyjg.arabe.ui
 import androidx.annotation.DrawableRes
 import io.github.leroyjg.arabe.R
 
-/** Images des icônes du contenu (OpenMoji, CC BY-SA 4.0). Un test vérifie que chaque nom en a une. */
+/** Images des mots, dessinées pour Loura (`tools/images_mots/`). Un test vérifie que chaque nom en a une. */
 object IconImages {
     val byName: Map<String, Int> = mapOf(
         "house" to R.drawable.icon_house,

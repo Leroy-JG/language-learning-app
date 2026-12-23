@@ -145,6 +145,13 @@ enum class LouraIcon(internal vararg val traces: Trace) {
         Trace(Ink.GOLD, "M13 6.2C14.6 5 16.7 4.5 19.2 4.5C20.1 4.5 21 4.6 21.8 4.8C22.2 4.9 22.5 5.2 22.5 5.6V18.6C22.5 19.1 22 19.5 21.5 19.4" +
             "C20.8 19.3 20 19.2 19.2 19.2C16.9 19.2 14.8 19.8 13 20.9Z"),
     ),
+
+    /** Deux glissières aux curseurs en point de calame : les réglages. */
+    SLIDERS(
+        Trace(Ink.GREEN, "M3.2 7.4H20.8M3.2 16.6H20.8", 2.7f),
+        Trace(Ink.HOLE, "M16.34 1.5L21.3 8.34L14.46 13.3L9.5 6.46ZM9.54 10.7L14.5 17.54L7.66 22.5L2.7 15.66Z"),
+        Trace(Ink.GOLD, "M16.1 3L19.8 8.1L14.7 11.8L11 6.7ZM9.3 12.2L13 17.3L7.9 21L4.2 15.9Z"),
+    ),
 }
 
 /** Affiche [icon] ; avec [tint], d'une seule couleur (sur un bouton, une touche). */

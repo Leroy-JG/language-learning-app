@@ -3,7 +3,7 @@
 package io.github.leroyjg.arabe.ui.review
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
@@ -13,7 +13,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,11 +42,8 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -76,10 +73,15 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -91,6 +93,10 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.ui.CalamDot
+import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.LouraFloatingButton
+import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
@@ -441,7 +447,7 @@ private fun VocabularyTab(
                         }
                     }
                     item(key = "chart") {
-                        MasteryChart(
+                        MasteryStroke(
                             entries = listOf(
                                 ChartEntry(stringResource(R.string.mastery_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
                                 ChartEntry(stringResource(R.string.mastery_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
@@ -539,60 +545,87 @@ internal fun MoreLink(text: String, onClick: () -> Unit) {
 
 private class ChartEntry(val label: String, val count: Int, val color: Color, val filter: String)
 
-/** Trois colonnes dont la hauteur suit le nombre d'éléments ; toucher une colonne filtre la liste. */
+/**
+ * La maîtrise en un trait de calame, partagé entre trois encres selon le nombre d'éléments ; dessous, les trois chiffres.
+ * Toucher un chiffre filtre la liste ([onSelect]) : les deux autres encres pâlissent.
+ */
 @Composable
-private fun MasteryChart(entries: List<ChartEntry>, selected: String?, onSelect: ((String) -> Unit)?) {
-    val max = entries.maxOf { it.count }.coerceAtLeast(1)
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
-        entries.forEach { e ->
-            val target = 48.dp + 66.dp * (e.count.toFloat() / max)
-            val height by animateDpAsState(target, spring(stiffness = 200f), label = "barre")
-            val isSelected = selected == e.filter
-            Column(
-                Modifier.weight(1f)
-                    .clip(RoundedCornerShape(14.dp))
-                    .then(if (onSelect != null) Modifier.clickable { onSelect(e.filter) } else Modifier)
-                    .padding(4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Box(
-                    Modifier.fillMaxWidth().height(height)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (e.count > 0) e.color else e.color.copy(alpha = 0.12f))
-                        .then(if (isSelected) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, RoundedCornerShape(14.dp)) else Modifier),
-                    contentAlignment = Alignment.BottomStart,
-                ) {
-                    if (e.count == 0) Hatching(e.color)
-                    Text(
-                        "${e.count}",
-                        // Blanc sur une barre foncée, noir sur une barre claire (le jaune, et toutes en thème sombre).
-                        color = if (e.count == 0) e.color else if (e.color.luminance() < 0.25f) Color.White else Color(0xFF1B1F1C),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 26.sp,
-                        modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
-                    )
-                }
-                Text(
-                    e.label,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold),
-                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+private fun MasteryStroke(entries: List<ChartEntry>, selected: String?, onSelect: ((String) -> Unit)?) {
+    val scheme = MaterialTheme.colorScheme
+    val counts = entries.map { animateFloatAsState(it.count.toFloat(), spring(stiffness = 200f), label = "part").value }
+    val colors = entries.map { e ->
+        val faded = selected != null && selected != e.filter
+        animateColorAsState(if (faded) lerp(e.color, scheme.surface, 0.72f) else e.color, label = "encre").value
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(top = 6.dp).background(scheme.surface, RoundedCornerShape(18.dp)).padding(start = 10.dp, end = 10.dp, top = 18.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Canvas(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(22.dp)) { sharedStroke(counts, colors, scheme.outlineVariant) }
+        // En très gros caractères, les trois chiffres passent l'un sous l'autre : côte à côte, leurs mots seraient coupés.
+        val stacked = LocalDensity.current.fontScale > 1.35f
+        val figures: @Composable (Modifier) -> Unit = { slot ->
+            entries.forEach { MasteryFigure(it, selected == it.filter, stacked, onSelect, slot) }
         }
+        if (stacked) Column(Modifier.fillMaxWidth()) { figures(Modifier.fillMaxWidth()) } else Row(Modifier.fillMaxWidth()) { figures(Modifier.weight(1f)) }
     }
 }
 
-/** Hachures d'une colonne vide. */
+/** Un des trois chiffres : un point de l'encre du trait, le nombre et ce qu'il compte. */
 @Composable
-private fun Hatching(color: Color) {
-    Canvas(Modifier.fillMaxSize()) {
-        val step = 9.dp.toPx()
-        val line = color.copy(alpha = 0.35f)
-        var x = -size.height
-        while (x < size.width) {
-            drawLine(line, Offset(x, size.height), Offset(x + size.height, 0f), strokeWidth = 1.5.dp.toPx())
-            x += step
+private fun MasteryFigure(entry: ChartEntry, selected: Boolean, stacked: Boolean, onSelect: ((String) -> Unit)?, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val area = modifier
+        .clip(RoundedCornerShape(12.dp))
+        .then(if (onSelect != null) Modifier.selectable(selected, role = Role.Button) { onSelect(entry.filter) } else Modifier.semantics(mergeDescendants = true) { })
+        .padding(horizontal = 8.dp, vertical = 6.dp)
+    val number: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            CalamDot(entry.color, size = 12.dp)
+            Text("${entry.count}", style = MaterialTheme.typography.headlineSmall.copy(lineHeight = 30.sp))
         }
+    }
+    val label: @Composable () -> Unit = {
+        Text(
+            entry.label,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
+            color = if (selected) scheme.onSurface else scheme.onSurfaceVariant,
+            modifier = if (selected) Modifier.highlighted(entry.color.copy(alpha = 0.28f)) else Modifier,
+        )
+    }
+    if (stacked) {
+        Row(area, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { number(); label() }
+    } else {
+        Column(area) { number(); label() }
+    }
+}
+
+/** Un trait de calame aux bouts coupés en biais, partagé selon [counts] ; sans rien à compter, un trait pâle ([empty]). */
+private fun DrawScope.sharedStroke(counts: List<Float>, colors: List<Color>, empty: Color) {
+    val lean = size.height * 0.44f
+    fun piece(from: Float, to: Float, color: Color) = drawPath(
+        Path().apply {
+            moveTo(from + lean, 0f)
+            lineTo(to + lean, 0f)
+            lineTo(to, size.height)
+            lineTo(from, size.height)
+            close()
+        },
+        color,
+    )
+    val length = size.width - lean
+    val total = counts.sum()
+    if (total < 0.5f) return piece(0f, length, empty)
+    // Une part, même petite, garde une largeur qui se voit ; le reste se partage selon le nombre.
+    val slit = 4.dp.toPx()
+    val least = 10.dp.toPx()
+    val shown = counts.indices.filter { counts[it] > 0.01f }
+    val spare = length - slit * (shown.size - 1) - least * shown.size
+    var x = 0f
+    shown.forEach { i ->
+        val end = x + least + spare * counts[i] / total
+        piece(x, end, colors[i])
+        x = end + slit
     }
 }
 
@@ -746,16 +779,9 @@ private fun WordThumb(item: Item) {
 
 @Composable
 internal fun StartButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    ExtendedFloatingActionButton(
-        onClick = onClick,
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
-        shape = RoundedCornerShape(50),
-        text = { Text(text, style = MaterialTheme.typography.titleMedium) },
-        icon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
-        expanded = true,
-    )
+    LouraFloatingButton(Icons.AutoMirrored.Filled.KeyboardArrowRight, onClick, modifier) {
+        Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp))
+    }
 }
 
 @Composable
@@ -767,7 +793,7 @@ internal fun EmptyState(text: String, action: String, onAction: () -> Unit) {
     ) {
         CourseBadge("medine-t1", size = 88.dp)
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(onClick = onAction, shape = RoundedCornerShape(16.dp)) { Text(action) }
+        LouraButton(action, onClick = onAction, small = true)
     }
 }
 
@@ -877,7 +903,7 @@ private fun GrammarTab(
                     }
                 }
                 item(key = "chart") {
-                    MasteryChart(
+                    MasteryStroke(
                         entries = listOf(
                             ChartEntry(stringResource(R.string.mastery_grammar_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
                             ChartEntry(stringResource(R.string.mastery_grammar_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
@@ -1050,12 +1076,7 @@ private fun TopicSheet(
                 }
             }
             Spacer(Modifier.height(4.dp))
-            Button(
-                onClick = onPractice,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(),
-            ) { Text(stringResource(R.string.review_practice), style = MaterialTheme.typography.labelLarge) }
+            LouraButton(stringResource(R.string.review_practice), onClick = onPractice, modifier = Modifier.fillMaxWidth())
             OutlinedButton(onClick = onOpenLesson, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
                 Text(stringResource(R.string.review_open_lesson), style = MaterialTheme.typography.labelLarge)
             }

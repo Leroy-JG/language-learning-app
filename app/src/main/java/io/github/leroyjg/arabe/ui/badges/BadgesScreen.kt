@@ -31,7 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -69,6 +68,7 @@ import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.badges.BadgeDef
 import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.SectionTitle
 import io.github.leroyjg.arabe.ui.theme.Brand
 import java.io.File
@@ -274,9 +274,7 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                     if (!locked) {
                         Spacer(Modifier.height(16.dp))
                         if (onSeeAll != null) {
-                            Button(onClick = onSeeAll, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(50)) {
-                                Text(stringResource(R.string.badge_see_all))
-                            }
+                            LouraButton(stringResource(R.string.badge_see_all), onClick = onSeeAll, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
                         }
                         OutlinedButton(
@@ -285,7 +283,7 @@ fun BadgeDialog(badge: BadgeDef, earnedDay: Long?, isNew: Boolean, onDismiss: ()
                                 badges.mark { it.copy(shared = true) }
                             },
                             modifier = (if (onSeeAll != null) Modifier.fillMaxWidth() else Modifier).height(48.dp),
-                            shape = RoundedCornerShape(50),
+                            shape = RoundedCornerShape(16.dp),
                         ) {
                             Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))

@@ -118,6 +118,8 @@ object Scenes {
                 tap("Réviser"); shot("$tag-1")
                 tap("Rechercher un mot"); shot("$tag-2")
             }
+            // Un des trois chiffres de Réviser touché : la liste ne montre plus que ces mots.
+            "reviser-filtre" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("À revoir"); shot(tag) } }
             "reviser" -> {
                 seedCards(); seedReviewDays(0, 1, 2)
                 phone(w, h, d, f, dark, content = main) {
@@ -191,7 +193,9 @@ object Scenes {
                 }
             }
             "stats" -> { seedLessons(level("medine-t1"), 3); phone(w, h, d, f, dark, content = main) { tap("Ta série"); shot(tag) } }
-            "feuille" -> { seedLessons(level("medine-t1"), 9); phone(w, h, d, f, dark, content = main) { tap(plain(level("medine-t1").chapters[9].activities.first().file.title), index = 0); pump(1500); shot(tag) } }
+            "feuille" -> { seedLessons(level("medine-t1"), 2); phone(w, h, d, f, dark, content = main) { tap(plain(level("medine-t1").chapters[2].activities.first().file.title), index = 0); pump(1500); shot(tag) } }
+            // Le bouton « Leçon suivante », visible quand la leçon à reprendre n'est plus à l'écran.
+            "suivante" -> { seedLessons(level("medine-t1"), 2); phone(w, h, d, f, dark, content = main) { repeat(2) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(900) }; shot(tag) } }
             "badge" -> { seedLessons(level("medine-t1"), 14); container.badges.attach(ready.course); Thread.sleep(1500); phone(w, h, d, f, dark, content = { io.github.leroyjg.arabe.ui.badges.BadgesScreen(onBack = {}) }) { tap("Chapitre parfait"); shot(tag) } }
             "reglages-bas" -> phone(w, h, d, f, dark, content = main) {
                 tap("Paramètres")
