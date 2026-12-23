@@ -148,9 +148,9 @@ enum class LouraIcon(internal vararg val traces: Trace) {
 
     /** Deux glissières aux curseurs en point de calame : les réglages. */
     SLIDERS(
-        Trace(Ink.GREEN, "M3.2 7.4H20.8M3.2 16.6H20.8", 2.7f),
-        Trace(Ink.HOLE, "M16.34 1.5L21.3 8.34L14.46 13.3L9.5 6.46ZM9.54 10.7L14.5 17.54L7.66 22.5L2.7 15.66Z"),
-        Trace(Ink.GOLD, "M16.1 3L19.8 8.1L14.7 11.8L11 6.7ZM9.3 12.2L13 17.3L7.9 21L4.2 15.9Z"),
+        Trace(Ink.GREEN, "M3 7.4H21M3 16.6H21", 2.8f),
+        Trace(Ink.HOLE, "M15.45 2.1L19.9 8.25L13.75 12.7L9.3 6.55ZM10.25 11.3L14.7 17.45L8.55 21.9L4.1 15.75Z"),
+        Trace(Ink.GOLD, "M15.24 3.4L18.6 8.04L13.96 11.4L10.6 6.76ZM10.04 12.6L13.4 17.24L8.76 20.6L5.4 15.96Z"),
     ),
 }
 
