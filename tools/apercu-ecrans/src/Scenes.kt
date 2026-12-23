@@ -29,6 +29,8 @@ fun level(id: String) = ready.course.levels.first { it.id == id }
 @OptIn(ExperimentalTestApi::class)
 fun SkikoComposeUiTest.tap(text: String, substring: Boolean = true, index: Int = 0) {
     onAllNodes(hasText(text, substring = substring) or hasContentDescription(text, substring = substring))[index].performClick()
+    // La souris de l'essai s'en va : sur un téléphone, rien ne reste grisé après un appui.
+    onAllNodes(isRoot())[0].performMouseInput { moveTo(androidx.compose.ui.geometry.Offset(1f, 1f)) }
     pump(900)
 }
 
