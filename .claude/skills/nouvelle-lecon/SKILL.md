@@ -750,6 +750,10 @@ ce qui est confirmé. Relancer une relecture sur le diff des corrections.
   et `python3 tools/second_lecteur.py reponses --cours medine-t4/l18` (puis `bilan`) répond à l'aveugle : tout ce que l'app refuserait
   alors que c'est juste s'ajoute dans `answers`, ou se règle en disant dans `fr` le mot attendu (`docs/content-format.md` § 9.7). Le
   24 décembre, sur 250 questions tirées au hasard, 24 réponses justes étaient refusées.
+- **Sans clé ni quota, et pour tous les types d'exercices** : `python3 tools/relecture_aveugle.py preparer DOSSIER --cours medine-t4/l18`
+  prépare des fichiers pour des sous-agents `relecteur-arabe` d'un autre modèle (exercices sans les solutions, textes avec des fautes
+  glissées exprès), puis `comparer DOSSIER saisies` montre les écarts. Le 24 décembre, sur toute l'app : 34 relecteurs, environ
+  200 000 jetons chacun, 91 % des fautes glissées retrouvées et une soixantaine de vrais défauts trouvés.
 - **Après l'enregistrement des audios** (`docs/comprehension-orale.md` § 5) : `tools/ecoute/` coupe les blancs, juge chaque son et refait
   ceux que la voix dit mal (une voyelle lue pour une autre, un doublement oublié).
 

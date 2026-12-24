@@ -118,11 +118,11 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     ou un doublement ; chacune seule en signale 180 à 280, surtout des hésitations du juge. Huit mots que leur voix ne savait pas dire
     sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Liste restante : `tools/ecoute/a-refaire.json` (796 252 caractères
     envoyés en décembre, plafond 900 000).
-  - **La relecture indépendante de tout le reste (24 décembre au soir)**, demandée sans attendre : trente-quatre relecteurs séparés, d'un autre
+  - **La relecture indépendante de tout le reste (24 décembre au soir)**, demandée sans attendre : trente-cinq relecteurs séparés, d'un autre
     modèle, qui ne voyaient ni les solutions ni mes corrections. Les 7 800 exercices sans choix (phrases à écrire, à remettre en ordre, mots à
-    toucher, cartes à ranger, analyses, tableaux, associations) refaits à l'aveugle ; les 24 400 textes (règles, explications, fiches,
-    dialogues) relus avec 623 fautes glissées exprès pour mesurer leur attention : 567 retrouvées (91 % ; 96 % dans les règles, 97 % dans les
-    fiches et les dialogues). Aucune bonne réponse fausse, deux discutables (reprises) ; 42 signalements dans les textes, tous vérifiés un par un. Corrigés : une carte avec `هِنْدٌ يَكْتُبُ` pour
+    toucher, cartes à ranger, analyses, tableaux, associations) refaits à l'aveugle ; les 28 100 textes (règles, explications, fiches,
+    dialogues, écoutes, titres et résumés) relus avec 653 fautes glissées exprès pour mesurer leur attention : 592 retrouvées (91 % ; 96 % dans
+    les règles, 97 % dans les fiches et les dialogues). Les 1 126 exercices à choix que l'assistant avait refaits lui-même l'ont été aussi. Aucune bonne réponse fausse, deux discutables (reprises) ; 45 signalements dans les textes, tous vérifiés un par un. Corrigés : une carte avec `هِنْدٌ يَكْتُبُ` pour
     `هِنْدٌ تَكْتُبُ`, « le premier `لْ` » de `فَعْلَلَ` (il a une fatha), « le `ل` doublé » de `تَلَقَّى` (c'est le `ق`), la définition du sujet
     (`يَقَعُ مِنْهُ الْفِعْلُ`), `زَيْدٌ خَارِجَ الْبَيْتِ` (complément de lieu), quelques formules arabes du professeur mal vocalisées, et une trentaine
     de consignes ou d'explications ambiguës. Les réponses justes encore refusées : 1 400 réponses écrites et 100 ordres de mots ajoutés, surtout le
