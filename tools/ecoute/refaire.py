@@ -93,6 +93,7 @@ def main() -> int:
     p.add_argument("liste", type=Path)
     p.add_argument("--prises", type=int, default=8)
     p.add_argument("--autres-voix", type=int, default=0, metavar="N", help="pour un mot seul encore mal dit, essaie N autres voix du même genre (3 prises chacune)")
+    p.add_argument("--toujours", action="store_true", help="avec --autres-voix : les essaie aussi pour un simple doute")
     p.add_argument("--paralleles", type=int, default=6)
     p.add_argument("--rapport", type=Path, default=Path("rapport-sons.json"))
     a = p.parse_args()
@@ -133,8 +134,8 @@ def main() -> int:
             else:
                 essai.unlink()
         autre = None
-        for voix in rechange(e["voice"])[:a.autres_voix] if " " not in e["text"].strip() else []:
-            if autre or not a_refaire({**meilleur, "texte": e["text"]}):
+        for voix in rechange(e["voice"])[:a.autres_voix] if a.toujours or " " not in e["text"].strip() else []:
+            if autre or nettoye(meilleur) or not (a.toujours or a_refaire({**meilleur, "texte": e["text"]})):
                 break
             for texte in (e["text"], e["text"] + ".", e["text"]):
                 n += 1
