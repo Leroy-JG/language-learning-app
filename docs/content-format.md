@@ -361,7 +361,7 @@ mélangés à chaque fois.
 ```
 - `{0}`, `{1}`… marquent les trous, dans l'ordre de `gaps`, chacun une seule fois.
 - Chaque trou a une ou plusieurs `answers` acceptées, qui doivent toutes figurer dans `options`.
-- La phrase complète (premier choix de chaque trou) est lue après la correction.
+- La phrase complète (premier choix de chaque trou) s'écoute dans la correction, en touchant le haut-parleur (jamais lue toute seule).
 
 ### 9.6 `order` : remettre les mots dans l'ordre
 ```json
