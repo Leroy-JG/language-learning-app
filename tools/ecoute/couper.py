@@ -60,8 +60,9 @@ def debut(e: np.ndarray) -> float:
 
 
 def couper(son: Path, s: float, sortie: Path) -> None:
-    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{s:.2f}", "-i", str(son), "-map", "0:a", "-c", "copy",
-                    "-f", "webm", str(sortie)], check=True)
+    # `-ss` après `-i` : placé avant, il recule jusqu'au début du bloc et ne coupe parfois presque rien (318 sons sur 7 697).
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(son), "-ss", f"{s:.2f}", "-map", "0:a", "-c", "copy",
+                    "-avoid_negative_ts", "make_zero", "-f", "webm", str(sortie)], check=True)
 
 
 def ecouter_lot(sons: list[Path]) -> list[np.ndarray]:

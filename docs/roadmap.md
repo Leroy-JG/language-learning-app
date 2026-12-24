@@ -111,7 +111,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   - **Les 28 501 sons écoutés** (`tools/ecoute/`, `docs/comprehension-orale.md` § 5) : la voix de Google lisait mal environ 1 600 mots seuls sur 26 000,
     surtout des formes rares de conjugaison lues comme un mot courant (`وُلِدْتَ` dit « walidta », `فَهِّمِي` sans son doublement) ; dans 700 cas,
     une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé
-    dans quatre sons, et un blanc de 0,1 à 1 seconde au début de 7 379 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
+    dans quatre sons, et un blanc de 0,1 à 1 seconde au début de 7 697 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
     lues fidèlement : sur 981 écoutées à l'aveugle par Gemini, 930 sont écrites lettre pour lettre ; les 51 autres, départagées par le modèle
     d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, deux
     écoutes complètes avec un modèle réappris entre les deux ne signalent ensemble que 51 mots sur 25 944 (0,2 %), dont 24 pour une voyelle
