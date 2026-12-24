@@ -25,11 +25,49 @@ ICI = Path(__file__).resolve().parent
 sys.path[:0] = [str(ICI), str(ICI.parent)]
 import generate_audio as g  # noqa: E402
 from juge import Juge  # noqa: E402
+from prononciation import phones  # noqa: E402
 
 
-def ruses(texte: str) -> list[str]:
-    """Le même mot, écrit de façons que la voix lit pareil : tel quel, puis avec un point, une virgule, une exclamation."""
-    return [texte, texte, texte, texte + ".", texte + ".", "«" + texte + "»", texte + "،", texte + "!", texte, texte + "."]
+def sons(texte: str) -> list[str]:
+    return [s for m in phones(texte) if m for s in m]
+
+
+def ruses(texte: str, fautes: list) -> list[str]:
+    """D'autres écritures du mot, quand la voix s'obstine à le lire comme un mot plus courant.
+
+    Pour une voyelle fausse, la même voyelle écrite longue (مِلْتُنَّ → مِيلْتُنَّ : la voix ne peut plus lire « maltunna », et le
+    juge garde la prise où elle s'entend brève) ; pour une lettre qui devrait être doublée, la lettre écrite deux fois
+    (فَهِّمِي → فَهْهِمِي, même prononciation) ; pour un tanwin, son nūn écrit (أَبٌ → أَبُنْ) ; pour une voyelle longue dite brève, un
+    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ).
+    """
+    juste, r = sons(texte), []
+    longue = {"\u064e": "ا", "\u064f": "و", "\u0650": "ي"}
+    tanwin = {"\u064b": "\u064e", "\u064c": "\u064f", "\u064d": "\u0650"}
+    for question, ou, _, _ in sorted(fautes, key=lambda f: f[3]):
+        if " n° " not in ou:
+            continue
+        rang = int(ou.rsplit(" ", 1)[1])
+        for k, c in enumerate(texte):
+            if question == "voyelle" and c in longue and juste[rang] in ("a", "i", "u"):
+                essai = texte[:k + 1] + longue[c] + texte[k + 1:]
+                if sons(essai) == juste[:rang] + [juste[rang] * 2] + juste[rang + 1:]:
+                    r.append(essai)
+            elif question in ("voyelle", "consonne") and c in tanwin:
+                suite = texte[k + 1:]
+                essai = texte[:k] + ("\u0651" if suite.startswith("\u0651") else "") + tanwin[c] + "ن\u0652" + suite.lstrip("\u0651اى")
+                if sons(essai) == juste and len(sons(texte[:k + 1])) in (rang + 1, rang + 2):
+                    r.append(essai)
+            elif question == "double" and c == "\u0651":
+                p = next(q for q in range(k, -1, -1) if "ء" <= texte[q] <= "ي")
+                f = next((q for q in range(k, len(texte)) if "ء" <= texte[q] <= "ي"), len(texte))
+                essai = texte[:p + 1] + "\u0652" + texte[p] + texte[p + 1:f].replace("\u0651", "") + texte[f:]
+                if sons(essai) == juste and len(sons(texte[:p + 1] + "\u0651")) == rang + 2:
+                    r.append(essai)
+            elif question == "longue" and c in "اوي" and k and texte[k - 1] in longue:
+                essai = texte[:k + 1] + "ـ" + texte[k + 1:]
+                if sons(essai) == juste and len(sons(texte[:k + 1])) == rang + 1:
+                    r.append(essai)
+    return r
 
 
 def nettoye(j: dict) -> bool:
@@ -62,7 +100,11 @@ def main() -> int:
         juge, ancien = juges[e["voice"]], g.fichier(e)
         meilleur = juge.juger(ancien, e["text"]) if ancien else {"note": -999.0, "fautes": [("absent", "", "", 0)], "vrai": -99.0}
         depart, essai, n = meilleur, cible.with_suffix(".part"), 0
-        for n, texte in enumerate(ruses(e["text"])[:a.prises], 1):
+        simples = [e["text"], e["text"], e["text"] + ".", e["text"]]
+        while n < a.prises and not (n and nettoye(meilleur)):
+            autres = ruses(e["text"], meilleur["fautes"]) if n >= len(simples) else []
+            texte = (autres or simples)[(n - len(simples)) % len(autres or simples)] if n >= len(simples) else simples[n]
+            n += 1
             try:
                 essai.write_bytes(g.synthese(session, cle, compteur, {**e, "text": texte}, "webm"))
             except RuntimeError as erreur:
@@ -75,8 +117,6 @@ def main() -> int:
                 essai.replace(cible)
             else:
                 essai.unlink()
-            if nettoye(meilleur) and n >= 2:
-                break
         with verrou:
             fait[Path(e["file"]).stem] = {"texte": e["text"], "prises": n, "avant": depart, "apres": meilleur}
             if len(fait) % 25 == 0:
