@@ -26,6 +26,7 @@ APP = "io.github.leroyjg.arabe"
 OUTILS = "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip"
 IMAGES = {"26": "system-images;android-26;default;x86_64", "30": "system-images;android-30;aosp_atd;x86_64"}
 PORTS = {"26": 5554, "30": 5558}
+ANDROID = {"26": "Android 8", "30": "Android 11"}
 ENV = {**os.environ, "ANDROID_HOME": str(SDK), "ANDROID_SDK_ROOT": str(SDK), "ANDROID_AVD_HOME": str(AVD)}
 
 
@@ -46,7 +47,7 @@ def preparer(version: str) -> None:
     AVD.mkdir(parents=True, exist_ok=True)
     lancer(SDK / "cmdline-tools/latest/bin/avdmanager", "create", "avd", "-f", "-n", f"loura{version}", "-k", IMAGES[version], "-d", "pixel_2",
            input=b"no\n", stdout=subprocess.DEVNULL)
-    print(f"Téléphone virtuel prêt (Android {version})")
+    print(f"Téléphone virtuel prêt ({ANDROID[version]})")
 
 
 class Telephone:
