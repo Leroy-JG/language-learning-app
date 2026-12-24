@@ -197,6 +197,7 @@ IMPERSONNEL = (r"il (n['’]y a|y a|faut|ne faut|fallait|fait|convient|ne convie
                r"est (interdit|permis|possible|obligatoire|défendu|nécessaire|bon|mieux|préférable|temps|facile|difficile|recommandé|déconseillé)\b)")
 PARTICULES = {"مَا", "لَمْ", "لَنْ", "لَا", "قَدْ", "سَوْفَ", "لَمَّا"}
 COLLES = "هُ|هَا|هُمَا|هُمْ|هُنَّ|كَ|كِ|كُمَا|كُمْ|كُنَّ|نِي"
+SUJET_DIT = nfc("[\u064f\u064c]\u0651?$|ُونَ$|َانِ$|ُوهُ$|ُوهَا$|^(أَبُو|أَخُو|ذُو)|^(أَبِي|أُمِّي|أَخِي|أُخْتِي|زَمِيلِي|زَمِيلَتِي|صَدِيقِي)$")
 FORMES: dict[str, set[int]] = {}
 
 
@@ -251,8 +252,8 @@ def avec_pronom(x: dict) -> list[str]:
         k = personnes(mots[i], mots[:i]) & sujet
         if not k or len(mots) == 1 and x.get("ask") == "question" and not fr.endswith("."):
             continue
-        if min(k) > 6 and any(re.search("[\u064f\u064c]$|ُونَ$|َانِ$|ُوهُ$|ُوهَا$", re.sub("[.،؟!:]+$", "", z)) for z in mots[i + 1:i + 4]):
-            continue  # le sujet est déjà dit : أَرَادَ حَامِدٌ
+        if min(k) > 6 and any(re.search(SUJET_DIT, re.sub("[.،؟!:]+$", "", z)) for z in mots[i + 1:i + 4]):
+            continue  # le sujet est déjà dit : أَرَادَ حَامِدٌ, ذَهَبَتْ أُمُّ إِبْرَاهِيمَ
         pronom, reste = PRONOMS[min(k)], m[2]
         if re.match("ا[\u0650\u064f]", reste):  # la hamza de liaison tombe : أَنَا اشْتَرَيْتُ
             reste, pronom = "ا" + reste[2:], {"أَنْتُمْ": "أَنْتُمُ", "هُمْ": "هُمُ"}.get(pronom, pronom)
