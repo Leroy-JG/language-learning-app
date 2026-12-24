@@ -84,6 +84,13 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   aussi : remplacées) et les 3 228 phrases qui affirment une règle sans exception (une vingtaine nuancées : « les couleurs n'ont pas de
   tanwin » oubliait `بُنِّيٌّ`). Dans Réviser, deux mots de même sens ne sont plus jamais proposés ensemble : 26 paires de synonymes ajoutées,
   et deux mots qui ont un synonyme en commun sont tenus séparés (`Meanings.kt`).
+  Un contrôle de grammaire par programme a passé les 31 651 phrases arabes de l'app (sans les mauvaises réponses) : chaque génitif et
+  chaque accusatif doit avoir une raison dans la phrase, le mode de 9 068 verbes au présent, les accords du démonstratif, de l'adjectif et
+  du verbe, la personne et le temps de 2 798 traductions : aucune faute. Dans les phrases à écrire, 129 exercices acceptent une autre
+  réponse juste (`هَلْ` ou `أَ`, `سَ` ou `سَوْفَ`, `مَا` ou `لَمْ`) ou disent ce qui est attendu (`docs/content-format.md` § 9.7).
+- **À faire : enregistrer trois mots corrigés** (`خِرِّيجٌ`, `شِبَعٌ`, `أُوتِي`). Leur ancien son, faux, a été retiré : la voix du téléphone les lit en
+  attendant. Il faut une conversation sur l'environnement « language-learning-app », qui détient la clé des voix, puis
+  `python3 tools/generate_audio.py`.
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

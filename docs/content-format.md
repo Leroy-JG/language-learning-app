@@ -397,6 +397,10 @@ mélangés à chaque fois.
   traduction montrée après la correction).
 - Une phrase à écrire accepte les mêmes ordres de mots qu'un `order` (§ 9.6) : les lister dans `answers`, chacun avec ses
   voyelles exactes (`ذَهَبَتِ الْبِنْتُ` mais `الْبِنْتُ ذَهَبَتْ`), car la correction montre la réponse reconnue. Pas pour une dictée.
+- **Autres façons justes d'écrire la phrase** (règle du 24 décembre) : la question en `أَ` ou en `هَلْ`, le futur en `سَ` ou en
+  `سَوْفَ`, le passé nié par `لَمْ` ou par `مَا`, « j'ai » une chose avec `عِنْدِي` ou `لِي`. Les lister dans `answers` ; ou, quand
+  l'exercice porte justement sur l'un de ces mots, dire dans `fr` ce qui est attendu : « Il n'a pas marché. (avec {ar|لَمْ}) ». De même,
+  un « tu » dont la forme féminine s'écrirait avec d'autres lettres se précise : « Regarde ici ! (à un homme) ».
 - `ask` : ce qu'on te montre pour te faire écrire :
   - `fr` : la traduction française ;
   - `audio` : une dictée (on entend la première réponse) ;
