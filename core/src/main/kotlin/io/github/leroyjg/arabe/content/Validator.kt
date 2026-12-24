@@ -209,6 +209,15 @@ class Validator(
                 val related = (item.synonyms + item.antonyms).map { letters(it) }
                 if (related.toSet().size != related.size) err(w, "synonyme ou contraire en double (ou à la fois synonyme et contraire)")
                 if (letters(item.ar) in related) err(w, "le mot est son propre synonyme ou contraire")
+                if (item.near.toSet().size != item.near.size) err(w, "mot voisin en double")
+                for (other in item.near) {
+                    val neighbour = course.itemsById[other]
+                    when {
+                        other == item.id -> err(w, "le mot est son propre voisin")
+                        neighbour == null -> err(w, "mot voisin inconnu : $other")
+                        letters(neighbour.ar) in related -> err(w, "$other est déjà un synonyme ou un contraire")
+                    }
+                }
                 item.icon?.let { icon ->
                     if (icon !in Icons.NAMES) err(w, "icône inconnue : $icon")
                     if (item.iconExact && icon !in Icons.SHARED) {

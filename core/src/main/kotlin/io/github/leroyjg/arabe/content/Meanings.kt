@@ -14,25 +14,26 @@ class Meanings(private val course: Course) {
 
     /**
      * Les autres mots justes quand on demande [item] par sa traduction : ceux du cours qui ont exactement la même
-     * traduction, ses synonymes déclarés (le `مُرَادِف` du professeur) et les mots qui le déclarent, lui, comme synonyme.
+     * traduction, et ses synonymes déclarés (le `مُرَادِف` du professeur). Pas l'inverse : un synonyme vaut pour un seul
+     * sens. نَابٌ (« une canine ») a pour synonyme سِنٌّ, « une dent », mais la carte de سِنٌّ dit « un âge ».
      * Sans doublon, et jamais [item] lui-même.
      */
     fun alsoRight(item: Item): List<String> {
         val own = ArabicScript.lettersOnly(item.ar)
-        val declaring = items.filter { synonyms(it, item) }.map { it.ar }
-        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms + declaring)
+        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms)
             .distinctBy { ArabicScript.lettersOnly(it) }
             .filter { ArabicScript.lettersOnly(it) != own }
     }
 
     /**
-     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, s'ils ont un
-     * synonyme en commun (« la crainte » et « la frayeur » : خَوْفٌ), ou si leurs traductions ont un sens en commun (« en
-     * face de, vis-à-vis de » et « en face de, en direction de »). Deux formes que la traduction distingue (masculin ou
-     * féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
+     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, si l'un déclare
+     * l'autre comme voisin ([Item.near]), s'ils ont un synonyme en commun (« la crainte » et « la frayeur » : خَوْفٌ), ou si
+     * leurs traductions ont un sens en commun (« en face de, vis-à-vis de » et « en face de, en direction de »). Deux formes
+     * que la traduction distingue (masculin ou féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
      */
     fun close(a: Item, b: Item): Boolean {
         if (a.id == b.id) return true
+        if (b.id in a.near || a.id in b.near) return true
         if (synonyms(a, b) || synonyms(b, a) || shareSynonym(a, b)) return true
         if (whole(a.fr) == whole(b.fr)) return true
         val common = senses[a.id].orEmpty().any { it in senses[b.id].orEmpty() }

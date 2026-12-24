@@ -64,6 +64,24 @@ class MeaningsTest {
         }
     }
 
+    /** Un voisin (« un docteur » et « un médecin ») n'est jamais proposé à côté, mais il ne vaut pas la bonne réponse. */
+    @Test
+    fun `un mot voisin est ecarte des choix sans etre accepte`() {
+        for ((a, b) in listOf("دُكْتُورٌ" to "طَبِيبٌ", "عَمِلَ" to "فَعَلَ", "نَصَرَ" to "سَاعَدَ", "عِلَاجٌ" to "دَوَاءٌ", "حَدَّثَ" to "خَبَّرَ")) {
+            assertTrue(meanings.close(word(a), word(b)) && meanings.close(word(b), word(a)), "$a et $b")
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(a).check(b).verdict, "$a demandé, $b écrit")
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(b).check(a).verdict, "$b demandé, $a écrit")
+        }
+    }
+
+    /** Un synonyme vaut pour un seul sens : نَابٌ « une canine » est un سِنٌّ « une dent », dont la carte dit « un âge ». */
+    @Test
+    fun `un mot qui cite le mot demande comme synonyme n'est pas accepte pour autant`() {
+        for ((asked, written) in listOf("سِنٌّ" to "نَابٌ", "فِعْلٌ" to "عَمِلَ", "قَبْلَ" to "تَقَبَّلَ", "كَاتَبَ" to "مُؤَلِّفٌ", "ظَنٌّ" to "حَسِبَ")) {
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(asked).check(written).verdict, "$asked demandé, $written écrit")
+        }
+    }
+
     @Test
     fun `deux formes que la traduction distingue ne se confondent pas`() {
         for ((a, b) in listOf("أَنْتُمْ" to "أَنْتُنَّ", "ذَانِكَ" to "تَانِكَ", "أَخْضَرُ" to "خَضْرَاءُ", "اللَّذَانِ" to "الَّذِينَ", "تِلْمِيذٌ" to "تِلْمِيذَةٌ", "كِتَابٌ" to "قَلَمٌ")) {

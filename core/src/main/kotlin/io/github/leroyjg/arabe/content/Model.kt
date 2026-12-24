@@ -83,6 +83,11 @@ data class Item(
     val synonyms: List<String> = emptyList(),
     /** Contraires arabes (`ضِدّ` du professeur), affichés comme les synonymes. */
     val antonyms: List<String> = emptyList(),
+    /**
+     * Ids des mots voisins (`w:tabib` pour دُكْتُورٌ) : l'un pourrait passer pour l'autre, donc jamais dans les choix d'une
+     * même question ; mais ils ne se valent pas : ni affichés comme synonymes, ni acceptés l'un pour l'autre.
+     */
+    val near: List<String> = emptyList(),
     val icon: String? = null,
     /**
      * L'image montre-t-elle exactement ce que dit le mot (un cheval pour « un cheval ») ? Faux quand elle l'évoque

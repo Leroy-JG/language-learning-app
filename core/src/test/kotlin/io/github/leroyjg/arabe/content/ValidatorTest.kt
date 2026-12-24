@@ -82,6 +82,8 @@ class ValidatorTest {
             "\"ar\": \"كِتَابٌ\",", "\"ar\": \"كِتَابٌ\", \"synonyms\": [\"مُصْحَفٌ\"], \"antonyms\": [\"مُصْحَفٌ\"],", "en double"),
         Mutation("mot synonyme de lui-même", "medine-t1/l01/items.json",
             "\"ar\": \"كِتَابٌ\",", "\"ar\": \"كِتَابٌ\", \"synonyms\": [\"كِتَابٌ\"],", "son propre synonyme"),
+        Mutation("mot voisin inconnu", "medine-t1/l01/items.json",
+            "\"ar\": \"كِتَابٌ\",", "\"ar\": \"كِتَابٌ\", \"near\": [\"w:absent\"],", "voisin inconnu"),
         Mutation("voix inconnue", "medine-t1/l01/dialogue-1.json",
             "\"voice\": \"m2\"", "\"voice\": \"m99\"", "voix inconnue"),
         Mutation("deux personnages d'un dialogue sur la même voix", "medine-t1/l01/dialogue-1.json",

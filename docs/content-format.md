@@ -211,6 +211,7 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
 | `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
 | `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |
+| `near` | non | liste d'**ids** de mots voisins (`["w:tabib"]` pour `دُكْتُورٌ`) : jamais proposés ensemble dans les choix d'une question, mais ni affichés comme synonymes, ni acceptés l'un pour l'autre. À mettre d'un seul côté. Un vrai synonyme (interchangeable dans le sens de la carte) va dans `synonyms` : lui est affiché, et accepté quand on demande **ce** mot-là par sa traduction |
 | `icon` | non | nom d'une icône de l'app (permet les exercices « image → mot ») |
 | `iconExact` | non | `false` quand l'image **évoque** seulement le mot (un cheval pour « il a henni », le drapeau de l'Inde pour « indien ») : elle illustre sa carte, mais Réviser ne demande jamais « Qu'est-ce que c'est ? » avec elle. Une image n'est exacte que pour un seul mot (le validateur l'exige, sauf `Icons.SHARED` : la maison et la demeure, la rue et la route) |
 | `gender` | non | `m` ou `f`, affiché sous la traduction (« masculin · مُذَكَّرٌ »). Obligatoire pour les noms ; absent pour les particules, adjectifs et phrases |
