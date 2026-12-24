@@ -48,12 +48,9 @@ def main() -> int:
     entrees = [e for e in manifeste if Path(e["file"]).stem in voulus or e["text"] in voulus]
     juges: dict[str, Juge] = {}
     for e in entrees:
-        nom = e["voice"].rsplit("-", 1)[-1]
-        f = ICI / f"modele-{nom}.npz"
-        juges.setdefault(e["voice"], None)
-        if juges[e["voice"]] is None and f.exists():
-            juges[e["voice"]] = Juge(f)
-    entrees = [e for e in entrees if juges[e["voice"]]]
+        if e["voice"] not in juges:
+            f = ICI / f"modele-{e['voice'].rsplit('-', 1)[-1]}.npz"
+            juges[e["voice"]] = Juge(f) if f.exists() else Juge(ICI / "modele-tous.npz", e["voice"])
     fait = json.loads(a.rapport.read_text(encoding="utf-8")) if a.rapport.exists() else {}
     entrees = [e for e in entrees if Path(e["file"]).stem not in fait]
     print(f"{len(entrees)} sons à refaire.", flush=True)
