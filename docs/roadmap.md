@@ -6,12 +6,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 
 - **Ce qui compte maintenant :** les retours des testeurs (bugs, erreurs de contenu, ce qui gêne ou manque).
   Chaque retour est vérifié, corrigé par une petite modification relue, puis publié (lien de l'APK).
-- **À faire dès que GitHub compile de nouveau : lancer une compilation avec la correction de la première leçon (24 décembre) et donner le
-  lien.** Quand le dépôt est privé, GitHub refuse de démarrer les compilations : les 2 000 minutes gratuites du mois sont épuisées (299
-  compilations en décembre, environ 7 minutes chacune). Elles reviennent début janvier ; sinon, l'utilisateur rend le dépôt public ou autorise
-  une dépense. Le 24 décembre, dépôt public, la version 984 a été publiée (toutes les corrections précédentes y sont) ; repassé en privé
-  ensuite, la compilation 985 a été refusée. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch`
-  permet d'en lancer une à la main).
+- **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
+  épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
+  dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
+  d'en lancer une à la main). **Dernière version publiée : 986** (24 décembre, app allégée).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
