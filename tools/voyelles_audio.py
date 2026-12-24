@@ -51,6 +51,8 @@ def a_dire(texte: str) -> str:
     de أَحْمَرُ (22 décembre). L'article et le reste du texte ne changent pas, ni le nom du fichier.
     """
     texte = unicodedata.normalize("NFC", texte)
+    # Le و du prénom عَمْرٌو ne se prononce pas : une voix (Algenib) lisait « ʿamrū » (24 décembre).
+    texte = re.sub("(عَمْر[\u064b-\u0652]?)و(?![\u0621-\u0652])", r"\1", texte)
     m = re.match("([«(\\s]*)ا([\u064e-\u0650]?)(?=[\u0621-\u064a][\u064b-\u0650]*[\u0651\u0652])", texte)
     if not m:
         return texte

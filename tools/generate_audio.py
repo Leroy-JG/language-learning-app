@@ -72,14 +72,22 @@ FILTRE = (
 EXTENSIONS = ("webm", "mp3")
 
 
+def souffle(wav: bytes) -> float:
+    """Secondes à couper au début : la voix commence souvent par un souffle très faible, que FILTRE ne voit pas (24 décembre)."""
+    sys.path.insert(0, str(RACINE / "tools/ecoute"))
+    import numpy as np
+    from couper import debut, niveaux
+    return debut(niveaux(np.frombuffer(wav[44:len(wav) - len(wav) % 2], np.int16).astype(np.float32), 24000))
+
+
 def en_opus(wav: bytes) -> bytes:
     # Écrit dans un vrai fichier, pas dans un flux : le conteneur WebM y reçoit sa durée et son index, que les
     # lecteurs d'Android attendent.
     with tempfile.TemporaryDirectory() as dossier:
         sortie = Path(dossier) / "a.webm"
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-f", "wav", "-i", "-", "-af", FILTRE, "-ac", "1", "-ar", "24000",
-             "-codec:a", "libopus", "-b:a", "24k", "-application", "audio", str(sortie)],
+            ["ffmpeg", "-v", "error", "-f", "wav", "-i", "-", "-af", f"atrim=start={souffle(wav):.2f},asetpts=PTS-STARTPTS,{FILTRE}",
+             "-ac", "1", "-ar", "24000", "-codec:a", "libopus", "-b:a", "24k", "-application", "audio", str(sortie)],
             input=wav, capture_output=True, check=True,
         )
         return sortie.read_bytes()

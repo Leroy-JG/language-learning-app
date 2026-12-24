@@ -4,6 +4,8 @@
     python3 tools/ecoute/couper.py             compte les fichiers concernés
     python3 tools/ecoute/couper.py --ecrire    les coupe
 
+`generate_audio.py` coupe déjà ce blanc à l'enregistrement ; cet outil sert pour les sons plus anciens.
+
 La voix de Google commence souvent par un souffle très faible (33 dB sous la voix) qui s'éteint en 0,3 à 1 seconde avant
 le mot : le filtre de `generate_audio.py` ne le voit pas comme un silence. On coupe au creux, juste avant que le son ne
 remonte, avec 30 ms de marge : l'attaque du mot (un h, un f, le voisement d'un b) reste entière. Les paquets Opus sont
@@ -20,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 AUDIOS = Path(__file__).resolve().parents[2] / "app/src/main/assets/audio"
-HZ, PAS = 16000, 160
+HZ = 16000
 MINIMUM = 0.12  # en dessous, le blanc ne se remarque pas
 MARGE = 0.03
 
@@ -32,13 +34,14 @@ def ecouter(son: Path | str) -> np.ndarray:
     return np.frombuffer(brut, np.int16).astype(np.float32)
 
 
-def niveaux(x: np.ndarray) -> np.ndarray:
+def niveaux(x: np.ndarray, hz: int = HZ) -> np.ndarray:
     """Force du son toutes les 10 ms, en décibels (sans les graves, qui ne sont pas de la voix)."""
-    if len(x) < 2 * PAS:
+    pas = hz // 100
+    if len(x) < 2 * pas:
         return np.zeros(0)
     y = np.append(x[0], x[1:] - 0.95 * x[:-1])
-    n = len(y) // PAS
-    p = (y[:n * PAS].reshape(n, PAS) ** 2).mean(1)
+    n = len(y) // pas
+    p = (y[:n * pas].reshape(n, pas) ** 2).mean(1)
     p = np.convolve(np.pad(p, 1, "edge"), np.ones(3) / 3, "valid")
     return 10 * np.log10(p + 1e-3)
 
@@ -52,7 +55,7 @@ def debut(e: np.ndarray) -> float:
         return 0.0
     avant = e[:fort[0]]
     creux = np.where(avant <= avant.min() + 4)[0][-1]
-    s = creux * PAS / HZ - MARGE
+    s = creux / 100 - MARGE
     return round(s, 2) if s >= MINIMUM else 0.0
 
 

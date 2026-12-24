@@ -68,6 +68,7 @@ def mot(w,debut):
 def phones(texte):
     """liste de mots ; chaque mot = liste de sons ; None = pause possible (ponctuation)"""
     t=unicodedata.normalize('NFC',texte); R=[]; debut=True
+    t=re.sub('(عَمْر[\u064b-\u0652]?)و(?![\u0621-\u0652])',r'\1',t)   # le و de عَمْرٌو ne se prononce pas
     for k in re.findall('[\u0621-\u0652\u0670\u0671ـ]+|[،؛:.؟!…«»()\\-–—]+',t):
         if re.match('[\u0621-\u064a\u0671]',k):
             p=mot(k,debut)
