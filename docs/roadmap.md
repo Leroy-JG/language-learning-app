@@ -116,8 +116,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, deux
     écoutes complètes avec un modèle réappris entre les deux ne signalent ensemble que 51 mots sur 25 944 (0,2 %), dont 24 pour une voyelle
     ou un doublement ; chacune seule en signale 180 à 280, surtout des hésitations du juge. Huit mots que leur voix ne savait pas dire
-    sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Liste restante : `tools/ecoute/a-refaire.json` (796 252 caractères
-    envoyés en décembre, plafond 900 000).
+    sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Le soir, une troisième
+    écoute par Gemini de ces mots et un dernier passage n'en laissent que neuf douteux, essayés avec quatre autres voix sans mieux
+    (`نِيُويُورْكَ`, `حَاجٌّ`, `فَهِّمْنَ`, `فَهَّمْتِ`, `اِضْطَرِبُوا`, `اللَّهْوِ`, `اِبْيَاضَّا`, `آهِ`, `الْفِعْلُ الْمُضَعَّفُ` : `tools/ecoute/a-refaire.json`). 799 488 caractères
+    envoyés en décembre, plafond 900 000.
   - **La relecture indépendante de tout le reste (24 décembre au soir)**, demandée sans attendre : trente-cinq relecteurs séparés, d'un autre
     modèle, qui ne voyaient ni les solutions ni mes corrections. Les 7 800 exercices sans choix (phrases à écrire, à remettre en ordre, mots à
     toucher, cartes à ranger, analyses, tableaux, associations) refaits à l'aveugle ; les 28 100 textes (règles, explications, fiches,
