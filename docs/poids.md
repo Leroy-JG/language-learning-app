@@ -9,7 +9,7 @@ automatiquement** : l'app joue exactement les mêmes sons, lit exactement les m�
 | APK (ce qu'on télécharge) | 156,9 Mo | **119,1 Mo** |
 | dont les sons | 138,6 Mo | 108,3 Mo |
 | dont les textes des cours | 6,0 Mo | 3,7 Mo |
-| dont le code | 7,9 Mo | 3,1 Mo (déplié sur le téléphone : 22,9 Mo → 7,6 Mo) |
+| dont le code | 7,8 Mo | 3,1 Mo (déplié sur le téléphone : 22,9 Mo → 7,6 Mo) |
 | dont les textes des bibliothèques | 0,65 Mo | 0,09 Mo |
 | **Place prise une fois installée** (Android 8) | 183 Mo | **129 Mo** |
 
@@ -37,7 +37,8 @@ bloquait pendant ce temps tous les textes et toutes les images. Ne jamais demand
 
 Les 3 061 fichiers JSON de `app/src/main/assets/content/` étaient compressés un par un dans l'APK. `ContentPackWriter` compresse
 ensemble ceux d'un même chapitre (ils se ressemblent) dans `cours/loura.cours` ; `ContentPack` les rend tels quels. Le chargement au
-démarrage est aussi un peu plus rapide (un cinquième à un tiers de moins, mesuré ici) : un chapitre se lit d'un coup.
+démarrage est aussi plus rapide d'un quart à un tiers (mesuré sur le téléphone virtuel : 254 à 273 s au lieu de 376) : un chapitre se lit
+d'un coup.
 
 ## 3. Le code : seulement ce qui sert
 
@@ -64,7 +65,7 @@ bout, Réviser, Paramètres. **À faire avant de publier un changement de biblio
 `app/proguard-rules.pro`** (il faut que l'environnement autorise `dl.google.com` ; c'est le cas de « Default » depuis le 24 décembre) :
 
 ```bash
-python3 tools/essai-telephone/essai.py preparer 26     # une fois : Android 8, le plus ancien accepté (34 : Android 14)
+python3 tools/essai-telephone/essai.py preparer 26     # une fois : Android 8, le plus ancien accepté (30 : Android 11)
 python3 tools/essai-telephone/essai.py demarrer 26
 python3 tools/essai-telephone/essai.py essayer app/build/outputs/apk/release/app-release.apk 26
 ```
@@ -78,7 +79,8 @@ Fait le 24 décembre pour la version allégée :
 - **APK final** : les 28 501 sons, les 3 061 textes et les images sont identiques à ceux du dépôt (`checkApk`).
 - **Android 8 (téléphone virtuel)** : première leçon ouverte puis jouée jusqu'à la fin, sons entendus jusqu'au bout (aussi quand le dossier temporaire
   est interdit), badge gagné et partagé, progression exportée puis importée (1 107 séances, 1 610 cartes), « Tout réviser », Conjugaison,
-  Paramètres ; aucun plantage.
+  Paramètres ; aucun plantage. Installée par-dessus la version 984 : série, badges, tome et mots à réviser inchangés.
+- **Android 11 (téléphone virtuel)** : `essai.py` en entier, première leçon, son, Réviser, Paramètres.
 - **Android 15 (Robolectric, le vrai code d'Android)** : les tests d'écran de l'app passent avec le code allégé par R8 ; les images sont
   identiques au pixel près, sauf là où l'app tire des questions au hasard.
 - **R8** : aucun appel vers du code retiré (outil `tracereferences` de Google), et chacun des endroits où une bibliothèque cherche une

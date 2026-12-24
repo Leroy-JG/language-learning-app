@@ -36,10 +36,14 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
   « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Étape 4 faite : toutes les formes enregistrées avec les voix Google (`docs/conjugaison.md` § 10).
-- **« Loura ne répond pas » à la première leçon (24 décembre) :** le lecteur audio demandait à Android la liste des 28 501 sons
-  (`assets.list`) ; Android la trie en insérant les noms un à un, plusieurs secondes de calcul (6,4 s mesurées sur un serveur avec une copie de
-  ce tri), et bloque pendant ce temps tous les textes et toutes les images. Le lecteur ouvre maintenant directement le fichier voulu ; la voix
-  arabe du téléphone se charge aussi en arrière-plan. Ne jamais remettre `assets.list` sur `assets/audio`.
+- **« Loura ne répond pas » à la première leçon (24 décembre) :** le lecteur audio demandait à Android la liste des 28 501 sons ;
+  Android la triait très lentement en bloquant tout l'écran (confirmé sur un téléphone virtuel, `docs/poids.md` § 1). La voix arabe du
+  téléphone se charge aussi en arrière-plan.
+- **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
+  bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
+- **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).
+- **Badge « Oreille attentive » (24 décembre) :** il se donnait dès la première leçon ; il demande maintenant les dix compréhensions orales. Un
+  badge gagné n'étant jamais retiré, ceux qui l'ont déjà le gardent.
 - **Grande chasse aux bugs (22 décembre) :** les 29 784 écrans des cours affichés un à un, à plusieurs tailles d'écran et de texte.
   Corrigé : le chapitre ouvert et le changement de cours arrivent en haut ; la recherche de Réviser reste sous les yeux ;
   un autre mot juste (même traduction) est accepté à l'écrit et n'est plus proposé comme mauvais choix (`Meanings.kt`) ;
@@ -269,7 +273,7 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    `ConcurrentLoadTest`) : sur 4 cœurs, 3,7 fois plus rapide en code interprété (le cas d'un téléphone au premier
    lancement). Un profil de démarrage (`app/src/main/baseline-prof.txt`, installé par `profileinstaller`) laisse
    Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos ». Depuis le 24 décembre, les
-   textes sont dans un seul fichier (`docs/poids.md` § 2 ; un cinquième à un tiers de temps en moins) ; si elle dépasse encore 2 s,
+   textes sont dans un seul fichier (`docs/poids.md` § 2 ; un quart à un tiers de temps en moins) ; si elle dépasse encore 2 s,
    piste suivante : un chargement par tome.
 9 bis. **Accueil, sauvegarde automatique, signalement : fait (12 décembre).** Message d'accueil au premier lancement
    (savoir lire l'arabe, le cœur de l'app, l'app hors ligne) ; Paramètres, « À propos » : « Pour qui ? » et « Supports

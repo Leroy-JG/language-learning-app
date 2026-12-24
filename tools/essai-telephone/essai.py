@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Essaie l'APK pour de vrai, sur un téléphone virtuel sans écran (docs/poids.md, § 5).
 
-    python3 tools/essai-telephone/essai.py preparer  [26|34]    installe le téléphone virtuel (une fois, quelques minutes)
-    python3 tools/essai-telephone/essai.py demarrer  [26|34]    l'allume et attend qu'il soit prêt
-    python3 tools/essai-telephone/essai.py essayer   loura.apk [26|34]
-    python3 tools/essai-telephone/essai.py eteindre  [26|34]
+    python3 tools/essai-telephone/essai.py preparer  [26|30]    installe le téléphone virtuel (une fois, quelques minutes)
+    python3 tools/essai-telephone/essai.py demarrer  [26|30]    l'allume et attend qu'il soit prêt
+    python3 tools/essai-telephone/essai.py essayer   loura.apk [26|30]
+    python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
-26 = Android 8 (le plus ancien accepté), 34 = Android 14. « essayer » installe l'APK à neuf, ouvre la première leçon, écoute un mot
+26 = Android 8 (le plus ancien accepté), 30 = Android 11. « essayer » installe l'APK à neuf, ouvre la première leçon, écoute un mot
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
-pour Android 8, une dizaine pour Android 14). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
+pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
 """
 import os
 import re
@@ -24,8 +24,8 @@ SDK = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk"))
 AVD = Path(os.environ.get("ANDROID_AVD_HOME", "/opt/avd"))
 APP = "io.github.leroyjg.arabe"
 OUTILS = "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip"
-IMAGES = {"26": "system-images;android-26;default;x86_64", "34": "system-images;android-34;aosp_atd;x86_64"}
-PORTS = {"26": 5554, "34": 5556}
+IMAGES = {"26": "system-images;android-26;default;x86_64", "30": "system-images;android-30;aosp_atd;x86_64"}
+PORTS = {"26": 5554, "30": 5558}
 ENV = {**os.environ, "ANDROID_HOME": str(SDK), "ANDROID_SDK_ROOT": str(SDK), "ANDROID_AVD_HOME": str(AVD)}
 
 
@@ -86,13 +86,22 @@ class Telephone:
         except ET.ParseError:
             return []
         textes = []
-        for n in racine.iter("node"):
-            # Sans les espaces insécables ni les marques de direction autour de l'arabe.
-            texte = re.sub("[\u2068\u2069]", "", n.get("text") or n.get("content-desc") or "").replace("\u00a0", " ")
-            bords = re.match(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", n.get("bounds", ""))
-            if texte and bords:
+
+        def visiter(noeud, place):
+            bords = re.match(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", noeud.get("bounds", ""))
+            if bords:
                 g, h, d, b = map(int, bords.groups())
-                textes.append((texte, (g + d) // 2, (h + b) // 2))
+                # Le nom d'un onglet n'a parfois pas de place à lui : il prend celle du bouton qui le contient.
+                if d > g and b > h:
+                    place = ((g + d) // 2, (h + b) // 2)
+            # Sans les espaces insécables ni les marques de direction autour de l'arabe.
+            texte = re.sub("[\u2068\u2069]", "", noeud.get("text") or noeud.get("content-desc") or "").replace("\u00a0", " ")
+            if texte and place:
+                textes.append((texte, *place))
+            for enfant in noeud:
+                visiter(enfant, place)
+
+        visiter(racine, None)
         return textes
 
 
@@ -161,7 +170,7 @@ class Essai:
         self.t.sh("logcat -c")
         self.voir("Écouter", toucher=True)
         fin = time.time() + 120
-        while "MEDIA_PLAYBACK_COMPLETE" not in self.entendu():
+        while not self.entendu():
             if time.time() > fin:
                 self.echec("le mot ne se fait pas entendre")
             time.sleep(2)
@@ -169,20 +178,23 @@ class Essai:
 
         self.voir("Fermer", toucher=True)
         self.voir("Quitter", toucher=True)
+        self.onglets()
+
+    def onglets(self) -> None:
         self.voir("Réviser", toucher=True)
-        self.voir("Rechercher un mot")
+        self.voir("Termine ta première leçon")
         self.voir("Conjugaison", toucher=True)
         self.voir("Les verbes de tes leçons")
         self.voir("Paramètres", toucher=True)
-        self.voir("Lecture automatique")
+        self.voir("Lecture de l'arabe")
         self.sans_plantage()
         self.dire("Réviser et Paramètres répondent")
         print("TOUT VA BIEN")
 
-    def entendu(self) -> str:
-        """Le lecteur d'Android signale la fin d'un son par le message 2 (MEDIA_PLAYBACK_COMPLETE)."""
-        journal = self.t.sh("logcat -d | grep NuPlayerDriver")
-        return "MEDIA_PLAYBACK_COMPLETE" if re.search(r"notifyListener_l\([^)]*\), \(2, ", journal) else ""
+    def entendu(self) -> bool:
+        """À la fin d'un son, Android note dans son journal combien d'échantillons sont sortis du haut-parleur."""
+        journal = self.t.sh("logcat -d | grep AudioTrack")
+        return any(int(n) > 5000 for n in re.findall(r"stop\(.*called with (\d+) frames delivered", journal))
 
 
 def main() -> None:

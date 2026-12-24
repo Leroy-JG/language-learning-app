@@ -19,9 +19,12 @@ sealed interface Sound {
 class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     val speechStatus: PhoneSpeech.Status = PhoneSpeech.Status.READY
     fun isRecorded(course: Course, text: String) = true
-    fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {}
-    fun playSequence(course: Course, sounds: List<Sound>, onIndex: (Int?) -> Unit) {}
-    fun stop() {}
+
+    /** Ce que l'app demande au lecteur, dans l'ordre (contrôle `sons`, src/Sons.kt). */
+    val journal = mutableListOf<String>()
+    fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) { journal += "joue" }
+    fun playSequence(course: Course, sounds: List<Sound>, onIndex: (Int?) -> Unit) { journal += "joue" }
+    fun stop() { journal += "arrête" }
     var muted = false
 }
 
