@@ -15,6 +15,8 @@ fausses dans 3 % des entrées et compte celles qu'il trouve (75 % en décembre).
 Clé : secret réseau pour `generativelanguage.googleapis.com` (« Authorization: Bearer », ajouté par le proxy), enregistré sur
 l'environnement « Default » (la clé des voix, elle, est sur « language-learning-app ») ; sinon variable GEMINI_API_KEY. Quotas gratuits (décembre) : 500 demandes par jour et 15 par minute pour chaque modèle
 « flash-lite », 20 par jour pour les autres ; ils reviennent à minuit, heure du Pacifique. Les refus « 503 » comptent aussi.
+Quand ils sont épuisés, Gemma a son propre quota (16 000 jetons lus par minute) : `--modele gemma-4-31b-it --par-minute 5 --taille 10`.
+Il est lent (environ 100 s par demande) et ne voit bien les voyelles que par petits paquets (10 fiches : 4 fautes sur 4 ; 30 : 4 sur 10).
 """
 import argparse
 import base64
@@ -199,7 +201,7 @@ class Lecteur:
                 return None
             r = subprocess.run(cmd, input=json.dumps(corps), capture_output=True, text=True).stdout.rsplit("\n", 1)
             if r[-1] == "200":
-                return json.loads(r[0])["choices"][0]["message"].get("content") or ""
+                return re.sub(r"(?s)<thought>.*?(</thought>|$)", "", json.loads(r[0])["choices"][0]["message"].get("content") or "")
             if r[-1] == "429" and re.search("PerDay|per day", r[0]):
                 if not self.arret.is_set():
                     print("Quota gratuit du jour épuisé : relancer demain (il revient à minuit, heure du Pacifique).", flush=True)
@@ -260,6 +262,7 @@ def main() -> int:
     p.add_argument("--ids", type=Path, help="seulement les identifiants de ce fichier JSON")
     p.add_argument("--modele", default=MODELE)
     p.add_argument("--par-minute", type=float, default=13)
+    p.add_argument("--taille", type=int, help="nombre d'entrées par demande (sinon selon la sorte)")
     p.add_argument("--etat", type=Path, default=RACINE / "build/second-lecteur")
     a = p.parse_args()
     a.etat.mkdir(parents=True, exist_ok=True)
@@ -271,7 +274,7 @@ def main() -> int:
             q = "\n".join(f"{n}. {x['q']}\n   " + " ".join(f"{LETTRES[k]}) {o}" for k, o in enumerate(x["o"])) for n, x in enumerate(lot, 1))
             r = lignes(lecteur.demander(CONSIGNE_EXERCICES, q) or "")
             return [{"id": x["id"], "ok": x["ok"], "r": sorted(set(re.findall("[A-Z]", r[n][0]))), "n": " ".join(r[n][1:]), "q": x["q"][-300:], "o": x["o"]} for n, x in enumerate(lot, 1) if n in r]
-        par_lots(lecteur, garder(exercices(ecrans(a.cours))), 45, a.etat / "exercices.jsonl", refaire)
+        par_lots(lecteur, garder(exercices(ecrans(a.cours))), a.taille or 45, a.etat / "exercices.jsonl", refaire)
     elif a.quoi == "textes":
         if not a.sorte:
             p.error("préciser la sorte de textes")
@@ -282,7 +285,7 @@ def main() -> int:
             y = [(x, planter(x["t"], hasard) if hasard.random() < 0.03 else None) for x in lot]
             r = lignes(lecteur.demander(CONSIGNE_TEXTES.format(quoi="Voici " + quoi), "\n".join(f"{n}. {f[0] if f else x['t']}" for n, (x, f) in enumerate(y, 1))) or "")
             return [{"id": x["id"], "t": x["t"], "plantee": f[1] if f else None, "v": " | ".join(r[n])} for n, (x, f) in enumerate(y, 1) if n in r]
-        par_lots(lecteur, garder(entrees(a.sorte, ecrans(a.cours), elements(a.cours))), taille, a.etat / f"textes-{a.sorte}.jsonl", relire)
+        par_lots(lecteur, garder(entrees(a.sorte, ecrans(a.cours), elements(a.cours))), a.taille or taille, a.etat / f"textes-{a.sorte}.jsonl", relire)
     elif a.quoi == "sons":
         sys.path.insert(0, str(RACINE / "tools"))
         import generate_audio as g
