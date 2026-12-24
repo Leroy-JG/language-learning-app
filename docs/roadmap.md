@@ -80,7 +80,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   moyens différents de la première. Le contenu a été comparé à des sources extérieures : 23 264 formes arabes à un lexique arabe-anglais
   fondé sur Hans Wehr (deux fautes : `خَرِّيجٌ` pour `خِرِّيجٌ`, `شَبَعٌ` pour `شِبَعٌ`), 18 739 formes conjuguées à un conjugueur indépendant (une
   faute : `أُؤْتِي` pour `أُوتِي`), 3 258 prononciations écrites aux voyelles de l'arabe, 10 704 mots français à un dictionnaire et tous les textes
-  à un correcteur de grammaire (rien). Lus en entier : les 2 415 exercices à trous avec leurs mauvaises réponses (trois étaient justes
+  à un correcteur de grammaire (rien), 717 pluriels au même lexique (une correction : `حَجَّاتٌ`, pluriel de `حَجَّةٌ`). Lus en entier : les 2 415 exercices à trous avec leurs mauvaises réponses (trois étaient justes
   aussi : remplacées) et les 3 228 phrases qui affirment une règle sans exception (une vingtaine nuancées : « les couleurs n'ont pas de
   tanwin » oubliait `بُنِّيٌّ`). Dans Réviser, deux mots de même sens ne sont plus jamais proposés ensemble : 26 paires de synonymes ajoutées,
   et deux mots qui ont un synonyme en commun sont tenus séparés (`Meanings.kt`).

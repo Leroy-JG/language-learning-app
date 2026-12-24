@@ -30,7 +30,7 @@ Outils de la palette : `spot` (le mot d'état, les mots de l'état-phrase, le `�
 ## Éléments nouveaux (35)
 
 - **Termes de grammaire** (7) : `حَالٌ` (id `w:hal-2` : même écriture que `حَالٌ` « un état, une situation », tome 1, chapitre 12 ; ici « complément d'état »), `هَيْئَةٌ`, `وَاوُ الْحَالِ`, `وَاوُ الْعَطْفِ`, `وَاوُ الْقَسَمِ`, `قَسَمٌ`, `التَّصْغِيرُ`.
-- **Noms** (13) : `مُقْصِفٌ`, `صَيْدٌ`, `مَلَكٌ` (`مَلَائِكَةٌ`), `وَدَاعٌ` (id `w:wida`), `مَطَرٌ` (id `w:matar-rain`, car `w:matar` est `مَطَارٌ`), `حَجَّةٌ` (id `w:hajjat`, car `w:hajja` est le verbe `حَجَّ`), `عُمْرَةٌ`, `حِزْبٌ`, `الطَّيِّبَةُ`, `الْفَاتِحَةُ`, `ضِدٌّ`, `مَبْنًى`, `مَقْهًى`.
+- **Noms** (13) : `مُقْصِفٌ`, `صَيْدٌ`, `مَلَكٌ` (`مَلَائِكَةٌ`), `وَدَاعٌ` (id `w:wida`), `مَطَرٌ` (id `w:matar-rain`, car `w:matar` est `مَطَارٌ`), `حَجَّةٌ` (id `w:hajjat`, car `w:hajja` est le verbe `حَجَّ` ; pluriel `حَجَّاتٌ`, corrigé le 24 décembre : `حِجَجٌ` est le pluriel de `حِجَّةٌ`, avec une kasra), `عُمْرَةٌ`, `حِزْبٌ`, `الطَّيِّبَةُ`, `الْفَاتِحَةُ`, `ضِدٌّ`, `مَبْنًى`, `مَقْهًى`.
 - **Adjectifs, participes, particule** (6) : `قَائِمٌ`, `مَكْتُوبٌ`, `سَكْرَانُ`, `رَاسِبٌ`, `مُحْرِمٌ`, `لَدَى`.
 - **Verbes** (9) : `قَبِلَ`, `تَقَبَّلَ`, `حَمَلَ`, `غَرَبَ`, `كَفَرَ`, `قَرِبَ`, `أَقَامَ`, `أَفَادَ`, `فَضَّ` (formes du tableau du professeur : passé, présent, impératif, nom d'action).
 - **Déjà enseignés et réutilisés sans nouvelle carte** : `حَرَامٌ` (déjà avec le pluriel `حُرُمٌ`), `خَطَبَ`, `ذَكَرَ`, `نَطَقَ`, `طَلَعَ`, `لَعَلَّ`, `مَعْنًى` (déjà avec `مَعَانٍ`), `سِيرَةٌ`, `فِقْهٌ`, `مُتَزَوِّجٌ`, `نَائِمٌ`, `كَافِرٌ`, `هَاتِ`, `مَهْجَعٌ`, `مُسْتَوْصَفٌ`, les noms de pays et de villes, les verbes `رَجَعَ`, `وَصَلَ`, `عَاشَ`, `مَاتَ`, `طَلَبَ`, `قَتَلَ`.
