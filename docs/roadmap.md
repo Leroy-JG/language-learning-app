@@ -6,11 +6,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 
 - **Ce qui compte maintenant :** les retours des testeurs (bugs, erreurs de contenu, ce qui gêne ou manque).
   Chaque retour est vérifié, corrigé par une petite modification relue, puis publié (lien de l'APK).
-- **À faire dès que GitHub compile de nouveau : lancer une compilation de `main` et donner le lien.** Depuis le 23 décembre (run 979),
-  GitHub refuse de démarrer les compilations : le dépôt est privé et ses 2 000 minutes gratuites du mois sont épuisées (299 compilations
-  en décembre, environ 7 minutes chacune). Elles reviennent début janvier ; sinon, l'utilisateur rend le dépôt public ou autorise une
-  dépense. La version 977, la dernière donnée, contient quatre mots faux dans les défis (`لَمَّا` écrit `لَمٌّ`, `رَبَّا` écrit `رَبٌّ`), corrigés
-  depuis. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet d'en lancer une à la main).
+- **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
+  épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
+  dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
+  d'en lancer une à la main). **Dernière version publiée : 986** (24 décembre, app allégée).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -35,6 +34,14 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
   « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Étape 4 faite : toutes les formes enregistrées avec les voix Google (`docs/conjugaison.md` § 10).
+- **« Loura ne répond pas » à la première leçon (24 décembre) :** le lecteur audio demandait à Android la liste des 28 501 sons ;
+  Android la triait très lentement en bloquant tout l'écran (confirmé sur un téléphone virtuel, `docs/poids.md` § 1). La voix arabe du
+  téléphone se charge aussi en arrière-plan.
+- **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
+  bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
+- **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).
+- **Badge « Oreille attentive » (24 décembre) :** il se donnait dès la première leçon ; il demande maintenant les dix compréhensions orales. Un
+  badge gagné n'étant jamais retiré, ceux qui l'ont déjà le gardent.
 - **Grande chasse aux bugs (22 décembre) :** les 29 784 écrans des cours affichés un à un, à plusieurs tailles d'écran et de texte.
   Corrigé : le chapitre ouvert et le changement de cours arrivent en haut ; la recherche de Réviser reste sous les yeux ;
   un autre mot juste (même traduction) est accepté à l'écrit et n'est plus proposé comme mauvais choix (`Meanings.kt`) ;
@@ -263,8 +270,9 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    des chapitres en parallèle sur tous les cœurs (même résultat et mêmes erreurs que `load`, vérifié par
    `ConcurrentLoadTest`) : sur 4 cœurs, 3,7 fois plus rapide en code interprété (le cas d'un téléphone au premier
    lancement). Un profil de démarrage (`app/src/main/baseline-prof.txt`, installé par `profileinstaller`) laisse
-   Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos » ; si elle dépasse encore
-   2 s, pistes suivantes : un seul fichier compact assemblé à la compilation, ou un chargement par tome.
+   Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos ». Depuis le 24 décembre, les
+   textes sont dans un seul fichier (`docs/poids.md` § 2 ; un quart à un tiers de temps en moins) ; si elle dépasse encore 2 s,
+   piste suivante : un chargement par tome.
 9 bis. **Accueil, sauvegarde automatique, signalement : fait (12 décembre).** Message d'accueil au premier lancement
    (savoir lire l'arabe, le cœur de l'app, l'app hors ligne) ; Paramètres, « À propos » : « Pour qui ? » et « Supports
    de cours » (dourous-abuimran.com). La sauvegarde automatique dans un dossier et son rappel ont été retirés en bêta 1 (il reste « Exporter ma progression » et « Importer une progression »). « Signaler un

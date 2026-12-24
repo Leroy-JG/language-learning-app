@@ -32,9 +32,8 @@ de compte, pas de serveur, pas de collecte. Les seules données sont la progress
 
 ## Choix laissés tels quels
 
-- **R8 (réduction et brouillage du code)** non activé : le code est public de toute façon, et l'activer sans pouvoir
-  tester l'app sur un téléphone risquerait des plantages (sérialisation, Room). À reconsidérer avec un test sur
-  appareil.
+- **R8** : activé le 24 décembre seulement pour alléger l'app (il retire le code inutile des bibliothèques), après des essais sur des
+  téléphones virtuels (`docs/poids.md` § 5). Le brouillage du code n'est pas activé : le code est public de toute façon.
 - L'adresse e-mail du compte GitHub du propriétaire apparaît dans les commits de fusion faits depuis GitHub (dépôt
   privé : visible du seul propriétaire).
 

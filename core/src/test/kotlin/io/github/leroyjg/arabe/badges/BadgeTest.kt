@@ -56,6 +56,21 @@ class BadgeTest {
     }
 
     @Test
+    fun `une première leçon ordinaire ne donne que le badge du début`() {
+        val won = evaluate(listOf(lesson(firstLesson.id, 100, score = 0.8)))
+        assertEquals(setOf("debut"), won.keys)
+    }
+
+    @Test
+    fun `oreille attentive demande toutes les compréhensions orales`() {
+        val listenings = course.levels.filter { it.id in catalog.perimetre }.flatMap { it.chapters }.flatMap { it.activities }
+            .filter { it.file.type == ActivityType.LISTENING }.map { it.id }
+        assertEquals(10, listenings.size)
+        assertFalse("oreille-attentive" in evaluate(listenings.dropLast(1).map { lesson(it, 100) }))
+        assertEquals(101L, evaluate(listenings.dropLast(1).map { lesson(it, 100) } + lesson(listenings.last(), 101))["oreille-attentive"])
+    }
+
+    @Test
     fun `une séance à l'heure douteuse ne compte pas pour les séries, mais compte pour le parcours`() {
         val sessions = (100L..102L).map { lesson(firstLesson.id, it) }
         val won = evaluate(sessions, BadgeCounters(suspects = setOf(sessions[1].finishedAt)))

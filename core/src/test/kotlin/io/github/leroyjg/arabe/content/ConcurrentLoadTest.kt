@@ -8,16 +8,17 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+/** Tout ce qui compte d'un cours chargé, dans l'ordre : tomes, chapitres, éléments, activités et écrans. */
+internal fun shape(course: Course): List<String> = course.levels.flatMap { level ->
+    listOf("tome ${level.id}") + level.chapters.flatMap { chapter ->
+        listOf("chapitre ${chapter.id} ${chapter.file}") +
+            chapter.items.map { "élément $it" } +
+            chapter.activities.map { "activité ${it.code} ${it.sectionIndex} ${it.file}" }
+    }
+}
+
 /** Le chargement en parallèle (celui de l'app) donne exactement le même cours que le chargement simple. */
 class ConcurrentLoadTest {
-    /** Tout ce qui compte du cours chargé, dans l'ordre : tomes, chapitres, éléments, activités et écrans. */
-    private fun shape(course: Course): List<String> = course.levels.flatMap { level ->
-        listOf("tome ${level.id}") + level.chapters.flatMap { chapter ->
-            listOf("chapitre ${chapter.id} ${chapter.file}") +
-                chapter.items.map { "élément $it" } +
-                chapter.activities.map { "activité ${it.code} ${it.sectionIndex} ${it.file}" }
-        }
-    }
 
     // Hors des fonctions de test : le nom accentué d'un test ne doit pas finir dans le nom d'une classe de lambda.
     private fun loadInParallel(dir: File): LoadResult = runBlocking { ContentLoader(FileContentSource(dir)).loadConcurrently("ar") }

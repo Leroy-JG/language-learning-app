@@ -61,3 +61,14 @@ tasks.register<JavaExec>("audioManifest") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
     args("audio-manifest", contentDir.asFile.absolutePath, layout.buildDirectory.file("audio-manifest.json").get().asFile.absolutePath)
 }
+
+// Contrôle l'APK qu'on s'apprête à publier : tous les sons et tous les textes y sont, identiques à ceux du dépôt.
+// ./gradlew -p core checkApk -Papk=/chemin/loura.apk
+tasks.register<JavaExec>("checkApk") {
+    group = "verification"
+    description = "Vérifie qu'un APK contient exactement les fichiers de app/src/main/assets (docs/poids.md)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("io.github.leroyjg.arabe.tools.ContentToolKt")
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    args("check-apk", providers.gradleProperty("apk").getOrElse("loura.apk"), contentDir.asFile.parentFile.absolutePath)
+}

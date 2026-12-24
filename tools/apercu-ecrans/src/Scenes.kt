@@ -143,6 +143,7 @@ object Scenes {
             "tout" -> { seedAll(); toutReviser(w, h, d, f, dark, tag) }
             // La même séance pour plusieurs élèves, sans image : chaque réponse est-elle notée au bon endroit ?
             "tout-controle" -> toutControle()
+            "sons" -> sonsControle()
             // Réviser quand les mots du jour (et la grammaire) sont déjà faits : le bandeau dit ce qui reste.
             "reste-1" -> toutReste(setOf(CardKind.ITEM), w, h, d, f, dark, tag)
             "reste-2" -> toutReste(setOf(CardKind.ITEM, CardKind.GRAMMAR), w, h, d, f, dark, tag)

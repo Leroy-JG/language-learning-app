@@ -151,7 +151,6 @@ import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
-import kotlinx.coroutines.delay
 
 /** Types de séances de révision (route de navigation). */
 object ReviewKind {
@@ -472,7 +471,8 @@ internal fun Player(
     corrections: (ActivityResult) -> List<String> = { emptyList() },
 ) {
     val audio = playback.audio
-    DisposableEffect(Unit) { onDispose { audio.stop() } }
+    // Le mot d'un écran ne déborde jamais sur l'écran suivant (ni sur le parcours, quand on quitte).
+    DisposableEffect(vm.turn) { onDispose { audio.stop() } }
 
     val result = vm.result
     if (result != null) {
@@ -675,7 +675,6 @@ private fun ScreenBodyContent(vm: PlayerViewModel, playback: Playback, screen: S
 @Composable
 private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
     val feedback = vm.feedback
-    val autoPlay = LocalReadingPrefs.current.autoPlay
     val sounds = LocalAppContainer.current.sounds
     val haptics = rememberHaptics()
     LaunchedEffect(feedback) {
@@ -687,11 +686,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback, keyHeight: Dp) {
             sounds.play(SoundEffects.Effect.CORRECT)
             haptics.success()
         }
-        // La réponse est lue après le bruitage, pour ne pas se superposer.
-        if (autoPlay) feedback.sound?.let {
-            delay(450)
-            playback.play(it)
-        }
+        // La correction ne se lit jamais toute seule : on l'écoute en touchant son haut-parleur (choix de l'utilisateur).
     }
     Box(Modifier.fillMaxWidth().imePadding()) {
         if (feedback == null) {

@@ -33,7 +33,9 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - **Un chiffre** (score, série) : `Figure`, le chiffre puis ce qu'il compte dessous, séparés par un filet (`FigureRow`) ; pas de case
   colorée.
 - **La maîtrise** : le petit trait en trois parts (`MasteryGauge`), partout pareil, sans mot à côté.
-- **Écouter** : `SpeakerButton`, un rond du vert de Loura, partout pareil.
+- **Écouter** : `SpeakerButton`, un rond du vert de Loura, partout pareil. La **note de correction** (en bas, après « Vérifier ») ne se
+  lit jamais toute seule : on touche son haut-parleur ; et le son d'un écran s'arrête dès qu'on passe au suivant (demande de
+  l'utilisateur, 24 décembre). Contrôle : `tools/apercu-ecrans/run.sh sons`.
 - **Un encadré** (`note`) : une remarque en passant est une simple puce ; seuls « Attention », « Pour retenir » et « Le
   savais-tu ? » ont une carte, au titre surligné.
 - **Une icône** : prendre ou dessiner une `LouraIcon` (carré de 24, formes pleines, vert et or) ; pas d'emoji dans l'app.

@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.SoundEffects
-import io.github.leroyjg.arabe.data.AssetContentSource
 import io.github.leroyjg.arabe.data.BackupManager
 import io.github.leroyjg.arabe.data.BadgeRepository
 import io.github.leroyjg.arabe.data.BadgeStore
@@ -34,7 +33,7 @@ class ArabeApp : Application() {
 /** Dépendances de l'app, créées une seule fois (injection manuelle). */
 class AppContainer(context: Context) {
     val settings = SettingsRepository(context)
-    val content = ContentRepository(AssetContentSource(context.assets))
+    val content = ContentRepository(context.assets)
     val progress: ProgressRepository by lazy { ProgressRepository(ProgressDatabase.create(context).progressDao()) }
     val review: ReviewRepository by lazy { ReviewRepository(ReviewDatabase.create(context).reviewDao()) }
     val studyTime: StudyTimeStore by lazy { StudyTimeStore(context) }

@@ -38,7 +38,7 @@ kotlin.sourceSets.main {
     kotlin.exclude(
         "io/github/leroyjg/arabe/MainActivity.kt",
         "io/github/leroyjg/arabe/reminder/**",
-        "io/github/leroyjg/arabe/tools/**",
+        "io/github/leroyjg/arabe/tools/ContentTool.kt",
         "io/github/leroyjg/arabe/audio/**",
     )
 }

@@ -8,13 +8,16 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.io.File
 
-/** Accès aux fichiers du contenu : les assets dans l'app, le disque dans les tests et les outils. */
+/** Accès aux fichiers du contenu : [ContentPack] dans l'app, le disque dans les tests et les outils. */
 interface ContentSource {
     /** Texte du fichier [path] (relatif à la racine du contenu), ou null s'il n'existe pas. */
     fun read(path: String): String?
 
     /** Noms des fichiers du dossier [dir], ou null si le dossier n'existe pas. */
     fun list(dir: String): List<String>?
+
+    /** Les mêmes fichiers, pour lire tout le dossier [dir] à la suite (un chapitre) : il n'est ouvert qu'une fois. */
+    fun folder(dir: String): ContentSource = this
 }
 
 class FileContentSource(private val root: File) : ContentSource {
@@ -105,9 +108,9 @@ class LoadResult(val course: Course?, val issues: List<ContentIssue>)
 class ContentLoader(private val source: ContentSource) {
 
     /**
-     * Comme [load], mais les fichiers des chapitres sont décodés en parallèle, sur tous les cœurs du processeur
-     * (le décodage du JSON est l'essentiel du temps de démarrage de l'app). Le résultat est identique à celui de
-     * [load], erreurs comprises et dans le même ordre.
+     * Comme [load], mais les chapitres sont décodés en parallèle, sur tous les cœurs du processeur (le décodage du
+     * JSON est l'essentiel du temps de démarrage de l'app). Le résultat est identique à celui de [load], erreurs
+     * comprises et dans le même ordre.
      */
     suspend fun loadConcurrently(courseDir: String): LoadResult = coroutineScope {
         val issues = mutableListOf<ContentIssue>()
@@ -121,7 +124,10 @@ class ContentLoader(private val source: ContentSource) {
         val pending = levelFiles.map { start ->
             val levelFile = start.file ?: return@map emptyList()
             levelFile.chapters.map { chapterDir ->
-                async(Dispatchers.Default) { loadChapterConcurrently("${start.path}/$chapterDir", chapterDir, levelFile.id) }
+                async(Dispatchers.Default) {
+                    val found = mutableListOf<ContentIssue>()
+                    LoadedChapter(loadChapter("${start.path}/$chapterDir", chapterDir, levelFile.id, found), found)
+                }
             }
         }
         // Les erreurs sont reprises dans l'ordre de [load] : chaque tome, puis ses chapitres.
@@ -137,32 +143,7 @@ class ContentLoader(private val source: ContentSource) {
 
     private class LevelStart(val dir: String, val path: String, val file: LevelFile?, val issues: List<ContentIssue>)
 
-    private class Parsed<T>(val value: T?, val issues: List<ContentIssue>)
-
     private class LoadedChapter(val chapter: Chapter?, val issues: List<ContentIssue>)
-
-    private suspend fun loadChapterConcurrently(path: String, dir: String, levelId: String): LoadedChapter = coroutineScope {
-        val issues = mutableListOf<ContentIssue>()
-        val chapterFile = parse<ChapterFile>("$path/chapter.json", issues) ?: return@coroutineScope LoadedChapter(null, issues)
-        val items = async { parseAlone<List<Item>>("$path/items.json") }
-        val files = chapterFile.sections.flatMapIndexed { sectionIndex, section ->
-            section.activities.map { code -> Triple(code, sectionIndex, async { parseAlone<ActivityFile>("$path/$code.json") }) }
-        }
-        // Même ordre que [loadChapter] : les éléments, puis les activités.
-        val itemList = items.await().also { issues += it.issues }.value
-        val activities = files.mapNotNull { (code, sectionIndex, deferred) ->
-            val parsed = deferred.await()
-            issues += parsed.issues
-            parsed.value?.let { Activity(code, chapterFile.id, sectionIndex, it) }
-        }
-        LoadedChapter(Chapter(dir, levelId, chapterFile, itemList ?: emptyList(), activities), issues)
-    }
-
-    /** Décode [path] avec sa propre liste d'erreurs (les tâches parallèles ne partagent pas de liste). */
-    private inline fun <reified T> parseAlone(path: String): Parsed<T> {
-        val found = mutableListOf<ContentIssue>()
-        return Parsed(parse<T>(path, found), found)
-    }
 
     fun load(courseDir: String): LoadResult {
         val issues = mutableListOf<ContentIssue>()
@@ -179,20 +160,21 @@ class ContentLoader(private val source: ContentSource) {
     }
 
     private fun loadChapter(path: String, dir: String, levelId: String, issues: MutableList<ContentIssue>): Chapter? {
-        val chapterFile = parse<ChapterFile>("$path/chapter.json", issues) ?: return null
-        val items = parse<List<Item>>("$path/items.json", issues) ?: emptyList()
+        val files = source.folder(path)
+        val chapterFile = parse<ChapterFile>("$path/chapter.json", issues, files) ?: return null
+        val items = parse<List<Item>>("$path/items.json", issues, files) ?: emptyList()
         val activities = mutableListOf<Activity>()
         chapterFile.sections.forEachIndexed { sectionIndex, section ->
             for (code in section.activities) {
-                val file = parse<ActivityFile>("$path/$code.json", issues) ?: continue
+                val file = parse<ActivityFile>("$path/$code.json", issues, files) ?: continue
                 activities += Activity(code, chapterFile.id, sectionIndex, file)
             }
         }
         return Chapter(dir, levelId, chapterFile, items, activities)
     }
 
-    private inline fun <reified T> parse(path: String, issues: MutableList<ContentIssue>): T? {
-        val text = source.read(path)
+    private inline fun <reified T> parse(path: String, issues: MutableList<ContentIssue>, files: ContentSource = source): T? {
+        val text = files.read(path)
         if (text == null) {
             issues += ContentIssue(path, "fichier introuvable")
             return null

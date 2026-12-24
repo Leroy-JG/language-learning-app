@@ -128,7 +128,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         "week-end" -> s.weekendLessons
         "journee-remplie" -> s.chapterInOneDay
         "ecoute-parfaite" -> s.perfectListening
-        "oreille-attentive" -> reached(def, s.passedCount(scopeListenings), scopeListenings.size)
+        "oreille-attentive" -> scopeListenings.isNotEmpty() && s.passedCount(scopeListenings) == scopeListenings.size
         "chapitre-parfait" -> course.chapters.any { c -> c.activities.isNotEmpty() && c.activities.all { it.id in s.perfect } }
         "bilan-parfait" -> s.perfectQuiz
         "dix-a-la-suite" -> s.perfectRunBest >= PERFECT_RUN
