@@ -63,7 +63,12 @@ def main() -> int:
         meilleur = juge.juger(ancien, e["text"]) if ancien else {"note": -999.0, "fautes": [("absent", "", "", 0)], "vrai": -99.0}
         depart, essai, n = meilleur, cible.with_suffix(".part"), 0
         for n, texte in enumerate(ruses(e["text"])[:a.prises], 1):
-            essai.write_bytes(g.synthese(session, cle, compteur, {**e, "text": texte}, "webm"))
+            try:
+                essai.write_bytes(g.synthese(session, cle, compteur, {**e, "text": texte}, "webm"))
+            except RuntimeError as erreur:
+                if "trop d'échecs" not in str(erreur):
+                    raise
+                continue  # son très court que Google rend toujours vide : prise suivante
             j = juge.juger(essai, e["text"])
             if j["note"] > meilleur["note"]:
                 meilleur = j
@@ -78,9 +83,11 @@ def main() -> int:
                 a.rapport.write_text(json.dumps(fait, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
                 print(f"  {len(fait)} faits", flush=True)
 
-    with ThreadPoolExecutor(a.paralleles) as pool:
-        list(pool.map(un, entrees))
-    a.rapport.write_text(json.dumps(fait, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    try:
+        with ThreadPoolExecutor(a.paralleles) as pool:
+            list(pool.map(un, entrees))
+    finally:
+        a.rapport.write_text(json.dumps(fait, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     restants = [x["texte"] for x in fait.values() if x["apres"]["fautes"]]
     print(f"{len(fait)} sons vus, {len(fait) - len(restants)} sans faute, {len(restants)} encore douteux : {restants[:60]}")
     return 0
