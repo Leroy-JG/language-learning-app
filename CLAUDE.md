@@ -145,6 +145,10 @@ Lire une plage (`Read` avec `offset`/`limit`) plutôt que des fichiers entiers.
 - `tools/deja_enseigne.py` (mots déjà enseignés, 1 ligne chacun) et `tools/nouveau_chapitre.py`
   (squelette de chapitre), `tools/controle_qualite.py` (typographie, structure) : économisent beaucoup de lecture pour une nouvelle leçon.
 - `tools/generateur_contenu.py` (écrire un chapitre en Python plutôt qu'en JSON à la main) et `tools/lire_chapitre.py` (affichage lisible d'un chapitre pour la relecture) : voir la procédure `nouvelle-lecon`.
+- `tools/second_lecteur.py` : un modèle Gemini gratuit refait les exercices sans voir les réponses et relit fiches, règles, dialogues
+  (`nouvelle-lecon` § 4 bis ; clé : secret réseau de l'environnement ; chaque signalement se vérifie à la main).
+- `tools/ecoute/` : juge la prononciation de chaque enregistrement et fait refaire ceux que la voix dit mal
+  (`docs/comprehension-orale.md` § 5, « Écouter et refaire »).
 - `tools/make_sounds.py` : fabrique les bruitages `res/raw/sfx_*.wav` (bois et plume, sans instrument de musique : choix de l'utilisateur).
 
 ## Reste à faire (par ordre de priorité)
