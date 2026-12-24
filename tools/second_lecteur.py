@@ -12,8 +12,8 @@ Un désaccord n'est pas une faute : le modèle se trompe dans 2 % des exercices.
 (grammaire, dictionnaire, support du professeur) avant de corriger. Pour savoir s'il lit vraiment, `textes` glisse des voyelles
 fausses dans 3 % des entrées et compte celles qu'il trouve (75 % en décembre).
 
-Clé : secret réseau de l'environnement pour `generativelanguage.googleapis.com` (« Authorization: Bearer », ajouté par le
-proxy), sinon variable GEMINI_API_KEY. Quotas gratuits (décembre) : 500 demandes par jour et 15 par minute pour chaque modèle
+Clé : secret réseau pour `generativelanguage.googleapis.com` (« Authorization: Bearer », ajouté par le proxy), enregistré sur
+l'environnement « Default » (la clé des voix, elle, est sur « language-learning-app ») ; sinon variable GEMINI_API_KEY. Quotas gratuits (décembre) : 500 demandes par jour et 15 par minute pour chaque modèle
 « flash-lite », 20 par jour pour les autres ; ils reviennent à minuit, heure du Pacifique. Les refus « 503 » comptent aussi.
 """
 import argparse

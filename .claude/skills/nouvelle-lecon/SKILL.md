@@ -744,7 +744,8 @@ ce qui est confirmé. Relancer une relecture sur le diff des corrections.
   Gemini gratuit refait les exercices à choix sans voir les réponses ; un désaccord se vérifie à la main (il se trompe dans 2 % des cas).
   Le 24 décembre, sur 9 000 exercices, il n'a contredit aucune bonne réponse à raison, mais il a trouvé une phrase fausse, un terme mal
   traduit et des questions sans leur phrase. `textes fiches --cours …`, `textes regles --cours …`, etc. relisent le reste. La clé est un
-  secret réseau de l'environnement ; les quotas gratuits (500 demandes par jour et par modèle « flash-lite ») reviennent chaque nuit.
+  secret réseau de l'environnement « Default » (celle des voix est sur « language-learning-app » : confier l'autre moitié du travail à une
+  session annexe sur le bon environnement) ; les quotas gratuits (500 demandes par jour et par modèle « flash-lite ») reviennent chaque nuit.
 - **Après l'enregistrement des audios** (`docs/comprehension-orale.md` § 5) : `tools/ecoute/` coupe les blancs, juge chaque son et refait
   ceux que la voix dit mal (une voyelle lue pour une autre, un doublement oublié).
 

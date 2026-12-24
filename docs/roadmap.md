@@ -92,9 +92,28 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   réponse juste (`هَلْ` ou `أَ`, `سَ` ou `سَوْفَ`, `مَا` ou `لَمْ`) ou disent ce qui est attendu (`docs/content-format.md` § 9.7).
   Un relecteur indépendant a relu la liste des corrections : il a trouvé un défaut que je venais d'introduire (des mots sans rapport acceptés
   dans une saisie, comme `عَمِلَ` pour « un verbe »), corrigé avant toute publication et tenu par un test.
-- **À faire : enregistrer trois mots corrigés** (`خِرِّيجٌ`, `شِبَعٌ`, `أُوتِي`). Leur ancien son, faux, a été retiré : la voix du téléphone les lit en
-  attendant. Il faut une conversation sur l'environnement « language-learning-app », qui détient la clé des voix, puis
-  `python3 tools/generate_audio.py`.
+- **Fait (24 décembre) : troisième vérification, audios compris, demandée par l'utilisateur** (« es-tu sûr de ce que tu as corrigé ? »).
+  - **Les corrections des deux premières** : les 1 192 mots changés recomparés au lexique et les 1 589 textes changés relus par un autre
+    modèle (Gemini, gratuit), à qui l'on glissait des fautes exprès (35 trouvées sur 46) : aucune correction fausse.
+  - **Les exercices refaits à l'aveugle** (`tools/second_lecteur.py`) : 9 005 sur 10 131, sans voir les réponses. Aucune bonne réponse n'est
+    fausse. Trouvés en chemin : `طُلَّابٌ كُلُّهُمْ` (tome 4, chapitre 15 : `كُلُّهُمْ` ne renforce qu'un nom défini, donc `الطُّلَّابُ`), « substitut du
+    verbe » pour « du sujet » (neuf textes d'Al-Ajroumiya), « tout autre chose que » pour « toute autre chose que », deux réponses affichées
+    sans leur sujet, et 38 questions qui parlaient d'une phrase absente de l'écran (« dans ce verset », « la phrase 2 ») : elles la
+    redonnent, car Réviser mélange les questions. Contrôle ajouté par programme : le nominatif là où la phrase exige un autre cas (31 749
+    phrases) : rien.
+  - **Les 28 501 sons écoutés** (`tools/ecoute/`, `docs/comprehension-orale.md` § 5) : la voix de Google lisait mal environ 1 600 mots seuls sur 26 000,
+    surtout des formes rares de conjugaison lues comme un mot courant (`وُلِدْتَ` dit « walidta », `فَهِّمِي` sans son doublement) ; dans 700 cas,
+    une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé
+    par une voix, et un blanc de 0,1 à 1 seconde au début de 7 379 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
+    lues fidèlement : sur 981 écoutées à l'aveugle par Gemini, 930 sont écrites lettre pour lettre ; les 51 autres, départagées par le modèle
+    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, 246 mots sur
+    25 944 (0,9 %) restent signalés, dont 85 pour une voyelle ou un doublement ; une partie sont des hésitations du juge. Avec trois phrases
+    (`ذَهَبْنَ` et `تَأْخُذْنَ` dits avec un « na » trop long, `الصَّنَمَ` mal dit), ils sont dans `tools/ecoute/a-refaire.json`, pour un prochain passage de
+    `refaire.py` sur l'environnement des voix (771 830 caractères envoyés en décembre, plafond 900 000).
+- **Reste de la troisième vérification** : les quotas gratuits de Gemini reviennent chaque nuit. À lancer : `python3 tools/second_lecteur.py
+  exercices --ids tools/second_lecteur_reste.json` (1 126 exercices : Morphologie 1 et 2, révisions et défis du tome 4), puis `textes`
+  pour `fiches`, `saisies`, `regles`, `dialogues`, `analyses`, `tableaux`, `mots`, `tris`, `ordres` et `explications` ; supprimer ensuite
+  `tools/second_lecteur_reste.json`.
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
