@@ -63,9 +63,8 @@ Pulcherrima, Sulafat, Vindemiatrix, Zephyr). Outil, budget et clé : `docs/compr
   index. Le nom du fichier (empreinte) ne change pas : seule l'extension. L'app essaie `.webm` puis `.mp3`
   (`Audio.variants`) ; la validation accepte l'un ou l'autre ; `--nettoyer` supprime un MP3 remplacé par un WebM.
   Le WebM n'est pas compressé dans l'APK (`androidResources.noCompress`).
-- **Contrôle par reconnaissance vocale** : l'outil d'Azure (`--reconnaitre`) est retiré avec Azure. À refaire, si
-  l'utilisateur le souhaite, avec la reconnaissance vocale de Google (Speech-to-Text ; la clé actuelle est restreinte
-  à Text-to-Speech). Écouter aussi le prénom `عَمْرُو` (le `و` final ne doit pas se prononcer).
+- **Contrôle de la prononciation** : fait le 24 décembre pour tous les sons (`tools/ecoute/`, `docs/comprehension-orale.md` § 5,
+  « Écouter et refaire »). Le `و` muet de `عَمْرٌو`, qu'une voix lisait « ʿamrū », n'est plus envoyé à Google.
 - Plus d'anciens MP3 : tout est réenregistré en Opus le 16 décembre (`--nettoyer` retire les fichiers Azure).
 
 ## 5. Les mots cliquables (étape 4)
