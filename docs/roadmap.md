@@ -103,20 +103,21 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     redonnent, car Réviser mélange les questions. Contrôle ajouté par programme : le nominatif là où la phrase exige un autre cas (31 749
     phrases) : rien.
   - **Les phrases à écrire en arabe** : 250 questions tirées au hasard, répondues sans voir les réponses. L'app refusait 24 réponses justes
-    (« Il a peur de moi » : `يَخَافُنِي` accepté, pas `يَخَافُ مِنِّي`). Les 1 790 phrases ont été lues une à une et 1 935 réponses ajoutées dans
-    596 questions : les mots de même sens que l'app enseigne (`خَلْفَ` et `وَرَاءَ`), les autres tournures, « il y a » avec `هُنَاكَ` ou
+    (« Il a peur de moi » : `يَخَافُنِي` accepté, pas `يَخَافُ مِنِّي`). Les 1 790 phrases ont été lues une à une et 1 973 réponses ajoutées dans
+    611 questions : les mots de même sens que l'app enseigne (`خَلْفَ` et `وَرَاءَ`), les autres tournures, « il y a » avec `هُنَاكَ` ou
     `يُوجَدُ` (règle : `docs/content-format.md` § 9.7, outil `tools/variantes_saisie.py`). Trois exercices disent maintenant quel mot
-    employer. Une faute trouvée en chemin : `عِنْدَهَا ثَلَاثَةُ أَبْوَابٍ` était accepté pour une école, alors qu'on dit `لَهَا`.
+    employer. Second essai sur 110 questions d'un autre genre (répondre à une question en arabe) : 6 réponses justes refusées, corrigées. Une faute trouvée en chemin : `عِنْدَهَا ثَلَاثَةُ أَبْوَابٍ` était accepté pour une école, alors qu'on dit `لَهَا`.
   - **L'interface** : les 31 textes arabes, les 480 textes français, les 80 images et les 178 badges relus : rien à corriger.
   - **Les 28 501 sons écoutés** (`tools/ecoute/`, `docs/comprehension-orale.md` § 5) : la voix de Google lisait mal environ 1 600 mots seuls sur 26 000,
     surtout des formes rares de conjugaison lues comme un mot courant (`وُلِدْتَ` dit « walidta », `فَهِّمِي` sans son doublement) ; dans 700 cas,
     une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé
     dans quatre sons, et un blanc de 0,1 à 1 seconde au début de 7 379 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
     lues fidèlement : sur 981 écoutées à l'aveugle par Gemini, 930 sont écrites lettre pour lettre ; les 51 autres, départagées par le modèle
-    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, 179 mots sur
-    25 944 (0,7 %) restent signalés, dont 61 pour une voyelle ou un doublement ; une partie sont des hésitations du juge. Avec deux phrases
-    (`تَأْخُذْنَ` dit avec un « na » trop long, `الصَّنَمَ` mal dit), ils sont dans `tools/ecoute/a-refaire.json`, pour un prochain passage de
-    `refaire.py` sur l'environnement des voix (790 505 caractères envoyés en décembre, plafond 900 000).
+    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, deux
+    écoutes complètes avec un modèle réappris entre les deux ne signalent ensemble que 51 mots sur 25 944 (0,2 %), dont 24 pour une voyelle
+    ou un doublement ; chacune seule en signale 180 à 280, surtout des hésitations du juge. Huit mots que leur voix ne savait pas dire
+    sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Liste restante : `tools/ecoute/a-refaire.json` (796 252 caractères
+    envoyés en décembre, plafond 900 000).
 - **Reste de la troisième vérification** : la relecture des textes par un second modèle, `python3 tools/second_lecteur.py textes …` pour
   `regles`, `dialogues`, `saisies`, `fiches`, `analyses`, `tableaux`, `mots`, `tris`, `ordres` et `explications` (tous ont déjà été lus une
   fois en entier). Les quotas gratuits de Gemini reviennent chaque nuit ; Gemma, plus lent, a le sien.
