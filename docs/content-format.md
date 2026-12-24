@@ -402,6 +402,13 @@ mélangés à chaque fois.
   `سَوْفَ`, le passé nié par `لَمْ` ou par `مَا`, « j'ai » une chose avec `عِنْدِي` ou `لِي`. Les lister dans `answers` ; ou, quand
   l'exercice porte justement sur l'un de ces mots, dire dans `fr` ce qui est attendu : « Il n'a pas marché. (avec {ar|لَمْ}) ». De même,
   un « tu » dont la forme féminine s'écrirait avec d'autres lettres se précise : « Regarde ici ! (à un homme) ».
+- **Synonymes et tournures** (règle du 24 décembre) : un élève qui écrit un autre mot juste ne doit pas lire « Ce n'est pas ça ».
+  `python3 tools/variantes_saisie.py --cours medine-t4/l15` propose les réponses qui changent un mot pour un autre de même sens
+  (`خَلْفَ` et `وَرَاءَ`, `مُدَرِّسٌ` et `مُعَلِّمٌ`, `جَاءَ` et `أَتَى`) ; les relire, puis `--ecrire`. À la main ensuite, se demander « comment
+  l'aurais-je dit sans connaître la réponse ? » et ajouter les autres tournures (`يَخَافُنِي` et `يَخَافُ مِنِّي`, « Si » avec `إِنْ` ou
+  `إِذَا`, « pour » avec `لِ` et un verbe ou un nom d'action). Si l'exercice porte sur un mot précis, le dire dans `fr` :
+  « Ceci est un petit chien. (avec le diminutif) ». Une tournure moderne correcte est acceptée (`هُنَاكَ طَالِبٌ فِي الْفَصْلِ`,
+  `أَثْنَاءَ الدَّرْسِ`), jamais une faute répandue. Versets, ḥadīths et définitions : seulement leur texte.
 - `ask` : ce qu'on te montre pour te faire écrire :
   - `fr` : la traduction française ;
   - `audio` : une dictée (on entend la première réponse) ;

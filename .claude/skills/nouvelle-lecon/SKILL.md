@@ -746,6 +746,10 @@ ce qui est confirmé. Relancer une relecture sur le diff des corrections.
   traduit et des questions sans leur phrase. `textes fiches --cours …`, `textes regles --cours …`, etc. relisent le reste. La clé est un
   secret réseau de l'environnement « Default » (celle des voix est sur « language-learning-app » : confier l'autre moitié du travail à une
   session annexe sur le bon environnement) ; les quotas gratuits (500 demandes par jour et par modèle « flash-lite ») reviennent chaque nuit.
+- **Les phrases à écrire** : `python3 tools/variantes_saisie.py --cours medine-t4/l18` (puis `--ecrire`) accepte les mots de même sens,
+  et `python3 tools/second_lecteur.py reponses --cours medine-t4/l18` (puis `bilan`) répond à l'aveugle : tout ce que l'app refuserait
+  alors que c'est juste s'ajoute dans `answers`, ou se règle en disant dans `fr` le mot attendu (`docs/content-format.md` § 9.7). Le
+  24 décembre, sur 250 questions tirées au hasard, 24 réponses justes étaient refusées.
 - **Après l'enregistrement des audios** (`docs/comprehension-orale.md` § 5) : `tools/ecoute/` coupe les blancs, juge chaque son et refait
   ceux que la voix dit mal (une voyelle lue pour une autre, un doublement oublié).
 

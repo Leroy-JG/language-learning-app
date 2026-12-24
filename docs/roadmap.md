@@ -102,6 +102,12 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     sans leur sujet, et 38 questions qui parlaient d'une phrase absente de l'écran (« dans ce verset », « la phrase 2 ») : elles la
     redonnent, car Réviser mélange les questions. Contrôle ajouté par programme : le nominatif là où la phrase exige un autre cas (31 749
     phrases) : rien.
+  - **Les phrases à écrire en arabe** : 250 questions tirées au hasard, répondues sans voir les réponses. L'app refusait 24 réponses justes
+    (« Il a peur de moi » : `يَخَافُنِي` accepté, pas `يَخَافُ مِنِّي`). Les 1 790 phrases ont été lues une à une et 1 935 réponses ajoutées dans
+    596 questions : les mots de même sens que l'app enseigne (`خَلْفَ` et `وَرَاءَ`), les autres tournures, « il y a » avec `هُنَاكَ` ou
+    `يُوجَدُ` (règle : `docs/content-format.md` § 9.7, outil `tools/variantes_saisie.py`). Trois exercices disent maintenant quel mot
+    employer. Une faute trouvée en chemin : `عِنْدَهَا ثَلَاثَةُ أَبْوَابٍ` était accepté pour une école, alors qu'on dit `لَهَا`.
+  - **L'interface** : les 31 textes arabes, les 480 textes français, les 80 images et les 178 badges relus : rien à corriger.
   - **Les 28 501 sons écoutés** (`tools/ecoute/`, `docs/comprehension-orale.md` § 5) : la voix de Google lisait mal environ 1 600 mots seuls sur 26 000,
     surtout des formes rares de conjugaison lues comme un mot courant (`وُلِدْتَ` dit « walidta », `فَهِّمِي` sans son doublement) ; dans 700 cas,
     une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé

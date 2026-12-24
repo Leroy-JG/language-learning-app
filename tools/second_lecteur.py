@@ -3,6 +3,7 @@
 
     python3 tools/second_lecteur.py exercices [--cours medine-t4/l15]     refait les exercices à choix, à l'aveugle
     python3 tools/second_lecteur.py textes fiches|saisies|ordres|tris|mots|analyses|tableaux|dialogues|regles|explications
+    python3 tools/second_lecteur.py reponses [--cours medine-t4/l15]      répond aux questions « écris en arabe », à l'aveugle : montre ce que l'app refuserait
     python3 tools/second_lecteur.py sons [--cours …]                      écrit ce qu'il entend, sans connaître le texte
     python3 tools/second_lecteur.py bilan                                 ce qui reste à regarder à la main
 
@@ -46,6 +47,10 @@ CONSIGNE_TEXTES = """Tu es un professeur d'arabe classique (nahw et sarf) et un 
 Lis chaque entrée mot par mot : chaque voyelle (harakat), le cas grammatical selon la fonction, l'accord, le genre, la hamza, le sens de la traduction, la règle énoncée. Certaines entrées contiennent une faute : trouve-les. Ne signale que des fautes CERTAINES, pas des préférences de style.
 Pas des fautes : la voyelle finale écrite en fin de phrase ; la hamza de liaison écrite avec sa voyelle au début (اِ, اُ) ou sans voyelle au milieu ; les mots isolés au nominatif avec tanwin ; هٰذَا écrit avec un petit alif ; « accusatif » dit d'un verbe (مَنْصُوبٌ).
 Réponds par une ligne par entrée, dans l'ordre, sans rien d'autre : « numéro|ok » ou « numéro|FAUTE|ce qui est faux → la bonne forme »."""
+
+CONSIGNE_REPONSES = """Tu es un très bon élève d'arabe classique, francophone. Voici des questions d'une application : traduis en arabe, ou réponds en arabe, en suivant la consigne (les mots à employer, la personne à qui l'on parle). « ____ » : écris seulement ce qui manque.
+Écris la réponse la plus naturelle, en arabe correct, avec toutes les voyelles. S'il existe une seconde réponse aussi juste et courante, donne-la aussi.
+Réponds par une ligne par question, sans rien d'autre, au format : numéro|réponse|seconde réponse (vide s'il n'y en a pas)."""
 
 CONSIGNE_SONS = """Tu es phonéticien, spécialiste de l'arabe standard. On te donne des enregistrements numérotés d'une voix de synthèse. Écris exactement ce que tu entends, en arabe, avec toutes les voyelles brèves (harakat), la shadda et le tanwin, y compris la voyelle finale. Ne corrige pas, ne devine pas le mot le plus courant : si la voix dit une voyelle inattendue, écris cette voyelle."""
 
@@ -125,6 +130,29 @@ def exercices(s: list[dict]) -> list[dict]:
             q = propre(x.get("instruction")) + " Complète : " + x["sentence"].replace("{0}", "____") + (f" (sens : {texte(x['fr'])})" if x.get("fr") else "")
             ajouter(x, q, x["options"], {k for k, o in enumerate(x["options"]) if o in x["gaps"][0]["answers"]})
     return r
+
+
+def saisies(s: list[dict]) -> list[dict]:
+    """Les questions à écrire, sans les réponses (gardées à part dans `ok`)."""
+    par_id, r = {x["id"]: x for x in s}, []
+    for x in s:
+        if x["type"] != "typing" or not x.get("answers") or x.get("ask") == "audio":
+            continue
+        contexte = x.get("context") or {}
+        avant = ""
+        if contexte.get("dialogue") in par_id:
+            avant = "[Texte : " + " / ".join(l["ar"] for l in par_id[contexte["dialogue"]]["lines"])[:5000] + "] "
+        elif contexte:
+            continue
+        morceaux = (propre(x.get("instruction")), texte(x.get("question")), (x.get("sentence") or "").replace("{0}", "____"), texte(x.get("fr")), f"({propre(x['hint'])})" if x.get("hint") else "")
+        r.append({"id": x["id"], "q": avant + " · ".join(z for z in morceaux if z), "ok": x["answers"]})
+    return r
+
+
+def ecrit(t: str) -> str:
+    """Ce que l'app compare : sans voyelles, sans ponctuation, formes de la hamza et du yā' final confondues."""
+    t = re.sub("[أإآٱ]", "ا", re.sub("[\u064b-\u0655\u0670\u0640]", "", t)).replace("ى", "ي").replace("ؤ", "و").replace("ئ", "ي").replace("ة", "ه")
+    return re.sub(r"\s+", " ", re.sub("[^\u0621-\u064a ]", " ", t)).strip()
 
 
 def entrees(sorte: str, s: list[dict], it: dict[str, dict]) -> list[dict]:
@@ -256,7 +284,7 @@ def planter(t: str, hasard: random.Random) -> tuple[str, str] | None:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("quoi", choices=["exercices", "textes", "sons", "bilan"])
+    p.add_argument("quoi", choices=["exercices", "textes", "reponses", "sons", "bilan"])
     p.add_argument("sorte", nargs="?", choices=sorted(SORTES))
     p.add_argument("--cours", help="seulement ce cours ou ce chapitre (medine-t4, medine-t4/l15)")
     p.add_argument("--ids", type=Path, help="seulement les identifiants de ce fichier JSON")
@@ -286,6 +314,11 @@ def main() -> int:
             r = lignes(lecteur.demander(CONSIGNE_TEXTES.format(quoi="Voici " + quoi), "\n".join(f"{n}. {f[0] if f else x['t']}" for n, (x, f) in enumerate(y, 1))) or "")
             return [{"id": x["id"], "t": x["t"], "plantee": f[1] if f else None, "v": " | ".join(r[n])} for n, (x, f) in enumerate(y, 1) if n in r]
         par_lots(lecteur, garder(entrees(a.sorte, ecrans(a.cours), elements(a.cours))), a.taille or taille, a.etat / f"textes-{a.sorte}.jsonl", relire)
+    elif a.quoi == "reponses":
+        def repondre(lot: list[dict]) -> list[dict]:
+            r = lignes(lecteur.demander(CONSIGNE_REPONSES, "\n".join(f"{n}. {x['q']}" for n, x in enumerate(lot, 1))) or "")
+            return [{"id": x["id"], "q": x["q"][-300:], "ok": x["ok"], "r": [z for z in r[n][:2] if z]} for n, x in enumerate(lot, 1) if n in r]
+        par_lots(lecteur, garder(saisies(ecrans(a.cours))), a.taille or 40, a.etat / "reponses.jsonl", repondre)
     elif a.quoi == "sons":
         sys.path.insert(0, str(RACINE / "tools"))
         import generate_audio as g
@@ -307,6 +340,11 @@ def main() -> int:
             if x["r"] != x["ok"] or x["n"]:
                 print(f"{x['id']} | attendu {''.join(x['ok'])}, donné {''.join(x['r']) or '-'} | {x['q']} | " + " ; ".join(f"{LETTRES[k]}) {o}" for k, o in enumerate(x["o"])) + f" | {x['n']}")
         print(f"{len(e)} exercices refaits, {sum(x['r'] != x['ok'] for x in e)} désaccords.")
+        for x in (e := lire(a.etat / "reponses.jsonl")):
+            x["refus"] = [z for z in x["r"] if ecrit(z) not in {ecrit(y) for y in x["ok"]}]
+            if x["refus"]:
+                print(f"{x['id']} | {x['q']} | l'app refuserait : " + " / ".join(x["refus"]) + " | accepté : " + " / ".join(x["ok"][:3]) + f" ({len(x['ok'])})")
+        print(f"{len(e)} questions à écrire, {sum(bool(x['refus']) for x in e)} avec une réponse refusée (juste ou non : à vérifier).")
         for f in sorted(a.etat.glob("textes-*.jsonl")):
             l = lire(f)
             faux = [x for x in l if not x["v"].lower().startswith("ok")]
