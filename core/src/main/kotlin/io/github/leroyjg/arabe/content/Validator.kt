@@ -477,12 +477,20 @@ class Validator(
             }
         }
 
+        /** Deux synonymes côte à côte : l'élève qui les échange n'a pas tort, l'app lui dirait pourtant que c'est faux. */
+        fun checkSynonyms(w: String, items: List<Item>) {
+            for ((i, a) in items.withIndex()) for (b in items.drop(i + 1)) {
+                if (course.meanings.synonymous(a, b)) err(w, "deux mots de même sens dans la même association : ${a.ar}, ${b.ar}")
+            }
+        }
+
         fun checkMatch(w: String, screen: MatchScreen, pos: Position) {
             if (screen.items.size !in 3..5) err(w, "il faut 3 à 5 éléments")
             duplicates(screen.items).forEach { err(w, "élément en double : $it") }
             val items = screen.items.mapNotNull { presented(w, it, pos) }
             if (items.map { letters(it.ar) }.toSet().size != items.size) err(w, "deux textes arabes identiques")
             if (items.map { it.fr }.toSet().size != items.size) err(w, "deux traductions identiques")
+            if (screen.mode != MatchMode.SING_PLUR) checkSynonyms(w, items)
             if (screen.mode == MatchMode.SING_PLUR) {
                 if (items.any { it.plural == null }) {
                     err(w, "sing-plur avec un élément sans pluriel")
@@ -521,8 +529,11 @@ class Validator(
             val base = screen.answers.first()
             if (base.size < 2) err(w, "il faut au moins 2 étiquettes")
             val baseCounts = base.groupingBy { it }.eachCount()
+            // Une réponse peut laisser une étiquette de côté : « elles sont sorties », avec ou sans هُنَّ devant le verbe.
             for (answer in screen.answers) {
-                if (answer.groupingBy { it }.eachCount() != baseCounts) err(w, "les réponses n'utilisent pas les mêmes étiquettes")
+                val counts = answer.groupingBy { it }.eachCount()
+                if (counts.any { (token, n) -> n > (baseCounts[token] ?: 0) }) err(w, "une réponse emploie une étiquette absente de la première")
+                if (answer.size < 2) err(w, "une réponse d'une seule étiquette")
             }
             duplicates(screen.answers.map { it.joinToString("|") }).forEach { err(w, "réponse en double") }
             val distractors = screen.distractors.orEmpty()
@@ -768,6 +779,7 @@ class Validator(
             val items = screen.items.mapNotNull { presented(w, it, pos) }
             if (items.map { letters(it.ar) }.toSet().size != items.size) err(w, "deux textes arabes identiques")
             if (items.map { it.fr }.toSet().size != items.size) err(w, "deux traductions identiques")
+            checkSynonyms(w, items)
             if (screen.mode == MemoryMode.ICON_AR) {
                 items.filter { it.icon == null }.forEach { err(w, "icon-ar avec un élément sans icône : ${it.id}") }
                 if (items.mapNotNull { it.icon }.toSet().size != items.size) err(w, "deux icônes identiques")

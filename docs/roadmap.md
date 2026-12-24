@@ -118,9 +118,16 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     ou un doublement ; chacune seule en signale 180 à 280, surtout des hésitations du juge. Huit mots que leur voix ne savait pas dire
     sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Liste restante : `tools/ecoute/a-refaire.json` (796 252 caractères
     envoyés en décembre, plafond 900 000).
-- **Reste de la troisième vérification** : la relecture des textes par un second modèle, `python3 tools/second_lecteur.py textes …` pour
-  `regles`, `dialogues`, `saisies`, `fiches`, `analyses`, `tableaux`, `mots`, `tris`, `ordres` et `explications` (tous ont déjà été lus une
-  fois en entier). Les quotas gratuits de Gemini reviennent chaque nuit ; Gemma, plus lent, a le sien.
+  - **La relecture indépendante de tout le reste (24 décembre au soir)**, demandée sans attendre : trente-quatre relecteurs séparés, d'un autre
+    modèle, qui ne voyaient ni les solutions ni mes corrections. Les 7 800 exercices sans choix (phrases à écrire, à remettre en ordre, mots à
+    toucher, cartes à ranger, analyses, tableaux, associations) refaits à l'aveugle ; les 24 400 textes (règles, explications, fiches,
+    dialogues) relus avec 623 fautes glissées exprès pour mesurer leur attention : 567 retrouvées (91 % ; 96 % dans les règles, 97 % dans les
+    fiches et les dialogues). Aucune bonne réponse fausse, deux discutables (reprises) ; 42 signalements dans les textes, tous vérifiés un par un. Corrigés : une carte avec `هِنْدٌ يَكْتُبُ` pour
+    `هِنْدٌ تَكْتُبُ`, « le premier `لْ` » de `فَعْلَلَ` (il a une fatha), « le `ل` doublé » de `تَلَقَّى` (c'est le `ق`), la définition du sujet
+    (`يَقَعُ مِنْهُ الْفِعْلُ`), `زَيْدٌ خَارِجَ الْبَيْتِ` (complément de lieu), quelques formules arabes du professeur mal vocalisées, et une trentaine
+    de consignes ou d'explications ambiguës. Les réponses justes encore refusées : 1 400 réponses écrites et 100 ordres de mots ajoutés, surtout le
+    pronom sujet, facultatif (`أَنَا سَلَّمْتُ` ou `سَلَّمْتُ`). Trois changements du moteur : une remise en ordre peut laisser le pronom de côté, « la joie »
+    accepte `الْبَهْجَةُ`, et deux synonymes ne peuvent plus se trouver dans la même association (contrôlé, sept associations refaites).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

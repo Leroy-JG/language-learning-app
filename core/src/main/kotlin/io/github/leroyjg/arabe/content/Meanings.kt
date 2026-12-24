@@ -20,10 +20,31 @@ class Meanings(private val course: Course) {
      */
     fun alsoRight(item: Item): List<String> {
         val own = ArabicScript.lettersOnly(item.ar)
-        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms)
+        val words = byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms
+        val defined = if (item.kind == ItemKind.WORD && DEFINITE.containsMatchIn(item.fr)) (listOf(item.ar) + words).mapNotNull(::withArticle) else emptyList()
+        return (words + defined)
             .distinctBy { ArabicScript.lettersOnly(it) }
             .filter { ArabicScript.lettersOnly(it) != own }
     }
+
+    /**
+     * Le mot avec l'article : « la joie » se dit بَهْجَةٌ dans un dictionnaire, mais « la » se traduit aussi : الْبَهْجَةُ. Seulement
+     * pour un mot seul qui finit par un tanwin : ni les pays (فَرَنْسَا, « la France »), ni un mot qui a déjà l'article.
+     */
+    private fun withArticle(ar: String): String? {
+        val s = ArabicScript.nfc(ar)
+        if (' ' in s || s.lastOrNull() != ArabicScript.DAMMATAN) return null
+        val word = s.dropLast(1) + ArabicScript.DAMMA
+        // Une hamza de liaison (اِجْتِمَاعٌ) ne se prononce plus après l'article : le lām prend une kasra.
+        if (word.startsWith("اِ")) return "الِا" + word.drop(2)
+        val first = word.first()
+        if (first !in ArabicScript.SOLAR) return "الْ$word"
+        val marks = word.drop(1).takeWhile { ArabicScript.isMark(it) }
+        return ArabicScript.nfc("ال$first${ArabicScript.SHADDA}" + marks + word.drop(1 + marks.length))
+    }
+
+    /** [a] et [b] sont-ils donnés pour synonymes, dans un sens ou dans l'autre ? */
+    fun synonymous(a: Item, b: Item): Boolean = synonyms(a, b) || synonyms(b, a)
 
     /**
      * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, si l'un déclare
@@ -34,7 +55,7 @@ class Meanings(private val course: Course) {
     fun close(a: Item, b: Item): Boolean {
         if (a.id == b.id) return true
         if (b.id in a.near || a.id in b.near) return true
-        if (synonyms(a, b) || synonyms(b, a) || shareSynonym(a, b)) return true
+        if (synonymous(a, b) || shareSynonym(a, b)) return true
         if (whole(a.fr) == whole(b.fr)) return true
         val common = senses[a.id].orEmpty().any { it in senses[b.id].orEmpty() }
         return common && !distinguished(a.fr, b.fr)
@@ -77,6 +98,8 @@ class Meanings(private val course: Course) {
     }
 
     private companion object {
+        /** « le jeûne », « l'éloquence » ; pas « la France », « l'un des deux » ni « la famille de… ». */
+        val DEFINITE = Regex("""^(le |la |les |l['\u2019])(?!un |une )\p{Ll}(?!.* de( \(|$))""")
         val PARENTHESES = Regex("""\([^)]*\)""")
         val ARABIC = Regex("""\{ar\|[^}]*\}""")
         val SEPARATORS = Regex("""[,;/]| ou """)

@@ -375,8 +375,9 @@ mélangés à chaque fois.
 ```
 - Les étiquettes sont **découpées à la main** : une particule collée reste collée (`أَهٰذَا`), une
   ponctuation intérieure reste sur son mot (`لَا،`).
-- `answers` : une ou plusieurs suites valides, qui utilisent toutes exactement les mêmes étiquettes. La première est
-  l'ordre habituel (montré dans la correction et lu à voix haute).
+- `answers` : une ou plusieurs suites valides, faites des étiquettes de la première. La première est l'ordre habituel (montré
+  dans la correction et lu à voix haute). Une suite peut laisser une étiquette de côté quand la phrase reste juste et de même
+  sens sans elle, surtout le pronom sujet devant un verbe : « Elles sont sorties », `هُنَّ خَرَجْنَ` ou `خَرَجْنَ` (pas « Moi, je… »).
 - **Ordres à accepter** (règle du 23 décembre, la même partout) : toute suite juste et de même sens. Le verbe avant ou après
   un sujet au singulier (`ذَهَبَ زَيْدٌ`, `زَيْدٌ ذَهَبَ`) ; le complément, le lieu ou l'état avant le sujet
   (`كَتَبَ الدَّرْسَ زَيْدٌ`) ; le complément de temps déplacé ou en tête ; l'appel au début, au milieu ou à la fin ; le lieu
@@ -409,6 +410,8 @@ mélangés à chaque fois.
   `إِذَا`, « pour » avec `لِ` et un verbe ou un nom d'action). Si l'exercice porte sur un mot précis, le dire dans `fr` :
   « Ceci est un petit chien. (avec le diminutif) ». Une tournure moderne correcte est acceptée (`هُنَاكَ طَالِبٌ فِي الْفَصْلِ`,
   `أَثْنَاءَ الدَّرْسِ`), jamais une faute répandue. Versets, ḥadīths et définitions : seulement leur texte.
+- **Le pronom sujet, écrit ou non** (règle du 24 décembre) : « J'ai salué Aḥmad », `سَلَّمْتُ عَلَى أَحْمَدَ` ou `أَنَا سَلَّمْتُ عَلَى أَحْمَدَ`. Le même
+  outil le propose. À une question, la réponse sans « non, » ou « oui, », et la réponse courte (`لِأَنَّهَا لُغَةُ الْقُرْآنِ`), sont justes aussi.
 - `ask` : ce qu'on te montre pour te faire écrire :
   - `fr` : la traduction française ;
   - `audio` : une dictée (on entend la première réponse) ;
@@ -419,8 +422,8 @@ mélangés à chaque fois.
   - **correct avec remarque** si la seule différence porte sur la hamza ou l'alif (أ إ آ ا),
     ة/ه, ى/ي, ou si des harakat ont été saisies et sont fausses ;
   - **juste aussi** (avec remarque), avec `ask: "fr"` et un `item` : un autre mot du cours qui a exactement la même
-    traduction, ou un synonyme déclaré (`un jardin` : `حَدِيقَةٌ` et `جَنَّةٌ`). La correction montre le mot demandé. Rien à écrire
-    dans le contenu : l'app s'en charge (`content/Meanings.kt`) ;
+    traduction, ou un synonyme déclaré (`un jardin` : `حَدِيقَةٌ` et `جَنَّةٌ`), et l'article quand la traduction l'a (`le jeûne` : `صَوْمٌ`
+    et `الصَّوْمُ`). La correction montre le mot demandé. Rien à écrire dans le contenu : l'app s'en charge (`content/Meanings.kt`) ;
   - **faux** sinon.
 - `ask: "gap"` : **phrase à trou à écrire**. `sentence` est la phrase arabe avec un seul `{0}` ;
   `answers` liste ce qui remplit le trou (au moins une lettre : jamais un signe seul) ; `fr` est la
@@ -721,10 +724,11 @@ Conséquences :
 - Traductions `fr` uniques dans un chapitre ; distracteurs différents de la bonne réponse.
 - `mcq` : 2 ou 3 distracteurs ; en mode `icon-ar`, l'élément a une icône ; sans distracteurs
   explicites, au moins 2 candidats disponibles.
-- `match` : 3 à 5 éléments ; en mode `sing-plur`, tous ont un pluriel, sans doublon.
+- `match` : 3 à 5 éléments ; en mode `sing-plur`, tous ont un pluriel, sans doublon. Jamais deux synonymes déclarés dans la même
+  association (ni dans un jeu de mémoire) : l'élève qui les échange n'aurait pas tort.
 - `fill_gap` : chaque `{n}` présent une fois et correspondant à `gaps` ; chaque réponse dans `options` ;
   options différentes même sans harakat.
-- `order` : toutes les `answers` utilisent exactement les mêmes étiquettes ; étiquettes et
+- `order` : les `answers` n'emploient que les étiquettes de la première ; étiquettes et
   distracteurs différents même sans harakat (ou strictement identiques, donc interchangeables).
 - `typing` : `item` ou `answers` (pas les deux) ; `question` présent si et seulement si `ask` vaut `question` ; `sentence` (un seul `{0}`) présent si et seulement si `ask` vaut `gap` ; avec `harakat`, chaque réponse porte des harakat.
 - `question` : 2 à 4 choix différents même sans harakat, `answer` dans les bornes (dans un quiz noté : 2 à 12

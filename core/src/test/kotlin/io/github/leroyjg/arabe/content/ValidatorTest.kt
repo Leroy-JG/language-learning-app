@@ -69,7 +69,7 @@ class ValidatorTest {
             "{ \"ar\": \"مَنْ هٰذَا؟\" }, { \"ar\": \"مَا هٰذَا؟\" }, { \"ar\": \"أَهٰذَا؟\" } ],\n      \"answer\": 0",
             "{ \"ar\": \"مَنْ هٰذَا؟\" }, { \"ar\": \"مَا هٰذَا؟\" }, { \"ar\": \"أَهٰذَا؟\" } ],\n      \"answer\": 3", "hors bornes"),
         Mutation("remise en ordre incohérente", "medine-t1/l01/grammar-1.json",
-            "\"answers\": [[\"هٰذَا\", \"كِتَابٌ\"]]", "\"answers\": [[\"هٰذَا\", \"كِتَابٌ\"], [\"كِتَابٌ\", \"بَيْتٌ\"]]", "mêmes étiquettes"),
+            "\"answers\": [[\"هٰذَا\", \"كِتَابٌ\"]]", "\"answers\": [[\"هٰذَا\", \"كِتَابٌ\"], [\"كِتَابٌ\", \"بَيْتٌ\"]]", "étiquette absente"),
         Mutation("QCM image sur un élément sans icône", "medine-t1/l01/quiz.json",
             "\"mode\": \"icon-ar\", \"item\": \"w:miftah\"", "\"mode\": \"icon-ar\", \"item\": \"w:tajir\"", "sans icône"),
         Mutation("icône inconnue", "medine-t1/l01/items.json",

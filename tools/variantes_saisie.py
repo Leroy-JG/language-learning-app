@@ -8,6 +8,8 @@ L'app enseigne souvent deux mots pour le même sens (خَلْفَ et وَرَا�
 lire « Ce n'est pas ça ». Un mot n'est remplacé que si la traduction française le permet (`GROUPES`), et jamais quand elle dit
 quel mot employer (« avec … », « utilise … »).
 
+Le pronom sujet est proposé aussi (« J'ai lu » : قَرَأْتُ ou أَنَا قَرَأْتُ).
+
 À la main ensuite, phrase par phrase : les tournures (يَخَافُنِي ou يَخَافُ مِنِّي, « Si » avec إِنْ ou إِذَا), et le contraire : si
 l'exercice porte sur un mot précis, le dire dans `fr` (« (avec {ar|ذَوُو}) »). Ne pas écrire pour un verset, un ḥadīth ou une
 définition : relire les propositions avant `--ecrire`.
@@ -187,6 +189,80 @@ def variantes(x: dict) -> list[str]:
     return r[:MAXIMUM]
 
 
+# Le pronom sujet, écrit ou non : « J'ai salué Aḥmad », سَلَّمْتُ عَلَى أَحْمَدَ ou أَنَا سَلَّمْتُ عَلَى أَحْمَدَ. Dans l'ordre des tableaux de conjugaison.
+PRONOMS = "أَنَا نَحْنُ أَنْتَ أَنْتِ أَنْتُمَا أَنْتُمْ أَنْتُنَّ هُوَ هِيَ هُمَا هُمَا هُمْ هُنَّ".split()
+SUJETS = [(r"(moi, )?(je |j['’])", {0}), (r"nous ", {1}), (r"(toi, )?tu ", {2, 3}), (r"vous ", {4, 5, 6}), (r"il ", {7}), (r"elle ", {8}),
+          (r"ils ", {9, 11}), (r"elles ", {10, 12}), (r"(eux|elles) deux ", {9, 10})]
+IMPERSONNEL = (r"il (n['’]y a|y a|faut|ne faut|fallait|fait|convient|ne convient|suffit|reste|manque|semble|me semble|pleut|a plu|existe|se peut|s['’]agit|"
+               r"est (interdit|permis|possible|obligatoire|défendu|nécessaire|bon|mieux|préférable|temps|facile|difficile|recommandé|déconseillé)\b)")
+PARTICULES = {"مَا", "لَمْ", "لَنْ", "لَا", "قَدْ", "سَوْفَ", "لَمَّا"}
+COLLES = "هُ|هَا|هُمَا|هُمْ|هُنَّ|كَ|كِ|كُمَا|كُمْ|كُنَّ|نِي"
+FORMES: dict[str, set[int]] = {}
+
+
+def personnes(mot: str, avant: list[str]) -> set[int]:
+    """Les personnes que ce verbe peut dire (vide : ce n'est pas un verbe connu)."""
+    if not FORMES:
+        for v in json.loads((L.CONTENU / "conjugaison.json").read_text(encoding="utf-8"))["verbs"]:
+            for temps in ("past", "present"):
+                for n, forme in enumerate(v[temps]):
+                    FORMES.setdefault(nfc(forme), set()).add(n)
+    m = nfc(re.sub("[.،؟!:]+$", "", mot))
+    if m in PRONOMS or re.match("عِنْد|لَدَي|عَلَي|إِلَي", m):  # le pronom est déjà là ; « j'ai » n'est pas un verbe
+        return set()
+    k = set(FORMES.get(m, set())) | (FORMES.get(m[2:], set()) if m.startswith("سَ") else set())
+    if k:
+        return k
+    if z := re.search(f"[\u0652\u0651](تُ|تَ|تِ|تُمَا|تُمْ|تُنَّ|نَا)({COLLES})?$", m):
+        return {{"تُ": 0, "نَا": 1, "تَ": 2, "تِ": 3, "تُمَا": 4, "تُمْ": 5, "تُنَّ": 6}[z[1]]}
+    outils = set(avant) & (PARTICULES - {"مَا", "قَدْ"})
+    if outils or m.startswith("سَ"):
+        p = m if outils else m[2:]
+        if p.endswith("نِي"):  # « me » (تَجِدُنِي) ou un féminin (تَحْزَنِي) : on ne tranche pas
+            return set()
+        pluriel, duel = re.search("ُوا$|ُونَ$|َوْا$|َوْنَ$", p), re.search("ا$|انِ$", p)
+        if p[0] in "أآ":
+            return {0}
+        if p[0] == "ن":
+            return {1}
+        if p[0] == "ي":
+            return {11} if pluriel else {9} if duel else {12} if re.search("\u0652نَ$|ينَ$|ونَ$", p) else {7}
+        if p[0] == "ت":
+            return {5} if pluriel else {4, 10} if duel else {3} if re.search("ِي$|ِينَ$", p) else {6} if re.search("\u0652نَ$", p) else {2, 8}
+    z = re.match(f"(.*?)({COLLES}|نَا)$", m)
+    return set(FORMES.get(nfc(z[1]), set())) if z else set()
+
+
+def avec_pronom(x: dict) -> list[str]:
+    fr = L.texte(x.get("fr")).strip()
+    if x["id"] in TELS_QUELS or x.get("ask") == "audio" or x.get("sentence") or "→" in fr:
+        return []
+    debut = re.sub(r"^(non|oui|si)[,.!]? ", "", fr.lower().lstrip("« "))
+    if re.search(r"pronom|[Éé]cris (le|ce|ces) verbe|au passé|au futur|présent|impératif|forme", L.propre(x.get("instruction"))) or re.match(IMPERSONNEL, debut):
+        return []
+    sujet = next((k for motif, k in SUJETS if re.match(motif, debut)), set())
+    cle = nfc if x.get("harakat") else nu
+    vus, r = {cle(a) for a in x["answers"]}, []
+    for a in x["answers"][:40]:
+        m = re.match("(لَا[،.] |نَعَمْ[،.] |بَلَى[،.] )?(.*)$", nfc(a))
+        mots, i = m[2].split(" "), 0
+        while i < len(mots) - 1 and mots[i] in PARTICULES:
+            i += 1
+        k = personnes(mots[i], mots[:i]) & sujet
+        if not k or len(mots) == 1 and x.get("ask") == "question" and not fr.endswith("."):
+            continue
+        if min(k) > 6 and any(re.search("[\u064f\u064c]$|ُونَ$|َانِ$|ُوهُ$|ُوهَا$", re.sub("[.،؟!:]+$", "", z)) for z in mots[i + 1:i + 4]):
+            continue  # le sujet est déjà dit : أَرَادَ حَامِدٌ
+        pronom, reste = PRONOMS[min(k)], m[2]
+        if re.match("ا[\u0650\u064f]", reste):  # la hamza de liaison tombe : أَنَا اشْتَرَيْتُ
+            reste, pronom = "ا" + reste[2:], {"أَنْتُمْ": "أَنْتُمُ", "هُمْ": "هُمُ"}.get(pronom, pronom)
+        t = nfc((m[1] or "") + pronom + " " + reste)
+        if cle(t) not in vus:
+            vus.add(cle(t))
+            r.append(t)
+    return r
+
+
 def ajouter(texte: str, ident: str, plus: list[str]) -> str:
     """Ajoute les réponses dans `answers` sans toucher au reste du fichier."""
     debut = texte.index(f'"id": "{ident}"')
@@ -229,9 +305,10 @@ def main() -> int:
         texte = f.read_text(encoding="utf-8")
         d = json.loads(texte)
         for x in d.get("screens", []) if isinstance(d, dict) else []:
-            if x["type"] != "typing" or not x.get("answers") or not x.get("fr") or x.get("ask") == "audio" or x.get("sentence") or " " not in x["answers"][0]:
+            if x["type"] != "typing" or not x.get("answers") or not x.get("fr") or x.get("ask") == "audio" or x.get("sentence"):
                 continue
-            plus = variantes(x)
+            plus = variantes(x) if " " in x["answers"][0] else []
+            plus += avec_pronom({**x, "answers": x["answers"] + plus})
             if plus:
                 questions, reponses = questions + 1, reponses + len(plus)
                 print(f"{x['id']} | {L.texte(x['fr'])} | {x['answers'][0]} → " + " / ".join(plus))

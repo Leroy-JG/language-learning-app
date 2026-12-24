@@ -33,6 +33,17 @@ class MeaningsTest {
         }
     }
 
+    /** « le jeûne » : صَوْمٌ, le mot du dictionnaire, et الصَّوْمُ, avec l'article comme en français. */
+    @Test
+    fun `un mot traduit avec le la ou les accepte aussi l'article`() {
+        for ((asked, written) in listOf("صَوْمٌ" to "الصَّوْمُ", "رَغْبَةٌ" to "الرغبة", "عَطَشٌ" to "الْعَطَشُ", "إِلْحَاقٌ" to "الإلحاق")) {
+            assertTrue(ask(asked).check(written).accepted, "$asked demandé, $written écrit")
+        }
+        // Un pays n'a pas d'article en arabe, et « un livre » n'est pas « le livre ».
+        assertFalse(ask("فَرَنْسَا").check("الفرنسا").accepted)
+        assertFalse(ask("كِتَابٌ").check("الْكِتَابُ").accepted)
+    }
+
     @Test
     fun `le mot demande est juste sans remarque et un mot sans rapport reste faux`() {
         assertEquals(AnswerMatcher.Verdict.CORRECT, ask("جَنَّةٌ").check("جنة").verdict)
