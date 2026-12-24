@@ -4,7 +4,10 @@ Sons : une lettre ou deux par consonne (`?` = hamza, `3` = ʿayn, `H S D T Z` = 
 fois), voyelles brèves `a i u`, longues `aa ii uu` ; `phones` rend une liste de mots, `None` = pause possible (ponctuation).
 Tient compte de l'alif de liaison, des lettres solaires, du tanwin et des mots écrits sans leur alif (هٰذَا, لَكِنْ, اللَّه).
 """
-import re,unicodedata
+import re,sys,unicodedata
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from voyelles_audio import a_dire  # noqa: E402
 A,U,I,SK,SH,TA,TU,TI,DG='\u064e','\u064f','\u0650','\u0652','\u0651','\u064b','\u064c','\u064d','\u0670'
 C={'ء':'?','أ':'?','إ':'?','ؤ':'?','ئ':'?','ب':'b','ت':'t','ث':'th','ج':'j','ح':'H','خ':'x','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'3','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'t','و':'w','ي':'y'}
 EMPH={'S','D','T','Z','q','x','gh','r'}
@@ -71,7 +74,7 @@ def phones(texte):
     t=re.sub('(عَمْر[\u064b-\u0652]?)و(?![\u0621-\u0652])',r'\1',t)   # le و de عَمْرٌو ne se prononce pas
     for k in re.findall('[\u0621-\u0652\u0670\u0671ـ]+|[،؛:.؟!…«»()\\-–—]+',t):
         if re.match('[\u0621-\u064a\u0671]',k):
-            p=mot(k,debut)
+            p=mot(a_dire(k) if debut else k,debut)   # a_dire : la voyelle d'un alif de liaison en tête (اسْجُدُوا : u ; الْتَحَقَ : i)
             if not debut and R and R[-1] and k[0] in 'ا\u0671' and R[-1][-1] in('aa','ii','uu'): R[-1][-1]={'aa':'a','ii':'i','uu':'u'}[R[-1][-1]]
             if p: R.append(p); debut=False
         elif re.search('[،؛:.؟!…]',k): R.append(None); debut=True
