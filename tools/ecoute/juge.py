@@ -141,11 +141,15 @@ def _un(n: int, k: int) -> np.ndarray:
 
 
 class Juge:
-    """Chargé depuis modele-<voix>.npz (`apprendre.py`)."""
+    """`modele-<voix>.npz` (une voix) ou `modele-tous.npz` (toutes, chacune ramenée à la même moyenne et au même écart)."""
 
-    def __init__(self, modele: Path | str) -> None:
+    def __init__(self, modele: Path | str, voix: str | None = None) -> None:
         z = np.load(modele)
-        self.z = {k: z[k].astype(np.float32) if z[k].dtype.kind == "f" else z[k] for k in z.files}
+        self.voix = None
+        if "voix" in z.files:
+            n = list(z["voix"]).index(voix)
+            self.voix = (z["voix_moy"][n], z["voix_ect"][n])
+        self.z = {k: z[k].astype(np.float32) if z[k].dtype.kind == "f" else z[k] for k in z.files if not k.startswith("voix")}
         mu, var, w = (z[k].astype(np.float64) for k in ("mu", "var", "w"))
         self.nb = int(z["M"])
         self.mu, self.inv = mu.astype(np.float32), (1 / var).astype(np.float32)
@@ -165,6 +169,8 @@ class Juge:
     def juger(self, son: Path | str, texte: str) -> dict:
         """note (0 = parfait, plus c'est bas, plus c'est mauvais), fautes, vraisemblance moyenne."""
         f = traits(son)
+        if self.voix:
+            f = (f - self.voix[0]) / self.voix[1]
         ll = self.etats(f)
         mots = phones(texte)
         while mots and mots[-1] is None:
@@ -184,7 +190,7 @@ class Juge:
                 note += max(np.log(max(pa, 1e-6)), -7.0) * {"voyelle": 1.0, "consonne": 0.6, "double": 0.8, "longue": 0.4}[nom]
                 if p[k].argmax() != att:
                     fautes.append((nom, f"{a['son']} n° {a['rang']}", classes[int(p[k].argmax())], round(pa, 3)))
-        return {"note": round(note, 2), "fautes": fautes, "vrai": round(vrai, 2)}
+        return {"note": round(float(note), 2), "fautes": fautes, "vrai": round(vrai, 2)}
 
     def _questions(self, m: list[dict], base: np.ndarray):
         v = [k for k, a in enumerate(m) if a["son"] in VOYELLES]
