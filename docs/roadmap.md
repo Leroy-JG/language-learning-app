@@ -106,7 +106,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé
     par une voix, et un blanc de 0,1 à 1 seconde au début de 7 379 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
     lues fidèlement : sur 981 écoutées à l'aveugle par Gemini, 930 sont écrites lettre pour lettre ; les 51 autres, départagées par le modèle
-    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, 246 mots sur
+    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, 231 mots sur
     25 944 (0,9 %) restent signalés, dont 85 pour une voyelle ou un doublement ; une partie sont des hésitations du juge. Avec trois phrases
     (`ذَهَبْنَ` et `تَأْخُذْنَ` dits avec un « na » trop long, `الصَّنَمَ` mal dit), ils sont dans `tools/ecoute/a-refaire.json`, pour un prochain passage de
     `refaire.py` sur l'environnement des voix (771 830 caractères envoyés en décembre, plafond 900 000).
