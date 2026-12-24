@@ -35,6 +35,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
   « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Étape 4 faite : toutes les formes enregistrées avec les voix Google (`docs/conjugaison.md` § 10).
+- **« Loura ne répond pas » à la première leçon (24 décembre) :** le lecteur audio demandait à Android la liste des 28 501 sons
+  (`assets.list`) ; Android la trie en insérant les noms un à un, plusieurs secondes de calcul (6,4 s mesurées sur un serveur avec une copie de
+  ce tri), et bloque pendant ce temps tous les textes et toutes les images. Le lecteur ouvre maintenant directement le fichier voulu ; la voix
+  arabe du téléphone se charge aussi en arrière-plan. Ne jamais remettre `assets.list` sur `assets/audio`.
 - **Grande chasse aux bugs (22 décembre) :** les 29 784 écrans des cours affichés un à un, à plusieurs tailles d'écran et de texte.
   Corrigé : le chapitre ouvert et le changement de cours arrivent en haut ; la recherche de Réviser reste sous les yeux ;
   un autre mot juste (même traduction) est accepté à l'écrit et n'est plus proposé comme mauvais choix (`Meanings.kt`) ;

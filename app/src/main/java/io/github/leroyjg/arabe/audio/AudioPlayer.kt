@@ -15,8 +15,10 @@ import io.github.leroyjg.arabe.content.AudioNeed
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.data.SettingsRepository
+import java.io.IOException
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
 /** Un son à jouer : celui d'un élément, ou d'un texte arabe avec une voix. */
@@ -28,18 +30,20 @@ sealed interface Sound {
 /**
  * Joue les audios du cours : le fichier généré s'il est dans l'APK (assets/audio, Opus ou MP3), sinon la synthèse
  * vocale arabe du téléphone en dernier recours.
+ *
+ * Pour savoir si un audio existe, on ouvre son fichier (immédiat). Ne jamais demander la liste du dossier
+ * (`assets.list`) : avec des dizaines de milliers de fichiers, Android met de longues secondes à la trier et bloque
+ * pendant ce temps tous les textes et toutes les images de l'app, même si la demande vient d'un autre fil
+ * (« Loura ne répond pas » à l'ouverture de la première leçon, 24 décembre).
  */
 class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
-    private val bundled: Set<String> by lazy { app.assets.list(Audio.DIR)?.toSet().orEmpty() }
     private val speech = PhoneSpeech(app)
     private var media: MediaPlayer? = null
 
-    init {
-        // Des dizaines de milliers de fichiers : la liste se lit en arrière-plan, pas au premier son.
-        thread(isDaemon = true, name = "liste-audio") { bundled.size }
-    }
+    /** Les audios déjà cherchés par [isRecorded] : présents dans l'APK ou non. */
+    private val present = ConcurrentHashMap<String, Boolean>()
 
     /** Son en cours (numéro croissant) et ce qu'il faut faire s'il est interrompu avant sa fin. */
     private var token = 0
@@ -51,7 +55,14 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     /** Ce texte est-il enregistré dans l'app (voix par défaut) ? À appeler en arrière-plan. */
     fun isRecorded(course: Course, text: String): Boolean =
         Audio.variants(Audio.path(course, AudioNeed(ArabicScript.nfc(text), course.file.defaultVoice)))
-            .any { it.removePrefix("${Audio.DIR}/") in bundled }
+            .any { path -> present.getOrPut(path) { exists(path) } }
+
+    private fun exists(path: String): Boolean = try {
+        app.assets.openFd(path).close()
+        true
+    } catch (_: IOException) {
+        false
+    }
 
     /** Suite de sons en cours (numéro croissant) : un autre son ou [stop] l'interrompt. */
     private var sequence = 0
@@ -164,7 +175,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
         }
         val rate = settings.current.speechRate
         // Le fichier existe en Opus (WebM) ou en MP3 : le premier présent qui se lit.
-        if (Audio.variants(path).any { it.removePrefix("${Audio.DIR}/") in bundled && playAsset(it, rate, done) }) return
+        if (Audio.variants(path).any { playAsset(it, rate, done) }) return
         speech.speak(text, rate, done)
     }
 
@@ -182,6 +193,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
         interrupted?.invoke()
     }
 
+    /** Joue le fichier [path] ; faux s'il n'est pas dans l'APK ou s'il est illisible. */
     private fun playAsset(path: String, rate: Float, onDone: (() -> Unit)?): Boolean = try {
         app.assets.openFd(path).use { fd ->
             val player = MediaPlayer()
@@ -231,14 +243,8 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
     override fun onInit(result: Int) {
         main.post {
             if (result != TextToSpeech.SUCCESS) {
-                status = Status.UNAVAILABLE
+                ready(Status.UNAVAILABLE)
             } else {
-                val lang = tts.setLanguage(Locale.forLanguageTag("ar"))
-                status = if (lang == TextToSpeech.LANG_MISSING_DATA || lang == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    Status.NO_ARABIC_VOICE
-                } else {
-                    Status.READY
-                }
                 tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onStart(utteranceId: String) = Unit
                     override fun onDone(utteranceId: String) = finish(utteranceId)
@@ -252,11 +258,22 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
                         }
                     }
                 })
+                // Charger la voix arabe peut prendre un moment : jamais sur le fil de l'affichage.
+                thread(isDaemon = true, name = "voix-arabe") {
+                    val lang = tts.setLanguage(Locale.forLanguageTag("ar"))
+                    val missing = lang == TextToSpeech.LANG_MISSING_DATA || lang == TextToSpeech.LANG_NOT_SUPPORTED
+                    main.post { ready(if (missing) Status.NO_ARABIC_VOICE else Status.READY) }
+                }
             }
-            pending?.let { (text, rate, done) ->
-                pending = null
-                speak(text, rate, done)
-            }
+        }
+    }
+
+    /** La voix est prête, ou absente : la phrase demandée entre-temps est lue maintenant. */
+    private fun ready(result: Status) {
+        status = result
+        pending?.let { (text, rate, done) ->
+            pending = null
+            speak(text, rate, done)
         }
     }
 

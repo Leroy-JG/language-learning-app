@@ -4,7 +4,7 @@ Pour lire une fonction : `Read` avec `offset` = ligne et `limit` ≈ 60, plutôt
 Les fichiers `app/` ne se compilent que sur GitHub Actions.
 
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/AnswerMatcher.kt` (176 l.) — AnswerMatcher:19
-- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/ArabicScript.kt` (98 l.) — ArabicScript:6
+- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/ArabicScript.kt` (100 l.) — ArabicScript:6
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/KeyboardEditing.kt` (52 l.) — KeyboardEditing:13
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/Markup.kt` (74 l.) — Markup:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeCatalog.kt` (56 l.) — BadgeDef:12, BadgeCatalogFile:36, BadgeCatalog:39
@@ -25,9 +25,9 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Immersion.kt` (97 l.) — InstructionSetting:4, InstructionStyle:16, Immersion:46
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/LessonArt.kt` (87 l.) — LessonArt:11
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Listening.kt` (30 l.) — Listening:6
-- `core/src/main/kotlin/io/github/leroyjg/arabe/content/Meanings.kt` (93 l.) — Meanings:10
+- `core/src/main/kotlin/io/github/leroyjg/arabe/content/Meanings.kt` (116 l.) — Meanings:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Model.kt` (683 l.) — CourseFile:12, Voice:22, LevelFile:25, ChapterFile:36, BiText:52, Section:55, ItemKind:63, Gender:69, Item:75, ActivityType:108, ActivityFile:136, ScreenContext:154, Txt:164, Screen:167, Exercise:172, PresentScreen:186, TipScreen:190, McqMode:193, McqScreen:202, MatchMode:214, MatchScreen:222, Gap:233, FillGapScreen:237, OrderScreen:251, TypingAsk:264, TypingScreen:275, TableCell:302, TableRow:309, FillTableScreen:322, AnalysisChip:345, AnalysisStep:353, AnalysisTarget:365, AnalysisScreen:379, Statement:409, TrueFalseScreen:413, QuestionScreen:425, MultiScreen:446, SortCard:463, SortScreen:473, SpotScreen:486, BuildScreen:502, MemoryMode:515, MemoryScreen:523, Speaker:534, DialogueLine:541, Gloss:557, DialogueScreen:561, ListeningFormat:576, ListeningScreen:592, TranscriptScreen:604, Block:612, ParagraphBlock:616, ExampleBlock:620, TableBlock:624, NoteTone:627, NoteBlock:643, CompareRow:647, CompareBlock:651, Part:655, BreakdownBlock:660, ResumeBlock:668, RappelBlock:678, GalleryBlock:683
-- `core/src/main/kotlin/io/github/leroyjg/arabe/content/Validator.kt` (950 l.) — ValidationReport:8, Validator:23
+- `core/src/main/kotlin/io/github/leroyjg/arabe/content/Validator.kt` (962 l.) — ValidationReport:8, Validator:23
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/ActivitySession.kt` (116 l.) — sessionOrder:17, Outcome:26, ActivitySession:46
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/ActivityStats.kt` (96 l.) — DayEntry:9, DayTotal:15, ActivityStats:29
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/CourseProgress.kt` (57 l.) — LessonState:9, CourseProgress:17
@@ -43,7 +43,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (122 l.) — main:21, courseDirs:33, audioRoot:36, validate:38, recorded:72, validateConjugations:78, ManifestEntry:95, audioManifest:103
 - `app/src/main/java/io/github/leroyjg/arabe/ArabeApp.kt` (54 l.) — ArabeApp:21, AppContainer:35
 - `app/src/main/java/io/github/leroyjg/arabe/MainActivity.kt` (174 l.) — MainActivity:44, MainRoute:107, ActivityRoute:111, BadgesRoute:115, ReviewRoute:122, AppNavHost:125
-- `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (296 l.) — Sound:23, AudioPlayer:32, PhoneSpeech:216
+- `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (313 l.) — Sound:25, AudioPlayer:39, PhoneSpeech:228
 - `app/src/main/java/io/github/leroyjg/arabe/audio/SoundEffects.kt` (72 l.) — SoundEffects:17, Haptics:55, rememberHaptics:68
 - `app/src/main/java/io/github/leroyjg/arabe/data/Backup.kt` (216 l.) — BackupFile:15, BackupResult:30, BackupCard:42, BackupLog:55, BackupSaved:58, BackupStudyDay:61, BackupManager:71, BackupReader:150
 - `app/src/main/java/io/github/leroyjg/arabe/data/BadgeRepository.kt` (206 l.) — IconPart:33, SessionFacts:36, BadgeRepository:60
