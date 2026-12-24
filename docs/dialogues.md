@@ -60,9 +60,9 @@ Pulcherrima, Sulafat, Vindemiatrix, Zephyr). Outil, budget et clé : `docs/compr
   tous les audios de l'app (10 846, environ 244 000 caractères) sont réenregistrés avec les voix Google.
 - **Format** : les nouveaux fichiers sont en Opus dans un conteneur WebM (24 kbit/s, mono ; environ 3,2 Ko par
   seconde de voix contre 6 Ko en MP3), écrits dans un vrai fichier (pas un flux) pour que le WebM ait sa durée et son
-  index. Le nom du fichier (empreinte) ne change pas : seule l'extension. L'app essaie `.webm` puis `.mp3`
-  (`Audio.variants`) ; la validation accepte l'un ou l'autre ; `--nettoyer` supprime un MP3 remplacé par un WebM.
-  Le WebM n'est pas compressé dans l'APK (`androidResources.noCompress`).
+  index. Le nom du fichier (empreinte) ne change pas : seule l'extension. La validation accepte `.webm` ou `.mp3`
+  (`Audio.variants`) ; `--nettoyer` supprime un MP3 remplacé par un WebM. Depuis le 24 décembre, l'APK range tous les sons dans
+  un seul fichier, sans leur emballage répété (`docs/poids.md`) ; ceux du dépôt restent tels quels.
 - **Contrôle de la prononciation** : fait le 24 décembre pour tous les sons (`tools/ecoute/`, `docs/comprehension-orale.md` § 5,
   « Écouter et refaire »). Le `و` muet de `عَمْرٌو`, qu'une voix lisait « ʿamrū », n'est plus envoyé à Google.
 - Plus d'anciens MP3 : tout est réenregistré en Opus le 16 décembre (`--nettoyer` retire les fichiers Azure).

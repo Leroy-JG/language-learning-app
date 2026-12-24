@@ -29,9 +29,13 @@ android {
         versionName = "0.1.$buildNumber"
     }
 
-    // Le fichier des sons est lu par morceaux directement dans l'APK : il ne doit pas y être compressé (contrôlé par la CI).
+    // Les fichiers des sons et des cours sont lus par morceaux directement dans l'APK : ils ne doivent pas y être compressés
+    // (contrôlé par la CI, tâche checkApk).
     androidResources {
-        noCompress.add("sons")
+        noCompress += listOf("sons", "cours")
+        // L'app est en français : les textes des bibliothèques (lus par l'aide vocale du téléphone) ne sont gardés qu'en
+        // français et en arabe, avec l'anglais par défaut, au lieu de 75 langues.
+        localeFilters += listOf("fr", "ar")
     }
 
     // Les fichiers embarqués ne viennent plus directement de src/main/assets : voir PrepareAssets, plus bas.
@@ -50,7 +54,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Retire du paquet le code des bibliothèques dont l'app ne se sert jamais (docs/poids.md).
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
             signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }

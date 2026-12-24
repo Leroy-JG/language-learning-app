@@ -80,17 +80,20 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
 
 ## Environnement et commandes
 
-- Le SDK Android n'est pas accessible dans l'environnement cloud (dl.google.com bloqué) : l'app se
-  compile **uniquement sur GitHub Actions**. `core/` (Kotlin pur) se compile et se teste localement :
-  `./gradlew -p core test validateContent` (ajouter `--offline` si les dépendances sont en cache).
-  Si Maven Central refuse les téléchargements (erreur 404 ou 429 avec un en-tête `retry-after` très long), passer par le miroir Google, qui répond :
-  `./gradlew -p core test validateContent -q -I miroir.init.gradle` avec, dans `miroir.init.gradle` (hors du dépôt),
-  `allprojects { buildscript { repositories { maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") } } }; repositories { maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") } } }`.
+- `core/` (Kotlin pur) se compile et se teste localement : `./gradlew -p core test validateContent` (ajouter `--offline` si les
+  dépendances sont en cache). Si Maven Central refuse les téléchargements (erreur 404 ou 429 avec un en-tête `retry-after` très long),
+  ajouter `-I "$PWD/tools/miroir.init.gradle"` (chemin complet) : le miroir de Google répond.
+- **L'app entière** se compile et s'essaie aussi ici quand l'environnement autorise `dl.google.com` (c'est le cas de « Default » depuis le
+  24 décembre, pas de « language-learning-app ») : installation du SDK, compilation et essai sur un téléphone virtuel dans `docs/poids.md`
+  § 5. L'APK publié, lui, vient toujours de GitHub Actions (la clé de signature n'est que là).
+- **Le poids de l'app** (24 décembre) : l'APK est passé de 157 à 119 Mo sans rien perdre. Les sons et les textes des cours sont rangés
+  chacun dans un seul fichier à la compilation (`prepareAssets`, `AudioPack`, `ContentPack`) et rendus à l'octet près ; les fichiers du dépôt ne changent
+  pas. R8 retire le code inutile des bibliothèques. Décisions, contrôles et pistes écartées : `docs/poids.md`, **à lire avant d'ajouter
+  une bibliothèque ou de toucher à `app/build.gradle.kts`**.
 - **Voir les écrans sans téléphone** : `tools/apercu-ecrans/run.sh accueil 'medine-t1.l04.grammar-3#10'` compile toute
   l'interface de `app/` ici (sauf `MainActivity`, les rappels et le son) et enregistre des images ; `controle.sh` affiche
   les 29 784 écrans des cours et signale les textes coupés (`tools/apercu-ecrans/README.md`). À faire avant de pousser un
-  changement d'interface. Le reste du code Android ne se compile que sur la CI : le relire avec soin, puis vérifier
-  qu'elle passe (outil GitHub `actions_list` / `get_job_logs`).
+  changement d'interface. Après chaque push, vérifier que la CI passe (outil GitHub `actions_list` / `get_job_logs`).
 - `core/` est compilé avec `allWarningsAsErrors` : pas d'avertissement toléré.
 - Noms de tests Kotlin entre backticks : pas de `:` ni de `%`.
 - Piège de l'outil Write : il transforme les échappements ` ` en caractères réels ; dans
@@ -128,7 +131,8 @@ Lire une plage (`Read` avec `offset`/`limit`) plutôt que des fichiers entiers.
     (rien n'est verrouillé : l'utilisateur fait ce qu'il veut quand il veut).
   - `review/` : répétition espacée **FSRS-5** (`Fsrs.kt`), cartes, `ReviewPlanner` (séances de
     révision Vocabulaire / Grammaire).
-  - `tools/ContentTool.kt` : tâches Gradle `validateContent` et `audioManifest`.
+  - `tools/ContentTool.kt` : tâches Gradle `validateContent`, `audioManifest` et `checkApk`, et la préparation des fichiers de l'APK
+    (`AppAssets.kt`, `docs/poids.md`).
 - `app/src/main/java/io/github/leroyjg/arabe/` (Compose, Material 3) :
   - `ui/main/MainScreen.kt` : barre d'onglets Apprendre / Réviser / Paramètres.
   - `ui/home/HomeScreen.kt` : parcours (chapitres en accordéon).
@@ -139,7 +143,7 @@ Lire une plage (`Read` avec `offset`/`limit`) plutôt que des fichiers entiers.
   - `ui/GenderTag.kt` (étiquette masculin/féminin), `ui/Decor.kt`, `ui/theme/Theme.kt`, `ui/text/ArabicText.kt`.
   - `data/ProgressDatabase.kt` (Room, version 1) et `data/ReviewDatabase.kt` (base séparée
     `revision.db`, version 1) ; `data/Backup.kt` (export/import JSON).
-  - `audio/` : lecture des MP3 (sinon synthèse vocale du téléphone), effets sonores et vibrations.
+  - `audio/` : lecture des sons enregistrés (sinon synthèse vocale du téléphone), effets sonores et vibrations.
 - Images des mots : 85 dessins faits pour Loura (`tools/images_mots/<nom>.svg`, formes pleines, sans contour ni visage), rendus en PNG
   dans `res/drawable-nodpi/icon_<nom>.png` par `node tools/images_mots.js`. En ajouter une : `docs/design.md`, « Les images des mots ».
 - `tools/deja_enseigne.py` (mots déjà enseignés, 1 ligne chacun) et `tools/nouveau_chapitre.py`

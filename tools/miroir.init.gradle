@@ -1,0 +1,22 @@
+// Dans l'environnement du cloud, Maven Central refuse souvent les téléchargements (erreur 429) : passer par son miroir chez Google.
+// Usage : ./gradlew … -I "$PWD/tools/miroir.init.gradle" (seulement ici ; GitHub Actions n'en a pas besoin).
+def miroir = 'https://maven-central.storage-download.googleapis.com/maven2'
+def versMiroir = { depots ->
+    depots.all { d ->
+        if (d instanceof MavenArtifactRepository && (d.url.toString().contains('repo.maven.apache.org') || d.url.toString().contains('repo1.maven.org'))) d.url = uri(miroir)
+    }
+}
+beforeSettings { s -> versMiroir(s.pluginManagement.repositories) }
+settingsEvaluated { s ->
+    versMiroir(s.pluginManagement.repositories)
+    versMiroir(s.dependencyResolutionManagement.repositories)
+}
+allprojects { p ->
+    versMiroir(p.buildscript.repositories)
+    versMiroir(p.repositories)
+    // Robolectric (tests d'écran) télécharge lui-même les classes d'Android.
+    p.tasks.withType(Test).configureEach { t ->
+        t.systemProperty 'robolectric.dependency.repo.url', miroir
+        t.systemProperty 'robolectric.dependency.repo.id', 'miroir'
+    }
+}

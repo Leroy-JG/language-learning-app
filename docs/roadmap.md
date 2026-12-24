@@ -268,8 +268,9 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    des chapitres en parallèle sur tous les cœurs (même résultat et mêmes erreurs que `load`, vérifié par
    `ConcurrentLoadTest`) : sur 4 cœurs, 3,7 fois plus rapide en code interprété (le cas d'un téléphone au premier
    lancement). Un profil de démarrage (`app/src/main/baseline-prof.txt`, installé par `profileinstaller`) laisse
-   Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos » ; si elle dépasse encore
-   2 s, pistes suivantes : un seul fichier compact assemblé à la compilation, ou un chargement par tome.
+   Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos ». Depuis le 24 décembre, les
+   textes sont dans un seul fichier (`docs/poids.md` § 2 ; un cinquième à un tiers de temps en moins) ; si elle dépasse encore 2 s,
+   piste suivante : un chargement par tome.
 9 bis. **Accueil, sauvegarde automatique, signalement : fait (12 décembre).** Message d'accueil au premier lancement
    (savoir lire l'arabe, le cœur de l'app, l'app hors ligne) ; Paramètres, « À propos » : « Pour qui ? » et « Supports
    de cours » (dourous-abuimran.com). La sauvegarde automatique dans un dossier et son rappel ont été retirés en bêta 1 (il reste « Exporter ma progression » et « Importer une progression »). « Signaler un

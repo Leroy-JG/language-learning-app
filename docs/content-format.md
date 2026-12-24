@@ -709,7 +709,8 @@ Conséquences :
 - modifier un texte ou une voix change l'empreinte : le script génère le nouveau fichier et signale
   l'ancien comme inutilisé ;
 - un même texte avec la même voix n'est généré qu'une fois, même s'il apparaît dans dix exercices ;
-- `audioFile` (enregistrement manuel) court-circuite tout ce mécanisme pour l'élément concerné.
+- `audioFile` (enregistrement manuel) court-circuite tout ce mécanisme pour l'élément concerné ;
+- dans l'APK, tous ces fichiers sont rangés dans un seul (`docs/poids.md`) : cela ne change rien au dépôt.
 
 ---
 

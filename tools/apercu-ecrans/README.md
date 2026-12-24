@@ -1,6 +1,6 @@
 # Voir les vrais écrans de l'app sans téléphone
 
-Le SDK Android n'est pas accessible dans l'environnement du cloud, mais **tout le code de l'interface** (`app/src/main/java`, sauf
+Même quand le SDK Android n'est pas accessible dans l'environnement du cloud, **tout le code de l'interface** (`app/src/main/java`, sauf
 `MainActivity`, les rappels et le son) se compile et s'affiche ici avec Compose pour ordinateur : les classes d'Android dont il a
 besoin sont remplacées par celles de `remplacants/`. Ce dossier ne fait pas partie de l'app.
 
