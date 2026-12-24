@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from couper import debut, ecouter, niveaux
 from prononciation import nuance, phones
 
 ICI = Path(__file__).resolve().parent
@@ -48,11 +49,14 @@ def _pente(c: np.ndarray, k: int = 2) -> np.ndarray:
     return sum(i * (p[k + i:len(p) - k + i] - p[k - i:len(p) - k - i]) for i in range(1, k + 1)) / (2 * sum(i * i for i in range(1, k + 1)))
 
 
-def traits(son: Path | str) -> np.ndarray:
+def sature(x: np.ndarray) -> bool:
+    """Vrai quand le son est écrêté : la voix de Google rend parfois un mot beaucoup trop fort, qui grésille."""
+    return len(x) > 0 and float((np.abs(x) > 32700).mean()) > 0.002
+
+
+def traits(x: np.ndarray) -> np.ndarray:
     """39 mesures (MFCC et leurs pentes) toutes les 10 ms."""
-    brut = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(son), "-ac", "1", "-ar", str(HZ), "-f", "s16le", "-"],
-                          capture_output=True, check=True).stdout
-    x = np.frombuffer(brut, np.int16).astype(np.float32) / 32768
+    x = x[int(debut(niveaux(x)) * HZ):] / 32768  # sans le blanc du début, qui fausserait le découpage
     if len(x) < FENETRE:
         x = np.pad(x, (0, FENETRE - len(x)))
     y = np.append(x[0], x[1:] - 0.97 * x[:-1])
@@ -140,15 +144,26 @@ def _un(n: int, k: int) -> np.ndarray:
     return v
 
 
+# Ce que pèse chaque sorte de faute dans la note : une voyelle fausse change le mot, une longueur s'entend moins.
+POIDS = {"voyelle": 1.0, "consonne": 0.6, "double": 0.8, "longue": 0.4}
+
+
+def a_refaire(note: dict) -> bool:
+    """Une faute donnée avec assurance suffit ; les hésitations du juge (consonnes voisines, longueur) ne comptent pas."""
+    seuils = {"voyelle": 0.15, "consonne": 0.02, "double": 0.1, "longue": 0.05 if " " not in note.get("texte", "") else 0.005}
+    return any(f[3] < seuils.get(f[0], 1.0) for f in note["fautes"])
+
+
 class Juge:
     """`modele-<voix>.npz` (une voix) ou `modele-tous.npz` (toutes, chacune ramenée à la même moyenne et au même écart)."""
 
     def __init__(self, modele: Path | str, voix: str | None = None) -> None:
         z = np.load(modele)
         self.voix = None
-        if "voix" in z.files:
+        if voix is not None and "voix" in z.files:
             n = list(z["voix"]).index(voix)
             self.voix = (z["voix_moy"][n], z["voix_ect"][n])
+        self.nom = ""
         self.z = {k: z[k].astype(np.float32) if z[k].dtype.kind == "f" else z[k] for k in z.files if not k.startswith("voix")}
         mu, var, w = (z[k].astype(np.float64) for k in ("mu", "var", "w"))
         self.nb = int(z["M"])
@@ -168,7 +183,8 @@ class Juge:
 
     def juger(self, son: Path | str, texte: str) -> dict:
         """note (0 = parfait, plus c'est bas, plus c'est mauvais), fautes, vraisemblance moyenne."""
-        f = traits(son)
+        x = ecouter(son)
+        f = traits(x)
         if self.voix:
             f = (f - self.voix[0]) / self.voix[1]
         ll = self.etats(f)
@@ -179,15 +195,15 @@ class Juge:
             mots.pop(0)
         if not mots or len(f) < 2 * sum(len(m) for m in mots if m):
             return {"note": -99.0, "fautes": [("trop court", "", "", 0.0)], "vrai": -99.0}
-        m, x, vrai = morceaux(f, ll, mots)
+        m, mesures, vrai = morceaux(f, ll, mots)
         nc = len(CASE)
-        base = np.hstack([(x - self.z["moy"]) / self.z["ect"], np.array([np.concatenate([_un(nc, a["avant"]), _un(nc, a["apres"])]) for a in m])])
-        fautes, note = [], 0.0
+        base = np.hstack([(mesures - self.z["moy"]) / self.z["ect"], np.array([np.concatenate([_un(nc, a["avant"]), _un(nc, a["apres"])]) for a in m])])
+        fautes, note = ([("saturé", "", "", 0.0)], -5.0) if sature(x) else ([], 0.0)
         for nom, ligne, quoi, attendu, classes in self._questions(m, base):
             p = self._reseau(nom, ligne)
             for k, (a, att) in enumerate(zip(quoi, attendu)):
                 pa = float(p[k, att])
-                note += max(np.log(max(pa, 1e-6)), -7.0) * {"voyelle": 1.0, "consonne": 0.6, "double": 0.8, "longue": 0.4}[nom]
+                note += max(np.log(max(pa, 1e-6)), -7.0) * POIDS[nom]
                 if p[k].argmax() != att:
                     fautes.append((nom, f"{a['son']} n° {a['rang']}", classes[int(p[k].argmax())], round(pa, 3)))
         return {"note": round(float(note), 2), "fautes": fautes, "vrai": round(vrai, 2)}
