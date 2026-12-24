@@ -17,13 +17,22 @@ import kotlin.system.exitProcess
  * Outil en ligne de commande sur le contenu (utilisé par Gradle et la CI) :
  *   validate <dossier content>               valide tous les cours
  *   audio-manifest <dossier content> <sortie> liste les audios attendus (pour tools/generate_audio.py)
+ *   app-assets <dossier assets> <sortie>     prépare les fichiers embarqués dans l'APK (sons rangés)
+ *   check-apk <fichier apk> <dossier assets> vérifie qu'un APK contient exactement ces fichiers
  */
 fun main(args: Array<String>) {
     when (args.firstOrNull()) {
         "validate" -> exitProcess(validate(File(args[1])))
         "audio-manifest" -> exitProcess(audioManifest(File(args[1]), File(args[2])))
+        "app-assets" -> AppAssets.prepare(File(args[1]), File(args[2]))
+        "check-apk" -> {
+            val problems = AppAssets.check(File(args[1]), File(args[2]))
+            problems.take(20).forEach { println("ERREUR $it") }
+            if (problems.isNotEmpty()) println("${problems.size} erreur(s) dans ${args[1]}")
+            exitProcess(if (problems.isEmpty()) 0 else 1)
+        }
         else -> {
-            System.err.println("usage : validate <content> | audio-manifest <content> <sortie.json>")
+            System.err.println("usage : validate <content> | audio-manifest <content> <sortie.json> | app-assets <assets> <sortie> | check-apk <apk> <assets>")
             exitProcess(2)
         }
     }

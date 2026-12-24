@@ -29,11 +29,13 @@ android {
         versionName = "0.1.$buildNumber"
     }
 
-    // Les audios (assets/audio) sont lus directement dans l'APK (AssetFileDescriptor) : ils ne doivent pas y être
-    // compressés. Le MP3 ne l'est jamais ; on l'impose aussi pour le WebM (Opus), adopté le 15 décembre.
+    // Le fichier des sons est lu par morceaux directement dans l'APK : il ne doit pas y être compressé (contrôlé par la CI).
     androidResources {
-        noCompress.add("webm")
+        noCompress.add("sons")
     }
+
+    // Les fichiers embarqués ne viennent plus directement de src/main/assets : voir PrepareAssets, plus bas.
+    sourceSets.getByName("main").assets.setSrcDirs(emptyList<File>())
 
     signingConfigs {
         if (hasReleaseKey) {
@@ -74,6 +76,48 @@ kotlin {
     }
 }
 
+/**
+ * Prépare les fichiers embarqués dans l'APK : ceux de src/main/assets, les 28 501 sons étant rangés dans un seul fichier, sans
+ * leur emballage répété (docs/poids.md). L'outil relit chaque son rangé et arrête la compilation si un seul a changé.
+ */
+abstract class PrepareAssets @Inject constructor(private val processes: ExecOperations) : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val source: DirectoryProperty
+
+    @get:Classpath
+    abstract val tools: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun prepare() {
+        processes.javaexec {
+            classpath = tools
+            mainClass.set("io.github.leroyjg.arabe.tools.ContentToolKt")
+            jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+            args("app-assets", source.get().asFile.path, output.get().asFile.path)
+        }
+    }
+}
+
+// Les outils de core/, lancés pendant la compilation.
+val contentTools: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    attributes { attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME)) }
+}
+
+val prepareAssets = tasks.register<PrepareAssets>("prepareAssets") {
+    description = "Prépare les fichiers embarqués dans l'APK (docs/poids.md)."
+    source.set(layout.projectDirectory.dir("src/main/assets"))
+    tools.from(contentTools)
+}
+
+androidComponents {
+    onVariants { variant -> variant.sources.assets?.addGeneratedSourceDirectory(prepareAssets, PrepareAssets::output) }
+}
+
 // Schéma de la base exporté à chaque build : il sert à écrire et tester les migrations.
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
@@ -81,6 +125,7 @@ ksp {
 
 dependencies {
     implementation("io.github.leroyjg.arabe:core:1.0")
+    contentTools("io.github.leroyjg.arabe:core:1.0")
 
     implementation(libs.androidx.core.ktx)
     // Installe le profil de démarrage (src/main/baseline-prof.txt) même quand l'APK est installé à la main.

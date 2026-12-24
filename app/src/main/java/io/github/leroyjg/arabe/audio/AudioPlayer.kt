@@ -1,6 +1,7 @@
 package io.github.leroyjg.arabe.audio
 
 import android.content.Context
+import android.media.MediaDataSource
 import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
@@ -12,13 +13,15 @@ import androidx.compose.runtime.setValue
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.content.Audio
 import io.github.leroyjg.arabe.content.AudioNeed
+import io.github.leroyjg.arabe.content.AudioPack
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.data.SettingsRepository
-import java.io.IOException
+import io.github.leroyjg.arabe.data.readPart
+import java.io.File
+import java.io.FileInputStream
 import java.util.Locale
 import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
 /** Un son à jouer : celui d'un élément, ou d'un texte arabe avec une voix. */
@@ -28,13 +31,12 @@ sealed interface Sound {
 }
 
 /**
- * Joue les audios du cours : le fichier généré s'il est dans l'APK (assets/audio, Opus ou MP3), sinon la synthèse
- * vocale arabe du téléphone en dernier recours.
+ * Joue les audios du cours : le son enregistré s'il est dans l'app, sinon la synthèse vocale arabe du téléphone en
+ * dernier recours.
  *
- * Pour savoir si un audio existe, on ouvre son fichier (immédiat). Ne jamais demander la liste du dossier
- * (`assets.list`) : avec des dizaines de milliers de fichiers, Android met de longues secondes à la trier et bloque
- * pendant ce temps tous les textes et toutes les images de l'app, même si la demande vient d'un autre fil
- * (« Loura ne répond pas » à l'ouverture de la première leçon, 24 décembre).
+ * Les dizaines de milliers de sons sont rangés dans un seul fichier de l'APK ([AudioPack], docs/poids.md), qui rend
+ * chacun d'eux exactement comme il a été fabriqué. Un dossier d'autant de fichiers ralentissait l'app : Android mettait
+ * de longues secondes à en dresser la liste (« Loura ne répond pas » à l'ouverture de la première leçon, 24 décembre).
  */
 class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     private val app = context.applicationContext
@@ -42,8 +44,10 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     private val speech = PhoneSpeech(app)
     private var media: MediaPlayer? = null
 
-    /** Les audios déjà cherchés par [isRecorded] : présents dans l'APK ou non. */
-    private val present = ConcurrentHashMap<String, Boolean>()
+    /** Les sons de l'app ; null s'ils sont illisibles (la voix du téléphone prend alors le relais). */
+    private val recorded: AudioPack? by lazy {
+        runCatching { AudioPack { offset, size -> app.assets.readPart(Audio.PACK, offset, size) } }.getOrNull()
+    }
 
     /** Son en cours (numéro croissant) et ce qu'il faut faire s'il est interrompu avant sa fin. */
     private var token = 0
@@ -54,15 +58,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
 
     /** Ce texte est-il enregistré dans l'app (voix par défaut) ? À appeler en arrière-plan. */
     fun isRecorded(course: Course, text: String): Boolean =
-        Audio.variants(Audio.path(course, AudioNeed(ArabicScript.nfc(text), course.file.defaultVoice)))
-            .any { path -> present.getOrPut(path) { exists(path) } }
-
-    private fun exists(path: String): Boolean = try {
-        app.assets.openFd(path).close()
-        true
-    } catch (_: IOException) {
-        false
-    }
+        recorded?.contains(Audio.path(course, AudioNeed(ArabicScript.nfc(text), course.file.defaultVoice))) == true
 
     /** Suite de sons en cours (numéro croissant) : un autre son ou [stop] l'interrompt. */
     private var sequence = 0
@@ -174,8 +170,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
             ) to sound.text
         }
         val rate = settings.current.speechRate
-        // Le fichier existe en Opus (WebM) ou en MP3 : le premier présent qui se lit.
-        if (Audio.variants(path).any { playAsset(it, rate, done) }) return
+        if (playRecorded(path, rate, done)) return
         speech.speak(text, rate, done)
     }
 
@@ -193,27 +188,34 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
         interrupted?.invoke()
     }
 
-    /** Joue le fichier [path] ; faux s'il n'est pas dans l'APK ou s'il est illisible. */
-    private fun playAsset(path: String, rate: Float, onDone: (() -> Unit)?): Boolean = try {
-        app.assets.openFd(path).use { fd ->
-            val player = MediaPlayer()
-            player.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+    /** Joue le son enregistré [path] ; faux s'il n'est pas dans l'app ou s'il est illisible. */
+    private fun playRecorded(path: String, rate: Float, onDone: () -> Unit): Boolean {
+        val sound = runCatching { recorded?.load(path) }.getOrNull() ?: return false
+        // Android lit un vrai fichier, effacé aussitôt ouvert ; si le téléphone est plein, il lit le son en mémoire.
+        return play(rate, onDone) { it.setDataSource(sound, app.cacheDir) } || play(rate, onDone) { it.setDataSource(SoundInMemory(sound)) }
+    }
+
+    private fun play(rate: Float, onDone: () -> Unit, open: (MediaPlayer) -> Unit): Boolean {
+        val player = MediaPlayer()
+        try {
+            open(player)
             player.setOnCompletionListener {
                 if (media === it) {
                     it.release()
                     media = null
                 }
-                onDone?.let { done -> main.post { done() } }
+                main.post { onDone() }
             }
             player.prepare()
             // Vitesse réglée sans changer la hauteur de la voix.
             if (rate != 1f) runCatching { player.playbackParams = player.playbackParams.setSpeed(rate) }
             player.start()
-            media = player
+        } catch (_: Exception) {
+            player.release()
+            return false
         }
-        true
-    } catch (_: Exception) {
-        false
+        media = player
+        return true
     }
 
     private companion object {
@@ -222,6 +224,32 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
         const val RESCUE_BASE_MS = 4_000L
         const val RESCUE_PER_CHAR_MS = 250L
     }
+}
+
+/** Donne [sound] à lire dans un petit fichier du dossier [folder], effacé dès qu'il est ouvert. */
+private fun MediaPlayer.setDataSource(sound: ByteArray, folder: File) {
+    val file = File.createTempFile("son", null, folder)
+    try {
+        file.writeBytes(sound)
+        FileInputStream(file).use { setDataSource(it.fd, 0, sound.size.toLong()) }
+    } finally {
+        file.delete()
+    }
+}
+
+/** Donne [sound] à lire sans passer par un fichier. */
+private class SoundInMemory(private val sound: ByteArray) : MediaDataSource() {
+    override fun getSize(): Long = sound.size.toLong()
+
+    override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
+        if (size == 0) return 0
+        if (position < 0 || position >= sound.size) return -1
+        val count = minOf(size.toLong(), sound.size - position).toInt()
+        sound.copyInto(buffer, offset, position.toInt(), position.toInt() + count)
+        return count
+    }
+
+    override fun close() = Unit
 }
 
 /** Synthèse vocale arabe du téléphone. */

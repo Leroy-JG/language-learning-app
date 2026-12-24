@@ -31,6 +31,24 @@ object Audio {
     /** Le fichier sans son extension (pour comparer deux formats du même audio). */
     fun stem(path: String): String = path.substringBeforeLast('.')
 
+    /** Fichier de l'APK où sont rangés tous les sons ([AudioPack]). */
+    const val PACK = "sons/loura.sons"
+
+    /** Longueur du nom d'un son dans ce fichier, en octets. */
+    const val PACK_KEY = 10
+
+    /**
+     * Nom d'un son dans le fichier des sons, quel que soit son format : les vingt chiffres de son empreinte ([fileName]), ou
+     * l'empreinte de son nom pour un enregistrement manuel.
+     */
+    fun packKey(path: String): ByteArray {
+        val name = stem(path).removePrefix("$DIR/")
+        if (GENERATED.matches(name)) return ByteArray(PACK_KEY) { i -> name.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
+        return MessageDigest.getInstance("SHA-256").digest(name.toByteArray(Charsets.UTF_8)).copyOf(PACK_KEY)
+    }
+
+    private val GENERATED = Regex("[0-9a-f]{${2 * PACK_KEY}}")
+
     /** Chemin dans les assets de l'audio d'un texte. */
     fun path(course: Course, need: AudioNeed): String = "$DIR/" + fileName(course.voice(need.voiceKey), need.text)
 

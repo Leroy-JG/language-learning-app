@@ -97,6 +97,11 @@ jobs:
       - name: Préparer l'APK
         run: cp app/build/outputs/apk/release/app-release.apk loura.apk
 
+      # Rien ne sort sans cette preuve : les sons (rangés dans un seul fichier) et les textes de l'APK sont exactement ceux du
+      # dépôt, et le fichier des sons n'est pas compressé (docs/poids.md).
+      - name: Contrôle de l'APK
+        run: ./gradlew -p core checkApk -Papk="$PWD/loura.apk"
+
       # Les copies en artefacts ne doivent pas empêcher la publication de la version : le quota de stockage
       # d'artefacts de GitHub peut être plein (« Artifact storage quota has been hit »).
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
