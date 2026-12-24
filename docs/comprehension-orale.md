@@ -125,9 +125,29 @@ caractères par mois**. Le compte Google Cloud de l'utilisateur (projet `loura-v
 
 Procédure après un ajout de contenu : la session doit être sur l'environnement « language-learning-app » (la clé
 Google y est enregistrée comme secret réseau pour `texttospeech.googleapis.com`, en-tête `X-Goog-Api-Key`, jamais
-dans le dépôt), puis `./gradlew -p core audioManifest`, `python3 tools/generate_audio.py` (ne génère que les audios
+dans le dépôt ; sur un autre environnement, Google répond « 403 PERMISSION_DENIED »), puis `./gradlew -p core audioManifest`, `python3 tools/generate_audio.py` (ne génère que les audios
 manquants), `--verifier`, `--voyelles` (refait les mots dont la première voyelle est mal dite, voir `tools/voyelles_audio.py`), `--suspects --refaire` (mots seuls mal dits : beaucoup trop longs ou courts, ou blanc au milieu
 du mot ; d'autres prises sont demandées et la meilleure est gardée), `--nettoyer`, et committer les audios et `tools/google-caracteres.json`.
+
+### Écouter et refaire (24 décembre, `tools/ecoute/`)
+
+La voix de Google lit parfois une forme rare comme un mot courant (`وُلِدْتَ` dit « walidta », `بَلِعْتُنَّ` dit « balaʿtunna », `فَهِّمِي` sans son
+doublement) : environ un son sur vingt, presque toujours un mot seul ; les phrases sont lues fidèlement. Un modèle d'écoute, appris sur
+les enregistrements de l'app, découpe chaque son et devine chaque voyelle et chaque consonne sans connaître le texte ; ce qui le contredit
+est refait. Justesse mesurée sur des sons jamais entendus : voyelle 99 %, doublement 99 %, consonne 96 %, longueur 94 %.
+
+Après un ajout d'audios, sur l'environnement « language-learning-app » :
+
+1. `python3 tools/ecoute/apprendre.py --sortie /tmp/ecoute` (10 minutes) : note tous les sons, écrit `/tmp/ecoute/a-refaire.json` et remet
+   à jour les deux modèles (`modele-Charon.npz`, la voix des mots ; `modele-tous.npz`, les autres).
+2. `python3 tools/ecoute/refaire.py /tmp/ecoute/a-refaire.json --prises 8` : plusieurs prises par son, la mieux dite est gardée ; si la voix
+   s'obstine, le mot est envoyé sous une autre écriture (`مِيلْتُنَّ` pour `مِلْتُنَّ`). Rien n'est remplacé par une prise moins bonne.
+3. `python3 tools/ecoute/couper.py --ecrire` : coupe le blanc du début sur d'anciens sons, sans recompresser (les nouveaux le sont dès
+   l'enregistrement).
+
+Un second avis vient de `python3 tools/second_lecteur.py sons` : un modèle Gemini gratuit écrit ce qu'il entend sans connaître le texte. Il
+est bon pour les phrases et les consonnes, mais il « corrige » de lui-même vers le mot du dictionnaire (il écrit `خِرِّيجٌ` quand la voix dit
+« kharrīj ») : pour une voyelle, croire le modèle d'écoute. Le `و` muet de `عَمْرٌو` n'est pas envoyé à la voix (`a_dire`).
 
 ## 6. État (décembre)
 

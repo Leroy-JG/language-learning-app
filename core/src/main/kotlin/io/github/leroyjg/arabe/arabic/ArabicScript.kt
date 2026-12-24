@@ -7,7 +7,9 @@ object ArabicScript {
     const val CIRCLE = '\u25CC' // ◌ : support d'un signe montré seul
     const val TATWEEL = '\u0640'
     const val FATHATAN = '\u064B'
+    const val DAMMATAN = '\u064C'
     const val FATHA = '\u064E'
+    const val DAMMA = '\u064F'
     const val SHADDA = '\u0651'
     const val SUKUN = '\u0652'
     const val DAGGER_ALIF = '\u0670' // alif suscrit

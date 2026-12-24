@@ -24,13 +24,24 @@ class MeaningsTest {
 
     @Test
     fun `un autre mot de meme traduction est juste aussi`() {
-        for ((asked, written) in listOf("جَنَّةٌ" to "حَدِيقَةٌ", "حَدِيقَةٌ" to "جَنَّةٌ", "جَلَسَ" to "قَعَدَ", "أَمَامَ" to "قُدَّامَ")) {
+        for ((asked, written) in listOf("جَنَّةٌ" to "حَدِيقَةٌ", "حَدِيقَةٌ" to "جَنَّةٌ", "جَلَسَ" to "قَعَدَ", "أَمَامَ" to "قُدَّامَ", "مَشَى" to "سَارَ", "سَارَ" to "مَشَى")) {
             val result = ask(asked).check(written)
             assertEquals(AnswerMatcher.Verdict.CORRECT_WITH_REMARK, result.verdict, "$asked demandé, $written écrit")
             assertTrue(AnswerMatcher.Remark.OTHER_WORD in result.remarks)
             // La correction montre le mot demandé : c'est lui qu'on apprend.
             assertEquals(asked, result.expected)
         }
+    }
+
+    /** « le jeûne » : صَوْمٌ, le mot du dictionnaire, et الصَّوْمُ, avec l'article comme en français. */
+    @Test
+    fun `un mot traduit avec le la ou les accepte aussi l'article`() {
+        for ((asked, written) in listOf("صَوْمٌ" to "الصَّوْمُ", "رَغْبَةٌ" to "الرغبة", "عَطَشٌ" to "الْعَطَشُ", "إِلْحَاقٌ" to "الإلحاق")) {
+            assertTrue(ask(asked).check(written).accepted, "$asked demandé, $written écrit")
+        }
+        // Un pays n'a pas d'article en arabe, et « un livre » n'est pas « le livre ».
+        assertFalse(ask("فَرَنْسَا").check("الفرنسا").accepted)
+        assertFalse(ask("كِتَابٌ").check("الْكِتَابُ").accepted)
     }
 
     @Test
@@ -59,8 +70,26 @@ class MeaningsTest {
 
     @Test
     fun `des mots de sens voisin se reconnaissent`() {
-        for ((a, b) in listOf("إِزَاءَ" to "تِلْقَاءَ", "حِذَاءَ" to "إِزَاءَ", "عَدَا" to "خَلَا", "صَارَ" to "أَصْبَحَ", "قَمْحٌ" to "بُرٌّ", "لَبِثَ" to "مَكَثَ")) {
+        for ((a, b) in listOf("إِزَاءَ" to "تِلْقَاءَ", "حِذَاءَ" to "إِزَاءَ", "عَدَا" to "خَلَا", "صَارَ" to "أَصْبَحَ", "قَمْحٌ" to "بُرٌّ", "لَبِثَ" to "مَكَثَ", "طَفِقَ" to "شَرَعَ", "خَشْيَةٌ" to "رَهْبَةٌ", "أَنْبَأَ" to "خَبَّرَ")) {
             assertTrue(meanings.close(word(a), word(b)), "$a et $b")
+        }
+    }
+
+    /** Un voisin (« un docteur » et « un médecin ») n'est jamais proposé à côté, mais il ne vaut pas la bonne réponse. */
+    @Test
+    fun `un mot voisin est ecarte des choix sans etre accepte`() {
+        for ((a, b) in listOf("دُكْتُورٌ" to "طَبِيبٌ", "عَمِلَ" to "فَعَلَ", "نَصَرَ" to "سَاعَدَ", "عِلَاجٌ" to "دَوَاءٌ", "حَدَّثَ" to "خَبَّرَ")) {
+            assertTrue(meanings.close(word(a), word(b)) && meanings.close(word(b), word(a)), "$a et $b")
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(a).check(b).verdict, "$a demandé, $b écrit")
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(b).check(a).verdict, "$b demandé, $a écrit")
+        }
+    }
+
+    /** Un synonyme vaut pour un seul sens : نَابٌ « une canine » est un سِنٌّ « une dent », dont la carte dit « un âge ». */
+    @Test
+    fun `un mot qui cite le mot demande comme synonyme n'est pas accepte pour autant`() {
+        for ((asked, written) in listOf("سِنٌّ" to "نَابٌ", "فِعْلٌ" to "عَمِلَ", "قَبْلَ" to "تَقَبَّلَ", "كَاتَبَ" to "مُؤَلِّفٌ", "ظَنٌّ" to "حَسِبَ")) {
+            assertEquals(AnswerMatcher.Verdict.WRONG, ask(asked).check(written).verdict, "$asked demandé, $written écrit")
         }
     }
 

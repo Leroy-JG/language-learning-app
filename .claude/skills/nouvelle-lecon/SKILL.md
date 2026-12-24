@@ -705,6 +705,13 @@ et `اِطْمَأَنَّ` : « la dernière lettre est doublée » ; pour `ف�
 `يَضَعُ` porte une fatha : c'est le `ض`). Dès que le mot commence par une lettre ajoutée (`يَذْهَبُ`, `اِحْمِرَارٌ`), écrire « la 2ᵉ lettre
 **de la racine** », jamais « la 2ᵉ lettre » seule. Un mot cité seul garde la voyelle de son alif de liaison (`اِسْمِي`, `اِبْنُ`).
 
+**Une question se suffit à elle-même** : elle redonne la phrase dont elle parle (« Dans {ar|…}, pourquoi … ? »), jamais « dans ce
+verset », « dans la phrase 2 » ni « la phrase précédente ». Dans Réviser, les questions sont mélangées : la phrase n'est plus à l'écran
+(38 questions réécrites le 24 décembre).
+
+**`كُلُّ`, `جَمِيعٌ`, `نَفْسٌ`, `أَجْمَعُ` ne renforcent qu'un nom défini** : `نَجَحَ الطُّلَّابُ كُلُّهُمْ`, jamais `طُلَّابٌ كُلُّهُمْ`. Le nom d'une fonction
+se traduit toujours pareil : `النَّائِبُ عَنِ الْفَاعِلِ` est « le substitut du sujet », pas « du verbe ».
+
 ## Socle de qualité (non négociable, même si l'usage est limité)
 
 Économiser sur la lecture, **jamais** sur ceci : (1) lire les PDF visuellement, page par page ;
@@ -730,6 +737,25 @@ Leur demander un rapport **court** (erreurs certaines seulement, pas de recopie 
 
 Puis **vérifier soi-même chaque remarque** (les relecteurs se trompent aussi) et ne corriger que
 ce qui est confirmé. Relancer une relecture sur le diff des corrections.
+
+### 4 bis. Le second lecteur (gratuit) et l'écoute des sons
+
+- **Avant la relecture par les sous-agents** : `python3 tools/second_lecteur.py exercices --cours medine-t4/l18`, puis `bilan`. Un modèle
+  Gemini gratuit refait les exercices à choix sans voir les réponses ; un désaccord se vérifie à la main (il se trompe dans 2 % des cas).
+  Le 24 décembre, sur 9 000 exercices, il n'a contredit aucune bonne réponse à raison, mais il a trouvé une phrase fausse, un terme mal
+  traduit et des questions sans leur phrase. `textes fiches --cours …`, `textes regles --cours …`, etc. relisent le reste. La clé est un
+  secret réseau de l'environnement « Default » (celle des voix est sur « language-learning-app » : confier l'autre moitié du travail à une
+  session annexe sur le bon environnement) ; les quotas gratuits (500 demandes par jour et par modèle « flash-lite ») reviennent chaque nuit.
+- **Les phrases à écrire** : `python3 tools/variantes_saisie.py --cours medine-t4/l18` (puis `--ecrire`) accepte les mots de même sens,
+  et `python3 tools/second_lecteur.py reponses --cours medine-t4/l18` (puis `bilan`) répond à l'aveugle : tout ce que l'app refuserait
+  alors que c'est juste s'ajoute dans `answers`, ou se règle en disant dans `fr` le mot attendu (`docs/content-format.md` § 9.7). Le
+  24 décembre, sur 250 questions tirées au hasard, 24 réponses justes étaient refusées.
+- **Sans clé ni quota, et pour tous les types d'exercices** : `python3 tools/relecture_aveugle.py preparer DOSSIER --cours medine-t4/l18`
+  prépare des fichiers pour des sous-agents `relecteur-arabe` d'un autre modèle (exercices sans les solutions, textes avec des fautes
+  glissées exprès), puis `comparer DOSSIER saisies` montre les écarts. Le 24 décembre, sur toute l'app : 34 relecteurs, environ
+  200 000 jetons chacun, 91 % des fautes glissées retrouvées et une soixantaine de vrais défauts trouvés.
+- **Après l'enregistrement des audios** (`docs/comprehension-orale.md` § 5) : `tools/ecoute/` coupe les blancs, juge chaque son et refait
+  ceux que la voix dit mal (une voyelle lue pour une autre, un doublement oublié).
 
 ## 5. Publication
 

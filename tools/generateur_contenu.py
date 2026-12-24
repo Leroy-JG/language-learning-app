@@ -27,7 +27,7 @@ def fr(s):
 
 def conv(o, key=None):
     if isinstance(o, str):
-        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors", "synonyms", "antonyms", "given", "columns") else fr(o)
+        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors", "synonyms", "antonyms", "near", "given", "columns") else fr(o)
     if isinstance(o, list):
         return [conv(x, key) for x in o]
     if isinstance(o, dict):
@@ -251,12 +251,13 @@ def activity(name, type_, title, icon, screens, word=None):
     write(f"{name}.json", obj)
     return obj
 
-def item(id_, ar, fr_, translit, gender=None, plural=None, icon=None, note=None, example=None, synonyms=None, antonyms=None):
+def item(id_, ar, fr_, translit, gender=None, plural=None, icon=None, note=None, example=None, synonyms=None, antonyms=None, near=None):
     kind = "phrase" if id_.startswith("p:") else "word"
     d = {"id": id_, "kind": kind, "ar": ar, "fr": fr_, "translit": translit}
     if plural: d["plural"] = plural
     if synonyms: d["synonyms"] = list(synonyms)
     if antonyms: d["antonyms"] = list(antonyms)
+    if near: d["near"] = list(near)
     if icon: d["icon"] = icon
     if gender: d["gender"] = gender
     if note: d["note"] = note

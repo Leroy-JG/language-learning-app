@@ -15,6 +15,10 @@ captures/
 __pycache__/
 *.pyc
 
+# Contrôle de la voix (tools/ecoute) : bibliothèque compilée sur place et rapports.
+tools/ecoute/viterbi.so
+rapport-sons*.json
+
 # Garde-fous du dépôt public : jamais de PDF du professeur (droits d'auteur), jamais de fichier de secrets.
 *.pdf
 .env

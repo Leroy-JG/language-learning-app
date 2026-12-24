@@ -14,23 +14,48 @@ class Meanings(private val course: Course) {
 
     /**
      * Les autres mots justes quand on demande [item] par sa traduction : ceux du cours qui ont exactement la même
-     * traduction, et ses synonymes déclarés (le `مُرَادِف` du professeur). Sans doublon, et jamais [item] lui-même.
+     * traduction, et ses synonymes déclarés (le `مُرَادِف` du professeur). Pas l'inverse : un synonyme vaut pour un seul
+     * sens. نَابٌ (« une canine ») a pour synonyme سِنٌّ, « une dent », mais la carte de سِنٌّ dit « un âge ».
+     * Sans doublon, et jamais [item] lui-même.
      */
     fun alsoRight(item: Item): List<String> {
         val own = ArabicScript.lettersOnly(item.ar)
-        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms)
+        val words = byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms
+        val defined = if (item.kind == ItemKind.WORD && DEFINITE.containsMatchIn(item.fr)) (listOf(item.ar) + words).mapNotNull(::withArticle) else emptyList()
+        return (words + defined)
             .distinctBy { ArabicScript.lettersOnly(it) }
             .filter { ArabicScript.lettersOnly(it) != own }
     }
 
     /**
-     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, ou si leurs
-     * traductions ont un sens en commun (« en face de, vis-à-vis de » et « en face de, en direction de »). Deux formes que
-     * la traduction distingue (masculin ou féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
+     * Le mot avec l'article : « la joie » se dit بَهْجَةٌ dans un dictionnaire, mais « la » se traduit aussi : الْبَهْجَةُ. Seulement
+     * pour un mot seul qui finit par un tanwin : ni les pays (فَرَنْسَا, « la France »), ni un mot qui a déjà l'article.
+     */
+    private fun withArticle(ar: String): String? {
+        val s = ArabicScript.nfc(ar)
+        if (' ' in s || s.lastOrNull() != ArabicScript.DAMMATAN) return null
+        val word = s.dropLast(1) + ArabicScript.DAMMA
+        // Une hamza de liaison (اِجْتِمَاعٌ) ne se prononce plus après l'article : le lām prend une kasra.
+        if (word.startsWith("اِ")) return "الِا" + word.drop(2)
+        val first = word.first()
+        if (first !in ArabicScript.SOLAR) return "الْ$word"
+        val marks = word.drop(1).takeWhile { ArabicScript.isMark(it) }
+        return ArabicScript.nfc("ال$first${ArabicScript.SHADDA}" + marks + word.drop(1 + marks.length))
+    }
+
+    /** [a] et [b] sont-ils donnés pour synonymes, dans un sens ou dans l'autre ? */
+    fun synonymous(a: Item, b: Item): Boolean = synonyms(a, b) || synonyms(b, a)
+
+    /**
+     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, si l'un déclare
+     * l'autre comme voisin ([Item.near]), s'ils ont un synonyme en commun (« la crainte » et « la frayeur » : خَوْفٌ), ou si
+     * leurs traductions ont un sens en commun (« en face de, vis-à-vis de » et « en face de, en direction de »). Deux formes
+     * que la traduction distingue (masculin ou féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
      */
     fun close(a: Item, b: Item): Boolean {
         if (a.id == b.id) return true
-        if (synonyms(a, b) || synonyms(b, a)) return true
+        if (b.id in a.near || a.id in b.near) return true
+        if (synonymous(a, b) || shareSynonym(a, b)) return true
         if (whole(a.fr) == whole(b.fr)) return true
         val common = senses[a.id].orEmpty().any { it in senses[b.id].orEmpty() }
         return common && !distinguished(a.fr, b.fr)
@@ -40,6 +65,12 @@ class Meanings(private val course: Course) {
         if (a.synonyms.isEmpty()) return false
         val letters = ArabicScript.lettersOnly(b.ar)
         return a.synonyms.any { ArabicScript.lettersOnly(it) == letters }
+    }
+
+    private fun shareSynonym(a: Item, b: Item): Boolean {
+        if (a.synonyms.isEmpty() || b.synonyms.isEmpty()) return false
+        val letters = a.synonyms.map { ArabicScript.lettersOnly(it) }.toSet()
+        return b.synonyms.any { ArabicScript.lettersOnly(it) in letters }
     }
 
     /** Les sens d'un mot : sa traduction, sans les parenthèses, coupée aux virgules. Une phrase n'est pas coupée. */
@@ -67,6 +98,8 @@ class Meanings(private val course: Course) {
     }
 
     private companion object {
+        /** « le jeûne », « l'éloquence » ; pas « la France », « l'un des deux » ni « la famille de… ». */
+        val DEFINITE = Regex("""^(le |la |les |l['\u2019])(?!un |une )\p{Ll}(?!.* de( \(|$))""")
         val PARENTHESES = Regex("""\([^)]*\)""")
         val ARABIC = Regex("""\{ar\|[^}]*\}""")
         val SEPARATORS = Regex("""[,;/]| ou """)

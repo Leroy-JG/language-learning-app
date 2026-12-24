@@ -58,3 +58,4 @@ Un PDF de 31 pages (« Livre de Médine, Tome 4 », leçon 17), sans PDF de rapp
 - Le cas des noms de trois lettres féminins étrangers (`بَلْخُ`, `حِمْصُ`, `نِيسُ`, `مُوشُ`) : présentés dans une note, jamais demandés.
 - Les autres raisons classiques (le pluriel des noms en `فَعَالَى`, l'alif du féminin de `هَدَايَا`), absentes des exercices.
 - Les notes de bas de page `(1)` et `(2)` du livre (références à un commentaire) ne sont pas dans le PDF.
+- **24 décembre** : dans la liste des noms propres étrangers de trois lettres qui gardent le tanwin, `حَانٌ` (« une taverne », un nom commun) est devenu `خَانٌ` (Khan), à côté de `شَاهٌ`.

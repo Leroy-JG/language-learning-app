@@ -106,7 +106,8 @@ Règles :
   `sarf-2`, `ajroumiya`) ne sont pas inclus pour l'instant.
 - **L'outil** `tools/conjugaison.py` calcule les 31 formes à partir du passé et du présent « il » et de la famille
   (règles du tome 2, cours 26 à 31 : creux, doublé, assimilé, défectueux, lafīf, hamza et son support ; mesures
-  augmentées) et écrit `app/src/main/assets/content/ar/conjugaison.json` (`--ecrire`). Le présent « il » vient de
+  augmentées ; deux hamzas qui se suivent au début, la seconde sans voyelle, donnent une voyelle longue : `آ` ou `أُو`,
+  « je donne » se dit `أُوتِي`) et écrit `app/src/main/assets/content/ar/conjugaison.json` (`--ecrire`). Le présent « il » vient de
   la note de l'élément (« Présent : … »), de la règle de la mesure pour les verbes augmentés, ou de
   `tools/conjugaison_verbes.json` (présents de la mesure I sans note, recoupés avec le contenu et au dictionnaire ;
   verbes exclus : impersonnels `وَجَبَ`, `جَازَ`, `حَانَ`, `أَمْكَنَ`, `اِنْبَغَى`, et les verbes de commencement

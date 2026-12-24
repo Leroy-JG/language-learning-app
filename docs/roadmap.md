@@ -76,6 +76,60 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   rien d'autre de faux. « 2ᵉ lettre » est devenu « 2ᵉ lettre de la racine » quand le mot commence par une lettre ajoutée.
   Ordre des mots : 877 exercices (« remets dans l'ordre » et phrases à écrire) refusaient un ordre juste et de même sens ;
   1 329 réponses ajoutées, relues une à une, avec une seule règle partout (`docs/content-format.md` § 9.6).
+- **Fait (24 décembre) : seconde vérification du contenu, demandée par l'utilisateur** (« pareil, règle d'or, pas d'erreur »), avec des
+  moyens différents de la première. Le contenu a été comparé à des sources extérieures : 23 264 formes arabes à un lexique arabe-anglais
+  fondé sur Hans Wehr (deux fautes : `خَرِّيجٌ` pour `خِرِّيجٌ`, `شَبَعٌ` pour `شِبَعٌ`), 18 739 formes conjuguées à un conjugueur indépendant (une
+  faute : `أُؤْتِي` pour `أُوتِي`), 3 258 prononciations écrites aux voyelles de l'arabe, 10 704 mots français à un dictionnaire et tous les textes
+  à un correcteur de grammaire (rien), 717 pluriels au même lexique (une correction : `حَجَّاتٌ`, pluriel de `حَجَّةٌ`). Lus en entier : les 2 415 exercices à trous avec leurs mauvaises réponses (trois étaient justes
+  aussi : remplacées) et les 3 228 phrases qui affirment une règle sans exception (une vingtaine nuancées : « les couleurs n'ont pas de
+  tanwin » oubliait `بُنِّيٌّ`). Dans Réviser, deux mots de même sens ou de sens voisin ne sont plus
+  jamais proposés ensemble : 16 paires de synonymes et 18 paires de mots voisins ajoutées (champ `near` : tenus séparés, mais ni affichés
+  comme synonymes ni acceptés l'un pour l'autre, comme `دُكْتُورٌ` et `طَبِيبٌ`), et deux mots qui ont un synonyme en commun sont séparés
+  (`Meanings.kt`).
+  Un contrôle de grammaire par programme a passé les 31 651 phrases arabes de l'app (sans les mauvaises réponses) : chaque génitif et
+  chaque accusatif doit avoir une raison dans la phrase, le mode de 9 068 verbes au présent, les accords du démonstratif, de l'adjectif et
+  du verbe, la personne et le temps de 2 798 traductions : aucune faute. Dans les phrases à écrire, 129 exercices acceptent une autre
+  réponse juste (`هَلْ` ou `أَ`, `سَ` ou `سَوْفَ`, `مَا` ou `لَمْ`) ou disent ce qui est attendu (`docs/content-format.md` § 9.7).
+  Un relecteur indépendant a relu la liste des corrections : il a trouvé un défaut que je venais d'introduire (des mots sans rapport acceptés
+  dans une saisie, comme `عَمِلَ` pour « un verbe »), corrigé avant toute publication et tenu par un test.
+- **Fait (24 décembre) : troisième vérification, audios compris, demandée par l'utilisateur** (« es-tu sûr de ce que tu as corrigé ? »).
+  - **Les corrections des deux premières** : les 1 192 mots changés recomparés au lexique et les 1 589 textes changés relus par un autre
+    modèle (Gemini, gratuit), à qui l'on glissait des fautes exprès (35 trouvées sur 46) : aucune correction fausse.
+  - **Les 10 131 exercices à choix refaits à l'aveugle**, sans voir les réponses : 9 005 par un autre modèle (`tools/second_lecteur.py`),
+    les 1 126 derniers (Morphologie 1 et 2, révisions et défis du tome 4) par l'assistant qui corrige l'app, donc avec moins
+    d'indépendance. Aucune bonne réponse n'est fausse. Trouvés en chemin : `طُلَّابٌ كُلُّهُمْ` (tome 4, chapitre 15 : `كُلُّهُمْ` ne renforce qu'un nom défini, donc `الطُّلَّابُ`), « substitut du
+    verbe » pour « du sujet » (neuf textes d'Al-Ajroumiya), « tout autre chose que » pour « toute autre chose que », deux réponses affichées
+    sans leur sujet, et 38 questions qui parlaient d'une phrase absente de l'écran (« dans ce verset », « la phrase 2 ») : elles la
+    redonnent, car Réviser mélange les questions. Contrôle ajouté par programme : le nominatif là où la phrase exige un autre cas (31 749
+    phrases) : rien.
+  - **Les phrases à écrire en arabe** : 250 questions tirées au hasard, répondues sans voir les réponses. L'app refusait 24 réponses justes
+    (« Il a peur de moi » : `يَخَافُنِي` accepté, pas `يَخَافُ مِنِّي`). Les 1 790 phrases ont été lues une à une et 1 973 réponses ajoutées dans
+    611 questions : les mots de même sens que l'app enseigne (`خَلْفَ` et `وَرَاءَ`), les autres tournures, « il y a » avec `هُنَاكَ` ou
+    `يُوجَدُ` (règle : `docs/content-format.md` § 9.7, outil `tools/variantes_saisie.py`). Trois exercices disent maintenant quel mot
+    employer. Second essai sur 110 questions d'un autre genre (répondre à une question en arabe) : 6 réponses justes refusées, corrigées. Une faute trouvée en chemin : `عِنْدَهَا ثَلَاثَةُ أَبْوَابٍ` était accepté pour une école, alors qu'on dit `لَهَا`.
+  - **L'interface** : les 31 textes arabes, les 480 textes français, les 80 images et les 178 badges relus : rien à corriger.
+  - **Les 28 501 sons écoutés** (`tools/ecoute/`, `docs/comprehension-orale.md` § 5) : la voix de Google lisait mal environ 1 600 mots seuls sur 26 000,
+    surtout des formes rares de conjugaison lues comme un mot courant (`وُلِدْتَ` dit « walidta », `فَهِّمِي` sans son doublement) ; dans 700 cas,
+    une voyelle ou un doublement était faux. Refaits, jusqu'à huit prises par mot. Aussi : 11 mots saturés, le `و` muet de `عَمْرٌو` prononcé
+    dans quatre sons, et un blanc de 0,1 à 1 seconde au début de 7 697 sons (le mot semblait en retard), coupé sans recompresser. Les phrases sont
+    lues fidèlement : sur 981 écoutées à l'aveugle par Gemini, 930 sont écrites lettre pour lettre ; les 51 autres, départagées par le modèle
+    d'écoute, n'ont donné que cinq sons à reprendre. Au dernier contrôle, deux
+    écoutes complètes avec un modèle réappris entre les deux ne signalent ensemble que 51 mots sur 25 944 (0,2 %), dont 24 pour une voyelle
+    ou un doublement ; chacune seule en signale 180 à 280, surtout des hésitations du juge. Huit mots que leur voix ne savait pas dire
+    sont dits par une autre (`tools/ecoute/voix-de-rechange.json`). Le soir, une troisième
+    écoute par Gemini de ces mots et un dernier passage n'en laissent que neuf douteux, essayés avec quatre autres voix sans mieux
+    (`نِيُويُورْكَ`, `حَاجٌّ`, `فَهِّمْنَ`, `فَهَّمْتِ`, `اِضْطَرِبُوا`, `اللَّهْوِ`, `اِبْيَاضَّا`, `آهِ`, `الْفِعْلُ الْمُضَعَّفُ` : `tools/ecoute/a-refaire.json`). 799 488 caractères
+    envoyés en décembre, plafond 900 000.
+  - **La relecture indépendante de tout le reste (24 décembre au soir)**, demandée sans attendre : trente-cinq relecteurs séparés, d'un autre
+    modèle, qui ne voyaient ni les solutions ni mes corrections. Les 7 800 exercices sans choix (phrases à écrire, à remettre en ordre, mots à
+    toucher, cartes à ranger, analyses, tableaux, associations) refaits à l'aveugle ; les 28 100 textes (règles, explications, fiches,
+    dialogues, écoutes, titres et résumés) relus avec 653 fautes glissées exprès pour mesurer leur attention : 592 retrouvées (91 % ; 96 % dans
+    les règles, 97 % dans les fiches et les dialogues). Les 1 126 exercices à choix que l'assistant avait refaits lui-même l'ont été aussi. Aucune bonne réponse fausse, deux discutables (reprises) ; 45 signalements dans les textes, tous vérifiés un par un. Corrigés : une carte avec `هِنْدٌ يَكْتُبُ` pour
+    `هِنْدٌ تَكْتُبُ`, « le premier `لْ` » de `فَعْلَلَ` (il a une fatha), « le `ل` doublé » de `تَلَقَّى` (c'est le `ق`), la définition du sujet
+    (`يَقَعُ مِنْهُ الْفِعْلُ`), `زَيْدٌ خَارِجَ الْبَيْتِ` (complément de lieu), quelques formules arabes du professeur mal vocalisées, et une trentaine
+    de consignes ou d'explications ambiguës. Les réponses justes encore refusées : 1 400 réponses écrites et 100 ordres de mots ajoutés, surtout le
+    pronom sujet, facultatif (`أَنَا سَلَّمْتُ` ou `سَلَّمْتُ`). Trois changements du moteur : une remise en ordre peut laisser le pronom de côté, « la joie »
+    accepte `الْبَهْجَةُ`, et deux synonymes ne peuvent plus se trouver dans la même association (contrôlé, sept associations refaites).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

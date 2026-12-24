@@ -79,3 +79,5 @@ Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français
 ## Ce que le chapitre n'enseigne pas (à ne pas exiger ensuite)
 
 `يَأْتِنِي` (le jussif après un impératif), `قُلْ` (l'impératif des verbes creux), les formes de `مَا زَالَ` avec les autres personnes (`مَا زِلْتُ`, `لَا نَزَالُ`…), les autres sœurs de `كَانَ`, les cas où `زَالَ` sert avec l'interdiction ou le souhait.
+
+**24 décembre** : `زَيْدٌ خَارِجُ الْبَيْتِ` (« Zayd est à l'extérieur de la maison »), donné au nominatif dans le support, est écrit `زَيْدٌ خَارِجَ الْبَيْتِ` : c'est un complément de lieu, comme dans le texte du livre (`كَانَ وَاقِفًا خَارِجَ الْفَصْلِ`).
