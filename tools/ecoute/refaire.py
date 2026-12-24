@@ -2,14 +2,16 @@
 """Refait les enregistrements mal prononcés : plusieurs prises par mot, la mieux dite est gardée.
 
     ./gradlew -p core audioManifest
-    python3 tools/ecoute/refaire.py liste.json [--prises 8] [--rapport rapport.json]
+    python3 tools/ecoute/refaire.py liste.json [--prises 8] [--autres-voix 4] [--rapport rapport.json]
 
 `liste.json` : une liste de noms de fichiers audio (sans extension) ou de textes arabes. La clé Google est celle de
 `tools/generate_audio.py` (secret réseau de l'environnement « language-learning-app »). Un fichier n'est remplacé que par
 une prise mieux notée par `juge.py` ; le nom ne change pas (l'empreinte dépend du texte, de la voix et de la vitesse).
 
 La voix de Google lit parfois un mot rare comme un mot courant (وُلِدْتَ dit « walidta », بَلِعْتُنَّ dit « balaʿtunna »). Si les
-premières prises échouent, le texte envoyé change un peu sans changer la prononciation demandée (`ruses`).
+premières prises échouent, le texte envoyé change un peu sans changer la prononciation demandée (`ruses`). Avec
+`--autres-voix`, un mot seul que sa voix ne sait pas dire est demandé à d'autres voix du même genre (jamais une phrase : dans un
+dialogue, chaque personnage garde sa voix) ; la prise n'est gardée que si le juge n'y trouve rien.
 """
 import argparse
 import json
@@ -24,8 +26,20 @@ import requests
 ICI = Path(__file__).resolve().parent
 sys.path[:0] = [str(ICI), str(ICI.parent)]
 import generate_audio as g  # noqa: E402
-from juge import Juge  # noqa: E402
+from juge import Juge, a_refaire  # noqa: E402
 from prononciation import phones  # noqa: E402
+
+
+DITE_PAR = ICI / "voix-de-rechange.json"  # {fichier: voix} pour les mots dits par une autre voix que la leur
+# Les voix les plus sûres du dernier contrôle (part de mots signalés), hommes puis femmes.
+RECHANGE = {"m": ["Sadaltager", "Rasalgethi", "Algieba", "Puck"], "f": ["Autonoe", "Despina", "Sulafat", "Pulcherrima"]}
+
+
+def rechange(voix: str) -> list[str]:
+    voix_du_cours = json.loads((ICI.parent.parent / "app/src/main/assets/content/ar/course.json").read_text(encoding="utf-8"))["voices"]
+    genre = next(k[0] for k, v in voix_du_cours.items() if v["name"] == voix)
+    base = voix.rsplit("-", 1)[0]
+    return [n for n in (f"{base}-{x}" for x in RECHANGE[genre]) if n != voix]
 
 
 def sons(texte: str) -> list[str]:
@@ -78,6 +92,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("liste", type=Path)
     p.add_argument("--prises", type=int, default=8)
+    p.add_argument("--autres-voix", type=int, default=0, metavar="N", help="pour un mot seul encore mal dit, essaie N autres voix du même genre (3 prises chacune)")
     p.add_argument("--paralleles", type=int, default=6)
     p.add_argument("--rapport", type=Path, default=Path("rapport-sons.json"))
     a = p.parse_args()
@@ -117,8 +132,26 @@ def main() -> int:
                 essai.replace(cible)
             else:
                 essai.unlink()
+        autre = None
+        for voix in rechange(e["voice"])[:a.autres_voix] if " " not in e["text"].strip() else []:
+            if autre or not a_refaire({**meilleur, "texte": e["text"]}):
+                break
+            for texte in (e["text"], e["text"] + ".", e["text"]):
+                n += 1
+                try:
+                    essai.write_bytes(g.synthese(session, cle, compteur, {**e, "voice": voix, "text": texte}, "webm"))
+                except RuntimeError as erreur:
+                    if "trop d'échecs" not in str(erreur):
+                        raise
+                    continue
+                j = Juge(ICI / "modele-tous.npz", voix).juger(essai, e["text"])
+                if nettoye(j):
+                    meilleur, autre = j, voix
+                    essai.replace(cible)
+                    break
+                essai.unlink()
         with verrou:
-            fait[Path(e["file"]).stem] = {"texte": e["text"], "prises": n, "avant": depart, "apres": meilleur}
+            fait[Path(e["file"]).stem] = {"texte": e["text"], "prises": n, "avant": depart, "apres": meilleur, "voix": autre or e["voice"]}
             if len(fait) % 25 == 0:
                 a.rapport.write_text(json.dumps(fait, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
                 print(f"  {len(fait)} faits", flush=True)
@@ -128,6 +161,15 @@ def main() -> int:
             list(pool.map(un, entrees))
     finally:
         a.rapport.write_text(json.dumps(fait, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    dite_par = json.loads(DITE_PAR.read_text(encoding="utf-8")) if DITE_PAR.exists() else {}
+    for e in manifeste:
+        n = Path(e["file"]).stem
+        if n in fait and fait[n]["apres"] is not fait[n]["avant"] and fait[n].get("voix"):
+            dite_par.pop(n, None)
+            if fait[n]["voix"] != e["voice"]:
+                dite_par[n] = fait[n]["voix"]
+    if dite_par:
+        DITE_PAR.write_text(json.dumps(dite_par, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     restants = [x["texte"] for x in fait.values() if x["apres"]["fautes"]]
     print(f"{len(fait)} sons vus, {len(fait) - len(restants)} sans faute, {len(restants)} encore douteux : {restants[:60]}")
     return 0

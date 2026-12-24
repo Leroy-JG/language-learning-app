@@ -30,6 +30,7 @@ sys.path.insert(0, str(J.ICI.parent))
 import generate_audio as g  # noqa: E402
 
 PLIS = 5
+RECHANGE = J.ICI / "voix-de-rechange.json"
 CLASSES = {"voyelle": 3, "longue": 2, "consonne": len(J.CONSONNES), "double": 2}
 
 
@@ -187,7 +188,9 @@ def main() -> int:
     a = p.parse_args()
     a.sortie.mkdir(parents=True, exist_ok=True)
     manifeste, t0 = json.loads(g.MANIFESTE.read_text(encoding="utf-8")), time.time()
-    sons = [{"nom": Path(e["file"]).stem, "texte": e["text"], "voix": e["voice"], "fichier": str(f)} for e in manifeste if (f := g.fichier(e))]
+    dite_par = json.loads(RECHANGE.read_text(encoding="utf-8")) if RECHANGE.exists() else {}  # mots dits par une autre voix (`refaire.py`)
+    sons = [{"nom": n, "texte": e["text"], "voix": dite_par.get(n, e["voice"]), "fichier": str(f)}
+            for e in manifeste if (f := g.fichier(e)) and (n := Path(e["file"]).stem)]
     os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     with ProcessPoolExecutor(os.cpu_count() or 4, mp_context=get_context("spawn")) as pool:  # un fil de calcul chacun
         lots = [[s["fichier"] for s in sons[k:k + 40]] for k in range(0, len(sons), 40)]
