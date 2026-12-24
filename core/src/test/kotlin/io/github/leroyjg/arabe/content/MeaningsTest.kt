@@ -24,7 +24,7 @@ class MeaningsTest {
 
     @Test
     fun `un autre mot de meme traduction est juste aussi`() {
-        for ((asked, written) in listOf("جَنَّةٌ" to "حَدِيقَةٌ", "حَدِيقَةٌ" to "جَنَّةٌ", "جَلَسَ" to "قَعَدَ", "أَمَامَ" to "قُدَّامَ")) {
+        for ((asked, written) in listOf("جَنَّةٌ" to "حَدِيقَةٌ", "حَدِيقَةٌ" to "جَنَّةٌ", "جَلَسَ" to "قَعَدَ", "أَمَامَ" to "قُدَّامَ", "مَشَى" to "سَارَ", "سَارَ" to "مَشَى")) {
             val result = ask(asked).check(written)
             assertEquals(AnswerMatcher.Verdict.CORRECT_WITH_REMARK, result.verdict, "$asked demandé, $written écrit")
             assertTrue(AnswerMatcher.Remark.OTHER_WORD in result.remarks)
@@ -59,7 +59,7 @@ class MeaningsTest {
 
     @Test
     fun `des mots de sens voisin se reconnaissent`() {
-        for ((a, b) in listOf("إِزَاءَ" to "تِلْقَاءَ", "حِذَاءَ" to "إِزَاءَ", "عَدَا" to "خَلَا", "صَارَ" to "أَصْبَحَ", "قَمْحٌ" to "بُرٌّ", "لَبِثَ" to "مَكَثَ")) {
+        for ((a, b) in listOf("إِزَاءَ" to "تِلْقَاءَ", "حِذَاءَ" to "إِزَاءَ", "عَدَا" to "خَلَا", "صَارَ" to "أَصْبَحَ", "قَمْحٌ" to "بُرٌّ", "لَبِثَ" to "مَكَثَ", "طَفِقَ" to "شَرَعَ", "خَشْيَةٌ" to "رَهْبَةٌ", "أَنْبَأَ" to "خَبَّرَ")) {
             assertTrue(meanings.close(word(a), word(b)), "$a et $b")
         }
     }

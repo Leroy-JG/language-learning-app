@@ -76,6 +76,14 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   rien d'autre de faux. « 2ᵉ lettre » est devenu « 2ᵉ lettre de la racine » quand le mot commence par une lettre ajoutée.
   Ordre des mots : 877 exercices (« remets dans l'ordre » et phrases à écrire) refusaient un ordre juste et de même sens ;
   1 329 réponses ajoutées, relues une à une, avec une seule règle partout (`docs/content-format.md` § 9.6).
+- **Fait (24 décembre) : seconde vérification du contenu, demandée par l'utilisateur** (« pareil, règle d'or, pas d'erreur »), avec des
+  moyens différents de la première. Le contenu a été comparé à des sources extérieures : 23 264 formes arabes à un lexique arabe-anglais
+  fondé sur Hans Wehr (deux fautes : `خَرِّيجٌ` pour `خِرِّيجٌ`, `شَبَعٌ` pour `شِبَعٌ`), 18 739 formes conjuguées à un conjugueur indépendant (une
+  faute : `أُؤْتِي` pour `أُوتِي`), 3 258 prononciations écrites aux voyelles de l'arabe, 10 704 mots français à un dictionnaire et tous les textes
+  à un correcteur de grammaire (rien). Lus en entier : les 2 415 exercices à trous avec leurs mauvaises réponses (trois étaient justes
+  aussi : remplacées) et les 3 228 phrases qui affirment une règle sans exception (une vingtaine nuancées : « les couleurs n'ont pas de
+  tanwin » oubliait `بُنِّيٌّ`). Dans Réviser, deux mots de même sens ne sont plus jamais proposés ensemble : 26 paires de synonymes ajoutées,
+  et deux mots qui ont un synonyme en commun sont tenus séparés (`Meanings.kt`).
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

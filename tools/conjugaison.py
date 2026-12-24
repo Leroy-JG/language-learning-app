@@ -104,6 +104,10 @@ def ecrire(tok):
             # Deux hamzas : أَ + ءْ → آ (آكُلُ).
             out[-1] = ['آ', '']
             continue
+        if prev[0] in 'ءأ' and own == S and pv == D and i == 1:
+            # Deux hamzas : أُ + ءْ → أُو (أُوتِي, « je donne », comme أُوثِرُ).
+            out.append(['و', ''])
+            continue
         if nxt is None or (own in ('', S) and nxt is None):
             # Hamza finale : son support suit la voyelle d'avant.
             seat = 'ء' if long_ or pv == '' else {F: 'أ', D: 'ؤ', K: 'ئ'}[pv]

@@ -14,23 +14,26 @@ class Meanings(private val course: Course) {
 
     /**
      * Les autres mots justes quand on demande [item] par sa traduction : ceux du cours qui ont exactement la même
-     * traduction, et ses synonymes déclarés (le `مُرَادِف` du professeur). Sans doublon, et jamais [item] lui-même.
+     * traduction, ses synonymes déclarés (le `مُرَادِف` du professeur) et les mots qui le déclarent, lui, comme synonyme.
+     * Sans doublon, et jamais [item] lui-même.
      */
     fun alsoRight(item: Item): List<String> {
         val own = ArabicScript.lettersOnly(item.ar)
-        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms)
+        val declaring = items.filter { synonyms(it, item) }.map { it.ar }
+        return (byFrench[whole(item.fr)].orEmpty().map { it.ar } + item.synonyms + declaring)
             .distinctBy { ArabicScript.lettersOnly(it) }
             .filter { ArabicScript.lettersOnly(it) != own }
     }
 
     /**
-     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, ou si leurs
-     * traductions ont un sens en commun (« en face de, vis-à-vis de » et « en face de, en direction de »). Deux formes que
-     * la traduction distingue (masculin ou féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
+     * [a] et [b] pourraient-ils être justes tous les deux à la même question ? Oui s'ils sont synonymes, s'ils ont un
+     * synonyme en commun (« la crainte » et « la frayeur » : خَوْفٌ), ou si leurs traductions ont un sens en commun (« en
+     * face de, vis-à-vis de » et « en face de, en direction de »). Deux formes que la traduction distingue (masculin ou
+     * féminin, un ou plusieurs, proche ou loin) ne se confondent pas.
      */
     fun close(a: Item, b: Item): Boolean {
         if (a.id == b.id) return true
-        if (synonyms(a, b) || synonyms(b, a)) return true
+        if (synonyms(a, b) || synonyms(b, a) || shareSynonym(a, b)) return true
         if (whole(a.fr) == whole(b.fr)) return true
         val common = senses[a.id].orEmpty().any { it in senses[b.id].orEmpty() }
         return common && !distinguished(a.fr, b.fr)
@@ -40,6 +43,12 @@ class Meanings(private val course: Course) {
         if (a.synonyms.isEmpty()) return false
         val letters = ArabicScript.lettersOnly(b.ar)
         return a.synonyms.any { ArabicScript.lettersOnly(it) == letters }
+    }
+
+    private fun shareSynonym(a: Item, b: Item): Boolean {
+        if (a.synonyms.isEmpty() || b.synonyms.isEmpty()) return false
+        val letters = a.synonyms.map { ArabicScript.lettersOnly(it) }.toSet()
+        return b.synonyms.any { ArabicScript.lettersOnly(it) in letters }
     }
 
     /** Les sens d'un mot : sa traduction, sans les parenthèses, coupée aux virgules. Une phrase n'est pas coupée. */

@@ -125,7 +125,7 @@ caractères par mois**. Le compte Google Cloud de l'utilisateur (projet `loura-v
 
 Procédure après un ajout de contenu : la session doit être sur l'environnement « language-learning-app » (la clé
 Google y est enregistrée comme secret réseau pour `texttospeech.googleapis.com`, en-tête `X-Goog-Api-Key`, jamais
-dans le dépôt), puis `./gradlew -p core audioManifest`, `python3 tools/generate_audio.py` (ne génère que les audios
+dans le dépôt ; sur un autre environnement, Google répond « 403 PERMISSION_DENIED »), puis `./gradlew -p core audioManifest`, `python3 tools/generate_audio.py` (ne génère que les audios
 manquants), `--verifier`, `--voyelles` (refait les mots dont la première voyelle est mal dite, voir `tools/voyelles_audio.py`), `--suspects --refaire` (mots seuls mal dits : beaucoup trop longs ou courts, ou blanc au milieu
 du mot ; d'autres prises sont demandées et la meilleure est gardée), `--nettoyer`, et committer les audios et `tools/google-caracteres.json`.
 

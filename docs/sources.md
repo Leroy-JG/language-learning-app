@@ -917,6 +917,7 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
   - le texte du livre est presque sans voyelles : vocalisation de l'app, vérifiée par les relecteurs (`أَعِنْدَكِ` : Fāṭima s'adresse à une femme) ;
   - `وِلْيَمُ`, `إِدْوَرْدُ`, `بَاكِسْتَانُ` : formes du chapitre 14 ; `بَغْدَادُ` : le professeur le range avec les noms non arabes (origine persane) ; `كَرَاسِيُّ` : pluriel de `كُرْسِيٌّ`, déjà au chapitre 1 ;
   - les pluriels des couleurs (`حُمْرٌ`, `خُضْرٌ`, `زُرْقٌ`, `سُودٌ`, `صُفْرٌ`, `بِيضٌ` pour `أَبْيَضُ`) ne sont pas dans le PDF : ils sont attestés dans les dictionnaires (Lisān al-ʿArab) et affichés sur les cartes, sans exercice ; le féminin des couleurs (`حَمْرَاءُ`…) n'est qu'un **aperçu** (astuce `grammar-1`) ;
+  - « pas de tanwin » ne vaut que pour les couleurs de la forme `أَفْعَلُ` : une note de `grammar-1` le dit et donne le contre-exemple `بُنِّيٌّ` (marron, de `بُنٌّ`), ajout du 24 décembre ;
   - `مَرْيَمُ` (exercice 1 du livre) est cité dans les tableaux mais n'est jamais une carte de tri (nom féminin d'origine non arabe : deux familles possibles).
 - **Choix de contenu :**
   - les `sort` sur les familles évitent tout nom qui pourrait aller dans deux catégories (`لَنْدَنُ` est aussi une ville, donc « féminin » pour les grammairiens ; `بَاكِسْتَانُ` finit par `ـانُ` ; `مَرْيَمُ`) ; les villes non arabes servent dans `vocab-4`, `practice-1` et le bilan pour la catégorie « non arabe » seulement avec des prénoms ou `بَغْدَادُ` ;
