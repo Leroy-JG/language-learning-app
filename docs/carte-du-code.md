@@ -68,7 +68,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/CourseIcons.kt` (50 l.) — courseIcon:26, CourseBadge:39
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Decor.kt` (126 l.) — AppIcons:32, LamLogo:50, DrawScope.lamLogo:80, MasteryGauge:100
 - `app/src/main/java/io/github/leroyjg/arabe/ui/GenderTag.kt` (35 l.) — GenderTag:22
-- `app/src/main/java/io/github/leroyjg/arabe/ui/IconImages.kt` (101 l.) — IconImages:7
+- `app/src/main/java/io/github/leroyjg/arabe/ui/IconImages.kt` (105 l.) — IconImages:7
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Lists.kt` (61 l.) — LazyListState.keepOpenedOnTop:31, SearchField:49
 - `app/src/main/java/io/github/leroyjg/arabe/ui/LoadingScreen.kt` (55 l.) — LoadingScreen:33
 - `app/src/main/java/io/github/leroyjg/arabe/ui/LouraButton.kt` (125 l.) — DrawScope.body:51, DrawScope.slanted:59, LouraButton:69, LouraFloatingButton:102, QuietButton:119, OutlineButton:124

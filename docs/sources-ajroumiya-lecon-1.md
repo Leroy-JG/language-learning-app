@@ -41,6 +41,11 @@ et du cours `sarf-1` est considéré comme enseigné.
 
 ## Choix faits
 
+- **Écran d'ouverture « Al-Ajroumiya, c'est quoi ? »** (`vocab-1#1`, 25 décembre, demande de l'utilisateur, texte et dessin validés par
+  lui) : il remplace « Un petit livre de grammaire ». « Environ 700 ans » : l'auteur est mort en 723 de l'hégire (1323), date du
+  professeur ; « du Maghreb » : sa tribu, d'après le professeur ; « quelques pages » et la place du livre dans l'enseignement : article
+  « Al-Ajurrumiyya » de Wikipédia. Rien d'autre sur sa vie (décision de la vue d'ensemble). Dessin `ajroumiya` : le livre relié à droite,
+  un encrier et un calame.
 - **Terminologie** : `الْكَلَامُ` = « l'énoncé » (une parole qui a un sens complet ; le tome 1 a déjà « la phrase complète » :
   `الْجُمْلَةُ الْمُفِيدَةُ`, que la note de la carte rapproche sans l'identifier), `اللَّفْظُ` = « l'expression » (un son
   articulé), `الْمُرَكَّبُ` = « composé », `الْمُفِيدُ` = « utile », `بِالْوَضْعِ` = « conforme à la langue arabe »,
