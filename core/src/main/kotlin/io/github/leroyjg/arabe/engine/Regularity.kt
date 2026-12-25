@@ -32,7 +32,10 @@ class RegularityMonth(
     val month: CivilMonth,
     /** Du lundi au dimanche ; une semaine à cheval sur deux mois est dans les deux. */
     val weeks: List<List<RegularityDay>>,
-    /** Jours du mois déjà passés, aujourd'hui compris (le premier mois, depuis le premier jour d'étude). */
+    /**
+     * Jours du mois déjà passés (le premier mois, depuis le premier jour d'étude). Aujourd'hui n'y entre qu'une fois étudié : comme pour les
+     * séries, une journée n'est pas manquée avant d'être finie.
+     */
     val elapsedDays: Int,
 ) {
     private val days = weeks.flatten().filter { it in this }
@@ -83,7 +86,8 @@ class Regularity(
     fun month(month: CivilMonth): RegularityMonth {
         val monday = CivilDate.mondayOf(month.firstDay)
         val weeks = (monday..month.lastDay step 7).map { first -> (first..first + 6).map { day(it) } }
-        val elapsed = minOf(month.lastDay, today) - maxOf(month.firstDay, firstDay) + 1
+        val lastPassed = if (day(today).counts) today else today - 1
+        val elapsed = minOf(month.lastDay, lastPassed) - maxOf(month.firstDay, firstDay) + 1
         return RegularityMonth(month, weeks, elapsed.toInt().coerceAtLeast(0))
     }
 }

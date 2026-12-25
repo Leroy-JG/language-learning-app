@@ -60,6 +60,18 @@ class RegularityTest {
     }
 
     @Test
+    fun `aujourd'hui n'est pas un jour manqué tant qu'il n'est pas fini`() {
+        val december = CivilMonth(2026, 12)
+        val waiting = Regularity(setOf(december(1), december(24)), emptySet(), emptyList(), today).month(december)
+        assertEquals(24, waiting.elapsedDays)
+        val done = Regularity(setOf(december(1), december(24), today), emptySet(), emptyList(), today).month(december)
+        assertEquals(25, done.elapsedDays)
+        // Le matin du 1er, le mois n'a encore aucun jour passé.
+        val firstOfMonth = Regularity(setOf(november(20)), emptySet(), emptyList(), december(1)).month(december)
+        assertEquals(0, firstOfMonth.elapsedDays)
+    }
+
+    @Test
     fun `quelques secondes dans une leçon ne laissent pas de trace`() {
         val regularity = Regularity(emptySet(), emptySet(), listOf(StudyDay(december(20), lessonsMillis = 40_000)), today)
         assertTrue(regularity.day(december(20)).isEmpty)

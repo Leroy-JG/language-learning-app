@@ -35,7 +35,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/Calendar.kt` (55 l.) — CivilDate:7, CivilMonth:41
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/CourseProgress.kt` (57 l.) — LessonState:9, CourseProgress:17
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/Exercises.kt` (289 l.) — PreparedExercise:32, PreparedMcq:34, PreparedMatch:39, PreparedFillGap:43, PreparedOrder:57, PreparedTyping:66, PreparedTable:89, PreparedAnalysis:115, PreparedTrueFalse:135, PreparedQuestion:139, PreparedMulti:146, PreparedSort:153, PreparedSpot:157, PreparedBuild:163, MemoryCard:172, MemoryFace:174, PreparedMemory:176, ExerciseFactory:182
-- `core/src/main/kotlin/io/github/leroyjg/arabe/engine/Regularity.kt` (89 l.) — RegularityDay:4, RegularityMonth:31, Regularity:58
+- `core/src/main/kotlin/io/github/leroyjg/arabe/engine/Regularity.kt` (93 l.) — RegularityDay:4, RegularityMonth:31, Regularity:61
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/StudyTime.kt` (141 l.) — StudyKind:4, StudyDay:18, StudyTotals:49, StudyMinutes:66, splitMinutes:76, StudyClock:91
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/TableColumns.kt` (57 l.) — TableColumns:8
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/TestScoring.kt` (45 l.) — TestScoring:14
@@ -98,7 +98,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/home/StatsViews.kt` (252 l.) — StreakCount:60, StreakIcon:68, StatsKind:71, StatsDialog:94, StreakBlock:122, StudyTimeSection:144, studyDuration:165, durationText:169, StreakSummary:180, dayColor:196, ActivityCalendar:201, CalendarCell:228, CalendarLegend:240, LegendItem:249
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/MainScreen.kt` (139 l.) — Tab:46, MainScreen:54, RowScope.TabItem:118
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (47 l.) — WelcomeDialog:30
-- `app/src/main/java/io/github/leroyjg/arabe/ui/regularity/RegularityScreen.kt` (390 l.) — Facts:86, RegularityScreen:101, PageCard:148, Streaks:158, StreakFigure:169, MonthCard:185, MonthArrow:228, StudyRow:239, ReviewDetail:250, StudyKind.label:258, DetailRow:269, AllTime:282, TotalRow:295, DaySheet:309, LessonsDone:338, reviewKind:358, courseName:368, monthName:374, dateName:379, dayName:387, frenchMonth:390
+- `app/src/main/java/io/github/leroyjg/arabe/ui/regularity/RegularityScreen.kt` (392 l.) — Facts:86, RegularityScreen:101, PageCard:148, Streaks:158, StreakFigure:169, MonthCard:185, MonthArrow:230, StudyRow:241, ReviewDetail:252, StudyKind.label:260, DetailRow:271, AllTime:284, TotalRow:297, DaySheet:311, LessonsDone:340, reviewKind:360, courseName:370, monthName:376, dateName:381, dayName:389, frenchMonth:392
 - `app/src/main/java/io/github/leroyjg/arabe/ui/regularity/WritingPage.kt` (262 l.) — WritingPage:82, WritingLine:106, Inks:160, DrawScope.drawLink:171, DrawScope.drawDay:184, DrawScope.drawSlab:209, DayCell:224, dayDescription:250, timedPart:259
 - `app/src/main/java/io/github/leroyjg/arabe/ui/report/ReportProblem.kt` (118 l.) — ReportProblemDialog:46, technicalInfo:98, openEmail:105
 - `app/src/main/java/io/github/leroyjg/arabe/ui/review/DailyReview.kt` (40 l.) — DailyReview:12, DailyProgress:30

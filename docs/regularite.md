@@ -47,7 +47,8 @@ petite fenêtre : il n'apparaît que dans l'écran « Voir plus ».
 - Un jour d'avant le compteur de temps garde un petit trait, sans durée ; jamais « 0 min ».
 - Les semaines sont entières (les jours du mois voisin en pâle) : le temps d'une ligne est celui de « Cette semaine ».
 - La plus longue journée du mois donne la hauteur d'un trait plein (30 minutes au moins) ; un trait a toujours une hauteur minimale.
-- Le premier mois compte à partir du premier jour d'utilisation.
+- Le premier mois compte à partir du premier jour d'utilisation. Aujourd'hui n'entre dans les jours passés qu'une fois étudié : le matin,
+  « 21 jours sur 24 », et non « sur 25 » (comme la série, qui attend la fin de la journée).
 - Les minutes affichées s'additionnent toujours juste, et la petite fenêtre dit la même chose que l'écran : le total et la révision sont arrondis
   au-dessous, les leçons prennent le reste (`StudyMinutes`) ; le détail de la révision se partage ses minutes (`splitMinutes`).
 - Quelques secondes dans une leçon (moins d'une minute, sans la finir) ne laissent pas de trace.

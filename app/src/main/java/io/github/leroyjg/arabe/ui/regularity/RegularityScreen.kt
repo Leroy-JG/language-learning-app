@@ -204,12 +204,14 @@ private fun MonthCard(regularity: Regularity, month: RegularityMonth, onPrevious
                     Text(durationText(minutes.total), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.alignByBaseline())
                     Spacer(Modifier.weight(1f))
                 }
-                Text(
-                    pluralStringResource(R.plurals.regularity_days, month.activeDays, month.activeDays, month.elapsedDays),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                    color = scheme.onSurfaceVariant,
-                    modifier = Modifier.alignByBaseline(),
-                )
+                if (month.elapsedDays > 0) {
+                    Text(
+                        pluralStringResource(R.plurals.regularity_days, month.activeDays, month.activeDays, month.elapsedDays),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.alignByBaseline(),
+                    )
+                }
             }
         }
         WritingPage(regularity, month, onOpen)
