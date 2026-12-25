@@ -98,13 +98,14 @@ fun MetaLine(vararg parts: String, modifier: Modifier = Modifier, style: TextSty
     }
 }
 
-/** Titre d'une partie d'un écran (réglages, badges). */
+/** Titre d'une partie d'un écran (réglages, badges, régularité). */
 @Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+fun SectionTitle(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) {
     Text(
         text,
         style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 26.sp),
         color = MaterialTheme.colorScheme.onBackground,
+        textAlign = align,
         modifier = modifier,
     )
 }
@@ -133,7 +134,10 @@ fun Modifier.highlighted(color: Color): Modifier = drawBehind {
  * texte [io.github.leroyjg.arabe.ui.theme.AppColors.text]. Au ras du mot : l'encre ne doit pas recouvrir ses voisins.
  */
 @Composable
-fun Modifier.inkLabel(ink: Color): Modifier = if (!AppTheme.colors.dark) this else drawBehind {
+fun Modifier.inkLabel(ink: Color): Modifier = if (AppTheme.colors.dark) inkMark(ink) else this
+
+/** Un court trait d'encre derrière un mot ou un nombre, à sa taille, coupé en biais comme par un calame. */
+fun Modifier.inkMark(ink: Color): Modifier = drawBehind {
     val edge = 3.5.dp.toPx()
     val lean = 4.dp.toPx()
     val top = size.height * 0.24f

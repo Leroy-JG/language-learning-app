@@ -131,7 +131,7 @@ private fun levelOf(course: Course, activity: Activity?): Level? =
  * Rien n'est verrouillé : chaque leçon s'ouvre quand on veut.
  */
 @Composable
-fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
+fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit, onOpenRegularity: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithContent { ready ->
             val container = LocalAppContainer.current
@@ -146,9 +146,6 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
             // Régularité : série de jours, objectif du jour (calculés à partir de l'historique daté).
             val lessonEntries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
             val lessonStats = remember(lessonEntries) { lessonEntries?.let { ActivityStats(it, LocalDate.now()) } }
-            // Temps d'étude (compté en silence pendant les séances), montré dans « Ma régularité ».
-            val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
-            val study = remember(studyDays) { studyTotals(studyDays) }
             var showStats by rememberSaveable { mutableStateOf(false) }
             // Leçon dont la fenêtre de présentation est ouverte (null = aucune).
             var sheetId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -265,7 +262,18 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                 )
             }
             if (showStats && lessonStats != null) {
-                StatsDialog(lessons = lessonStats, reviews = null, study = study, onDismiss = { showStats = false })
+                // Temps d'étude, compté en silence pendant les séances.
+                val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+                StatsDialog(
+                    StatsKind.LESSONS,
+                    lessonStats,
+                    remember(studyDays) { studyTotals(studyDays) },
+                    onMore = {
+                        showStats = false
+                        onOpenRegularity()
+                    },
+                    onDismiss = { showStats = false },
+                )
             }
         }
     }
@@ -495,18 +503,6 @@ private fun LevelHeader(
         }
         Spacer(Modifier.height(10.dp))
         CourseProgressBar(fraction)
-    }
-}
-
-/** Durée à la minute près (« 5 min », « 1 h 05 », « 2 h »). */
-@Composable
-private fun durationText(minutes: Int): String {
-    val hours = minutes / 60
-    val rest = minutes % 60
-    return when {
-        hours == 0 -> stringResource(R.string.time_minutes, rest)
-        rest == 0 -> stringResource(R.string.time_hours, hours)
-        else -> stringResource(R.string.time_hours_minutes, hours, rest)
     }
 }
 

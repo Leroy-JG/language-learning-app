@@ -22,6 +22,7 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 |---|---|---|
 | Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
 | Le **trait de calame** aux bouts coupés en biais | maîtrise dans Réviser : le grand trait partagé en trois encres, et la petite jauge à côté d'un mot | `calamStroke`, `MasteryStroke`, `MasteryGauge` |
+| Le **trait d'un jour**, debout comme le lām du logo : corps vert (leçons), pointe dorée (révision), lié au jour suivant comme une lettre arabe | la page d'écriture de « Ma régularité » (`docs/regularite.md`) | `WritingPage` |
 | Le **trait de surligneur**, coupé pareil | titre d'un encadré : or pour « Pour retenir », corail pour « Attention », bleu pour « Le savais-tu ? » | `Modifier.highlighted` |
 | Les **icônes vertes et dorées**, en formes pleines | flamme (série des leçons), boucle (révisions), livre et glissières (barre du bas), horloge, ampoule, calame (exercices), bulles (dialogue), casque, micro, téléphone… | `LouraIcon` |
 | La **coupe au lām** et le **drapeau** à points de calame | fin de leçon, bilan du chapitre | `LouraTrophy`, `LouraFlag` |
@@ -34,7 +35,7 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
   colorée.
 - **La maîtrise** : le petit trait en trois parts (`MasteryGauge`), partout pareil, sans mot à côté.
 - **Écouter** : `ListenButtons`, partout pareil : le haut-parleur, un rond du vert de Loura et, à côté d'un **mot ou d'un groupe de mots**,
-  une **tortue** qui le répète au ralenti (0,65 fois la vitesse normale, `AudioPlayer.SLOW_RATE`). **Jamais de tortue à côté d'une
+  une **tortue** qui le répète au ralenti (0,62 fois la vitesse normale, `AudioPlayer.SLOW_RATE` ; 5 % plus long qu'au départ, à sa demande). **Jamais de tortue à côté d'une
   phrase** (exemples, dialogues, énoncés) **ni dans un exercice d'écoute** (« Écris ce que tu entends », « Écoute et choisis », un
   mot à écrire avec ses lettres : `BigPlayButton`, ou `words = false`) : elle accompagne un mot affiché. C'est `WordGroups` (`core/`) qui fait la différence : la ponctuation, puis la
   traduction ; dans le doute, pas de tortue. Demande de l'utilisateur du 25 décembre, à la place du réglage « Vitesse de la voix ». La **note de correction** (en bas, après « Vérifier ») ne se
@@ -42,7 +43,8 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
   l'utilisateur, 24 décembre). Contrôle : `tools/apercu-ecrans/run.sh sons`.
 - **Un encadré** (`note`) : une remarque en passant est une simple puce ; seuls « Attention », « Pour retenir » et « Le
   savais-tu ? » ont une carte, au titre surligné.
-- **Une icône** : prendre ou dessiner une `LouraIcon` (carré de 24, formes pleines, vert et or) ; pas d'emoji dans l'app.
+- **Une icône** : prendre ou dessiner une `LouraIcon` (carré de 24, formes pleines, vert et or) ; pas d'emoji dans l'app. Un animal n'y
+  a pas d'œil non plus (la tortue en avait un : retiré à la demande de l'utilisateur, 25 décembre).
 - **Les images des mots** illustrent un mot de vocabulaire ou une leçon, jamais l'interface : un écran vide montre la pastille du
   cours (`CourseBadge`).
 - **Le bouton principal** : `LouraButton`, le bec doré du logo au bout ; un seul par écran.

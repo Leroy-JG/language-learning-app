@@ -36,16 +36,6 @@ class BadgeTest {
     }
 
     @Test
-    fun `dates civiles et jours de la semaine`() {
-        assertEquals(CivilDate(1970, 1, 1), CivilDate.of(0))
-        assertEquals(4, CivilDate.dayOfWeek(0))
-        assertEquals(CivilDate(2024, 2, 29), CivilDate.of(19_782))
-        assertEquals(CivilDate(2025, 12, 15), CivilDate.of(20_437))
-        assertEquals(1, CivilDate.dayOfWeek(20_437))
-        assertEquals(CivilDate(1969, 12, 31), CivilDate.of(-1))
-    }
-
-    @Test
     fun `série de leçons, chaque badge daté du jour où la série a atteint son seuil`() {
         val won = evaluate((100L..106L).map { lesson(firstLesson.id, it) })
         assertEquals(102L, won["serie-lecons-1"])

@@ -187,6 +187,11 @@ class Essai:
         self.onglets()
 
     def onglets(self) -> None:
+        self.voir("Ta série de jours de leçons", toucher=True)
+        self.voir("Voir plus", toucher=True)
+        self.voir("Jours d'affilée")
+        self.dire("Ma régularité s'ouvre")
+        self.voir("Retour", toucher=True)
         self.voir("Réviser", toucher=True)
         self.voir("Termine ta première leçon")
         self.voir("Conjugaison", toucher=True)

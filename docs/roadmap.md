@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 988** (25 décembre, tortue à côté des mots).
+  d'en lancer une à la main). **Dernière version publiée : 991** (25 décembre, écran « Ma régularité », tortue sans œil).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -46,6 +46,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Retours du 25 décembre :** carte d'un chapitre terminé entourée de vert, sans coche, anneau plein ; plus d'objectif écrit sur les
   défis, le premier s'ouvre sur une fiche qui explique la règle ; réglages « Mots par séance » et « Consignes des exercices » retirés
   (l'app décide ; « Vitesse de la voix » aussi, remplacé par une tortue à côté des mots, `docs/design.md` : `docs/charge-revisions.md`, `docs/content-format.md`).
+- **Suite du 25 décembre :** la tortue n'a plus d'œil et son ralenti dure 5 % de plus. « Ma régularité » (`docs/regularite.md`) : la petite fenêtre se
+  ferme par une croix, compte aussi « Ce mois » et montre le temps de révision depuis Réviser ; « Voir plus » ouvre un écran entier, un mois à la fois,
+  où chaque jour est un trait de calame, vert pour les leçons et doré pour la révision.
 - **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
   bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
 - **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).

@@ -19,6 +19,7 @@ import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.TypingScreen
+import io.github.leroyjg.arabe.engine.CivilDate
 
 /**
  * Dit quels badges sont gagnés, et depuis quel jour. Les badges de l'historique (séries, parcours, examens, moments)
