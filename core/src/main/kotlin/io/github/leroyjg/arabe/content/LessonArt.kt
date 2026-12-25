@@ -77,7 +77,7 @@ sealed interface LessonArt {
             // La traduction d'un rappel cite ses mots importants ; son texte arabe les noierait dans une phrase.
             is ResumeBlock -> arabicOf(block.fr)
             is RappelBlock -> arabicOf(block.fr)
-            is GalleryBlock -> emptyList()
+            is GalleryBlock, is IllustrationBlock -> emptyList()
         }
 
         /** Un seul mot, assez court pour le médaillon. */

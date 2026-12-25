@@ -93,6 +93,9 @@ object IconImages {
         "cup" to R.drawable.icon_cup,
     )
 
+    /** Dessins des astuces (`tools/illustrations/`). */
+    val illustrations: Map<String, Int> = mapOf("tomes" to R.drawable.illustration_tomes)
+
     @DrawableRes
     fun of(name: String?): Int? = name?.let { byName[it] }
 }

@@ -424,6 +424,7 @@ class Validator(
                         duplicates(b.items).forEach { err(bw, "élément en double : $it") }
                         b.items.forEach { presented(bw, it, pos) }
                     }
+                    is IllustrationBlock -> if (b.image !in Icons.ILLUSTRATIONS) err(bw, "illustration inconnue : ${b.image}")
                     is ExampleBlock -> {
                         ar("$bw.ar", b.ar)
                         fr("$bw.fr", b.fr, vocalized = false)

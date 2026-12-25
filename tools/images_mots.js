@@ -6,6 +6,7 @@
 //   node tools/images_mots.js                         rend tous les dessins en PNG 256 × 256 dans app/src/main/res/drawable-nodpi
 //   node tools/images_mots.js nom…                    seulement ceux-là
 //   node tools/images_mots.js --planche sortie.png [nom…]   une planche pour les regarder (fond ivoire, blanc et nuit)
+//   node tools/images_mots.js --illustrations         rend les dessins des astuces (tools/illustrations/, largeur 300) en PNG de 900
 //
 // Ajouter une image : écrire tools/images_mots/<nom>.svg, lancer l'outil, puis ajouter le nom dans core/.../content/Icons.kt et
 // app/.../ui/IconImages.kt.
@@ -23,7 +24,17 @@ const svg = (nom, taille) => fs.readFileSync(path.join(ICI, nom + '.svg'), 'utf8
   if (args[0] === '--planche') { planche = args[1]; args = args.slice(2); }
   const noms = args.length ? args : fs.readdirSync(ICI).filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4)).sort();
   const b = await chromium.launch();
-  if (planche) {
+  if (args[0] === '--illustrations') {
+    const dossier = path.join(__dirname, 'illustrations');
+    for (const f of fs.readdirSync(dossier).filter(f => f.endsWith('.svg'))) {
+      const dessin = fs.readFileSync(path.join(dossier, f), 'utf8');
+      const [, l, h] = dessin.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
+      const p = await (await b.newContext({ viewport: { width: 900, height: Math.round(900 * h / l) } })).newPage();
+      await p.setContent(`<body style="margin:0;background:transparent">${dessin.replace('<svg ', '<svg width="900" style="display:block" ')}</body>`);
+      await p.screenshot({ path: `${SORTIE}/illustration_${f.slice(0, -4)}.png`, omitBackground: true });
+      console.log(f);
+    }
+  } else if (planche) {
     const p = await (await b.newContext({ viewport: { width: 1200, height: 100 }, deviceScaleFactor: 1 })).newPage();
     const cases = noms.map(n => `<div class="c"><div class="g">${svg(n, 132)}</div><div class="d">${svg(n, 40)}<span>${svg(n, 40)}</span></div><b>${n}</b></div>`).join('');
     await p.setContent(`<style>body{margin:0;background:#F6F4EE;font:600 13px sans-serif;color:#555}.w{display:flex;flex-wrap:wrap;gap:8px;padding:8px}.c{width:140px;text-align:center}` +

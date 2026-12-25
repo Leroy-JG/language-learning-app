@@ -69,6 +69,11 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - reconnaissable à 40 dp (médaillon d'une leçon) comme à 120 dp (carte d'un mot), de jour et de nuit ;
 - l'ajouter ensuite à `content/Icons.kt` et à `ui/IconImages.kt`.
 
+**Les dessins des astuces** (bloc `illustration`, 25 décembre) suivent les mêmes règles, en plus large : un fichier par dessin dans
+`tools/illustrations/` (largeur 300), rendu par `node tools/images_mots.js --illustrations`, puis ajouté à `Icons.ILLUSTRATIONS` et à
+`IconImages.illustrations`. Le premier, `tomes`, montre les quatre Tomes de Médine sur une étagère : le tome 1 doré et penché, comme sur
+l'icône du cours. Il ferme l'écran « Les Tomes de Médine, c'est quoi ? », à la demande de l'utilisateur (à la place d'un encadré).
+
 ## Les sept choix du 23 décembre
 
 L'utilisateur a demandé quels éléments avaient été décidés sans lui, avec des options tirées de ce qu'on avait choisi ensemble (logo

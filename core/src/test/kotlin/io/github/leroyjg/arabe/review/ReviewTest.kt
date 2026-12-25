@@ -193,8 +193,16 @@ class ReviewPlannerTest {
             assertTrue(plain.all { it.cardKey == topic.id && it.screen in topic.screens })
             assertTrue(plain.none { it.screen is TipScreen || it.screen is PresentScreen })
             val withTips = planner.grammarSession(topic, withReminder = true)
-            assertEquals(topic.screens.count { it is TipScreen }, withTips.count { it.screen is TipScreen })
+            assertEquals(topic.screens.count { it is TipScreen && it.review }, withTips.count { it.screen is TipScreen })
         }
+    }
+
+    @Test
+    fun `la présentation des Tomes de Médine reste dans sa leçon`() {
+        val lesson = planner.grammarTopics.first { it.id == "medine-t1.l01.intro" }
+        val opening = lesson.screens.first() as TipScreen
+        assertFalse(opening.review)
+        assertTrue(planner.grammarSession(lesson, withReminder = true).none { it.screen == opening })
     }
 
     @Test
@@ -246,7 +254,7 @@ class ReviewPlannerTest {
         val session = planner.grammarDailySession(listOf(weakTopic to true, topics[5] to false))
         val short = session.filter { it.cardKey == topics[5].id }
         assertTrue(short.size <= ReviewPlanner.SHORT_GRAMMAR_EXERCISES && short.none { it.screen is TipScreen })
-        assertEquals(weakTopic.screens.count { it is TipScreen }, session.count { it.cardKey == weakTopic.id && it.screen is TipScreen })
+        assertEquals(weakTopic.screens.count { it is TipScreen && it.review }, session.count { it.cardKey == weakTopic.id && it.screen is TipScreen })
         assertTrue(session.takeWhile { it.cardKey == weakTopic.id }.size == session.count { it.cardKey == weakTopic.id })
     }
 
@@ -284,13 +292,13 @@ class ReviewPlannerTest {
 
     @Test
     fun `tout réviser, le rappel d'une règle reste devant sa première question`() {
-        val weak = planner.grammarTopics.first { t -> t.screens.count { it is TipScreen } >= 2 }
+        val weak = planner.grammarTopics.first { t -> t.screens.count { it is TipScreen && it.review } >= 2 }
         val other = planner.grammarTopics.first { it.id != weak.id }
         val grammar = planner.grammarDailySession(listOf(weak to true, other to false))
         val units = ReviewMix.units(grammar)
         assertEquals(grammar, units.flatten())
         assertTrue(units.all { unit -> unit.last().screen is Exercise && unit.dropLast(1).all { it.screen is TipScreen } })
-        assertEquals(weak.screens.count { it is TipScreen } + 1, units.first().size)
+        assertEquals(weak.screens.count { it is TipScreen && it.review } + 1, units.first().size)
     }
 
     @Test
