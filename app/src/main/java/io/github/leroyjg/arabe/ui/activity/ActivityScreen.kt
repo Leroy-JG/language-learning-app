@@ -843,7 +843,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                 }
                 feedback.answerAr?.let { ar ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        feedback.sound?.let { s -> SpeakerButton(onClick = { playback.play(s) }, size = 38.dp) }
+                        feedback.sound?.let { s -> ListenButtons(playback, s, size = 38.dp, words = s.isWords(feedback.answerFr)) }
                         Spacer(Modifier.width(10.dp))
                         ArabicText(ar, size = 26.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
                     }

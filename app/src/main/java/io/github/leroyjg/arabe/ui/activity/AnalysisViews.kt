@@ -101,7 +101,7 @@ fun AnalysisContent(p: PreparedAnalysis, vm: PlayerViewModel, playback: Playback
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(screen.instruction, R.string.instruction_analysis, R.string.consigne_ar_analysis, screen.instructionAr)
         ContextView(screen, playback)
-        SpeakerButton(onClick = { playback.play(Sound.OfText(screen.sentence)) })
+        ListenButtons(playback, Sound.OfText(screen.sentence), words = false)
         SentenceWords(screen, answered, starts, currentTarget, finished)
         if (finished) {
             RichText(
@@ -214,7 +214,7 @@ private fun FormulaCard(
         }
         if (complete) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SpeakerButton(onClick = { playback.play(Sound.OfText(screen.formula(target))) }, size = 36.dp)
+                ListenButtons(playback, Sound.OfText(screen.formula(target)), size = 36.dp, words = false)
                 QuietButton(onClick = { translated = !translated }) {
                     Text(stringResource(if (translated) R.string.analysis_hide_translation else R.string.analysis_translate))
                 }

@@ -243,16 +243,6 @@ fun SettingsScreen() {
                         null,
                         settings.autoPlay,
                     ) { v -> repo.update { it.copy(autoPlay = v) } }
-                    ChoiceRow(
-                        title = stringResource(R.string.settings_speech_rate),
-                        options = Settings.SPEECH_RATES,
-                        labels = listOf(
-                            stringResource(R.string.settings_rate_slow),
-                            stringResource(R.string.settings_rate_normal),
-                            stringResource(R.string.settings_rate_fast),
-                        ),
-                        selected = settings.speechRate,
-                    ) { v -> repo.update { it.copy(speechRate = v) } }
                     SwitchRow(
                         stringResource(R.string.settings_sounds),
                         null,

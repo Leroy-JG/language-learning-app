@@ -120,7 +120,7 @@ exercice est toujours possible : seul l'id reste figé.
 
 - `formatVersion` : version de ce format. L'app refuse un contenu d'une version qu'elle ne connaît pas.
 - `voices` : les voix utilisables, désignées partout ailleurs par leur clé (`m1`, `f1`…).
-  `rate` est la vitesse de génération (la vitesse de lecture se règle en plus dans l'app).
+  `rate` est la vitesse de génération (dans l'app, la tortue répète un mot au ralenti).
 - `levels` : ordre des niveaux ; chaque entrée est le nom d'un dossier contenant `level.json`.
 
 ## 5. `level.json`

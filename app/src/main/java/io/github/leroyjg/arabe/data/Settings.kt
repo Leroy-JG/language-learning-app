@@ -13,7 +13,6 @@ data class Settings(
     val showTranslit: Boolean = true,
     val arabicScale: Float = 1f,
     val autoPlay: Boolean = true,
-    val speechRate: Float = 1f,
     val soundEffects: Boolean = true,
     val haptics: Boolean = true,
     val typingInReview: Boolean = true,
@@ -35,7 +34,6 @@ data class Settings(
 ) {
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
-        val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
         const val NEVER = -1L
     }
 }
@@ -63,7 +61,6 @@ class SettingsRepository(context: Context) {
             showTranslit = prefs.getBoolean(TRANSLIT, d.showTranslit),
             arabicScale = prefs.getFloat(ARABIC_SCALE, d.arabicScale).takeIf { it in Settings.ARABIC_SCALES } ?: d.arabicScale,
             autoPlay = prefs.getBoolean(AUTO_PLAY, d.autoPlay),
-            speechRate = prefs.getFloat(SPEECH_RATE, d.speechRate).takeIf { it in Settings.SPEECH_RATES } ?: d.speechRate,
             soundEffects = prefs.getBoolean(SOUND_EFFECTS, d.soundEffects),
             haptics = prefs.getBoolean(HAPTICS, d.haptics),
             typingInReview = prefs.getBoolean(TYPING_IN_REVIEW, d.typingInReview),
@@ -85,7 +82,6 @@ class SettingsRepository(context: Context) {
             .putBoolean(TRANSLIT, s.showTranslit)
             .putFloat(ARABIC_SCALE, s.arabicScale)
             .putBoolean(AUTO_PLAY, s.autoPlay)
-            .putFloat(SPEECH_RATE, s.speechRate)
             .putBoolean(SOUND_EFFECTS, s.soundEffects)
             .putBoolean(HAPTICS, s.haptics)
             .putBoolean(TYPING_IN_REVIEW, s.typingInReview)
@@ -106,7 +102,6 @@ class SettingsRepository(context: Context) {
         const val TRANSLIT = "translitteration"
         const val ARABIC_SCALE = "taille_arabe"
         const val AUTO_PLAY = "lecture_auto"
-        const val SPEECH_RATE = "vitesse_voix"
         const val SOUND_EFFECTS = "effets_sonores"
         const val HAPTICS = "vibrations"
         const val TYPING_IN_REVIEW = "ecriture_revisions"

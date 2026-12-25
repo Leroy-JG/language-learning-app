@@ -41,7 +41,7 @@ class AppContainer(context: Context) {
     val badgeStore: BadgeStore by lazy { BadgeStore(context) }
     val badges: BadgeRepository by lazy { BadgeRepository(context.applicationContext, progress, review, settings, dailyReview, badgeStore) }
     val backup: BackupManager by lazy { BackupManager(progress.dao, review.dao, studyTime, dailyReview, badgeStore) }
-    private val player = lazy { AudioPlayer(context, settings) }
+    private val player = lazy { AudioPlayer(context) }
     val audio: AudioPlayer by player
 
     /** L'app quitte l'écran ([on] faux) ou y revient ; sans créer le lecteur s'il n'a jamais servi. */

@@ -91,6 +91,7 @@ import io.github.leroyjg.arabe.content.TableBlock
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.Txt
 import io.github.leroyjg.arabe.content.TypingAsk
+import io.github.leroyjg.arabe.content.WordGroups
 import io.github.leroyjg.arabe.engine.PreparedFillGap
 import io.github.leroyjg.arabe.engine.PreparedMatch
 import io.github.leroyjg.arabe.engine.PreparedMcq
@@ -119,8 +120,8 @@ import kotlinx.coroutines.withContext
 
 /** Ce dont les écrans ont besoin pour jouer les sons. */
 class Playback(val course: Course, val audio: AudioPlayer) {
-    fun play(sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) =
-        audio.play(course, sound, onDone, onStopped)
+    fun play(sound: Sound, slow: Boolean = false, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) =
+        audio.play(course, sound, slow, onDone, onStopped)
     fun playSequence(sounds: List<Sound>, onIndex: (Int?) -> Unit) = audio.playSequence(course, sounds, onIndex)
     fun stop() = audio.stop()
 }
@@ -142,11 +143,18 @@ private fun AutoPlay(key: Any, playback: Playback, sound: Sound?) {
     }
 }
 
-/** Arabe en grand avec son bouton d'écoute. */
+/** Arabe en grand avec ses boutons d'écoute. */
 @Composable
-private fun SpokenArabic(text: String, onPlay: () -> Unit, size: Int = 34, keepHarakat: Boolean = false) {
+private fun SpokenArabic(
+    text: String,
+    playback: Playback,
+    sound: Sound = Sound.OfText(text),
+    size: Int = 34,
+    keepHarakat: Boolean = false,
+    words: Boolean = sound.isWords(),
+) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        SpeakerButton(onClick = onPlay)
+        ListenButtons(playback, sound, words = words)
         ArabicText(text, size = size.sp, modifier = Modifier.weight(1f, fill = false), keepHarakat = keepHarakat)
     }
 }
@@ -172,7 +180,7 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
                 )
             }
         }
-        SpokenArabic(item.ar, onPlay = { playback.play(Sound.OfItem(item)) }, size = 42)
+        SpokenArabic(item.ar, playback, Sound.OfItem(item), size = 42)
         if (prefs.showTranslit && item.translit != null) {
             Text(item.translit!!, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -192,7 +200,7 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
             InfoCard {
                 Text(stringResource(R.string.example_label), style = MaterialTheme.typography.labelLarge)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SpeakerButton(onClick = { playback.play(Sound.OfText(ex.ar, item.voice)) }, size = 36.dp)
+                    ListenButtons(playback, Sound.OfText(ex.ar, item.voice), size = 36.dp, words = false)
                     Spacer(Modifier.width(8.dp))
                     ArabicText(ex.ar, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
                 }
@@ -215,7 +223,7 @@ private fun WordRelations(item: Item, playback: Playback, arabicLabels: Boolean)
                     // Le pluriel prend toute la place qui reste : c'est lui qui va à la ligne, jamais le mot « Pluriel ».
                     ArabicText(plural, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 12.dp))
                     Spacer(Modifier.width(8.dp))
-                    SpeakerButton(onClick = { playback.play(Sound.OfText(plural, item.voice)) }, size = 36.dp)
+                    ListenButtons(playback, Sound.OfText(plural, item.voice), size = 36.dp, words = true)
                 }
             }
         }
@@ -253,7 +261,7 @@ private fun RelationCard(
         }
         for (word in words) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SpeakerButton(onClick = { playback.play(Sound.OfText(word, item.voice)) }, size = 36.dp)
+                ListenButtons(playback, Sound.OfText(word, item.voice), size = 36.dp, words = true)
                 Spacer(Modifier.width(8.dp))
                 ArabicText(word, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
             }
@@ -304,7 +312,7 @@ private fun RappelView(block: RappelBlock, playback: Playback) {
     }
     var showFrench by remember(block.ar) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 24)
+        SpokenArabic(block.ar, playback, size = 24, words = false)
         if (showFrench) {
             RichText(
                 block.fr,
@@ -334,7 +342,7 @@ private fun ResumeView(block: ResumeBlock, playback: Playback) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ArabicText(stringResource(R.string.resume_title_ar), size = 20.sp, color = AppTheme.colors.accent, keepHarakat = true)
-            SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 28)
+            SpokenArabic(block.ar, playback, size = 28, words = false)
             if (showFrench) {
                 RichText(block.fr, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, keepHarakat = true)
             } else {
@@ -414,7 +422,7 @@ private fun BreakdownView(block: BreakdownBlock, playback: Playback) {
         border = CardDefaults.outlinedCardBorder(),
     ) {
         Column(Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 34)
+            SpokenArabic(block.ar, playback, size = 34, words = WordGroups.of(block.ar, block.fr))
             RichText(block.fr, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             RtlFlow {
                 block.parts.forEachIndexed { i, part ->
@@ -486,7 +494,7 @@ private fun ExampleCard(block: ExampleBlock, playback: Playback) {
         border = CardDefaults.outlinedCardBorder(),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            SpeakerButton(onClick = { playback.play(Sound.OfText(block.ar)) }, size = 38.dp)
+            ListenButtons(playback, Sound.OfText(block.ar), size = 38.dp, words = WordGroups.of(block.ar, block.fr))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 ArabicText(block.ar, size = 26.sp, textAlign = TextAlign.Start, keepHarakat = true)
@@ -504,7 +512,7 @@ fun ContextView(screen: Exercise, playback: Playback) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         ctx.icon?.let { ContentIcon(it, size = 120.dp) }
         ctx.item?.let { id ->
-            playback.course.item(id)?.let { item -> SpokenArabic(item.ar, onPlay = { playback.play(Sound.OfItem(item)) }, size = 30) }
+            playback.course.item(id)?.let { item -> SpokenArabic(item.ar, playback, Sound.OfItem(item), size = 30) }
         }
         ctx.dialogue?.let { id ->
             // Cherché une seule fois par écran : le cours compte des milliers d'écrans.
@@ -670,9 +678,9 @@ fun McqContent(p: PreparedMcq, vm: PlayerViewModel, playback: Playback) {
         )
         ContextView(p.screen, playback)
         when (mode) {
-            McqMode.AR_FR -> SpokenArabic(p.target.ar, onPlay = { playback.play(Sound.OfItem(p.target)) }, size = 38)
+            McqMode.AR_FR -> SpokenArabic(p.target.ar, playback, Sound.OfItem(p.target), size = 38)
             McqMode.FR_AR -> RichText(p.target.fr, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            McqMode.AUDIO_AR -> BigPlayButton(onClick = { playback.play(Sound.OfItem(p.target)) })
+            McqMode.AUDIO_AR -> BigPlayButton(playback, Sound.OfItem(p.target))
             McqMode.ICON_AR -> ContentIcon(p.target.icon, size = 150.dp)
         }
         Spacer(Modifier.height(4.dp))
@@ -702,7 +710,7 @@ fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback
         ContextView(p.screen, playback)
         val prompt = p.screen.prompt
         if (p.screen.listen) {
-            BigPlayButton(onClick = { prompt.ar?.let { playback.play(Sound.OfText(it)) } })
+            prompt.ar?.let { BigPlayButton(playback, Sound.OfText(it)) }
         } else {
             TxtView(prompt, playback, prompt = true)
             // Conjugaison : le verbe en arabe, puis son sens et la forme demandée (aucun exercice des cours n'a les deux).
@@ -754,7 +762,7 @@ fun MultiContent(p: PreparedMulti, vm: PlayerViewModel, playback: Playback) {
 @Composable
 private fun TxtView(t: Txt, playback: Playback, prompt: Boolean) {
     when {
-        t.ar != null && prompt -> SpokenArabic(t.ar!!, onPlay = { playback.play(Sound.OfText(t.ar!!)) }, size = 32)
+        t.ar != null && prompt -> SpokenArabic(t.ar!!, playback, size = 32)
         t.ar != null -> ArabicText(t.ar!!, size = 26.sp)
         prompt -> RichText(t.fr.orEmpty(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         else -> RichText(t.fr.orEmpty(), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -771,7 +779,7 @@ fun TrueFalseContent(p: PreparedTrueFalse, vm: PlayerViewModel, playback: Playba
         InstructionLine(p.screen.instruction, R.string.instruction_true_false, R.string.consigne_ar_true_false, p.screen.instructionAr)
         ContextView(p.screen, playback)
         if (st.ar != null) {
-            SpokenArabic(st.ar!!, onPlay = { playback.play(Sound.OfText(st.ar!!)) }, size = 32)
+            SpokenArabic(st.ar!!, playback, size = 32)
             StatementHintLine(st.fr)
         } else {
             RichText(st.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -826,8 +834,8 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
         ContextView(screen, playback)
         when (screen.ask) {
             TypingAsk.FR -> RichText(p.translation, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            TypingAsk.AUDIO -> BigPlayButton(onClick = { promptSound?.let { playback.play(it) } })
-            TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, onPlay = { playback.play(Sound.OfText(q)) }, size = 32, keepHarakat = screen.harakat) }
+            TypingAsk.AUDIO -> promptSound?.let { BigPlayButton(playback, it) }
+            TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, playback, size = 32, keepHarakat = screen.harakat) }
             TypingAsk.GAP -> GapSentence(screen.sentence.orEmpty(), p.translation, vm.typed, active, keepHarakat = screen.harakat)
         }
         if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active, Modifier.keepVisible(active, vm.typed).padding(bottom = 6.dp))

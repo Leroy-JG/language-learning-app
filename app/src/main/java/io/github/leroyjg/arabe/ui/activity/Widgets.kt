@@ -12,8 +12,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -35,9 +37,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
@@ -52,8 +56,11 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.content.WordGroups
 import io.github.leroyjg.arabe.ui.IconImages
+import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlin.math.PI
@@ -83,7 +90,7 @@ fun SpeakerGlyph(size: Dp, body: Color, waves: Color, description: String? = nul
 
 /** Le bouton pour écouter : un rond du vert de Loura, de jour comme de nuit, un haut-parleur blanc et ses ondes dorées. */
 @Composable
-fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp) {
+private fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     FilledIconButton(
         onClick = onClick,
         modifier = modifier.size(size),
@@ -91,6 +98,60 @@ fun SpeakerButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp =
         colors = IconButtonDefaults.filledIconButtonColors(containerColor = Brand.Emerald, contentColor = Color.White),
     ) {
         SpeakerGlyph(size * 0.56f, body = Color.White, waves = Brand.Gold, description = stringResource(R.string.listen))
+    }
+}
+
+/** La tortue, dans un carré de 24, tournée vers la droite : la carapace et son bord, puis le cou, les pattes et la queue. */
+private object Turtle {
+    val shell: Path by lazy { PathParser().parsePathString("M2.4 13.2C2.4 8.2 5.6 5 10 5C14.4 5 17.6 8.2 17.6 13.2Z").toPath() }
+    val limbs: Path by lazy { PathParser().parsePathString("M6 16.4V18.6M14 16.4V18.6M16 16.2C18.6 16.2 19.4 14.6 19.4 11.6").toPath() }
+}
+
+/** Dessine la tortue, blanche et dorée ; l'œil et le point de calame de sa carapace laissent voir le fond ([ground]). */
+@Composable
+private fun TurtleGlyph(size: Dp, ground: Color, description: String) {
+    Canvas(Modifier.size(size).semantics { contentDescription = description }) {
+        scale(this.size.minDimension / 24f, pivot = Offset.Zero) {
+            drawPath(Turtle.limbs, Brand.Gold, style = Stroke(3.3f, cap = StrokeCap.Round))
+            drawLine(Brand.Gold, Offset(3f, 16f), Offset(1.2f, 17f), strokeWidth = 2f, cap = StrokeCap.Round)
+            drawOval(Brand.Gold, topLeft = Offset(17.2f, 7.1f), size = Size(6f, 5.4f))
+            drawCircle(ground, radius = 0.8f, center = Offset(21.1f, 9.2f))
+            drawPath(Turtle.shell, Color.White)
+            drawPath(Turtle.shell, Color.White, style = Stroke(1.2f, join = StrokeJoin.Round))
+            drawLine(Color.White, Offset(2.6f, 15.4f), Offset(17.4f, 15.4f), strokeWidth = 2f, cap = StrokeCap.Round)
+            calamDot(Offset(10f, 9.9f), 2.9f, ground)
+        }
+    }
+}
+
+/** Ce son est-il un mot ou un groupe de mots, et non une phrase ? [fr] : la traduction d'un texte, si l'écran la connaît. */
+fun Sound.isWords(fr: String? = null): Boolean = when (this) {
+    is Sound.OfItem -> WordGroups.of(item)
+    is Sound.OfText -> WordGroups.of(text, fr)
+}
+
+/**
+ * Écouter [sound] : le haut-parleur, et à côté, pour un mot ou un groupe de mots ([words]), la tortue, un peu plus petite, qui le
+ * dit au ralenti. Une phrase garde son haut-parleur seul, et un mot qu'il faut reconnaître à l'oreille aussi (demande de l'utilisateur, 25 décembre ; la tortue remplace le réglage
+ * de la vitesse de la voix).
+ */
+@Composable
+fun ListenButtons(playback: Playback, sound: Sound, modifier: Modifier = Modifier, size: Dp = 44.dp, words: Boolean = sound.isWords()) {
+    if (!words) {
+        SpeakerButton(onClick = { playback.play(sound) }, modifier, size)
+        return
+    }
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(size * 0.14f)) {
+        SpeakerButton(onClick = { playback.play(sound) }, size = size)
+        val small = (size * 0.8f).coerceIn(30.dp, 56.dp)
+        FilledIconButton(
+            onClick = { playback.play(sound, slow = true) },
+            modifier = Modifier.size(small),
+            shape = CircleShape,
+            colors = IconButtonDefaults.filledIconButtonColors(containerColor = Brand.Emerald, contentColor = Color.White),
+        ) {
+            TurtleGlyph(small * 0.76f, ground = Brand.Emerald, description = stringResource(R.string.listen_slow))
+        }
     }
 }
 
@@ -195,9 +256,12 @@ fun TokenChip(
     ) { content() }
 }
 
-/** Le même bouton en grand : une question à écouter. */
+/**
+ * Le haut-parleur en grand : un exercice d'écoute (« Écris ce que tu entends »). Jamais de tortue : ralentir le son aiderait à
+ * trouver la réponse (demande de l'utilisateur, 25 décembre).
+ */
 @Composable
-fun BigPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) = SpeakerButton(onClick, modifier, size = 96.dp)
+fun BigPlayButton(playback: Playback, sound: Sound) = SpeakerButton(onClick = { playback.play(sound) }, size = 96.dp)
 
 /** Une ligne de cases de même largeur et de même hauteur, celle de la plus haute. [columns] : le nombre de places. */
 @Composable

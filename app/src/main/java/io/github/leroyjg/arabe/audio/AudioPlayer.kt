@@ -17,7 +17,6 @@ import io.github.leroyjg.arabe.content.AudioNeed
 import io.github.leroyjg.arabe.content.AudioPack
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
-import io.github.leroyjg.arabe.data.SettingsRepository
 import io.github.leroyjg.arabe.data.readPart
 import java.io.File
 import java.io.FileInputStream
@@ -43,7 +42,7 @@ sealed interface Sound {
  * audio est occupé ou redémarre) ; l'écran, lui, répond toujours. Les fonctions s'appellent depuis le fil de l'affichage et
  * rendent la main aussitôt ; leurs suites ([play] : `onDone`, `onStopped`) y reviennent.
  */
-class AudioPlayer(context: Context, private val settings: SettingsRepository) {
+class AudioPlayer(context: Context) {
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private val work = backgroundHandler("sons")
@@ -84,11 +83,11 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
 
     /**
      * Joue [sound] ; [onDone] est appelé à la fin, [onStopped] si le son est interrompu avant (par [stop] ou par un
-     * autre son).
+     * autre son). [slow] : au ralenti (la tortue à côté du haut-parleur).
      */
-    fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {
+    fun play(course: Course, sound: Sound, slow: Boolean = false, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {
         interruptSequence()
-        start(course, sound, onDone, onStopped)
+        start(course, sound, if (slow) SLOW_RATE else 1f, onDone, onStopped)
     }
 
     private fun interruptSequence() {
@@ -134,7 +133,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
                     }, GAP_MS)
                 }
             }
-            start(course, sound, onDone = next, onStopped = {
+            start(course, sound, rate = 1f, onDone = next, onStopped = {
                 main.removeCallbacks(rescue)
                 // Arrêt par la minuterie de secours : on continue ; arrêt par l'élève ou par un autre son : fin.
                 if (run == sequence && !finished) next() else if (!finished) onIndex(null)
@@ -155,11 +154,10 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
             is Sound.OfItem -> (sound.item.tts ?: sound.item.ar).length
             is Sound.OfText -> sound.text.length
         }
-        val rate = settings.current.speechRate.coerceAtLeast(0.3f)
-        return ((RESCUE_BASE_MS + RESCUE_PER_CHAR_MS * letters) / rate).toLong()
+        return RESCUE_BASE_MS + RESCUE_PER_CHAR_MS * letters
     }
 
-    private fun start(course: Course, sound: Sound, onDone: (() -> Unit)?, onStopped: (() -> Unit)?) {
+    private fun start(course: Course, sound: Sound, rate: Float, onDone: (() -> Unit)?, onStopped: (() -> Unit)?) {
         halt()
         if (muted) {
             onStopped?.invoke()
@@ -173,7 +171,6 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
                 onDone?.invoke()
             }
         }
-        val rate = settings.current.speechRate
         work.post {
             // Déjà arrêté, ou remplacé par un autre son, avant même d'avoir commencé.
             if (mine != token) return@post
@@ -242,6 +239,9 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     }
 
     private companion object {
+        /** Vitesse de la tortue : nettement plus lent, mais la voix reste naturelle. */
+        const val SLOW_RATE = 0.65f
+
         /** Silence entre deux répliques d'un dialogue. */
         const val GAP_MS = 450L
         const val RESCUE_BASE_MS = 4_000L

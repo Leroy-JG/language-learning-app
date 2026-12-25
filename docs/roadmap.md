@@ -45,7 +45,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   service d'Android ou parcourir tout le cours sur le fil de l'affichage.** Contrôle : `tools/essai-telephone/essai.py pile`.
 - **Retours du 25 décembre :** carte d'un chapitre terminé entourée de vert, sans coche, anneau plein ; plus d'objectif écrit sur les
   défis, le premier s'ouvre sur une fiche qui explique la règle ; réglages « Mots par séance » et « Consignes des exercices » retirés
-  (l'app décide : `docs/charge-revisions.md`, `docs/content-format.md`).
+  (l'app décide ; « Vitesse de la voix » aussi, remplacé par une tortue à côté des mots, `docs/design.md` : `docs/charge-revisions.md`, `docs/content-format.md`).
 - **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
   bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
 - **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).
@@ -184,7 +184,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Réviser :** répétition espacée FSRS-5, deux onglets (Vocabulaire / Grammaire), niveaux de maîtrise, favoris, recherche.
 - **Paramètres :**
   - harakat, translittération, taille de l'arabe ;
-  - vitesse de la voix et lecture automatique ;
+  - lecture automatique ;
   - effets sonores et vibrations ;
   - exercices d'écriture ;
   - thème ;

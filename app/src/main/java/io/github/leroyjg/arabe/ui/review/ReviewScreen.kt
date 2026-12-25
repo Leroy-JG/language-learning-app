@@ -124,7 +124,8 @@ import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.MasteryGauge
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
-import io.github.leroyjg.arabe.ui.activity.SpeakerButton
+import io.github.leroyjg.arabe.ui.activity.ListenButtons
+import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
 import io.github.leroyjg.arabe.ui.conjugation.learnedItems
@@ -743,7 +744,7 @@ private fun WordRow(
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     HorizontalDivider(color = scheme.outlineVariant)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SpeakerButton(onClick = { container.audio.play(course, Sound.OfItem(item)) }, size = 40.dp)
+                        ListenButtons(Playback(course, container.audio), Sound.OfItem(item), size = 40.dp)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             if (prefs.showTranslit && item.translit != null) {

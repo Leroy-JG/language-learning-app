@@ -252,7 +252,7 @@ fun SpotContent(p: PreparedSpot, vm: PlayerViewModel, playback: Playback) {
             FormsTable(p, labels, vm)
             return@Column
         }
-        SpeakerButton(onClick = { playback.play(Sound.OfText(p.sentence)) })
+        ListenButtons(playback, Sound.OfText(p.sentence), words = false)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             FlowRow(
                 Modifier.fillMaxWidth(),
@@ -319,8 +319,8 @@ fun BuildContent(p: PreparedBuild, vm: PlayerViewModel, playback: Playback) {
         ContextView(p.screen, playback)
         if (p.screen.context == null) ContentIcon(p.target.icon, size = 96.dp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Une forme à assembler : l'entendre donnerait la réponse.
-            if (p.screen.parts == null) SpeakerButton(onClick = { playback.play(Sound.OfItem(p.target)) })
+            // Une forme à assembler : l'entendre donnerait la réponse. Un mot à écrire : on l'entend, mais jamais au ralenti.
+            if (p.screen.parts == null) ListenButtons(playback, Sound.OfItem(p.target), words = false)
             RichText(p.target.fr, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         }
         // Le mot en train de s'écrire : les lettres se lient d'elles-mêmes.

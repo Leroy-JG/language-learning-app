@@ -35,7 +35,7 @@ prime sur tout : un bel exercice faux est pire que pas d'exercice.
 - **Composants communs :**
   - `ChoiceCard`, `TokenChip` et `MatchTile`, avec les états `ChoiceState` ;
   - `ArabicText` (police Naskh, interligne large) et `RichText` (français balisé) ;
-  - `SpeakerButton`, `ContentIcon`.
+  - `ListenButtons`, `ContentIcon`.
 - **Couleurs du thème uniquement :**
   - vert = juste ;
   - rouge = faux ;

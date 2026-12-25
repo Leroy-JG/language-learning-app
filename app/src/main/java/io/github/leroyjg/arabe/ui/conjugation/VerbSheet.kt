@@ -64,7 +64,8 @@ import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
-import io.github.leroyjg.arabe.ui.activity.SpeakerButton
+import io.github.leroyjg.arabe.ui.activity.ListenButtons
+import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -173,7 +174,7 @@ private fun VerbHeader(course: Course, verb: VerbTable, unlock: ConjugationUnloc
     val scheme = MaterialTheme.colorScheme
     val item = course.item(verb.item) ?: return
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        SpeakerButton(onClick = { container.audio.play(course, Sound.OfItem(item)) })
+        ListenButtons(Playback(course, container.audio), Sound.OfItem(item))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             RichText(item.fr, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
