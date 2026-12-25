@@ -26,11 +26,15 @@ const svg = (nom, taille) => fs.readFileSync(path.join(ICI, nom + '.svg'), 'utf8
   const b = await chromium.launch();
   if (args[0] === '--illustrations') {
     const dossier = path.join(__dirname, 'illustrations');
+    // L'arabe des dessins est écrit dans la police de l'app.
+    const police = fs.readFileSync(path.join(SORTIE, '../font/noto_naskh_arabic_bold.ttf')).toString('base64');
+    const style = `<style>@font-face{font-family:"Noto Naskh Arabic";font-weight:700;src:url(data:font/ttf;base64,${police})}</style>`;
     for (const f of fs.readdirSync(dossier).filter(f => f.endsWith('.svg'))) {
       const dessin = fs.readFileSync(path.join(dossier, f), 'utf8');
       const [, l, h] = dessin.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
       const p = await (await b.newContext({ viewport: { width: 900, height: Math.round(900 * h / l) } })).newPage();
-      await p.setContent(`<body style="margin:0;background:transparent">${dessin.replace('<svg ', '<svg width="900" style="display:block" ')}</body>`);
+      await p.setContent(`${style}<body style="margin:0;background:transparent">${dessin.replace('<svg ', '<svg width="900" style="display:block" ')}</body>`);
+      await p.evaluate(() => document.fonts.ready);
       await p.screenshot({ path: `${SORTIE}/illustration_${f.slice(0, -4)}.png`, omitBackground: true });
       console.log(f);
     }
