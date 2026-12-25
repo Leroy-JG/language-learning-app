@@ -35,6 +35,7 @@ import io.github.leroyjg.arabe.ui.conjugation.ConjugationSessionScreen
 import io.github.leroyjg.arabe.ui.badges.BadgesScreen
 import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
+import io.github.leroyjg.arabe.ui.regularity.RegularityScreen
 import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.ReadingPrefs
@@ -114,6 +115,10 @@ internal data class ActivityRoute(val activityId: String, val fromReview: Boolea
 @Serializable
 internal data object BadgesRoute
 
+/** L'écran « Ma régularité ». */
+@Serializable
+internal data object RegularityRoute
+
 /**
  * Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif),
  * « conjugaison » ([topicId] : un verbe, [filter] : « suite » ou un nombre de minutes), ou « tout » (les trois mélangées).
@@ -138,6 +143,7 @@ private fun AppNavHost() {
                         nav.navigate(ReviewRoute(ReviewKind.CONJUGATION, topicId = verb, filter = filter)) { launchSingleTop = true }
                     },
                     onOpenBadges = { nav.navigate(BadgesRoute) { launchSingleTop = true } },
+                    onOpenRegularity = { nav.navigate(RegularityRoute) { launchSingleTop = true } },
                 )
             }
             composable<ActivityRoute> { entry ->
@@ -166,6 +172,9 @@ private fun AppNavHost() {
             }
             composable<BadgesRoute> {
                 BadgesScreen(onBack = { nav.popBackStack() })
+            }
+            composable<RegularityRoute> {
+                RegularityScreen(onBack = { nav.popBackStack() })
             }
         }
         // Un badge vient d'être gagné : sa fenêtre s'ouvre par-dessus l'écran en cours (fin de séance, action…).

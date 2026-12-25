@@ -77,6 +77,10 @@ abstract class ProgressDao {
     @Query("SELECT local_date FROM activity_result WHERE activity_id LIKE 'revision:%'")
     abstract suspend fun reviewDaysNow(): List<String>
 
+    /** Ce qui a été terminé ce jour-là, dans l'ordre : ids des leçons et des défis, « revision:… » pour une révision. */
+    @Query("SELECT activity_id FROM activity_result WHERE local_date = :date ORDER BY id")
+    abstract suspend fun activitiesOn(date: String): List<String>
+
     @Query("SELECT * FROM activity_result ORDER BY id")
     abstract suspend fun all(): List<ActivityResultEntity>
 
@@ -122,6 +126,9 @@ class ProgressRepository(val dao: ProgressDao) {
 
     /** Les jours de révisions, pour la série des révisions. */
     val reviewEntries: Flow<List<DayEntry>> = dao.reviewDays().map { days -> days.map { DayEntry(it) } }
+
+    /** Ce qui a été terminé le jour [epochDay] (voir [ProgressDao.activitiesOn]). */
+    suspend fun activitiesOn(epochDay: Long): List<String> = dao.activitiesOn(LocalDate.ofEpochDay(epochDay).toString())
 
     /** Les séries de leçons et de révisions telles qu'elles sont maintenant (rappel quotidien). */
     suspend fun statsNow(): Pair<ActivityStats, ActivityStats> {

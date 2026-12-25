@@ -71,21 +71,40 @@ class StudyTimeTest {
     }
 
     @Test
-    fun `les totaux additionnent les jours par sorte, aujourd'hui et cette semaine`() {
+    fun `les totaux additionnent les jours, aujourd'hui, cette semaine et ce mois`() {
+        val today = CivilDate(2026, 12, 10).toEpochDay() // un jeudi
         val days = listOf(
-            StudyDay(100, lessonsMillis = 10 * minute, vocabularyMillis = 5 * minute),
-            StudyDay(104, grammarMillis = 3 * minute),
-            StudyDay(106, lessonsMillis = 2 * minute, grammarMillis = 1 * minute),
+            StudyDay(CivilDate(2026, 11, 30).toEpochDay(), lessonsMillis = 10 * minute),
+            StudyDay(CivilDate(2026, 12, 1).toEpochDay(), vocabularyMillis = 5 * minute),
+            StudyDay(CivilDate(2026, 12, 7).toEpochDay(), grammarMillis = 3 * minute),
+            StudyDay(today, lessonsMillis = 2 * minute, grammarMillis = 1 * minute),
             // Jour « dans le futur » (horloge remise à l'heure) : dans le total seulement.
-            StudyDay(110, vocabularyMillis = 4 * minute, conjugationMillis = 2 * minute),
+            StudyDay(today + 1, vocabularyMillis = 4 * minute, conjugationMillis = 2 * minute),
         )
-        val totals = StudyTotals(days, today = 106, weekStart = 103)
-        assertEquals(27 * minute, totals.totalMillis)
-        assertEquals(2 * minute, totals.millis(StudyKind.CONJUGATION))
-        assertEquals(12 * minute, totals.millis(StudyKind.LESSONS))
-        assertEquals(9 * minute, totals.millis(StudyKind.VOCABULARY))
-        assertEquals(4 * minute, totals.millis(StudyKind.GRAMMAR))
-        assertEquals(3 * minute, totals.todayMillis)
-        assertEquals(6 * minute, totals.weekMillis)
+        val all = StudyTotals(days, today)
+        assertEquals(27 * minute, all.totalMillis)
+        assertEquals(3 * minute, all.todayMillis)
+        assertEquals(6 * minute, all.weekMillis)
+        assertEquals(11 * minute, all.monthMillis)
+
+        val reviews = StudyTotals(days, today, StudyKind.REVIEWS)
+        assertEquals(15 * minute, reviews.totalMillis)
+        assertEquals(1 * minute, reviews.todayMillis)
+        assertEquals(4 * minute, reviews.weekMillis)
+        assertEquals(9 * minute, reviews.monthMillis)
+    }
+
+    @Test
+    fun `les minutes affichées s'additionnent juste`() {
+        val second = 1_000L
+        // 10 min 40 s de leçons et 5 min 30 s de révision : 16 minutes en tout, et non 10 + 5.
+        val minutes = StudyMinutes(totalMillis = 16 * minute + 10 * second, reviewMillis = 5 * minute + 30 * second)
+        assertEquals(listOf(16, 11, 5), listOf(minutes.total, minutes.lessons, minutes.reviews))
+        assertEquals(0, StudyMinutes(7 * minute + 50 * second, 7 * minute + 50 * second).lessons)
+        assertEquals(listOf(11, 5), splitMinutes(16, listOf(10 * minute + 40 * second, 5 * minute + 30 * second)))
+        // Rien à répartir, et une part vide reste vide.
+        assertEquals(listOf(3, 0, 2), splitMinutes(5, listOf(3 * minute, 0, 2 * minute + 59 * second)))
+        assertEquals(listOf(1, 1, 0), splitMinutes(2, listOf(50 * second, 45 * second, 30 * second)))
+        assertEquals(emptyList(), splitMinutes(4, emptyList()))
     }
 }

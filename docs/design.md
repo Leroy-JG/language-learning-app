@@ -22,6 +22,7 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 |---|---|---|
 | Le **point de calame** (un losange un peu penché, la nuqṭa) | puce d'une remarque, séparateur « Grammaire ◆ 5 min », damier du drapeau | `calamDot`, `CalamDot`, `DotItem`, `MetaLine` |
 | Le **trait de calame** aux bouts coupés en biais | maîtrise dans Réviser : le grand trait partagé en trois encres, et la petite jauge à côté d'un mot | `calamStroke`, `MasteryStroke`, `MasteryGauge` |
+| Le **trait d'un jour**, debout comme le lām du logo : corps vert (leçons), pointe dorée (révision), lié au jour suivant comme une lettre arabe | la page d'écriture de « Ma régularité » (`docs/regularite.md`) | `WritingPage` |
 | Le **trait de surligneur**, coupé pareil | titre d'un encadré : or pour « Pour retenir », corail pour « Attention », bleu pour « Le savais-tu ? » | `Modifier.highlighted` |
 | Les **icônes vertes et dorées**, en formes pleines | flamme (série des leçons), boucle (révisions), livre et glissières (barre du bas), horloge, ampoule, calame (exercices), bulles (dialogue), casque, micro, téléphone… | `LouraIcon` |
 | La **coupe au lām** et le **drapeau** à points de calame | fin de leçon, bilan du chapitre | `LouraTrophy`, `LouraFlag` |

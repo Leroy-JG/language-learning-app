@@ -6,9 +6,7 @@ import io.github.leroyjg.arabe.engine.StudyKind
 import io.github.leroyjg.arabe.engine.StudyTotals
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.temporal.TemporalAdjusters
 
 /**
  * Temps d'étude, jour par jour (fichier de réglages « temps_etude » : une clé par date locale, « 2026-12-12 »,
@@ -75,12 +73,12 @@ data class StudyRecord(
     fun encode(): String = "$lessonsMillis,$vocabularyMillis,$grammarMillis,$conjugationMillis"
 }
 
-/** Les totaux (en tout, par sorte, aujourd'hui, cette semaine depuis lundi) calculés à la date du jour. */
-fun studyTotals(records: List<StudyRecord>, today: LocalDate = LocalDate.now()): StudyTotals {
-    val days = records.mapNotNull { r ->
-        runCatching { LocalDate.parse(r.localDate).toEpochDay() }.getOrNull()
-            ?.let { StudyDay(it, r.lessonsMillis, r.vocabularyMillis, r.grammarMillis, r.conjugationMillis) }
-    }
-    val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-    return StudyTotals(days, today.toEpochDay(), monday.toEpochDay())
+/** Les jours enregistrés, prêts à être comptés. */
+fun List<StudyRecord>.toStudyDays(): List<StudyDay> = mapNotNull { r ->
+    runCatching { LocalDate.parse(r.localDate).toEpochDay() }.getOrNull()
+        ?.let { StudyDay(it, r.lessonsMillis, r.vocabularyMillis, r.grammarMillis, r.conjugationMillis) }
 }
+
+/** Les totaux (en tout, aujourd'hui, cette semaine, ce mois) à la date du jour ; [kinds] : ce qu'on additionne. */
+fun studyTotals(records: List<StudyRecord>, kinds: Collection<StudyKind> = StudyKind.entries): StudyTotals =
+    StudyTotals(records.toStudyDays(), LocalDate.now().toEpochDay(), kinds)

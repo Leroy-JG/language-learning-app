@@ -24,6 +24,7 @@ class FakeProgressDao : ProgressDao() {
     override fun reviewDays(): Flow<List<String>> = rows.map { l -> l.filter(::rev).map { it.localDate } }
     override suspend fun lessonDaysNow() = rows.value.filterNot(::rev).map { it.localDate }
     override suspend fun reviewDaysNow() = rows.value.filter(::rev).map { it.localDate }
+    override suspend fun activitiesOn(date: String) = rows.value.filter { it.localDate == date }.map { it.activityId }
     override suspend fun all() = rows.value
     override suspend fun deleteAll() { rows.value = emptyList() }
     override suspend fun insertAll(results: List<ActivityResultEntity>) { rows.update { it + results } }

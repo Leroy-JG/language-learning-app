@@ -14,6 +14,7 @@ import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.main.MainScreen
 import androidx.lifecycle.viewmodel.compose.labViewModels
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
+import io.github.leroyjg.arabe.ui.regularity.RegularityScreen
 import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
@@ -80,10 +81,47 @@ fun seedReviewDays(vararg ago: Long) {
 fun find(id: String): Pair<io.github.leroyjg.arabe.content.Activity, io.github.leroyjg.arabe.content.Screen> =
     ready.course.activities.firstNotNullOf { a -> a.screens.firstOrNull { it.id == id }?.let { a to it } }
 
-/** L'app ; « Tout réviser » ouvre vraiment sa séance (la navigation d'Android n'existe pas ici). */
+/** L'app ; « Tout réviser » et « Voir plus » (Ma régularité) ouvrent vraiment leur écran (la navigation d'Android n'existe pas ici). */
 val main: @androidx.compose.runtime.Composable () -> Unit = {
     var all by remember { mutableStateOf(false) }
-    if (all) FullReviewScreen(onClose = { all = false; labViewModels.clear() }, onOpenLesson = {}) else MainScreen({}, { all = true }, {}, {}, { _, _ -> }, {})
+    var regularity by remember { mutableStateOf(false) }
+    if (all) FullReviewScreen(onClose = { all = false; labViewModels.clear() }, onOpenLesson = {})
+    else if (regularity) RegularityScreen(onBack = { regularity = false })
+    else MainScreen({}, { all = true }, {}, {}, { _, _ -> }, {}, { regularity = true })
+}
+
+/**
+ * Plus de deux mois d'étude jusqu'à aujourd'hui, toujours les mêmes : quelques jours manqués, des jours de leçons ou de révision seuls,
+ * une leçon commencée sans être finie, et le temps compté seulement depuis 40 jours.
+ */
+fun seedRegularity(days: Int = 70) {
+    val lessons = level("medine-t1").chapters.flatMap { it.activities }.iterator()
+    val today = LocalDate.now()
+    val rows = mutableListOf<ActivityResultEntity>()
+    val times = mutableListOf<StudyRecord>()
+    fun done(id: String, day: LocalDate) { rows += ActivityResultEntity(activityId = id, finishedAt = 0, localDate = day.toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
+    for (ago in days downTo 0) {
+        val day = today.minusDays(ago.toLong())
+        val r = (ago * 37 + 11) % 17
+        if (ago in listOf(12, 14, 31, 44, 45)) continue
+        val lesson = if (r == 3) 0 else 9 + r * 2
+        val words = if (r == 5) 0 else 5 + r % 7
+        val rules = if (r % 3 == 0) 0 else 3 + r % 4
+        val verbs = if (r % 2 == 0) 0 else 2 + r % 4
+        if (ago == 20) { // une leçon commencée, pas finie
+            times += StudyRecord(day.toString(), 4 * 60_000L, 0, 0)
+            continue
+        }
+        repeat(if (lesson == 0) 0 else 1 + lesson / 11) { if (lessons.hasNext()) done(lessons.next().id, day) }
+        if (words > 0) done("revision:vocabulaire", day)
+        if (words > 0 && rules > 0) done("revision:grammaire", day)
+        if (words > 0 && verbs > 0) done("revision:conjugaison", day)
+        // Des secondes en plus : les minutes affichées doivent quand même s'additionner juste.
+        fun ms(minutes: Int) = if (minutes == 0) 0L else minutes * 60_000L + (ago * 7919L + minutes * 1231L) % 60_000L
+        if (ago < 40) times += StudyRecord(day.toString(), ms(lesson), ms(words), if (words > 0) ms(rules) else 0, if (words > 0) ms(verbs) else 0)
+    }
+    runBlocking { Fakes.progress.insertAll(rows) }
+    container.studyTime.replaceAll(times)
 }
 
 @OptIn(ExperimentalTestApi::class)
@@ -224,7 +262,32 @@ object Scenes {
                     }
                 }
             }
-            "stats" -> { seedLessons(level("medine-t1"), 3); phone(w, h, d, f, dark, content = main) { tap("Ta série"); shot(tag) } }
+            // La petite fenêtre « Ma régularité », depuis Apprendre puis depuis Réviser.
+            "stats" -> {
+                seedRegularity()
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Ta série"); shot("$tag-1-lecons")
+                    tap("Fermer", substring = false); tap("Réviser"); pump(600)
+                    tap("Ta série"); shot("$tag-2-revisions")
+                }
+            }
+            // L'écran « Ma régularité » : le mois, le bas de l'écran, la fiche d'un jour, puis les mois d'avant.
+            "regularite" -> {
+                seedRegularity()
+                phone(w, h, d, f, dark, content = main) {
+                    tap("Ta série"); tap("Voir plus"); pump(1500); shot("$tag-1-mois")
+                    val day = LocalDate.now().minusDays(1).dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.FRENCH) + " " + LocalDate.now().minusDays(1).dayOfMonth
+                    tap(day); pump(1200); shot("$tag-2-jour")
+                    onAllNodes(isRoot()).onLast().performTouchInput { click(androidx.compose.ui.geometry.Offset(5f, 5f)) }; pump(1200)
+                    onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(1200); shot("$tag-3-bas")
+                    onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeDown(durationMillis = 300) }; pump(1200)
+                    tap("Mois précédent"); pump(1500); shot("$tag-4-avant")
+                    tap("Mois précédent"); pump(1500); shot("$tag-5-debut")
+                }
+            }
+            // La page en train de s'écrire.
+            "regularite-ecrit" -> { seedRegularity(); phone(w, h, d, f, dark, content = main) { tap("Ta série"); onAllNodes(hasText("Voir plus"))[0].performClick(); pump(100); Thread.sleep(300); shot(tag) } }
+            "regularite-vide" -> phone(w, h, d, f, dark, content = main) { tap("Ta série"); shot("$tag-1-fenetre"); tap("Voir plus"); pump(1500); shot("$tag-2-ecran") }
             "feuille" -> { seedLessons(level("medine-t1"), 2); phone(w, h, d, f, dark, content = main) { tap(plain(level("medine-t1").chapters[2].activities.first().file.title), substring = false); pump(1500); shot(tag) } }
             // Le bouton « Leçon suivante », visible quand la leçon à reprendre n'est plus à l'écran.
             "suivante" -> { seedLessons(level("medine-t1"), 2); phone(w, h, d, f, dark, content = main) { repeat(2) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(900) }; shot(tag) } }

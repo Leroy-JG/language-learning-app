@@ -1,7 +1,18 @@
 package io.github.leroyjg.arabe.engine
 
 /** Ce que compte le temps d'étude : les leçons (et les défis), la révision du vocabulaire, celle de la grammaire, la conjugaison. */
-enum class StudyKind { LESSONS, VOCABULARY, GRAMMAR, CONJUGATION }
+enum class StudyKind {
+    LESSONS,
+    VOCABULARY,
+    GRAMMAR,
+    CONJUGATION,
+    ;
+
+    companion object {
+        /** Les trois sortes de révision : tout, sauf les leçons. */
+        val REVIEWS: List<StudyKind> = entries - LESSONS
+    }
+}
 
 /** Temps d'étude d'une journée, en millisecondes ; [epochDay] : jours depuis le 1er janvier 1970 (date locale). */
 data class StudyDay(
@@ -20,6 +31,8 @@ data class StudyDay(
         StudyKind.CONJUGATION -> conjugationMillis
     }
 
+    fun millis(kinds: Collection<StudyKind>): Long = kinds.sumOf { millis(it) }
+
     fun plus(kind: StudyKind, millis: Long): StudyDay = when (kind) {
         StudyKind.LESSONS -> copy(lessonsMillis = lessonsMillis + millis)
         StudyKind.VOCABULARY -> copy(vocabularyMillis = vocabularyMillis + millis)
@@ -29,17 +42,42 @@ data class StudyDay(
 }
 
 /**
- * Totaux du temps d'étude : en tout, par sorte, aujourd'hui ([today]) et depuis le début de la semaine
- * ([weekStart], le lundi). Les jours sont des numéros de jour ([StudyDay.epochDay]) : un jour postérieur à
- * aujourd'hui (horloge remise à l'heure) compte dans le total mais pas dans la semaine.
+ * Totaux du temps d'étude, ou d'une partie seulement ([kinds], par exemple [StudyKind.REVIEWS]) : en tout, aujourd'hui
+ * ([today]), cette semaine (depuis lundi) et ce mois (depuis le 1er). Les jours sont des numéros de jour
+ * ([StudyDay.epochDay]) : un jour postérieur à aujourd'hui (horloge remise à l'heure) ne compte que dans le total.
  */
-class StudyTotals(days: List<StudyDay>, today: Long, weekStart: Long) {
-    val totalMillis: Long = days.sumOf { it.totalMillis }
-    val todayMillis: Long = days.filter { it.epochDay == today }.sumOf { it.totalMillis }
-    val weekMillis: Long = days.filter { it.epochDay in weekStart..today }.sumOf { it.totalMillis }
-    private val byKind: Map<StudyKind, Long> = StudyKind.entries.associateWith { kind -> days.sumOf { it.millis(kind) } }
+class StudyTotals(days: List<StudyDay>, today: Long, kinds: Collection<StudyKind> = StudyKind.entries) {
+    val totalMillis: Long = days.sumOf { it.millis(kinds) }
+    val todayMillis: Long = days.since(today, today, kinds)
+    val weekMillis: Long = days.since(CivilDate.mondayOf(today), today, kinds)
+    val monthMillis: Long = days.since(CivilMonth.of(today).firstDay, today, kinds)
 
-    fun millis(kind: StudyKind): Long = byKind.getValue(kind)
+    private fun List<StudyDay>.since(first: Long, today: Long, kinds: Collection<StudyKind>): Long =
+        filter { it.epochDay in first..today }.sumOf { it.millis(kinds) }
+}
+
+/** Une minute, en millisecondes. */
+const val MINUTE_MILLIS = 60_000L
+
+/**
+ * Un temps d'étude en minutes entières, qui s'additionnent juste : leçons et révision font toujours le total. Le total et la révision sont
+ * arrondis au-dessous, comme dans [StudyTotals] ; les leçons prennent ce qui reste.
+ */
+class StudyMinutes(totalMillis: Long, reviewMillis: Long) {
+    val total: Int = (totalMillis / MINUTE_MILLIS).toInt()
+    val reviews: Int = (reviewMillis / MINUTE_MILLIS).toInt()
+    val lessons: Int = total - reviews
+}
+
+/**
+ * Partage [total] minutes entre [parts] (des durées en millisecondes affichées sous ce total), pour qu'elles s'additionnent juste.
+ * Chaque part est arrondie au-dessous ; les minutes qui manquent vont aux plus gros restes.
+ */
+fun splitMinutes(total: Int, parts: List<Long>): List<Int> {
+    val minutes = parts.map { (it / MINUTE_MILLIS).toInt() }
+    val missing = (total - minutes.sum()).coerceIn(0, parts.size)
+    val rounded = parts.indices.sortedByDescending { parts[it] % MINUTE_MILLIS }.take(missing).toSet()
+    return minutes.mapIndexed { i, m -> if (i in rounded) m + 1 else m }
 }
 
 /**

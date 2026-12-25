@@ -58,6 +58,7 @@ fun MainScreen(
     onStartGrammar: (String?) -> Unit,
     onStartConjugation: (String?, String?) -> Unit,
     onOpenBadges: () -> Unit,
+    onOpenRegularity: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(Tab.LEARN.ordinal) }
     // Chaque onglet garde son état (défilement, sections ouvertes) quand on passe à un autre.
@@ -95,13 +96,14 @@ fun MainScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             states.SaveableStateProvider(tab) {
                 when (Tab.entries[tab]) {
-                    Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges)
+                    Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges, onOpenRegularity = onOpenRegularity)
                     Tab.REVIEW -> ReviewScreen(
                         onStartAll = onStartAll,
                         onStartVocabulary = onStartVocabulary,
                         onStartGrammar = onStartGrammar,
                         onStartConjugation = onStartConjugation,
                         onOpenActivity = onOpenActivity,
+                        onOpenRegularity = onOpenRegularity,
                         onGoLearn = { tab = Tab.LEARN.ordinal },
                     )
                     Tab.SETTINGS -> SettingsScreen()

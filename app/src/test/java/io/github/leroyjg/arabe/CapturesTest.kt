@@ -145,7 +145,10 @@ class CapturesTest {
 
         compose.onNode(chip).performClick()
         capture("02-regularite")
-        compose.onNode(hasText(app.getString(R.string.close))).performClick()
+        compose.onNode(hasText(app.getString(R.string.stats_more))).performClick()
+        compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(hasText(app.getString(R.string.regularity_streaks))).fetchSemanticsNodes().isNotEmpty() }
+        capture("02b-regularite-ecran")
+        compose.onNode(hasContentDescription(app.getString(R.string.back))).performClick()
 
         compose.onNode(hasText(app.getString(R.string.tab_review)) and isSelectable()).performClick()
         capture("03-reviser")

@@ -17,7 +17,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,11 +34,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.engine.MINUTE_MILLIS
 import io.github.leroyjg.arabe.engine.StudyTotals
 import io.github.leroyjg.arabe.ui.Figure
 import io.github.leroyjg.arabe.ui.FigureRow
@@ -53,42 +59,71 @@ private const val CALENDAR_WEEKS = 12
 @Composable
 fun StreakCount(icon: LouraIcon, stats: ActivityStats, @StringRes description: Int, onClick: () -> Unit) {
     HeaderCount(stats.currentStreak, stringResource(description), onClick) {
-        LouraIcon(icon, Modifier.alpha(if (stats.activeToday) 1f else PALE), size = 24.dp)
+        StreakIcon(icon, stats, size = 24.dp)
     }
 }
 
-/** Opacité de l'icône d'une série tant que rien n'a été fait aujourd'hui. */
-private const val PALE = 0.4f
+/** L'icône d'une série, pâle tant que rien n'a été fait aujourd'hui. */
+@Composable
+fun StreakIcon(icon: LouraIcon, stats: ActivityStats, size: Dp) = LouraIcon(icon, Modifier.alpha(if (stats.activeToday) 1f else 0.4f), size = size)
+
+/** Ce que montre la fenêtre « Ma régularité » : les leçons (depuis Apprendre) ou les révisions (depuis Réviser). */
+enum class StatsKind(
+    internal val icon: LouraIcon,
+    @StringRes internal val done: Int,
+    @StringRes internal val keep: Int,
+    @StringRes internal val start: Int,
+    @StringRes internal val days: Int,
+    @StringRes internal val time: Int,
+) {
+    LESSONS(
+        LouraIcon.FLAME, R.string.stats_done_lessons, R.string.stats_keep_lessons, R.string.stats_start_lessons,
+        R.string.stats_lesson_days, R.string.study_time_title,
+    ),
+    REVIEWS(
+        LouraIcon.LOOP, R.string.stats_done_reviews, R.string.stats_keep_reviews, R.string.stats_start_reviews,
+        R.string.stats_review_days, R.string.study_time_review_title,
+    ),
+}
 
 /**
- * Fenêtre « Ma régularité » : la série des leçons et le temps d'étude (depuis Apprendre), ou la série des révisions
- * (depuis Réviser), chacune avec son calendrier.
+ * La petite fenêtre « Ma régularité » : une série avec son calendrier, et le temps passé ([study] : tout le temps d'étude, ou celui des
+ * révisions). La croix la ferme ; « Voir plus » ([onMore]) ouvre l'écran entier (docs/regularite.md).
  */
 @Composable
-fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTotals?, onDismiss: () -> Unit) {
+fun StatsDialog(kind: StatsKind, stats: ActivityStats, study: StudyTotals, onMore: () -> Unit, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface) {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.headlineSmall)
-                lessons?.let { StreakBlock(LouraIcon.FLAME, it, R.string.stats_done_lessons, R.string.stats_keep_lessons, R.string.stats_start_lessons) }
-                reviews?.let { StreakBlock(LouraIcon.LOOP, it, R.string.stats_done_reviews, R.string.stats_keep_reviews, R.string.stats_start_reviews) }
-                study?.let { StudyTimeSection(it) }
-                QuietButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
+            // Sur un petit écran, le milieu défile ; la croix et « Voir plus » restent sous les yeux.
+            Column {
+                Row(Modifier.padding(start = 20.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Column(
+                    Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    StreakBlock(kind, stats)
+                    StudyTimeSection(stringResource(kind.time), study)
+                }
+                QuietButton(onClick = onMore, modifier = Modifier.align(Alignment.End).padding(end = 8.dp, bottom = 8.dp)) {
+                    Text(stringResource(R.string.stats_more))
+                }
             }
         }
     }
 }
 
-/** Une série : les jours d'affilée, la meilleure série, les jours d'étude et le calendrier des dernières semaines. */
+/** Une série : les jours d'affilée, la meilleure série, les jours comptés et le calendrier des dernières semaines. */
 @Composable
-private fun StreakBlock(icon: LouraIcon, stats: ActivityStats, @StringRes done: Int, @StringRes keep: Int, @StringRes start: Int) {
+private fun StreakBlock(kind: StatsKind, stats: ActivityStats) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        StreakSummary(icon, stats, stringResource(if (stats.activeToday) done else if (stats.currentStreak > 0) keep else start))
+        StreakSummary(kind.icon, stats, stringResource(if (stats.activeToday) kind.done else if (stats.currentStreak > 0) kind.keep else kind.start))
         val best = stringResource(R.string.stats_best_streak)
-        val days = stringResource(R.string.stats_active_days)
+        val days = stringResource(kind.days)
         FigureRow(
             figures = arrayOf(
                 { Figure("${stats.bestStreak}", best, it) },
@@ -102,20 +137,20 @@ private fun StreakBlock(icon: LouraIcon, stats: ActivityStats, @StringRes done: 
 }
 
 /**
- * Temps d'étude (le « temps de jeu ») : le total, aujourd'hui et cette semaine. Il est compté sans rien afficher
- * pendant les séances.
+ * Temps d'étude (le « temps de jeu »), ou temps de révision : le total, aujourd'hui, cette semaine et ce mois. Il est compté sans rien
+ * afficher pendant les séances.
  */
 @Composable
-private fun StudyTimeSection(study: StudyTotals) {
+private fun StudyTimeSection(title: String, study: StudyTotals) {
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         HorizontalDivider(Modifier.padding(bottom = 6.dp), color = scheme.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             LouraIcon(LouraIcon.CLOCK, size = 30.dp)
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.study_time_title), style = MaterialTheme.typography.titleSmall)
+                Text(title, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    stringResource(R.string.study_time_recent, studyDuration(study.todayMillis), studyDuration(study.weekMillis)),
+                    stringResource(R.string.study_time_recent, studyDuration(study.todayMillis), studyDuration(study.weekMillis), studyDuration(study.monthMillis)),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
@@ -125,10 +160,13 @@ private fun StudyTimeSection(study: StudyTotals) {
     }
 }
 
-/** Une durée en minutes (« 25 min », « 3 h », « 12 h 05 »), arrondie à la minute inférieure. */
+/** Un temps d'étude (« 25 min », « 3 h », « 12 h 05 »), arrondi à la minute inférieure. */
 @Composable
-fun studyDuration(millis: Long): String {
-    val minutes = (millis / 60_000).toInt()
+fun studyDuration(millis: Long): String = durationText((millis / MINUTE_MILLIS).toInt())
+
+/** Une durée à la minute près (« 5 min », « 1 h 05 », « 2 h »). */
+@Composable
+fun durationText(minutes: Int): String {
     val hours = minutes / 60
     val rest = minutes % 60
     return when {
@@ -142,7 +180,7 @@ fun studyDuration(millis: Long): String {
 private fun StreakSummary(icon: LouraIcon, stats: ActivityStats, hint: String) {
     val streak = stats.currentStreak
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LouraIcon(icon, Modifier.alpha(if (stats.activeToday) 1f else PALE), size = 48.dp)
+        StreakIcon(icon, stats, size = 48.dp)
         Column {
             Text(
                 if (streak > 0) pluralStringResource(R.plurals.stats_streak_days, streak, streak) else stringResource(R.string.stats_no_streak),
@@ -187,7 +225,7 @@ private fun ActivityCalendar(stats: ActivityStats) {
 }
 
 @Composable
-private fun CalendarCell(day: LocalDate, today: LocalDate, stats: ActivityStats, cell: androidx.compose.ui.unit.Dp) {
+private fun CalendarCell(day: LocalDate, today: LocalDate, stats: ActivityStats, cell: Dp) {
     val shape = RoundedCornerShape(4.dp)
     if (day.isAfter(today)) {
         Spacer(Modifier.size(cell))

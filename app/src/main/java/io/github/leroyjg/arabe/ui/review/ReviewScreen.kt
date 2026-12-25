@@ -92,7 +92,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.engine.StudyKind
 import io.github.leroyjg.arabe.ui.CALAM_LEAN
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LouraButton
@@ -102,6 +104,7 @@ import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
+import io.github.leroyjg.arabe.ui.home.StatsKind
 import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.conjugation.ConjugationIndex
@@ -167,6 +170,7 @@ fun ReviewScreen(
     /** Un verbe (ou null) et le filtre : [ReviewKind.EXTRA], un nombre de minutes, ou null pour la conjugaison du jour. */
     onStartConjugation: (verb: String?, filter: String?) -> Unit,
     onOpenActivity: (String) -> Unit,
+    onOpenRegularity: () -> Unit,
     onGoLearn: () -> Unit,
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -363,7 +367,17 @@ fun ReviewScreen(
                 )
             }
             if (showStats && reviewStats != null) {
-                StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
+                val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+                StatsDialog(
+                    StatsKind.REVIEWS,
+                    reviewStats,
+                    remember(studyDays) { studyTotals(studyDays, StudyKind.REVIEWS) },
+                    onMore = {
+                        showStats = false
+                        onOpenRegularity()
+                    },
+                    onDismiss = { showStats = false },
+                )
             }
         }
     }
