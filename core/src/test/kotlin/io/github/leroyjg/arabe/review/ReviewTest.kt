@@ -148,8 +148,12 @@ class ReviewPlannerTest {
                 var all = cards(grade, 0)
                 // Différents niveaux de solidité, pour voir tous les types d'exercices.
                 all = all.mapIndexed { i, c -> (0 until i % 4).fold(c) { acc, _ -> scheduler.review(acc, Grade.GOOD, acc.dueDay) } }
-                val session = planner.vocabularySession(all, today = 400, size = 40, allowTyping = allowTyping)
-                assertEquals(minOf(40, all.size), session.size)
+                val session = planner.vocabularySession(all, today = 400, allowTyping = allowTyping)
+                // Autant de mots que douze minutes en contiennent : un de plus dépasserait.
+                val costs = planner.prioritize(all, 400).map { planner.vocabularyCost(it, 400, allowTyping) }
+                assertTrue(costs.take(session.size).sum() <= ReviewPlanner.VOCABULARY_DAILY_SECONDS)
+                assertTrue(session.size == all.size || costs.take(session.size + 1).sum() > ReviewPlanner.VOCABULARY_DAILY_SECONDS)
+                assertTrue(session.size >= 30, "${session.size} mots")
                 assertEquals(session.size, session.map { it.screen.id }.toSet().size, "ids d'écrans uniques")
                 assertEquals(session.size, session.map { it.cardKey }.toSet().size, "un exercice par mot")
                 for (ex in session) {

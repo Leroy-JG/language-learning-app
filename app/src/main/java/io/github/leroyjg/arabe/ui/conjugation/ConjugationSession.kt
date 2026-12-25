@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.AppContainer
@@ -211,12 +210,11 @@ fun ConjugationSessionScreen(verb: String?, filter: String?, onClose: () -> Unit
                     container.badges.afterSession(sessionFacts(SessionFacts.Kind.CONJUGATION, finishedAt, r))
                 }
             }
-            val settings by container.settings.state.collectAsStateWithLifecycle()
             // Sans voyelles, كتبت vaut quatre personnes : elles sont toujours affichées ici.
             CompositionLocalProvider(
                 LocalReadingPrefs provides LocalReadingPrefs.current.copy(hideHarakat = false),
-                LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN, settings.instructionSetting),
-                LocalExplanationOnDemand provides Immersion.explanationOnDemand(Immersion.MIN, settings.instructionSetting),
+                LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(Immersion.MIN),
             ) {
                 Player(
                     vm,

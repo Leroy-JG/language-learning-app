@@ -27,14 +27,13 @@ fun OneScreen(one: One) {
     val a = one.activity
     val prefs = LocalReadingPrefs.current
     val shown = if ((a.file.type.isGraded || a.file.keepHarakat) && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
-    val setting = container.settings.current.instructionSetting
     val immersion = ready.course.chapter(a.chapterId)?.file?.immersion ?: 0
     CompositionLocalProvider(
         LocalReadingPrefs provides shown,
-        LocalInstructionStyle provides Immersion.styleFor(immersion, setting),
-        LocalRulesInArabic provides Immersion.rulesInArabic(immersion, setting),
-        LocalWordsInArabic provides Immersion.wordsInArabic(immersion, setting),
-        LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, setting),
+        LocalInstructionStyle provides Immersion.styleFor(immersion),
+        LocalRulesInArabic provides Immersion.rulesInArabic(immersion),
+        LocalWordsInArabic provides Immersion.wordsInArabic(immersion),
+        LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion),
     ) { Player(one.vm, Playback(ready.course, container.audio), {}) }
 }
 

@@ -145,15 +145,19 @@ class ReviewPlanner(
         prioritize(grammarCards(cards), today).firstOrNull()?.let { course.activity(it.key) }
 
     /**
-     * Séance de vocabulaire : jusqu'à [size] mots, choisis par priorité puis mélangés. Le type
-     * d'exercice suit la solidité du souvenir : reconnaître (arabe → français) quand il est fragile,
-     * retrouver l'arabe ensuite, l'écrire quand il est solide.
+     * Séance de vocabulaire : autant de mots de [cards] que [VOCABULARY_DAILY_SECONDS] en contient, les plus menacés
+     * d'oubli d'abord. L'app décide seule, l'élève ne règle pas un nombre de mots (demande de l'utilisateur, 25 décembre).
      */
-    fun vocabularySession(cards: List<ReviewCard>, today: Long, size: Int, allowTyping: Boolean): List<ReviewExercise> =
-        vocabularyExercises(prioritize(itemCards(cards), today).take(size).shuffled(random), allowTyping)
+    fun vocabularySession(cards: List<ReviewCard>, today: Long, allowTyping: Boolean): List<ReviewExercise> =
+        vocabularyFullSession(
+            fitting(prioritize(itemCards(cards), today), VOCABULARY_DAILY_SECONDS) { vocabularyCost(it, today, allowTyping) },
+            today,
+            allowTyping,
+        )
 
     /**
-     * Tous les mots de [cards], pour « Tout réviser » : par vagues de [VOCABULARY_SESSION_SIZE], les plus menacés d'oubli
+     * Tous les mots de [cards]. Le type d'exercice suit la solidité du souvenir : reconnaître (arabe → français) quand il
+     * est fragile, retrouver l'arabe ensuite, l'écrire quand il est solide. Par vagues de [VOCABULARY_SESSION_SIZE], les plus menacés d'oubli
      * d'abord (une longue séance peut s'interrompre), mélangés dans chaque vague.
      */
     fun vocabularyFullSession(cards: List<ReviewCard>, today: Long, allowTyping: Boolean): List<ReviewExercise> =
@@ -277,16 +281,16 @@ class ReviewPlanner(
      * Le bloc de révision du jour : les cartes dues aujourd'hui, les plus menacées d'oubli d'abord, tant que la durée
      * estimée tient dans [budgetSeconds] (la première carte y entre toujours). Les autres attendent le lendemain.
      */
-    fun dailyBlock(cards: List<ReviewCard>, today: Long, budgetSeconds: Int, cost: (ReviewCard) -> Int): List<String> {
-        val out = mutableListOf<String>()
+    fun dailyBlock(cards: List<ReviewCard>, today: Long, budgetSeconds: Int, cost: (ReviewCard) -> Int): List<String> =
+        fitting(cards.filter { scheduler.isDue(it, today) }.sortedBy { scheduler.retrievability(it, today) }, budgetSeconds, cost).map { it.key }
+
+    /** Les premières cartes de [cards], tant que leur durée estimée tient dans [budgetSeconds] (la première y entre toujours). */
+    private fun fitting(cards: List<ReviewCard>, budgetSeconds: Int, cost: (ReviewCard) -> Int): List<ReviewCard> {
         var used = 0
-        for (card in cards.filter { scheduler.isDue(it, today) }.sortedBy { scheduler.retrievability(it, today) }) {
-            val c = cost(card)
-            if (out.isNotEmpty() && used + c > budgetSeconds) break
-            used += c
-            out += card.key
-        }
-        return out
+        return cards.withIndex().takeWhile { (i, card) ->
+            used += cost(card)
+            i == 0 || used <= budgetSeconds
+        }.map { it.value }
     }
 
     /** Bloc du jour en vocabulaire : [VOCABULARY_DAILY_SECONDS] au plus. */
@@ -316,6 +320,7 @@ class ReviewPlanner(
         /** À partir de cette stabilité (jours), on écrit le mot. */
         const val TYPING_FROM = 15.0
 
+        /** Une vague de mots mélangés entre eux. */
         const val VOCABULARY_SESSION_SIZE = 12
         const val GRAMMAR_SESSION_SIZE = 8
 

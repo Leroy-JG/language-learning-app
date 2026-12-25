@@ -59,10 +59,10 @@ class CourseIndex(val course: Course) {
             .mapNotNull { course.item(it.key) }
         for (item in candidates) {
             if (item.id == target.id || item.kind != target.kind) continue
-            // Un mot de même sens serait juste aussi.
-            if (course.meanings.close(target, item)) continue
             val itemChapter = course.chapterOfItem(item.id) ?: continue
             if (itemChapter.levelId != levelId) continue
+            // Un mot de même sens serait juste aussi. (En dernier : c'est le contrôle le plus long.)
+            if (course.meanings.close(target, item)) continue
             val presentedIn = course.activities[firstPresentation.getValue(item.id).activity]
             when {
                 presentedIn.id == activity.id -> activityTier += item

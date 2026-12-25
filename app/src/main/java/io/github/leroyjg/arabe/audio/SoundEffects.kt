@@ -13,37 +13,44 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.SettingsRepository
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 
-/** Bruitages de l'app (bonne réponse, erreur, paire trouvée, fin de leçon), selon le réglage. */
+/**
+ * Bruitages de l'app (bonne réponse, erreur, paire trouvée, fin de leçon), selon le réglage. Comme les voix ([AudioPlayer]),
+ * ils ont leur propre fil : l'écran n'attend jamais le service audio d'Android.
+ */
 class SoundEffects(context: Context, private val settings: SettingsRepository) {
     enum class Effect { CORRECT, WRONG, PAIR, COMPLETE }
 
-    private val pool: SoundPool = SoundPool.Builder()
-        .setMaxStreams(3)
-        .setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_GAME)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build(),
-        )
-        .build()
-    private val loaded = mutableSetOf<Int>()
-    private val ids: Map<Effect, Int>
+    private val work = backgroundHandler("bruitages")
+
+    /** Les bruitages chargés et leurs numéros ; seul le fil [work] y touche. */
+    private lateinit var pool: SoundPool
+    private var ids: Map<Effect, Int> = emptyMap()
 
     init {
-        pool.setOnLoadCompleteListener { _, id, status -> if (status == 0) synchronized(loaded) { loaded += id } }
         val app = context.applicationContext
-        ids = mapOf(
-            Effect.CORRECT to pool.load(app, R.raw.sfx_correct, 1),
-            Effect.WRONG to pool.load(app, R.raw.sfx_wrong, 1),
-            Effect.PAIR to pool.load(app, R.raw.sfx_pair, 1),
-            Effect.COMPLETE to pool.load(app, R.raw.sfx_complete, 1),
-        )
+        work.post {
+            pool = SoundPool.Builder()
+                .setMaxStreams(3)
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_GAME)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(),
+                )
+                .build()
+            ids = mapOf(
+                Effect.CORRECT to pool.load(app, R.raw.sfx_correct, 1),
+                Effect.WRONG to pool.load(app, R.raw.sfx_wrong, 1),
+                Effect.PAIR to pool.load(app, R.raw.sfx_pair, 1),
+                Effect.COMPLETE to pool.load(app, R.raw.sfx_complete, 1),
+            )
+        }
     }
 
     fun play(effect: Effect) {
         if (!settings.current.soundEffects) return
-        val id = ids[effect] ?: return
-        if (synchronized(loaded) { id in loaded }) pool.play(id, VOLUME, VOLUME, 1, 0, 1f)
+        // Un bruitage pas encore chargé ne se joue pas (Android l'ignore).
+        work.post { ids[effect]?.let { pool.play(it, VOLUME, VOLUME, 1, 0, 1f) } }
     }
 
     private companion object {

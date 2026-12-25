@@ -95,6 +95,16 @@ Même méthode, pour les détails qui restaient : page `docs/maquettes/petits-ch
 | 6 | Jauge à côté des mots | **B, le petit trait** : le trait de Réviser en miniature, en trois parts | `MasteryGauge` |
 | 7 | Titres des encadrés | **A, garder** le surligneur | `Modifier.highlighted` |
 
+## La carte d'un chapitre (25 décembre)
+
+Demande de l'utilisateur, dans `ChapterCard` et `ChapterRing` (`HomeScreen.kt`) :
+
+- **Chapitre terminé** : un trait épais vert (4 dp) fait le tour de la carte, ouverte ou fermée. Plus de coche devant son nom.
+- **L'anneau d'avancement est plein**, de la couleur de la carte : le filigrane ne passe plus derrière la flèche.
+- **Un défi à relever n'écrit plus « Objectif : 12/20 »** (toujours pareil) : le premier défi du tome 1 s'ouvre sur une fiche qui
+  explique la règle (`medine-t1.q01.test#0`).
+- Contrôle : `tools/apercu-ecrans/run.sh termine termine:nuit`.
+
 ## Le mode sombre : les mêmes couleurs que le jour (23 décembre)
 
 Demande de l'utilisateur, après des maquettes (`docs/maquettes/nuit/index.html`) : pas de « couleurs pastel clair bizarres » la nuit. **Tout ce

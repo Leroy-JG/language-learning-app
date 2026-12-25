@@ -262,8 +262,10 @@ class Validator(
             if (f.screens.isEmpty()) err(w, "aucun écran")
             if (f.screens.none { it is Exercise }) warn(w, "aucun exercice")
             if (f.type.isGraded) {
-                f.screens.filterNot { it is QuestionScreen || it is MultiScreen }.forEach {
-                    err(it.id, "un quiz noté ne contient que des écrans question ou multi")
+                // Un défi peut s'ouvrir sur une fiche qui l'explique (le premier) ; un examen, mélangé, n'a que des questions.
+                val questions = if (f.type == ActivityType.TEST && f.screens.firstOrNull() is TipScreen) f.screens.drop(1) else f.screens
+                questions.filterNot { it is QuestionScreen || it is MultiScreen }.forEach {
+                    err(it.id, "un quiz noté ne contient que des écrans question ou multi (et une fiche au début d'un défi)")
                 }
             }
             if (f.type == ActivityType.LISTENING) checkListeningActivity(f)

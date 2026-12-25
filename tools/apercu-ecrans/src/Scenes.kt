@@ -122,6 +122,8 @@ object Scenes {
                 runBlocking { Fakes.progress.insertAll(rows) }
                 phone(w, h, d, f, dark, content = main) { shot(tag) }
             }
+            // Le premier chapitre terminé, toutes les cartes fermées.
+            "termine" -> { seedLessons(level("medine-t1"), 1); phone(w, h, d, f, dark, content = main) { pump(1500); tap("Fermer le chapitre"); pump(1500); shot(tag) } }
             "accueil-plein" -> { seedLessons(level("medine-t1"), 14); phone(w, h, d, f, dark, content = main) { shot(tag) } }
             "changer" -> {
                 seedLessons(level("medine-t1"), 14)
@@ -143,6 +145,7 @@ object Scenes {
             "tout" -> { seedAll(); toutReviser(w, h, d, f, dark, tag) }
             // La même séance pour plusieurs élèves, sans image : chaque réponse est-elle notée au bon endroit ?
             "tout-controle" -> toutControle()
+            "mots-controle" -> motsControle()
             "sons" -> sonsControle()
             // Réviser quand les mots du jour (et la grammaire) sont déjà faits : le bandeau dit ce qui reste.
             "reste-1" -> toutReste(setOf(CardKind.ITEM), w, h, d, f, dark, tag)

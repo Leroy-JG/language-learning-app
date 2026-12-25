@@ -79,7 +79,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
-import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
@@ -236,17 +235,6 @@ fun SettingsScreen() {
                         ),
                         selected = settings.arabicScale,
                     ) { v -> repo.update { it.copy(arabicScale = v) } }
-                    ChoiceRow(
-                        title = stringResource(R.string.settings_instructions),
-                        options = InstructionSetting.entries.toList(),
-                        labels = listOf(
-                            stringResource(R.string.settings_instructions_auto),
-                            stringResource(R.string.settings_instructions_french),
-                            stringResource(R.string.settings_instructions_arabic),
-                        ),
-                        selected = settings.instructionSetting,
-                        hint = if (settings.instructionSetting == InstructionSetting.AUTO) stringResource(R.string.settings_instructions_hint) else null,
-                    ) { v -> repo.update { it.copy(instructionSetting = v) } }
                 }
 
                 Section(stringResource(R.string.settings_section_audio)) {
@@ -283,12 +271,6 @@ fun SettingsScreen() {
                         null,
                         settings.typingInReview,
                     ) { v -> repo.update { it.copy(typingInReview = v) } }
-                    ChoiceRow(
-                        title = stringResource(R.string.settings_review_size),
-                        options = Settings.REVIEW_SIZES,
-                        labels = Settings.REVIEW_SIZES.map { stringResource(R.string.settings_review_size_value, it) },
-                        selected = settings.reviewSize,
-                    ) { v -> repo.update { it.copy(reviewSize = v) } }
                 }
 
                 Section(stringResource(R.string.settings_section_goal)) {
@@ -510,7 +492,7 @@ private fun ReminderRows(
 }
 
 @Composable
-private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>, selected: T, hint: String? = null, onSelect: (T) -> Unit) {
+private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>, selected: T, onSelect: (T) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -531,7 +513,6 @@ private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>,
                 }
             }
         }
-        hint?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 

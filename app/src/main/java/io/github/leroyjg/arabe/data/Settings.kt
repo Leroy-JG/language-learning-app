@@ -1,7 +1,6 @@
 package io.github.leroyjg.arabe.data
 
 import android.content.Context
-import io.github.leroyjg.arabe.content.InstructionSetting
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,10 +17,7 @@ data class Settings(
     val soundEffects: Boolean = true,
     val haptics: Boolean = true,
     val typingInReview: Boolean = true,
-    val reviewSize: Int = 12,
     val theme: ThemeMode = ThemeMode.SYSTEM,
-    /** Langue des consignes par défaut des exercices (voir docs/plan-immersion-arabe-t3.md). */
-    val instructionSetting: InstructionSetting = InstructionSetting.AUTO,
     /** Tome choisi à la main dans l'onglet « Apprendre » (null : celui de la prochaine leçon). */
     val chosenLevel: String? = null,
     /** Rappel quotidien des leçons (notification locale, sans Internet). */
@@ -40,7 +36,6 @@ data class Settings(
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
-        val REVIEW_SIZES = listOf(8, 12, 20)
         const val NEVER = -1L
     }
 }
@@ -72,10 +67,7 @@ class SettingsRepository(context: Context) {
             soundEffects = prefs.getBoolean(SOUND_EFFECTS, d.soundEffects),
             haptics = prefs.getBoolean(HAPTICS, d.haptics),
             typingInReview = prefs.getBoolean(TYPING_IN_REVIEW, d.typingInReview),
-            reviewSize = prefs.getInt(REVIEW_SIZE, d.reviewSize).takeIf { it in Settings.REVIEW_SIZES } ?: d.reviewSize,
             theme = ThemeMode.entries.firstOrNull { it.name == prefs.getString(THEME, null) } ?: d.theme,
-            instructionSetting = InstructionSetting.entries.firstOrNull { it.name == prefs.getString(INSTRUCTIONS, null) }
-                ?: d.instructionSetting,
             chosenLevel = prefs.getString(LEVEL, null),
             reminderEnabled = prefs.getBoolean(REMINDER, d.reminderEnabled),
             reminderHour = prefs.getInt(REMINDER_HOUR, d.reminderHour).takeIf { it in 0..23 } ?: d.reminderHour,
@@ -97,9 +89,7 @@ class SettingsRepository(context: Context) {
             .putBoolean(SOUND_EFFECTS, s.soundEffects)
             .putBoolean(HAPTICS, s.haptics)
             .putBoolean(TYPING_IN_REVIEW, s.typingInReview)
-            .putInt(REVIEW_SIZE, s.reviewSize)
             .putString(THEME, s.theme.name)
-            .putString(INSTRUCTIONS, s.instructionSetting.name)
             .putString(LEVEL, s.chosenLevel)
             .putBoolean(REMINDER, s.reminderEnabled)
             .putInt(REMINDER_HOUR, s.reminderHour)
@@ -120,9 +110,7 @@ class SettingsRepository(context: Context) {
         const val SOUND_EFFECTS = "effets_sonores"
         const val HAPTICS = "vibrations"
         const val TYPING_IN_REVIEW = "ecriture_revisions"
-        const val REVIEW_SIZE = "taille_revisions"
         const val THEME = "theme"
-        const val INSTRUCTIONS = "consignes"
         const val LEVEL = "tome"
         const val REMINDER = "rappel"
         const val REMINDER_HOUR = "heure_rappel"
