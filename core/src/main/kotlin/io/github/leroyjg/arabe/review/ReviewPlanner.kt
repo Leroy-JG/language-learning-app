@@ -239,9 +239,12 @@ class ReviewPlanner(
      */
     fun grammarSession(topic: Activity, withReminder: Boolean, size: Int = GRAMMAR_SESSION_SIZE): List<ReviewExercise> {
         val exercises = grammarExercises(topic)
-        val reminder = if (withReminder) topic.screens.filterIsInstance<TipScreen>() else emptyList()
+        val reminder = if (withReminder) reminders(topic) else emptyList()
         return (reminder + exercises.shuffled(random).take(size)).map { ReviewExercise(it, topic.id) }
     }
+
+    /** Le rappel de la règle : les astuces de la leçon, sauf une simple présentation ([TipScreen.review]). */
+    private fun reminders(topic: Activity): List<TipScreen> = topic.screens.filterIsInstance<TipScreen>().filter { it.review }
 
     // ------------------------------------------------------------ bloc de révision du jour
 
@@ -270,7 +273,7 @@ class ReviewPlanner(
         val average = exercises.sumOf { TimeEstimate.seconds(it) }.toDouble() / exercises.size
         val weak = scheduler.mastery(card, today) == Mastery.WEAK
         val count = minOf(exercises.size, if (weak) GRAMMAR_SESSION_SIZE else SHORT_GRAMMAR_EXERCISES)
-        val reminder = if (weak) topic.screens.filterIsInstance<TipScreen>().sumOf { TimeEstimate.seconds(it) } else 0
+        val reminder = if (weak) reminders(topic).sumOf { TimeEstimate.seconds(it) } else 0
         return (average * count).roundToInt() + reminder + errorMargin(card, today, count)
     }
 

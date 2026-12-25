@@ -128,7 +128,7 @@ object Audio {
                     is RappelBlock -> add(b.ar)
                     is CompareBlock -> b.rows.forEach { add(it.from.ar); add(it.to.ar) }
                     is BreakdownBlock -> add(b.ar)
-                    is ParagraphBlock, is TableBlock, is NoteBlock, is GalleryBlock -> Unit
+                    is ParagraphBlock, is TableBlock, is NoteBlock, is GalleryBlock, is IllustrationBlock -> Unit
                 }
             }
             is FillGapScreen -> add(fillGapSentence(screen))

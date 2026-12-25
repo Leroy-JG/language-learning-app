@@ -317,12 +317,17 @@ Blocs (à combiner librement, dans l'ordre voulu ; voir `docs/pedagogie.md` pour
 | `resume` | résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en **une phrase simple**, entièrement vocalisée, sans balise, avec sa traduction `fr` sur un appui (bouton « FR ») ; elle n'emploie que des termes déjà enseignés et ne dit rien qui ait des exceptions non signalées | `ar`, `fr` |
 | `rappel` | rappel de règle bilingue (immersion, **palier 5 et plus**, tome 4) : un paragraphe d'astuce de **rappel** (activité `review`) écrit en arabe — de préférence les mots du professeur —, entièrement vocalisé, sans balise, avec sa traduction `fr` (balisée comme un paragraphe) sur un appui (bouton « FR »). Quand les rappels ne s'ouvrent pas en arabe (palier inférieur à 5, ou réglage « Consignes des exercices » sur « Français »), seul le `fr` s'affiche, comme un paragraphe. Il n'emploie que des termes déjà enseignés ; le français traduit exactement l'arabe. Refusé dans un chapitre de palier inférieur à 5 | `ar`, `fr` |
 | `gallery` | 2 à 9 éléments **déjà présentés** (image, arabe, traduction), à toucher pour les écouter | `items`, `title?` |
+| `illustration` | un dessin fait pour l'astuce, centré sous le texte (`tools/illustrations/`, noms dans `Icons.ILLUSTRATIONS`) ; il ne dit rien de plus que le texte | `image` |
 
 ```json
 { "type": "compare", "rows": [ { "from": { "ar": "كِتَابٌ", "fr": "un livre" }, "to": { "ar": "الْكِتَابُ", "fr": "le livre" } } ] }
 { "type": "breakdown", "ar": "الْكِتَابُ", "fr": "le livre", "parts": [ { "ar": "الْ", "fr": "l'article" }, { "ar": "كِتَابُ", "fr": "livre" } ] }
 { "type": "note", "tone": "warning", "text": "Jamais l'article et le tanwin ensemble." }
+{ "type": "illustration", "image": "tomes" }
 ```
+
+`"review": false` sur une astuce : c'est une présentation, pas une règle. Elle s'affiche dans sa leçon, mais jamais comme rappel dans
+Réviser (exemple : `medine-t1.l01.intro#0`, « Les Tomes de Médine, c'est quoi ? »).
 
 ### 9.3 `mcq` : QCM sur un élément
 ```json
@@ -743,7 +748,7 @@ Conséquences :
 - `build` : un seul mot de 2 à 9 lettres ; au plus 3 `extra`, chacune une seule lettre.
 - `memory` : 3 à 6 éléments, textes et traductions différents ; en `icon-ar`, icônes présentes et différentes.
 - Blocs : `compare` 1 à 6 lignes ; `breakdown` 2 à 6 morceaux qui redonnent exactement le tout ;
-  `gallery` 2 à 9 éléments déjà présentés.
+  `gallery` 2 à 9 éléments déjà présentés ; `illustration` : un dessin connu (`Icons.ILLUSTRATIONS`).
 - Article vocalisé selon la règle lunaire / solaire (§3).
 - `synonyms` / `antonyms` d'un élément : textes arabes vocalisés, sans doublon (même sans harakat) ni synonyme à la fois contraire, et jamais le mot lui-même.
 - Pas de démonstratif masculin (`هٰذَا`, `ذٰلِكَ`) directement suivi d'un nom marqué féminin

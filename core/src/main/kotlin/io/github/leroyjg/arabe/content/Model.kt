@@ -187,7 +187,13 @@ data class PresentScreen(override val id: String, val item: String) : Screen
 
 @Serializable
 @SerialName("tip")
-data class TipScreen(override val id: String, val title: String, val blocks: List<Block>) : Screen
+data class TipScreen(
+    override val id: String,
+    val title: String,
+    val blocks: List<Block>,
+    /** Faux : une présentation, pas une règle ; l'astuce reste dans sa leçon et ne revient jamais comme rappel dans Réviser. */
+    val review: Boolean = true,
+) : Screen
 
 @Serializable
 enum class McqMode {
@@ -681,3 +687,8 @@ data class RappelBlock(val ar: String, val fr: String) : Block
 @Serializable
 @SerialName("gallery")
 data class GalleryBlock(val items: List<String>, val title: String? = null) : Block
+
+/** Dessin fait pour une astuce, centré ([Icons.ILLUSTRATIONS]) : il accompagne le texte et ne dit rien de plus que lui. */
+@Serializable
+@SerialName("illustration")
+data class IllustrationBlock(val image: String) : Block

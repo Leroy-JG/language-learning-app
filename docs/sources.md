@@ -251,6 +251,15 @@ Le validateur refuse هٰذَا ou ذٰلِكَ devant un nom marqué féminin, 
 
 ## Choix faits face aux supports
 
+**Premier écran de l'app, « Les Tomes de Médine, c'est quoi ? »** (`medine-t1.l01.intro#0`, 25 décembre, demande de l'utilisateur ; pas dans
+les supports du professeur) :
+- texte approuvé par l'utilisateur, qui a fait remplacer un encadré « Le savais-tu ? » par le dessin des quatre livres ;
+- auteur et université : fiche de « Madinah Arabic Reader » (archive.org) ; titre arabe : celui du livre, `دُرُوسُ اللُّغَةِ الْعَرَبِيَّةِ لِغَيْرِ
+  النَّاطِقِينَ بِهَا` ; public : les étudiants étrangers de l'université (libraires Sifatu Safwa et Al-Imen) ;
+- « quatre tomes » : l'édition courante, et les cours de l'app ; des bibliographies parlent de trois. Signalé à l'utilisateur ;
+- l'écran n'est pas une règle : `"review": false`, il ne revient pas dans Réviser. Il ne répète pas ce que dit le message de bienvenue
+  (savoir déjà lire l'arabe, l'ordre des tomes).
+
 - **Pluriel de مِفْتَاحٌ :** مَفَاتِيحُ en principal, avec la note « on trouve aussi مَفَاتِحُ » (la forme du PDF). Les deux formes sont attestées (Lisān al-ʿArab).
 - **سُكَّرٌ « garde la même forme au pluriel » :** précisé comme nom de matière.
 - **أَلْبَانٌ :** « des sortes de lait ».

@@ -83,6 +83,8 @@ def GAL(items, title=None):
     b["items"] = items
     return b
 
+def ILL(image): return {"type": "illustration", "image": image}
+
 # ---------- écrans ----------
 def tip(title, *blocks): return {"type": "tip", "title": title, "blocks": list(blocks)}
 def present(item): return {"type": "present", "item": item}

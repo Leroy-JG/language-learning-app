@@ -9,4 +9,9 @@ class IconImagesTest {
     fun `chaque icône du format a une image dans l'app`() {
         assertEquals(Icons.NAMES, IconImages.byName.keys)
     }
+
+    @Test
+    fun `chaque illustration du format a un dessin dans l'app`() {
+        assertEquals(Icons.ILLUSTRATIONS, IconImages.illustrations.keys)
+    }
 }

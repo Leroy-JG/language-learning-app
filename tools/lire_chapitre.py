@@ -16,6 +16,7 @@ def blk(b):
     if k=='breakdown': return f"BREAK {b['ar']} = {b['fr']} :: "+' + '.join(f"{p['ar']}({p['fr']})" for p in b['parts'])
     if k=='resume': return f"RESUME {b['ar']} = {b['fr']}"
     if k=='rappel': return f"RAPPEL {b['ar']} = {t(b['fr'])}"
+    if k=='illustration': return f"DESSIN {b['image']}"
     return str(b)
 def scr(s):
     k=s['type']; i=s['id'].split('#')[1]

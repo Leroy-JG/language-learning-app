@@ -72,6 +72,7 @@ prime sur tout : un bel exercice faux est pire que pas d'exercice.
 | `compare` | une **transformation** : indéfini → défini, singulier → pluriel, masculin → féminin, nominatif → génitif… | des formes sans lien de transformation |
 | `breakdown` | un mot ou un groupe **composé** : article + nom, particule collée (وَ, بِ, لِ), nom + pronom suffixe, annexion | un mot simple |
 | `gallery` | un **rappel visuel** de mots déjà vus (début de rappel, fin de thème) | des mots nouveaux (ils doivent passer par `present`) |
+| `illustration` | **présenter** quelque chose qui se voit (les quatre Tomes de Médine) | décorer une règle de grammaire |
 | `note` + `tone` | exception, piège, moyen de retenir, culture | le cœur de la règle (→ `paragraph`) |
 | `dialogue` | la langue en situation, avec les mots du chapitre | du vocabulaire jamais présenté |
 

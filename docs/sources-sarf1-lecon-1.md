@@ -19,6 +19,10 @@ modèle de page réutilisé), non versionné (droits d'auteur). Tout le contenu 
 
 ## Choix faits
 
+- **Écran d'ouverture « Le sarf, c'est quoi ? »** (`vocab-1#1`, 25 décembre, demande de l'utilisateur, texte et dessin validés par lui) : il
+  remplace « Une nouvelle matière : le sarf ». La science de la construction des mots, la différence avec le nahw, la racine de trois
+  lettres (« la plupart ») et la famille de `كَتَبَ`, avec les traductions des cartes. Dessin `sarf` : une plante, la racine `ك ت ب` en
+  or, quatre mots sur les feuilles (comme l'icône du cours).
 - **Titre** : celui du plan (`tools/sarf-1_plan.json`), « Le sarf et la balance des mots », `الصَّرْفُ وَالْمِيزَانُ الصَّرْفِيُّ`
   (les deux titres de diapositives du PDF) : confirmé. Palier d'immersion 7.
 - **Définition du nahw** (point 1 du § 6 de la vue d'ensemble) : lue sur le PDF : `عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ`

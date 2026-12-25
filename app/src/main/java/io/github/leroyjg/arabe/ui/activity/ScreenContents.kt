@@ -57,6 +57,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -79,6 +80,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ExampleBlock
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.GalleryBlock
+import io.github.leroyjg.arabe.content.IllustrationBlock
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.MatchMode
 import io.github.leroyjg.arabe.content.McqMode
@@ -294,6 +296,7 @@ fun TipContent(screen: TipScreen, playback: Playback) {
             is CompareBlock -> CompareView(block, playback)
             is BreakdownBlock -> BreakdownView(block, playback)
             is GalleryBlock -> GalleryView(block, playback)
+            is IllustrationBlock -> IllustrationView(block)
             is ResumeBlock -> ResumeView(block, playback)
             is RappelBlock -> RappelView(block, playback)
         }
@@ -484,6 +487,17 @@ private fun GalleryView(block: GalleryBlock, playback: Playback) {
 private const val GALLERY_COLUMNS = 3
 private val GALLERY_GAP = 10.dp
 private val GALLERY_PADDING = 8.dp
+
+/** Dessin d'une astuce, centré sous le texte ; décoratif : le texte dit déjà ce qu'il montre. */
+@Composable
+private fun IllustrationView(block: IllustrationBlock) {
+    val image = IconImages.illustrations[block.image] ?: return
+    Box(Modifier.fillMaxWidth().padding(top = 18.dp), contentAlignment = Alignment.Center) {
+        Image(painterResource(image), contentDescription = null, modifier = Modifier.widthIn(max = ILLUSTRATION_WIDTH).fillMaxWidth(), contentScale = ContentScale.FillWidth)
+    }
+}
+
+private val ILLUSTRATION_WIDTH = 280.dp
 
 @Composable
 private fun ExampleCard(block: ExampleBlock, playback: Playback) {

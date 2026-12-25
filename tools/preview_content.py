@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 ICONS = {
     "house": "🏠", "mosque": "🕌", "door": "🚪", "book": "📕", "pen": "🖊️", "key": "🔑",
@@ -126,6 +127,9 @@ def render_screen(sc, screens_by_id):
                 parts.append(f'<p class="ex">🧩 {ar(b["ar"])} — {fr(b["fr"])}<br>= {pieces}</p>')
             elif b["type"] == "gallery":
                 parts.append("<p>🖼️ " + " · ".join(item_line(i) for i in b["items"]) + "</p>")
+            elif b["type"] == "illustration":
+                dessin = Path(__file__).resolve().parent / "illustrations" / (b["image"] + ".svg")
+                parts.append(f'<div style="max-width:280px;margin:12px auto">{dessin.read_text(encoding="utf-8")}</div>')
             elif b["type"] == "example":
                 parts.append(f'<p class="ex">🔊 {ar(b["ar"])} — {fr(b["fr"])}</p>')
             elif b["type"] == "resume":

@@ -192,7 +192,7 @@ def entrees(sorte: str, s: list[dict], it: dict[str, dict]) -> list[dict]:
             bouts = []
 
             def cueillir(o, cle: str = "") -> None:
-                if isinstance(o, str) and cle not in ("type", "icon", "tone", "color", "item"):
+                if isinstance(o, str) and cle not in ("type", "icon", "tone", "color", "item", "image"):
                     bouts.append(propre(o))
                 elif isinstance(o, dict):
                     if set(o) & {"ar", "fr"} and all(isinstance(v, str) for v in o.values()):

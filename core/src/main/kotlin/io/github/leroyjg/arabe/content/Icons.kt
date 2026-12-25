@@ -20,6 +20,9 @@ object Icons {
         "circle_red", "circle_green", "circle_blue", "circle_black", "circle_white", "circle_yellow", "cup",
     )
 
+    /** Dessins des astuces (bloc `illustration`), plus larges qu'une image de mot. Chaque nom a son dessin dans l'app (même test). */
+    val ILLUSTRATIONS: Set<String> = setOf("tomes", "sarf", "ajroumiya")
+
     /**
      * Images qu'on peut prendre l'une pour l'autre : devant un médecin, « un homme » est juste aussi ; le thé est servi
      * dans une tasse. Leurs mots ne se trouvent jamais ensemble dans une question « Qu'est-ce que c'est ? ».
