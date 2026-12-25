@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import io.github.leroyjg.arabe.data.ActivityResultEntity
+import io.github.leroyjg.arabe.data.StudyRecord
 import io.github.leroyjg.arabe.engine.PreparedMatch
 import io.github.leroyjg.arabe.engine.PreparedMemory
 import io.github.leroyjg.arabe.ui.activity.PlayerViewModel
@@ -26,10 +27,10 @@ private fun seedStreak(days: Int) {
     runBlocking { Fakes.progress.insertAll(rows) }
 }
 
-/** Les [n] premiers chapitres du tome 1 finis, et trois leçons du suivant. */
-private fun seedChapters(n: Int) {
+/** Les [n] premiers chapitres du tome 1 finis, et [more] leçons du suivant. */
+private fun seedChapters(n: Int, more: Int = 3) {
     seedLessons(level("medine-t1"), n)
-    val rows = level("medine-t1").chapters[n].activities.take(3).map { a -> ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis(), localDate = LocalDate.now().toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
+    val rows = level("medine-t1").chapters[n].activities.take(more).map { a -> ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis(), localDate = LocalDate.now().toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
     runBlocking { Fakes.progress.insertAll(rows) }
 }
 
@@ -67,6 +68,28 @@ object Fiche {
                     tap("Réviser"); tap("Conjugaison"); pump(1500); tap("il est sorti"); pump(1500); shot("$tag-passe")
                     tap("Présent"); pump(900); shot("$tag-present")
                 }
+            }
+            // La fenêtre qui présente une leçon : son titre, sa durée, « Commencer ».
+            "feuille" -> { seedStreak(streak); seedChapters(3, 2); phone(w, h, d, 1f, dark, content = main) { tap("À la maison"); pump(1500); shot(tag) } }
+            // La fin d'une leçon jouée sans faute.
+            "fin" -> {
+                val a = ready.course.activity("medine-t1.l01.vocab-1")!!
+                val vm = PlayerViewModel(ready.course, ready.index, a.screens, SessionKind.Lesson(a)) {}
+                phone(w, h, d, 1f, dark, content = { PlayedScreen(vm, a) }) {
+                    var guard = 0
+                    while (vm.result == null && guard++ < 200) runOnUiThread { if (vm.prepared != null) answerRight(vm); vm.next() }
+                    pump(2500); shot(tag)
+                }
+            }
+            // « Ma régularité » : la série, les douze dernières semaines, le temps d'étude (une vingtaine de minutes par jour).
+            "regularite" -> {
+                seedLessons(level("medine-t1"), 14)
+                (0 until 84).filter { it < streak || (it * 7) % 11 !in listOf(0, 4, 9) }.forEach { d0 ->
+                    val a = level("medine-t1").chapters.first().activities.first()
+                    runBlocking { Fakes.progress.insertAll(listOf(ActivityResultEntity(activityId = a.id, finishedAt = 0, localDate = LocalDate.now().minusDays(d0.toLong()).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true))) }
+                }
+                container.studyTime.replaceAll((0 until 84).map { StudyRecord(LocalDate.now().minusDays(it.toLong()).toString(), (14 + it * 5 % 9) * 60_000L, 5 * 60_000L, 2 * 60_000L, 60_000L) })
+                phone(w, h, d, 1f, dark, content = main) { tap("Ta série"); shot(tag) }
             }
             "badges" -> { seedLessons(level("medine-t1"), 35); seedLessons(level("medine-t2"), 20); container.badges.attach(ready.course); Thread.sleep(2500); phone(w, h, d, 1f, dark, content = { io.github.leroyjg.arabe.ui.badges.BadgesScreen(onBack = {}) }) { shot(tag) } }
             else -> {
