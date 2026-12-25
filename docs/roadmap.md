@@ -46,6 +46,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Retours du 25 décembre :** carte d'un chapitre terminé entourée de vert, sans coche, anneau plein ; plus d'objectif écrit sur les
   défis, le premier s'ouvre sur une fiche qui explique la règle ; réglages « Mots par séance » et « Consignes des exercices » retirés
   (l'app décide ; « Vitesse de la voix » aussi, remplacé par une tortue à côté des mots, `docs/design.md` : `docs/charge-revisions.md`, `docs/content-format.md`).
+- **Suite du 25 décembre :** la tortue n'a plus d'œil et son ralenti dure 5 % de plus (codé, pas encore compilé, à sa demande) ; petite fenêtre et écran
+  « Ma régularité » : plan et maquette proposés, en attente de sa réponse (`docs/regularite.md`).
 - **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
   bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
 - **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).

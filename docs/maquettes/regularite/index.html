@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loura, ma régularité</title>
+<meta name="claude:search" content="Maquette de l'écran « Ma régularité » de l'app Loura : la petite fenêtre avec sa croix et « Voir plus », puis l'écran complet, un mois à la fois, où chaque jour est un trait vert et doré. On change de mois et on touche un jour pour voir ce qui a été fait. Suivi d'habitude, calendrier d'étude, temps passé.">
+<style>
+@font-face{font-family:Baloo;font-weight:400;src:url(../../../app/src/main/res/font/baloo2_regular.ttf)}
+@font-face{font-family:Baloo;font-weight:500;src:url(../../../app/src/main/res/font/baloo2_medium.ttf)}
+@font-face{font-family:Baloo;font-weight:600;src:url(../../../app/src/main/res/font/baloo2_semibold.ttf)}
+@font-face{font-family:Baloo;font-weight:700;src:url(../../../app/src/main/res/font/baloo2_bold.ttf)}
+@font-face{font-family:Baloo;font-weight:800;src:url(../../../app/src/main/res/font/baloo2_extrabold.ttf)}
+
+:root{color-scheme:light dark;
+--fond:light-dark(#F6F4EE,#0E1411);--carte:light-dark(#fff,#161E1A);--encre:light-dark(#1B1F1C,#E3E8E4);--gris:light-dark(#5A5E57,#A9B5AE);
+--bord:light-dark(#CBC7BB,#3A4640);--filet:light-dark(#E3DFD4,#2C3631);--accent:light-dark(#0B7A4B,#F2F5F2);--choisi:light-dark(#E9F4EE,#1C2A23);
+--vert:#0B7A4B;--nuit:#064A2E;--or:#DDA62F;--bec:#E5BE5C;--surligne:light-dark(#F7D978,#A87412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.5 Baloo,"Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+svg{display:block}
+.bande{padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.large{max-width:1080px;margin:auto;display:grid;gap:clamp(26px,4vw,64px);align-items:center}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.04;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,36px);line-height:1.1;font-weight:700;margin-bottom:10px;text-wrap:balance}
+.txt p{max-width:46ch;margin-top:12px}
+.haut{background:var(--nuit);color:#fff}
+.haut p{color:#DCEBE2;font-size:19px}
+.lam{height:62px;margin-bottom:16px}
+.quatre{background:var(--carte);color:var(--encre);border-radius:24px;padding:20px 14px 16px;margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:15px;line-height:1.2;max-width:470px}
+.quatre svg{width:100%;height:96px}
+.quatre i{display:block;height:7px;margin-bottom:10px;background:var(--vert)}
+.quatre div:first-child i{margin-left:calc(50% - 9px)}
+.quatre div:nth-child(3) i{background:var(--or);margin-right:calc(50% - 9px)}
+.quatre div:last-child i{background:linear-gradient(var(--bord),var(--bord)) 0 2px/100% 1.5px no-repeat;margin-left:calc(9px - 50%)}
+.points{list-style:none;margin-top:24px;display:grid;gap:12px;max-width:50ch}
+.points li{padding-left:26px;position:relative;color:#DCEBE2;line-height:1.4}
+.points li svg{position:absolute;left:2px;top:7px;width:12px;height:12px}
+.points b{color:#fff;font-weight:700}
+.exemple{color:var(--gris);font-size:14px;text-align:center;margin-top:12px}
+.haut .exemple{color:#BFD8CB;font-size:15px}
+
+/* le téléphone */
+.tel{width:100%;max-width:384px;margin:auto;background:var(--fond);color:var(--encre);border-radius:38px;box-shadow:0 0 0 8px #0A0F0C,0 0 0 9.5px #3A4640,0 24px 60px #0005;overflow:hidden;padding:10px 0 26px;position:relative;font-size:14px;line-height:1.35}
+.heure{font-weight:600;font-size:13px;padding:2px 26px 6px}
+.barre{display:flex;align-items:center;gap:2px;padding:0 6px 8px}
+.barre h3,.fen h3{font-size:24px;font-weight:700;line-height:1.2}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:currentColor}
+.carte{background:var(--carte);border-radius:22px;margin:0 14px 12px;padding:16px}
+.duo{display:grid;grid-template-columns:1fr 1px 1fr;text-align:center}
+.duo>i{background:var(--filet);margin:4px 0}
+.duo div>span{display:flex;gap:8px;justify-content:center;align-items:center;font-size:26px;font-weight:700;line-height:1.15}
+.duo svg{width:28px;height:28px}
+.duo small{display:block;font-size:14px;color:var(--gris)}
+.duo small+small{font-size:13px}
+.mois{padding:8px 12px 14px}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.nav b{font-size:19px;font-weight:700}
+.nav .ic:disabled{opacity:.25;cursor:default}
+.tete{display:flex;align-items:baseline;justify-content:space-between;padding:2px 6px 10px}
+.tete strong{font-size:30px;font-weight:700;line-height:1.1}
+.tete span{color:var(--gris);font-size:15px}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 52px}
+.sem.noms{color:var(--gris);font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.ligne{position:relative}
+.ligne::before{content:"";position:absolute;left:3px;right:52px;top:60px;height:1.5px;background:var(--bord)}
+.jour{position:relative;height:82px;border-radius:11px;text-align:center}
+.jour svg{width:100%;height:58px;position:relative}
+.jour i{position:absolute;top:58px;height:4px;left:calc(50% - 5.5px);right:calc(50% - 5.5px);background:var(--vert)}
+.jour i.o{background:var(--or)}.jour i.g{left:0}.jour i.d{right:0}
+.jour em{margin-top:5px!important;position:relative}
+.voisin svg,.voisin em{opacity:.38}
+.jour.voisin i{background:color-mix(in srgb,var(--vert) 38%,var(--carte))}.jour.voisin i.o{background:color-mix(in srgb,var(--or) 38%,var(--carte))}
+.case.voisin{opacity:.4}
+.jour em,.case em{font-style:normal;display:inline-block;font-size:12.5px;line-height:16px;font-weight:500;color:var(--gris);padding:0 5px;margin-top:3px}
+.jour.auj em{color:var(--encre);font-weight:700;background:linear-gradient(100deg,transparent 7%,var(--surligne) 8% 92%,transparent 93%)}
+.jour.apres em{opacity:.5}
+button.jour:hover,button.jour.vu{background:var(--choisi)}
+.total{align-self:start;text-align:right;font-size:13px;font-weight:600;color:var(--gris);padding:43px 2px 0 0;white-space:nowrap}
+.temps{border-top:1px solid var(--filet);margin:6px 4px 0;padding-top:10px}
+.temps div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0}
+.temps dt{display:flex;align-items:center;gap:9px}
+.temps dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.temps .g{font-size:16px;font-weight:600}
+.temps .g dd{font-size:17px;font-weight:700}
+.temps .p{color:var(--gris);padding-left:20px;font-size:14.5px}
+.pt{width:11px;height:11px;flex:none}
+.tout h4{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.3}
+.tout .temps{border:0;margin:0;padding:0;font-size:15px}
+
+/* le calendrier (B) */
+.cal .sem{grid-template-columns:repeat(7,minmax(0,1fr)) 52px;margin-bottom:5px}
+.cal .noms{margin-bottom:6px}
+.case{position:relative;aspect-ratio:1;border-radius:10px;margin-right:5px;display:grid;place-items:center;background:color-mix(in srgb,var(--bord) 45%,var(--carte))}
+.case em{font-size:14px;font-weight:600;margin:0;color:var(--encre)}
+.case[data-n="0"] em{color:var(--gris)}
+.case[data-n="1"]{background:color-mix(in srgb,var(--vert) 30%,var(--carte))}
+.case[data-n="2"]{background:color-mix(in srgb,var(--vert) 58%,var(--carte))}
+.case[data-n="3"]{background:color-mix(in srgb,var(--vert) 82%,var(--carte))}
+.case[data-n="4"]{background:var(--vert)}
+.case[data-n="2"] em,.case[data-n="3"] em,.case[data-n="4"] em{color:#fff}
+.case.auj{box-shadow:0 0 0 2px var(--encre)}
+.case.apres{background:none}.case.apres em{opacity:.5;color:var(--gris)}
+.case .pt{position:absolute;bottom:3px;width:8px;height:8px}
+.cal .total{padding:0;align-self:center}
+.leg{display:flex;align-items:center;gap:5px;color:var(--gris);font-size:13px;padding:6px 4px 2px}
+.leg .case{width:15px;border-radius:4px;margin:0;aspect-ratio:1}
+.leg .pt{width:10px;height:10px;margin-left:14px}
+
+/* la petite fenêtre */
+.voile{background:light-dark(#A7A6A2,#090D0B);border-radius:38px;padding:34px 16px;max-width:384px;width:100%;margin:auto;font-size:14px;line-height:1.35}
+.fen{transition:opacity .2s;background:var(--carte);border-radius:28px;padding:18px 20px 10px;position:relative;display:grid;gap:13px}
+.fen>.ic{position:absolute;right:6px;top:6px;color:var(--gris)}
+.fen .serie{display:flex;align-items:center;gap:12px}
+.fen .serie svg{width:46px;height:46px}
+.fen .serie b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.fen small{font-size:13px;color:var(--gris);display:block}
+.fen h4{margin:0;font-size:14.5px;font-weight:600}
+.fen .duo span{font-size:24px}
+.grille{display:grid;grid-template-columns:14px repeat(12,minmax(0,1fr));grid-auto-flow:row;gap:3px}
+.grille i{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--bord) 60%,var(--carte))}
+.grille i.f{background:var(--vert)}.grille i.a{box-shadow:0 0 0 1.5px var(--encre)}.grille i.v{background:none}
+.grille span{font-size:10px;line-height:1;align-self:center;color:var(--gris)}
+.duree{border-top:1px solid var(--filet);padding-top:13px;display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center}
+.duree svg{width:30px;height:30px}
+.duree>b{font-size:22px;font-weight:700}
+.plus{justify-self:end;color:var(--accent);font-weight:700;font-size:16px;padding:12px 14px;margin:-8px -8px 0 0}
+
+/* la fiche d'un jour */
+.fiche{background:var(--carte);color:var(--encre);border-radius:28px 28px 0 0;padding:10px 24px 26px;font-size:15px;line-height:1.4}
+.fiche>u{display:block;width:34px;height:4px;border-radius:4px;background:var(--bord);margin:0 auto 14px}
+.fiche header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.fiche header h3{font-size:22px;font-weight:700;line-height:1.2}
+.fiche header b{font-size:22px;white-space:nowrap}
+.fiche ul{list-style:none;padding:0 0 6px 20px;color:var(--gris)}
+.fiche .temps{margin:0}
+#voileur{position:fixed;inset:0;background:#0007;z-index:8;opacity:0;pointer-events:none;transition:opacity .2s}
+#tiroir{position:fixed;left:50%;bottom:0;width:min(100%,430px);transform:translate(-50%,105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);z-index:9;visibility:hidden}
+.ouvert #voileur{opacity:1;pointer-events:auto}.ouvert #tiroir{transform:translate(-50%,0);visibility:visible}
+.posee{max-width:400px;width:100%;margin-top:26px;border-radius:26px 26px 20px 20px;overflow:hidden}
+.posee .fiche{border-radius:0;padding-bottom:18px}
+.autre{background:light-dark(#E9E4D6,#121915)}
+.seul{max-width:384px;width:100%;margin:auto;font-size:14px;line-height:1.35}
+.seul .carte{margin:0}
+@media(min-width:820px){
+ .large{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+ .haut .large{align-items:start;row-gap:0;grid-template-rows:auto 1fr}
+ .ecr{grid-column:2;grid-row:1/3}
+}
+@media(min-width:1020px){.large.trois{max-width:1160px;grid-template-columns:minmax(0,1fr) minmax(0,372px) minmax(0,372px);gap:28px}}
+@media(min-width:820px) and (max-width:1019px){.large.trois{grid-template-columns:repeat(2,minmax(0,1fr))}.trois .txt{grid-column:1/3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bande haut">
+ <div class="large">
+  <div class="txt">
+   <svg class="lam" viewBox="0 0 125.4 168.2" fill="#fff" role="img" aria-label="Le logo de Loura"><path d="M89.7 41.8L92.9 83.7L93.4 101.8L92.4 112.4L89.8 119.6L85.1 125.2L76.9 129.2L64.6 131.2L47.4 131.5L33.6 129L23 122.6L15.7 112.8L11.9 100.6L11.9 90.7L16 77.6L15.8 73.6L12.2 71.8L8.8 74L4 85.5L0.1 103.9L0.5 118L4.5 133.2L12.1 146L22.3 155.8L36.3 163.5L51.4 167.4L67.1 168.1L84.4 165L97.2 159.5L107.5 151.7L115.8 141.5L121.4 129.2L125.1 109.5L125 84.5L120.8 28.2Z"/><path fill="#E5BE5C" d="M87.7 13.7L89.4 37L120.4 23.4L119 0Z"/></svg>
+   <h1>Un mois, une page d'écriture</h1>
+   <p>Une ligne par semaine, un trait par jour, comme celui du logo. Plus le trait est haut, plus tu as étudié.</p>
+   <p>Quand les jours se suivent, les traits se lient, comme les lettres d'un mot arabe. Un jour manqué, et la ligne se coupe.</p>
+   <div class="quatre" id="quatre"></div>
+  </div>
+  <div class="ecr"><div class="tel" id="a"></div><p class="exemple">Chiffres d'exemple. Change de mois, touche un jour.</p></div>
+  <div class="suite">
+   <ul class="points">
+    <li><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#E5BE5C" d="M6.9 .4L11.6 6.9L5.1 11.6L.4 5.1Z"/></svg><b>Jours d'affilée.</b> Tes deux séries côte à côte, avec leur record.</li>
+    <li><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#E5BE5C" d="M6.9 .4L11.6 6.9L5.1 11.6L.4 5.1Z"/></svg><b>Le mois.</b> Le temps total, les jours étudiés, et le temps de chaque semaine au bout de sa ligne.</li>
+    <li><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#E5BE5C" d="M6.9 .4L11.6 6.9L5.1 11.6L.4 5.1Z"/></svg><b>Leçons et révision.</b> Où passe ton temps, avec le détail de la révision.</li>
+    <li><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#E5BE5C" d="M6.9 .4L11.6 6.9L5.1 11.6L.4 5.1Z"/></svg><b>Depuis le début.</b> Ton total, tes jours, ta plus longue journée.</li>
+    <li><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#E5BE5C" d="M6.9 .4L11.6 6.9L5.1 11.6L.4 5.1Z"/></svg><b>Un jour touché.</b> Sa fiche monte du bas, comme celle d'une leçon.</li>
+   </ul>
+   <div class="posee" id="j"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="bande">
+ <div class="large trois">
+  <div class="txt"><h2>La petite fenêtre</h2>
+   <p>La croix ferme, « Voir plus » ouvre l'écran, et « Ce mois » arrive sous « Cette semaine ».</p>
+   <p>Depuis Réviser, elle montre aussi le temps de révision, qui n'y est pas aujourd'hui.</p></div>
+  <div class="voile" id="f1"></div>
+  <div class="voile" id="f2"></div>
+ </div>
+</section>
+
+<section class="bande autre">
+ <div class="large">
+  <div class="txt"><h2>L'autre façon : un calendrier</h2>
+   <p>Plus classique, et plus court. La case est plus foncée quand tu as étudié plus longtemps ; un point doré marque la révision.</p>
+   <p>On repère vite une date, mais on voit moins bien les jours qui se suivent et la part de la révision. Le reste de l'écran ne change pas.</p></div>
+  <div class="seul" id="b"></div>
+ </div>
+</section>
+</main>
+
+<div id="voileur"></div>
+<div id="tiroir" role="dialog" aria-modal="true" aria-label="Le détail du jour"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const NOMS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const maj=t=>t[0].toUpperCase()+t.slice(1);
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const cle=d=>d.getFullYear()*1e4+d.getMonth()*100+d.getDate();
+const lundi=d=>plus(d,-((d.getDay()+6)%7));
+const duree=m=>m<60?m+'\u00a0min':(m%60?`${m/60|0}\u00a0h\u00a0${String(m%60).padStart(2,'0')}`:m/60+'\u00a0h');
+
+// ---------- un exemple : trois mois d'étude (minutes de leçons, vocabulaire, grammaire, conjugaison)
+const DEBUT=new Date(2026,9,12),AUJ=new Date(2026,11,25),COMPTE=new Date(2026,10,1);
+const DEC=[[22,8,0,0],[15,6,4,0],[0,9,0,0],[28,7,5,0],0,[35,10,0,0],[18,8,0,4],[24,6,5,4],[12,9,0,3],[30,8,4,5],0,[41,9,6,5],0,[16,8,4,4],[0,10,5,3],[26,7,0,5],[33,9,6,4],[14,0,0,0],[21,8,0,0],[44,12,7,5],[19,8,4,3],[27,9,5,5],[25,7,0,5],[31,10,6,4],[18,7,0,0]];
+const TITRES=[["Chapitre 1","Les trois sortes de mots","La maison et la mosquée","Les objets de la maison","Pluriels : lieux et objets","Poser des questions","Qu'est-ce que c'est ?","Les personnes","Des animaux et un mouchoir","Pluriels : personnes, animaux et choses","Au marché","Bilan du chapitre 1"],["Chapitre 2","Rappel : ce que tu sais déjà","Questions sur ce qui est loin","Classer les mots","À la mosquée et à table","Les pluriels","Dans la cour de la mosquée","Chez Ḥāmid","Bilan du chapitre 2"],["Chapitre 3","L'indéfini et le défini","Ouvert, cassé, neuf, assis, debout","« Le stylo est cassé »","Les lettres lunaires","L'eau, le pain, le jardin…","Les lettres solaires","Le vêtement, l'or, la viande…","Le corps","Lune ou soleil ?","Les pluriels","Le déjeuner","Bilan du chapitre 3"],["Chapitre 4","La fin des mots change","Dans, sur, de, vers","À la maison","Où est… ?","À la maison","Les noms propres","Les voyelles finales","Le tanwin, signe du nom","Les noms sans tanwin","Tanwin ou pas ?","Les pays","D'où viens-tu ?","L'école, la ville et le ciel","Sortir et aller","En classe","Lis et écris","Nom ou particule ?","Les pluriels","Bilan du chapitre 4"],["Défi 1","Défi 1"],["Chapitre 5","Trois cas, trois voyelles","L'annexion : dire « de »","La famille","Les règles de l'annexion","S'entraîner à l'annexion","L'annexion dans la phrase","Docteur, cheikh, ministre…","À qui est… ?","La voiture, le sac et la rue","Près, loin, sous, là-bas","Annexions : les voyelles finales","Allah, le Coran, la Kaaba et le Messager","Lire des phrases du livre","Appeler quelqu'un","Appelle-les !","Le livre de qui ?","Les pluriels","Bilan du chapitre 5"],["Défi 2","Défi 2"],["Chapitre 6","Ceci est… au féminin","Quel « ceci » choisir ?","Noms masculins, noms féminins","Les trois signes du féminin","Repère le féminin","Du masculin au féminin","Beau, rapide, très…","Accorde-les !","Dans la maison","Ferme, vélo et fenêtre","Lis et comprends","Le corps et la famille","Féminins sans signe","Un homme nommé Ḥamza","Exercice 1 du livre","À qui est… ? Le lām de l'appartenance","Louange et Orient","À qui est… ?","Qui est-ce ? Qu'est-ce que c'est ?","Les pluriels","À qui est-ce ?","Bilan du chapitre 6"],["Chapitre 7","Cela, au féminin","Les quatre démonstratifs","Ceci ou cela ?","Le nom désigné","À la ferme et au jardin","Les gens, grands et petits","Lis et écris : l'exercice du livre","Le premier terme décide","Qui est-ce, là-bas ?","Les pluriels","Dans la cour, les montres et les voitures","Bilan du chapitre 7"],["Chapitre 8","La phrase complète","Sujet et prédicat","S'asseoir, écrire, revenir","La phrase verbale","Nominale ou verbale ?","Le substitutif","Cet homme, ce garçon…","Quel est son nom ?","Au-dessus, devant, derrière","Les adverbes de lieu","Où sont-ils ?","Hôpital, mihrab, couteau et pays","Au pays et à l'hôpital","Le commerçant et le médecin","Les pluriels","À l'hôpital et à la mosquée","Bilan du chapitre 8"],["Défi 3","Défi 3"],["Chapitre 9","Le nom et son adjectif","Grand, petit, long, court","Nom ou adjectif ?","Avec ou sans adjectif","L'adjectif s'accorde","Les langues","Groupe de mots ou phrase ?","Fruits, oiseaux et jours","En ville et à l'école","Accorde l'adjectif","Choses et qualités","Faim, soif, colère…","Des adjectifs sans tanwin","Exercice 4 : lis et réponds","Exercice 1 : lis et écris","Exercices 2 et 3 : complète","Chez le directeur","À qui est… ? Où est… ?","Les pluriels","Deux étudiants","Bilan du chapitre 9"],["Défi 4","Défi 4"],["Révision 1","Ceci, cela","Qui ? Quoi ? Où ?","Défini ou indéfini ?","Masculin ou féminin ?","Les prépositions","Les trois cas","La phrase et le verbe","Du dimanche au mercredi","Ici et là-bas","Du jeudi au samedi","En classe","Qu'y a-t-il ?","Content, triste, excellent","À l'école : réussir, réviser, habiter","Pourquoi ? Parce que…","Saluer et répondre","Petits mots utiles","Le résultat de l'examen","La prière de l'aube","Un nouvel étudiant","Le matin : se lever, s'habiller, se dépêcher","Zayd et la prière de l'aube","Les pluriels","Bilan de la révision 1"],["Chapitre 10","Les pronoms","Moi, toi, nous","Lui, elle, eux","Le pronom, sujet de la phrase","Un pronom collé au nom","La famille et les proches","Père et frère : deux noms à part","Mon, ton, son : les huit noms du livre","Lui ou elle ? (exercice 2 du livre)","Préposition + pronom","Avec, un seul","Pays et langues","Questions et réponses (exercices du livre)","Qui es-tu ? Qui est-ce ?","Les langues et les parents","Les pluriels","La famille de Muḥammad","Bilan du chapitre 10"],["Défi 5","Défi 5"]];
+const file=TITRES.flatMap(([c,...t])=>t.map(x=>[c,x]));
+let graine=11,rang=0;const hasard=()=>(graine=graine*16807%2147483647)/2147483647;
+const J={};
+for(let d=DEBUT;d<=AUJ;d=plus(d,1)){
+ let v;
+ if(d.getMonth()===11)v=DEC[d.getDate()-1]||[0,0,0,0];
+ else{const a=hasard(),r=()=>hasard();
+  v=a<.11?[0,0,0,0]:[a<.17?0:Math.round(9+r()*26),r()<.16?0:Math.round(5+r()*6),r()<.5?0:Math.round(3+r()*4),0]}
+ const j={d,l:v[0],v:v[1],g:v[2],c:v[3],su:d>=COMPTE,t:[]};
+ j.r=j.v+j.g+j.c;j.m=j.l+j.r;
+ for(let n=j.l?Math.max(1,Math.round(j.l/10)):0;n&&rang<file.length;n--)j.t.push(file[rang++]);
+ J[cle(d)]=j}
+const tous=Object.values(J),fait=tous.filter(j=>j.m);
+const somme=(l,k)=>l.reduce((s,j)=>s+(j.su?j[k]:0),0);
+const serie=k=>{let n=0,d=AUJ;while(J[cle(d)]?.[k]){n++;d=plus(d,-1)}return n};
+const record=k=>{let b=0,n=0;for(const j of tous){n=j[k]?n+1:0;b=Math.max(b,n)}return b};
+
+// ---------- les dessins
+const ICONES={
+ flamme:'<path fill="#E0752A" d="M12.9 1.6C13.5 5.2 19.2 8.2 19.2 14.4C19.2 18.9 16 22.2 12 22.2C8 22.2 4.8 19 4.8 14.7C4.8 11.4 6.6 9.3 8 7.4C8.4 9.1 9.2 10.2 10.3 10.7C9.9 7.3 10.6 4 12.9 1.6Z"/><path fill="#DDA62F" d="M12.4 12.6C12.8 14.6 15.2 15.4 15.2 18C15.2 19.9 13.8 21.2 12 21.2C10.2 21.2 8.8 20 8.8 18.2C8.8 16 11.2 14.9 12.4 12.6Z"/>',
+ boucle:'<g fill="none" stroke-width="2.8" stroke-linecap="round"><path stroke="#0B7A4B" d="M4.61 10.7A7.5 7.5 0 0 1 17 6.4"/><path stroke="#DDA62F" d="M19.39 13.3A7.5 7.5 0 0 1 7 17.6"/></g><path fill="#0B7A4B" d="M19.9 9.5L19.8 3.9L14.2 8.9Z"/><path fill="#DDA62F" d="M4.1 14.5L4.2 20.1L9.8 15.1Z"/>',
+ horloge:'<circle cx="12" cy="12" r="10" fill="#0B7A4B"/><path fill="none" stroke="#DDA62F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 6.6V12.4L15.8 14.8"/>',
+ retour:'<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/>',
+ croix:'<path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>',
+ avant:'<path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>',
+ apres:'<path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
+const losange=(x,y,r,c)=>{const l=r*.16;return `<path fill="${c}" d="M${x+l} ${y-r}L${x+r} ${y+l}L${x-l} ${y+r}L${x-r} ${y-l}Z"/>`};
+const point=c=>`<svg class="pt" viewBox="0 0 12 12" aria-hidden="true">${losange(6,6,5.6,c)}</svg>`;
+const VERT='var(--vert)',OR='var(--or)';
+/* Le trait d'un jour : le corps vert (leçons), une fente, la pointe dorée (révision), coupés en biais comme le bec du logo. */
+const trait=(l,r,h=58,w=11,x=4.5)=>{const p=w*.44,f=2.2;let s='';
+ const bloc=(bas,ht,c,droit)=>{const g=bas-ht;s+=`<path fill="${c}" d="M${x} ${droit?bas:bas+p}L${x+w} ${bas}L${x+w} ${g}L${x} ${g+p}Z"/>`;return g};
+ if(l&&r){const g=bloc(h,Math.max(l,p+3),VERT,1);bloc(g-f,Math.max(r,3.4),OR,0)}
+ else if(l||r)bloc(h,Math.max(l||r,p+3),l?VERT:OR,1);
+ return s};
+
+// ---------- les blocs
+const lignes=(j,det)=>{
+ const h=(n,c,t,k)=>`<div class="g"><dt>${point(c)}${n}</dt><dd>${j.su===false?(t?'':'–'):duree(t)}</dd></div>`+(k||'');
+ const p=(n,t)=>t?`<div class="p"><dt>${n}</dt><dd>${j.su===false?'':duree(t)}</dd></div>`:'';
+ const l=det&&j.t.length?[...new Set(j.t.map(x=>x[0]))].map(c=>`<ul><li><b>Tome 1, ${c.toLowerCase()}</b></li>${j.t.filter(x=>x[0]===c&&x[1]!==c).map(x=>`<li>${x[1]}</li>`).join('')}</ul>`).join(''):'';
+ return (!det||j.l?h('Leçons',VERT,j.l,l):'')+(!det||j.r?h('Révision',OR,j.r,p('Vocabulaire',j.v)+p('Grammaire',j.g)+p('Conjugaison',j.c)):'')};
+const fiche=j=>`<div class="fiche"><u></u><header><h3>${maj(NOMS[j.d.getDay()])} ${j.d.getDate()===1?'1er':j.d.getDate()} ${MOIS[j.d.getMonth()]}</h3><b>${j.su&&j.m?duree(j.m):''}</b></header><dl class="temps">${lignes(j,1)}</dl></div>`;
+const dire=j=>`${NOMS[j.d.getDay()]} ${j.d.getDate()} ${MOIS[j.d.getMonth()]} : `+(j.su?`leçons ${duree(j.l)}, révision ${duree(j.r)}`:'fait');
+
+const ecran=(el,classique)=>{
+ let m=11;const y=2026;
+ const dessine=()=>{
+  const un=new Date(y,m,1),nb=new Date(y,m+1,0).getDate(),fin=new Date(y,m,nb),jour=d=>J[cle(d)]||{d,vide:1};
+  const mois=tous.filter(j=>j.d>=un&&j.d<=fin),su=mois.some(j=>j.su),haut=Math.max(30,...mois.map(j=>j.m));
+  const s={su,l:somme(mois,'l'),r:somme(mois,'r'),v:somme(mois,'v'),g:somme(mois,'g'),c:somme(mois,'c'),m:somme(mois,'m')};
+  const u=47/haut;
+  let sem='';
+  for(let a=lundi(un);a<=fin;a=plus(a,7)){
+   let tot=0,c='';
+   for(let k=0;k<7;k++){const j=jour(plus(a,k)),n=j.d.getDate();
+    if(j.su)tot+=j.m;
+    const q=(cle(j.d)===cle(AUJ)?' auj':'')+(j.d>AUJ?' apres':'')+(j.d<un||j.d>fin?' voisin':'');
+    if(classique){const niv=!j.m?0:!j.su?2:j.m<=15?1:j.m<=30?2:j.m<=45?3:4;
+     c+=!j.m?`<span class="case${q}" data-n="0"><em>${n}</em></span>`:`<button class="case${q}" data-n="${niv}" data-j="${cle(j.d)}" aria-label="${dire(j)}"><em>${n}</em>${j.r?point(niv>1?'var(--bec)':OR):''}</button>`}
+    else{const h=j.d<un||j.d>fin?Math.min(1,haut/Math.max(j.m||1,1)):1,dessin=!j.m?'':j.su?trait(j.l*u*h,j.r*u*h):trait(j.l?15:0,j.r?(j.l?6:9):0);
+     const lie=j.m?`<i class="${j.l?'':'o '}${J[cle(plus(j.d,-1))]?.m?'g ':''}${J[cle(plus(j.d,1))]?.m?'d':''}"></i>`:'';
+     c+=!j.m?`<span class="jour${q}"><svg viewBox="0 0 20 58"></svg><em>${n}</em></span>`:`<button class="jour${q}" data-j="${cle(j.d)}" aria-label="${dire(j)}">${lie}<svg viewBox="0 0 20 58" aria-hidden="true">${dessin}</svg><em>${n}</em></button>`}}
+   sem+=`<div class="sem${classique?'':' ligne'}">${c}<span class="total">${tot?duree(tot):''}</span></div>`}
+  const dep=m===9?DEBUT.getDate()-1:0,passes=(m===11?AUJ.getDate():nb)-dep,actifs=mois.filter(j=>j.m).length;
+  const max=fait.filter(j=>j.su).reduce((a,b)=>b.m>a.m?b:a);
+  const tout=`<div class="heure">20:14</div><div class="barre"><button class="ic" aria-label="Retour">${ic('retour')}</button><h3>Ma régularité</h3></div>
+  <div class="carte tout"><h4>Jours d'affilée</h4><div class="duo"><div><span>${ic('flamme')}${serie('l')}</span><small>Leçons</small><small>Record : ${record('l')}</small></div><i></i><div><span>${ic('boucle')}${serie('r')}</span><small>Révision</small><small>Record : ${record('r')}</small></div></div></div>
+  <div class="carte mois${classique?' cal':''}"><div class="nav"><button class="ic" data-pas="-1" aria-label="Mois précédent" ${m===9?'disabled':''}>${ic('avant')}</button><b>${maj(MOIS[m])} ${y}</b><button class="ic" data-pas="1" aria-label="Mois suivant" ${m===11?'disabled':''}>${ic('apres')}</button></div>
+  <div class="tete">${su?`<strong>${duree(s.m)}</strong>`:''}<span>${actifs} jours sur ${passes}</span></div>
+  <div class="sem noms">${[...'LMMJVSD'].map(x=>`<span${classique?' style="margin-right:5px"':''}>${x}</span>`).join('')}</div>${sem}
+  ${classique?`<div class="leg">Moins ${[1,2,3,4].map(n=>`<i class="case" data-n="${n}"></i>`).join('')} Plus ${point(OR)} Révision</div>`:''}
+  ${su?`<dl class="temps">${lignes(s)}</dl>`:''}</div>
+  <div class="carte tout"><h4>Depuis le début</h4><dl class="temps"><div><dt>Temps d'étude</dt><dd>${duree(somme(tous,'m'))}</dd></div><div><dt>Jours d'étude</dt><dd>${fait.length}</dd></div><div><dt>Plus longue journée</dt><dd>${duree(max.m)}, le ${max.d.getDate()} ${MOIS[max.d.getMonth()]}</dd></div></dl></div>`;
+  if(!classique){el.innerHTML=tout;return}
+  const t=document.createElement('template');t.innerHTML=tout;el.replaceChildren(t.content.querySelector('.mois'))};
+ dessine();
+ el.addEventListener('click',e=>{const p=e.target.closest('[data-pas]'),j=e.target.closest('[data-j]');
+  if(e.target.closest('.barre .ic'))$('f1').scrollIntoView({behavior:'smooth',block:'center'});
+  if(p&&!p.disabled){m+=+p.dataset.pas;dessine()}
+  if(j){$('tiroir').innerHTML=fiche(J[j.dataset.j]);document.body.classList.add('ouvert')}})};
+const ferme=()=>document.body.classList.remove('ouvert');
+$('voileur').addEventListener('click',ferme);$('tiroir').addEventListener('click',ferme);
+addEventListener('keydown',e=>e.key==='Escape'&&ferme());
+
+const fenetre=(el,k,icone,mot,titre,vals)=>{
+ const l0=plus(lundi(AUJ),-77);let g='';
+ for(let r=0;r<7;r++){g+=`<span>${'LMMJVSD'[r]}</span>`;for(let c=0;c<12;c++){const d=plus(l0,c*7+r),f=J[cle(d)]?.[k];g+=`<i class="${d>AUJ?'v':f?'f':''}${cle(d)===cle(AUJ)?' a':''}"></i>`}}
+ const depuis=d=>somme(tous.filter(j=>j.d>=d),vals);
+ el.innerHTML=`<div class="fen"><h3>Ma régularité</h3><button class="ic" aria-label="Fermer">${ic('croix')}</button>
+ <div class="serie">${ic(icone)}<div><b>${serie(k)} jours d'affilée</b><small>${mot} du jour faite !</small></div></div>
+ <div class="duo"><div><span>${record(k)}</span><small>Meilleure série</small></div><i></i><div><span>${fait.filter(j=>j[k]).length}</span><small>${k==='l'?'Jours de leçons':'Jours de révision'}</small></div></div>
+ <h4>Les 12 dernières semaines</h4><div class="grille">${g}</div>
+ <div class="duree">${ic('horloge')}<div><h4>${titre}</h4><small>Aujourd'hui : ${duree(depuis(AUJ))}</small><small>Cette semaine : ${duree(depuis(lundi(AUJ)))}</small><small>Ce mois : ${duree(depuis(new Date(2026,11,1)))}</small></div><b>${duree(somme(tous,vals))}</b></div>
+ <button class="plus">Voir plus</button></div>`;
+ el.querySelector('.ic').addEventListener('click',()=>{const f=el.querySelector('.fen');f.style.opacity=0;setTimeout(()=>f.style.opacity=1,900)});
+ el.querySelector('.plus').addEventListener('click',()=>$('a').scrollIntoView({behavior:'smooth',block:'start'}))};
+
+$('quatre').innerHTML=[['Leçons et révision',52,26],['Leçons',44,0],['Révision',0,24],['Rien',0,0]].map(([n,l,r])=>`<div><svg viewBox="0 0 40 96" aria-hidden="true">${trait(l,r,96,18,11)}</svg><i></i>${n}</div>`).join('');
+ecran($('a'),0);ecran($('b'),1);
+fenetre($('f1'),'l','flamme','Leçon',"Temps d'étude",'m');
+fenetre($('f2'),'r','boucle','Révision','Temps de révision','r');
+$('j').innerHTML=fiche(J[cle(new Date(2026,11,23))]);
+}
+</script>
+</body>
+</html>
