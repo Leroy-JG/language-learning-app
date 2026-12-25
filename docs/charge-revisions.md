@@ -158,7 +158,10 @@ qu'il reste la grammaire et la conjugaison.
 - **Enregistrement** : la séance s'écrit comme trois révisions (`revision:vocabulaire`, `revision:grammaire`, `revision:conjugaison`) ;
   badges, régularité et temps d'étude comptent donc comme d'habitude, sans double compte.
 - **La fin** ne montre que ce qui a été raté (« À retenir ») : mots, points de grammaire, formes.
-- Le réglage « Mots par séance » ne concerne que « Réviser les mots ».
+- **Plus de réglage « Mots par séance » (25 décembre, demande de l'utilisateur : c'est l'app qui décide)** : « Réviser les mots » enchaîne
+  tout ce qui reste du bloc du jour ; les autres mots du jour et les listes choisies (« À travailler », favoris…) prennent les plus
+  menacés d'oubli, 12 minutes au plus (`ReviewPlanner.vocabularySession`). Comme dans « Tout réviser », une question ratée revient
+  15 questions plus loin et une séance quittée compte à partir de 10 réponses.
 - Mesuré ce jour-là : un point fragile prend environ 4 minutes (rappel d'une minute et 8 exercices), et non 2 ; un point en révision
   courte, 40 secondes. Le bloc de 8 minutes contient donc un ou deux points fragiles, ou une douzaine de points sûrs.
 - Code : `ui/review/FullReview.kt` (fiche, composition, séance), `SessionKind.FullReview`. Contrôle : `tools/apercu-ecrans/run.sh

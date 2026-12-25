@@ -33,7 +33,11 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - **Un chiffre** (score, série) : `Figure`, le chiffre puis ce qu'il compte dessous, séparés par un filet (`FigureRow`) ; pas de case
   colorée.
 - **La maîtrise** : le petit trait en trois parts (`MasteryGauge`), partout pareil, sans mot à côté.
-- **Écouter** : `SpeakerButton`, un rond du vert de Loura, partout pareil. La **note de correction** (en bas, après « Vérifier ») ne se
+- **Écouter** : `ListenButtons`, partout pareil : le haut-parleur, un rond du vert de Loura et, à côté d'un **mot ou d'un groupe de mots**,
+  une **tortue** qui le répète au ralenti (0,65 fois la vitesse normale, `AudioPlayer.SLOW_RATE`). **Jamais de tortue à côté d'une
+  phrase** (exemples, dialogues, énoncés) **ni dans un exercice d'écoute** (« Écris ce que tu entends », « Écoute et choisis », un
+  mot à écrire avec ses lettres : `BigPlayButton`, ou `words = false`) : elle accompagne un mot affiché. C'est `WordGroups` (`core/`) qui fait la différence : la ponctuation, puis la
+  traduction ; dans le doute, pas de tortue. Demande de l'utilisateur du 25 décembre, à la place du réglage « Vitesse de la voix ». La **note de correction** (en bas, après « Vérifier ») ne se
   lit jamais toute seule : on touche son haut-parleur ; et le son d'un écran s'arrête dès qu'on passe au suivant (demande de
   l'utilisateur, 24 décembre). Contrôle : `tools/apercu-ecrans/run.sh sons`.
 - **Un encadré** (`note`) : une remarque en passant est une simple puce ; seuls « Attention », « Pour retenir » et « Le
@@ -91,9 +95,19 @@ Même méthode, pour les détails qui restaient : page `docs/maquettes/petits-ch
 | 2 | Couleurs de la nuit | **A, garder** le fond presque noir, avec les vraies couleurs du jour (voir plus bas) | `DarkScheme`, `AppColors` |
 | 3 | Chemin des leçons | **B, plus léger** : un anneau vert si la leçon est faite, doré si c'est la suivante, rien sinon ; plus de losanges entre les leçons | `LessonNode` (`HomeScreen.kt`) |
 | 4 | Barre d'avancement | **A, garder** la barre arrondie | `PlayerTopBar`, `CourseProgressBar` |
-| 5 | Haut-parleur | **C, le rond plein** : vert de Loura de jour comme de nuit, haut-parleur blanc, ondes dorées | `SpeakerButton`, `SpeakerGlyph` |
+| 5 | Haut-parleur | **C, le rond plein** : vert de Loura de jour comme de nuit, haut-parleur blanc, ondes dorées | `ListenButtons`, `SpeakerGlyph` |
 | 6 | Jauge à côté des mots | **B, le petit trait** : le trait de Réviser en miniature, en trois parts | `MasteryGauge` |
 | 7 | Titres des encadrés | **A, garder** le surligneur | `Modifier.highlighted` |
+
+## La carte d'un chapitre (25 décembre)
+
+Demande de l'utilisateur, dans `ChapterCard` et `ChapterRing` (`HomeScreen.kt`) :
+
+- **Chapitre terminé** : un trait épais vert (4 dp) fait le tour de la carte, ouverte ou fermée. Plus de coche devant son nom.
+- **L'anneau d'avancement est plein**, de la couleur de la carte : le filigrane ne passe plus derrière la flèche.
+- **Un défi à relever n'écrit plus « Objectif : 12/20 »** (toujours pareil) : le premier défi du tome 1 s'ouvre sur une fiche qui
+  explique la règle (`medine-t1.q01.test#0`).
+- Contrôle : `tools/apercu-ecrans/run.sh termine termine:nuit`.
 
 ## Le mode sombre : les mêmes couleurs que le jour (23 décembre)
 

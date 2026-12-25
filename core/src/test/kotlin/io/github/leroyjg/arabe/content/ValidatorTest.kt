@@ -124,6 +124,8 @@ class ValidatorTest {
             "\"answer\": 0", "\"answer\": 0, \"points\": 5", "points seulement"),
         Mutation("quiz noté avec d'autres écrans que des questions", "medine-t1/l01/quiz.json",
             "\"type\": \"quiz\"", "\"type\": \"test\"", "ne contient que des écrans question ou multi"),
+        Mutation("fiche au début d'un examen", "medine-t1/q01/test.json",
+            "\"type\": \"test\"", "\"type\": \"exam\"", "ne contient que des écrans question ou multi"),
         Mutation("palier d'immersion hors des bornes", "medine-t3/l01/chapter.json",
             "\"immersion\": 1", "\"immersion\": 9", "palier d'immersion"),
         Mutation("consigne arabe non vocalisée", "medine-t3/l06/grammar-1.json",

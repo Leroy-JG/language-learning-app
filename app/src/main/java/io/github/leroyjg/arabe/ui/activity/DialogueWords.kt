@@ -131,7 +131,7 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                                                 table = form
                                             }
                                         },
-                                        onReplay = { playback.play(Sound.OfText(spoken, voiceKey)) },
+                                        listen = { ListenButtons(playback, Sound.OfText(spoken, voiceKey), size = 36.dp, words = true) },
                                     )
                                 }
                             }
@@ -192,7 +192,7 @@ private class BelowWord(private val gapPx: Int) : PopupPositionProvider {
 }
 
 @Composable
-private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpenTable: (() -> Unit)?, onReplay: () -> Unit) {
+private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpenTable: (() -> Unit)?, listen: @Composable () -> Unit) {
     val tags = remember(gloss.tags) { GlossTag.parse(gloss.tags).orEmpty() }
     val ink = wordClassColor(wordClass)
     var legend by remember(gloss) { mutableStateOf(false) }
@@ -205,7 +205,7 @@ private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onOpe
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SpeakerButton(onClick = onReplay, size = 36.dp)
+                listen()
                 ArabicText(word, size = 28.sp, color = if (wordClass != null) AppTheme.colors.text(ink) else Color.Unspecified)
             }
             RichText(

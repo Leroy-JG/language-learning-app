@@ -4,10 +4,14 @@
     python3 tools/essai-telephone/essai.py preparer  [26|30]    installe le téléphone virtuel (une fois, quelques minutes)
     python3 tools/essai-telephone/essai.py demarrer  [26|30]    l'allume et attend qu'il soit prêt
     python3 tools/essai-telephone/essai.py essayer   loura.apk [26|30]
+    python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
 26 = Android 8 (le plus ancien accepté), 30 = Android 11. « essayer » installe l'APK à neuf, ouvre la première leçon, écoute un mot
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
+
+« pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
+pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
 
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
 pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
@@ -18,6 +22,7 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 SDK = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk"))
@@ -192,6 +197,25 @@ class Essai:
         self.dire("Réviser et Paramètres répondent")
         print("TOUT VA BIEN")
 
+    def pile(self, *textes: str, secondes: int = 25) -> None:
+        self.t.adb("root")
+        time.sleep(3)
+        self.t.sh("setenforce 0; touch /data/anr/traces.txt; chmod 666 /data/anr/traces.txt")
+        for texte in textes[:-1]:
+            self.voir(texte, toucher=True)
+        self.voir(textes[-1])
+        ecran, numero = self.t.ecran(), self.t.sh(f"pidof {APP}")
+        self.t.sh("> /data/anr/traces.txt; logcat -c")
+        self.toucher(ecran, textes[-1])
+        self.t.sh(f"for i in $(seq {secondes * 2}); do kill -3 {numero}; sleep 0.5; done")
+        piles = Counter()
+        for pile in re.findall(r'"main" prio.*?\n\n', self.t.sh("cat /data/anr/traces.txt"), re.S):
+            fonctions = re.findall(r"  at (\S+)\(", pile)
+            piles[" < ".join([*fonctions[:1], *[f for f in fonctions[1:] if APP in f][:2]]) or "(système)"] += 1
+        for fonctions, fois in piles.most_common(15):
+            print(f"{fois:4} {fonctions}")
+        print(self.t.sh("logcat -d | grep -E 'Skipped|ANR in' | tail -5"))
+
     def entendu(self) -> bool:
         """À la fin d'un son, Android note dans son journal combien d'échantillons sont sortis du haut-parleur."""
         journal = self.t.sh("logcat -d | grep AudioTrack")
@@ -207,6 +231,8 @@ def main() -> None:
         Telephone(version).demarrer()
     elif ordre == "essayer":
         Essai(Telephone(version)).jouer(next(r for r in reste if r not in IMAGES))
+    elif ordre == "pile":
+        Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])
     elif ordre == "eteindre":
         Telephone(version).adb("emu", "kill")
     else:

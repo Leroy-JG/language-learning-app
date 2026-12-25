@@ -39,6 +39,8 @@ Deux enseignements pilotent le plan :
 
 Resté **en français** à la fin du tome 3 : les astuces (≈ 500), les cartes de vocabulaire (traduction, notes, exemples), les corrections, les consignes qui portent une information, les questions de grammaire sur les textes.
 
+*(25 décembre : le réglage « Consignes des exercices » dont parle ce plan a été retiré à la demande de l'utilisateur ; le palier décide seul.)*
+
 Le code actuel : `Immersion.styleFor` traite **tous les paliers de 2 à 4 de la même façon** (consigne arabe, français derrière « FR ») ; la différence entre ces paliers est dans le contenu écrit à la main. Le réglage de l'utilisateur (Paramètres › « Consignes des exercices » : *Selon le chapitre* / *Français* / *Arabe*) peut tout forcer. Dans Réviser, les consignes par défaut sont **toujours en français** en mode *Selon le chapitre* (une séance mélange des chapitres).
 
 ## 2. L'objectif du tome 4

@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 986** (24 décembre, app allégée).
+  d'en lancer une à la main). **Dernière version publiée : 988** (25 décembre, tortue à côté des mots).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -37,6 +37,15 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **« Loura ne répond pas » à la première leçon (24 décembre) :** le lecteur audio demandait à Android la liste des 28 501 sons ;
   Android la triait très lentement en bloquant tout l'écran (confirmé sur un téléphone virtuel, `docs/poids.md` § 1). La voix arabe du
   téléphone se charge aussi en arrière-plan.
+- **« Loura ne répond pas » en ouvrant un défi ou une leçon (25 décembre) :** le même blocage, signalé de nouveau. Jusqu'à la version
+  984, ouvrir **n'importe quelle** leçon lançait la liste des sons, à chaque lancement de l'app ; la version 986 ne le fait plus (vérifié
+  sur le téléphone virtuel, en relevant ce que fait le fil de l'affichage pendant l'ouverture). Pour qu'aucune autre lenteur d'Android ne puisse figer
+  l'écran : tout ce qui touche au son (voix enregistrées, voix du téléphone, bruitages) et la composition des révisions se font hors
+  du fil de l'affichage ; les calculs des mots de même sens sont faits d'avance. **Règle : ne jamais lire un fichier, attendre un
+  service d'Android ou parcourir tout le cours sur le fil de l'affichage.** Contrôle : `tools/essai-telephone/essai.py pile`.
+- **Retours du 25 décembre :** carte d'un chapitre terminé entourée de vert, sans coche, anneau plein ; plus d'objectif écrit sur les
+  défis, le premier s'ouvre sur une fiche qui explique la règle ; réglages « Mots par séance » et « Consignes des exercices » retirés
+  (l'app décide ; « Vitesse de la voix » aussi, remplacé par une tortue à côté des mots, `docs/design.md` : `docs/charge-revisions.md`, `docs/content-format.md`).
 - **App allégée de 157 à 119 Mo, sans rien perdre (24 décembre) :** sons et textes rangés chacun dans un seul fichier, code inutile des
   bibliothèques retiré ; elle s'ouvre aussi plus vite. Tout est dans `docs/poids.md`.
 - **La note de correction ne se lit plus toute seule (24 décembre)**, à la demande de l'utilisateur (`docs/design.md`).
@@ -175,9 +184,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Réviser :** répétition espacée FSRS-5, deux onglets (Vocabulaire / Grammaire), niveaux de maîtrise, favoris, recherche.
 - **Paramètres :**
   - harakat, translittération, taille de l'arabe ;
-  - vitesse de la voix et lecture automatique ;
+  - lecture automatique ;
   - effets sonores et vibrations ;
-  - exercices d'écriture et nombre de mots par séance ;
+  - exercices d'écriture ;
   - thème ;
   - exporter, importer ou réinitialiser la progression.
 - **Motivation :** sons, vibrations, série 🔥, confettis, écran de fin (précision, enchaînement).

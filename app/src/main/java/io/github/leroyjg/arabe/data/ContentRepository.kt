@@ -39,7 +39,10 @@ class ContentRepository(private val assets: AssetManager, private val courseDir:
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             val loaded = load()
             _state.value = loaded
-            if (loaded is ContentState.Ready) _conjugations.value = Conjugations.load(source, courseDir, mutableListOf())?.let(::ConjugationIndex)
+            if (loaded is ContentState.Ready) {
+                loaded.course.meanings.prepare()
+                _conjugations.value = Conjugations.load(source, courseDir, mutableListOf())?.let(::ConjugationIndex)
+            }
         }
     }
 

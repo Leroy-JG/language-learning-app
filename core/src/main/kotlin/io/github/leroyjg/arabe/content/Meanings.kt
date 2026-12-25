@@ -9,8 +9,15 @@ import io.github.leroyjg.arabe.arabic.ArabicScript
  */
 class Meanings(private val course: Course) {
     private val items: List<Item> by lazy { course.itemsById.values.toList() }
-    private val byFrench: Map<String, List<Item>> by lazy { items.groupBy { whole(it.fr) } }
+    /** La traduction entière de chaque mot du cours, préparée une fois : [close] sert des milliers de fois par question. */
+    private val wholes: Map<String, String> by lazy { items.associate { it.id to whole(it.fr) } }
+    private val byFrench: Map<String, List<Item>> by lazy { items.groupBy(::wholeOf) }
     private val senses: Map<String, Set<String>> by lazy { items.associate { it.id to sensesOf(it) } }
+
+    /** Fait d'avance, en arrière-plan, tous les calculs communs aux questions (sinon le premier exercice les attendrait). */
+    fun prepare() {
+        listOf(wholes, byFrench, senses)
+    }
 
     /**
      * Les autres mots justes quand on demande [item] par sa traduction : ceux du cours qui ont exactement la même
@@ -56,10 +63,13 @@ class Meanings(private val course: Course) {
         if (a.id == b.id) return true
         if (b.id in a.near || a.id in b.near) return true
         if (synonymous(a, b) || shareSynonym(a, b)) return true
-        if (whole(a.fr) == whole(b.fr)) return true
+        if (wholeOf(a) == wholeOf(b)) return true
         val common = senses[a.id].orEmpty().any { it in senses[b.id].orEmpty() }
         return common && !distinguished(a.fr, b.fr)
     }
+
+    /** La traduction de [item] ; celle d'une forme fabriquée pour la séance (hors du cours) se calcule à la demande. */
+    private fun wholeOf(item: Item): String = wholes[item.id]?.takeIf { course.item(item.id) === item } ?: whole(item.fr)
 
     private fun synonyms(a: Item, b: Item): Boolean {
         if (a.synonyms.isEmpty()) return false
@@ -100,6 +110,7 @@ class Meanings(private val course: Course) {
     private companion object {
         /** « le jeûne », « l'éloquence » ; pas « la France », « l'un des deux » ni « la famille de… ». */
         val DEFINITE = Regex("""^(le |la |les |l['\u2019])(?!un |une )\p{Ll}(?!.* de( \(|$))""")
+        val SPACES = Regex("""\s+""")
         val PARENTHESES = Regex("""\([^)]*\)""")
         val ARABIC = Regex("""\{ar\|[^}]*\}""")
         val SEPARATORS = Regex("""[,;/]| ou """)
@@ -111,6 +122,6 @@ class Meanings(private val course: Course) {
         val PLACE = listOf(Regex("""\bproches?\b"""), Regex("""\bloin\b"""))
         val MARKS = listOf(GENDER, NUMBER, PLACE)
 
-        fun whole(fr: String): String = fr.lowercase().replace('\u2019', '\'').replace(Regex("""\s+"""), " ").trim()
+        fun whole(fr: String): String = fr.lowercase().replace('\u2019', '\'').replace(SPACES, " ").trim()
     }
 }

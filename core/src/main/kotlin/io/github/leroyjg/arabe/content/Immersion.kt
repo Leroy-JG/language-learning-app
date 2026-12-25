@@ -1,17 +1,5 @@
 package io.github.leroyjg.arabe.content
 
-/** Réglage de l'utilisateur pour la langue des consignes (écran Paramètres). */
-enum class InstructionSetting {
-    /** Selon le palier d'immersion du chapitre. */
-    AUTO,
-
-    /** Toujours en français. */
-    FRENCH,
-
-    /** Toujours en arabe (avec le français en aide). */
-    ARABIC,
-}
-
 /** Comment s'affiche la consigne par défaut d'un exercice. */
 enum class InstructionStyle {
     /** Français seul. */
@@ -42,6 +30,9 @@ enum class InstructionStyle {
  * reste affichée en arabe, et l'explication française s'ouvre sur un bouton « Pourquoi ? »
  * ([explanationOnDemand]). Les autres blocs qui ont un équivalent arabe (consignes, rappels, résumés,
  * énoncés des questions) gardent leur français derrière « FR » depuis les paliers précédents.
+ *
+ * Le palier décide seul : l'élève ne choisit pas la langue des consignes (demande de l'utilisateur, 25 décembre ; un
+ * réglage le permettait jusque-là).
  */
 object Immersion {
     const val MIN = 0
@@ -53,32 +44,20 @@ object Immersion {
     /** Premier palier où la carte d'un mot montre d'abord l'arabe (synonymes, contraires, pluriel), puis le français. */
     const val WORDS_IN_ARABIC_FROM = 6
 
-    fun styleFor(level: Int, setting: InstructionSetting): InstructionStyle = when (setting) {
-        InstructionSetting.FRENCH -> InstructionStyle.FRENCH
-        InstructionSetting.ARABIC -> InstructionStyle.ARABIC
-        InstructionSetting.AUTO -> when {
-            level <= 0 -> InstructionStyle.FRENCH
-            level == 1 -> InstructionStyle.BOTH
-            else -> InstructionStyle.ARABIC
-        }
+    fun styleFor(level: Int): InstructionStyle = when {
+        level <= 0 -> InstructionStyle.FRENCH
+        level == 1 -> InstructionStyle.BOTH
+        else -> InstructionStyle.ARABIC
     }
 
     /** Les rappels de règles s'ouvrent-ils en arabe (le français sur un appui) ou en français ? */
-    fun rulesInArabic(level: Int, setting: InstructionSetting): Boolean = when (setting) {
-        InstructionSetting.FRENCH -> false
-        InstructionSetting.ARABIC -> true
-        InstructionSetting.AUTO -> level >= RULES_IN_ARABIC_FROM
-    }
+    fun rulesInArabic(level: Int): Boolean = level >= RULES_IN_ARABIC_FROM
 
     /** Premier palier où l'explication d'une correction (en français) s'ouvre sur un bouton « Pourquoi ? ». */
     const val EXPLANATION_ON_DEMAND_FROM = 7
 
     /** La carte d'un mot montre-t-elle d'abord ses synonymes, contraires et pluriel en arabe, puis le français ? */
-    fun wordsInArabic(level: Int, setting: InstructionSetting): Boolean = when (setting) {
-        InstructionSetting.FRENCH -> false
-        InstructionSetting.ARABIC -> true
-        InstructionSetting.AUTO -> level >= WORDS_IN_ARABIC_FROM
-    }
+    fun wordsInArabic(level: Int): Boolean = level >= WORDS_IN_ARABIC_FROM
 
     /**
      * Palier du chapitre où un mot (ou une phrase) est présenté. Une séance de vocabulaire mélange des mots de
@@ -89,9 +68,5 @@ object Immersion {
         (course.chapterOfItem(itemId)?.file?.immersion ?: MIN).coerceIn(MIN, MAX)
 
     /** L'explication d'une correction s'ouvre-t-elle sur un bouton « Pourquoi ? » (au lieu d'être affichée d'office) ? */
-    fun explanationOnDemand(level: Int, setting: InstructionSetting): Boolean = when (setting) {
-        InstructionSetting.FRENCH -> false
-        InstructionSetting.ARABIC -> true
-        InstructionSetting.AUTO -> level >= EXPLANATION_ON_DEMAND_FROM
-    }
+    fun explanationOnDemand(level: Int): Boolean = level >= EXPLANATION_ON_DEMAND_FROM
 }

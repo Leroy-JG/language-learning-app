@@ -30,7 +30,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.AppContainer
@@ -209,7 +208,7 @@ class FullReviewHolder(private val container: AppContainer, private val course: 
 }
 
 /** Quittée avant la fin, la séance compte dans la régularité à partir de tant de réponses (environ deux minutes). */
-private const val COUNTS_FROM = 10
+internal const val COUNTS_FROM = 10
 
 /** La séance « Tout réviser ». */
 @Composable
@@ -244,7 +243,6 @@ fun FullReviewScreen(onClose: () -> Unit, onOpenLesson: (String) -> Unit) {
                     countsFrom = COUNTS_FROM,
                 ) { container.recordFullReview(it, plan.modules) }
             }
-            val settings by container.settings.state.collectAsStateWithLifecycle()
             Player(
                 vm,
                 Playback(course, container.audio),
@@ -258,7 +256,6 @@ fun FullReviewScreen(onClose: () -> Unit, onOpenLesson: (String) -> Unit) {
                         CardKind.CONJUGATION, null -> null
                     } ?: Immersion.MIN
                 },
-                instructionSetting = settings.instructionSetting,
                 // Sans voyelles, كتبت vaut quatre personnes : la conjugaison les montre toujours.
                 keepHarakat = { screen ->
                     plan.modules[screen.id] == CardKind.CONJUGATION || plan.card(screen)?.let { course.activity(it) }?.file?.keepHarakat == true

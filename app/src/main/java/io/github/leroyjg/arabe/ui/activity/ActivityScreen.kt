@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.AnswerMatcher
@@ -93,7 +94,6 @@ import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Immersion
-import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.PresentScreen
@@ -129,6 +129,7 @@ import io.github.leroyjg.arabe.review.GradedKey
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewExercise
+import io.github.leroyjg.arabe.review.ReviewMix
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewRules
 import io.github.leroyjg.arabe.ui.AppIcons
@@ -144,12 +145,16 @@ import io.github.leroyjg.arabe.ui.OutlineButton
 import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.review.COUNTS_FROM
 import io.github.leroyjg.arabe.ui.review.DailyReview
 import io.github.leroyjg.arabe.ui.review.VocabularyFilter
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.random.Random
 
 /** Types de séances de révision (route de navigation). */
@@ -196,16 +201,15 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit, fromReview: Boolean 
             // la gardent un par un (voir ScreenBody).
             val prefs = LocalReadingPrefs.current
             val shown = if ((activity.file.type.isGraded || activity.file.keepHarakat) && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
-            // Consignes par défaut en arabe selon le palier d'immersion du chapitre et le réglage.
-            val settings by container.settings.state.collectAsStateWithLifecycle()
+            // Consignes par défaut en arabe selon le palier d'immersion du chapitre.
             val immersion = ready.course.chapter(activity.chapterId)?.file?.immersion ?: 0
-            val instructionStyle = Immersion.styleFor(immersion, settings.instructionSetting)
+            val instructionStyle = Immersion.styleFor(immersion)
             CompositionLocalProvider(
                 LocalReadingPrefs provides shown,
                 LocalInstructionStyle provides instructionStyle,
-                LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
-                LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
-                LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, settings.instructionSetting),
+                LocalRulesInArabic provides Immersion.rulesInArabic(immersion),
+                LocalWordsInArabic provides Immersion.wordsInArabic(immersion),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion),
             ) {
                 Player(vm, Playback(ready.course, container.audio), onClose)
             }
@@ -214,8 +218,8 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit, fromReview: Boolean 
 }
 
 /**
- * Séance de révision. Vocabulaire : le bloc du jour (12 minutes au plus), les autres mots du jour
- * ([ReviewKind.EXTRA]) ou un filtre (maîtrise, favoris). Grammaire : le bloc du jour (8 minutes au plus, en
+ * Séance de révision. Vocabulaire : tout ce qui reste du bloc du jour, les autres mots du jour ([ReviewKind.EXTRA])
+ * ou un filtre (maîtrise, favoris), toujours 12 minutes au plus. Grammaire : le bloc du jour (8 minutes au plus, en
  * révisions courtes), les autres points du jour ([ReviewKind.EXTRA]) ou un point choisi (révision complète).
  * Chaque réponse est enregistrée aussitôt : quitter en cours de route ne perd rien.
  */
@@ -236,7 +240,11 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             val review = container.review
             // La séance est composée une fois, à l'ouverture, et garde ses exercices même si l'écran tourne.
             val holder: ReviewPlanHolder = viewModel(key = "plan-$kind-$topicId-$filter") {
-                ReviewPlanHolder(planReview(course, review, container.dailyReview, container.settings.current, kind, topicId, filter, all, favorites))
+                ReviewPlanHolder { planReview(course, review, container.dailyReview, container.settings.current, kind, topicId, filter, all, favorites) }
+            }
+            if (holder.loading) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                return@WithContent
             }
             val plan = holder.plan
             if (plan == null || plan.exercises.none { it.screen is Exercise }) {
@@ -261,6 +269,9 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                             review.afterReview(listOf(GradedKey(key, CardKind.ITEM, ReviewRules.itemGrade(missed = missed, remark = remark))))
                         }
                     },
+                    // Une séance de mots peut durer douze minutes : un mot raté revient sans attendre la fin, et l'arrêter en route compte.
+                    retryAfter = if (grammar) null else ReviewMix.RETRY_AFTER,
+                    countsFrom = if (grammar) null else COUNTS_FROM,
                 ) { r ->
                     val topics = (sessionKind as? SessionKind.GrammarReview)?.topics.orEmpty()
                     val finishedAt = container.progress.record(
@@ -282,7 +293,6 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             }
             // Chaque exercice suit le palier d'immersion de son chapitre : celui où le mot est présenté, ou celui de
             // la leçon du point de grammaire (une séance mélange plusieurs chapitres).
-            val settings by container.settings.state.collectAsStateWithLifecycle()
             val levels = remember(exercises) {
                 exercises.associate { ex ->
                     ex.screen.id to if (grammar) immersionOfTopic(course, ex.cardKey) else Immersion.levelOfItem(course, ex.cardKey)
@@ -292,17 +302,16 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             // Une leçon qui garde ses voyelles les garde aussi en révision.
             val vowelled = remember(exercises) { exercises.filter { course.activity(it.cardKey)?.file?.keepHarakat == true }.map { it.screen.id }.toSet() }
             CompositionLocalProvider(
-                LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN, settings.instructionSetting),
-                LocalRulesInArabic provides Immersion.rulesInArabic(Immersion.MIN, settings.instructionSetting),
-                LocalWordsInArabic provides Immersion.wordsInArabic(Immersion.MIN, settings.instructionSetting),
-                LocalExplanationOnDemand provides Immersion.explanationOnDemand(Immersion.MIN, settings.instructionSetting),
+                LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN),
+                LocalRulesInArabic provides Immersion.rulesInArabic(Immersion.MIN),
+                LocalWordsInArabic provides Immersion.wordsInArabic(Immersion.MIN),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(Immersion.MIN),
             ) {
                 Player(
                     vm,
                     Playback(course, container.audio),
                     onClose,
                     immersionOf,
-                    settings.instructionSetting,
                     keepHarakat = { it.id in vowelled },
                     quitMessage = R.string.quit_message_review,
                     grammarOutcomes = holder.grader.outcomes,
@@ -345,9 +354,24 @@ class ReviewPlan(val kind: SessionKind, val exercises: List<ReviewExercise>, val
 internal fun immersionOfTopic(course: Course, topicId: String): Int =
     course.activity(topicId)?.let { course.chapter(it.chapterId)?.file?.immersion } ?: Immersion.MIN
 
-/** Garde la séance composée à l'ouverture. */
-class ReviewPlanHolder(val plan: ReviewPlan?) : ViewModel() {
-    val grader = GrammarGrader(plan?.grammar.orEmpty())
+/** Compose la séance une fois, à l'ouverture, en arrière-plan (l'écran ne se fige jamais) ; elle survit à la rotation de l'écran. */
+class ReviewPlanHolder(compose: () -> ReviewPlan?) : ViewModel() {
+    var loading by mutableStateOf(true)
+        private set
+
+    /** Null : il n'y a rien à réviser. */
+    var plan by mutableStateOf<ReviewPlan?>(null)
+        private set
+    var grader = GrammarGrader(emptyList())
+        private set
+
+    init {
+        viewModelScope.launch {
+            plan = withContext(Dispatchers.Default) { compose() }
+            grader = GrammarGrader(plan?.grammar.orEmpty())
+            loading = false
+        }
+    }
 }
 
 /** Note les points de grammaire d'une séance au fil des réponses. */
@@ -431,7 +455,7 @@ private fun planReview(
         }
     }
     if (chosen.isEmpty()) return null
-    return ReviewPlan(SessionKind.VocabularyReview, planner.vocabularySession(chosen, today, settings.reviewSize, settings.typingInReview))
+    return ReviewPlan(SessionKind.VocabularyReview, planner.vocabularySession(chosen, today, settings.typingInReview))
 }
 
 @Composable
@@ -458,7 +482,6 @@ internal fun Player(
     playback: Playback,
     onClose: () -> Unit,
     immersionOf: ((Screen) -> Int)? = null,
-    instructionSetting: InstructionSetting = InstructionSetting.AUTO,
     /** Les écrans qui montrent toujours les voyelles, même si l'élève a choisi de les masquer. */
     keepHarakat: (Screen) -> Boolean = { false },
     /** Message de la fenêtre « Quitter ? ». */
@@ -510,7 +533,7 @@ internal fun Player(
     val prefs = LocalReadingPrefs.current
     val shown = if (prefs.hideHarakat && vm.screen?.let(keepHarakat) == true) prefs.copy(hideHarakat = false) else prefs
     CompositionLocalProvider(LocalReadingPrefs provides shown) {
-        ImmersionLocals(level, instructionSetting) {
+        ImmersionLocals(level) {
             PlayerLayout(
                 vm,
                 playback,
@@ -565,16 +588,16 @@ private fun PlayerLayout(vm: PlayerViewModel, playback: Playback, modifier: Modi
 
 /** Applique un palier d'immersion à son contenu ([level] nul : on garde ceux qui sont déjà en place). */
 @Composable
-private fun ImmersionLocals(level: Int?, setting: InstructionSetting, content: @Composable () -> Unit) {
+private fun ImmersionLocals(level: Int?, content: @Composable () -> Unit) {
     if (level == null) {
         content()
         return
     }
     CompositionLocalProvider(
-        LocalInstructionStyle provides Immersion.styleFor(level, setting),
-        LocalRulesInArabic provides Immersion.rulesInArabic(level, setting),
-        LocalWordsInArabic provides Immersion.wordsInArabic(level, setting),
-        LocalExplanationOnDemand provides Immersion.explanationOnDemand(level, setting),
+        LocalInstructionStyle provides Immersion.styleFor(level),
+        LocalRulesInArabic provides Immersion.rulesInArabic(level),
+        LocalWordsInArabic provides Immersion.wordsInArabic(level),
+        LocalExplanationOnDemand provides Immersion.explanationOnDemand(level),
         content = content,
     )
 }
@@ -820,7 +843,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                 }
                 feedback.answerAr?.let { ar ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        feedback.sound?.let { s -> SpeakerButton(onClick = { playback.play(s) }, size = 38.dp) }
+                        feedback.sound?.let { s -> ListenButtons(playback, s, size = 38.dp, words = s.isWords(feedback.answerFr)) }
                         Spacer(Modifier.width(10.dp))
                         ArabicText(ar, size = 26.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
                     }

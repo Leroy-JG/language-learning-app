@@ -47,9 +47,9 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -78,7 +78,6 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -326,25 +325,6 @@ private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
                 maxLines = 1,
             )
         }
-    }
-}
-
-/**
- * La coche de Loura : un V épais aux bouts arrondis, le trait court doré (comme le bec du lām du logo) et le trait
- * long vert, sur une pastille vert pâle.
- */
-@Composable
-private fun LouraCheck(modifier: Modifier = Modifier, contentDescription: String? = null) {
-    val green = MaterialTheme.colorScheme.primary
-    val gold = MaterialTheme.colorScheme.secondary
-    val dark = AppTheme.colors.dark
-    Canvas(modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)) {
-        val w = size.minDimension
-        drawCircle(green.copy(alpha = if (dark) 0.3f else 0.14f), radius = w / 2)
-        val stroke = w * 0.15f
-        val elbow = Offset(w * 0.43f, w * 0.70f)
-        drawLine(green, elbow, Offset(w * 0.78f, w * 0.30f), strokeWidth = stroke, cap = StrokeCap.Round)
-        drawLine(gold, Offset(w * 0.24f, w * 0.50f), elbow, strokeWidth = stroke, cap = StrokeCap.Round)
     }
 }
 
@@ -600,7 +580,12 @@ private fun ChapterCard(
     Surface(
         shape = RoundedCornerShape(26.dp),
         color = scheme.surface,
-        border = BorderStroke(1.dp, if (expanded) scheme.primary.copy(alpha = if (dark) 0.8f else 0.35f) else scheme.outlineVariant),
+        // Chapitre terminé : un trait épais vert fait le tour de sa carte (demande de l'utilisateur, 25 décembre).
+        border = when {
+            chapterDone -> BorderStroke(4.dp, scheme.primary)
+            expanded -> BorderStroke(1.dp, scheme.primary.copy(alpha = if (dark) 0.8f else 0.35f))
+            else -> BorderStroke(1.dp, scheme.outlineVariant)
+        },
         shadowElevation = if (expanded) 3.dp else 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -616,26 +601,23 @@ private fun ChapterCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        // Chapitre terminé : la coche de Loura (trait court doré, trait long vert) devant son nom.
-                        if (chapterDone) {
-                            LouraCheck(Modifier.size(30.dp), contentDescription = stringResource(R.string.chapter_done))
-                            Spacer(Modifier.width(10.dp))
-                        }
+                    Text(
+                        (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                    // Un défi à relever n'annonce plus son objectif (toujours 12/20) : le premier défi l'explique.
+                    val state = when {
+                        !graded -> stringResource(R.string.lessons_done, doneCount, lessons.size)
+                        chapterDone -> stringResource(R.string.exam_or_quiz_passed)
+                        else -> null
+                    }
+                    state?.let {
                         Text(
-                            (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
-                            style = MaterialTheme.typography.headlineMedium,
+                            it,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (chapterDone) AppTheme.colors.text(AppTheme.colors.correct) else scheme.onSurfaceVariant,
                         )
                     }
-                    Text(
-                        if (graded) {
-                            stringResource(if (chapterDone) R.string.exam_or_quiz_passed else R.string.test_to_pass)
-                        } else {
-                            stringResource(R.string.lessons_done, doneCount, lessons.size)
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (chapterDone) AppTheme.colors.text(AppTheme.colors.correct) else scheme.onSurfaceVariant,
-                    )
                     Spacer(Modifier.height(8.dp))
                     RichText(chapter.file.title.fr, style = MaterialTheme.typography.bodyLarge)
                     ArabicText(
@@ -691,7 +673,7 @@ private fun LevelRing(fraction: Float) {
     }
 }
 
-/** Anneau d'avancement du chapitre, avec la flèche de l'accordéon au centre. */
+/** Anneau d'avancement du chapitre, plein à la couleur de la carte (il cache le filigrane), avec la flèche de l'accordéon au centre. */
 @Composable
 private fun ChapterRing(fraction: Float, expanded: Boolean) {
     val scheme = MaterialTheme.colorScheme
@@ -699,8 +681,10 @@ private fun ChapterRing(fraction: Float, expanded: Boolean) {
     val rotation by animateFloatAsState(if (expanded) 180f else 0f, spring(stiffness = 400f), label = "flèche")
     val track = scheme.surfaceVariant
     val fill = scheme.primary
+    val inside = scheme.surface
     Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(58.dp)) {
+            drawCircle(inside)
             val w = 6.dp.toPx()
             val inset = Offset(w / 2, w / 2)
             val arcSize = Size(size.width - w, size.height - w)

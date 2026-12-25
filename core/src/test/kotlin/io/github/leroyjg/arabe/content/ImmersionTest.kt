@@ -9,83 +9,53 @@ class ImmersionTest {
 
     @Test
     fun `selon le chapitre, le palier 0 reste en français`() {
-        assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(0, InstructionSetting.AUTO))
+        assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(0))
     }
 
     @Test
     fun `selon le chapitre, le palier 1 montre l'arabe puis le français`() {
-        assertEquals(InstructionStyle.BOTH, Immersion.styleFor(1, InstructionSetting.AUTO))
+        assertEquals(InstructionStyle.BOTH, Immersion.styleFor(1))
     }
 
     @Test
     fun `selon le chapitre, les paliers 2 à 7 montrent l'arabe avec le français en aide`() {
         for (level in 2..Immersion.MAX) {
-            assertEquals(InstructionStyle.ARABIC, Immersion.styleFor(level, InstructionSetting.AUTO))
-        }
-    }
-
-    @Test
-    fun `le réglage Français l'emporte sur le palier du chapitre`() {
-        for (level in Immersion.MIN..Immersion.MAX) {
-            assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(level, InstructionSetting.FRENCH))
-        }
-    }
-
-    @Test
-    fun `le réglage Arabe l'emporte sur le palier du chapitre`() {
-        for (level in Immersion.MIN..Immersion.MAX) {
-            assertEquals(InstructionStyle.ARABIC, Immersion.styleFor(level, InstructionSetting.ARABIC))
+            assertEquals(InstructionStyle.ARABIC, Immersion.styleFor(level))
         }
     }
 
     @Test
     fun `un palier négatif est traité comme le palier 0`() {
-        assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(-1, InstructionSetting.AUTO))
+        assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(-1))
     }
 
     @Test
     fun `l'échelle va jusqu'au palier 7 et les rappels de règles s'ouvrent en arabe dès le palier 5`() {
         assertEquals(7, Immersion.MAX)
         for (level in Immersion.MIN until Immersion.RULES_IN_ARABIC_FROM) {
-            assertEquals(false, Immersion.rulesInArabic(level, InstructionSetting.AUTO), "palier $level")
+            assertEquals(false, Immersion.rulesInArabic(level), "palier $level")
         }
         for (level in Immersion.RULES_IN_ARABIC_FROM..Immersion.MAX) {
-            assertEquals(true, Immersion.rulesInArabic(level, InstructionSetting.AUTO), "palier $level")
+            assertEquals(true, Immersion.rulesInArabic(level), "palier $level")
         }
     }
 
     @Test
-    fun `le réglage des consignes l'emporte aussi sur les rappels de règles`() {
-        for (level in Immersion.MIN..Immersion.MAX) {
-            assertEquals(false, Immersion.rulesInArabic(level, InstructionSetting.FRENCH), "palier $level")
-            assertEquals(true, Immersion.rulesInArabic(level, InstructionSetting.ARABIC), "palier $level")
-        }
-    }
-
-    @Test
-    fun `les mots s'affichent d'abord en arabe dès le palier 6 et le réglage l'emporte`() {
+    fun `les mots s'affichent d'abord en arabe dès le palier 6`() {
         for (level in Immersion.MIN until Immersion.WORDS_IN_ARABIC_FROM) {
-            assertEquals(false, Immersion.wordsInArabic(level, InstructionSetting.AUTO), "palier $level")
+            assertEquals(false, Immersion.wordsInArabic(level), "palier $level")
         }
         for (level in Immersion.WORDS_IN_ARABIC_FROM..Immersion.MAX) {
-            assertEquals(true, Immersion.wordsInArabic(level, InstructionSetting.AUTO), "palier $level")
-        }
-        for (level in Immersion.MIN..Immersion.MAX) {
-            assertEquals(false, Immersion.wordsInArabic(level, InstructionSetting.FRENCH), "palier $level")
-            assertEquals(true, Immersion.wordsInArabic(level, InstructionSetting.ARABIC), "palier $level")
+            assertEquals(true, Immersion.wordsInArabic(level), "palier $level")
         }
     }
 
     @Test
-    fun `l'explication d'une correction s'ouvre sur un appui dès le palier 7 et le réglage l'emporte`() {
+    fun `l'explication d'une correction s'ouvre sur un appui dès le palier 7`() {
         for (level in Immersion.MIN until Immersion.EXPLANATION_ON_DEMAND_FROM) {
-            assertEquals(false, Immersion.explanationOnDemand(level, InstructionSetting.AUTO), "palier $level")
+            assertEquals(false, Immersion.explanationOnDemand(level), "palier $level")
         }
-        assertEquals(true, Immersion.explanationOnDemand(Immersion.EXPLANATION_ON_DEMAND_FROM, InstructionSetting.AUTO))
-        for (level in Immersion.MIN..Immersion.MAX) {
-            assertEquals(false, Immersion.explanationOnDemand(level, InstructionSetting.FRENCH), "palier $level")
-            assertEquals(true, Immersion.explanationOnDemand(level, InstructionSetting.ARABIC), "palier $level")
-        }
+        assertEquals(true, Immersion.explanationOnDemand(Immersion.EXPLANATION_ON_DEMAND_FROM))
     }
 
     @Test

@@ -1,10 +1,15 @@
 # Profil de démarrage (Baseline Profile) : Android précompile ces méthodes à l'installation (ou peu après,
 # pendant que le téléphone est inactif), au lieu de les interpréter au premier lancement. Le chargement du
-# cours (des milliers de fichiers JSON à décoder) est l'essentiel du temps de démarrage.
+# cours (des milliers de fichiers JSON à décoder) est l'essentiel du temps de démarrage ; les écrans et le son y sont
+# aussi, pour que la première leçon s'ouvre sans à-coup.
 # Syntaxe : https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure
 HSPLio/github/leroyjg/arabe/content/**;->**(**)**
 HSPLio/github/leroyjg/arabe/arabic/**;->**(**)**
 HSPLio/github/leroyjg/arabe/data/**;->**(**)**
+HSPLio/github/leroyjg/arabe/engine/**;->**(**)**
+HSPLio/github/leroyjg/arabe/review/**;->**(**)**
+HSPLio/github/leroyjg/arabe/audio/**;->**(**)**
+HSPLio/github/leroyjg/arabe/ui/**;->**(**)**
 Lio/github/leroyjg/arabe/content/**;
 HSPLkotlinx/serialization/**;->**(**)**
 Lkotlinx/serialization/**;

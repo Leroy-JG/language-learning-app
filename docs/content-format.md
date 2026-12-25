@@ -120,7 +120,7 @@ exercice est toujours possible : seul l'id reste figé.
 
 - `formatVersion` : version de ce format. L'app refuse un contenu d'une version qu'elle ne connaît pas.
 - `voices` : les voix utilisables, désignées partout ailleurs par leur clé (`m1`, `f1`…).
-  `rate` est la vitesse de génération (la vitesse de lecture se règle en plus dans l'app).
+  `rate` est la vitesse de génération (dans l'app, la tortue répète un mot au ralenti).
 - `levels` : ordre des niveaux ; chaque entrée est le nom d'un dossier contenant `level.json`.
 
 ## 5. `level.json`
@@ -171,7 +171,7 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
   `docs/plan-immersion-arabe-t3.md` et, pour les paliers 5 à 7 du tome 4, `docs/plan-immersion-arabe-t4.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
   s'affiche en arabe puis en français juste dessous ; 2 à 7 = en arabe, le français derrière un bouton « FR » ; **à partir du palier 7**, l'explication d'une correction s'ouvre aussi sur un bouton « Pourquoi ? » (la réponse juste reste affichée en arabe) ; **à partir du palier 5**, les blocs `rappel` des astuces s'ouvrent aussi en arabe. Seules les
   **consignes par défaut** (celles de l'app, `strings.xml`) changent : une consigne écrite à la main (`instruction`) reste telle
-  quelle. L'utilisateur peut tout forcer en français ou en arabe dans Paramètres › « Consignes des exercices ». Le validateur refuse
+  quelle. Le palier décide seul : le réglage « Consignes des exercices » a été retiré (demande de l'utilisateur, 25 décembre). Le validateur refuse
   une valeur hors de 0 à 7. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
 - Une partie (`sections[]`) peut avoir un `titleAr` : son titre **en arabe**, entièrement vocalisé, sans balise (immersion, palier 2 et plus). Il s'affiche au-dessus du titre français dans le parcours quand le style des consignes n'est pas « Français ». Seuls les titres sûrs en reçoivent un (les titres récurrents « Des mots nouveaux », « Le texte du livre », « Les exercices du livre » et les titres qui sont un terme de grammaire).
 - Un chapitre de révision utilise des activités de type `review` pour revoir sans créer de cartes (aucun
@@ -275,7 +275,7 @@ voyelles toujours affichées, note sur 20, réussi à 12/20.
 | Champ | Rôle |
 |---|---|
 | `instruction` | consigne en français ; sinon une consigne par défaut selon le type (en arabe selon le palier `immersion` du chapitre, voir §6) |
-| `instructionAr` | la même consigne **en arabe**, entièrement vocalisée, sans balise (palier d'immersion 2 et plus, tome 3). Refusée sans `instruction` : le français sert d'aide (bouton « FR ») ; elle n'est affichée que si le style des consignes n'est pas « Français » (palier du chapitre ou réglage). On ne l'écrit pas à la main : `python3 tools/consignes_arabes.py lNN --ecrire` la déduit de la table `CONSIGNES` (correspondance exacte, relue par des relecteurs) ; une consigne absente de la table reste en français |
+| `instructionAr` | la même consigne **en arabe**, entièrement vocalisée, sans balise (palier d'immersion 2 et plus, tome 3). Refusée sans `instruction` : le français sert d'aide (bouton « FR ») ; elle n'est affichée que si le style des consignes n'est pas « Français » (palier du chapitre). On ne l'écrit pas à la main : `python3 tools/consignes_arabes.py lNN --ecrire` la déduit de la table `CONSIGNES` (correspondance exacte, relue par des relecteurs) ; une consigne absente de la table reste en français |
 | `hint` | (`question` et `multi` seulement) la **traduction française d'un énoncé arabe** (`prompt.ar`) : refusée si l'énoncé est en français ; affichée sous l'énoncé, tout de suite en style « Français » ou « arabe puis français », sinon derrière le bouton « FR » |
 | `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }`, `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») ou `{ "listening": "<id d'écran>" }` (petit lecteur de l'écoute, sans le texte, §9.18) |
 | `explain` | explication en français affichée dans le panneau de correction |
@@ -555,7 +555,8 @@ après l'écriture d'un dialogue. Les répliques sont enregistrées (Google Chir
 Les quiz que le professeur propose après certains chapitres sont, dans l'app, des « défis » (tome 1 : `docs/sources-quiz.md` ; tome 2 : `docs/sources-quiz-t2.md`, avec un `test` supplémentaire pour l'examen de la première partie, qui ne valide pas le tome) ; tome 3 : `docs/sources-quiz-t3.md` ; tome 4 : `docs/sources-quiz-t4.md` (énoncés `prompt.ar` du professeur avec leur traduction `hint`) : des chapitres à part (dossier `qNN`,
 `label` « Défi N » ; le grand défi final : dossier `exam`, `label` « Le grand défi »), placés dans `level.json`
 après le chapitre indiqué. Chacun a une seule partie et une seule activité (`test`, ou `exam` pour l'examen
-final, dont la réussite **valide le tome**). Une telle activité ne contient que des écrans `question` et `multi`.
+final, dont la réussite **valide le tome**). Une telle activité ne contient que des écrans `question` et `multi` ; un `test` peut
+s'ouvrir sur une fiche (`tip`) qui explique ce qu'est un défi : seulement le premier, `medine-t1.q01`.
 
 Règles propres à ces activités :
 - **Ordre des questions** : dans un `exam`, l'app mélange les questions à chaque démarrage (`sessionOrder`, 22 décembre) :

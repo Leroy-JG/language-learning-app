@@ -401,7 +401,7 @@ fun TranscriptContent(screen: TranscriptScreen, playback: Playback) {
                     Text(stringResource(R.string.transcript_glossary), style = MaterialTheme.typography.titleSmall, color = AppTheme.colors.text(accent))
                     screen.glossary.forEach { word ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            SpeakerButton(onClick = { playback.play(Sound.OfText(word.ar)) }, size = 36.dp)
+                            ListenButtons(playback, Sound.OfText(word.ar), size = 36.dp, words = true)
                             Column(Modifier.weight(1f)) {
                                 ArabicText(word.ar, size = 24.sp, textAlign = TextAlign.Start)
                                 RichText(

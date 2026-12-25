@@ -9,6 +9,9 @@ import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.data.toCard
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.activity.PlayerViewModel
+import io.github.leroyjg.arabe.ui.activity.ReviewKind
+import io.github.leroyjg.arabe.ui.activity.ReviewPlanHolder
+import io.github.leroyjg.arabe.ui.activity.ReviewSessionScreen
 import io.github.leroyjg.arabe.ui.activity.SessionKind
 import io.github.leroyjg.arabe.ui.review.DailyReview
 import java.time.LocalDate
@@ -183,3 +186,36 @@ fun toutReste(done: Set<CardKind>, w: Int, h: Int, d: Float, f: Float, dark: Boo
         if (onAllNodes(hasText("Tout réviser")).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()) { tap("Tout réviser"); pump(1200); shot("$tag-4") }
     }
 }
+
+/** « Réviser les mots » : tout ce qui reste du bloc du jour en une séance ; les autres mots et les listes, douze minutes au plus. */
+@OptIn(ExperimentalTestApi::class)
+fun motsControle() {
+    var bad = 0
+    for ((name, t1, t2, share) in listOf(Quad("débutant", 3, 0, 0.8), Quad("en retard", 23, 31, 0.9))) {
+        for (filter in listOf(null, ReviewKind.EXTRA, "faible", "fort", "favoris")) {
+            seedAll(t1, t2, share)
+            val review = container.review; val today = review.today(); val planner = ReviewPlanner(ready.course, review.scheduler)
+            val all = runBlocking { Fakes.review.allCards().mapNotNull { it.toCard() } }
+            val block = DailyReview.vocabularyBlock(container.dailyReview, planner, all, today, true)
+            phone(content = { ReviewSessionScreen(ReviewKind.VOCABULARY, null, filter, {}, {}) }) {
+                pump(100)
+                // La séance se compose en arrière-plan, au vrai rythme de l'ordinateur.
+                val holder = labViewModels.values.filterIsInstance<ReviewPlanHolder>().single()
+                while (holder.loading) { Thread.sleep(50); pump(50) }
+                pump(500)
+                val vm = labViewModels["revision-vocabulaire-null-$filter"] as? PlayerViewModel
+                val byKey = all.associateBy { it.key }
+                val keys = vm?.let { v -> v.screens().mapNotNull { (it as? io.github.leroyjg.arabe.content.McqScreen)?.item ?: (it as? io.github.leroyjg.arabe.content.TypingScreen)?.item } }.orEmpty()
+                val minutes = keys.sumOf { planner.vocabularyCost(byKey.getValue(it), today, true) } / 60.0
+                println("$name, ${filter ?: "bloc du jour"} : ${keys.size} mots, ${"%.1f".format(minutes)} min (bloc ${block.size})")
+                if (minutes > 12.0 || filter == null && keys.toSet() != block.toSet()) { bad++; println("  NON") }
+            }
+        }
+    }
+    println(if (bad == 0) "TOUT VA BIEN" else "$bad PROBLÈMES")
+}
+
+/** Les écrans d'une séance (l'app ne les montre qu'un à un). */
+@Suppress("UNCHECKED_CAST")
+private fun PlayerViewModel.screens(): List<io.github.leroyjg.arabe.content.Screen> =
+    PlayerViewModel::class.java.getDeclaredField("screens").apply { isAccessible = true }.get(this) as List<io.github.leroyjg.arabe.content.Screen>
