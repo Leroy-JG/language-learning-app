@@ -23,8 +23,11 @@ class One(val activity: Activity, val screen: Screen) {
 }
 
 @Composable
-fun OneScreen(one: One) {
-    val a = one.activity
+fun OneScreen(one: One) = PlayedScreen(one.vm, one.activity)
+
+/** Le lecteur de la leçon [a], avec la langue des consignes de son chapitre. */
+@Composable
+fun PlayedScreen(vm: PlayerViewModel, a: Activity) {
     val prefs = LocalReadingPrefs.current
     val shown = if ((a.file.type.isGraded || a.file.keepHarakat) && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
     val setting = container.settings.current.instructionSetting
@@ -35,7 +38,7 @@ fun OneScreen(one: One) {
         LocalRulesInArabic provides Immersion.rulesInArabic(immersion, setting),
         LocalWordsInArabic provides Immersion.wordsInArabic(immersion, setting),
         LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, setting),
-    ) { Player(one.vm, Playback(ready.course, container.audio), {}) }
+    ) { Player(vm, Playback(ready.course, container.audio), {}) }
 }
 
 /** Répond faux (ou, à défaut, au hasard) pour montrer la correction. */

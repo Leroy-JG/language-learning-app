@@ -12,6 +12,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   d'en lancer une à la main). **Dernière version publiée : 986** (24 décembre, app allégée).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
+- **Fiche du Play Store (25 décembre, commencée) :** les six images de présentation, une fresque continue coupée en six, faites avec les vrais
+  écrans de l'app : textes, règles de Google et façon de les refaire dans `tools/fiche-play/README.md`. Restent le titre, la description
+  courte, la description longue et l'image de couverture (1024 × 500).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
   des cours, temps d'étude, conditions d'utilisation (`LICENSE.md`).
 - **Fenêtre de présentation d'une leçon (14 décembre) :** toucher une leçon dans Apprendre ouvre d'abord une fenêtre

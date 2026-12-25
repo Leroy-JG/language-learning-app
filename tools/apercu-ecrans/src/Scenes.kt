@@ -115,6 +115,8 @@ object Scenes {
             "fin-quiz" -> finLecon("medine-t1.l01.quiz", false, tag, dark = dark)
             "fin-lecon" -> finLecon("medine-t1.l04.vocab-1", false, tag, dark = dark)
             "fin-lecon-0" -> finLecon("medine-t1.l04.vocab-1", true, tag, dark = dark)
+            // Les écrans posés de la fiche du Play Store (Fiche.kt).
+            "fiche" -> Fiche.run(o, w, h, d, dark, tag)
             "accueil" -> phone(w, h, d, f, dark, content = main) { shot(tag) }
             // Trois leçons faites dans le premier chapitre : leçon faite, leçon proposée, leçons à venir.
             "chemin" -> {

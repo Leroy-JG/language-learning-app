@@ -10,6 +10,7 @@ tools/apercu-ecrans/run.sh accueil feuille reviser:nuit
 
 Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène est un nom, suivi d'options séparées par « : » :
 
+- `fiche:…` : les écrans posés de la fiche du Play Store (`tools/fiche-play/README.md`) ;
 - `accueil`, `accueil-plein`, `chemin` (trois leçons faites), `accordeon`, `changer`, `feuille` (une leçon), `suivante` (le bouton « Leçon suivante »), `liste:medine-t4.l17` (les leçons d'un chapitre),
   `stats`, `vide`, `reviser`, `mots`, `verbe` (un tableau de conjugaison), `tout` (« Tout réviser », de la fiche à la fin), `reste-1` et `reste-2` (une partie du jour déjà faite), `tout-controle` (des séances entières jouées et vérifiées, sans image), `sons` (ce que l'app demande au lecteur pendant une leçon), `loupe`, `reglages`, `reglages-bas`, `badges`, `badge`, `bienvenue`, `signaler`, `bulle`,
   `fin-lecon`, `fin-quiz`, `fin-quiz-0` (bilan raté), `tout-juste` (chaque exercice répondu juste) ;
