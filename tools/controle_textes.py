@@ -12,6 +12,8 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 3. Numéros : « la phrase 8 » ne veut rien dire si l'écran ne numérote pas ses phrases.
 4. Arabe : deux passages `{ar|…}` que seule une espace sépare s'affichent comme un seul, de droite à gauche. Bien pour une racine
    (`{ar|ك} {ar|ت} {ar|ب}`) ou un couple passé et présent ; sinon, un mot ou un signe entre eux.
+5. Exercices « réponds » (`typing`, `ask: question`) : `fr` s'affiche sous la bonne réponse, c'est donc **sa** traduction, pas celle de la
+   question ni celle du verbe de départ (« il est parti » sous {ar|يَنْصَرِفُ}). 232 corrigées le 25 décembre.
 """
 import json, pathlib, re, sys
 
@@ -67,6 +69,13 @@ def mal_separes(m):
     if all(len(re.sub("[\u064b-\u0652\u0670]", "", x)) == 1 for x in mots): return len(mots) == 2 and bool(m[1] or m[3])
     return not (len(mots) == 2 and mots[1].startswith(("يَ", "يُ")))
 
+def traduit_la_question(e):
+    """Vrai si `fr`, montré sous la bonne réponse, est visiblement la traduction d'autre chose."""
+    fr, consigne = (re.sub(r"\{ar\|[^}]*\}", "", e.get(c) or "").replace("\u00a0", " ").strip() for c in ("fr", "instruction"))
+    if bool(re.search(r"\?(?: ?\([^)]*\))?$", fr)) != e["answers"][0].strip().endswith("؟"): return True
+    return bool(re.match(r"(?:il|elle) (?:a|s'est|s'en est|est devenu|est parti)\b(?!.*→)", fr)
+                and re.search(r"\b(?:présent|impératif|nom d'action|participe|pluriel)\b|la mesure de", consigne) and "passé" not in consigne)
+
 def niveau_vise(avant, apres, niveau):
     """« tome 3, chapitre 7 », « au tome 4 (chapitre 7) », « chapitre 4 de la Morphologie 1 » ; sinon, le même cours."""
     avant = re.sub(r"\([^()]*\)", "", avant).split(". ")[-1]
@@ -79,6 +88,10 @@ erreurs = []
 fichiers = [(None, None, RACINE / "course.json")] + [(n, None, RACINE / n / "level.json") for n in dict.fromkeys(n for n, _ in chapitres)]
 fichiers += [(n, ici, f) for (n, d), ici in chapitres.items() for f in sorted((RACINE / n / d).glob("*.json"))]
 for niveau, ici, f in fichiers:
+    contenu = lire(f)
+    for e in contenu.get("screens", []) if isinstance(contenu, dict) else []:
+        if e["type"] == "typing" and e["ask"] == "question" and e.get("answers") and traduit_la_question(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):
