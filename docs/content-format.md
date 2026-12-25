@@ -402,6 +402,10 @@ mélangés à chaque fois.
 ```
 - La réponse attendue est soit le texte arabe de `item`, soit la liste `answers` (avec `fr`, la
   traduction montrée après la correction).
+- **`fr` d'une question traduit la réponse, pas la question** (règle du 25 décembre) : l'app l'affiche sous la bonne réponse. Pour
+  « Écris le présent de {ar|اِنْكَسَرَ} », `fr` est « il se casse », jamais « il s'est cassé » ni « le présent de… ».
+  `tools/controle_textes.py` signale les cas visibles : une question sous une réponse, un passé (« il s'est cassé ») quand la consigne
+  demande le présent, l'impératif, le nom d'action, un participe ou un pluriel.
 - Une phrase à écrire accepte les mêmes ordres de mots qu'un `order` (§ 9.6) : les lister dans `answers`, chacun avec ses
   voyelles exactes (`ذَهَبَتِ الْبِنْتُ` mais `الْبِنْتُ ذَهَبَتْ`), car la correction montre la réponse reconnue. Pas pour une dictée.
 - **Autres façons justes d'écrire la phrase** (règle du 24 décembre) : la question en `أَ` ou en `هَلْ`, le futur en `سَ` ou en
@@ -415,6 +419,8 @@ mélangés à chaque fois.
   `إِذَا`, « pour » avec `لِ` et un verbe ou un nom d'action). Si l'exercice porte sur un mot précis, le dire dans `fr` :
   « Ceci est un petit chien. (avec le diminutif) ». Une tournure moderne correcte est acceptée (`هُنَاكَ طَالِبٌ فِي الْفَصْلِ`,
   `أَثْنَاءَ الدَّرْسِ`), jamais une faute répandue. Versets, ḥadīths et définitions : seulement leur texte.
+- **« Ce livre » : `هٰذَا الْكِتَابُ` ou `ذٰلِكَ الْكِتَابُ`** (règle du 25 décembre) : quand le français dit seulement « ce, cette, ces, c'est »,
+  accepter aussi le démonstratif éloigné. « Ceci, voici, …-ci » n'acceptent que le proche, « cela est, …-là, là-bas » que l'éloigné.
 - **Le pronom sujet, écrit ou non** (règle du 24 décembre) : « J'ai salué Aḥmad », `سَلَّمْتُ عَلَى أَحْمَدَ` ou `أَنَا سَلَّمْتُ عَلَى أَحْمَدَ`. Le même
   outil le propose. À une question, la réponse sans « non, » ou « oui, », et la réponse courte (`لِأَنَّهَا لُغَةُ الْقُرْآنِ`), sont justes aussi.
 - `ask` : ce qu'on te montre pour te faire écrire :
@@ -445,7 +451,8 @@ mélangés à chaque fois.
   ا ى و ي) ; un bandeau l'annonce au-dessus du clavier. Deux réponses peuvent alors ne différer que
   par leurs harakat. À réserver à ce que la question veut vérifier : terminaisons de cas et de
   conjugaison, premières fois qu'on écrit un mot, voyelle au cœur de la leçon. Sans ce champ, les
-  voyelles sont facultatives (remarque si elles sont fausses).
+  voyelles sont facultatives (remarque si elles sont fausses). **Obligatoire quand la réponse a les mêmes lettres que la question**
+  (« Mets {ar|فَتَحَ} au passif » : `فُتِحَ`) : sinon, recopier la question serait compté juste (règle du 25 décembre).
 - `hint` (tout `typing`, facultatif) : une aide en français sous la question (`{ar|…}` permis).
 - L'élève écrit avec le **clavier arabe intégré** de l'app (lettres, hamza, ligne de signes ;
   ponctuation quand une réponse contient un espace ou un signe de ponctuation).
