@@ -107,7 +107,7 @@ private object Turtle {
     val limbs: Path by lazy { PathParser().parsePathString("M6 16.4V18.6M14 16.4V18.6M16 16.2C18.6 16.2 19.4 14.6 19.4 11.6").toPath() }
 }
 
-/** Dessine la tortue, blanche et dorée ; l'œil et le point de calame de sa carapace laissent voir le fond ([ground]). */
+/** Dessine la tortue, blanche et dorée, sans œil ; le point de calame de sa carapace laisse voir le fond ([ground]). */
 @Composable
 private fun TurtleGlyph(size: Dp, ground: Color, description: String) {
     Canvas(Modifier.size(size).semantics { contentDescription = description }) {
@@ -115,7 +115,6 @@ private fun TurtleGlyph(size: Dp, ground: Color, description: String) {
             drawPath(Turtle.limbs, Brand.Gold, style = Stroke(3.3f, cap = StrokeCap.Round))
             drawLine(Brand.Gold, Offset(3f, 16f), Offset(1.2f, 17f), strokeWidth = 2f, cap = StrokeCap.Round)
             drawOval(Brand.Gold, topLeft = Offset(17.2f, 7.1f), size = Size(6f, 5.4f))
-            drawCircle(ground, radius = 0.8f, center = Offset(21.1f, 9.2f))
             drawPath(Turtle.shell, Color.White)
             drawPath(Turtle.shell, Color.White, style = Stroke(1.2f, join = StrokeJoin.Round))
             drawLine(Color.White, Offset(2.6f, 15.4f), Offset(17.4f, 15.4f), strokeWidth = 2f, cap = StrokeCap.Round)

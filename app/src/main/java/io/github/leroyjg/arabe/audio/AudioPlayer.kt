@@ -239,8 +239,8 @@ class AudioPlayer(context: Context) {
     }
 
     private companion object {
-        /** Vitesse de la tortue : nettement plus lent, mais la voix reste naturelle. */
-        const val SLOW_RATE = 0.65f
+        /** Vitesse de la tortue : nettement plus lent, mais la voix reste naturelle (5 % plus long qu'à 0,65). */
+        const val SLOW_RATE = 0.619f
 
         /** Silence entre deux répliques d'un dialogue. */
         const val GAP_MS = 450L
