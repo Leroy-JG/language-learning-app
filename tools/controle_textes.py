@@ -14,6 +14,8 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
    (`{ar|ك} {ar|ت} {ar|ب}`) ou un couple passé et présent ; sinon, un mot ou un signe entre eux.
 5. Exercices « réponds » (`typing`, `ask: question`) : `fr` s'affiche sous la bonne réponse, c'est donc **sa** traduction, pas celle de la
    question ni celle du verbe de départ (« il est parti » sous {ar|يَنْصَرِفُ}). 232 corrigées le 25 décembre.
+6. Ordre mélangé : l'app mélange les réponses, les étiquettes à placer et les cartes à ranger. Une explication cite donc les mots, jamais
+   leur place (« la deuxième phrase est fausse », « les trois premiers ont le tanwin »). 42 corrigées le 26 décembre.
 """
 import json, pathlib, re, sys
 
@@ -76,6 +78,19 @@ def traduit_la_question(e):
     return bool(re.match(r"(?:il|elle) (?:a|s'est|s'en est|est devenu|est parti)\b(?!.*→)", fr)
                 and re.search(r"\b(?:présent|impératif|nom d'action|participe|pluriel)\b|la mesure de", consigne) and "passé" not in consigne)
 
+RANG = r"(?:(?:premi[eè]re?|deuxième|seconde?|troisième|quatrième|derni[eè]re?)s?|[1-9](?:ᵉʳ|ʳᵉ|ᵉ))"
+PLACE = {
+    "question": rf"\b{RANG} (?:phrase|réponse|proposition|option|choix)|\b[Ss]eule? la? ?(?:le )?premi[eè]re?\b",
+    "sort": rf"\b{RANG} (?:phrase|réponse|carte)|\b(?:deux|trois|quatre|cinq|six) (?:premi|derni)[eè]re?s\b(?! lettres)|\b[Dd]ans la {RANG},",
+    "fill_gap": r"\b(?:deux|trois) premi[eè]re?s\b(?! lettres| phrases)",
+}
+PLACE |= {"multi": PLACE["question"], "match": PLACE["sort"], "memory": PLACE["sort"]}
+
+def montre_une_place(e):
+    """Le passage de l'explication qui désigne une réponse par sa place, alors que l'app mélange les réponses."""
+    if e["type"] not in PLACE or e.get("shuffle") is False: return None
+    return re.search(PLACE[e["type"]], (e.get("explain") or "").replace("\u00a0", " "))
+
 def niveau_vise(avant, apres, niveau):
     """« tome 3, chapitre 7 », « au tome 4 (chapitre 7) », « chapitre 4 de la Morphologie 1 » ; sinon, le même cours."""
     avant = re.sub(r"\([^()]*\)", "", avant).split(". ")[-1]
@@ -92,6 +107,8 @@ for niveau, ici, f in fichiers:
     for e in contenu.get("screens", []) if isinstance(contenu, dict) else []:
         if e["type"] == "typing" and e["ask"] == "question" and e.get("answers") and traduit_la_question(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
+        if m := montre_une_place(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):

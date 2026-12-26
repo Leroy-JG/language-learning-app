@@ -485,6 +485,8 @@ mélangés à chaque fois.
 - `prompt` et chaque choix sont `{ "fr": … }` ou `{ "ar": … }`. 2 à 4 choix, tous différents.
 - `answer` est l'index du bon choix **dans le fichier** ; l'app mélange les choix à l'affichage
   (sauf `"shuffle": false`, par exemple pour garder « oui » avant « non »).
+- Les options d'un `fill_gap` et les cartes d'un `sort` sont mélangées aussi. `explain` cite donc les mots eux-mêmes, jamais leur place : pas
+  de « la deuxième phrase est fausse » ni de « les trois premiers ont le tanwin » (contrôlé par `tools/controle_textes.py`).
 
 ### 9.10 `dialogue` : conversation audio
 ```json
@@ -542,6 +544,8 @@ après l'écriture d'un dialogue. Les répliques sont enregistrées (Google Chir
   pas tous les mots. `fr` (facultatif) : traduction affichée sous la phrase.
 - On sélectionne un ou plusieurs mots puis « Vérifier » : juste seulement si la sélection est
   exactement `answers`.
+- L'app ne dit pas combien de mots toucher. Quand la consigne est au singulier (« Touche le prédicat ») et que la réponse a plusieurs mots,
+  la consigne le précise : « Touche le prédicat (deux mots). », `… (كَلِمَتَانِ).`
 
 ### 9.13 `build` : écrire un mot lettre par lettre
 ```json
