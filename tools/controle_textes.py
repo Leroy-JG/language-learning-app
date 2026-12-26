@@ -16,8 +16,11 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
    question ni celle du verbe de départ (« il est parti » sous {ar|يَنْصَرِفُ}). 232 corrigées le 25 décembre.
 6. Ordre mélangé : l'app mélange les réponses, les étiquettes à placer et les cartes à ranger. Une explication cite donc les mots, jamais
    leur place (« la deuxième phrase est fausse », « les trois premiers ont le tanwin »). 42 corrigées le 26 décembre.
+7. Réglages : un cours ne renvoie pas aux Paramètres, un réglage peut changer ou disparaître (une fiche en citait un, retiré la veille).
+8. Tableaux à remplir : une case « présent » ou « impératif » accepte toutes les formes justes que connaît `conjugaison.json`
+   ({ar|اِقْشَعِرَّ}, mais aussi {ar|اِقْشَعْرِرْ}). Quatre cases en refusaient une.
 """
-import json, pathlib, re, sys
+import json, pathlib, re, sys, unicodedata
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/content/ar"
 NOTES = [
@@ -34,6 +37,7 @@ NOTES = [
      "parle de la fabrication des exercices"),
     (r"\bTODO\b|à trancher|\brelecteurs?\b|\b(?:Précision|Explication) d'oral|on (?:a pris|prend)(?: ici)? un (?:verbe|exemple)|"
      r"n'a pas de carte|[Ll]a carte ne garde|a été ajoutée? :|croix rouge", "note de travail"),
+    (r"\bParamètres\b|\b[Rr]églages?\b", "renvoie à un réglage de l'app, qui peut changer ou disparaître"),
 ]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
@@ -92,6 +96,21 @@ def montre_une_place(e):
     if e["type"] not in PLACE or e.get("shuffle") is False: return None
     return re.search(PLACE[e["type"]], (e.get("explain") or "").replace("\u00a0", " "))
 
+nfc = lambda t: unicodedata.normalize("NFC", t)
+VERBES = {nfc(v["past"][7]): v for v in lire(RACINE / "conjugaison.json")["verbs"]}
+
+def formes_refusees(e):
+    """Cases d'un tableau de conjugaison qui refusent une forme juste : (verbe, formes manquantes)."""
+    for ligne in e.get("rows", []):
+        cases = ligne["cells"]
+        verbe = VERBES.get(nfc(cases[0].get("given") or cases[0]["answers"][0]))
+        for colonne, case in zip(e["columns"], cases) if verbe else ():
+            temps, personne = ("present", 7) if "مُضَارِع" in colonne else ("imperative", 0) if "أَمْر" in colonne else (None, 0)
+            acceptees = {nfc(x) for x in case.get("answers", [])}
+            if not temps or not verbe.get(temps) or nfc(verbe[temps][personne]) not in acceptees: continue   # passif, mesure
+            autres = verbe.get("variants", {}).get(f"{temps}.{'huwa' if personne else 'anta'}", [])
+            if manque := [x for x in autres if nfc(x) not in acceptees]: yield cases[0].get("given"), manque
+
 def niveau_vise(avant, apres, niveau):
     """« tome 3, chapitre 7 », « au tome 4 (chapitre 7) », « chapitre 4 de la Morphologie 1 » ; sinon, le même cours."""
     avant = re.sub(r"\([^()]*\)", "", avant).split(". ")[-1]
@@ -108,6 +127,8 @@ for niveau, ici, f in fichiers:
     for e in contenu.get("screens", []) if isinstance(contenu, dict) else []:
         if e["type"] == "typing" and e["ask"] == "question" and e.get("answers") and traduit_la_question(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
+        for verbe, manque in formes_refusees(e) if e["type"] == "fill_table" else ():
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : le tableau refuse une forme juste de {verbe} : {', '.join(manque)}")
         if m := montre_une_place(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}

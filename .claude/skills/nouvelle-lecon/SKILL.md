@@ -721,6 +721,19 @@ verset », « dans la phrase 2 » ni « la phrase précédente ». Dans Réviser
   d'outil est une lettre ajoutée ;
 - `fr`, affiché sous la bonne réponse, traduit **la réponse** ; un verset est souvent cité en extrait : ne pas dire « le verset commence par… ».
 
+**Une fiche de leçon ou une note de carte obéit aux mêmes règles** (3 472 fiches et 2 831 notes relues le 26 décembre, environ 220 précisées). Ce qui revenait :
+- une règle sans réserve qui a une exception courante : le `نَّ` d'insistance rend le présent invariable **collé directement à lui** (`تَكْتُبُنَّ` reste variable) ;
+  un impératif n'a de hamza de liaison que si, sans elle, il commencerait par une lettre sans voyelle (`قُلْ`, `قِفْ`) ; `إِنَّ` et `أَنَّ`, `رَضِيَ` et sa
+  fatha visible, `عُلَمَاءُ` et `مَرْضَى` sans tanwin ;
+- une forme donnée pour plusieurs personnes à la fois (`تَضْرِبُ` ne vaut que pour « toi » et « elle ») ;
+- un nom collectif traduit au singulier (`التُّفَّاحُ` : « les pommes », `الشَّجَرُ` : « les arbres ») ;
+- un nom d'action attribué au mauvais verbe (`تَكْرَارٌ` vient de `كَرَّرَ`, `طَاعَةٌ` « va avec » `أَطَاعَ`) ;
+- deux chapitres qui se contredisent sur le même verset : chercher sa référence dans tous les cours avant de l'analyser ;
+- une note qui renvoie à « la carte suivante » : dans Réviser, une carte arrive seule.
+
+Un tableau de conjugaison accepte toutes les formes justes (`اِشْمَئِزَّ` et `اِشْمَأْزِزْ`, nominatif et accusatif du nom d'action si la consigne ne fixe pas le cas) :
+`tools/controle_textes.py` le compare à `conjugaison.json`.
+
 **`كُلُّ`, `جَمِيعٌ`, `نَفْسٌ`, `أَجْمَعُ` ne renforcent qu'un nom défini** : `نَجَحَ الطُّلَّابُ كُلُّهُمْ`, jamais `طُلَّابٌ كُلُّهُمْ`. Le nom d'une fonction
 se traduit toujours pareil : `النَّائِبُ عَنِ الْفَاعِلِ` est « le substitut du sujet », pas « du verbe ».
 
