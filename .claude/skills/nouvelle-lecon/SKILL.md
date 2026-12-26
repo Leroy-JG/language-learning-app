@@ -709,6 +709,18 @@ et `اِطْمَأَنَّ` : « la dernière lettre est doublée » ; pour `ف�
 verset », « dans la phrase 2 » ni « la phrase précédente ». Dans Réviser, les questions sont mélangées : la phrase n'est plus à l'écran
 (38 questions réécrites le 24 décembre).
 
+**Une explication est vraie au mot près et se comprend seule** (555 réécrites les 25 et 26 décembre) :
+- elle cite les mots, jamais leur place (« la deuxième phrase » : l'app mélange les réponses) ; pas de « mot souligné », de liste ni de phrase « du livre »
+  que l'écran ne montre pas ;
+- elle donne la **vraie cause** du cas : un nom après `فِي` est au génitif à cause de `فِي`, même s'il est aussi premier terme d'une annexion ; un adjectif est au
+  cas du nom qu'il décrit ; un mot coordonné prend le cas du premier ;
+- elle ne fait pas une règle d'un cas : « ici », « dans cette liste », « sur cette mesure », « en général » (« un nom sans tanwin prend la fatha » n'est vrai qu'au
+  génitif ; « le nom d'action d'un verbe creux finit par `ة` » ne vaut que pour `أَفْعَلَ` et `اِسْتَفْعَلَ`) ;
+- le sujet du verbe ne passe **jamais** avant lui : « on peut aussi commencer par le nom : la phrase est alors nominale » ;
+- « le nom annexé » est le premier terme ; l'autre est « le second terme de l'annexion » ; `عِنْدَ` est un adverbe de lieu, pas une préposition ; le `مِ` d'un nom
+  d'outil est une lettre ajoutée ;
+- `fr`, affiché sous la bonne réponse, traduit **la réponse** ; un verset est souvent cité en extrait : ne pas dire « le verset commence par… ».
+
 **`كُلُّ`, `جَمِيعٌ`, `نَفْسٌ`, `أَجْمَعُ` ne renforcent qu'un nom défini** : `نَجَحَ الطُّلَّابُ كُلُّهُمْ`, jamais `طُلَّابٌ كُلُّهُمْ`. Le nom d'une fonction
 se traduit toujours pareil : `النَّائِبُ عَنِ الْفَاعِلِ` est « le substitut du sujet », pas « du verbe ».
 

@@ -149,6 +149,23 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     de consignes ou d'explications ambiguës. Les réponses justes encore refusées : 1 400 réponses écrites et 100 ordres de mots ajoutés, surtout le
     pronom sujet, facultatif (`أَنَا سَلَّمْتُ` ou `سَلَّمْتُ`). Trois changements du moteur : une remise en ordre peut laisser le pronom de côté, « la joie »
     accepte `الْبَهْجَةُ`, et deux synonymes ne peuvent plus se trouver dans la même association (contrôlé, sept associations refaites).
+- **Fait (25 et 26 décembre) : quatrième vérification, demandée par l'utilisateur** (« refais une vérif de toute l'app, passe en revue tout »). Les trois
+  premières avaient surtout refait les exercices ; celle-ci a cherché ce qu'elles pouvaient manquer. 1 072 écrans ou cartes changés, aucune bonne
+  réponse fausse trouvée.
+  - **Les 18 099 explications des corrections lues une par une** par des relecteurs indépendants à qui l'on demandait de juger chaque affirmation au mot
+    près : 555 réécrites. Des explications échangées exprès mesuraient leur attention : 273 retrouvées sur 276. Un modèle gratuit (Gemini) les avait lues
+    avant : il voit une explication qui parle d'un autre exercice, pas une cause mal dite. Trouvés : la mauvaise cause d'un cas (« au génitif, car c'est
+    le premier terme de l'annexion » pour un mot après `فِي`), des règles trop larges (« après `مَا`, on met le passé »), la mauvaise lettre doublée,
+    et une contradiction : 75 explications disaient « le sujet peut passer avant le verbe », alors que le cours enseigne le contraire.
+  - **Ce que l'app affiche vraiment** : les réponses étant mélangées, 42 explications désignaient une réponse par une place fausse (« la deuxième
+    phrase ») ; 267 traductions affichées sous la bonne réponse traduisaient la question ; 50 exercices où la voyelle est tout l'enjeu l'exigent
+    maintenant ; 310 réponses justes ajoutées (« ce / c'est » avec `هٰذَا` ou `ذٰلِكَ`, l'accusatif après `بِكَمْ`), 20 réponses fausses ou trop vagues retirées.
+  - **Contrôles par programme jamais faits** : les 30 674 passages arabes revocalisés à l'aveugle par deux modèles (aucune faute de voyelle), les mots
+    exigés avant d'avoir été vus, les questions qui contiennent leur réponse, 274 phrases sur une lettre doublée, les 28 501 sons présents. Deux règles de
+    plus dans `tools/controle_textes.py` (une réponse désignée par sa place, une traduction qui n'est pas celle de la réponse).
+  - **L'app elle-même** : l'essai complet sur un téléphone virtuel (Android 8) et cinq séries de 1 500 touches au hasard, sans plantage ni blocage.
+  - **Laissé tel quel, au choix de l'utilisateur** : 44 questions des défis des tomes 3 et 4 demandent le sens d'un mot que l'app n'a jamais montré (« tout
+    poser », repris des quiz du professeur) ; dans 302 questions, la bonne réponse est nettement plus longue que les autres.
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure
