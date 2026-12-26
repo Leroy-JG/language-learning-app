@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 997** (26 décembre, quatrième vérification du contenu).
+  d'en lancer une à la main). **Dernière version publiée : 998** (26 décembre, quatrième vérification du contenu).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -150,7 +150,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     pronom sujet, facultatif (`أَنَا سَلَّمْتُ` ou `سَلَّمْتُ`). Trois changements du moteur : une remise en ordre peut laisser le pronom de côté, « la joie »
     accepte `الْبَهْجَةُ`, et deux synonymes ne peuvent plus se trouver dans la même association (contrôlé, sept associations refaites).
 - **Fait (25 et 26 décembre) : quatrième vérification, demandée par l'utilisateur** (« refais une vérif de toute l'app, passe en revue tout »). Les trois
-  premières avaient surtout refait les exercices ; celle-ci a cherché ce qu'elles pouvaient manquer. 1 406 écrans ou cartes changés, aucune bonne
+  premières avaient surtout refait les exercices ; celle-ci a cherché ce qu'elles pouvaient manquer. 1 469 écrans ou cartes changés, aucune bonne
   réponse fausse trouvée.
   - **Les 18 099 explications des corrections lues une par une** par des relecteurs indépendants à qui l'on demandait de juger chaque affirmation au mot
     près : 555 réécrites. Des explications échangées exprès mesuraient leur attention : 273 retrouvées sur 276. Un modèle gratuit (Gemini) les avait lues
@@ -166,14 +166,17 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     futur, pas « bientôt » ; le tāʾ du féminin est obligatoire avec le pronom « elle », pas avec « elles »).
   - **Les 4 585 notes des mots cliquables des dialogues** : aucune erreur (96 fautes glissées sur 96 retrouvées) ; le cas annoncé de 3 843 noms et la personne
     de 1 768 verbes concordent avec le mot écrit. Les versets cités dans plusieurs chapitres (52) et les pluriels annoncés (157) ont été comparés.
-  - **Les corrections elles-mêmes** ont été relues, en avant / après, par des relecteurs qui ne les avaient pas faites (52 fautes glissées sur 52 retrouvées).
+  - **Les corrections elles-mêmes** ont été relues, en avant / après, par des relecteurs qui ne les avaient pas faites (60 fautes glissées sur 60 retrouvées).
   - **Ce que l'app affiche vraiment** : les réponses étant mélangées, 42 explications désignaient une réponse par une place fausse (« la deuxième
     phrase ») ; 267 traductions affichées sous la bonne réponse traduisaient la question ; 50 exercices où la voyelle est tout l'enjeu l'exigent
     maintenant ; 310 réponses justes ajoutées (« ce / c'est » avec `هٰذَا` ou `ذٰلِكَ`, l'accusatif après `بِكَمْ`), 20 réponses fausses ou trop vagues retirées.
   - **Contrôles par programme jamais faits** : les 30 674 passages arabes revocalisés à l'aveugle par deux modèles (aucune faute de voyelle), les mots
-    exigés avant d'avoir été vus, les questions qui contiennent leur réponse, 274 phrases sur une lettre doublée, les 28 501 sons présents. Quatre
+    exigés avant d'avoir été vus, les questions qui contiennent leur réponse, 274 phrases sur une lettre doublée, les 28 501 sons présents, les 444 consignes et les 209 étiquettes
+    d'analyse écrites en arabe et en français (une corrigée : `هَلْ … أَمْ`, alors que `أَمْ` va avec la hamza), et le nom français de 150 termes
+    de grammaire dans tous les cours : 75 textes disaient « attribut » pour « prédicat », « suffixe » pour « pronom collé », « remplaçant » pour
+    « substitutif », des mots que l'app n'explique pas. Cinq
     règles de plus dans `tools/controle_textes.py` (une réponse désignée par sa place, une traduction qui n'est pas celle de la réponse, un renvoi aux
-    Paramètres, un tableau de conjugaison qui refuse une forme juste).
+    Paramètres, un tableau de conjugaison qui refuse une forme juste, un terme de grammaire venu d'un autre manuel).
   - **L'app elle-même** : l'essai complet sur un téléphone virtuel (Android 8) et cinq séries de 1 500 touches au hasard, sans plantage ni blocage.
   - **Laissé tel quel, au choix de l'utilisateur** : 44 questions des défis des tomes 3 et 4 demandent le sens d'un mot que l'app n'a jamais montré (« tout
     poser », repris des quiz du professeur) ; dans 302 questions, la bonne réponse est nettement plus longue que les autres.

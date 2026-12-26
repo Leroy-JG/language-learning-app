@@ -490,7 +490,7 @@ CONSIGNES = {
     "Quelle conjugaison ?": "أَيُّ تَصَرُّفٍ هٰذَا؟",
     "Que dit cette phrase ?": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
     "{ar|ظَلَّ} ou {ar|بَاتَ} ?": "أَظَلَّ هٰذَا أَمْ بَاتَ؟",
-    "« kāna » incomplet ou complet ?": "هَلِ الْفِعْلُ هُنَا نَاقِصٌ أَمْ تَامٌّ؟",
+    "« kāna » incomplet ou complet ?": "أَنَاقِصٌ هٰذَا الْفِعْلُ أَمْ تَامٌّ؟",
     # ---- chapitre 16 d'ajroumiya (inna et ses sœurs)
     "Touche le nom de {ar|إِنَّ}.": "عَيِّنِ اسْمَ إِنَّ.",
     "Touche le nom de {ar|لَكِنَّ}.": "عَيِّنِ اسْمَ لَكِنَّ.",

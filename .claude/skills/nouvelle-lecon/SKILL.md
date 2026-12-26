@@ -731,6 +731,10 @@ verset », « dans la phrase 2 » ni « la phrase précédente ». Dans Réviser
 - deux chapitres qui se contredisent sur le même verset : chercher sa référence dans tous les cours avant de l'analyser ;
 - une note qui renvoie à « la carte suivante » : dans Réviser, une carte arrive seule.
 
+**Un seul nom français par terme de grammaire**, celui que le cours explique : prédicat (pas attribut), pronom affixe au tome 1 puis pronom
+collé (pas suffixe), lettre du présent (pas préfixe), nom interpellé, substitutif pour `الْبَدَلُ`, lettre défectueuse (ou faible), verbe
+`مِثَالٌ` (pas assimilé). Liste contrôlée : `TERMES` dans `tools/controle_textes.py`.
+
 Un tableau de conjugaison accepte toutes les formes justes (`اِشْمَئِزَّ` et `اِشْمَأْزِزْ`, nominatif et accusatif du nom d'action si la consigne ne fixe pas le cas) :
 `tools/controle_textes.py` le compare à `conjugaison.json`.
 

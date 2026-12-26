@@ -19,6 +19,8 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 7. Réglages : un cours ne renvoie pas aux Paramètres, un réglage peut changer ou disparaître (une fiche en citait un, retiré la veille).
 8. Tableaux à remplir : une case « présent » ou « impératif » accepte toutes les formes justes que connaît `conjugaison.json`
    ({ar|اِقْشَعِرَّ}, mais aussi {ar|اِقْشَعْرِرْ}). Quatre cases en refusaient une.
+9. Termes de grammaire : un seul nom français par notion, celui que le cours explique. Un synonyme venu d'un autre manuel (« attribut » pour
+   « prédicat ») fait croire à l'élève que c'est autre chose. 70 textes corrigés le 26 décembre, liste `TERMES`.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -39,6 +41,19 @@ NOTES = [
      r"n'a pas de carte|[Ll]a carte ne garde|a été ajoutée? :|croix rouge", "note de travail"),
     (r"\bParamètres\b|\b[Rr]églages?\b", "renvoie à un réglage de l'app, qui peut changer ou disparaître"),
 ]
+TERMES = [
+    (r"\battributs?\b", "prédicat"),
+    (r"\b[Ss]uffixes?\b|\b[Pp]réfixes?\b", "pronom affixe (tome 1), pronom collé, lettre du présent, terminaison"),
+    (r"\bpronoms? (?:attachés?|séparés?)\b", "pronom collé, pronom isolé"),
+    (r"\b[Nn]oms? appelés?\b(?! \{ar)", "nom interpellé"),
+    (r"\b(?:le|un|son|du) remplaçant\b(?! du sujet)", "substitutif ({ar|الْبَدَلُ}), substitut du sujet"),
+    (r"\blettres? de maladie\b", "lettre défectueuse"),
+    (r"\bverbes? assimilés?\b", "verbe {ar|مِثَالٌ}"),
+    (r"\bnoms? d'agents?\b|\bnoms? de patients?\b", "participe actif, participe passif"),
+    (r"\bradica(?:l|le|ux|les)\b", "lettre de la racine"),
+    (r"\bcompléments? d[eu] nom\b(?! d)", "second terme de l'annexion"),
+]
+NOTES += [(motif, f"terme de grammaire que le cours n'explique pas ; le nom habituel : {nom}") for motif, nom in TERMES]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
 PHRASE = re.compile(r"\b[Pp]hrases? (\d+)((?:(?:, | et | à )\d+)*)(?! ?:)")
