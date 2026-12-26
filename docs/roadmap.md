@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 998** (26 décembre, quatrième vérification du contenu).
+  d'en lancer une à la main). **Dernière version publiée : 1001** (26 décembre, quatrième vérification du contenu, longueur des réponses).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -180,7 +180,17 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     Paramètres, un tableau de conjugaison qui refuse une forme juste, un terme de grammaire venu d'un autre manuel).
   - **L'app elle-même** : l'essai complet sur un téléphone virtuel (Android 8) et cinq séries de 1 500 touches au hasard, sans plantage ni blocage.
   - **Laissé tel quel, au choix de l'utilisateur** : 44 questions des défis des tomes 3 et 4 demandent le sens d'un mot que l'app n'a jamais montré (« tout
-    poser », repris des quiz du professeur) ; dans 302 questions, la bonne réponse est nettement plus longue que les autres.
+    poser », repris des quiz du professeur).
+- **Fait (26 décembre) : la bonne réponse ne se devine plus à sa longueur**, demandé par l'utilisateur en deux fois (« un peu corriger ça sans tout
+  faire bouger ou te tromper », puis « harmonise un peu les longueurs […] le but est que l'user ne se dise pas qu'il doit cliquer sur la réponse la
+  plus longue à chaque fois pour gagner »). 980 questions : la bonne réponse raccourcie (le détail est dans l'explication) ou une mauvaise étoffée ;
+  rien d'autre n'a changé (mêmes questions, même bonne réponse, même nombre de choix).
+  - **Mesure** : choisir toujours la plus longue réponse gagnait 60 % des questions, 44 % maintenant, 35 % au hasard. Quand une réponse dépasse
+    nettement les autres, c'était la bonne 8 fois sur 10 ; c'est maintenant presque toujours une mauvaise (réponses en arabe : une fois sur trois).
+  - **Vérifié** : refaites à l'aveugle par des relecteurs, 954 réponses prévues sur 958 (les 4 autres : un texte qui leur manquait, un point propre au
+    professeur, deux mauvaises réponses défendables, réécrites) et 70 questions piégées exprès sur 71 repérées ; avant et après relus par d'autres (40 fautes
+    glissées sur 42), une trentaine de réponses rendues plus exactes.
+  - **Laissé** : sept questions aux réponses très courtes (« un nom », « un verbe », « une particule »). `tools/controle_textes.py` empêche le retour.
 - **Fait (22 décembre) : textes des cours débarrassés des notes de travail** (environ 400 textes, dans tous les cours). Plus de
   « diapositive 14 », de « page 16 » ni de « le professeur ne le traduit pas » : un texte s'adresse à quelqu'un qui n'a que l'app. Une
   douzaine de renvois à un mauvais chapitre corrigés (dans Morphologie 2, « chapitre 1 » pour « révision 1 »), et le nom d'action de la mesure

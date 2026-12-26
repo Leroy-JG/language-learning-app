@@ -44,7 +44,7 @@
       "type": "question",
       "prompt": { "fr": "Dans {ar|جَلَسَتِ الطَّالِبَةُ}, quelle voyelle porte le {ar|ت} ?" },
       "choices": [
-        { "fr": "Une kasra, parce que le mot suivant commence par l'article {ar|الْ}" },
+        { "fr": "Une kasra, à cause de l'article {ar|الْ}" },
         { "fr": "Une fatha, parce que le sujet est féminin" },
         { "fr": "Un sukūn, comme toujours" }
       ],
@@ -87,11 +87,12 @@
       "type": "question",
       "prompt": { "fr": "Pourquoi n'y a-t-il pas de kasra sous le {ar|ت} dans {ar|ذَهَبَتْ إِلَى الْمُسْتَشْفَى} ?" },
       "choices": [
-        { "fr": "Parce que {ar|إِلَى} commence par une hamza qui se prononce toujours, pas par l'article {ar|الْ}" },
+        { "fr": "Parce que la hamza de {ar|إِلَى} se prononce" },
         { "fr": "Parce que l'hôpital est masculin" },
         { "fr": "Parce que le verbe est au masculin" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "La kasra ne vient que devant un alif de liaison, comme celui de {ar|الْ}. {ar|إِلَى} commence par une hamza qui se prononce toujours : le {ar|تْ} garde son sukūn."
     },
     {
       "id": "medine-t1.l12.grammar-3#7",

@@ -735,6 +735,9 @@ verset », « dans la phrase 2 » ni « la phrase précédente ». Dans Réviser
 collé (pas suffixe), lettre du présent (pas préfixe), nom interpellé, substitutif pour `الْبَدَلُ`, lettre défectueuse (ou faible), verbe
 `مِثَالٌ` (pas assimilé). Liste contrôlée : `TERMES` dans `tools/controle_textes.py`.
 
+**La bonne réponse ne se devine pas à sa longueur** : dans une question à choix, les réponses ont à peu près la même longueur, et la bonne n'est
+pas toujours la plus longue (contrôlé aussi). Le détail va dans l'explication (`docs/content-format.md` § 9.9).
+
 Un tableau de conjugaison accepte toutes les formes justes (`اِشْمَئِزَّ` et `اِشْمَأْزِزْ`, nominatif et accusatif du nom d'action si la consigne ne fixe pas le cas) :
 `tools/controle_textes.py` le compare à `conjugaison.json`.
 

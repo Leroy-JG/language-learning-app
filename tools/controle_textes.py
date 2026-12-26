@@ -21,6 +21,9 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
    ({ar|اِقْشَعِرَّ}, mais aussi {ar|اِقْشَعْرِرْ}). Quatre cases en refusaient une.
 9. Termes de grammaire : un seul nom français par notion, celui que le cours explique. Un synonyme venu d'un autre manuel (« attribut » pour
    « prédicat ») fait croire à l'élève que c'est autre chose. 70 textes corrigés le 26 décembre, liste `TERMES`.
+10. Longueur : une bonne réponse une fois et demie plus longue que toutes les autres se devine sans réfléchir. Le détail va dans
+   l'explication, ou une mauvaise réponse est étoffée (en restant clairement fausse). Un millier de questions corrigées le 26 décembre. La
+   dernière ligne mesure l'astuce « cliquer sur la plus longue » : elle gagnait 60 % des questions, elle ne doit plus dépasser la moitié.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -112,6 +115,22 @@ def montre_une_place(e):
     return re.search(PLACE[e["type"]], (e.get("explain") or "").replace("\u00a0", " "))
 
 nfc = lambda t: unicodedata.normalize("NFC", t)
+choix = lambda c: c.get("fr") or c["ar"]
+def longueurs(e):
+    """Signes affichés de chaque réponse, sans les voyelles de l'arabe."""
+    return [len(re.sub(r"\{ar\||[}\u064b-\u0652\u0670*]", "", choix(c))) for c in e["choices"]]
+
+def trop_longue(e):
+    """La bonne réponse se voit-elle à sa longueur ?"""
+    autres = longueurs(e)
+    juste = autres.pop(e["answer"])
+    return juste >= 1.5 * max(autres) and juste - max(autres) >= 8
+
+def gagne(e):
+    """Chance de gagner en choisissant la plus longue réponse."""
+    tailles = longueurs(e)
+    return (tailles[e["answer"]] == max(tailles)) / tailles.count(max(tailles))
+
 VERBES = {nfc(v["past"][7]): v for v in lire(RACINE / "conjugaison.json")["verbs"]}
 
 def formes_refusees(e):
@@ -135,6 +154,7 @@ def niveau_vise(avant, apres, niveau):
     return f"medine-t{tome}" if tome else f"sarf-{morpho}"
 
 erreurs = []
+astuce = []
 fichiers = [(None, None, RACINE / "course.json")] + [(n, None, RACINE / n / "level.json") for n in dict.fromkeys(n for n, _ in chapitres)]
 fichiers += [(n, ici, f) for (n, d), ici in chapitres.items() for f in sorted((RACINE / n / d).glob("*.json"))]
 for niveau, ici, f in fichiers:
@@ -144,6 +164,9 @@ for niveau, ici, f in fichiers:
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
         for verbe, manque in formes_refusees(e) if e["type"] == "fill_table" else ():
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : le tableau refuse une forme juste de {verbe} : {', '.join(manque)}")
+        if e["type"] == "question" and all(c.get("fr") for c in e["choices"]): astuce.append((gagne(e), 1 / len(e["choices"])))
+        if e["type"] == "question" and trop_longue(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : la bonne réponse se devine à sa longueur : « {choix(e['choices'][e['answer']])} »")
         if m := montre_une_place(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
@@ -169,6 +192,8 @@ for niveau, ici, f in fichiers:
                     signaler(m, "renvoi au chapitre où l'on est")
                 elif vise == niveau and place > ici and not PLUS_TARD.search(t2[max(0, m.start() - 90):m.end() + 60]):
                     signaler(m, "renvoi à un chapitre qui vient plus loin, sans le dire")
+plus_longue, hasard = (round(100 * sum(x) / len(x)) for x in zip(*astuce))
+if plus_longue > 50: erreurs.append(f"Choisir toujours la plus longue réponse gagne {plus_longue} % des questions : c'est trop.")
 erreurs = list(dict.fromkeys(erreurs))
-print("\n".join(erreurs + [f"{len(erreurs)} erreur(s) dans les textes."]))
+print("\n".join(erreurs + [f"{len(erreurs)} erreur(s) dans les textes. Choisir toujours la plus longue réponse : {plus_longue} % (au hasard : {hasard} %)."]))
 sys.exit(1 if erreurs and "--strict" in sys.argv else 0)
