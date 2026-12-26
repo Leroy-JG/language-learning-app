@@ -174,7 +174,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
     exigés avant d'avoir été vus, les questions qui contiennent leur réponse, 274 phrases sur une lettre doublée, les 28 501 sons présents, les 444 consignes et les 209 étiquettes
     d'analyse écrites en arabe et en français (une corrigée : `هَلْ … أَمْ`, alors que `أَمْ` va avec la hamza), et le nom français de 150 termes
     de grammaire dans tous les cours : 75 textes disaient « attribut » pour « prédicat », « suffixe » pour « pronom collé », « remplaçant » pour
-    « substitutif », des mots que l'app n'explique pas. Cinq
+    « substitutif », des mots que l'app n'explique pas. Aussi : les 1 083 nombres annoncés (« trois conditions ») comparés au tableau ou aux exemples qui suivent, et
+    une cinquantaine de fautes courantes de l'arabe moderne cherchées dans tout l'arabe de l'app (rien). Cinq
     règles de plus dans `tools/controle_textes.py` (une réponse désignée par sa place, une traduction qui n'est pas celle de la réponse, un renvoi aux
     Paramètres, un tableau de conjugaison qui refuse une forme juste, un terme de grammaire venu d'un autre manuel).
   - **L'app elle-même** : l'essai complet sur un téléphone virtuel (Android 8) et cinq séries de 1 500 touches au hasard, sans plantage ni blocage.
