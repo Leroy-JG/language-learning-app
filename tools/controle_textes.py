@@ -12,8 +12,17 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 3. Numéros : « la phrase 8 » ne veut rien dire si l'écran ne numérote pas ses phrases.
 4. Arabe : deux passages `{ar|…}` que seule une espace sépare s'affichent comme un seul, de droite à gauche. Bien pour une racine
    (`{ar|ك} {ar|ت} {ar|ب}`) ou un couple passé et présent ; sinon, un mot ou un signe entre eux.
+5. Exercices « réponds » (`typing`, `ask: question`) : `fr` s'affiche sous la bonne réponse, c'est donc **sa** traduction, pas celle de la
+   question ni celle du verbe de départ (« il est parti » sous {ar|يَنْصَرِفُ}). 232 corrigées le 25 décembre.
+6. Ordre mélangé : l'app mélange les réponses, les étiquettes à placer et les cartes à ranger. Une explication cite donc les mots, jamais
+   leur place (« la deuxième phrase est fausse », « les trois premiers ont le tanwin »). 42 corrigées le 26 décembre.
+7. Réglages : un cours ne renvoie pas aux Paramètres, un réglage peut changer ou disparaître (une fiche en citait un, retiré la veille).
+8. Tableaux à remplir : une case « présent » ou « impératif » accepte toutes les formes justes que connaît `conjugaison.json`
+   ({ar|اِقْشَعِرَّ}, mais aussi {ar|اِقْشَعْرِرْ}). Quatre cases en refusaient une.
+9. Termes de grammaire : un seul nom français par notion, celui que le cours explique. Un synonyme venu d'un autre manuel (« attribut » pour
+   « prédicat ») fait croire à l'élève que c'est autre chose. 70 textes corrigés le 26 décembre, liste `TERMES`.
 """
-import json, pathlib, re, sys
+import json, pathlib, re, sys, unicodedata
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/content/ar"
 NOTES = [
@@ -30,7 +39,21 @@ NOTES = [
      "parle de la fabrication des exercices"),
     (r"\bTODO\b|à trancher|\brelecteurs?\b|\b(?:Précision|Explication) d'oral|on (?:a pris|prend)(?: ici)? un (?:verbe|exemple)|"
      r"n'a pas de carte|[Ll]a carte ne garde|a été ajoutée? :|croix rouge", "note de travail"),
+    (r"\bParamètres\b|\b[Rr]églages?\b", "renvoie à un réglage de l'app, qui peut changer ou disparaître"),
 ]
+TERMES = [
+    (r"\battributs?\b", "prédicat"),
+    (r"\b[Ss]uffixes?\b|\b[Pp]réfixes?\b", "pronom affixe (tome 1), pronom collé, lettre du présent, terminaison"),
+    (r"\bpronoms? (?:attachés?|séparés?)\b", "pronom collé, pronom isolé"),
+    (r"\b[Nn]oms? appelés?\b(?! \{ar)", "nom interpellé"),
+    (r"\b(?:le|un|son|du) remplaçant\b(?! du sujet)", "substitutif ({ar|الْبَدَلُ}), substitut du sujet"),
+    (r"\blettres? de maladie\b", "lettre défectueuse"),
+    (r"\bverbes? assimilés?\b", "verbe {ar|مِثَالٌ}"),
+    (r"\bnoms? d'agents?\b|\bnoms? de patients?\b", "participe actif, participe passif"),
+    (r"\bradica(?:l|le|ux|les)\b", "lettre de la racine"),
+    (r"\bcompléments? d[eu] nom\b(?! d)", "second terme de l'annexion"),
+]
+NOTES += [(motif, f"terme de grammaire que le cours n'explique pas ; le nom habituel : {nom}") for motif, nom in TERMES]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
 PHRASE = re.compile(r"\b[Pp]hrases? (\d+)((?:(?:, | et | à )\d+)*)(?! ?:)")
@@ -67,6 +90,42 @@ def mal_separes(m):
     if all(len(re.sub("[\u064b-\u0652\u0670]", "", x)) == 1 for x in mots): return len(mots) == 2 and bool(m[1] or m[3])
     return not (len(mots) == 2 and mots[1].startswith(("يَ", "يُ")))
 
+def traduit_la_question(e):
+    """Vrai si `fr`, montré sous la bonne réponse, est visiblement la traduction d'autre chose."""
+    fr, consigne = (re.sub(r"\{ar\|[^}]*\}", "", e.get(c) or "").replace("\u00a0", " ").strip() for c in ("fr", "instruction"))
+    if bool(re.search(r"\?(?: ?\([^)]*\))?$", fr)) != e["answers"][0].strip().endswith("؟"): return True
+    if "؟" not in e["answers"][0] and re.search(r"\?.*\w", fr): return True   # « Que veut-il ? Un stylo. »
+    return bool(re.match(r"(?:il|elle) (?:a|s'est|s'en est|est devenu|est parti)\b(?!.*→)", fr)
+                and re.search(r"\b(?:présent|impératif|nom d'action|participe|pluriel)\b|la mesure de", consigne) and "passé" not in consigne)
+
+RANG = r"(?:(?:premi[eè]re?|deuxième|seconde?|troisième|quatrième|derni[eè]re?)s?|[1-9](?:ᵉʳ|ʳᵉ|ᵉ))"
+PLACE = {
+    "question": rf"\b{RANG} (?:phrase|réponse|proposition|option|choix)|\b[Ss]eule? la? ?(?:le )?premi[eè]re?\b",
+    "sort": rf"\b{RANG} (?:phrase|réponse|carte)|\b(?:deux|trois|quatre|cinq|six) (?:premi|derni)[eè]re?s\b(?! lettres)|\b[Dd]ans la {RANG},",
+    "fill_gap": r"\b(?:deux|trois) premi[eè]re?s\b(?! lettres| phrases)",
+}
+PLACE |= {"multi": PLACE["question"], "match": PLACE["sort"], "memory": PLACE["sort"]}
+
+def montre_une_place(e):
+    """Le passage de l'explication qui désigne une réponse par sa place, alors que l'app mélange les réponses."""
+    if e["type"] not in PLACE or e.get("shuffle") is False: return None
+    return re.search(PLACE[e["type"]], (e.get("explain") or "").replace("\u00a0", " "))
+
+nfc = lambda t: unicodedata.normalize("NFC", t)
+VERBES = {nfc(v["past"][7]): v for v in lire(RACINE / "conjugaison.json")["verbs"]}
+
+def formes_refusees(e):
+    """Cases d'un tableau de conjugaison qui refusent une forme juste : (verbe, formes manquantes)."""
+    for ligne in e.get("rows", []):
+        cases = ligne["cells"]
+        verbe = VERBES.get(nfc(cases[0].get("given") or cases[0]["answers"][0]))
+        for colonne, case in zip(e["columns"], cases) if verbe else ():
+            temps, personne = ("present", 7) if "مُضَارِع" in colonne else ("imperative", 0) if "أَمْر" in colonne else (None, 0)
+            acceptees = {nfc(x) for x in case.get("answers", [])}
+            if not temps or not verbe.get(temps) or nfc(verbe[temps][personne]) not in acceptees: continue   # passif, mesure
+            autres = verbe.get("variants", {}).get(f"{temps}.{'huwa' if personne else 'anta'}", [])
+            if manque := [x for x in autres if nfc(x) not in acceptees]: yield cases[0].get("given"), manque
+
 def niveau_vise(avant, apres, niveau):
     """« tome 3, chapitre 7 », « au tome 4 (chapitre 7) », « chapitre 4 de la Morphologie 1 » ; sinon, le même cours."""
     avant = re.sub(r"\([^()]*\)", "", avant).split(". ")[-1]
@@ -79,6 +138,14 @@ erreurs = []
 fichiers = [(None, None, RACINE / "course.json")] + [(n, None, RACINE / n / "level.json") for n in dict.fromkeys(n for n, _ in chapitres)]
 fichiers += [(n, ici, f) for (n, d), ici in chapitres.items() for f in sorted((RACINE / n / d).glob("*.json"))]
 for niveau, ici, f in fichiers:
+    contenu = lire(f)
+    for e in contenu.get("screens", []) if isinstance(contenu, dict) else []:
+        if e["type"] == "typing" and e["ask"] == "question" and e.get("answers") and traduit_la_question(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
+        for verbe, manque in formes_refusees(e) if e["type"] == "fill_table" else ():
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : le tableau refuse une forme juste de {verbe} : {', '.join(manque)}")
+        if m := montre_une_place(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):
