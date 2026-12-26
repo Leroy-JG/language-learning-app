@@ -34,6 +34,7 @@ val contentDir = layout.projectDirectory.dir("../app/src/main/assets/content")
 
 tasks.test {
     useJUnitPlatform()
+    maxHeapSize = "1g"   // les tests chargent tout le cours plusieurs fois : les 512 Mo par défaut ne suffisent plus toujours
     systemProperty("contentDir", contentDir.asFile.absolutePath)
     inputs.dir(contentDir).withPropertyName("content")
     testLogging {

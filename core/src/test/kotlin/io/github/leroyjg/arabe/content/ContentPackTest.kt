@@ -11,7 +11,6 @@ import java.nio.file.Files
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFails
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -78,20 +77,30 @@ class ContentPackTest {
         }
     }
 
+    private fun texts(pack: ContentPack): Map<String, String?> =
+        pack.files.groupBy { it.substringBeforeLast('/') }.flatMap { (folder, files) ->
+            val chapter = pack.folder(folder)
+            files.map { it to chapter.read(it) }
+        }.toMap()
+
     @Test
     fun `un fichier abîmé est refusé`() {
         assertFailsWith<IllegalArgumentException> { ContentPack { _, size -> ByteArray(size) } }
-        withPack(TestContent.dir, only = "ar/medine-t1/l0") { _, out ->
+        withPack(TestContent.dir, only = "ar/medine-t1/l0") { pack, out ->
+            val expected = texts(pack)
             val original = out.readBytes()
             val random = Random(3)
-            // Un octet changé, n'importe où après le sommaire : l'app s'en aperçoit toujours au lieu de lire un texte faux.
-            repeat(60) {
+            // Un octet changé, n'importe où après le sommaire : l'app s'en aperçoit au lieu de lire un texte faux. Seule exception,
+            // un bit de remplissage à la fin d'un groupe compressé : il ne sert à rien, le texte lu reste le bon.
+            val refused = (1..60).count {
                 val bytes = original.copyOf()
                 val at = random.nextInt(bytes.size / 10, bytes.size)
                 bytes[at] = (bytes[at].toInt() xor (1 shl random.nextInt(8))).toByte()
-                val broken = ContentPack { offset, size -> bytes.copyOfRange(offset.toInt(), offset.toInt() + size) }
-                assertFails("octet $at") { broken.files.groupBy { it.substringBeforeLast('/') }.forEach { (folder, files) -> files.forEach { broken.folder(folder).read(it) } } }
+                val read = runCatching { texts(ContentPack { offset, size -> bytes.copyOfRange(offset.toInt(), offset.toInt() + size) }) }
+                assertTrue(read.isFailure || read.getOrThrow() == expected, "octet $at : texte faux")
+                read.isFailure
             }
+            assertTrue(refused >= 55, "$refused fichiers abîmés refusés sur 60")
         }
     }
 }
