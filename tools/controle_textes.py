@@ -75,6 +75,7 @@ def traduit_la_question(e):
     """Vrai si `fr`, montré sous la bonne réponse, est visiblement la traduction d'autre chose."""
     fr, consigne = (re.sub(r"\{ar\|[^}]*\}", "", e.get(c) or "").replace("\u00a0", " ").strip() for c in ("fr", "instruction"))
     if bool(re.search(r"\?(?: ?\([^)]*\))?$", fr)) != e["answers"][0].strip().endswith("؟"): return True
+    if "؟" not in e["answers"][0] and re.search(r"\?.*\w", fr): return True   # « Que veut-il ? Un stylo. »
     return bool(re.match(r"(?:il|elle) (?:a|s'est|s'en est|est devenu|est parti)\b(?!.*→)", fr)
                 and re.search(r"\b(?:présent|impératif|nom d'action|participe|pluriel)\b|la mesure de", consigne) and "passé" not in consigne)
 
