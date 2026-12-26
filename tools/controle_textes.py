@@ -21,6 +21,8 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
    ({ar|اِقْشَعِرَّ}, mais aussi {ar|اِقْشَعْرِرْ}). Quatre cases en refusaient une.
 9. Termes de grammaire : un seul nom français par notion, celui que le cours explique. Un synonyme venu d'un autre manuel (« attribut » pour
    « prédicat ») fait croire à l'élève que c'est autre chose. 70 textes corrigés le 26 décembre, liste `TERMES`.
+10. Longueur : une bonne réponse au moins deux fois plus longue que toutes les autres se devine sans réfléchir. Le détail va dans
+   l'explication, ou une mauvaise réponse est étoffée (en restant clairement fausse). 301 questions corrigées le 26 décembre.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -112,6 +114,14 @@ def montre_une_place(e):
     return re.search(PLACE[e["type"]], (e.get("explain") or "").replace("\u00a0", " "))
 
 nfc = lambda t: unicodedata.normalize("NFC", t)
+def trop_longue(e):
+    """La bonne réponse d'une question se voit-elle à sa longueur ? (signes affichés, sans les voyelles de l'arabe)"""
+    textes_fr = [c.get("fr") for c in e.get("choices", [])]
+    if e["type"] != "question" or None in textes_fr: return False
+    tailles = [len(re.sub(r"\{ar\||[}\u064b-\u0652\u0670*]", "", t)) for t in textes_fr]
+    juste = tailles.pop(e["answer"])
+    return juste >= 2 * max(tailles) and juste - max(tailles) >= 10
+
 VERBES = {nfc(v["past"][7]): v for v in lire(RACINE / "conjugaison.json")["verbs"]}
 
 def formes_refusees(e):
@@ -144,6 +154,8 @@ for niveau, ici, f in fichiers:
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : `fr` doit traduire la réponse {e['answers'][0]}\n    …{e['fr']}…")
         for verbe, manque in formes_refusees(e) if e["type"] == "fill_table" else ():
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : le tableau refuse une forme juste de {verbe} : {', '.join(manque)}")
+        if trop_longue(e):
+            erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : la bonne réponse se devine à sa longueur : « {e['choices'][e['answer']]['fr']} »")
         if m := montre_une_place(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}

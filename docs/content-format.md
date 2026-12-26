@@ -487,6 +487,9 @@ mélangés à chaque fois.
   (sauf `"shuffle": false`, par exemple pour garder « oui » avant « non »).
 - Les options d'un `fill_gap` et les cartes d'un `sort` sont mélangées aussi. `explain` cite donc les mots eux-mêmes, jamais leur place : pas
   de « la deuxième phrase est fausse » ni de « les trois premiers ont le tanwin » (contrôlé par `tools/controle_textes.py`).
+- **La bonne réponse ne se devine pas à sa longueur** : jamais deux fois plus longue que toutes les autres (même contrôle). Le détail va dans
+  `explain` (« la fatha », pas « la fatha, car le nom est au singulier »), ou une mauvaise réponse est étoffée, en restant clairement fausse. Les
+  choix commencent de la même façon (tous par « Parce que », ou aucun).
 
 ### 9.10 `dialogue` : conversation audio
 ```json
