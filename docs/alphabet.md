@@ -309,6 +309,19 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
 
+## 9. La maquette d'une lettre (28 décembre)
+
+`docs/maquettes/lettre/index.html`, hors de l'app, à la demande de l'utilisateur : la leçon de `ص` et ses deux cartes, à essayer au doigt. À juger par lui.
+
+- **La leçon**, neuf écrans : écouter (`صَ صِ صُ`), placer sa langue (le schéma bouge entre `س` et `ص`), les quatre formes dans de vrais mots, suivre le trait,
+  toucher les `ص`, `س` ou `ص` à l'oreille, lire à voix haute, tracer de mémoire, la fin.
+- **Les cartes** : « voir, dire » (nouvelle, puis sans indice) et « entendre, retrouver » (nouvelle, en cours, bien sue).
+- **Le tracé** : le doigt suit le milieu de la lettre, calculé sur la police de l'app, et la vraie calligraphie apparaît au fil du geste. De mémoire, le modèle
+  prend la taille du dessin de l'élève.
+- **Le schéma** : une seule coupe, où seule la langue change de forme ; elle servira aux 14 lettres.
+- **Sons** : syllabes découpées ; le nom « sâd » vient du début de `صَادِقٌ`, à réécouter.
+- **À vérifier dans l'app** : colorer une lettre dans un mot marche dans un navigateur, pas forcément dans Compose.
+
 ## Sources
 
 1. Wiley et Rapp, 2021, *Psychological Science* 32(7) : <https://doi.org/10.1177/0956797621993111>
