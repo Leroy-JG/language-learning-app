@@ -111,7 +111,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
 
     private fun text(where: String, value: String) {
         if (Markup.parse(value).segments.isEmpty()) issue(where, "texte vide")
-        if (ARABIC.containsMatchIn(Regex("\\{ar\\|[^}]*}").replace(value, ""))) issue(where, "arabe sans balise {ar|…} : $value")
+        if (ARABIC.containsMatchIn(Regex("\\{ar\\|[^}]*\\}").replace(value, ""))) issue(where, "arabe sans balise {ar|…} : $value")
     }
 
     private fun choices(where: String, choices: List<String>) {

@@ -88,12 +88,22 @@ fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularit
             val more = remember(memory) { due == 0 && planner.due(memory, today).isNotEmpty() }
             val met = remember(done) { course.lessons.filter { it.id in done }.flatMap { it.introduces }.toSet() }
             var opened by rememberSaveable { mutableStateOf<String?>(null) }
+            var everything by rememberSaveable { mutableStateOf(false) }
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 ReviewHeader(onOpenRegularity)
                 TodayCard(due, planner.minutes(due), started = planner.cards(memory).isNotEmpty(), more = more, onStart, onGoLearn)
-                SectionTitle(stringResource(R.string.reading_my_letters), Modifier.padding(start = 6.dp))
-                Grid(course.letters.filter { it.id in met } + course.letters.filter { it.id !in met }, columns = 4) { letter ->
-                    LetterTile(letter.ar, letter.name, letter.id in met, remember(memory) { planner.mastery(letter.id, memory, today) }) { opened = letter.id }
+                // Les lettres déjà vues seulement ; les autres attendent derrière un bouton, pour ne pas montrer une montagne.
+                val (seen, ahead) = course.letters.partition { it.id in met }
+                if (seen.isNotEmpty() || everything) {
+                    SectionTitle(stringResource(R.string.reading_my_letters), Modifier.padding(start = 6.dp))
+                    Grid(if (everything) seen + ahead else seen, columns = 4) { letter ->
+                        LetterTile(letter.ar, letter.name, letter.id in met, remember(memory) { planner.mastery(letter.id, memory, today) }) { opened = letter.id }
+                    }
+                }
+                if (ahead.isNotEmpty()) {
+                    QuietButton(onClick = { everything = !everything }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                        Text(stringResource(if (everything) R.string.reading_letters_mine else R.string.reading_letters_all))
+                    }
                 }
                 val signs = course.signs.filter { it.id in met }
                 if (signs.isNotEmpty()) {

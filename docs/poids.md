@@ -68,6 +68,7 @@ bout, Réviser, Paramètres. **À faire avant de publier un changement de biblio
 python3 tools/essai-telephone/essai.py preparer 26     # une fois : Android 8, le plus ancien accepté (30 : Android 11)
 python3 tools/essai-telephone/essai.py demarrer 26
 python3 tools/essai-telephone/essai.py essayer app/build/outputs/apk/release/app-release.apk 26
+python3 tools/essai-telephone/essai.py lire app/build/outputs/apk/release/app-release.apk 26      # « Lire l'arabe » : la première leçon, la révision du lendemain
 ```
 
 Avec le même accès, l'app entière se compile ici sans GitHub : `ANDROID_HOME=/opt/android-sdk ./gradlew :app:assembleRelease` (SDK :

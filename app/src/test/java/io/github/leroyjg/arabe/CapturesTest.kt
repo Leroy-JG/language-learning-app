@@ -62,6 +62,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.ContentState
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
@@ -398,11 +399,33 @@ class CapturesTest {
         }.onFailure { println("Capture de la séance de conjugaison : $it") }
     }
 
+    /** « Lire l'arabe » dans la vraie app : la question du départ, l'accueil, puis la première leçon jusqu'au tracé. */
+    @Test
+    fun lireLArabe() {
+        val no = hasText(app.getString(R.string.world_no))
+        compose.waitUntil(timeoutMillis = 60_000) { compose.onAllNodes(no).fetchSemanticsNodes().isNotEmpty() }
+        capture("3a-lire-choix")
+        compose.onNode(no).performClick()
+        val start = hasText(app.getString(R.string.reading_start))
+        compose.waitUntil(timeoutMillis = 60_000) { compose.onAllNodes(start).fetchSemanticsNodes().isNotEmpty() }
+        capture("3b-lire-accueil")
+        compose.onNode(start).performClick()
+        val next = hasText(app.getString(R.string.continue_))
+        repeat(3) { i ->
+            compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(next).fetchSemanticsNodes().isNotEmpty() }
+            capture("3c-lire-lecon-$i")
+            compose.onNode(next).performClick()
+            compose.waitForIdle()
+        }
+        compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(hasText(app.getString(R.string.reading_trace))).fetchSemanticsNodes().isNotEmpty() }
+        capture("3d-lire-trace")
+    }
+
     /** « Tout réviser » dans la vraie app : le bouton, la fiche qui monte, la séance, puis on quitte et l'on retrouve Réviser. */
     @Test
     fun toutReviser() {
         compose.waitUntil(timeoutMillis = 60_000) { app.container.content.state.value is ContentState.Ready && app.container.content.conjugations.value != null }
-        app.container.settings.update { it.copy(welcomeSeen = true) }
+        app.container.settings.update { it.copy(welcomeSeen = true, world = World.COURSES) }
         val ready = app.container.content.state.value as ContentState.Ready
         val today = LocalDate.now().toEpochDay()
         // Le tome 1 est fait ; vingt mots et trois points de grammaire sont à revoir aujourd'hui.

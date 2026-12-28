@@ -127,7 +127,7 @@ private fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
     }
 }
 
-private val ARABIC_PART = Regex("\\{ar\\|([^}]*)}")
+private val ARABIC_PART = Regex("\\{ar\\|([^}]*)\\}")
 
 /** Une phrase en français, avec ses lettres arabes. */
 @Composable
