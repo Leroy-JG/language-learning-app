@@ -58,53 +58,145 @@ L'ordre alphabétique est enseigné au dernier chapitre, comme une chose à savo
 
 ### Les 28 lettres pour une oreille française
 
-- **15 déjà connues ou presque** : `ب ت د ز س ش ف ك ل م ن`, `ج` (« dj » de « djinn »), `و` (« ou » de « oui »), `ي` (« y » de « yaourt »),
-  `غ` (tout proche du r français).
-- **5 connues par d'autres langues** : `ث` (anglais « think »), `ذ` (anglais « this »), `ه` (anglais « hello »), `خ` (jota espagnole), `ر` (r roulé).
-- **7 vraiment nouvelles** : `ح ع ق ص ض ط ظ`. C'est là que doit aller l'effort.
-- **1 à part** : l'alif `ا`, qui allonge le « a » ou porte la hamza.
+Décision de l'utilisateur : le module s'adresse à des **Français**, chaque son se compare donc à un son du français quand c'est possible. Pour un son
+nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes de travail, à relire avant l'écriture :
 
-Deux pièges propres aux francophones : la damma se lit « ou », jamais « u » (une transcription « kitābun » trompe l'œil) ; et la shadda, une
-consonne qu'on tient, dont le français a un bon exemple : « il mourait » / « il mourrait ».
+| | Lettres | Ce que dit la fiche |
+|---|---|---|
+| **Le même son qu'en français** (13) | `ب ت د ز س ف ك ل م ن` | b, t, d, z, s, f, k, l, m, n |
+| | `ش` `و` `ي` | « ch » ; « ou » de « oui » ; « y » de « yaourt » |
+| **Un son que tu fais déjà** (3) | `ج` | « dj » de « djinn » |
+| | `غ` | le r de « rouge », un peu plus au fond, presque un gargarisme |
+| | `خ` | le r de « train », plus raclé, sans voix |
+| **Un son nouveau, facile à placer** (4) | `ث` `ذ` | un « s », puis un « z », le bout de la langue entre les dents |
+| | `ه` | un simple souffle, comme pour se réchauffer les mains |
+| | `ر` | le r roulé : la pointe de la langue tape derrière les dents du haut |
+| **Un son nouveau, à travailler** (7) | `ح` | le souffle du `ه`, la gorge serrée, toujours sans voix |
+| | `ع` | la gorge serrée comme pour `ح`, mais avec la voix |
+| | `ق` | un « k » tout au fond, contre la luette |
+| | `ص ط ض ظ` | `س ت د ذ` en version lourde : l'arrière de la langue se lève, le « a » qui suit devient plus sombre |
+| **À part** (1) | `ا` | pas de son à elle : elle allonge le « a » ou porte la hamza |
 
-## 4. Le plan proposé : dix chapitres
+La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la damma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
+peuvent durer ; une consonne peut s'appuyer (« il mourait » / « il mourrait »).
 
-| Ch. | Lettres | Signes | Exemples de mots lus | Mots du tome 1 lisibles |
-|---|---|---|---|---|
-| 1 | `ا ب ل ن` | `◌َ ◌ِ ◌ُ`, « a » long, tanwin `◌ٌ` | `بَابٌ`, `لَبَنٌ`, `لَا` | 4 |
-| 2 | `م د ت` | sukūn | `مَا`, `مَنْ`, `بِنْتٌ`, `بَلَدٌ` | 12 |
-| 3 | `و ي ر س` | « ou » et « i » longs, `◌َيْ` et `◌َوْ` | `بَيْتٌ`, `وَلَدٌ`, `سَرِيرٌ`, `يَوْمٌ` | 39 |
-| 4 | `ك ف ج` | shadda | `كِتَابٌ`, `مَسْجِدٌ`, `سُكَّرٌ` | 96 |
-| 5 | `ه` | hamza et ses supports, `آ`, `ة`, `ى` | `أَبٌ`, `مَاءٌ`, `سَمَكَةٌ`, `هُوَ` | 183 |
-| 6 | `ح ع ش ز` | | `شَمْسٌ`, `حِمَارٌ`, `عَيْنٌ` | 282 |
-| 7 | `ق خ غ ث ذ` | petit alif `◌ٰ` | `قَلَمٌ`, `خُبْزٌ`, `هٰذَا`, `ثَوْبٌ` | 372 |
-| 8 | `ص ط ض ظ` | | `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ` | 445 |
-| 9 | | article (lettres lunaires et solaires), alif de liaison, `◌ً` et `◌ٍ` | `الْبَيْتُ`, `الشَّمْسُ`, `شُكْرًا` | 523 |
-| 10 | les 28 dans l'ordre, avec leurs noms | | premières phrases et bilan | 523 |
+Point à faire confirmer par le professeur : `ض`. Les anciens la décrivent avec le bord de la langue contre les molaires ; aujourd'hui on l'entend surtout
+comme un « d » lourd. La voix de Google dira la seconde.
 
-Le chapitre 9 apprend seulement à **lire** l'article ; son sens et sa règle restent au tome 1 (chapitre 3).
+**Sept schémas maison** : la bouche en coupe (lèvres, dents, langue, palais, gorge), sans œil ni visage, dans le style des images de Loura.
+`ر` ; les trois étages de la gorge (`ء ه` en bas, `ع ح` au milieu, `غ خ` en haut) ; gorge ouverte ou serrée (`ه` / `ح ع`) ; `ك` / `ق` ; la langue entre les
+dents (`ث ذ`) ; léger ou lourd (`س` / `ص`) ; `ض`. Chacun va avec un geste à faire (« pose la main sur ta gorge : ça vibre ? »), car regarder ne suffit pas (§ 1).
 
-### Une lettre, du premier regard à la lecture
+## 4. Le contenu : dix chapitres, 72 leçons
 
-1. **Écouter** le son avec ses voyelles (`بَ بِ بُ`), avant le nom de la lettre.
-2. **Faire** le geste de la bouche ou de la gorge, en une phrase.
-3. **Voir** la lettre, puis ses formes dans de vrais mots : on montre que c'est le même dessin raccourci, pas quatre signes à apprendre. Six
-   lettres ne s'attachent pas à la suivante : `ا د ذ ر ز و`.
-4. **Tracer** au doigt.
-5. **Distinguer** à l'oreille et à l'œil de ce qui lui ressemble.
-6. **Assembler** une syllabe, puis un mot connu de l'app, avec son image.
+**Ni grammaire, ni vocabulaire** (décision de l'utilisateur) : on apprend des lettres, des signes et des sons. Les vrais mots ne servent qu'à lire.
+Une fois le mot lu, son image et son sens apparaissent, comme une récompense : jamais demandés, jamais mis en révision. Tous viennent du tome 1, leur son
+est donc déjà enregistré, et l'élève les retrouvera ensuite.
 
-Pas de lettres latines dans les exercices : le son vient de l'oreille, un repère français reste sur la fiche de la lettre.
+### Ce qu'il y a dans les leçons
 
-## 5. Dans Loura
+| Sorte de leçon | Ce qu'on y fait |
+|---|---|
+| **Une lettre** | écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres |
+| **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
+| **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
+| **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
+| **Le bilan** | une vingtaine de questions sur le chapitre et les précédents |
 
-- **Place** : un niveau à part, « Lire l'arabe », avant le tome 1 et facultatif. Au premier lancement, une question (« Sais-tu déjà lire
-  l'arabe ? ») remplace la phrase « Il faut déjà savoir lire l'arabe ». Ceux qui utilisent déjà l'app ne voient rien changer.
-- **Écrans déjà prêts** : associer, mémoire, ranger, repérer, écrire lettre par lettre, choix à l'écoute, image et mot.
-- **Écrans à créer** : la fiche d'une lettre, le tracé au doigt, l'écoute de deux sons proches, la lecture syllabe par syllabe.
-- **Réviser** : les lettres et les syllabes entrent dans la répétition espacée, comme les mots.
+Exercices : écouter et choisir la lettre ; voir et choisir le son ; toucher toutes les `ب` d'une ligne ; relier les formes d'une même lettre ; tracer ;
+pareil ou différent ; poser la voyelle entendue ; assembler des lettres qui s'attachent ; retrouver le mot entendu parmi trois mots qui se
+ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 heures en tout (visée, à mesurer avec de vrais débutants).
+
+### Chapitre par chapitre
+
+**1. Tes premiers mots** — `ب ا ل ن`, « a », « i », « ou », « a » long, `◌ٌ` (7 leçons, 22 cartes)
+1. De droite à gauche : `ب` et le « a » (`بَ`)
+2. `ن`, puis « i » et « ou » (`بِ بُ`, `نِ نُ`)
+3. `ل`, et comment les lettres s'attachent : `ل` + `ب` + `ن`
+4. `ا` : « a » court ou long (`بَ` / `بَا`), et `لَا`
+5. Le « oun » de la fin : `◌ٌ`
+6. Lecture : `لَا`, `بَابٌ`, `لَبَنٌ`
+7. Bilan
+
+**2. S'arrêter sur une lettre** — `م د ت`, sukūn (6 leçons, 11 cartes)
+1. `م`  2. `د`, la deuxième lettre qui ne s'attache pas à la suivante  3. `ت` : un même dessin, des points différents (`ب ت ن`)
+4. Le sukūn : `مَنْ`, `مِنْ`  5. Lecture : `مَا`, `بَلَدٌ`, `بِنْتٌ`  6. Bilan
+
+**3. Les sons longs** — `و ي ر س` (8 leçons, 18 cartes)
+1. `و`, et le « ou » long  2. `ي`, et le « i » long  3. L'oreille : court ou long ?  4. `ر`, le r roulé (schéma)  5. `س`
+6. « ay » et « aw » : `بَيْتٌ`, `يَوْمٌ`  7. Lecture : `وَلَدٌ`, `سَرِيرٌ`, `دَرْسٌ`, `رَسُولٌ`  8. Bilan
+
+**4. Appuyer une lettre** — `ك ف ج`, shadda (7 leçons, 16 cartes)
+1. `ك`  2. `ف`  3. `ج`  4. La shadda, et où se place la voyelle avec elle
+5. L'oreille : `كَتَبَ`, `كَاتَبَ`, `كَتَّبَ`  6. Lecture : `كِتَابٌ`, `مَسْجِدٌ`, `سُكَّرٌ`, `مُدَرِّسٌ`  7. Bilan
+
+**5. La hamza et les fins de mots** — `ه ء ة ى` (7 leçons, 14 cartes)
+1. La hamza, seule ou portée : `ء أ إ` (schéma : les étages de la gorge)  2. `آ ؤ ئ` : le dessin change, pas le son de la hamza
+3. `ه`, la lettre qui change le plus de forme  4. `ة`, à la fin des mots  5. `ى`, un « a » long sans points
+6. Lecture : `أَبٌ`, `مَاءٌ`, `هُوَ`, `سَمَكَةٌ`, `إِلَى`  7. Bilan
+
+**6. La gorge** — `ش ز ح ع` (7 leçons, 16 cartes)
+1. `ش` et `ز`, deux faciles pour souffler  2. `ح` (schéma : gorge ouverte ou serrée)  3. L'oreille : `ه` ou `ح` ?  4. `ع` et ses quatre dessins
+5. L'oreille : hamza ou `ع` ?  6. Lecture : `شَمْسٌ`, `حِمَارٌ`, `عَيْنٌ`, `زَهْرَةٌ`  7. Bilan
+
+**7. Le fond de la langue, le bout des dents** — `غ خ ق ث ذ`, petit alif (9 leçons, 24 cartes)
+1. `غ`, le r de « rouge »  2. `خ`, le r de « train » ; `ج ح خ`, un dessin pour trois lettres  3. `ق` (schéma)  4. L'oreille : `ك` ou `ق` ?
+5. `ث` et `ذ` (schéma)  6. L'oreille : `ث` ou `س`, `ذ` ou `ز` ?  7. Le petit alif : `هٰذَا`, `ذٰلِكَ`
+8. Lecture : `قَلَمٌ`, `خُبْزٌ`, `غُرْفَةٌ`, `ثَوْبٌ`  9. Bilan
+
+**8. Les quatre lettres lourdes** — `ص ط ض ظ` (8 leçons, 20 cartes)
+1. Léger ou lourd : d'abord l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
+6. L'oreille : les quatre couples `س ص`, `ت ط`, `د ض`, `ذ ظ`  7. Lecture : `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ`  8. Bilan : les 28 lettres sont vues
+
+**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 6 cartes)
+1. `الْقَمَرُ` : le « l » se dit  2. `الشَّمْسُ` : le « l » se tait  3. L'alif qui disparaît quand on enchaîne : `بَابُ الْبَيْتِ`
+4. « an » et « in » : `شُكْرًا`, `◌ٍ`  5. Un nom qui se lit à sa façon : `اللَّهُ`  6. Lecture de petits groupes  7. Bilan
+On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 (chapitre 3).
+
+**10. Tu sais lire** — l'alphabet (6 leçons, 28 cartes)
+1. Les 28 lettres dans l'ordre  2. Leurs noms (`أَلِفٌ`, `بَاءٌ`…)  3. Toutes les formes, en jeu de mémoire
+4. Lire des phrases : `هٰذَا كِتَابٌ.`, `الْبَابُ مَفْتُوحٌ.`  5. Lire un petit texte  6. Le grand bilan, puis la porte du tome 1
+
+Mots du tome 1 que l'élève sait lire à la fin de chaque chapitre : 4, 12, 39, 96, 183, 282, 372, 445, 523. Tous les mots cités ci-dessus sont
+contrôlés : ils n'emploient que des lettres et des signes déjà vus.
+
+## 5. Deux dispositifs dans l'app (décision de l'utilisateur)
+
+**Au tout premier lancement** : « Sais-tu lire l'arabe ? »
+- **Oui** : l'app telle qu'elle est aujourd'hui, sans aucun changement.
+- **Non** : un second dispositif, à part, avec ses propres onglets : **Apprendre** (les dix chapitres), **Réviser** (les lettres), Paramètres.
+
+Proposé, à confirmer :
+- Quelqu'un qui utilise déjà Loura ne voit jamais la question.
+- On passe d'un dispositif à l'autre par une ligne des Paramètres (on s'est trompé, ou on veut revoir une lettre).
+- Rien n'est verrouillé : celui qui connaît déjà quelques lettres commence où il veut.
+- À la fin du chapitre 10, l'app propose d'ouvrir le tome 1 ; les lettres restent accessibles.
+- La série de jours, le temps d'étude et la sauvegarde sont communs : on ne repart pas de zéro en arrivant au tome 1.
+
+### Réviser les lettres : un Anki à part
+
+Même moteur de répétition espacée que le reste de Loura (FSRS), mais des cartes et une séance à lui, 5 minutes au plus. **175 cartes** au total,
+ajoutées au fil des leçons terminées :
+
+| Cartes | Nombre | Exemple |
+|---|---|---|
+| Une par **forme** de lettre (seule, début, milieu, fin) | 100 | `ب`, `بـ`, `ـبـ`, `ـب` ; deux formes seulement pour `ا د ذ ر ز و` |
+| Formes particulières | 12 | `ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا` |
+| **Signes** | 20 | voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif, article, `اللَّهُ` |
+| **Sons à distinguer** | 15 | `س` / `ص`, `ه` / `ح`, court / long |
+| **Noms** des lettres | 28 | `ج` : `جِيمٌ` |
+
+Une carte ne se retourne pas : on répond en touchant, et l'app note elle-même. La question change d'une fois à l'autre : voir la forme et choisir le son ; entendre
+et choisir la forme ; de temps en temps, tracer. L'onglet montre aussi les 28 lettres, chacune avec son trait de maîtrise.
+
+### Pour le code, le moment venu
+
+- Écrans déjà prêts : associer, mémoire, ranger, repérer, écrire lettre par lettre, choix à l'écoute.
+- Écrans à créer : la question du départ, la fiche d'une lettre, le tracé au doigt, l'écoute de deux sons proches, la lecture syllabe par syllabe, et Réviser
+  les lettres.
 - Colorer une lettre à l'intérieur d'un mot casse la liaison (`docs/pedagogie.md`) : à régler dans le dessin avant d'écrire la fiche de lettre.
-- Badges propres au module, sans toucher aux anciens (`docs/badges.md`).
+- Pas de lettres latines dans les exercices : le son vient de l'oreille, la comparaison avec le français reste sur la fiche.
+- Badges propres au dispositif, sans toucher aux anciens (`docs/badges.md`).
 
 ## 6. Le point difficile : les sons
 
@@ -133,7 +225,9 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 ## 8. À décider par l'utilisateur
 
 - ~~Qui enregistre les sons~~ : la voix de Google (§ 6).
-- **Le plan en dix chapitres (§ 4) : pas encore validé.** Ni maquette ni code avant son accord.
+- ~~Deux dispositifs séparés, chacun avec son Réviser ; ni grammaire ni vocabulaire ; comparaison avec les sons du français~~ : décidé (§ 3 à 5).
+- **Le détail des dix chapitres (§ 4) : en discussion.** Ni maquette ni code avant son accord.
+- Les points « à confirmer » du § 5, et la description de `ض` (§ 3).
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
 
