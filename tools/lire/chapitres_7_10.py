@@ -85,7 +85,7 @@ def chapitre_7() -> Chapitre:
     l.trace("tha", memoire=True)
 
     l = c.lecon("L'oreille : entre les dents, ou pas ?", "ear")
-    l.note("Regarde les gens parler", "Pour {ar|ث} et {ar|ذ}, on voit le bout de la langue. Pour {ar|س} et {ar|ز}, non.", [("ثَ", "la langue dépasse"), ("سَ", "elle reste derrière")], [("ذَ", "la langue dépasse"), ("زَ", "elle reste derrière")])
+    l.note("Regarde la bouche", "Quand on dit {ar|ث} ou {ar|ذ}, on voit le bout de la langue. Avec {ar|س} et {ar|ز}, non.", [("ثَ", "la langue dépasse"), ("سَ", "elle reste derrière")], [("ذَ", "la langue dépasse"), ("زَ", "elle reste derrière")])
     l.pareil("سَ", "ثَ", "Le second se dit la langue entre les dents.")
     l.ecoute("ثَ سَ")
     l.ecoute("سُ ثُ")
@@ -240,7 +240,7 @@ def chapitre_8() -> Chapitre:
     l.relie("Relie chaque lettre à sa voisine légère", "ص|س", "ط|ت", "ض|د", "ظ|ذ")
     l.vois("صَ سَ")
     l.ecoute("صُورَةٌ سُورَةٌ", "{ar|ص} : « une image ».")
-    l.lis("تِينٌ", "طِينٌ", "سَ", "صَ")
+    l.lis("تِينٌ", "طِينٌ=de l'argile", "سَ", "صَ")
 
     l = c.lecon("Lis de vrais mots", "read")
     l.lis("قَمِيصٌ", "طَالِبٌ", "ضَيْفٌ", "ظَهْرٌ")
@@ -305,7 +305,7 @@ def chapitre_9() -> Chapitre:
     l.lis("السَّلَامُ=la paix", "الطَّالِبُ=l'étudiant", "الصِّينُ=la Chine", "الرَّبِيعُ=le printemps")
 
     l = c.lecon("Le {ar|ا} qui disparaît", "sign", "ُ ال", "liaison")
-    l.note("On enchaîne", "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus. La voyelle d'avant rejoint directement le {ar|ل}.", [("يَوْمُ الْأَحَدِ", "« yaoumoul-ahadi »"), ("يَوْمُ السَّبْتِ", "« yaoumous-sabti »")])
+    l.note("On enchaîne", "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus. La voyelle d'avant rejoint directement la lettre qu'on entend ensuite.", [("يَوْمُ الْأَحَدِ", "« yaoumoul-ahadi »"), ("يَوْمُ السَّبْتِ", "« yaoumous-sabti »")])
     l.ecoute("يَوْمُ|الْأَحَدِ يَوْمُ|السَّبْتِ")
     l.question("Entre ces deux mots, le {ar|ا}…", "ne se dit pas", "se dit « a »", ar="يَوْمُ الْأَحَدِ", son="يَوْمُ الْأَحَدِ")
     l.vois("يَوْمُ|السَّبْتِ يَوْمُ|الْأَحَدِ")
@@ -335,7 +335,7 @@ def chapitre_9() -> Chapitre:
     l.note("Une voix grave ou claire", "Après « a » ou « ou », son {ar|ل} se dit la bouche pleine. Après « i », il reste clair.", [("إِنْ شَاءَ اللَّهُ", "« in châ'a-llâhou »"), ("الْحَمْدُ لِلَّهِ", "« al-hamdou lillâhi »")])
     l.ecoute("إِنْ|شَاءَ|اللَّهُ مَا|شَاءَ|اللَّهُ")
     l.ecoute("الْحَمْدُ|لِلَّهِ مَا|شَاءَ|اللَّهُ")
-    l.question("Dans {ar|اللَّهُ}, le « a » de la fin est…", "long", "court", ar="اللَّهُ", son="اللَّهُ")
+    l.question("Dans {ar|اللَّهُ}, le « a » juste avant {ar|ه} est…", "long", "court", ar="اللَّهُ", son="اللَّهُ")
     l.vois("اللَّهُ إِنْ|شَاءَ|اللَّهُ")
     l.question("Combien de {ar|ل} dans ce nom ?", "Deux", "Un", "Trois", ar="اللَّهُ")
     l.ecoute("مَا|شَاءَ|اللَّهُ الْحَمْدُ|لِلَّهِ إِنْ|شَاءَ|اللَّهُ")
@@ -366,7 +366,7 @@ def chapitre_9() -> Chapitre:
     l.vois("سٍ سٌ سِي")
     l.question("Que lis-tu ici ?", "« yaoumoul-ahadi »", "« yaoumou al-ahadi »", ar="يَوْمُ الْأَحَدِ", pourquoi="Le {ar|ا} de {ar|ال} ne se dit plus : on enchaîne.")
     l.ecoute("إِنْ|شَاءَ|اللَّهُ الْحَمْدُ|لِلَّهِ")
-    l.assemble("ا لْ بَ يْ تُ", "تٌ")
+    l.assemble("ا لْ بَ يْ تُ", "تٌ", fr="la maison")
     l.vois("شُكْرًا غَدًا")
     l.lis("السَّلَامُ=la paix", "شُكْرًا=merci", "يَوْمُ السَّبْتِ=samedi", "إِنْ شَاءَ اللَّهُ=si Allah le veut")
     return c
@@ -376,7 +376,7 @@ def chapitre_10() -> Chapitre:
     c = Chapitre(10, "Tu sais lire", "Réciter l'alphabet, puis lire de vraies phrases.")
 
     l = c.lecon("L'alphabet dans l'ordre (1)", "read", "ا ب ت")
-    l.note("Pourquoi l'ordre ?", "Tu connais les 28 lettres. Leur ordre sert à chercher un mot dans un dictionnaire, et tous les Arabes le savent par cœur.")
+    l.note("Pourquoi l'ordre ?", "Tu connais les 28 lettres. Leur ordre sert à chercher un mot dans un dictionnaire, et les enfants arabes l'apprennent par cœur.")
     l.note("Les quatorze premières", {"dessin": "alphabet", "ar": " ".join(ALPHABET[:14])}, "Touche-les de droite à gauche, et répète leurs noms.")
     l.range("Remets dans l'ordre", " ".join(ALPHABET[:4]))
     l.question("Laquelle vient juste après {ar|ث} ?", "ج", "ح", "ت", arabe=True)
@@ -393,7 +393,7 @@ def chapitre_10() -> Chapitre:
     l.range("Remets dans l'ordre", " ".join(ALPHABET[14:17]))
     l.range("Remets dans l'ordre", " ".join(ALPHABET[17:21]))
     l.question("Laquelle vient juste après {ar|ق} ?", "ك", "ف", "ل", arabe=True)
-    l.note("La fin, d'une traite", "{ar|ك ل م ن} se disent comme un mot : beaucoup d'enfants les chantent ainsi. Puis viennent {ar|ه و ي}.")
+    l.note("La fin, d'une traite", "{ar|ك ل م ن}, puis {ar|ه و ي} : sept lettres à dire à la suite, comme une petite chanson.")
     l.range("Remets dans l'ordre", " ".join(ALPHABET[21:25]))
     l.range("Remets dans l'ordre", " ".join(ALPHABET[24:28]))
     l.question("Quelle est la dernière lettre de l'alphabet ?", "ي", "و", "ن", arabe=True)
@@ -429,7 +429,7 @@ def chapitre_10() -> Chapitre:
     l.lis("رَنَّ الْجَرَسُ.=La sonnette a sonné.", "أَنَا جَوْعَانُ.=J'ai faim.")
 
     l = c.lecon("Lis un petit dialogue", "read", "أَنَا")
-    l.note("Deux personnes se parlent", "Cinq petites phrases. Lis-les l'une après l'autre, puis écoute.")
+    l.note("Deux personnes se parlent", "Quelques petites phrases. Lis-les l'une après l'autre, puis écoute.")
     l.lis("مَنْ بِالْبَابِ؟=Qui est à la porte ?")
     l.lis("أَهْلًا وَسَهْلًا.=Bienvenue.", "كَيْفَ حَالُكَ؟=Comment vas-tu ?")
     l.lis("الْحَمْدُ لِلَّهِ.=La louange est à Allah.", "مَا اسْمُكَ؟=Quel est ton nom ?")

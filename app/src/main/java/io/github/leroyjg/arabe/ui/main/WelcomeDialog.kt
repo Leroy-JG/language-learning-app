@@ -20,11 +20,12 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.ui.DotItem
 import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.lamLogo
+import io.github.leroyjg.arabe.ui.reading.WorldChoiceScreen
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
- * Message d'accueil du tout premier lancement : il faut déjà savoir lire l'arabe, et par où commencer. Il ne se ferme que par
- * son bouton (pas en touchant à côté), pour être lu au moins une fois.
+ * Message d'accueil des cours, la première fois qu'on les ouvre : par où commencer. Il ne se ferme que par son bouton (pas en
+ * touchant à côté), pour être lu au moins une fois. Savoir si l'élève lit l'arabe a été demandé juste avant ([WorldChoiceScreen]).
  */
 @Composable
 fun WelcomeDialog(onDone: () -> Unit) {
@@ -37,7 +38,7 @@ fun WelcomeDialog(onDone: () -> Unit) {
         title = { Text(stringResource(R.string.welcome_title), textAlign = TextAlign.Center) },
         text = {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf(R.string.welcome_reading, R.string.welcome_core, R.string.welcome_bonus).forEach { line ->
+                listOf(R.string.welcome_core, R.string.welcome_bonus, R.string.welcome_letters).forEach { line ->
                     DotItem { Text(stringResource(line), it, style = MaterialTheme.typography.bodyLarge) }
                 }
             }

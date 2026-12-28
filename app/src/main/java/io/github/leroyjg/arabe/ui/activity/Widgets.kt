@@ -127,6 +127,8 @@ private fun TurtleGlyph(size: Dp, ground: Color, description: String) {
 fun Sound.isWords(fr: String? = null): Boolean = when (this) {
     is Sound.OfItem -> WordGroups.of(item)
     is Sound.OfText -> WordGroups.of(text, fr)
+    // Une syllabe seule ne se ralentit pas : elle deviendrait une voyelle longue.
+    is Sound.OfFile -> false
 }
 
 /**

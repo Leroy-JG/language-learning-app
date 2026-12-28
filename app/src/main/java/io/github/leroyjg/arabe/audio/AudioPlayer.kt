@@ -27,6 +27,9 @@ import java.util.UUID
 sealed interface Sound {
     data class OfItem(val item: Item) : Sound
     data class OfText(val text: String, val voiceKey: String? = null) : Sound
+
+    /** Un son rangé à part ([path]), comme les syllabes de « Lire l'arabe » ; [text] : ce que dirait la voix du téléphone à sa place. */
+    data class OfFile(val path: String, val text: String) : Sound
 }
 
 /**
@@ -153,6 +156,7 @@ class AudioPlayer(context: Context) {
         val letters = when (sound) {
             is Sound.OfItem -> (sound.item.tts ?: sound.item.ar).length
             is Sound.OfText -> sound.text.length
+            is Sound.OfFile -> sound.text.length
         }
         return RESCUE_BASE_MS + RESCUE_PER_CHAR_MS * letters
     }
@@ -180,6 +184,7 @@ class AudioPlayer(context: Context) {
                     course,
                     AudioNeed(ArabicScript.nfc(sound.text), sound.voiceKey ?: course.file.defaultVoice),
                 ) to sound.text
+                is Sound.OfFile -> sound.path to sound.text
             }
             if (!playRecorded(path, rate) { main.post(done) }) {
                 main.post { if (mine == token) speech.speak(text, rate, done) }

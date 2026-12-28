@@ -14,6 +14,7 @@ import io.github.leroyjg.arabe.data.SettingsRepository
 sealed interface Sound {
     data class OfItem(val item: Item) : Sound
     data class OfText(val text: String, val voiceKey: String? = null) : Sound
+    data class OfFile(val path: String, val text: String) : Sound
 }
 
 class AudioPlayer(context: Context) {

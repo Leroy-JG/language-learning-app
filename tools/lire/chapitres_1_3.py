@@ -10,7 +10,7 @@ def chapitre_1() -> Chapitre:
     l.note("De droite à gauche", {"dessin": "sens"}, "En arabe, on commence à droite et on avance vers la gauche.")
     l.lettre("ba", "بَ", "Son corps ressemble à un bol, avec un point dessous.")
     l.trace("ba")
-    l.note("Et le « a » ?", "Les voyelles courtes sont de petits signes, posés sur la lettre. Un trait au-dessus se dit « a ».", [("بَ", "« ba »")])
+    l.note("Et le « a » ?", "« a », « i » et « ou » sont de petits signes posés sur la lettre. Un trait au-dessus se dit « a ».", [("بَ", "« ba »")])
     l.question("Où se pose le point de {ar|ب} ?", "Dessous", "Dessus", ar="ب")
     l.trouve("Touche toutes les {ar|ب}", "ب ت ن ب ل ب ح ب م", "ب")
     l.question("Que dit le petit trait au-dessus ?", "« a »", "« i »", ar="بَ", pourquoi="Un trait au-dessus : « a ». Tu verras le « i » à la prochaine leçon.")
@@ -156,7 +156,7 @@ def chapitre_2() -> Chapitre:
     l.relie("Relie chaque lettre à ses points", "ب|un point dessous", "ن|un point dessus", "ت|deux points dessus")
     l.ecoute("تُ دُ تِ نُ")
     l.vois("تَ دَ نَ")
-    l.assemble("مَ ا تَ", "دَ", fr="il est mort")
+    l.assemble("بَ ا تَ", "دَ", fr="il a passé la nuit")
     l.lis("تَ", "تَابَ", "تَلَا")
     l.trace("ta", memoire=True)
 
@@ -260,7 +260,7 @@ def chapitre_3() -> Chapitre:
     l.bouche("La pointe de la langue", "ر", "Lève la pointe de la langue juste derrière les dents du haut.", "Fais-la taper une fois, très vite.",
              essaie="Dis « d » plusieurs fois, de plus en plus vite et sans appuyer : la langue finit par taper toute seule.", sons="رَ رَا")
     l.trace("ra")
-    l.note("Ce n'est pas le « r » français", "Le « r » de « rouge » existe aussi en arabe, mais c'est une autre lettre. Tu la verras plus tard.")
+    l.note("Ce n'est pas le « r » français", "Un son proche du « r » de « rouge » existe aussi en arabe, mais c'est une autre lettre. Tu la verras plus tard.")
     l.formes("ra", "Elle aussi est orpheline.")
     l.trace("ra", "fin")
     l.trouve("Touche toutes les {ar|ر}", f"ر د {T}ر و {T}د ر {T}و {T}ر ا", f"ر {T}ر")

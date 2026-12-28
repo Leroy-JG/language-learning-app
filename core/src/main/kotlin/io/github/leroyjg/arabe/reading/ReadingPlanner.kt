@@ -57,13 +57,19 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
     fun unlockedBy(lesson: ReadingLesson, known: Set<String>): List<GradedKey> =
         lesson.cards.filter { it !in known && deck.card(it) != null }.map { GradedKey(it, CardKind.READING, Grade.HARD) }
 
-    /** Les cartes du jour : une par lettre ou signe, les plus fragiles d'abord. */
+    /** Les cartes à revoir : une par lettre ou signe, les plus fragiles d'abord. */
     fun due(all: List<ReviewCard>, today: Long): List<ReviewCard> {
         val cards = cards(all)
         val seenToday = cards.filter { it.reps > 1 && it.lastReviewDay == today }.map { family(it) }.toSet()
         return cards.filter { scheduler.isDue(it, today) && family(it) !in seenToday }
             .sortedWith(compareBy({ scheduler.retrievability(it, today) }, { it.key }))
             .distinctBy { family(it) }
+    }
+
+    /** Ce qu'il reste à faire aujourd'hui : cinq minutes en tout, même après une longue absence. Le reste attend demain. */
+    fun forToday(all: List<ReviewCard>, today: Long): List<ReviewCard> {
+        val done = cards(all).count { it.reps > 1 && it.lastReviewDay == today }
+        return due(all, today).take((DAILY_CARDS - done).coerceAtLeast(0))
     }
 
     private fun family(card: ReviewCard): String = deck.card(card.key)!!.family
@@ -74,21 +80,18 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
         else -> ReadingStage.KNOWN
     }
 
-    /** La séance du jour : cinq minutes au plus. [completed] : les leçons faites, pour ne montrer que des lettres vues. */
+    /**
+     * La séance du jour, ou une séance de plus si celle du jour est faite. [completed] : les leçons faites, pour ne montrer que des
+     * lettres vues.
+     */
     fun session(all: List<ReviewCard>, completed: Set<String>, today: Long, random: Random): List<ReadingQuestion> {
         val known = Known(completed)
-        var seconds = 0
-        val chosen = due(all, today).mapNotNull { card -> question(card, known, random) }.takeWhile { q ->
-            seconds += secondsFor(q)
-            seconds <= MAX_SECONDS
-        }
-        return chosen.shuffled(random)
+        val cards = forToday(all, today).ifEmpty { due(all, today).take(DAILY_CARDS) }
+        return cards.mapNotNull { question(it, known, random) }.shuffled(random)
     }
 
     /** Durée prévue de la séance du jour, en minutes (au moins une). */
     fun minutes(questions: Int): Int = ((questions * AVERAGE_SECONDS + 59) / 60).coerceAtLeast(1)
-
-    private fun secondsFor(q: ReadingQuestion): Int = if (q is DrawQuestion) 16 else 10
 
     /** Ce que l'élève connaît déjà : seules ces lettres et ces signes peuvent servir de choix. */
     private inner class Known(completed: Set<String>) {
@@ -165,7 +168,8 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
         /** Stabilité (en jours) à partir de laquelle on trace au lieu de choisir, puis à partir de laquelle le nom disparaît. */
         const val LEARNING_FROM = 3.0
         const val KNOWN_FROM = 10.0
-        const val MAX_SECONDS = 300
+        /** Cinq minutes, à douze secondes la carte. */
+        const val DAILY_CARDS = 25
         private const val AVERAGE_SECONDS = 12
         private val SAME_SOUND = listOf(setOf("alif", "maqsura"), setOf("ta", "tamarbuta"))
     }

@@ -87,7 +87,7 @@ val main: @androidx.compose.runtime.Composable () -> Unit = {
     var regularity by remember { mutableStateOf(false) }
     if (all) FullReviewScreen(onClose = { all = false; labViewModels.clear() }, onOpenLesson = {})
     else if (regularity) RegularityScreen(onBack = { regularity = false })
-    else MainScreen({}, { all = true }, {}, {}, { _, _ -> }, {}, { regularity = true })
+    else MainScreen({}, { all = true }, {}, {}, { _, _ -> }, {}, { regularity = true }, {}, {})
 }
 
 /**
@@ -137,6 +137,10 @@ object Scenes {
         val dark = "nuit" in o
         container.settings.update { it.copy(arabicScale = num("a", 1f), showHarakat = "sv" !in o) }
         val tag = spec.replace(Regex("[^A-Za-z0-9.-]+"), "_")
+        if (name.startsWith("lire")) {
+            Lire.run(name, o, w, h, d, f, dark, tag)
+            return
+        }
         if (name.contains('#')) {
             val (a, s) = find(name)
             val one = One(a, s)

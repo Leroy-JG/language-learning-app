@@ -51,7 +51,7 @@ def chapitre_4() -> Chapitre:
     l.trace("jim", memoire=True)
 
     l = c.lecon("La chadda : on appuie", "sign", "بّ", "shadda_a shadda_i shadda_ou")
-    l.note("Une lettre dite deux fois", "Ce petit « w » s'appelle la chadda. On appuie sur la lettre, comme quand on dit « il courra » au lieu de « il courait ».",
+    l.note("Une lettre dite deux fois", "Ce petit « w » s'appelle la chadda. On appuie sur la lettre, comme dans « il courrait » à côté de « il courait ».",
            [("دَلَّ", "« dal-la »"), ("سُكَّرٌ", "« souk-karoun »")])
     l.ecoute("سُكَّرٌ سُكَرٌ", "La chadda : on appuie sur {ar|ك}.")
     l.ecoute("دَلَّ دَلَ")
@@ -65,8 +65,8 @@ def chapitre_4() -> Chapitre:
     l.assemble("جَ يِّ دٌ", "يَّ", fr="bon")
     l.lis("سُكَّرٌ", "جَدٌّ", "جَيِّدٌ", "كُلٌّ")
 
-    l = c.lecon("L'oreille : trois mots presque pareils", "ear")
-    l.note("Une petite différence", "Une voyelle qui dure, une lettre appuyée : ce n'est déjà plus le même mot. Écoute bien.",
+    l = c.lecon("L'oreille : une petite différence", "ear")
+    l.note("Écoute bien", "Une voyelle qui dure, une lettre appuyée : ce n'est déjà plus le même mot.",
            [("كَسَرَ", "tout est court"), ("كَسَّرَ", "on appuie sur {ar|س}")], [("كَتَبَ", "tout est court"), ("كَاتَبَ", "le premier « a » dure")])
     l.pareil("كَتَبَ", "كَاتَبَ", "Le second a un « a » long.")
     l.ecoute("كَسَّرَ كَسَرَ", "On appuie sur {ar|س}.")

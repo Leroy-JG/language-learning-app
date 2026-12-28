@@ -7,6 +7,9 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** Les deux mondes de Loura : les cours, pour qui sait lire l'arabe, et « Lire l'arabe », pour apprendre les lettres. */
+enum class World { COURSES, READING }
+
 /** Réglages de l'app (écran Paramètres). */
 data class Settings(
     val showHarakat: Boolean = true,
@@ -31,6 +34,8 @@ data class Settings(
     val reviewReminderMinute: Int = 0,
     /** Le message d'accueil (savoir lire l'arabe, le cœur de l'app) a été lu : il ne s'affiche qu'une fois. */
     val welcomeSeen: Boolean = false,
+    /** Le monde ouvert ; nul tant qu'on n'a pas répondu à la question du premier lancement. */
+    val world: World? = null,
 ) {
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
@@ -73,6 +78,8 @@ class SettingsRepository(context: Context) {
             reviewReminderHour = prefs.getInt(REVIEW_REMINDER_HOUR, d.reviewReminderHour).takeIf { it in 0..23 } ?: d.reviewReminderHour,
             reviewReminderMinute = prefs.getInt(REVIEW_REMINDER_MINUTE, d.reviewReminderMinute).takeIf { it in 0..59 } ?: d.reviewReminderMinute,
             welcomeSeen = prefs.getBoolean(WELCOME_SEEN, d.welcomeSeen),
+            // Qui utilisait déjà l'app sait lire : on ne lui pose pas la question.
+            world = World.entries.firstOrNull { it.name == prefs.getString(WORLD, null) } ?: World.COURSES.takeIf { prefs.getBoolean(WELCOME_SEEN, false) },
         )
     }
 
@@ -94,6 +101,7 @@ class SettingsRepository(context: Context) {
             .putInt(REVIEW_REMINDER_HOUR, s.reviewReminderHour)
             .putInt(REVIEW_REMINDER_MINUTE, s.reviewReminderMinute)
             .putBoolean(WELCOME_SEEN, s.welcomeSeen)
+            .putString(WORLD, s.world?.name)
             .apply()
     }
 
@@ -114,5 +122,6 @@ class SettingsRepository(context: Context) {
         const val REVIEW_REMINDER_HOUR = "heure_rappel_revision"
         const val REVIEW_REMINDER_MINUTE = "minute_rappel_revision"
         const val WELCOME_SEEN = "accueil_vu"
+        const val WORLD = "monde"
     }
 }

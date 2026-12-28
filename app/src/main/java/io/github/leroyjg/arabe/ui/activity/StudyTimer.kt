@@ -40,9 +40,15 @@ private fun SessionKind.studyKind(screen: Screen?): StudyKind = when (this) {
  * consomme aucun toucher.
  */
 @Composable
-fun rememberStudyTimer(kind: SessionKind, screen: Screen?): Modifier {
+fun rememberStudyTimer(kind: SessionKind, screen: Screen?): Modifier = rememberStudyTimer(kind.studyKind(screen))
+
+/** Le temps passé dans « Lire l'arabe » : ses leçons comptent avec les leçons, ses cartes avec les révisions de vocabulaire. */
+@Composable
+fun rememberReadingTimer(review: Boolean = false): Modifier = rememberStudyTimer(if (review) StudyKind.VOCABULARY else StudyKind.LESSONS)
+
+@Composable
+private fun rememberStudyTimer(studyKind: StudyKind): Modifier {
     val store = LocalAppContainer.current.studyTime
-    val studyKind = kind.studyKind(screen)
     val clock = remember { StudyClock() }
     LifecycleResumeEffect(studyKind) {
         clock.resume(now())

@@ -12,6 +12,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -82,10 +83,12 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.reminder.ReminderKind
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.SectionTitle
@@ -101,9 +104,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Onglet « Paramètres ». Chaque réglage s'applique tout de suite. */
+/** Onglet « Paramètres ». Chaque réglage s'applique tout de suite. [onSwitchWorld] : on vient de passer des cours aux lettres, ou l'inverse. */
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onSwitchWorld: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val repo = container.settings
     val settings by repo.state.collectAsStateWithLifecycle()
@@ -189,8 +192,15 @@ fun SettingsScreen() {
 
                 ReportCard(onClick = { showReport = true })
 
+                // Passer des cours aux lettres, ou l'inverse. Dans le monde des lettres, les voyelles sont toujours là : pas de réglage pour elles.
+                val reading = settings.world == World.READING
+                WorldCard(reading) {
+                    repo.update { it.copy(world = if (reading) World.COURSES else World.READING) }
+                    onSwitchWorld()
+                }
+
                 Section(stringResource(R.string.settings_section_arabic)) {
-                    Box(
+                    if (!reading) Box(
                         Modifier.fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp))
@@ -214,12 +224,12 @@ fun SettingsScreen() {
                             )
                         }
                     }
-                    SwitchRow(
+                    if (!reading) SwitchRow(
                         stringResource(R.string.settings_harakat),
                         if (settings.showHarakat) null else stringResource(R.string.settings_harakat_hint),
                         settings.showHarakat,
                     ) { v -> repo.update { it.copy(showHarakat = v) } }
-                    SwitchRow(
+                    if (!reading) SwitchRow(
                         stringResource(R.string.settings_translit),
                         null,
                         settings.showTranslit,
@@ -255,7 +265,7 @@ fun SettingsScreen() {
                     ) { v -> repo.update { it.copy(haptics = v) } }
                 }
 
-                Section(stringResource(R.string.settings_section_review)) {
+                if (!reading) Section(stringResource(R.string.settings_section_review)) {
                     SwitchRow(
                         stringResource(R.string.settings_typing),
                         null,
@@ -427,6 +437,24 @@ private fun ReportCard(onClick: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
+            }
+        }
+    }
+}
+
+/** Vers l'autre monde de Loura : les lettres, ou les cours. */
+@Composable
+private fun WorldCard(reading: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(onClick = onClick, shape = RoundedCornerShape(20.dp), color = scheme.surface, border = BorderStroke(1.5.dp, AppTheme.colors.gold), modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) {
+                if (reading) CourseBadge("medine-t1", size = 44.dp) else ArabicText("ب", size = 30.sp, color = AppTheme.colors.accent)
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(if (reading) R.string.settings_world_courses else R.string.settings_world_reading), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(if (reading) R.string.settings_world_courses_hint else R.string.settings_world_reading_hint), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
         }
     }

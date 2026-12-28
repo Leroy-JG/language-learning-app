@@ -18,6 +18,9 @@ object ReadingScript {
     private const val DAGGER = '\u0670'
     private const val TATWEEL = '\u0640'
     private const val JOINER = '\u200d'
+
+    /** Un `ه` rond, que la police dessine sans le nouer. */
+    private const val ROUND_HA = '\u06d5'
     private val MARKS = setOf(FATHA, DAMMA, KASRA, SUKUN, SHADDA, TANWIN_AN, TANWIN_UN, TANWIN_IN, DAGGER)
 
     /** Le nom d'Allah, seul ou après « li » : il a son écriture à lui. */
@@ -42,6 +45,29 @@ object ReadingScript {
             else -> out += Unit(c)
         }
         return out
+    }
+
+    /** Combien de lettres dans [ar], signes et trait d'attache non compris. */
+    fun letters(ar: String): Int = ArabicScript.lettersOnly(ar).length
+
+    /** [ar] porte-t-il au moins un signe ? Sans aucun, on ne peut pas le lire à voix haute. */
+    fun hasMarks(ar: String): Boolean = ar.any { it in MARKS }
+
+    /**
+     * Ce qu'on affiche. Tout seul, `ه` se dessine dans la police de l'app comme une boucle nouée, faite pour les abréviations ; à la fin
+     * d'un mot, comme à la main, il est rond. On montre toujours le rond, celui qu'on apprend à tracer.
+     */
+    fun display(ar: String): String {
+        if ('ه' !in ar) return ar
+        val out = StringBuilder(ar)
+        for (i in ar.indices) {
+            if (ar[i] != 'ه') continue
+            val before = ar.getOrNull(i - 1)
+            val after = (i + 1 until ar.length).firstOrNull { ar[it] !in MARKS }?.let { ar[it] }
+            val alone = (before == null || before == ' ') && (after == null || after == ' ')
+            if (alone) out[i] = ROUND_HA
+        }
+        return out.toString()
     }
 
     /** Lettres et signes qu'il faut connaître pour lire [text] (un mot, ou plusieurs séparés par des espaces). */

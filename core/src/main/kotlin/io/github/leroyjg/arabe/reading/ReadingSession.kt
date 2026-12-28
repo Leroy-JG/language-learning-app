@@ -4,13 +4,14 @@ package io.github.leroyjg.arabe.reading
 class ReadingSession(private val screens: List<ReadingScreen>) {
     private val queue = screens.toMutableList()
     private val missed = linkedSetOf<String>()
-    private val retried = mutableSetOf<String>()
 
     var index = 0
         private set
 
     val current: ReadingScreen? get() = queue.getOrNull(index)
-    val isRetry: Boolean get() = current?.id in retried
+
+    /** Un écran raté, revenu après tous les autres. */
+    val isRetry: Boolean get() = index >= screens.size && !finished
     val finished: Boolean get() = index >= queue.size
     val progress: Float get() = if (queue.isEmpty()) 1f else index.toFloat() / queue.size
 
@@ -23,13 +24,26 @@ class ReadingSession(private val screens: List<ReadingScreen>) {
     /** Une réponse à l'écran en cours : raté, il reviendra une fois, à la fin. */
     fun answered(correct: Boolean) {
         val screen = current as? ReadingExercise ?: return
-        if (correct || screen.id in retried) return
+        if (correct || isRetry) return
         missed += screen.id
-        retried += screen.id
         queue += screen
     }
 
     fun next() {
         if (!finished) index++
     }
+}
+
+/** Durée prévue d'une leçon, en minutes : ce qu'un débutant met sur chaque sorte d'écran. */
+fun ReadingLesson.minutes(): Int = ((screens.sumOf(::seconds) + 59) / 60).coerceAtLeast(1)
+
+private fun seconds(screen: ReadingScreen): Int = when (screen) {
+    is NoteScreen -> 15
+    is LetterScreen -> 20
+    is MouthScreen -> 35
+    is FormsScreen -> 25
+    is TraceScreen -> 18 * screen.forms.size
+    is ReadScreen -> 9 * screen.items.size
+    is FindScreen, is BuildScreen, is MatchScreen, is OrderScreen -> 20
+    is ListenScreen, is SeeScreen, is SameScreen, is AskScreen -> 12
 }

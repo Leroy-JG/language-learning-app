@@ -61,7 +61,7 @@ private fun kindOf(key: String) = when {
 private fun player() = labViewModels["revision-tout"] as PlayerViewModel
 
 private fun letter(vm: PlayerViewModel): Char = when ((vm.kind as SessionKind.FullReview).modules[vm.screen?.id]) {
-    CardKind.ITEM -> 'v'; CardKind.GRAMMAR -> 'G'; CardKind.CONJUGATION -> 'c'; null -> '?'
+    CardKind.ITEM -> 'v'; CardKind.GRAMMAR -> 'G'; CardKind.CONJUGATION -> 'c'; CardKind.READING, null -> '?'
 }
 
 /** Répond à la question affichée ([wrong] : faux), puis passe à la suivante. */

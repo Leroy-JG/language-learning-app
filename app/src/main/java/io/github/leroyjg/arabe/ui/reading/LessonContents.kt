@@ -1,0 +1,513 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
+package io.github.leroyjg.arabe.ui.reading
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.audio.SoundEffects
+import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.reading.FigureBlock
+import io.github.leroyjg.arabe.reading.FormsScreen
+import io.github.leroyjg.arabe.reading.Letter
+import io.github.leroyjg.arabe.reading.LetterForm
+import io.github.leroyjg.arabe.reading.LetterScreen
+import io.github.leroyjg.arabe.reading.MouthScreen
+import io.github.leroyjg.arabe.reading.NoteScreen
+import io.github.leroyjg.arabe.reading.ReadItem
+import io.github.leroyjg.arabe.reading.ReadScreen
+import io.github.leroyjg.arabe.reading.ShowBlock
+import io.github.leroyjg.arabe.reading.TextBlock
+import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.ui.CalamDot
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.activity.ContentIcon
+import io.github.leroyjg.arabe.ui.activity.EvenRow
+import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
+import io.github.leroyjg.arabe.ui.calamDot
+import io.github.leroyjg.arabe.ui.calamStroke
+import io.github.leroyjg.arabe.ui.theme.AppTheme
+import io.github.leroyjg.arabe.ui.theme.Brand
+import kotlinx.coroutines.delay
+
+/* Les écrans qui montrent : une explication, une lettre, la bouche, les formes, le tracé, la lecture. */
+
+/** Le corps commun : tout est centré, une chose sous l'autre. */
+@Composable
+internal fun Lesson(spacing: Int = 18, content: @Composable ColumnScope.() -> Unit) =
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing.dp), content = content)
+
+// ---------------------------------------------------------------- une explication
+
+@Composable
+fun NoteContent(screen: NoteScreen, reading: Reading) = Lesson(20) {
+    ScreenTitle(screen.title)
+    screen.blocks.forEach { block ->
+        when (block) {
+            is TextBlock -> Prose(block.text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 27.sp))
+            // De droite à gauche, comme on lit ; un exemple seul reste au milieu.
+            is ShowBlock -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                EvenRow(12.dp, columns = block.items.size, modifier = Modifier.widthIn(max = if (block.items.size == 1) 220.dp else 420.dp)) {
+                    block.items.forEach { item ->
+                        SoundTile(reading, item.ar, label = item.label, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
+                    }
+                }
+            }
+            is FigureBlock -> FigureContent(block, reading)
+        }
+    }
+}
+
+@Composable
+private fun FigureContent(figure: FigureBlock, reading: Reading) {
+    when (figure.name) {
+        "sens" -> DirectionFigure()
+        "attache" -> JoiningFigure(figure.ar.orEmpty())
+        "orpheline" -> OrphanFigure()
+        "points" -> DotsFigure(figure.ar.orEmpty(), reading)
+        "alphabet" -> AlphabetFigure(figure.ar.orEmpty(), reading)
+    }
+}
+
+/** Le sens de lecture : le français avance vers la droite, l'arabe vers la gauche. */
+@Composable
+private fun DirectionFigure() {
+    val scheme = MaterialTheme.colorScheme
+    val travel = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            travel.snapTo(0f)
+            delay(300)
+            travel.animateTo(1f, tween(1500, easing = FastOutSlowInEasing))
+            delay(1100)
+        }
+    }
+    Column(Modifier.widthIn(max = 360.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        for (arabic in listOf(false, true)) {
+            Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (arabic) 2.dp else 1.dp, if (arabic) scheme.primary else scheme.outlineVariant)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (arabic) Script("الْعَرَبِيَّةُ", 38.sp) else Text(stringResource(R.string.reading_french), style = MaterialTheme.typography.headlineMedium)
+                    val gold = AppTheme.colors.gold
+                    val ink = if (arabic) scheme.primary else scheme.outline
+                    Canvas(Modifier.fillMaxWidth().height(16.dp)) {
+                        val end = size.width - 8.dp.toPx()
+                        val x = travel.value * end
+                        val sweep = { from: Float, to: Float -> if (arabic) (size.width - to) to (size.width - from) else from to to }
+                        val (a, b) = sweep(0f, x.coerceAtLeast(1f))
+                        drawLine(ink, Offset(a, center.y), Offset(b, center.y), 5.dp.toPx(), StrokeCap.Round)
+                        calamDot(Offset(if (arabic) a else b, center.y), 8.dp.toPx(), gold)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Des lettres séparées qui se rapprochent, puis le mot attaché. */
+@Composable
+private fun JoiningFigure(word: String) {
+    val scheme = MaterialTheme.colorScheme
+    val close = remember { Animatable(0f) }
+    LaunchedEffect(word) {
+        while (true) {
+            close.snapTo(0f)
+            delay(900)
+            close.animateTo(1f, tween(900, easing = FastOutSlowInEasing))
+            delay(1900)
+        }
+    }
+    Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth()) {
+        Box(Modifier.height(150.dp), contentAlignment = Alignment.Center) {
+            val t = close.value
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Row(Modifier.graphicsLayer { alpha = ((0.92f - t) * 9f).coerceIn(0f, 1f) }, horizontalArrangement = Arrangement.spacedBy((34 * (1 - t)).dp)) {
+                    word.forEach { Script(it.toString(), 58.sp) }
+                }
+            }
+            Script(word, 66.sp, Modifier.graphicsLayer { alpha = ((t - 0.86f) * 8f).coerceIn(0f, 1f) }, color = AppTheme.colors.accent)
+        }
+    }
+}
+
+/** Une orpheline : attachée à droite, seule à gauche. */
+@Composable
+private fun OrphanFigure() {
+    val scheme = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
+    Row(Modifier.widthIn(max = 380.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Neighbour(stringResource(R.string.reading_after), Modifier.weight(1f), scheme.surface, scheme.onSurfaceVariant)
+        // Pas de lien à gauche : un vide, et un petit point.
+        Box(Modifier.width(38.dp), contentAlignment = Alignment.Center) { CalamDot(colors.wrong, size = 12.dp) }
+        Neighbour(stringResource(R.string.reading_orphan), Modifier.weight(1.15f), colors.dialogue, Color.White)
+        Box(Modifier.width(30.dp).height(10.dp).background(colors.dialogue))
+        Neighbour(stringResource(R.string.reading_before), Modifier.weight(1f), scheme.surface, scheme.onSurface)
+    }
+}
+
+@Composable
+private fun Neighbour(text: String, modifier: Modifier, color: Color, ink: Color) {
+    Surface(modifier, shape = RoundedCornerShape(14.dp), color = color, contentColor = ink, border = BorderStroke(1.5.dp, if (color == MaterialTheme.colorScheme.surface) MaterialTheme.colorScheme.outline else color)) {
+        Text(text, Modifier.padding(horizontal = 6.dp, vertical = 14.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp))
+    }
+}
+
+/** Des lettres dont on remarque les points. */
+@Composable
+private fun DotsFigure(letters: String, reading: Reading) {
+    val scheme = MaterialTheme.colorScheme
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+            letters.forEach { l ->
+                val shape = reading.course.shapes["$l.seule"] ?: return@forEach
+                Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.weight(1f).widthIn(max = 180.dp)) {
+                    LetterDrawing(shape, Modifier.fillMaxWidth().aspectRatio(if (letters.length == 1) 1.5f else 0.9f).padding(8.dp), dots = AppTheme.colors.dialogue)
+                }
+            }
+        }
+    }
+}
+
+/** Les lettres dans l'ordre de l'alphabet : on touche pour entendre leur nom. */
+@Composable
+private fun AlphabetFigure(letters: String, reading: Reading) {
+    val scheme = MaterialTheme.colorScheme
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            letters.split(' ').chunked(4).forEach { row ->
+                EvenRow(8.dp, columns = 4) {
+                    row.forEach { ar ->
+                        val letter = reading.course.letters.firstOrNull { it.ar == ar } ?: return@forEach
+                        Surface(onClick = { reading.play(reading.nameOf(letter) ?: letter.syllables.first()) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+                            Column(Modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Script(ar, 32.sp)
+                                Text(letter.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- une lettre
+
+@Composable
+fun LetterContent(screen: LetterScreen, reading: Reading, turn: Any) {
+    val letter = reading.course.letter(screen.letter) ?: return
+    PlayOnArrival(turn, reading, *listOfNotNull(reading.nameOf(letter), screen.syllables.first()).toTypedArray())
+    Lesson {
+        LetterHero(letter, reading)
+        Prose(letter.sound, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp))
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                screen.syllables.forEach { SoundTile(reading, it, Modifier.widthIn(min = 92.dp)) }
+            }
+        }
+        screen.text?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+}
+
+/** La lettre en grand, son nom, et le haut-parleur qui le dit. */
+@Composable
+fun LetterHero(letter: Letter, reading: Reading, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(modifier.widthIn(max = 380.dp).fillMaxWidth(), shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+        Column(Modifier.clickable { reading.playName(letter) }.padding(bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Script(letter.ar, 92.sp, Modifier.padding(horizontal = 16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(letter.name, style = MaterialTheme.typography.headlineSmall)
+                SpeakerGlyph(26.dp, body = Brand.Emerald, waves = AppTheme.colors.gold, description = stringResource(R.string.listen))
+            }
+            letter.hint?.let { Caption(it) }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- la bouche
+
+@Composable
+fun MouthContent(screen: MouthScreen, reading: Reading, turn: Any) {
+    PlayOnArrival(turn, reading, *screen.sounds.take(1).toTypedArray())
+    Lesson {
+        ScreenTitle(screen.title)
+        MouthCard(reading, screen.letters, sounds = screen.sounds)
+        Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            screen.steps.forEach { step ->
+                Row {
+                    CalamDot(AppTheme.colors.gold, Modifier.padding(top = 9.dp), size = 10.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Prose(step, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
+                }
+            }
+        }
+        screen.tryIt?.let { TryIt(it) }
+    }
+}
+
+/** « À toi » : ce que l'élève fait sur lui-même. */
+@Composable
+fun TryIt(text: String) {
+    val colors = AppTheme.colors
+    Surface(shape = CardShape, color = colors.remarkContainer, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.reading_try), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+            Prose(text, style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
+        }
+    }
+}
+
+// ---------------------------------------------------------------- les formes
+
+@Composable
+fun FormsContent(screen: FormsScreen, reading: Reading) {
+    val letter = reading.course.letter(screen.letter) ?: return
+    Lesson {
+        ScreenTitle(stringResource(if (letter.id == "hamza") R.string.reading_forms_hamza else R.string.reading_forms))
+        screen.text?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        FormsList(letter, screen.forms.mapNotNull { id -> letter.forms.firstOrNull { it.id == id } }, reading)
+    }
+}
+
+/** Chaque forme, et un vrai mot où la voir ; un appui fait entendre le mot. */
+@Composable
+fun FormsList(letter: Letter, forms: List<LetterForm>, reading: Reading) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        forms.forEach { form ->
+            val word = form.word
+            val shape = word?.let { reading.course.words["$it#${letter.id}.${form.id}"] }
+            Surface(
+                Modifier.fillMaxWidth().clip(TileShape).then(if (word != null) Modifier.clickable { reading.play(word) } else Modifier),
+                shape = TileShape,
+                color = scheme.surface,
+                border = BorderStroke(1.dp, scheme.outlineVariant),
+            ) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.width(112.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Script(form.show, 38.sp, color = AppTheme.colors.dialogue)
+                    }
+                    Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (shape != null) WordDrawing(shape, height = 62.dp)
+                        Prose(form.place, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                    }
+                    if (word != null) SpeakerGlyph(22.dp, body = Brand.Emerald, waves = AppTheme.colors.gold)
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- le tracé
+
+/** Tracer une ou plusieurs formes. [onReady] : l'élève peut continuer. */
+@Composable
+fun TraceContent(screen: TraceScreen, reading: Reading, onReady: () -> Unit) {
+    var index by remember(screen.id) { mutableIntStateOf(0) }
+    val key = screen.forms[index.coerceIn(screen.forms.indices)]
+    val letter = reading.course.letter(screen.letter)
+    val form = letter?.forms?.firstOrNull { it.trace == key }
+    Lesson(14) {
+        ScreenTitle(stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
+            if (screen.memory && letter != null) {
+                Text(letter.name, style = MaterialTheme.typography.titleLarge)
+                MiniSpeaker { reading.play(letter.syllables.first()) }
+            }
+            Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (screen.forms.size > 1) Steps(index, screen.forms.size)
+        val next: () -> Unit = { if (index < screen.forms.lastIndex) index += 1 else onReady() }
+        val sound = letter?.syllables?.first()
+        if (screen.memory) {
+            MemoryTrace(key, reading, last = index == screen.forms.lastIndex, onNext = next)
+        } else {
+            GuidedTrace(key, reading, sound, last = index == screen.forms.lastIndex, onNext = next)
+        }
+    }
+}
+
+/** De petits traits de calame : où l'on en est. */
+@Composable
+private fun Steps(index: Int, count: Int) {
+    val scheme = MaterialTheme.colorScheme
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            repeat(count) { i -> Canvas(Modifier.size(26.dp, 8.dp)) { calamStroke(0f, size.width - size.height * 0.44f, if (i <= index) scheme.primary else scheme.outline) } }
+        }
+    }
+}
+
+@Composable
+private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boolean, onNext: () -> Unit) {
+    val shape = reading.course.shapes.getValue(key)
+    val scheme = MaterialTheme.colorScheme
+    val density = LocalDensity.current
+    // Le doigt est large : on lui laisse 26 dp d'écart, quelle que soit la taille de la lettre.
+    val tolerance = 26f / 0.42f
+    var round by remember(key) { mutableIntStateOf(0) }
+    val state = remember(key, round, density) { TraceState(shape, tolerance) }
+    var demo by remember(key) { mutableIntStateOf(0) }
+    val effects = LocalAppContainer.current.sounds
+    val haptics = rememberHaptics()
+    var complete by remember(key, round) { mutableStateOf(false) }
+    LaunchedEffect(complete) {
+        if (!complete) return@LaunchedEffect
+        effects.play(SoundEffects.Effect.PAIR)
+        haptics.success()
+        delay(250)
+        sound?.let { reading.play(it) }
+        delay(if (last) 0 else 1000)
+        onNext()
+    }
+    Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (complete) 3.dp else 1.dp, if (complete) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+        TracePad(state, demo, onDone = { complete = true }, modifier = Modifier.fillMaxWidth().height(300.dp))
+    }
+    val hint = when {
+        complete -> R.string.reading_trace_done
+        state.started && state.shape.dots.isNotEmpty() && state.follower.strokesDone -> R.string.reading_trace_dots
+        else -> R.string.reading_trace_hint
+    }
+    Caption(stringResource(hint))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        QuietButton(onClick = {
+            round++
+            demo++
+        }) { Text(stringResource(R.string.reading_trace_again)) }
+        if (!complete) QuietButton(onClick = onNext) { Text(stringResource(R.string.reading_trace_skip)) }
+    }
+}
+
+@Composable
+private fun MemoryTrace(key: String, reading: Reading, last: Boolean, onNext: () -> Unit) {
+    val shape = reading.course.shapes.getValue(key)
+    val state = remember(key) { DrawingState() }
+    MemoryCard(state, shape)
+    LaunchedEffect(state.compared) { if (state.compared && last) onNext() }
+    if (state.compared) {
+        Caption(stringResource(R.string.reading_trace_compared))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_retry)) }
+            if (!last) QuietButton(onClick = onNext) { Text(stringResource(R.string.reading_trace_next)) }
+        }
+    }
+}
+
+/** La page blanche et ses boutons « Effacer » et « Comparer ». */
+@Composable
+fun MemoryCard(state: DrawingState, shape: io.github.leroyjg.arabe.reading.LetterShape) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+        MemoryPad(state, shape, Modifier.fillMaxWidth().height(280.dp))
+    }
+    if (!state.compared) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) }
+            QuietButton(onClick = { if (!state.empty) state.compared = true }) { Text(stringResource(R.string.reading_trace_compare)) }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- lire
+
+/** Lire à voix haute, puis toucher pour vérifier ; le sens et l'image apparaissent alors. [onReady] : tout a été vérifié. */
+@Composable
+fun ReadContent(screen: ReadScreen, reading: Reading, onReady: () -> Unit) {
+    var opened by remember(screen.id) { mutableStateOf(emptySet<Int>()) }
+    LaunchedEffect(opened) { if (opened.size == screen.items.size) onReady() }
+    Lesson {
+        ScreenTitle(stringResource(R.string.reading_read))
+        Prose(stringResource(R.string.reading_read_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            screen.items.forEachIndexed { i, item ->
+                ReadCard(item, opened = i in opened) {
+                    opened = opened + i
+                    reading.play(item.sound ?: item.ar)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReadCard(item: ReadItem, opened: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val phrase = ' ' in item.ar
+    Surface(onClick = onClick, shape = CardShape, color = scheme.surface, border = BorderStroke(if (opened) 2.dp else 1.5.dp, if (opened) scheme.primary else scheme.outline), modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 18.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            SpeakerGlyph(26.dp, body = Brand.Emerald, waves = AppTheme.colors.gold, description = stringResource(R.string.listen))
+            Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Script(item.ar, if (phrase) 32.sp else 46.sp)
+                AnimatedVisibility(opened && item.fr != null, enter = expandVertically() + fadeIn()) {
+                    Prose(item.fr.orEmpty(), Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
+                }
+            }
+            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                when {
+                    opened && item.icon != null -> ContentIcon(item.icon, size = 50.dp)
+                    opened -> Box(Modifier.size(26.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(18.dp))
+                    }
+                    else -> Box(Modifier.size(26.dp).border(2.dp, scheme.outline, CircleShape))
+                }
+            }
+        }
+    }
+}

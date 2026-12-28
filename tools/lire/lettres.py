@@ -128,7 +128,7 @@ SIGNES = [
       mots("يَوْمٌ/يُومٌ/يَامٌ | لَوْنٌ/لُونٌ/لَانٌ/لِينٌ | نَوْمٌ/نُومٌ/نَامٌ/نِيمٌ | ثَوْبٌ/ثُوبٌ/ثَابٌ/ثِيبٌ | خَوْفٌ/خُوفٌ/خَافٌ/خِيفٌ")),
     S("shadda_a", "la lettre appuyée, avec « a »", "la chadda", "Un petit « w » au-dessus : on appuie sur la lettre, puis vient le « a ».",
       mots("دَلَّ/دَلَ/دَلِّ/دَلُّ | رَدَّ/رَدَ/رَدِّ/رَدُّ | مَرَّ/مَرَ/مَرِّ/مَرُّ | سُكَّرٌ/سُكَرٌ/سُكِّرٌ/سُكُّرٌ | سَلَّمَ/سَلَمَ/سَلِّمَ/سَلُّمَ")),
-    S("shadda_i", "la lettre appuyée, avec « i »", "la chadda", "Avec la chadda, le trait du « i » se met souvent juste dessous d'elle, au-dessus de la lettre.",
+    S("shadda_i", "la lettre appuyée, avec « i »", "la chadda", "Avec la chadda, le trait du « i » se met le plus souvent juste sous elle, au-dessus de la lettre.",
       mots("سَيِّدٌ/سَيَّدٌ/سَيُّدٌ | جَيِّدٌ/جَيَّدٌ/جَيُّدٌ | رَتِّبْ/رَتَّبْ/رَتُّبْ/رَتِبْ | مُدَرِّسٌ/مُدَرَّسٌ/مُدَرُّسٌ/مُدَرِسٌ")),
     S("shadda_ou", "la lettre appuyée, avec « ou »", "la chadda", "On appuie sur la lettre, puis vient le « ou », ou le « oun » de la fin.",
       mots("رَبٌّ/رَبٌ/رَبَّ/رَبِّ | كُلٌّ/كُلٌ/كُلَّ/كُلِّ | جَدٌّ/جَدٌ/جَدَّ/جَدِّ | سِنٌّ/سِنٌ/سِنَّ/سِنِّ | سِرٌّ/سِرٌ/سِرَّ/سِرِّ")),
