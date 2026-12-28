@@ -29,7 +29,7 @@ private fun SessionKind.studyKind(screen: Screen?): StudyKind = when (this) {
     is SessionKind.FullReview -> when (modules[screen?.id]) {
         CardKind.GRAMMAR -> StudyKind.GRAMMAR
         CardKind.CONJUGATION -> StudyKind.CONJUGATION
-        CardKind.ITEM, null -> StudyKind.VOCABULARY
+        CardKind.ITEM, CardKind.READING, null -> StudyKind.VOCABULARY
     }
 }
 

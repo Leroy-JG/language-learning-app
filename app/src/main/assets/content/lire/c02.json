@@ -1,0 +1,1106 @@
+{
+ "id": "lire.c02",
+ "number": 2,
+ "title": "S'arrêter sur une lettre",
+ "goal": "Lire {ar|مَنْ}, « qui ? », et {ar|بِنْتٌ}, « une fille ».",
+ "lessons": [
+  {
+   "id": "lire.c02.l01",
+   "title": "La lettre {ar|م}",
+   "badge": "م",
+   "kind": "letter",
+   "introduces": [
+    "mim"
+   ],
+   "cards": [
+    "lire:voir:mim.seule",
+    "lire:voir:mim.debut",
+    "lire:voir:mim.milieu",
+    "lire:voir:mim.fin",
+    "lire:ouir:mim"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c02.l01#01",
+     "letter": "mim",
+     "syllables": [
+      "مَ",
+      "مِ",
+      "مُ"
+     ],
+     "text": "Une petite boucle fermée, puis une queue qui descend."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l01#02",
+     "letter": "mim",
+     "forms": [
+      "م.seule"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l01#03",
+     "sound": "مَ",
+     "choices": [
+      "مَ",
+      "نَ"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l01#04",
+     "ask": "Touche toutes les {ar|م}",
+     "cells": [
+      "م",
+      "ن",
+      "ل",
+      "م",
+      "ب",
+      "م",
+      "ا",
+      "ن",
+      "م"
+     ],
+     "hits": [
+      0,
+      3,
+      5,
+      8
+     ]
+    },
+    {
+     "type": "forms",
+     "id": "lire.c02.l01#05",
+     "letter": "mim",
+     "forms": [
+      "seule",
+      "debut",
+      "milieu",
+      "fin"
+     ],
+     "text": "Attachée, il ne reste presque que la boucle."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l01#06",
+     "letter": "mim",
+     "forms": [
+      "م.debut",
+      "م.fin"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l01#07",
+     "ask": "Touche toutes les {ar|م}",
+     "cells": [
+      "مـ",
+      "نـ",
+      "ـمـ",
+      "ـم",
+      "ـل",
+      "بـ",
+      "م",
+      "ـنـ",
+      "ـب"
+     ],
+     "hits": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l01#08",
+     "sound": "مُ",
+     "choices": [
+      "مُ",
+      "مِ",
+      "نُ",
+      "لُ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l01#09",
+     "ar": "مِ",
+     "sounds": [
+      "مِ",
+      "مَ",
+      "نِ"
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c02.l01#10",
+     "first": "مَ",
+     "second": "مَا",
+     "explain": "Le second dure : il a un {ar|ا}."
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l01#11",
+     "word": "مَالٌ",
+     "parts": [
+      "مَ",
+      "ا",
+      "لٌ"
+     ],
+     "extra": [
+      "نُ"
+     ],
+     "fr": "de l'argent, des biens"
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l01#12",
+     "items": [
+      {
+       "ar": "مَا",
+       "fr": "quoi ?"
+      },
+      {
+       "ar": "مَالٌ",
+       "fr": "de l'argent"
+      },
+      {
+       "ar": "نَامَ",
+       "fr": "il a dormi"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l01#13",
+     "letter": "mim",
+     "forms": [
+      "م.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c02.l02",
+   "title": "La lettre {ar|د}, une orpheline",
+   "badge": "د",
+   "kind": "letter",
+   "introduces": [
+    "dal"
+   ],
+   "cards": [
+    "lire:voir:dal.seule",
+    "lire:voir:dal.fin",
+    "lire:ouir:dal"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c02.l02#01",
+     "letter": "dal",
+     "syllables": [
+      "دَ",
+      "دِ",
+      "دُ"
+     ],
+     "text": "Un petit angle ouvert vers la gauche, posé sur la ligne."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l02#02",
+     "letter": "dal",
+     "forms": [
+      "د.seule"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l02#03",
+     "sound": "دَ",
+     "choices": [
+      "دَ",
+      "بَ",
+      "مَ"
+     ]
+    },
+    {
+     "type": "note",
+     "id": "lire.c02.l02#04",
+     "title": "La deuxième orpheline",
+     "blocks": [
+      {
+       "type": "figure",
+       "name": "orpheline",
+       "ar": "بلد"
+      },
+      {
+       "type": "text",
+       "text": "Comme {ar|ا}, elle s'attache à la lettre d'avant, jamais à celle d'après."
+      }
+     ]
+    },
+    {
+     "type": "forms",
+     "id": "lire.c02.l02#05",
+     "letter": "dal",
+     "forms": [
+      "seule",
+      "fin"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l02#06",
+     "letter": "dal",
+     "forms": [
+      "د.fin"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l02#07",
+     "ask": "Touche toutes les {ar|د}",
+     "cells": [
+      "د",
+      "ـا",
+      "ـد",
+      "نـ",
+      "ل",
+      "ـد",
+      "ب",
+      "د",
+      "ـل"
+     ],
+     "hits": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l02#08",
+     "sound": "دُ",
+     "choices": [
+      "دُ",
+      "دَ",
+      "دِ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l02#09",
+     "ar": "دِ",
+     "sounds": [
+      "دِ",
+      "دَ",
+      "لِ"
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l02#10",
+     "ask": "Quelles lettres sont orphelines ?",
+     "choices": [
+      "ا د",
+      "ب د",
+      "ل ا"
+     ],
+     "arabic": true,
+     "explain": "{ar|ا} et {ar|د} ne s'attachent jamais à la lettre d'après."
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l02#11",
+     "word": "بَلَدٌ",
+     "parts": [
+      "بَ",
+      "لَ",
+      "دٌ"
+     ],
+     "extra": [
+      "نَ"
+     ],
+     "fr": "un pays"
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l02#12",
+     "items": [
+      {
+       "ar": "بَلَدٌ",
+       "fr": "un pays"
+      },
+      {
+       "ar": "دَ"
+      },
+      {
+       "ar": "دُ"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l02#13",
+     "letter": "dal",
+     "forms": [
+      "د.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c02.l03",
+   "title": "{ar|ت} : un dessin, des points",
+   "badge": "ت",
+   "kind": "letter",
+   "introduces": [
+    "ta"
+   ],
+   "cards": [
+    "lire:voir:ta.seule",
+    "lire:voir:ta.debut",
+    "lire:voir:ta.milieu",
+    "lire:voir:ta.fin",
+    "lire:ouir:ta"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c02.l03#01",
+     "letter": "ta",
+     "syllables": [
+      "تَ",
+      "تِ",
+      "تُ"
+     ],
+     "text": "Le même bol que {ar|ب}, avec deux points au-dessus."
+    },
+    {
+     "type": "note",
+     "id": "lire.c02.l03#02",
+     "title": "Compte les points",
+     "blocks": [
+      {
+       "type": "figure",
+       "name": "points",
+       "ar": "بتن"
+      },
+      {
+       "type": "text",
+       "text": "Beaucoup de lettres ont le même corps. Ce sont les points qui les séparent : regarde combien, et où."
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l03#03",
+     "letter": "ta",
+     "forms": [
+      "ت.seule"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l03#04",
+     "ask": "Touche toutes les {ar|ت}",
+     "cells": [
+      "ت",
+      "ب",
+      "ن",
+      "ت",
+      "ب",
+      "ت",
+      "ن",
+      "ت",
+      "ب"
+     ],
+     "hits": [
+      0,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l03#05",
+     "sound": "تَ",
+     "choices": [
+      "تَ",
+      "دَ"
+     ]
+    },
+    {
+     "type": "forms",
+     "id": "lire.c02.l03#06",
+     "letter": "ta",
+     "forms": [
+      "seule",
+      "debut",
+      "milieu",
+      "fin"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l03#07",
+     "letter": "ta",
+     "forms": [
+      "ت.debut",
+      "ت.milieu",
+      "ت.fin"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l03#08",
+     "ask": "Touche toutes les {ar|ت}",
+     "cells": [
+      "تـ",
+      "نـ",
+      "ـبـ",
+      "ـتـ",
+      "ـن",
+      "ـت",
+      "بـ",
+      "ت",
+      "ـنـ"
+     ],
+     "hits": [
+      0,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "type": "match",
+     "id": "lire.c02.l03#09",
+     "ask": "Relie chaque lettre à ses points",
+     "pairs": [
+      {
+       "left": "ب",
+       "right": "un point dessous"
+      },
+      {
+       "left": "ن",
+       "right": "un point dessus"
+      },
+      {
+       "left": "ت",
+       "right": "deux points dessus"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l03#10",
+     "sound": "تُ",
+     "choices": [
+      "تُ",
+      "دُ",
+      "تِ",
+      "نُ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l03#11",
+     "ar": "تَ",
+     "sounds": [
+      "تَ",
+      "دَ",
+      "نَ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l03#12",
+     "word": "مَاتَ",
+     "parts": [
+      "مَ",
+      "ا",
+      "تَ"
+     ],
+     "extra": [
+      "دَ"
+     ],
+     "fr": "il est mort"
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l03#13",
+     "items": [
+      {
+       "ar": "تَ"
+      },
+      {
+       "ar": "تَابَ",
+       "fr": "il s'est repenti"
+      },
+      {
+       "ar": "تَلَا",
+       "fr": "il a récité"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l03#14",
+     "letter": "ta",
+     "forms": [
+      "ت.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c02.l04",
+   "title": "Le petit rond : pas de voyelle",
+   "badge": "مْ",
+   "kind": "sign",
+   "introduces": [
+    "sukun"
+   ],
+   "cards": [
+    "lire:voir:sukun",
+    "lire:ouir:sukun"
+   ],
+   "screens": [
+    {
+     "type": "note",
+     "id": "lire.c02.l04#01",
+     "title": "On s'arrête",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Un petit rond au-dessus : la lettre n'a pas de voyelle. On la dit seule, et on s'arrête dessus."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "مَنْ",
+         "label": "« mane »"
+        },
+        {
+         "ar": "مِنْ",
+         "label": "« mine »"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l04#02",
+     "sound": "مَنْ",
+     "choices": [
+      "مَنْ",
+      "مَنَ"
+     ],
+     "explain": "Le petit rond : on s'arrête sur {ar|ن}."
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l04#03",
+     "sound": "مِنْ",
+     "choices": [
+      "مِنْ",
+      "مَنْ"
+     ],
+     "explain": "Le trait est dessous : « i »."
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l04#04",
+     "ar": "مَنْ",
+     "sounds": [
+      "مَنْ",
+      "مِنْ"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l04#05",
+     "ask": "Touche toutes les lettres sans voyelle",
+     "cells": [
+      "نْ",
+      "بَ",
+      "مْ",
+      "لُ",
+      "تْ",
+      "دِ",
+      "بْ",
+      "مُ"
+     ],
+     "hits": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "type": "note",
+     "id": "lire.c02.l04#06",
+     "title": "Une fille",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "{ar|ن} porte le petit rond : « bin », puis « toun »."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "بِنْتٌ",
+         "label": "« bintoun »"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l04#07",
+     "word": "بِنْتٌ",
+     "parts": [
+      "بِ",
+      "نْ",
+      "تٌ"
+     ],
+     "extra": [
+      "دَ"
+     ],
+     "fr": "une fille"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l04#08",
+     "ask": "Que veut dire le petit rond ?",
+     "ar": "نْ",
+     "choices": [
+      "Pas de voyelle",
+      "« ou »",
+      "« oun »"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l04#09",
+     "sound": "بَلْ",
+     "choices": [
+      "بَلْ",
+      "بَلَ"
+     ],
+     "explain": "Le petit rond : on s'arrête sur {ar|ل}."
+    },
+    {
+     "type": "same",
+     "id": "lire.c02.l04#10",
+     "first": "مِنْ",
+     "second": "مِنْ"
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l04#11",
+     "word": "مَنْ",
+     "parts": [
+      "مَ",
+      "نْ"
+     ],
+     "extra": [
+      "نِ"
+     ],
+     "fr": "qui ?"
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l04#12",
+     "items": [
+      {
+       "ar": "مَنْ",
+       "fr": "qui ?"
+      },
+      {
+       "ar": "مِنْ",
+       "fr": "de"
+      },
+      {
+       "ar": "بِنْتٌ",
+       "fr": "une fille",
+       "icon": "girl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lire.c02.l05",
+   "title": "Lis de vrais mots",
+   "kind": "read",
+   "screens": [
+    {
+     "type": "read",
+     "id": "lire.c02.l05#01",
+     "items": [
+      {
+       "ar": "مَا",
+       "fr": "quoi ?"
+      },
+      {
+       "ar": "مَنْ",
+       "fr": "qui ?"
+      },
+      {
+       "ar": "بَلَدٌ",
+       "fr": "un pays"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l05#02",
+     "sound": "بَلَدٌ",
+     "choices": [
+      "بَلَدٌ",
+      "مَالٌ",
+      "لَبَنٌ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l05#03",
+     "word": "بِنْتٌ",
+     "parts": [
+      "بِ",
+      "نْ",
+      "تٌ"
+     ],
+     "extra": [
+      "مَ",
+      "دُ"
+     ],
+     "fr": "une fille"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l05#04",
+     "sound": "بِنْتٌ",
+     "choices": [
+      "بِنْتٌ",
+      "بَابٌ",
+      "بَلَدٌ"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l05#05",
+     "items": [
+      {
+       "ar": "نَامَ",
+       "fr": "il a dormi"
+      },
+      {
+       "ar": "لَنْدَنُ",
+       "fr": "Londres"
+      },
+      {
+       "ar": "لِمَ",
+       "fr": "pourquoi ?"
+      }
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l05#06",
+     "ar": "مِنْ",
+     "sounds": [
+      "مِنْ",
+      "مَنْ",
+      "مَا"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l05#07",
+     "word": "لَنْدَنُ",
+     "parts": [
+      "لَ",
+      "نْ",
+      "دَ",
+      "نُ"
+     ],
+     "extra": [
+      "تِ"
+     ],
+     "fr": "Londres"
+    },
+    {
+     "type": "match",
+     "id": "lire.c02.l05#08",
+     "ask": "Relie chaque mot à ses lettres",
+     "pairs": [
+      {
+       "left": "بَلَدٌ",
+       "right": "ب ل د"
+      },
+      {
+       "left": "بِنْتٌ",
+       "right": "ب ن ت"
+      },
+      {
+       "left": "مَالٌ",
+       "right": "م ا ل"
+      },
+      {
+       "left": "نَامَ",
+       "right": "ن ا م"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l05#09",
+     "ask": "Dans quel mot le « a » est-il long ?",
+     "choices": [
+      "مَالٌ",
+      "بَلَدٌ",
+      "لَبَنٌ"
+     ],
+     "arabic": true,
+     "explain": "{ar|مَالٌ} a un {ar|ا} : « mâloun »."
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l05#10",
+     "items": [
+      {
+       "ar": "مَنَامٌ",
+       "fr": "un rêve"
+      },
+      {
+       "ar": "تَلَا",
+       "fr": "il a récité"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l05#11",
+     "letter": "ta",
+     "forms": [
+      "ت.seule",
+      "ت.debut"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c02.l06",
+   "title": "Bilan du chapitre 2",
+   "kind": "review",
+   "screens": [
+    {
+     "type": "listen",
+     "id": "lire.c02.l06#01",
+     "sound": "مَ",
+     "choices": [
+      "مَ",
+      "نَ",
+      "لَ",
+      "دَ"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c02.l06#02",
+     "ask": "Touche toutes les {ar|ت}",
+     "cells": [
+      "تـ",
+      "بـ",
+      "ـنـ",
+      "ـت",
+      "ت",
+      "مـ",
+      "ـتـ",
+      "ـب",
+      "ـن"
+     ],
+     "hits": [
+      0,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l06#03",
+     "ar": "دُ",
+     "sounds": [
+      "دُ",
+      "تُ",
+      "بُ"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l06#04",
+     "sound": "مَنْ",
+     "choices": [
+      "مَنْ",
+      "مِنْ",
+      "مَا"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l06#05",
+     "word": "بَلَدٌ",
+     "parts": [
+      "بَ",
+      "لَ",
+      "دٌ"
+     ],
+     "extra": [
+      "تِ",
+      "ا"
+     ],
+     "fr": "un pays"
+    },
+    {
+     "type": "same",
+     "id": "lire.c02.l06#06",
+     "first": "مَ",
+     "second": "مَا",
+     "explain": "Le second dure plus longtemps."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l06#07",
+     "ask": "Quelle lettre s'attache des deux côtés ?",
+     "choices": [
+      "م",
+      "ا",
+      "د"
+     ],
+     "arabic": true,
+     "explain": "{ar|ا} et {ar|د} sont orphelines."
+    },
+    {
+     "type": "match",
+     "id": "lire.c02.l06#08",
+     "ask": "Relie chaque lettre à sa forme du milieu",
+     "pairs": [
+      {
+       "left": "م",
+       "right": "ـمـ"
+      },
+      {
+       "left": "ت",
+       "right": "ـتـ"
+      },
+      {
+       "left": "ل",
+       "right": "ـلـ"
+      },
+      {
+       "left": "ب",
+       "right": "ـبـ"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c02.l06#09",
+     "sound": "بِنْتٌ",
+     "choices": [
+      "بِنْتٌ",
+      "بَلَدٌ",
+      "مَالٌ",
+      "لَبَنٌ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c02.l06#10",
+     "ar": "تٌ",
+     "sounds": [
+      "تٌ",
+      "تُ",
+      "دٌ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c02.l06#11",
+     "word": "بِنْتٌ",
+     "parts": [
+      "بِ",
+      "نْ",
+      "تٌ"
+     ],
+     "extra": [
+      "نَ",
+      "تَ"
+     ],
+     "fr": "une fille"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l06#12",
+     "ask": "Que dit le petit rond ?",
+     "ar": "مْ",
+     "choices": [
+      "Pas de voyelle",
+      "« a »",
+      "« i »"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c02.l06#13",
+     "letter": "mim",
+     "forms": [
+      "م.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l06#14",
+     "items": [
+      {
+       "ar": "بِنْتٌ",
+       "fr": "une fille",
+       "icon": "girl"
+      },
+      {
+       "ar": "مَنْ",
+       "fr": "qui ?"
+      },
+      {
+       "ar": "بَلَدٌ",
+       "fr": "un pays"
+      },
+      {
+       "ar": "نَامَ",
+       "fr": "il a dormi"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

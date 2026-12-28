@@ -1,0 +1,104 @@
+package io.github.leroyjg.arabe.reading
+
+import io.github.leroyjg.arabe.content.ContentIssue
+import io.github.leroyjg.arabe.content.ContentJson
+import io.github.leroyjg.arabe.content.ContentSource
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import java.security.MessageDigest
+
+/** Le cours « Lire l'arabe », chargé et prêt à servir. */
+class ReadingCourse(
+    val letters: List<Letter>,
+    val signs: List<Sign>,
+    val chapters: List<ReadingChapter>,
+    /** Dessins des formes de lettres (clé : `ب.debut`). */
+    val shapes: Map<String, LetterShape>,
+    /** Mots dessinés avec une lettre mise en avant (clé : [LetterForm.word], puis `#`, puis l'id de la forme). */
+    val words: Map<String, WordShape>,
+    val mouth: Mouth,
+    /** Sons découpés : ce qu'on écrit (`بَ`, `nom:ب`), puis ses enregistrements. */
+    val sounds: Map<String, List<String>>,
+) {
+    val lessons: List<ReadingLesson> = chapters.flatMap { it.lessons }
+    val deck: ReadingDeck by lazy { ReadingDeck(this) }
+
+    private val lettersById = letters.associateBy { it.id }
+    private val signsById = signs.associateBy { it.id }
+    private val lessonsById = lessons.associateBy { it.id }
+    private val chapterOf = chapters.flatMap { c -> c.lessons.map { it.id to c } }.toMap()
+
+    fun letter(id: String): Letter? = lettersById[id]
+    fun sign(id: String): Sign? = signsById[id]
+    fun lesson(id: String): ReadingLesson? = lessonsById[id]
+    fun chapterOf(lessonId: String): ReadingChapter? = chapterOf[lessonId]
+
+    /** La prochaine leçon : la première pas encore faite, ou null quand tout est fait. */
+    fun next(completed: Set<String>): ReadingLesson? = lessons.firstOrNull { it.id !in completed }
+
+    /** Les lettres de l'alphabet déjà apprises, dans l'ordre où on les a vues. */
+    fun knownLetters(completed: Set<String>): List<Letter> =
+        lessons.filter { it.id in completed }.flatMap { it.introduces }.mapNotNull(::letter).filter { it.id !in EXTRA_LETTERS }
+
+    companion object {
+        /** Dossier du cours dans le contenu. */
+        const val DIR = "lire"
+
+        /** Les leçons et les séances de ce cours, dans l'historique commun à toute l'app. */
+        const val LESSON_PREFIX = "lire."
+        const val LETTERS_IN_ALPHABET = 28
+
+        /** Formes à part, enseignées comme des lettres mais qui n'en sont pas dans l'alphabet. */
+        val EXTRA_LETTERS = setOf("hamza", "tamarbuta", "maqsura", "lamalif")
+    }
+}
+
+/** Où est rangé un son du cours, parmi ceux de l'app. */
+object ReadingSounds {
+    fun path(name: String): String = "audio/${ReadingCourse.DIR}/$name.webm"
+}
+
+/** Lit le cours dans [source] ; ce qui manque ou ne se lit pas va dans [issues]. */
+class ReadingLoader(private val source: ContentSource) {
+    val issues = mutableListOf<ContentIssue>()
+
+    fun load(): ReadingCourse? {
+        val files = source.list(ReadingCourse.DIR) ?: return null
+        val folder = source.folder(ReadingCourse.DIR)
+        val chapterFiles = files.filter { CHAPTER.matches(it) }.sorted()
+        val letters = read(folder, "lettres.json", LettersFile.serializer())
+        val chapters = chapterFiles.mapNotNull { read(folder, it, ReadingChapter.serializer()) }
+        val shapes = read(folder, "traces.json", MapSerializer(String.serializer(), LetterShape.serializer()))
+        val words = read(folder, "mots.json", MapSerializer(String.serializer(), WordShape.serializer()))
+        val mouth = read(folder, "bouche.json", Mouth.serializer())
+        val sounds = read(folder, "sons.json", MapSerializer(String.serializer(), ListSerializer(String.serializer())))
+        if (letters == null || shapes == null || words == null || mouth == null || sounds == null) return null
+        return ReadingCourse(letters.letters, letters.signs, chapters, shapes, words, mouth, sounds)
+    }
+
+    private fun <T> read(folder: ContentSource, name: String, serializer: KSerializer<T>): T? {
+        val path = "${ReadingCourse.DIR}/$name"
+        val text = folder.read(path)
+        if (text == null) {
+            issues += ContentIssue(path, "fichier absent")
+            return null
+        }
+        return try {
+            ContentJson.decodeFromString(serializer, text)
+        } catch (e: SerializationException) {
+            issues += ContentIssue(path, e.message ?: "illisible")
+            null
+        }
+    }
+
+    private companion object {
+        val CHAPTER = Regex("c\\d\\d\\.json")
+    }
+}
+
+/** Un nombre tiré d'un texte, toujours le même : pour mélanger des choix sans que l'ordre change quand l'écran tourne. */
+internal fun seedOf(text: String): Long =
+    MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).take(8).fold(0L) { acc, b -> (acc shl 8) or (b.toLong() and 0xff) }

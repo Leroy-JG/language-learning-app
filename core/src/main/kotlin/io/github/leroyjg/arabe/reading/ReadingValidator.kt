@@ -1,0 +1,222 @@
+package io.github.leroyjg.arabe.reading
+
+import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.content.ContentIssue
+import io.github.leroyjg.arabe.content.Icons
+
+/**
+ * Contrôle du cours « Lire l'arabe » : ids uniques, renvois justes, sons et dessins présents, et surtout rien à lire qui n'ait déjà
+ * été appris. [hasAudio] : ce son est-il dans l'app (chemin d'un fichier) ? [wordAudio] : ce mot est-il enregistré ?
+ */
+class ReadingValidator(private val course: ReadingCourse, private val hasAudio: (String) -> Boolean, private val wordAudio: (String) -> Boolean) {
+    private val issues = mutableListOf<ContentIssue>()
+    private val known = mutableSetOf<String>()
+
+    private fun issue(where: String, message: String) {
+        issues += ContentIssue("lire/$where", message)
+    }
+
+    fun validate(): List<ContentIssue> {
+        unique("lettres.json", course.letters.map { it.id } + course.signs.map { it.id })
+        course.letters.forEach(::letter)
+        course.signs.forEach(::sign)
+        if (course.letters.count { it.id !in ReadingCourse.EXTRA_LETTERS } != ReadingCourse.LETTERS_IN_ALPHABET) issue("lettres.json", "il faut les 28 lettres")
+        course.sounds.forEach { (key, names) ->
+            if (names.isEmpty()) issue("sons.json", "$key : aucun son")
+            names.filterNot { hasAudio(ReadingSounds.path(it)) }.forEach { issue("sons.json", "$key : le son $it manque") }
+        }
+        unique("chapitres", course.chapters.map { it.id } + course.lessons.map { it.id })
+        unique("écrans", course.lessons.flatMap { l -> l.screens.map { it.id } })
+        course.chapters.forEachIndexed { i, c -> if (c.number != i + 1) issue(c.id, "numéro ${c.number}, attendu ${i + 1}") }
+        val taught = course.lessons.flatMap { it.introduces }
+        unique("introduces", taught)
+        (course.letters.map { it.id } + course.signs.map { it.id } - taught.toSet()).forEach { issue("chapitres", "$it n'est montré dans aucune leçon") }
+        val unlocked = course.lessons.flatMap { it.cards }
+        unique("cartes", unlocked)
+        (course.deck.cards.keys - unlocked.toSet()).forEach { issue("cartes", "$it n'entre dans Réviser à la fin d'aucune leçon") }
+        course.lessons.forEach(::lesson)
+        return issues
+    }
+
+    private fun unique(where: String, ids: List<String>) =
+        ids.groupingBy { it }.eachCount().filterValues { it > 1 }.keys.forEach { issue(where, "id en double : $it") }
+
+    private fun letter(l: Letter) {
+        val where = "lettres.json ${l.id}"
+        if (l.forms.isEmpty()) issue(where, "aucune forme")
+        if (l.syllables.isEmpty()) issue(where, "aucune syllabe")
+        unique(where, l.forms.map { it.id })
+        if (l.mouth != null && l.mouth !in course.mouth.letters) issue(where, "schéma inconnu : ${l.mouth}")
+        if ((l.mouth == null) != (l.gesture == null)) issue(where, "un schéma va avec un geste")
+        for (f in l.forms) {
+            if (f.trace != null && course.shapes[f.trace]?.strokes.isNullOrEmpty()) issue(where, "tracé inconnu : ${f.trace}")
+            if (f.word != null) {
+                if ("${f.word}#${l.id}.${f.id}" !in course.words) issue(where, "mot sans dessin : ${f.word}")
+                if (!wordAudio(f.word)) issue(where, "mot sans son : ${f.word}")
+            }
+        }
+        l.syllables.forEach { sound(where, it) }
+        l.words.forEach { w ->
+            if (!wordAudio(w)) issue(where, "mot sans son : $w")
+            if (firstSound(w) != l.id) issue(where, "$w ne commence pas par ${l.ar}")
+        }
+        (l.near + l.look).filter { course.letter(it) == null || it == l.id }.forEach { issue(where, "lettre voisine inconnue : $it") }
+    }
+
+    private fun firstSound(word: String): String? = ReadingScript.needs(ArabicScript.nfc(word).take(1)).firstOrNull().let { if (it == "liaison") "hamza" else it }
+
+    private fun sign(s: Sign) {
+        val where = "lettres.json ${s.id}"
+        if (s.samples.size < MIN_SAMPLES) issue(where, "il faut au moins $MIN_SAMPLES exemples")
+        unique(where, s.samples.map { it.ar })
+        s.samples.forEach { sample ->
+            sound(where, sample.ar)
+            if (s.id !in ReadingScript.needs(sample.ar)) issue(where, "${sample.ar} ne contient pas ce signe")
+            if (s.ear && sample.others.size < 2) issue(where, "${sample.ar} : il faut deux autres écritures")
+            if (sample.ar in sample.others) issue(where, "${sample.ar} est aussi parmi les autres écritures")
+            unique(where, sample.others)
+        }
+    }
+
+    /** [ar] a-t-il un son dans l'app ? */
+    private fun sound(where: String, ar: String) {
+        if (ar !in course.sounds && !wordAudio(ar)) issue(where, "aucun son pour $ar")
+    }
+
+    private fun lesson(lesson: ReadingLesson) {
+        known += lesson.introduces
+        lesson.introduces.filter { course.letter(it) == null && course.sign(it) == null }.forEach { issue(lesson.id, "lettre ou signe inconnu : $it") }
+        lesson.cards.forEach { key ->
+            val card = course.deck.card(key)
+            when {
+                card == null -> issue(lesson.id, "carte inconnue : $key")
+                card.family !in known -> issue(lesson.id, "carte trop tôt : $key")
+            }
+        }
+        if (lesson.screens.size !in LESSON_SIZE) issue(lesson.id, "${lesson.screens.size} écrans")
+        if (lesson.screens.none { it is ReadingExercise }) issue(lesson.id, "aucune question")
+        lesson.screens.forEach { screen ->
+            if (!screen.id.startsWith("${lesson.id}#")) issue(screen.id, "l'id doit commencer par ${lesson.id}#")
+            screen(screen)
+        }
+    }
+
+    /** L'élève doit pouvoir lire [ar] à ce point du parcours. */
+    private fun readable(where: String, ar: String) {
+        val missing = ReadingScript.needs(ar) - known
+        if (missing.isNotEmpty()) issue(where, "$ar demande ce qu'on n'a pas encore vu : ${missing.joinToString()}")
+    }
+
+    private fun text(where: String, value: String) {
+        if (Markup.parse(value).segments.isEmpty()) issue(where, "texte vide")
+        if (ARABIC.containsMatchIn(Regex("\\{ar\\|[^}]*}").replace(value, ""))) issue(where, "arabe sans balise {ar|…} : $value")
+    }
+
+    private fun choices(where: String, choices: List<String>) {
+        if (choices.size !in 2..4) issue(where, "${choices.size} choix")
+        unique(where, choices)
+    }
+
+    private fun screen(s: ReadingScreen) {
+        when (s) {
+            is NoteScreen -> {
+                text(s.id, s.title)
+                if (s.blocks.isEmpty()) issue(s.id, "note vide")
+                s.blocks.forEach { b ->
+                    when (b) {
+                        is TextBlock -> text(s.id, b.text)
+                        is ShowBlock -> b.items.forEach { i ->
+                            i.label?.let { text(s.id, it) }
+                            i.sound?.let { sound(s.id, it) }
+                        }
+                        is FigureBlock -> if (b.name !in FIGURES) issue(s.id, "dessin inconnu : ${b.name}")
+                    }
+                }
+            }
+            is LetterScreen -> {
+                if (course.letter(s.letter) == null) issue(s.id, "lettre inconnue : ${s.letter}")
+                s.syllables.forEach { sound(s.id, it); readable(s.id, it) }
+                s.text?.let { text(s.id, it) }
+            }
+            is MouthScreen -> {
+                if (s.letters.size !in 1..2 || s.letters.any { it !in course.mouth.letters && course.letter(it) == null }) issue(s.id, "lettres du schéma : ${s.letters}")
+                (listOf(s.title) + s.steps + listOfNotNull(s.tryIt)).forEach { text(s.id, it) }
+                s.sounds.forEach { sound(s.id, it) }
+            }
+            is FormsScreen -> {
+                val letter = course.letter(s.letter)
+                if (letter == null) issue(s.id, "lettre inconnue : ${s.letter}")
+                s.forms.filter { f -> letter?.forms?.none { it.id == f } != false }.forEach { issue(s.id, "forme inconnue : $it") }
+                s.text?.let { text(s.id, it) }
+            }
+            is TraceScreen -> s.forms.forEach { if (course.shapes[it]?.strokes.isNullOrEmpty()) issue(s.id, "tracé inconnu : $it") }
+            is ReadScreen -> {
+                if (s.items.size !in 1..5) issue(s.id, "${s.items.size} choses à lire")
+                s.items.forEach { i ->
+                    readable(s.id, i.ar)
+                    sound(s.id, i.sound ?: i.ar)
+                    i.fr?.let { text(s.id, it) }
+                    if (i.icon != null && i.icon !in Icons.NAMES) issue(s.id, "image inconnue : ${i.icon}")
+                }
+            }
+            is FindScreen -> {
+                text(s.id, s.ask)
+                if (s.hits.isEmpty() || s.hits.any { it !in s.cells.indices } || s.hits.toSet().size != s.hits.size) issue(s.id, "cases à trouver : ${s.hits}")
+                if (s.cells.size !in 6..16 || s.hits.size >= s.cells.size) issue(s.id, "${s.cells.size} cases")
+                val right = s.hits.mapNotNull { s.cells.getOrNull(it) }.toSet()
+                s.cells.filterIndexed { i, c -> i !in s.hits && c in right }.forEach { issue(s.id, "$it est à la fois juste et faux") }
+            }
+            is ListenScreen -> {
+                sound(s.id, s.sound)
+                choices(s.id, s.choices)
+                s.choices.forEach { readable(s.id, it) }
+                s.explain?.let { text(s.id, it) }
+            }
+            is SeeScreen -> {
+                readable(s.id, s.ar)
+                choices(s.id, s.sounds)
+                s.sounds.forEach { sound(s.id, it) }
+                s.explain?.let { text(s.id, it) }
+            }
+            is SameScreen -> {
+                listOf(s.first, s.second).forEach { sound(s.id, it); readable(s.id, it) }
+                s.explain?.let { text(s.id, it) }
+            }
+            is BuildScreen -> {
+                readable(s.id, s.word)
+                sound(s.id, s.word)
+                if (ArabicScript.nfc(s.parts.joinToString("")) != ArabicScript.nfc(s.word)) issue(s.id, "${s.parts} ne donne pas ${s.word}")
+                if (s.parts.size + s.extra.size !in 2..8) issue(s.id, "${s.parts.size + s.extra.size} morceaux")
+                s.fr?.let { text(s.id, it) }
+            }
+            is MatchScreen -> {
+                text(s.id, s.ask)
+                if (s.pairs.size !in 3..5) issue(s.id, "${s.pairs.size} paires")
+                unique(s.id, s.pairs.map { it.left })
+                unique(s.id, s.pairs.map { it.right })
+            }
+            is AskScreen -> {
+                text(s.id, s.ask)
+                choices(s.id, s.choices)
+                if (s.arabic) s.choices.forEach { readable(s.id, it) } else s.choices.forEach { text(s.id, it) }
+                s.sound?.let { sound(s.id, it) }
+                s.explain?.let { text(s.id, it) }
+            }
+            is OrderScreen -> {
+                text(s.id, s.ask)
+                if (s.items.size !in 3..8) issue(s.id, "${s.items.size} choses à ranger")
+                unique(s.id, s.items)
+            }
+        }
+    }
+
+    companion object {
+        private const val MIN_SAMPLES = 3
+        private val LESSON_SIZE = 6..26
+        private val ARABIC = Regex("[\u0621-\u0652\u0670]")
+
+        /** Dessins faits dans le code de l'app ([FigureBlock]). */
+        val FIGURES = setOf("sens", "attache", "orpheline", "points", "alphabet")
+    }
+}

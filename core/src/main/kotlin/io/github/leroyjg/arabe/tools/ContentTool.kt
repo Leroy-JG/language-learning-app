@@ -8,6 +8,9 @@ import io.github.leroyjg.arabe.content.ContentLoader
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.FileContentSource
 import io.github.leroyjg.arabe.content.Validator
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingLoader
+import io.github.leroyjg.arabe.reading.ReadingValidator
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -63,6 +66,7 @@ private fun validate(content: File): Int {
         println(if (report.ok) "  OK" else "  ${report.errors.size} erreur(s)")
         failed = failed || !report.ok
         failed = validateConjugations(content, dir, audioExists) || failed
+        failed = validateReading(content, dir, audioExists) || failed
     }
     // Les audios qui ne servent plus (mot corrigé ou retiré) alourdissent l'APK : on les signale.
     val files = audioRoot.listFiles()?.filter { it.isFile }?.map { it.name }.orEmpty()
@@ -98,6 +102,21 @@ private fun validateConjugations(content: File, dir: String, audioExists: ((Stri
         }
     }
     return issues.isNotEmpty()
+}
+
+/** Le cours « Lire l'arabe », qui emprunte ses mots au cours [dir] : renvoie true en cas d'erreur. */
+private fun validateReading(content: File, dir: String, audioExists: ((String) -> Boolean)?): Boolean {
+    if (!File(content, ReadingCourse.DIR).isDirectory) return false
+    val loader = ReadingLoader(FileContentSource(content))
+    val reading = loader.load()
+    val words = ContentLoader(FileContentSource(content)).load(dir).course ?: return true
+    val exists = audioExists ?: { true }
+    val wordAudio: (String) -> Boolean = { text -> Audio.variants(Audio.path(words, AudioNeed(text, words.file.defaultVoice))).any(exists) }
+    val issues = loader.issues + reading?.let { ReadingValidator(it, exists, wordAudio).validate() }.orEmpty()
+    println("Cours « Lire l'arabe » : ${reading?.lessons?.size ?: 0} leçons, ${reading?.lessons?.sumOf { it.screens.size } ?: 0} écrans, ${reading?.deck?.cards?.size ?: 0} cartes")
+    issues.forEach { println("  ERREUR $it") }
+    println(if (issues.isEmpty() && reading != null) "  OK" else "  ${issues.size} erreur(s)")
+    return issues.isNotEmpty() || reading == null
 }
 
 @Serializable
