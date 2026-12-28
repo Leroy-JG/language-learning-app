@@ -51,6 +51,7 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.reading.DrawQuestion
+import io.github.leroyjg.arabe.reading.InkVerdict
 import io.github.leroyjg.arabe.reading.PickQuestion
 import io.github.leroyjg.arabe.reading.ReadingCard
 import io.github.leroyjg.arabe.reading.ReadingPlanner
@@ -128,13 +129,13 @@ fun LettersReviewScreen(onClose: () -> Unit) {
                 SessionEnd(session, onClose)
                 return@WithReading
             }
-            SessionPlayer(session, question, reading, onClose)
+            SessionPlayer(session, question, reading, remember(done) { reading.course.lessons.filter { it.id in done }.flatMap { it.introduces }.toSet() }, onClose)
         }
     }
 }
 
 @Composable
-private fun SessionPlayer(session: LettersSession, question: ReadingQuestion, reading: Reading, onClose: () -> Unit) {
+private fun SessionPlayer(session: LettersSession, question: ReadingQuestion, reading: Reading, met: Set<String>, onClose: () -> Unit) {
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
     BackHandler { confirmQuit = true }
@@ -146,7 +147,7 @@ private fun SessionPlayer(session: LettersSession, question: ReadingQuestion, re
             when (question) {
                 is SayQuestion -> SayCard(question, session, reading)
                 is PickQuestion -> PickCard(question, session, reading)
-                is DrawQuestion -> DrawCard(question, session, reading)
+                is DrawQuestion -> DrawCard(question, session, reading, met)
             }
         }
     }
@@ -309,17 +310,35 @@ private fun ColumnScope.PickCard(question: PickQuestion, session: LettersSession
 }
 
 @Composable
-private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession, reading: Reading) {
+private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession, reading: Reading, met: Set<String>) {
     val state = remember { DrawingState() }
+    val check = rememberInkCheck(state, question.shape, reading, met)
     val done = { known: Boolean ->
         session.answer(known)
         session.next()
     }
-    CardLayout(bottom = { if (state.compared) JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) }) }) {
+    val verdict = state.verdict
+    val right = verdict.isRight()
+    AnswerFeel(right)
+    val praise = stringArrayResource(R.array.praise)
+    CardLayout(
+        bottom = {
+            when {
+                !state.compared -> OneButton(R.string.check, enabled = !state.empty, onClick = check)
+                verdict == null -> Unit
+                // Dans le doute, l'élève compare et se juge ; et si l'app se trompe, il a le dernier mot.
+                right == null -> JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) })
+                else -> Correction(right, if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = { done(right) }) {
+                    if (!right || (verdict as InkVerdict.Right).tip != null) Prose(inkText(verdict!!), style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
+                    if (!right) QuietButton(onClick = { done(true) }) { Text(stringResource(R.string.reading_ink_mine)) }
+                }
+            }
+        },
+    ) {
         Ask(stringResource(R.string.reading_draw_letter))
         Heard(question, question.sound, question.word, reading, answered = state.compared, showMouth = false)
         MemoryCard(state, reading.course.shapes.getValue(question.shape))
-        if (state.compared) Caption(stringResource(R.string.reading_trace_compared))
+        if (verdict != null && right == null) Caption(stringResource(R.string.reading_trace_compared))
     }
 }
 

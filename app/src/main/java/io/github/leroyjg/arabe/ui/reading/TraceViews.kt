@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -48,6 +49,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.reading.InkPoint
+import io.github.leroyjg.arabe.reading.InkVerdict
 import io.github.leroyjg.arabe.reading.LetterShape
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.PenPoint
@@ -56,6 +59,9 @@ import io.github.leroyjg.arabe.reading.TraceFollower
 import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.min
@@ -410,12 +416,38 @@ class DrawingState {
 
     /** Le modèle vient se poser sur le dessin. */
     var compared by mutableStateOf(false)
+
+    /** Ce que l'app pense du dessin ; nul tant qu'il n'est pas vérifié. */
+    var verdict by mutableStateOf<InkVerdict?>(null)
+        internal set
     val empty: Boolean get() = strokes.isEmpty() && current.isEmpty()
 
     fun clear() {
         strokes.clear()
         current.clear()
         compared = false
+        verdict = null
+    }
+
+    /** Le dessin, mesuré sur les lignes comme les lettres du cours. */
+    internal fun ink(shape: LetterShape, density: Density): List<List<InkPoint>> {
+        val at = ruled(shape, page, with(density) { MARGIN.dp.toPx() })
+        return strokes.map { s -> s.map { p -> at.onLetter(p).let { InkPoint(it.x, it.y) } } }
+    }
+}
+
+/** De quoi vérifier ce dessin : le calcul se fait en arrière-plan, puis le modèle vient se poser dessus. [known] : les lettres déjà vues. */
+@Composable
+fun rememberInkCheck(state: DrawingState, key: String, reading: Reading, known: Set<String>): () -> Unit {
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
+    val shape = reading.course.shapes.getValue(key)
+    return {
+        if (!state.empty && !state.compared) {
+            state.compared = true
+            val ink = state.ink(shape, density)
+            scope.launch { state.verdict = withContext(Dispatchers.Default) { reading.handwriting.check(key, ink, known) } }
+        }
     }
 }
 

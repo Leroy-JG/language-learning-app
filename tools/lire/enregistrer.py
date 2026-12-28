@@ -5,6 +5,8 @@
     python3 tools/lire/enregistrer.py --garder     écoute les prises (tools/ecoute), garde la meilleure de chaque nom, jette les autres
     python3 tools/lire/enregistrer.py --demander --reciter   les noms entiers (« bâ' », avec sa hamza), seuls et dans l'alphabet récité lentement, dans
                                                    tools/lire/voix/essais/
+    python3 tools/lire/enregistrer.py --garder --reciter     coupe l'alphabet récité en 28 noms, garde les onze noms en « â' » les mieux dits
+                                                   et met leur voyelle à la même longueur
 
 Ensuite : `sons.py --chercher T`, puis `sons.py --ecrire T`, qui prennent aussi dans tools/lire/voix/ (jamais mis dans l'app tel quel).
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
@@ -141,6 +143,70 @@ def garder() -> int:
     return 1 if manque else 0
 
 
+# ---------------------------------------------------------------- l'alphabet récité
+
+VOYELLE = 0.36  # secondes : le « â » d'un nom récité ; un mot ordinaire en a la moitié
+
+
+def _niveau(x: np.ndarray) -> np.ndarray:
+    """Le niveau, en décibels, toutes les 5 ms."""
+    return np.array([20 * np.log10(np.sqrt(np.mean(x[i : i + 240] ** 2)) + 1e-3) for i in range(0, len(x) - 240, 120)])
+
+
+def _noms_recites(prise: Path) -> list[np.ndarray]:
+    """Les 28 noms d'une récitation, coupés aux silences ; vide si l'on n'en trouve pas exactement 28."""
+    x = sons.pcm(prise)
+    n = _niveau(x)
+    parle = np.where(n > np.percentile(n, 97) - 38)[0]
+    for trou in (20, 28, 36, 44, 52):  # en pas de 5 ms : la fin nette d'un nom laisse un petit silence avant son relâchement
+        m = [g for g in np.split(parle, np.where(np.diff(parle) > trou)[0] + 1) if len(g) > 12]
+        if len(m) == 28:
+            return [x[max(0, g[0] * 120 - 960) : g[-1] * 120 + 1680] for g in m]
+    return []
+
+
+def _allonger(x: np.ndarray, duree: float) -> np.ndarray:
+    """La voyelle étirée jusqu'à [duree], sans changer sa hauteur ni toucher à ses deux bouts."""
+    import parselmouth
+    from parselmouth.praat import call
+
+    n = _niveau(x)
+    fort = np.where(n > n.max() - 14)[0]
+    v = max(np.split(fort, np.where(np.diff(fort) > 3)[0] + 1), key=len)
+    a, b = v[0] * 0.005 + 0.05, v[-1] * 0.005 - 0.045
+    k = min(duree / (b - a + 0.1), 1.55)
+    if k < 1.06:
+        return x
+    son = parselmouth.Sound(x / 32768, sons.HZ)
+    manip, etire = call(son, "To Manipulation", 0.01, 65, 320), call("Create DurationTier", "d", 0, son.duration)
+    for t, f in ((max(0, a - 0.012), 1), (a, 1 + (k - 1) * (b - a + 0.1) / (b - a)), (b, 1 + (k - 1) * (b - a + 0.1) / (b - a)), (min(son.duration, b + 0.012), 1)):
+        call(etire, "Add point", t, f)
+    call([etire, manip], "Replace duration tier")
+    return call(manip, "Get resynthesis (overlap-add)").values[0] * 32768
+
+
+def garder_recitation() -> int:
+    sons._pret()
+    noms, tmp, manque = dict(x.split(" ") for x in RECITES.split("|")), Path(tempfile.mkdtemp()), 0
+    coupes = {p.stem: _noms_recites(p) for p in sorted((sons.PRISES / "essais").glob("alphabet.*.webm"), reverse=True)}
+    for l in OUVERTS:
+        fichier = sons.cibles()["nom:" + l]["fichier"]
+        i, notes = list(noms).index(l), []
+        for nom, y in [(p, c[i]) for p, c in coupes.items() if c] + [(p.stem, sons.pcm(p)) for p in sorted((sons.PRISES / "essais").glob(f"{fichier}.*.webm"))]:
+            y = _allonger(y, VOYELLE)
+            brut, p = tmp / "brut.webm", tmp / f"{fichier}.{nom}.webm"
+            sons.webm(y * min(1, 29000 / np.abs(y).max()), brut, "64k")
+            sons.a_la_meme_force(brut, p)
+            q = sons._juge.juger(p, noms[l][:-1])
+            # À qualité égale, un nom de l'alphabet récité : tous ont alors le même ton.
+            notes.append((len(q["fautes"]), -q["note"] + (0 if nom.startswith("alphabet") else 0.4), nom, p))
+        fautes, note, nom, p = min(notes)
+        print("nom:" + l, nom, "note", round(-note, 2), "" if not fautes else "PAS NET")
+        manque += bool(fautes)
+        shutil.copyfile(p, sons.PRISES / f"{fichier}.webm")
+    return 1 if manque else 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demander", action="store_true")
@@ -151,7 +217,7 @@ def main() -> int:
     if a.demander or a.sec:
         return demander(a.sec, a.reciter)
     if a.garder:
-        return garder()
+        return garder_recitation() if a.reciter else garder()
     p.print_help()
     return 0
 

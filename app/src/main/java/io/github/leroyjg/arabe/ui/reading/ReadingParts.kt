@@ -50,6 +50,7 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.reading.Handwriting
 import io.github.leroyjg.arabe.reading.Letter
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingScript
@@ -89,6 +90,9 @@ class Reading(val course: ReadingCourse, private val words: Course, val audio: A
     fun playName(letter: Letter) = playAll(listOf(letter.nameSound, letter.syllables.first()))
 
     fun stop() = audio.stop()
+
+    /** Lit une lettre écrite au doigt. À n'employer que hors du fil de l'affichage. */
+    val handwriting: Handwriting by lazy { Handwriting(course) }
 }
 
 /** Montre [content] quand le cours est chargé. Les voyelles sont toujours visibles ici, même si l'élève les masque ailleurs. */
@@ -147,6 +151,11 @@ fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
+
+/** Le nom d'une lettre (« bâ' »), toujours de gauche à droite : dans une rangée arabe, son apostrophe passerait devant. */
+@Composable
+fun LatinName(name: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) =
+    Text(name, modifier, style = style.copy(textDirection = TextDirection.Ltr), textAlign = TextAlign.Center, maxLines = 1)
 
 /** Une lettre qu'on entend et dont on lit le nom, puis la phonétique. */
 @Composable

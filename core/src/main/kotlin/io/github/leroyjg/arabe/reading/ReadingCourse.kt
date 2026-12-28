@@ -48,6 +48,9 @@ class ReadingCourse(
         return alphabet.filter { it.id in met }
     }
 
+    /** Les lettres (et formes à part) vues jusqu'à la leçon [lessonId], elle comprise. */
+    fun metUpTo(lessonId: String): Set<String> = lessons.take(lessons.indexOfFirst { it.id == lessonId } + 1).flatMap { it.introduces }.filter { it in lettersById }.toSet()
+
     /** Combien de leçons de ce cours sont faites : l'accueil et Réviser s'ouvrent peu à peu. */
     fun lessonsDone(completed: Set<String>): Int = lessons.count { it.id in completed }
 

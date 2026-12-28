@@ -164,13 +164,13 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
                 LessonEnd(reading, lesson, completed.orEmpty() + lesson.id, onClose, onNextLesson)
                 return@WithReading
             }
-            LessonPlayer(vm, reading, onClose)
+            LessonPlayer(vm, reading, remember(lessonId) { reading.course.metUpTo(lessonId) }, onClose)
         }
     }
 }
 
 @Composable
-private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: () -> Unit) {
+private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Set<String>, onClose: () -> Unit) {
     val touches = rememberReadingTimer()
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
@@ -193,8 +193,8 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: 
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, vm.turn, onReady = { ready = true })
-                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true })
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onCheck = { check = it })
+                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true }, onSkip = vm::next)
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
                 }
@@ -221,12 +221,14 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
     val exercise = screen is ReadingExercise
     // Choisir suffit pour répondre : pas de bouton tant qu'il n'y a rien à vérifier.
     if (exercise && screen !is SeeScreen && screen !is BuildScreen) return
+    // De mémoire aussi, on vérifie d'abord ; le modèle vient ensuite, et l'on continue.
+    val checks = exercise || (screen is TraceScreen && screen.memory && !ready)
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
         LouraButton(
-            stringResource(if (exercise) R.string.check else R.string.continue_),
-            onClick = { if (exercise) check?.invoke() else vm.next() },
+            stringResource(if (checks) R.string.check else R.string.continue_),
+            onClick = { if (checks) check?.invoke() else vm.next() },
             modifier = Modifier.fillMaxWidth(),
-            enabled = if (exercise) check != null else ready,
+            enabled = if (checks) check != null else ready,
         )
     }
 }

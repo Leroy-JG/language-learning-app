@@ -89,7 +89,7 @@ fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularit
             val met = remember(done) { course.lessons.filter { it.id in done }.flatMap { it.introduces }.toSet() }
             val settings by container.settings.state.collectAsStateWithLifecycle()
             if (!settings.lettersIntroSeen) {
-                ReviewIntro(course.knownLetters(done).firstOrNull()?.ar ?: course.alphabet[1].ar, due = due > 0) { start ->
+                ReviewIntro(course.knownLetters(done).firstOrNull { it.id != "alif" }?.ar ?: course.alphabet[1].ar, due = due > 0) { start ->
                     container.settings.update { it.copy(lettersIntroSeen = true) }
                     if (start) onStart()
                 }
@@ -183,7 +183,7 @@ private fun LetterTile(letter: Letter, met: Boolean, mastery: Mastery?, onClick:
     Surface(onClick = onClick, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.alpha(if (met) 1f else 0.5f)) {
         Column(Modifier.padding(horizontal = 4.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Script(letter.ar, 32.sp)
-            Text(letter.name, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, maxLines = 1)
+            LatinName(letter.name)
             // Le nom des deux formes de fin de mot est long : leur phonétique est dans leur fiche.
             if (letter.ipa.length <= SHORT_IPA) Phonetic(letter.ipa, size = 12.sp)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { MasteryGauge(mastery, Modifier.padding(top = 6.dp)) }
