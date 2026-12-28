@@ -214,6 +214,11 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
 
+## Module « Lire l'arabe » (28 décembre : recherches faites, rien d'écrit dans l'app)
+
+L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
+de l'utilisateur). Méthode, ordre des lettres, plan en dix chapitres et points à décider (qui enregistre les sons) : `docs/alphabet.md`.
+
 ## Fait
 
 - **Moteur :** le contenu est en JSON, un validateur fait échouer le build si le contenu est incohérent, et 14 types d'écrans fonctionnent.
