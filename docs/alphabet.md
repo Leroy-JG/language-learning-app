@@ -113,9 +113,17 @@ l'app possède (`بِ أَ لِ وَ`) durent de 190 à 280 ms, et huit syllabes
 outil d'écoute hésite sur la voyelle de `وَ`, qu'il croit plutôt longue. Une voix qui étire les brèves apprendrait la faute que l'élève doit éviter. (Mesure rapide,
 sur douze sons, consonne comprise.)
 
-- **Solution conseillée** : faire enregistrer environ 200 sons par une personne qui prononce parfaitement, idéalement le professeur : 28 noms de
-  lettres, 84 syllabes brèves, 84 longues. Le format le prévoit déjà (`audioFile`, `docs/content-format.md` § 7), aucun fichier n'existe encore.
-- **Solution de repli** : la voix de Google avec plusieurs prises, triées par `tools/ecoute/`, puis écoutées une à une par quelqu'un qui sait.
+**Décision de l'utilisateur (28 décembre) : la voix de Google**, pas d'enregistrement humain. Environ 200 sons : 28 noms de lettres, 84 syllabes
+brèves, 84 longues. Ce que cela implique :
+
+1. **Plusieurs essais par son**, avec la voix des mots de l'app : la syllabe seule, puis d'autres écritures si elle reste trop longue.
+2. **Un tri** par `tools/ecoute/`, avec une règle de plus à y ajouter : une brève nettement plus courte que sa longue (`بَ` / `بَا`), puisque
+   c'est là que la voix se trompe. L'outil a appris sur des mots entiers : sa justesse sur une syllabe seule reste à mesurer.
+3. **Une réécoute** de tous les sons gardés par quelqu'un qui connaît bien l'arabe, avant toute publication.
+4. Un son qui reste mauvais n'est pas enseigné seul : on le fait entendre dans un mot court, que la voix dit bien.
+
+En pratique : la clé Google n'est que sur l'environnement « language-learning-app ». Le compteur de décembre est à 799 488 caractères sur les
+900 000 permis ; 200 sons, même essayés dix fois, en demandent moins de 20 000.
 
 ## 7. Relecture
 
@@ -124,8 +132,8 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 
 ## 8. À décider par l'utilisateur
 
-1. Qui enregistre les sons (§ 6).
-2. Le plan en dix chapitres (§ 4).
+- ~~Qui enregistre les sons~~ : la voix de Google (§ 6).
+- **Le plan en dix chapitres (§ 4) : pas encore validé.** Ni maquette ni code avant son accord.
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
 

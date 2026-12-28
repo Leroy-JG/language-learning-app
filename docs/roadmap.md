@@ -217,7 +217,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 ## Module « Lire l'arabe » (28 décembre : recherches faites, rien d'écrit dans l'app)
 
 L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
-de l'utilisateur). Méthode, ordre des lettres, plan en dix chapitres et points à décider (qui enregistre les sons) : `docs/alphabet.md`.
+de l'utilisateur). Sons : la voix de Google (décision de l'utilisateur). Toujours au stade du plan, en dix chapitres, à valider
+par l'utilisateur avant toute maquette : `docs/alphabet.md`.
 
 ## Fait
 
