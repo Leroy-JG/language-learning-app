@@ -3,6 +3,8 @@
 
     python3 tools/lire/enregistrer.py --demander   plusieurs prises de chaque nom et les mots, dans tools/lire/voix/ (il faut la clé de la voix)
     python3 tools/lire/enregistrer.py --garder     écoute les prises (tools/ecoute), garde la meilleure de chaque nom, jette les autres
+    python3 tools/lire/enregistrer.py --demander --reciter   les noms entiers (« bâ' », avec sa hamza), seuls et dans l'alphabet récité lentement, dans
+                                                   tools/lire/voix/essais/
 
 Ensuite : `sons.py --chercher T`, puis `sons.py --ecrire T`, qui prennent aussi dans tools/lire/voix/ (jamais mis dans l'app tel quel).
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
@@ -32,9 +34,28 @@ NOMS = {
 }
 
 
-def entree(texte: str) -> dict:
+def entree(texte: str, lenteur: str | None = None) -> dict:
     fournisseur, voix, vitesse, _ = sons.VOIX.split("|")
-    return {"provider": fournisseur, "voice": voix, "rate": vitesse, "text": texte}
+    return {"provider": fournisseur, "voice": voix, "rate": lenteur or vitesse, "text": texte}
+
+
+# Les noms tels qu'on récite l'alphabet : « bâ' », long, la gorge qui se ferme à la fin (demande de l'utilisateur, 28 décembre).
+RECITES = ("ا أَلِفْ|ب بَاءْ|ت تَاءْ|ث ثَاءْ|ج جِيمْ|ح حَاءْ|خ خَاءْ|د دَالْ|ذ ذَالْ|ر رَاءْ|ز زَايْ|س سِينْ|ش شِينْ|ص صَادْ|ض ضَادْ|ط طَاءْ|ظ ظَاءْ|ع عَيْنْ|غ غَيْنْ|ف فَاءْ|ق قَافْ|ك كَافْ|ل لَامْ|م مِيمْ|"
+           "ن نُونْ|ه هَاءْ|و وَاوْ|ي يَاءْ")
+OUVERTS = "بتثحخرطظفهي"
+
+
+def recitation() -> list[tuple[Path, str, str]]:
+    """(fichier, texte, vitesse) : l'alphabet entier, six fois ; les onze noms en « â' », seuls."""
+    noms = [x.split(" ") for x in RECITES.split("|")]
+    essais = sons.PRISES / "essais"
+    out = [(essais / f"alphabet.{v}.{i}.webm", s.join(n for _, n in noms) + ".", f"-{v}%") for v in (15, 30) for i, s in enumerate((". ", "، ", ".\n"), 1)]
+    for l, n in noms:
+        if l in OUVERTS:
+            nom = sons.cibles()["nom:" + l]["fichier"]
+            textes = [(n, 10), (n + ".", 25), (n[:-1] + "\u064c", 10), (n[:-1] + "\u064c", 25), (n, 25), (n + "!", 25)]
+            out += [(essais / f"{nom}.{i}.webm", t, f"-{v}%") for i, (t, v) in enumerate(textes, 1)]
+    return [x for x in out if not x[0].exists()]
 
 
 def travaux() -> list[tuple[Path, str]]:
@@ -48,21 +69,21 @@ def travaux() -> list[tuple[Path, str]]:
     return [x for x in out if not x[0].exists()]
 
 
-def demander(sec: bool) -> int:
-    a_faire = travaux()
-    print(len(a_faire), "enregistrements à demander,", sum(len(t) for _, t in a_faire), "caractères")
+def demander(sec: bool, reciter: bool = False) -> int:
+    a_faire = recitation() if reciter else [(f, t, None) for f, t in travaux()]
+    print(len(a_faire), "enregistrements à demander,", sum(len(x[1]) for x in a_faire), "caractères")
     if sec:
         return 0
     import requests
     from generate_audio import Compteur, synthese
 
-    sons.PRISES.mkdir(parents=True, exist_ok=True)
+    (sons.PRISES / "essais" if reciter else sons.PRISES).mkdir(parents=True, exist_ok=True)
     session, compteur, cle = requests.Session(), Compteur(), os.environ.get("GOOGLE_TTS_KEY", "cle-ajoutee-par-le-proxy")
 
-    def un(x: tuple[Path, str]) -> str | None:
-        f, texte = x
+    def un(x: tuple[Path, str, str | None]) -> str | None:
+        f, texte, lenteur = x
         try:
-            son = synthese(session, cle, compteur, entree(texte))
+            son = synthese(session, cle, compteur, entree(texte, lenteur))
         except RuntimeError as e:
             return f"{f.name} « {texte} » : {e}"
         f.with_suffix(".part").write_bytes(son)
@@ -125,9 +146,10 @@ def main() -> int:
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
     p.add_argument("--garder", action="store_true")
+    p.add_argument("--reciter", action="store_true", help="les noms entiers, avec --demander ou --sec")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(a.sec)
+        return demander(a.sec, a.reciter)
     if a.garder:
         return garder()
     p.print_help()
