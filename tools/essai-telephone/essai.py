@@ -334,10 +334,11 @@ class Essai:
             f.write(b"".join(geste))
             f.flush()
             self.t.adb("push", f.name, "/data/local/tmp/geste")
+        # Le noyau veut des événements entiers : 24 octets chacun.
         place, ordres = 0, []
         for g in geste:
-            ordres.append(f"dd if=/data/local/tmp/geste of={entree} bs=1 skip={place} count={len(g)} 2>/dev/null; sleep 0.03")
-            place += len(g)
+            ordres.append(f"dd if=/data/local/tmp/geste of={entree} bs=24 skip={place} count={len(g) // 24} 2>/dev/null; sleep 0.02")
+            place += len(g) // 24
         self.t.sh("; ".join(ordres), attente=300)
 
     def ecrire(self, forme: dict) -> None:

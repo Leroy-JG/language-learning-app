@@ -45,8 +45,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -254,13 +256,18 @@ private fun CorrectionDetail(screen: ReadingExercise, reading: Reading, correct:
 
 // ---------------------------------------------------------------- partagé avec Réviser
 
+/** La hauteur du milieu de l'écran, entre la barre du haut et le bouton du bas ([CentredScroll]). */
+val LocalRoom = compositionLocalOf { 600.dp }
+
 /** Le milieu d'un écran : il défile s'il est long ; court, il se tient au milieu, un peu plus haut que le centre. */
 @Composable
 fun CentredScroll(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val room = maxHeight
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Column(Modifier.fillMaxWidth().heightIn(min = room).padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 40.dp), verticalArrangement = Arrangement.Center, content = content)
+        CompositionLocalProvider(LocalRoom provides room) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                Column(Modifier.fillMaxWidth().heightIn(min = room).padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 40.dp), verticalArrangement = Arrangement.Center, content = content)
+            }
         }
     }
 }

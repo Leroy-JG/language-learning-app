@@ -55,6 +55,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,6 +63,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,6 +93,7 @@ import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.activity.ContentIcon
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
+import io.github.leroyjg.arabe.ui.activity.keepVisible
 import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.text.FitRichText
@@ -454,7 +457,7 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
         onNext()
     }
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (complete) 3.dp else 1.dp, if (complete) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
-        TracePad(state, demo, onDone = { complete = true }, modifier = Modifier.fillMaxWidth().height(PAGE))
+        TracePad(state, demo, onDone = { complete = true }, modifier = Modifier.fillMaxWidth().height(rememberPageHeight()))
     }
     val hint = when {
         complete -> R.string.reading_trace_done
@@ -546,14 +549,24 @@ fun MemoryCard(state: DrawingState, shape: LetterShape) {
     val scheme = MaterialTheme.colorScheme
     val right = state.verdict.isRight()
     val border = if (right == null) BorderStroke(1.dp, scheme.outlineVariant) else BorderStroke(3.dp, if (right) AppTheme.colors.correct else AppTheme.colors.wrong)
-    Surface(shape = CardShape, color = scheme.surface, border = border, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
-        MemoryPad(state, shape, Modifier.fillMaxWidth().height(PAGE))
+    // La correction monte du bas et prend de la place : la page reste en vue au-dessus d'elle.
+    val visible = Modifier.keepVisible(state.verdict != null, LocalRoom.current)
+    Surface(shape = CardShape, color = scheme.surface, border = border, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().then(visible)) {
+        MemoryPad(state, shape, Modifier.fillMaxWidth().height(rememberPageHeight()))
     }
     if (!state.compared) Box(Modifier.heightIn(min = 48.dp)) { if (!state.empty) QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) } }
 }
 
-/** La hauteur de la page où l'on écrit : ses quatre lignes y tiennent, et la lettre reste assez grande pour un doigt. */
-internal val PAGE = 310.dp
+/**
+ * La hauteur de la page où l'on écrit : ses quatre lignes y tiennent, et la lettre reste assez grande pour un doigt. Un peu moins sur un petit
+ * écran : les boutons du dessous restent en vue. Fixée à l'arrivée, elle ne bouge pas sous le dessin.
+ */
+@Composable
+private fun rememberPageHeight(): Dp {
+    val room = LocalRoom.current
+    val texts = LocalDensity.current.fontScale
+    return remember { (room - 150.dp - 122.dp * texts).coerceIn(230.dp, 310.dp) }
+}
 
 /**
  * Écrire la même lettre plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai fini se range à côté des autres, de
@@ -568,11 +581,12 @@ fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onReady: () -
     var page by remember(turn) { mutableStateOf(Size.Zero) }
     val state = remember(turn, written.size) { DrawingState() }
     val over = written.size == screen.times
+    val height = rememberPageHeight()
     Lesson(14) {
         WritingTitle(letter, R.string.reading_write, reading, turn)
         Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (over) 3.dp else 1.dp, if (over) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
-            if (over) RuledLetter(shape, Modifier.fillMaxWidth().height(PAGE), color = scheme.primary)
-            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(PAGE), model = MODEL_FADES.getOrElse(written.size) { 0f })
+            if (over) RuledLetter(shape, Modifier.fillMaxWidth().height(height), color = scheme.primary)
+            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(height), model = MODEL_FADES.getOrElse(written.size) { 0f })
         }
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
