@@ -93,6 +93,16 @@ fun LetterDrawing(shape: LetterShape, modifier: Modifier = Modifier, color: Colo
     }
 }
 
+/** La ligne d'écriture, en pointillés. Un tracé et non une ligne simple : les anciens Android ne savent pas pointiller une ligne. */
+private fun DrawScope.writingLine(y: Float, color: Color) {
+    if (y !in 0f..size.height) return
+    val path = Path().apply {
+        moveTo(18.dp.toPx(), y)
+        lineTo(size.width - 18.dp.toPx(), y)
+    }
+    drawPath(path, color, style = Stroke(1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx()))))
+}
+
 private inline fun DrawScope.placed(at: Placement, crossinline draw: DrawScope.() -> Unit) = withTransform({
     translate(at.dx, at.dy)
     scale(at.scale, at.scale, pivot = Offset.Zero)
@@ -193,13 +203,7 @@ fun TracePad(state: TraceState, demo: Int, onDone: () -> Unit, modifier: Modifie
         val unit = 1f / at.scale
         val f = state.follower
         // La ligne d'écriture, comme sur un cahier.
-        val line = at.onScreen(0f, 0f).y
-        if (line in 0f..size.height) {
-            drawLine(
-                scheme.outline, Offset(18.dp.toPx(), line), Offset(size.width - 18.dp.toPx(), line), 1.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx())),
-            )
-        }
+        writingLine(at.onScreen(0f, 0f).y, scheme.outline)
         placed(at) {
             drawPath(outline, if (dark) scheme.surfaceContainerHighest else scheme.surfaceVariant)
             clipPath(outline) {
@@ -335,11 +339,7 @@ fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modi
                 }
             },
         ) {
-            val line = size.height * 0.62f
-            drawLine(
-                scheme.outline, Offset(18.dp.toPx(), line), Offset(size.width - 18.dp.toPx(), line), 1.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx())),
-            )
+            writingLine(size.height * 0.62f, scheme.outline)
             (state.strokes + listOf(state.current.toList())).forEach { stroke(it, scheme.primary) }
             if (state.compared) {
                 val box = bounds(state.strokes.flatten())

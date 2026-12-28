@@ -48,6 +48,10 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
@@ -55,6 +59,7 @@ import io.github.leroyjg.arabe.reading.Mouth
 import io.github.leroyjg.arabe.reading.MouthGesture
 import io.github.leroyjg.arabe.reading.MouthPosition
 import io.github.leroyjg.arabe.ui.CalamDot
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
@@ -77,6 +82,7 @@ private object Flesh {
     val tongue = Color(0xFFC4533F)
     val toothEdge = Color(0xFFC9B69B)
     val air = Color(0xFF2F6DA8)
+    val ink = Color(0xFF7A5A38)
 }
 
 private class MouthPaths(mouth: Mouth) {
@@ -127,6 +133,11 @@ fun MouthDrawing(mouth: Mouth, letter: String, modifier: Modifier = Modifier) {
     val beat by endless.animateFloat(0f, 1f, infiniteRepeatable(tween(1500, easing = LinearEasing)), label = "repère")
     val surface = MaterialTheme.colorScheme.surface
     val description = stringResource(R.string.reading_mouth, position.place)
+    // Deux mots suffisent pour se repérer dans la coupe : le nez en haut, la langue au milieu.
+    val measurer = rememberTextMeasurer()
+    val label = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+    val nose = measurer.measure(stringResource(R.string.reading_mouth_nose), label.copy(color = Flesh.ink))
+    val tongueName = measurer.measure(stringResource(R.string.reading_mouth_tongue), label.copy(color = Color.White))
     Canvas(
         modifier.aspectRatio(mouth.frame[0] / mouth.frame[1].toFloat())
             .clip(CardShape)
@@ -140,8 +151,18 @@ fun MouthDrawing(mouth: Mouth, letter: String, modifier: Modifier = Modifier) {
         scale(size.width / mouth.frame[0], pivot = Offset.Zero) {
             mouthScene(mouth, position, paths, from, move.value, flow, beat, surface)
         }
+        val unit = size.width / mouth.frame[0]
+        name(nose, NOSE * unit)
+        name(tongueName, centre(mix(mouth.tongues.getValue(from), mouth.tongues.getValue(position.tongue), move.value)) * unit)
     }
 }
+
+/** Le milieu des fosses nasales, dans les unités du dessin. */
+private val NOSE = Offset(496f, 152f)
+
+private fun centre(points: List<Offset>): Offset = Offset((points.minOf { it.x } + points.maxOf { it.x }) / 2, (points.minOf { it.y } + points.maxOf { it.y }) / 2)
+
+private fun DrawScope.name(text: TextLayoutResult, at: Offset) = drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f))
 
 private fun DrawScope.mouthScene(mouth: Mouth, position: MouthPosition, paths: MouthPaths, from: String, t: Float, flow: Float, beat: Float, background: Color) {
     drawPath(paths.of("tete"), Flesh.skin)
@@ -232,7 +253,10 @@ private fun vocalCords(open: Float): Path = Path().apply {
     }
 }
 
-/** Le dessin et sa légende : où ça se passe, et si la gorge vibre. Deux lettres : on passe de l'une à l'autre. */
+/**
+ * Le dessin et sa légende : où ça se passe, et si la gorge vibre. Deux lettres : le dessin passe tout seul de la première à la seconde,
+ * une fois, pour qu'on voie bouger la langue ; ensuite, on touche celle qu'on veut revoir.
+ */
 @Composable
 fun MouthCard(reading: Reading, letters: List<String>, modifier: Modifier = Modifier, sounds: List<String> = emptyList()) {
     val mouth = reading.course.mouth
@@ -240,13 +264,24 @@ fun MouthCard(reading: Reading, letters: List<String>, modifier: Modifier = Modi
     var chosen by rememberSaveable(letters) { mutableIntStateOf(0) }
     val letter = letters[chosen.coerceIn(letters.indices)]
     val position = mouth.letters.getValue(letter)
-    Column(modifier.widthIn(max = 380.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    var touched by rememberSaveable(letters) { mutableStateOf(false) }
+    val auto = LocalReadingPrefs.current.autoPlay
+    LaunchedEffect(letters) {
+        if (letters.size < 2 || touched) return@LaunchedEffect
+        delay(COMPARE_AFTER_MILLIS)
+        if (touched) return@LaunchedEffect
+        touched = true
+        chosen = 1
+        if (auto) sounds.getOrNull(1)?.let { reading.play(it) }
+    }
+    Column(modifier.widthIn(max = 340.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (letters.size > 1) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 letters.forEachIndexed { i, l ->
                     val on = i == chosen
                     Surface(
                         onClick = {
+                            touched = true
                             chosen = i
                             sounds.getOrNull(i)?.let { reading.play(it) }
                         },
@@ -265,6 +300,9 @@ fun MouthCard(reading: Reading, letters: List<String>, modifier: Modifier = Modi
         MouthLegend(position, onListen = sounds.getOrNull(chosen)?.let { { reading.play(it) } })
     }
 }
+
+/** Le temps de regarder la première lettre avant de passer à la seconde. */
+private const val COMPARE_AFTER_MILLIS = 3_600L
 
 @Composable
 private fun MouthLegend(position: MouthPosition, onListen: (() -> Unit)?) {

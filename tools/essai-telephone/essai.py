@@ -143,7 +143,7 @@ class Essai:
         while time.time() < fin:
             self.sans_plantage()
             ecran = self.t.ecran()
-            passer = {"Wait": "responding", "OK": "installe une voix arabe"}
+            passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge"}
             for bouton, raison in passer.items():
                 if any(raison in texte for texte, _, _ in ecran):
                     self.toucher(ecran, bouton)

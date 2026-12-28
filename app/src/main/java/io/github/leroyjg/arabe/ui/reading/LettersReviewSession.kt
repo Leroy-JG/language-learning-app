@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
@@ -26,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -156,9 +160,10 @@ private fun ColumnScope.CardLayout(bottom: @Composable () -> Unit, content: @Com
 
 @Composable
 private fun JudgeButtons(onUnknown: () -> Unit, onKnown: () -> Unit) {
-    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlineButton(onClick = onUnknown, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) { Text(stringResource(R.string.reading_unknown), textAlign = TextAlign.Center) }
-        LouraButton(stringResource(R.string.reading_known), onClick = onKnown, modifier = Modifier.weight(1f), small = true)
+    // De la même hauteur, même si l'un des deux textes prend deux lignes.
+    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlineButton(onClick = onUnknown, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight()) { Text(stringResource(R.string.reading_unknown), textAlign = TextAlign.Center) }
+        LouraButton(stringResource(R.string.reading_known), onClick = onKnown, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight(), small = true)
     }
 }
 
@@ -312,6 +317,11 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
 @Composable
 private fun SessionEnd(session: LettersSession, onClose: () -> Unit) {
     val (right, total) = session.score
+    val container = LocalAppContainer.current
+    LaunchedEffect(Unit) {
+        container.progress.idle()
+        container.badges.evaluate()
+    }
     Column(
         Modifier.fillMaxSize().fullScreen().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

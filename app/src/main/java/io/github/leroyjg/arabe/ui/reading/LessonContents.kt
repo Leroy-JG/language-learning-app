@@ -368,14 +368,14 @@ fun TraceContent(screen: TraceScreen, reading: Reading, onReady: () -> Unit) {
     val form = letter?.forms?.firstOrNull { it.trace == key }
     Lesson(14) {
         ScreenTitle(stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
-            if (screen.memory && letter != null) {
-                Text(letter.name, style = MaterialTheme.typography.titleLarge)
+        // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
+        if (screen.memory && letter != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MiniSpeaker { reading.play(letter.syllables.first()) }
+                Text(letter.name, style = MaterialTheme.typography.headlineSmall)
             }
-            Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(index, screen.forms.size)
         val next: () -> Unit = { if (index < screen.forms.lastIndex) index += 1 else onReady() }
         val sound = letter?.syllables?.first()

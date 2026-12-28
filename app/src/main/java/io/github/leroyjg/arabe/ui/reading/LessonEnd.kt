@@ -73,6 +73,8 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = container.progress.activitiesOn(LocalDate.now().toEpochDay()).filter { it.startsWith(ReadingCourse.LESSON_PREFIX) }.distinct().size
+        // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
+        container.badges.evaluate()
     }
     val next = course.next(completed)
     val chapter = course.chapterOf(lesson.id)!!
