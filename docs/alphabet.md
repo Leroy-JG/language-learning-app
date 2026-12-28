@@ -70,7 +70,7 @@ nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes 
 | **Le même son qu'en français** (13) | `ب ت د ز س ف ك ل م ن` | b, t, d, z, s, f, k, l, m, n |
 | | `ش` `و` `ي` | « ch » ; « ou » de « oui » ; « y » de « yaourt » |
 | **Un son que tu fais déjà** (3) | `ج` | « dj » de « djinn » |
-| | `غ` | le r de « rouge », un peu plus au fond, presque un gargarisme |
+| | `غ` | le r de « rouge », qui gratte un peu plus, presque un gargarisme |
 | | `خ` | le r de « train », plus raclé, sans voix |
 | **Un son nouveau, facile à placer** (4) | `ث` `ذ` | un « s », puis un « z », le bout de la langue entre les dents |
 | | `ه` | un simple souffle, comme pour se réchauffer les mains |

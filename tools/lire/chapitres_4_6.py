@@ -73,7 +73,7 @@ def chapitre_4() -> Chapitre:
            [("كَسَرَ", "tout est court"), ("كَسَّرَ", "on appuie sur sîn")], [("كَتَبَ", "tout est court"), ("كَاتَبَ", "le premier « a » dure")])
     l.pareil("كَتَبَ", "كَاتَبَ", "Le second a un « a » long.")
     l.ecoute("كَسَّرَ كَسَرَ", "On appuie sur sîn ({ar|س}).")
-    l.ecoute("كَبَّرَ كَبُرَ", "On appuie sur bâ' ({ar|ب}).")
+    l.ecoute("كَبَّرَ كَبُرَ", "On appuie sur bâ' ({ar|ب}), puis « a ».")
     l.pareil("سَكَنَ", "سَكَّنَ", "Dans le second, on appuie sur kâf ({ar|ك}).")
     l.ecoute("جَلَسَ جَالَسَ", "Aucun « a » ne dure.")
     l.ecoute("سَلَّمَ سَلِمَ سَالِمٌ")

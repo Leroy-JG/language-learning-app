@@ -115,6 +115,8 @@ object Lire {
                     val other = how.drop(6).takeIf { it.length == 1 }?.let { it + form.drop(1) } ?: form
                     hand(form, other, dots = how != "ecrit-sans-point")
                     tap("Vérifier"); pump(1500)
+                    // « encore » : on recommence, et l'app vérifie de nouveau.
+                    if ("encore" in o) { shot("$tag-avant"); tap("Recommencer"); pump(400); hand(form, form, dots = true); tap("Vérifier"); pump(1500) }
                 }
             }
             if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
@@ -191,14 +193,17 @@ object Lire {
             pump(600)
             val session = labViewModels["lire-revision"] as LettersSession
             var i = 0
+            var drawn = 0
             while (session.question != null && i < 9) {
                 pump(1600)
                 val kind = session.question!!::class.simpleName!!.removeSuffix("Question").lowercase()
-                // « ecrit » : seulement les cartes à tracer, une fois juste, une fois sans les points.
+                // « ecrit » : seulement les cartes à tracer, une fois juste, une fois faux.
                 if ("ecrit" in o) {
                     (session.question as? DrawQuestion)?.let { q ->
-                        val sure = i % 2 == 0 || course.shapes.getValue(q.shape).dots.isEmpty()
-                        hand(q.shape, q.shape, dots = sure)
+                        val sure = drawn++ % 2 == 0
+                        // Faux : les points oubliés, ou une autre lettre quand celle-ci n'en a pas.
+                        val dotted = course.shapes.getValue(q.shape).dots.isNotEmpty()
+                        hand(q.shape, if (sure || dotted) q.shape else "ب.seule", dots = sure || !dotted)
                         tap("Vérifier"); pump(1600)
                         shot("$tag-$i-${if (sure) "juste" else "faux"}")
                     }

@@ -181,6 +181,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
     // Un écran qui montre est prêt tout de suite, sauf le tracé et la lecture ; un exercice à vérifier donne son geste.
     var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is WriteScreen && screen !is ReadScreen) }
     var check by remember(vm.turn) { mutableStateOf<(() -> Unit)?>(null) }
+    var step by remember(vm.turn) { mutableStateOf<TraceStep?>(null) }
     Column(Modifier.fillMaxSize().then(touches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         SessionTopBar(vm.progress, onClose = { confirmQuit = true }, onReport = { report = true })
         key(vm.turn) {
@@ -193,20 +194,20 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onCheck = { check = it })
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onStep = { step = it })
                     is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true }, onSkip = vm::next)
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
                 }
             }
         }
-        LessonBottom(vm, screen, reading, ready, check)
+        LessonBottom(vm, screen, reading, ready, check, step)
     }
 }
 
 /** Le bas de l'écran : « Continuer », « Vérifier », ou la correction. */
 @Composable
-private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?) {
+private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?, step: TraceStep?) {
     val correct = vm.correct
     AnswerFeel(correct)
     if (correct != null) {
@@ -221,15 +222,11 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
     val exercise = screen is ReadingExercise
     // Choisir suffit pour répondre : pas de bouton tant qu'il n'y a rien à vérifier.
     if (exercise && screen !is SeeScreen && screen !is BuildScreen) return
-    // De mémoire aussi, on vérifie d'abord ; le modèle vient ensuite, et l'on continue.
-    val checks = exercise || (screen is TraceScreen && screen.memory && !ready)
+    // De mémoire aussi, on vérifie d'abord (et de nouveau après « Recommencer ») ; le modèle vient ensuite, et l'on continue.
+    val checks = exercise || step?.check ?: (screen is TraceScreen && screen.memory && !ready)
+    val act = if (exercise) check else step?.run ?: vm::next.takeIf { ready }
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-        LouraButton(
-            stringResource(if (checks) R.string.check else R.string.continue_),
-            onClick = { if (checks) check?.invoke() else vm.next() },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = if (checks) check != null else ready,
-        )
+        LouraButton(stringResource(if (checks) R.string.check else R.string.continue_), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
     }
 }
 

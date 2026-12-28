@@ -157,15 +157,6 @@ fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp
 fun LatinName(name: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) =
     Text(name, modifier, style = style.copy(textDirection = TextDirection.Ltr), textAlign = TextAlign.Center, maxLines = 1)
 
-/** Une lettre qu'on entend et dont on lit le nom, puis la phonétique. */
-@Composable
-fun NamedLetter(letter: Letter, reading: Reading, modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        MiniSpeaker { reading.playName(letter) }
-        LetterName(letter)
-    }
-}
-
 /** Son nom, sa phonétique, et ce qui la distingue d'une lettre de même nom. */
 @Composable
 fun LetterName(letter: Letter) {

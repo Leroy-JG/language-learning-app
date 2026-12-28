@@ -11,7 +11,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /*
- * L'app vérifie elle-même une lettre écrite à main levée (demande de l'utilisateur, 28 décembre ; docs/alphabet.md § 8). Pas de
+ * L'app vérifie elle-même une lettre écrite à main levée (demande de l'utilisateur, 28 décembre ; docs/alphabet.md § 9). Pas de
  * bibliothèque ni de réseau : le dessin est comparé aux 112 formes du cours, par leur forme, leurs points et leur place sur les lignes.
  * Dans le doute, elle ne tranche pas : refuser une lettre juste serait pire que de laisser l'élève se juger.
  */

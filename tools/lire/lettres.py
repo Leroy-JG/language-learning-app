@@ -45,7 +45,7 @@ LETTRES = [
     L("fa", "ف", "fâ'", "Le « f » de « fleur ».", "خَوْفٌ فَمٌ طِفْلٌ أَنْفٌ", "فَ فِ فُ", "فَرْقٌ فَرَحٌ فَجْرٌ", "tha waw ba", "qaf waw mim"),
     L("jim", "ج", "djîm", "Le « dj » de « djinn ».", "زَوْجٌ جَمَلٌ نَجْمٌ حَجٌّ", "جَ جِ جُ", "جَارٌ جَهْلٌ جَبَلٌ جَمَلٌ جَدٌّ", "shin zay dal", "hha kha ayn"),
     L("ha", "ه", "hâ'", "Un souffle léger, comme le « h » de l'anglais « hello ».", "آهِ هَوَاءٌ نَهْرٌ وَجْهٌ", "هَ هِ هُ", "هَلَكَ هَدَى هَيَّا", "hha hamza kha",
-      "tamarbuta mim waw", geste="La gorge reste ouverte : l'air sort sans rien toucher, comme un soupir.", repere="le souffle"),
+      "tamarbuta mim waw", geste="La gorge reste ouverte : l'air sort librement, comme un soupir.", repere="le souffle"),
     L("shin", "ش", "chîn", "Le « ch » de « chat ».", "قُمَاشٌ شَجَرَةٌ خَشَبٌ عَطَشٌ", "شَ شِ شُ", "شَيْءٌ شَعْرٌ شَرْقٌ", "jim sin sad", "sin tha"),
     L("zay", "ز", "zây", "Le « z » de « zèbre ».", "زَهْرَةٌ خُبْزٌ", "زَ زِ زُ", "زَيْتٌ زَجَرَ زَادَ", "dhal zza sin", "ra dhal waw"),
     L("hha", "ح", "hâ'", "Un souffle aussi, mais la gorge serrée.", "مِفْتَاحٌ حِمَارٌ بَحْرٌ صَالِحٌ", "حَ حِ حُ", "حَسَنٌ حَرْفٌ حَرْبٌ", "ha kha ayn", "jim kha ayn",

@@ -9,7 +9,7 @@ def chapitre_7() -> Chapitre:
     l = c.lecon("{ar|غ} : le « r » de « rouge »", "letter", "غ", "ghayn")
     l.lettre("ghayn", "غَ غِ غُ", "Le corps de {ar|ع}, avec un point au-dessus.")
     l.bouche("Au fond de la bouche", "غ", "L'arrière de la langue se lève vers le fond du palais.", "La voix vibre, l'air frotte.",
-             essaie="Dis « rouge » en faisant durer le « r » : c'est presque lui. Fais-le un peu plus au fond, comme un petit gargarisme.", sons="غَ غُ")
+             essaie="Dis « rouge » en faisant durer le « r » : c'est presque lui. Fais-le gratter un peu plus, comme un petit gargarisme.", sons="غَ غُ")
     l.trace("ghayn")
     l.ecoute("غَ رَ", "{ar|غ} ressemble au « r » français ; {ar|ر} est roulé.")
     l.formes("ghayn", "Les mêmes formes que {ar|ع}, avec le point.")
@@ -153,7 +153,7 @@ def chapitre_8() -> Chapitre:
     c = Chapitre(8, "Les quatre lettres lourdes", "Lire {ar|قَمِيصٌ}, « une chemise », et {ar|طَالِبٌ}, « un étudiant ».")
 
     l = c.lecon("Deux lettres, pas deux accents", "ear", "ص", "sad", "")
-    l.note("Des lettres à part entière", "Certaines lettres ressemblent à {ar|س}, {ar|ت}, {ar|د} et {ar|ذ}. Ce ne sont pas des accents, ni des versions plus fortes : ce sont d'autres lettres, avec leur nom, leur dessin et leur place dans l'alphabet.")
+    l.note("Des lettres à part entière", "À l'oreille, certaines lettres ressemblent à {ar|س}, {ar|ت}, {ar|د} et {ar|ذ}. Ce ne sont pas des accents, ni des versions plus fortes : ce sont d'autres lettres, avec leur nom, leur dessin et leur place dans l'alphabet.")
     l.note("Change une lettre, tu changes de mot", "Écoute ces mots, deux par deux.", [("عَدَّ", "il a compté"), ("عَضَّ", "il a mordu")], [("تِينٌ", "des figues"), ("طِينٌ", "de l'argile")], [("سُورَةٌ", "une sourate"), ("صُورَةٌ", "une image")])
     l.note("Chaque lettre compte", "La plupart des mots arabes sont bâtis sur trois lettres. En lisant comme en écrivant, on ne peut pas prendre l'une pour l'autre.")
     l.lettre("sad", "صَ صِ صُ", "Une première lettre lourde : {ar|ص}.")

@@ -51,7 +51,6 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.reading.DrawQuestion
-import io.github.leroyjg.arabe.reading.InkVerdict
 import io.github.leroyjg.arabe.reading.PickQuestion
 import io.github.leroyjg.arabe.reading.ReadingCard
 import io.github.leroyjg.arabe.reading.ReadingPlanner
@@ -329,7 +328,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
                 // Dans le doute, l'élève compare et se juge ; et si l'app se trompe, il a le dernier mot.
                 right == null -> JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) })
                 else -> Correction(right, if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = { done(right) }) {
-                    if (!right || (verdict as InkVerdict.Right).tip != null) Prose(inkText(verdict!!), style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
+                    inkText(verdict!!)?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start) }
                     if (!right) QuietButton(onClick = { done(true) }) { Text(stringResource(R.string.reading_ink_mine)) }
                 }
             }
