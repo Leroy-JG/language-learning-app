@@ -214,7 +214,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
 
-## Module « Lire l'arabe » (28 décembre : écrit en entier, à essayer par l'utilisateur)
+## Module « Lire l'arabe » (28 décembre : écrit en entier, essayé une première fois par l'utilisateur)
 
 L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
 de l'utilisateur). Un monde à part, choisi au premier lancement (« Sais-tu lire l'arabe ? ») ou dans Paramètres, avec son Apprendre et son
@@ -224,7 +224,14 @@ Les 112 formes se tracent, vérifiées une à une sur la planche fléchée du ca
 
 Chaque lettre a son nom enregistré (§ 6).
 
-Reste à faire : l'avis de l'utilisateur, une écoute complète des sons par une oreille compétente.
+**Premiers retours, traités le soir même** (`docs/alphabet.md`, § 5, 6, 9 et 12) : une seule carte à la première ouverture, plus de phrases qui exhibent l'intention ni d'annonce de la suite, les noms des lettres en entier
+(« bâ' »), la phonétique sous chaque lecture, des questions posées à l'oreille, les lignes de la page, la lettre écrite cinq fois, une ancienne lettre à chaque leçon, l'app qui vérifie le tracé, la place dans
+l'alphabet, Réviser fermé jusqu'à la première leçon, ses deux petites fenêtres.
+
+Reste à faire :
+- **les « bribes » d'histoire de l'arabe dans les premières leçons du tome 1** : l'utilisateur dira comment les répartir ;
+- la suite de son essai ; la vérification du tracé par de vraies mains ;
+- une écoute complète des sons par une oreille compétente.
 
 ## Fait
 

@@ -113,11 +113,14 @@ fun NoteContent(screen: NoteScreen, reading: Reading) = Lesson(20) {
     screen.blocks.forEach { block ->
         when (block) {
             is TextBlock -> Prose(block.text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 27.sp))
-            // De droite à gauche, comme on lit ; un exemple seul reste au milieu.
+            // De droite à gauche, comme on lit ; un exemple seul reste au milieu, quatre se mettent deux par deux.
             is ShowBlock -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                EvenRow(12.dp, columns = block.items.size, modifier = Modifier.widthIn(max = if (block.items.size == 1) 220.dp else 420.dp)) {
-                    block.items.forEach { item ->
-                        SoundTile(reading, item.ar, label = item.label, ipa = item.ipa, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
+                val columns = if (block.items.size == 4) 2 else block.items.size
+                block.items.chunked(columns).forEach { row ->
+                    EvenRow(12.dp, columns = columns, modifier = Modifier.widthIn(max = if (columns == 1) 220.dp else 420.dp)) {
+                        row.forEach { item ->
+                            SoundTile(reading, item.ar, label = item.label, ipa = item.ipa, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
+                        }
                     }
                 }
             }

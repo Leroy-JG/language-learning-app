@@ -24,6 +24,9 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 10. Longueur : une bonne réponse une fois et demie plus longue que toutes les autres se devine sans réfléchir. Le détail va dans
    l'explication, ou une mauvaise réponse est étoffée (en restant clairement fausse). Un millier de questions corrigées le 26 décembre. La
    dernière ligne mesure l'astuce « cliquer sur la plus longue » : elle gagnait 60 % des questions, elle ne doit plus dépasser la moitié.
+11. Intentions (« Lire l'arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
+   vit, il ne s'écrit pas. Ni « une par une », ni « prends ton temps », ni annonce de la suite (« Ensuite : … », « tu la verras plus tard »).
+   Règle de l'utilisateur, 28 décembre, « pour tout le temps ».
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -57,6 +60,12 @@ TERMES = [
     (r"\bcompléments? d[eu] nom\b(?! d)", "second terme de l'annexion"),
 ]
 NOTES += [(motif, f"terme de grammaire que le cours n'explique pas ; le nom habituel : {nom}") for motif, nom in TERMES]
+INTENTIONS = [
+    (r"\bune? par une?\b(?!\s*mot)|\bpas à pas\b|\bpetit à petit\b|\bpeu à peu\b|\bsans (?:se|te) presser|\b[Pp]rends ton temps|\b[Pp]as de panique|"
+     r"\b[Nn]e t'inquiète|\b[Rr]assure-toi|\b[Nn]ormal\b|\b[Pp]as parfait|\b[Tt]u y es presque|\bfaciles?\b|\bjamais tout(?:es)?\b", "une intention : elle doit se sentir, pas s'écrire"),
+    (r"^Ensuite\b|\bprochaine leçon\b|\btu (?:le |la |les )?(?:verras|apprendras|découvriras)\b|\bbientôt\b|(?<!de plus en )\bplus tard\b(?!$)|\bt'attend(?:ent)?\b|"
+     r"\b[Ii]l (?:te )?reste\b(?! ouvert| près| clair)", "annonce la suite"),
+]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
 PHRASE = re.compile(r"\b[Pp]hrases? (\d+)((?:(?:, | et | à )\d+)*)(?! ?:)")
@@ -192,6 +201,14 @@ for niveau, ici, f in fichiers:
                     signaler(m, "renvoi au chapitre où l'on est")
                 elif vise == niveau and place > ici and not PLUS_TARD.search(t2[max(0, m.start() - 90):m.end() + 60]):
                     signaler(m, "renvoi à un chapitre qui vient plus loin, sans le dire")
+LIRE = RACINE.parent / "lire"
+interface = (RACINE.parent.parent.parent / "res/values/strings.xml").read_text(encoding="utf-8")
+textes_lire = [(f.name, ou, t) for f in sorted(LIRE.glob("c[0-9][0-9].json")) + [LIRE / "lettres.json"] for ou, t in textes(lire(f), f.stem)]
+textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'")) for nom, t in
+                re.findall(r'<string name="((?:reading|world|settings_world)_\w+)"[^>]*>([^<]*)</string>', interface)]
+for fichier, ou, t in textes_lire:
+    for motif, quoi in INTENTIONS:
+        for m in re.finditer(motif, t): erreurs.append(f"{fichier} {ou} : {quoi} : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
 plus_longue, hasard = (round(100 * sum(x) / len(x)) for x in zip(*astuce))
 if plus_longue > 50: erreurs.append(f"Choisir toujours la plus longue réponse gagne {plus_longue} % des questions : c'est trop.")
 erreurs = list(dict.fromkeys(erreurs))

@@ -11,7 +11,9 @@ Décisions de l'utilisateur des 22 et 23 décembre, et ce qui en a été fait. �
 - **Pas de phrase sous un réglage** quand on comprend sans : les gens ont l'habitude des apps. S'il faut expliquer, le faire court,
   mais clair (pas cryptique). Ne pas répéter que l'app est hors ligne et que tout reste sur le téléphone.
 - Restent comme ils sont : la palette (ivoire, émeraude, or), les cartes blanches arrondies, le bandeau vert au filigrane, les
-  séries, badges et confettis, les écrans calés en haut. Le ton rassurant va bien **dans les leçons**.
+  séries, badges et confettis, les écrans calés en haut.
+- **Une intention se vit, elle ne s'écrit pas** (28 décembre, « pour tout le temps ») : rassurer, avancer pas à pas, ne pas écraser, cela se sent dans l'écran. Aucune
+  phrase ne le dit à l'élève, et **aucune ligne n'annonce la suite** (« Ensuite : … »). Contrôlé en CI pour « Lire l'arabe » (`tools/controle_textes.py`, point 11).
 
 ## Les marques de Loura
 
@@ -139,10 +141,16 @@ qui est vraiment une couleur (vert, rouge, or, encres…) est le même de jour e
 
 Demande de l'utilisateur : attrayant, et surtout « qu'on ne sente pas une tonne de travail dès le début ». Pédagogie et choix : `docs/alphabet.md` ; ici, le dessin.
 
+- **Toute première ouverture : une seule grande carte, au milieu**, sous le titre et la flamme. L'écran habituel vient après la première leçon, « Voir tout le parcours » après la deuxième.
 - **Une seule carte bordée d'or**, en haut : la prochaine étape. Pas de filigrane sur elle : le lām de Loura se confondrait avec les lettres qu'on apprend.
 - **Le chapitre est une ligne d'écriture** : les leçons se suivent de droite à gauche, reliées par un trait, vertes quand elles sont faites, dorées pour la prochaine.
 - **Peu de choses à la fois** : au milieu de l'écran, centrées, avec de l'air ; une seule question, une phrase courte.
-- **Le tracé** : le modèle en gris, l'encre verte de la vraie épaisseur de la lettre, la démonstration et le modèle à comparer en doré.
+- **Le tracé** : quatre lignes fines en lapis, la ligne d'écriture plus marquée (`ruling`, `TraceViews.kt`) ; chaque lettre à sa vraie hauteur. Le modèle en gris, l'encre verte de la vraie épaisseur
+  de la lettre, la démonstration et le modèle à comparer en doré. Un dessin vérifié : le bord de la page devient vert ou rouge, avec une coche ou une croix et une phrase courte.
+- **La phonétique** : en petit et en gris, sous chaque lecture en lettres latines (`Phonetic`, `ReadingParts.kt`), dans sa propre police (Andika).
+- **Les petites fenêtres** (`ReadingWindows.kt`) : une page lignée en haut, où la lettre elle-même sert d'image ; un titre, une ligne, le bouton au bec doré, « Plus tard ». Pas d'icône d'ampoule, pas de liste
+  à puces, pas de dégradé violet : rien qui ait l'air fabriqué par une IA.
+- **Un onglet fermé** : la même icône, grise, avec un petit cadenas ; touché, une bulle dit pourquoi, puis s'en va.
 - **La bouche** : les mêmes couleurs de jour et de nuit (peau, os, chair, langue), pas d'œil ; le doré montre l'endroit, le vert la voix, le bleu l'air.
 - **Une lettre dans un mot** est en garance ; le reste du mot garde la couleur du texte.
 - **De l'arabe trop large rapetisse** (`Script`, `ReadingParts.kt`) : jamais un mot coupé en deux, même avec les plus gros caractères du téléphone.

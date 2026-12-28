@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.labViewModels
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.toEntity
+import io.github.leroyjg.arabe.reading.DrawQuestion
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingExercise
@@ -193,7 +194,15 @@ object Lire {
             while (session.question != null && i < 9) {
                 pump(1600)
                 val kind = session.question!!::class.simpleName!!.removeSuffix("Question").lowercase()
-                shot("$tag-$i-$kind")
+                // « ecrit » : seulement les cartes à tracer, une fois juste, une fois sans les points.
+                if ("ecrit" in o) {
+                    (session.question as? DrawQuestion)?.let { q ->
+                        val sure = i % 2 == 0 || course.shapes.getValue(q.shape).dots.isEmpty()
+                        hand(q.shape, q.shape, dots = sure)
+                        tap("Vérifier"); pump(1600)
+                        shot("$tag-$i-${if (sure) "juste" else "faux"}")
+                    }
+                } else shot("$tag-$i-$kind")
                 runOnUiThread { session.answer(true); session.next() }
                 i++
             }
