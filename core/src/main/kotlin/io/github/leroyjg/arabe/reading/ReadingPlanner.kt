@@ -125,11 +125,10 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
     }
 
     private fun hearLetter(card: ReadingCard, letter: Letter, memory: ReviewCard, stage: ReadingStage, known: Known, random: Random): ReadingQuestion {
-        val trace = letter.forms.firstOrNull { it.trace != null && it.id == "seule" }?.trace
         val word = if (stage == ReadingStage.KNOWN && !letter.keepsName) letter.words.takeIf { it.isNotEmpty() }?.let { it[memory.reps % it.size] } else null
         // En cours : on trace. Bien sue : une fois sur deux, on choisit parmi les sons proches.
-        val draw = trace != null && (stage == ReadingStage.LEARNING || (stage == ReadingStage.KNOWN && memory.reps % 2 == 0))
-        if (draw) return DrawQuestion(card, stage, letter.soundOf(null, memory.reps), trace!!, word)
+        val draw = stage == ReadingStage.LEARNING || (stage == ReadingStage.KNOWN && memory.reps % 2 == 0)
+        if (draw) return DrawQuestion(card, stage, letter.soundOf(null, memory.reps), letter.forms.first().trace, word)
         val count = if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3
         val others = distractors(letter, stage, known, random).take(count)
         val form = if (stage == ReadingStage.NEW && memory.reps <= 1) letter.forms.first() else letter.forms[random.nextInt(letter.forms.size)]

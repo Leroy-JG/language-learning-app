@@ -30,7 +30,7 @@ affiche les 29 784 écrans des cours un à un (quatre à cinq minutes ; `1` avan
 `out/controle-*.tsv` ce qui ne va pas : `mot-coupe`, `coupe-en-bas`, `abrege`, `hors-ecran`, `tableau-defile` (un tableau trop
 large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire est une fausse alerte (cartes qui se retournent).
 
-`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 914 écrans et les 179 cartes de « Lire l'arabe » (une demi-minute).
+`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 919 écrans et les 179 cartes de « Lire l'arabe » (une demi-minute).
 
 Pièges : ne jamais laisser l'horloge d'un test avancer seule (`mainClock.autoAdvance = false`, certaines animations ne finissent
 pas) ; une classe d'Android nouvelle dans l'interface se déclare dans `remplacants/`. Ce que cet outil ne montre pas : un vrai

@@ -23,6 +23,8 @@ import io.github.leroyjg.arabe.ui.reading.LettersReviewScreen
 import io.github.leroyjg.arabe.ui.reading.LettersSession
 import io.github.leroyjg.arabe.ui.reading.ReadingLessonScreen
 import io.github.leroyjg.arabe.ui.reading.ReadingLessonViewModel
+import io.github.leroyjg.arabe.ui.reading.isMark
+import io.github.leroyjg.arabe.ui.reading.page
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -92,38 +94,39 @@ object Lire {
         phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}) }) {
             skip(id, index)
             pump(if ("demo" in o) 1500 else 4500)
-            o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f) }
+            val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
+            repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
+            o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }
             if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
             shot(tag)
         }
     }
 
     /** Un doigt un peu tremblant suit la lettre ; [part] : jusqu'où (1 : tout, points compris). */
-    private fun SkikoComposeUiTest.finger(screen: TraceScreen, part: Float) {
-        val shape = course.shapes.getValue(screen.forms.first())
+    private fun SkikoComposeUiTest.finger(screen: TraceScreen, part: Float, form: Int) {
+        val shape = course.shapes.getValue(screen.forms[form])
         val pad = onNode(hasContentDescription("Zone où tracer", substring = true))
         val box = pad.fetchSemanticsNode().size
         val dp = density.density
-        val (left, top, width, height) = shape.frame
-        val scale = minOf((box.width - 60 * dp) / width, (box.height - 60 * dp) / height, 0.46f * dp)
-        val dx = (box.width - width * scale) / 2 - left * scale
-        val dy = (box.height - height * scale) / 2 - top * scale
+        val area = androidx.compose.ui.geometry.Size(box.width.toFloat(), box.height.toFloat())
         val paths = shape.strokes.map { PenPath(it) }
         var left0 = paths.sumOf { it.length.toDouble() }.toFloat() * part
-        for (path in paths) {
+        val whole = density.page(shape, area, null, 0f)
+        for ((i, path) in paths.withIndex()) {
+            val at0 = if (density.isMark(shape, paths, i, area)) density.page(shape, area, path, 1f) else whole
             if (left0 <= 0f) break
             val end = minOf(path.length, left0)
             left0 -= path.length
             pad.performTouchInput {
-                fun at(s: Float) = path.point(s).let { androidx.compose.ui.geometry.Offset(it.x * scale + dx + 5 * dp * kotlin.math.sin(s / 40), it.y * scale + dy + 5 * dp * kotlin.math.cos(s / 55)) }
+                fun at(s: Float) = path.point(s).let { at0.onScreen(it.x, it.y) + androidx.compose.ui.geometry.Offset(5 * dp * kotlin.math.sin(s / 40), 5 * dp * kotlin.math.cos(s / 55)) }
                 down(at(0f))
                 var s = 0f
                 while (s < end) { s += 14f; moveTo(at(minOf(s, end))) }
                 up()
             }
-            pump(100)
+            pump(700)
         }
-        if (part >= 1f) shape.dots.forEach { d -> pad.performTouchInput { val o = androidx.compose.ui.geometry.Offset(d[0] * scale + dx, d[1] * scale + dy); down(o); up() }; pump(200) }
+        if (part >= 1f) shape.dots.forEach { d -> pad.performTouchInput { down(whole.onScreen(d[0].toFloat(), d[1].toFloat())); up() }; pump(200) }
         pump(300)
     }
 

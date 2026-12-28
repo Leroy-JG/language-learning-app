@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 
 class TraceFollowerTest {
     private val shapes: Map<String, LetterShape> by lazy {
-        val traced = readingCourse.letters.flatMap { l -> l.forms.mapNotNull { it.trace } }.toSet()
+        val traced = readingCourse.letters.flatMap { l -> l.forms.map { it.trace } }.toSet()
         readingCourse.shapes.filterKeys { it in traced }
     }
 
@@ -28,11 +28,11 @@ class TraceFollowerTest {
 
     @Test
     fun `un doigt un peu tremblant termine toutes les lettres`() {
-        for ((key, shape) in shapes) for (step in listOf(6f, 20f)) {
-            val f = TraceFollower(shape, TOLERANCE)
+        for ((key, shape) in shapes) for (tolerance in TOLERANCES) for (step in listOf(6f, 20f)) {
+            val f = TraceFollower(shape, tolerance)
             f.paths.forEachIndexed { i, path ->
-                follow(f, path, step, shake = 14f)
-                assertEquals(i + 1, f.stroke, "$key : trait $i arrêté à ${f.reached.toInt()} sur ${path.length.toInt()} (pas de $step)")
+                follow(f, path, step, shake = tolerance * 0.23f)
+                assertEquals(i + 1, f.stroke, "$key : trait $i arrêté à ${f.reached.toInt()} sur ${path.length.toInt()} (pas de $step, écart $tolerance)")
             }
             assertTrue(f.strokesDone, key)
             assertEquals(f.dots.isEmpty(), f.done, key)
@@ -43,8 +43,8 @@ class TraceFollowerTest {
 
     @Test
     fun `à l'envers, l'encre n'avance pas jusqu'au bout`() {
-        for ((key, shape) in shapes) {
-            val f = TraceFollower(shape, TOLERANCE)
+        for ((key, shape) in shapes) for (tolerance in TOLERANCES) {
+            val f = TraceFollower(shape, tolerance)
             val path = f.paths.first()
             // Trop court, ou qui revient sur lui-même : l'envers et l'endroit se confondent.
             val end = path.points.last()
@@ -117,7 +117,10 @@ class TraceFollowerTest {
     }
 
     private companion object {
-        /** L'écart permis dans l'app : 26 dp, à l'échelle d'une lettre en grand. */
-        const val TOLERANCE = 26f / 0.42f
+        /** L'écart permis dans l'app : 25 dp, à l'échelle d'une lettre en grand. */
+        const val TOLERANCE = 25f / 0.46f
+
+        /** Le même, pour une petite hamza vue de près et pour la lettre la plus haute. */
+        val TOLERANCES = listOf(25f / 0.72f, TOLERANCE, 25f / 0.26f)
     }
 }

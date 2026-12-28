@@ -71,20 +71,17 @@ class ReadingCourseTest {
     }
 
     @Test
-    fun `chaque lettre apprise a sa fiche, et chaque dessin se trace au moins une fois`() {
-        // Les lettres de même corps ne diffèrent que par leurs points ; au début et au milieu, ن et ي ont le corps de ب.
-        val bodies = listOf("بتث", "جحخ", "دذ", "رز", "سش", "صض", "طظ", "عغ", "هة")
-        fun family(ar: String, form: String): String = (if (form == "debut" || form == "milieu") listOf("بتثني") + bodies else bodies).firstOrNull { ar in it } ?: ar
+    fun `chaque lettre apprise a sa fiche, et chacune de ses formes se trace au moins une fois`() {
         val traced = course.lessons.flatMap { it.screens }.filterIsInstance<TraceScreen>().filter { !it.memory }.flatMap { it.forms }.toSet()
+        val forms = course.letters.flatMap { l -> l.forms.map { it.trace } }
+        assertEquals(112, forms.toSet().size)
+        assertEquals(emptyList(), forms.filter { it !in traced }, "formes jamais tracées dans une leçon")
         // `لا` se montre dans la leçon de l'alif, sans fiche à part.
         for (letter in course.letters.filter { it.id != "lamalif" }) {
             val first = course.lessons.indexOfFirst { letter.id in it.introduces }
             val screens = course.lessons.drop(first).take(2).flatMap { it.screens }
             assertTrue(screens.any { it is LetterScreen && it.letter == letter.id }, "pas de fiche pour ${letter.ar}")
             assertTrue(screens.any { it is TraceScreen && it.letter == letter.id }, "pas de tracé pour ${letter.ar}")
-            for (form in letter.forms.filter { it.trace != null }) {
-                assertTrue(family(letter.ar, form.id).any { "$it.${form.id}" in traced }, "${letter.ar} ${form.id} ne se trace jamais")
-            }
         }
     }
 
@@ -95,9 +92,7 @@ class ReadingCourseTest {
 
     @Test
     fun `un tracé reste dans l'encre de la lettre et finit au bout`() {
-        val traced = course.letters.flatMap { l -> l.forms.mapNotNull { it.trace } }.toSet()
-        assertTrue(traced.size > 95, "${traced.size} formes tracées")
-        for (key in traced) {
+        for (key in course.letters.flatMap { l -> l.forms.map { it.trace } }) {
             val shape = course.shapes.getValue(key)
             val (left, top, width, height) = shape.frame
             shape.strokes.forEach { stroke ->
@@ -118,7 +113,7 @@ class ReadingCourseTest {
             "ب" to 1, "ت" to 2, "ث" to 3, "ج" to 1, "خ" to 1, "ذ" to 1, "ز" to 1, "ش" to 3, "ض" to 1, "ظ" to 1, "غ" to 1, "ف" to 1, "ق" to 2, "ن" to 1, "ي" to 2, "ة" to 2,
         )
         for (letter in course.letters.filter { it.id != "hamza" && it.id != "lamalif" }) for (form in letter.forms) {
-            val shape = form.trace?.let(course.shapes::getValue) ?: continue
+            val shape = course.shapes.getValue(form.trace)
             assertEquals(dots[letter.ar] ?: 0, shape.dots.size, "${letter.ar} ${form.id}")
         }
     }

@@ -13,8 +13,8 @@ data class LetterShape(
     @SerialName("contour") val outline: String,
     /** Gauche, haut, largeur, hauteur. */
     @SerialName("cadre") val frame: List<Int>,
-    /** Chaque trait : des points `[x, y, demi-épaisseur]`. Absent : cette forme se regarde, elle ne se trace pas. */
-    @SerialName("traits") val strokes: List<List<List<Int>>> = emptyList(),
+    /** Chaque trait : des points `[x, y, demi-épaisseur]`. */
+    @SerialName("traits") val strokes: List<List<List<Int>>>,
     /** Les points de la lettre `[x, y, taille]`, posés après les traits. */
     @SerialName("points") val dots: List<List<Int>> = emptyList(),
 )
@@ -111,6 +111,13 @@ class PenPath(points: List<List<Int>>) {
         return PenPoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.radius + (b.radius - a.radius) * t)
     }
 
+    /** Le cadre du trait, encre comprise : gauche, haut, largeur, hauteur. */
+    val frame: List<Float> by lazy {
+        val left = this.points.minOf { it.x - it.radius }
+        val top = this.points.minOf { it.y - it.radius }
+        listOf(left, top, this.points.maxOf { it.x + it.radius } - left, this.points.maxOf { it.y + it.radius } - top)
+    }
+
     /** Le premier demi-tour après [s], ou la fin du trait. */
     fun nextStop(s: Float): Float = turns.firstOrNull { it > s + 0.5f } ?: length
 
@@ -121,9 +128,10 @@ class PenPath(points: List<List<Int>>) {
 
 /**
  * Suit le doigt le long d'une lettre : l'encre n'avance que dans le bon sens, d'un trait au suivant. Rien n'est compté faux : un doigt
- * qui s'écarte arrête l'encre, et il suffit de revenir là où elle s'est arrêtée. [tolerance] : l'écart permis, en unités du dessin.
+ * qui s'écarte arrête l'encre, et il suffit de revenir là où elle s'est arrêtée. [tolerance] : l'écart permis, en unités du dessin (elle
+ * change quand le dessin s'agrandit : le doigt, lui, garde sa taille).
  */
-class TraceFollower(shape: LetterShape, private val tolerance: Float) {
+class TraceFollower(shape: LetterShape, var tolerance: Float) {
     val paths: List<PenPath> = shape.strokes.map { PenPath(it) }
     val dots: List<PenPoint> = shape.dots.map { PenPoint(it[0].toFloat(), it[1].toFloat(), it[2].toFloat()) }
 
@@ -164,7 +172,7 @@ class TraceFollower(shape: LetterShape, private val tolerance: Float) {
         val path = paths[stroke]
         // On ne franchit un demi-tour qu'une fois arrivé tout près de lui : sinon on sauterait la dent.
         val stop = path.nextStop(reached)
-        val limit = minOf(reached + tolerance * LOOK_AHEAD, if (stop - reached <= TURN_REACH) path.length else stop)
+        val limit = minOf(reached + tolerance * LOOK_AHEAD, if (stop - reached <= tolerance * TURN_REACH) path.length else stop)
         var best = -1f
         var bestGap = tolerance
         var s = reached
@@ -179,7 +187,7 @@ class TraceFollower(shape: LetterShape, private val tolerance: Float) {
         }
         if (best <= reached) return false
         reached = best
-        if (path.length - reached <= END_REACH) {
+        if (path.length - reached <= tolerance * END_REACH) {
             stroke++
             reached = 0f
             following = false
@@ -196,7 +204,7 @@ class TraceFollower(shape: LetterShape, private val tolerance: Float) {
         const val START_REACH = 1.25f
         const val DOT_REACH = 1.5f
         const val LOOK_AHEAD = 1.8f
-        const val TURN_REACH = 32f
-        const val END_REACH = 30f
+        const val TURN_REACH = 0.6f
+        const val END_REACH = 0.55f
     }
 }

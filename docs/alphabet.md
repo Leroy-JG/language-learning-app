@@ -298,6 +298,10 @@ zây, dâd. La hamza est le nom le moins net (léger doute entre « m » et « n
 **Reste à faire : une écoute complète par une oreille compétente.** Un son jugé mauvais se refait avec la voix de Google (clé de l'environnement
 « language-learning-app »), sous le même nom de fichier.
 
+**Prêt depuis le 28 décembre : `tools/lire/enregistrer.py`**, pour ce qu'aucun mot de l'app ne contient. `--demander` (là où est la clé) enregistre six prises de chacun des
+32 noms (`ة`, `ى` et `لا` n'en ont pas du tout) et 54 mots porteurs, dans `tools/lire/voix/` : 1 400 caractères. `--garder` écoute les prises et garde la meilleure ; puis
+`sons.py --chercher T` et `sons.py --ecrire T` s'en servent.
+
 ## 7. Relecture
 
 Même règle que pour les autres cours (`CLAUDE.md`, règle n° 1). Le 28 décembre : cinq relecteurs indépendants (tout le cours et les fiches), avec 14 fautes glissées
@@ -311,7 +315,7 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 
 - L'avis de l'utilisateur après essai, et celui du professeur sur `ض` (§ 3).
 - L'écoute des 431 sons (§ 6).
-- Le tracé de trois formes (`ـمـ`, `ـم`, `لا`), à demander à un professeur d'écriture (§ 9).
+- Les noms des lettres et dix-huit syllabes rares, à demander à la voix de Google (§ 6, `tools/lire/enregistrer.py`).
 - Badges propres à ce monde : pas commencés.
 
 ## 9. Le tracé : par où commencer, dans quel sens
@@ -321,14 +325,19 @@ de passage, dans l'ordre et le sens du geste ; l'outil suit ensuite le milieu du
 qui avance sous le doigt a exactement la forme de la lettre. `python3 tools/lire/traces.py --planches DOSSIER` dessine les planches de contrôle, départs et flèches
 compris.
 
+**Les 112 formes se tracent toutes** (100 formes des 28 lettres, `ة ى` et leurs formes attachées, `ء أ إ آ ؤ ئ`, `لا` et `ـلا`), et chacune au moins une fois dans une
+leçon : c'est contrôlé par `ReadingCourseTest`. Vérifiées une à une le 28 décembre sur la planche fléchée du calligraphe Mamoun Sakkal [18], en naskh, donc avec les
+mêmes dessins que la police de l'app (jusqu'au petit bec à gauche de `ـهـ`).
+
 | Lettres | Le geste | Source |
 |---|---|---|
-| toutes | de droite à gauche ; le corps d'un trait, les points à la fin | [13] [14] [15] |
+| toutes | de droite à gauche ; le corps d'un trait, les points à la fin ; une boucle tourne presque toujours dans le sens des aiguilles d'une montre | [13] [14] [15] [18] |
 | `ا` | de haut en bas ; attachée, **de bas en haut** | [13] |
 | `ب ت ث ن` | la petite pointe de droite, la ligne vers la gauche, puis on remonte | [13] |
 | `د ذ` | on part au-dessus de la ligne, on descend en biais, angle net, puis vers la gauche | [13] |
 | `ر ز` | on part en haut et on plonge sous la ligne, vers la gauche | [13] |
-| `و ف ق`, `م` seule et au début | la boucle **dans le sens des aiguilles d'une montre**, puis la queue | [13] [14] |
+| `و ف ق م` | la boucle **dans le sens des aiguilles d'une montre**, puis la queue | [13] [14] [18] |
+| `ـمـ ـم` | le trait qui arrive de la droite s'arrête au bord de la boucle ; puis la même boucle que `م`, depuis la gauche | [18] |
 | `س ش` | les dents de droite à gauche, chacune montée puis redescendue, puis le bol | [13] |
 | `ص ض` | la grande boucle d'abord (vers le haut et la droite, puis retour par le bas), la petite dent, le bol | [13] |
 | `ط ظ` | la boucle, on lève la plume, puis le trait debout **de haut en bas** | [13] [14] |
@@ -336,16 +345,28 @@ compris.
 | `ع غ` | seules : la petite bouche, puis le ventre ; attachées : on monte, on revient vers la droite, on redescend vers la gauche | [14] [16] |
 | `ك` | seule : le trait descend, la ligne, puis le petit signe ; au début et au milieu, **le bras penché en dernier** | [13] [14] |
 | `ل` | de haut en bas, puis le crochet ; attachée, on monte et on redescend | [13] |
-| `ه` | seule : une goutte, dans le sens des aiguilles d'une montre ; au début : un grand C retourné, puis la boucle intérieure ; au milieu : la boucle du haut, puis celle du bas ; à la fin : un petit trait qui monte, puis la boucle | [13] [14] [17] |
+| `ه` | seule : une goutte, dans le sens des aiguilles d'une montre ; au début : un grand C retourné, puis la boucle intérieure ; au milieu : **la boucle du bas, puis celle du haut** ; à la fin : un petit trait qui monte, puis la boucle | [13] [14] [18] [19] |
 | `ي ى` | la tête, puis le serpent sous la ligne, qui remonte à gauche | [13] |
 | `ء` | un petit « c », puis la ligne du bas | [13] |
+| `أ إ ؤ ئ`, `آ` | la lettre d'abord, puis la hamza ou la vague, comme les points ; la vague va de droite à gauche, comme tous les signes | [13] [20] |
+| `لا` | `ل` d'abord, de haut en bas vers la gauche ; puis `ا`, depuis le haut à gauche, et la base qui ferme la lettre | [13] [19] [20] [21] |
+| `ـلا` | `ل` attachée (on monte, on redescend, on suit la ligne), puis `ا` de haut en bas | [13] [18] |
 
-**Trois formes ne se tracent pas** : `ـمـ`, `ـم` et `لا`. Les méthodes se contredisent sur leur geste (boucle qui pend ou qui monte, un seul trait ou deux). On les montre,
-sans demander de les tracer ; mieux vaut un manque qu'une faute.
+**Quand deux méthodes existent**, voici ce qu'on a gardé, et pourquoi :
+- `ـهـ` : un manuel anglais commence par la boucle du haut [17] ; la planche [18] et une étude universitaire sur l'enseignement du naskh [19] (« le trait d'attache, un 6,
+  puis la courbe qui part du haut du 6 ») commencent par celle du bas. On suit ces deux-là depuis le 28 décembre.
+- `ـمـ ـم` : LibreTexts [13] décrit une écriture à la main où la boucle pend sous la ligne, et tourne dans l'autre sens. La police de l'app pose la boucle sur la ligne,
+  comme la planche : on suit la planche.
+- `ع غ` seules et au début : la planche fait la petite bouche en deux coups de plume large ; à la main, on la fait d'un trait, depuis le haut à droite, « un petit c puis un
+  grand C » [13] : c'est ce qu'on enseigne.
+- `س ش ص ض ط ظ` attachées : le calligraphe lève la plume entre deux traits ; à la main, on continue sans la lever [15]. Le sens et l'ordre sont les mêmes.
+- `ك` au début et au milieu : la planche ne numérote pas ses deux traits ; les manuels mettent le bras penché en dernier [13] [14].
 
 Dans l'app (`TraceViews.kt`, `TraceFollower`) : la lettre s'écrit d'abord toute seule en doré ; puis un rond vert qui bat marque le départ, avec le sens en blanc, et des
 flèches montrent la suite jusqu'au prochain demi-tour (pas plus loin : elles se croiseraient). L'encre n'avance que dans le bon sens, un trait après l'autre ; les
 points se posent en dernier. « Revoir le geste » le rejoue. De mémoire, on trace sur une page blanche, puis le modèle vient se poser en doré, à la taille du dessin.
+Une petite hamza, ou le petit signe du `ك`, serait cachée par le doigt : quand vient leur tour, la page s'approche d'eux, puis recule sur la lettre entière. L'écart permis au
+doigt est de 25 dp, quelle que soit la taille de la lettre.
 
 ## 10. La bouche vue de côté
 
@@ -364,7 +385,7 @@ Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« 
 |---|---|
 | Le contenu (écrit par les outils, jamais à la main) | `app/src/main/assets/content/lire/` : `lettres.json`, `c01.json` à `c10.json`, `traces.json`, `mots.json`, `bouche.json`, `sons.json` ; sons dans `assets/audio/lire/` |
 | Écrire ou corriger une leçon | `tools/lire/chapitres_1_3.py`, `chapitres_4_6.py`, `chapitres_7_10.py` (le vocabulaire des écrans : `atelier.py`), les fiches : `lettres.py` ; puis `python3 tools/lire/cours.py --texte cours.txt` (écrit tout, contrôle les sons, et donne le cours en texte simple pour la relecture) |
-| Refaire les dessins ou les sons | `traces.py`, `bouche.py`, `sons.py` |
+| Refaire les dessins ou les sons | `traces.py`, `bouche.py`, `sons.py`, `enregistrer.py` |
 | Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `TraceFollower` |
 | L'interface | `app/.../ui/reading/` ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
 | Voir les écrans | `tools/apercu-ecrans/run.sh lire-choix lire:n3 'lire.c08.l01#05'` (`tools/apercu-ecrans/README.md`) |
@@ -398,6 +419,10 @@ Règles à garder :
 15. Brustad, Al-Batal et Al-Tonsi, *Alif Baa* (extraits)
 16. Michael Beard, *Alif Ba, a guided tour* : <https://alifbatourguide.com/>
 17. *Ultimate Arabic Handwriting* (extraits sur `ـهـ`)
+18. Mamoun Sakkal, *Arabic Alphabet Chart (In Naskh Style)*, 2007/2016 : <https://www.sakkal.com/articles/sakkal_arabic_alphabet.pdf> (lue en entier, à l'image)
+19. *Jurnal al-Tsaqafa* 16(1), 2019, sur l'enseignement du khat naskhi : <https://journal.uinsgd.ac.id/index.php/jat/article/download/3778/2759> (`ـهـ`, `لا`)
+20. *Latihan Kaligrafi Khat Naskhi*, université de Malang : <http://repository.uin-malang.ac.id/11427/1/11427.pdf> (les signes « de haut en bas et de droite à gauche » ;
+    l'alif de `لا` après le lām, depuis le haut à gauche)
+21. *For the Love of Letters*, carnet d'une élève calligraphe, jour 20 : `لا` en naskh, trois traits (le lām, l'alif, la base qui ferme)
 
-Pour le tracé (13 à 17), ce sont des extraits trouvés par la recherche, pas les livres entiers. La planche fléchée du calligraphe Mamoun Sakkal
-(<https://www.sakkal.com/articles/sakkal_arabic_alphabet.pdf>) serait la meilleure vérification : le site n'est pas autorisé dans l'environnement de travail.
+Pour le tracé (13 à 17 et 19 à 21), ce sont des extraits trouvés par la recherche, pas les textes entiers.

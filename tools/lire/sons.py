@@ -30,8 +30,13 @@ from prononciation import phones  # noqa: E402
 
 ASSETS = RACINE / "app/src/main/assets"
 AUDIO, DOSSIER, INDEX = ASSETS / "audio", ASSETS / "audio/lire", ASSETS / "content/lire/sons.json"
+PRISES = Path(__file__).resolve().parent / "voix"  # demandées exprès à la voix (enregistrer.py) : noms des lettres, mots porteurs
 HZ = 24000
 VOIX = "google|ar-XA-Chirp3-HD-Charon|-10%|"
+# Des mots pour les syllabes qu'aucun mot enregistré de l'app ne contient.
+PORTEURS = ("حَدِيثًا ثُلُثًا حَدَثًا حَدِيثٍ ثُلُثٍ حَدَثٍ زَوْجٍ بُرْجٍ دَرَجٍ أَخٍ شَيْخٍ مَطْبَخٍ عَطَشًا قُمَاشًا جَيْشًا عَطَشٍ قُمَاشٍ جَيْشٍ قَمِيصًا قُرْصًا شَخْصًا قَمِيصٍ قُرْصٍ شَخْصٍ "
+            "شَرْطًا نَشَاطًا وَسَطًا لَفْظًا حِفْظًا وَعْظًا لَفْظٍ حِفْظٍ وَعْظٍ فَرَاغًا مَبْلَغًا صِبْغًا فَرَاغٍ مَبْلَغٍ صِبْغٍ مَلِكًا سَمَكًا دِيكًا وَجْهٍ مِيَاهٍ شِبْهٍ دَلْوٍ عُضْوٍ نَحْوٍ "
+            "نُبَايِعُ مَعَايِشُ يُسَايِرُ ظَبْيٍ مَشْيٍ سَعْيٍ").split()
 
 # (nom latin, lettre, son de `prononciation.py`)
 LETTRES = [("ba", "ب", "b"), ("ta", "ت", "t"), ("tha", "ث", "th"), ("jim", "ج", "j"), ("hha", "ح", "H"), ("kha", "خ", "x"), ("dal", "د", "d"),
@@ -68,13 +73,18 @@ def cibles() -> dict[str, dict]:
     for nom, l, s in [("alif", "ا", "? a l i f"), ("jim", "ج", "j ii m"), ("dal", "د", "d aa l"), ("dhal", "ذ", "dh aa l"), ("zay", "ز", "z aa y"),
                       ("sin", "س", "s ii n"), ("shin", "ش", "sh ii n"), ("sad", "ص", "S aa d"), ("dad", "ض", "D aa d"), ("ayn", "ع", "3 a y n"),
                       ("ghayn", "غ", "gh a y n"), ("qaf", "ق", "q aa f"), ("kaf", "ك", "k aa f"), ("lam", "ل", "l aa m"), ("mim", "م", "m ii m"),
-                      ("nun", "ن", "n uu n"), ("waw", "و", "w aa w"), ("hamza", "ء", "h a m z a")]:
+                      ("nun", "ن", "n uu n"), ("waw", "و", "w aa w"), ("hamza", "ء", "h a m z a"), ("tamarbuta", "ة", ""), ("maqsura", "ى", ""), ("lamalif", "لا", "")]:
         out["nom:" + l] = dict(fichier=f"nom-{nom}", sons=s.split(), prises=1, nom=True)
     return out
 
 
+def empreinte(texte: str) -> str:
+    return hashlib.sha256((VOIX + unicodedata.normalize("NFC", texte)).encode()).hexdigest()[:20]
+
+
 def fichier(texte: str) -> Path:
-    return AUDIO / (hashlib.sha256((VOIX + unicodedata.normalize("NFC", texte)).encode()).hexdigest()[:20] + ".webm")
+    f = AUDIO / f"{empreinte(texte)}.webm"
+    return f if f.exists() else PRISES / f.name
 
 
 def mots_enregistres() -> list[str]:
@@ -94,8 +104,8 @@ def mots_enregistres() -> list[str]:
 
     for f in (ASSETS / "content/ar").rglob("*.json"):
         lire(json.loads(f.read_text(encoding="utf-8")))
-    existants = {p.stem for p in AUDIO.glob("*.webm")}
-    return sorted(m for m in vus if fichier(m).stem in existants)
+    existants = {p.stem for d in (AUDIO, PRISES) for p in d.glob("*.webm")}
+    return sorted(m for m in vus | set(PORTEURS) if empreinte(m) in existants)
 
 
 def places(sons: list[str], cible: list[str], fin: bool) -> list[int]:
@@ -258,7 +268,8 @@ def ecrit_comme(cle: str) -> str:
     l = cle[4:]
     # Sans sukūn à la fin : `prononciation.py` lirait un « a » bref devant une consonne sans voyelle.
     noms = {"ا": "أَلِف", "ج": "جِيم", "د": "دَال", "ذ": "ذَال", "ز": "زَاي", "س": "سِين", "ش": "شِين", "ص": "صَاد", "ض": "ضَاد", "ع": "عَيْن", "غ": "غَيْن",
-            "ق": "قَاف", "ك": "كَاف", "ل": "لَام", "م": "مِيم", "ن": "نُون", "و": "وَاو", "ء": "هَمْزَ"}
+            "ق": "قَاف", "ك": "كَاف", "ل": "لَام", "م": "مِيم", "ن": "نُون", "و": "وَاو", "ء": "هَمْزَ", "ة": "تَا مَرْبُوطَ", "ى": "أَلِف مَقْصُورَ",
+            "لا": "لَام أَلِف"}
     return noms.get(l, l + "\u064eا")
 
 
@@ -289,7 +300,7 @@ def chercher(sortie: Path, seulement: str | None = None) -> None:
     print(len(mots), "mots enregistrés")
     travaux = []
     for cle, c in cibles().items():
-        if seulement and not cle.startswith(seulement):
+        if (seulement and not cle.startswith(seulement)) or not c["sons"]:
             continue
         cand = [(attrait(s, k, c), m, k) for m, s in mots if len(s) <= 14 for k in places(s, c["sons"], c.get("fin", False))]
         cand = sorted((x for x in cand if x[0] > -90), key=lambda x: (-x[0], x[1]))[: 26]
@@ -320,9 +331,11 @@ def _garder(travail: tuple[str, str, int, int]) -> None:
 
 
 def _nommer(cle: str) -> tuple[str, str, str]:
-    """Un nom assemblé, ou pris au début d'un groupe de mots."""
+    """Un nom demandé exprès à la voix ; à défaut, assemblé, ou pris au début d'un groupe de mots."""
     nom = cibles()[cle]["fichier"]
-    if cle in ASSEMBLES:
+    if (PRISES / f"{nom}.webm").exists():
+        y, info = pcm(PRISES / f"{nom}.webm"), {"dernier": True, "mots": "enregistré"}
+    elif cle in ASSEMBLES:
         y, info = assembler(cle)
     else:
         y, info = decoupe(DANS_UN_GROUPE[cle], 0, len(cibles()[cle]["sons"]))
@@ -336,14 +349,16 @@ def ecrire(table: Path) -> None:
     res, index = json.loads(table.read_text(encoding="utf-8")), {}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     travaux = []
+    # Les noms demandés exprès à la voix, puis ceux qu'on ne sait qu'assembler.
+    a_part = [k for k, c in cibles().items() if c.get("nom") and ((PRISES / f"{c['fichier']}.webm").exists() or k in ASSEMBLES or k in DANS_UN_GROUPE)]
     for cle, c in cibles().items():
-        prises = choisir(c, res.get(cle, []))
+        prises = [] if cle in a_part else choisir(c, res.get(cle, []))
         for n, e in enumerate(prises, 1):
             nom = f"{c['fichier']}{n if len(prises) > 1 else ''}"
             travaux.append((nom, e["mot"], e["rang"], len(c["sons"])))
             index.setdefault(cle, []).append(nom)
     with ProcessPoolExecutor(4, initializer=_pret) as ex:
-        noms = ex.map(_nommer, [*ASSEMBLES, *DANS_UN_GROUPE])
+        noms = ex.map(_nommer, a_part)
         list(ex.map(_garder, travaux, chunksize=8))
         for cle, nom, note in noms:
             index[cle] = [nom]

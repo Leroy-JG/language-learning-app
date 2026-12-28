@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -40,9 +41,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.reading.LetterShape
@@ -55,6 +59,7 @@ import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -64,28 +69,50 @@ import kotlin.math.sin
  */
 
 /** Où la lettre est posée dans la zone de dessin : son échelle et son décalage. */
-private class Placement(shape: LetterShape, area: Size, margin: Float, largest: Float) {
-    private val left = shape.frame[0]
-    private val top = shape.frame[1]
-    private val width = shape.frame[2]
-    private val height = shape.frame[3]
-    val scale: Float = min(min((area.width - 2 * margin) / width, (area.height - 2 * margin) / height), largest)
-    val dx: Float = (area.width - width * scale) / 2 - left * scale
-    val dy: Float = (area.height - height * scale) / 2 - top * scale
-
+internal class Placement(val scale: Float, val dx: Float, val dy: Float) {
     fun onScreen(x: Float, y: Float) = Offset(x * scale + dx, y * scale + dy)
     fun onLetter(p: Offset) = Offset((p.x - dx) / scale, (p.y - dy) / scale)
 }
 
-private fun DrawScope.placement(shape: LetterShape) = Placement(shape, size, 30.dp.toPx(), 0.46.dp.toPx())
+private fun placement(shape: LetterShape, area: Size, margin: Float, largest: Float): Placement {
+    val (left, top, width, height) = shape.frame
+    val scale = min(min((area.width - 2 * margin) / width, (area.height - 2 * margin) / height), largest)
+    return Placement(scale, (area.width - width * scale) / 2 - left * scale, (area.height - height * scale) / 2 - top * scale)
+}
+
+/** La lettre entière dans la page ; ou, à mesure que [zoom] va vers 1, le petit signe [mark] en grand (la hamza d'un alif). */
+internal fun Density.page(shape: LetterShape, area: Size, mark: PenPath?, zoom: Float): Placement {
+    val whole = placement(shape, area, 30.dp.toPx(), LARGEST.dp.toPx())
+    if (mark == null || zoom <= 0f) return whole
+    val (left, top, width, height) = mark.frame
+    val x = left + width / 2
+    val y = top + height / 2
+    val scale = whole.scale * (markScale(mark) / whole.scale).pow(zoom)
+    val from = whole.onScreen(x, y)
+    val centre = Offset(from.x + (area.width / 2 - from.x) * zoom, from.y + (area.height / 2 - from.y) * zoom)
+    return Placement(scale, centre.x - x * scale, centre.y - y * scale)
+}
+
+private fun Density.markScale(mark: PenPath): Float = min(130.dp.toPx() / maxOf(mark.frame[2], mark.frame[3]), 0.72.dp.toPx())
+
+/** Un trait posé après le corps, trop petit pour un doigt dans la lettre entière : on s'en approche. */
+internal fun Density.isMark(shape: LetterShape, paths: List<PenPath>, index: Int, area: Size): Boolean {
+    val scale = page(shape, area, null, 0f).scale
+    return index > 0 && paths[index].frame.let { maxOf(it[2], it[3]) } * scale < 95.dp.toPx() && markScale(paths[index]) > scale * 1.2f
+}
+
+/** L'échelle la plus grande d'une lettre, en dp par unité de la police. */
+private const val LARGEST = 0.46f
+
+/** Le doigt est large : l'écart permis, en dp, quelle que soit la taille de la lettre. */
+private const val FINGER = 25
 
 /** La lettre en grand, sans rien à faire ; [dots] : la couleur de ses points, pour les faire remarquer. */
 @Composable
 fun LetterDrawing(shape: LetterShape, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurface, dots: Color? = null) {
     val outline = remember(shape) { parse(shape.outline) }
     Canvas(modifier) {
-        val margin = 6.dp.toPx()
-        val at = Placement(shape, size, margin, 0.6.dp.toPx())
+        val at = placement(shape, size, 6.dp.toPx(), 0.6.dp.toPx())
         placed(at) {
             drawPath(outline, color)
             if (dots != null) clipPath(outline) { shape.dots.forEach { drawCircle(dots, it[2] * 1.3f, Offset(it[0].toFloat(), it[1].toFloat())) } }
@@ -124,8 +151,12 @@ private const val INK_STEP = 6f
 
 /** L'état d'une lettre en train d'être tracée. */
 @Stable
-class TraceState(val shape: LetterShape, tolerance: Float) {
-    internal val follower = TraceFollower(shape, tolerance)
+class TraceState(val shape: LetterShape) {
+    internal val follower = TraceFollower(shape, FINGER / LARGEST)
+
+    /** Le trait à faire. */
+    internal var stroke by mutableIntStateOf(0)
+        private set
 
     /** Change à chaque avancée : redessine. */
     internal var version by mutableIntStateOf(0)
@@ -143,6 +174,7 @@ class TraceState(val shape: LetterShape, tolerance: Float) {
 
     internal fun changed() {
         version++
+        stroke = follower.stroke
         strokesDone = follower.strokesDone
         done = follower.done
     }
@@ -168,18 +200,31 @@ fun TracePad(state: TraceState, demo: Int, onDone: () -> Unit, modifier: Modifie
     }
     val playing = !state.started && pen.value < total
 
+    // La hamza d'un alif, le petit signe du kāf : quand vient leur tour, la page s'approche d'eux, puis recule.
+    var area by remember { mutableStateOf(Size.Zero) }
+    val density = LocalDensity.current
+    val index by remember(state) { derivedStateOf { if (state.started) state.stroke else if (pen.value < total) strokeAt(paths, pen.value) else 0 } }
+    val near = index in paths.indices && area != Size.Zero && density.isMark(shape, paths, index, area)
+    var mark by remember(state) { mutableStateOf<PenPath?>(null) }
+    val zoom = remember(state) { Animatable(0f) }
+    LaunchedEffect(near, index) {
+        if (near) mark = paths[index]
+        zoom.animateTo(if (near) 1f else 0f, tween(450))
+    }
+
     val beat by rememberInfiniteTransition(label = "départ").animateFloat(0f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Restart), label = "départ")
     LaunchedEffect(state.done) { if (state.done) finished() }
     val zone = stringResource(R.string.reading_trace_zone)
 
     Canvas(
-        modifier.semantics { contentDescription = zone }.pointerInput(state) {
+        modifier.semantics { contentDescription = zone }.onSizeChanged { area = Size(it.width.toFloat(), it.height.toFloat()) }.pointerInput(state) {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
                 // Consommé tout de suite : l'écran ne défile pas pendant qu'on écrit.
                 down.consume()
                 state.started = true
-                val at = Placement(shape, Size(size.width.toFloat(), size.height.toFloat()), 30.dp.toPx(), 0.46.dp.toPx())
+                val at = page(shape, area, mark, zoom.value)
+                state.follower.tolerance = FINGER.dp.toPx() / at.scale
                 val from = at.onLetter(down.position)
                 state.follower.down(from.x, from.y)
                 state.changed()
@@ -199,7 +244,7 @@ fun TracePad(state: TraceState, demo: Int, onDone: () -> Unit, modifier: Modifie
         },
     ) {
         state.version // redessine quand l'encre avance
-        val at = placement(shape)
+        val at = page(shape, size, mark, zoom.value)
         val unit = 1f / at.scale
         val f = state.follower
         // La ligne d'écriture, comme sur un cahier.
@@ -240,6 +285,16 @@ fun TracePad(state: TraceState, demo: Int, onDone: () -> Unit, modifier: Modifie
 
 /** La longueur de geste comptée pour poser un point, dans la démonstration. */
 private const val DOT_LENGTH = 170f
+
+/** Le trait que la démonstration écrit à cette [distance]. */
+private fun strokeAt(paths: List<PenPath>, distance: Float): Int {
+    var rest = distance
+    paths.forEachIndexed { i, p ->
+        if (rest <= p.length) return i
+        rest -= p.length
+    }
+    return paths.size
+}
 
 private fun penAt(paths: List<PenPath>, distance: Float): PenPoint? {
     var rest = distance

@@ -219,19 +219,17 @@ fun LetterSheet(letter: Letter, reading: Reading, met: Boolean, onDismiss: () ->
 /** Le tracé de chaque forme, qui s'écrit tout seul ; un appui le recommence. */
 @Composable
 private fun WritingDemo(letter: Letter, reading: Reading) {
-    val traced = letter.forms.filter { it.trace != null }
-    if (traced.isEmpty()) return
     var index by remember(letter.id) { mutableIntStateOf(0) }
     var demo by remember(letter.id) { mutableIntStateOf(0) }
-    val key = traced[index].trace!!
-    val state = remember(key, demo) { TraceState(reading.course.shapes.getValue(key), 26f / 0.42f) }
+    val key = letter.forms[index].trace
+    val state = remember(key, demo) { TraceState(reading.course.shapes.getValue(key)) }
     Surface(shape = CardShape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
         TracePad(state, demo, onDone = {}, modifier = Modifier.fillMaxWidth().height(260.dp))
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         QuietButton(onClick = { demo++ }) { Text(stringResource(R.string.reading_trace_again)) }
-        if (traced.size > 1) QuietButton(onClick = {
-            index = (index + 1) % traced.size
+        if (letter.forms.size > 1) QuietButton(onClick = {
+            index = (index + 1) % letter.forms.size
             demo = 0
         }) { Text(stringResource(R.string.reading_trace_next)) }
     }

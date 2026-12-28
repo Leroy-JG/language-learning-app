@@ -53,8 +53,8 @@ data class LetterForm(
     val place: String,
     /** Un vrai mot qui la contient ; clé de [WordShape]. */
     val word: String? = null,
-    /** Clé du tracé ([LetterShape]) ; nul si l'on n'apprend pas à la tracer. */
-    val trace: String? = null,
+    /** Clé de son dessin et de son tracé ([LetterShape]). */
+    val trace: String,
     /** Son propre son, si toutes les syllabes de la lettre ne lui vont pas (les places de la hamza). */
     val sound: String? = null,
 )

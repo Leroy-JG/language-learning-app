@@ -17,9 +17,8 @@ def L(id, ar, nom, son, mots_formes, syllabes, mots="", pres="", dessin="", gest
         montre = {"seule": ar, "debut": ar + T, "milieu": T + ar + T, "fin": T + ar}
         formes = []
         for n, m in zip(noms, mots_formes.split()):
-            trace = None if ar == "م" and n in ("milieu", "fin") else f"{ar}.{n}"
             place = "seule, ou au début d'un mot" if ar in ORPHELINES and n == "seule" else "après une lettre qui l'attache" if ar in ORPHELINES else PLACES[n]
-            formes.append(dict(id=n, show=montre[n], place=place, word=None if m == "-" else m, trace=trace))
+            formes.append(dict(id=n, show=montre[n], place=place, word=None if m == "-" else m, trace=f"{ar}.{n}"))
     d = dict(id=id, ar=ar, name=nom, hint=repere, sound=son, gesture=geste, mouth=ar if geste else None, forms=formes,
              syllables=syllabes.split(), words=mots.split(), near=pres.split(), look=dessin.split(), keepsName=garde_nom)
     return {k: v for k, v in d.items() if v not in (None, False) or k in ("id",)}
@@ -70,11 +69,11 @@ LETTRES = [
     L("hamza", "ء", "hamza", "Un arrêt net dans la gorge, comme entre les deux « o » de « oh-oh ! ».", "", "أَ إِ أُ", "أَخٌ أَهْلٌ أَلْفٌ", "ayn ha hha", "ayn",
       geste="La gorge se ferme un instant, puis s'ouvre d'un coup.",
       formes=[dict(id="seule", show="ء", place="posée sur la ligne", word="مَاءٌ", trace="ء.seule"),
-              dict(id="alif_haut", show="أ", place="posée sur un {ar|ا}", word="أَبٌ", sound="أَ"),
-              dict(id="alif_bas", show="إ", place="sous un {ar|ا} : elle porte toujours un « i »", word="إِلَى", sound="إِ"),
-              dict(id="madda", show="آ", place="avec un « a » long : une vague sur un {ar|ا}", word="آخَرُ", sound="آ"),
-              dict(id="waw", show="ؤ", place="posée sur un {ar|و}", word="سُؤَالٌ", sound="أَ"),
-              dict(id="ya", show="ئ" + T, place="posée sur le corps d'un {ar|ي}, sans ses points", word="طَائِرَةٌ", sound="إِ")]),
+              dict(id="alif_haut", show="أ", place="posée sur un {ar|ا}", word="أَبٌ", sound="أَ", trace="أ.seule"),
+              dict(id="alif_bas", show="إ", place="sous un {ar|ا} : elle porte toujours un « i »", word="إِلَى", sound="إِ", trace="إ.seule"),
+              dict(id="madda", show="آ", place="avec un « a » long : une vague sur un {ar|ا}", word="آخَرُ", sound="آ", trace="آ.seule"),
+              dict(id="waw", show="ؤ", place="posée sur un {ar|و}", word="سُؤَالٌ", sound="أَ", trace="ؤ.seule"),
+              dict(id="ya", show="ئ" + T, place="posée sur le corps d'un {ar|ي}, sans ses points", word="طَائِرَةٌ", sound="إِ", trace="ئ.debut")]),
     L("tamarbuta", "ة", "tâ marboûta", "Elle se dit « t », comme {ar|ت}. Si l'on s'arrête sur le mot, il ne reste qu'un léger souffle.", "", "سَمَكَةٌ بَقَرَةٌ شَجَرَةٌ", "", "ha maqsura", "ha ta",
       garde_nom=True,
       formes=[dict(id="seule", show="ة", place="à la fin d'un mot, après une orpheline", word="بَقَرَةٌ", trace="ة.seule"),
@@ -83,8 +82,8 @@ LETTRES = [
       formes=[dict(id="seule", show="ى", place="à la fin d'un mot, après une orpheline", word="هَدَى", trace="ى.seule"),
               dict(id="fin", show=T + "ى", place="à la fin d'un mot, attachée", word="عَلَى", trace="ى.fin")]),
     L("lamalif", "لا", "lâm-alif", "{ar|ل} et {ar|ا} écrits ensemble : « l » avec un « a » long.", "", "لَا", "", "lam alif kaf", "kaf alif", garde_nom=True,
-      formes=[dict(id="seule", show="لا", place="seule, ou au début d'un mot", word="لَا"),
-              dict(id="fin", show=T + "لا", place="après une lettre qui l'attache", word="سَلَامٌ")]),
+      formes=[dict(id="seule", show="لا", place="seule, ou au début d'un mot", word="لَا", trace="لا.seule"),
+              dict(id="fin", show=T + "لا", place="après une lettre qui l'attache", word="سَلَامٌ", trace="لا.fin")]),
 ]
 PAR_ID = {l["id"]: l for l in LETTRES}
 ORDRE = "ba alif lam nun mim dal ta waw ya ra sin kaf fa jim hamza ha tamarbuta maqsura shin zay hha ayn ghayn kha qaf tha dhal sad tta dad zza".split()

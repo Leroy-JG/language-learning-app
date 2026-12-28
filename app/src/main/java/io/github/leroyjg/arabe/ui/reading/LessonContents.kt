@@ -52,7 +52,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -366,19 +365,19 @@ fun TraceContent(screen: TraceScreen, reading: Reading, onReady: () -> Unit) {
     val key = screen.forms[index.coerceIn(screen.forms.indices)]
     val letter = reading.course.letter(screen.letter)
     val form = letter?.forms?.firstOrNull { it.trace == key }
+    val sound = letter?.soundOf(form)
     Lesson(14) {
         ScreenTitle(stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace))
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
         if (screen.memory && letter != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                MiniSpeaker { reading.play(letter.syllables.first()) }
+                MiniSpeaker { sound?.let { reading.play(it) } }
                 Text(letter.name, style = MaterialTheme.typography.headlineSmall)
             }
         }
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(index, screen.forms.size)
         val next: () -> Unit = { if (index < screen.forms.lastIndex) index += 1 else onReady() }
-        val sound = letter?.syllables?.first()
         if (screen.memory) {
             MemoryTrace(key, reading, last = index == screen.forms.lastIndex, onNext = next)
         } else {
@@ -402,11 +401,8 @@ private fun Steps(index: Int, count: Int) {
 private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boolean, onNext: () -> Unit) {
     val shape = reading.course.shapes.getValue(key)
     val scheme = MaterialTheme.colorScheme
-    val density = LocalDensity.current
-    // Le doigt est large : on lui laisse 26 dp d'écart, quelle que soit la taille de la lettre.
-    val tolerance = 26f / 0.42f
     var round by remember(key) { mutableIntStateOf(0) }
-    val state = remember(key, round, density) { TraceState(shape, tolerance) }
+    val state = remember(key, round) { TraceState(shape) }
     var demo by remember(key) { mutableIntStateOf(0) }
     val effects = LocalAppContainer.current.sounds
     val haptics = rememberHaptics()

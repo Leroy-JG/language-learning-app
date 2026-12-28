@@ -50,7 +50,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         if (l.mouth != null && l.mouth !in course.mouth.letters) issue(where, "schéma inconnu : ${l.mouth}")
         if ((l.mouth == null) != (l.gesture == null)) issue(where, "un schéma va avec un geste")
         for (f in l.forms) {
-            if (f.trace != null && course.shapes[f.trace]?.strokes.isNullOrEmpty()) issue(where, "tracé inconnu : ${f.trace}")
+            if (course.shapes[f.trace]?.strokes.isNullOrEmpty()) issue(where, "tracé inconnu : ${f.trace}")
             f.sound?.let { sound(where, it) }
             if (f.word != null) {
                 if ("${f.word}#${l.id}.${f.id}" !in course.words) issue(where, "mot sans dessin : ${f.word}")

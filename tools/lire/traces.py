@@ -5,9 +5,10 @@
     python3 tools/lire/traces.py --planches D  dessine en plus chaque tracé (départ, numéros, flèches), à contrôler à l'œil
 
 Le contour vient de la police de l'app (Noto Naskh), forme par forme, telle que le téléphone l'affiche. Le milieu du trait est calculé
-(squelette) ; l'ordre et le sens sont écrits ici, à la main, d'après deux méthodes d'écriture qui se recoupent (docs/alphabet.md § 9) :
-la boucle tourne dans le sens des aiguilles d'une montre, un trait debout se fait de haut en bas (de bas en haut quand la lettre est
-attachée à celle d'avant), le petit trait du kāf et la barre du ṭāʾ viennent après le corps, les points toujours à la fin.
+(squelette) ; l'ordre et le sens sont écrits ici, à la main, puis vérifiés forme par forme sur la planche fléchée du calligraphe Mamoun
+Sakkal, en naskh elle aussi (docs/alphabet.md § 9). En général : la boucle tourne dans le sens des aiguilles d'une montre, un trait debout
+se fait de haut en bas (de bas en haut quand la lettre est attachée à celle d'avant), le petit trait du kāf, la barre du ṭāʾ et la hamza
+viennent après le corps, les points toujours à la fin.
 
 Bibliothèques : fonttools, uharfbuzz, numpy, scipy, scikit-image, networkx (et Pillow pour les planches).
 """
@@ -104,8 +105,11 @@ CORPS = {
     "uni0643.medi": [[(472, -37, R), (435, -45), (305, -98), (312, -150), (300, -190), (120, -352), (30, -400, R, C), (120, -352), (300, -190), (312, -150), (305, -98),
                       (270, -95), (40, -39), (0, -37, R)], [(415, -622, R), (385, -606), (50, -450), (29, -432), (28, -402)]],
     "uni0644.medi": [[(257, -37, R), (220, -45), (130, -65), (103, -585), (133, -668, R, C), (103, -585), (130, -65), (35, -44), (0, -37, R)]],
-    "uni0647.medi": [[(395, -37, R), (350, -38), (280, -30), (205, -38), (230, -88), (275, -125), (285, -200), (262, -350), (210, -340), (120, -200), (97, -60), (100, 0),
-                      (110, 70), (240, 167), (345, 110), (345, 60), (300, 20), (282, -28), (205, -38), (90, -35), (45, -38), (0, -37, R)]],
+    "uni0645.medi": [[(430, -37, R), (392, -46), (340, -75), (336, -98)],
+                     [(105, -70), (88, -128), (90, -160), (160, -250), (232, -297), (268, -280), (300, -175), (340, -78), (285, -37), (200, -52), (105, -70), (93, -54),
+                      (30, -42), (0, -37, R)]],
+    "uni0647.medi": [[(395, -37, R), (350, -38), (282, -28), (300, 20), (345, 60), (345, 115), (240, 167), (110, 70), (100, 0), (97, -60), (120, -200), (210, -340),
+                      (262, -350), (285, -200), (275, -125), (230, -88), (205, -38), (90, -35), (45, -38), (0, -37, R)]],
     # ---- à la fin d'un mot
     "uni0627.fina": [[(270, -37, R), (225, -45), (140, -85), (112, -590), (142, -668, R)]],
     "uni066E.fina": [[(833, -37, R), (790, -45), (665, -100), (712, -202), (736, -208, R, C), (712, -202), (665, -100), (350, -40), (95, -180), (97, -250), (98, -279, R)]],
@@ -131,13 +135,28 @@ CORPS = {
                       (90, 80), (100, -20), (106, -47, R)]],
     "kafDotlessar.fina": [[(752, -37, R), (710, -44), (618, -75), (597, -590), (625, -668, R, C), (597, -590), (618, -75), (350, -40), (92, -140), (97, -195), (99, -220, R)]],
     "uni0644.fina": [[(604, -37, R), (570, -44), (515, -47), (440, -560), (462, -662, R, C), (440, -560), (505, -60), (505, 60), (250, 217), (95, 60), (102, -20), (107, -47, R)]],
+    "uni0645.fina": [[(547, -37, R), (510, -48), (455, -75), (452, -100)],
+                     [(225, -222), (262, -250), (350, -297), (385, -282), (430, -150), (455, -78), (400, -37), (260, -78), (206, -115), (207, -150), (225, -222),
+                      (165, -207), (100, -145), (90, -90), (124, 220), (130, 285, R)]],
     "uni06BA.fina": [[(602, -37, R), (565, -45), (505, -47), (473, -140), (498, -225, R, C), (473, -140), (505, -47), (515, 30), (250, 217), (92, 60), (100, -20), (107, -47, R)]],
     "uni0647.fina": [[(467, -37, R), (425, -44), (340, -90), (333, -130), (318, -312), (342, -415, R, C), (315, -318), (250, -305), (100, -175), (105, -135), (245, -85), (310, -113),
                       (333, -125)]],
     "uni0648.fina": [[(484, -38, R), (440, -38), (390, -38), (250, -50), (142, -150), (210, -285), (265, -302), (390, -130), (395, -60), (200, 160), (75, 135), (44, 122, R)]],
     "uni0649.fina": [[(706, -37, R), (665, -40), (510, -50), (500, -38), (525, 8), (625, 55), (630, 100), (290, 217), (92, 80), (100, -20), (106, -47, R)]],
+    # ---- لا : la police en dessine les deux lettres à part
+    "uni0644.init.rlig": [[(110, -682, R), (88, -615), (95, -480), (103, -380), (92, -300), (60, -230), (0, -150), (-80, -90), (-135, -72, R)]],
+    "uni0627.fina.rlig": [[(70, -500, R), (115, -443), (145, -432), (300, -300), (360, -232), (440, -110), (445, -85), (400, -53), (250, -40), (185, -38), (142, -37, R)]],
+    "uni0644.medi.rlig": [[(326, -37, R), (290, -42), (240, -52), (198, -85), (192, -200), (180, -415), (168, -585), (200, -668, R, C), (168, -585), (135, -410), (100, -250),
+                           (0, -75), (-100, -38), (-225, -20), (-245, -20, R)]],
+    "uni0627.fina.rlig.2": [[(70, -490, R), (115, -430), (145, -418), (225, -310), (290, -180), (313, -125), (322, -95, R)]],
+    # ---- posés sur une autre lettre, une fois son corps écrit
+    "uni0654": [[(112, -868, R), (107, -890), (75, -907), (40, -893), (12, -850), (13, -830), (48, -810), (62, -795), (115, -800), (136, -812, R, C), (115, -800), (62, -795),
+                 (50, -778), (8, -757), (-6, -742, R)]],
+    "uni0653": [[(266, -812, R), (250, -803), (160, -778), (70, -794), (5, -767), (-12, -757, R)]],
 }
-# ـمـ et ـم (« uni0645.medi », « uni0645.fina ») et لا n'ont pas de tracé : les méthodes ne s'accordent pas sur leur geste (docs/alphabet.md § 9).
+# La hamza de dessous est la même, plus bas.
+CORPS["uni0655"] = [[(x, y + 965, *z) for x, y, *z in s] for s in CORPS["uni0654"]]
+SIGNES = ("uni0653", "uni0654", "uni0655")
 
 _tt = TTFont(str(POLICE))
 _glyphes = _tt.getGlyphSet()
@@ -294,7 +313,7 @@ def traits_du(nom: str) -> list:
     return _traits[nom]
 
 
-def forme(texte: str, tracer: bool = True) -> dict:
+def forme(texte: str) -> dict:
     """Le dessin complet d'une forme : son contour, ses traits dans l'ordre, puis ses points."""
     contour, traits, points, corps = [], [], [], []
     for nom, dx, dy in mise_en_forme(texte):
@@ -307,22 +326,18 @@ def forme(texte: str, tracer: bool = True) -> dict:
                 points.append([int(round(x)), int(round(y)), int(round((q.max(0) - q.min(0)).max() / 2))])
         else:
             corps.append((nom, dx, dy))
-    # Le corps d'abord, le petit kāf ensuite.
-    for nom, dx, dy in sorted(corps, key=lambda c: c[0] == "miniKehehar"):
+    # Le corps d'abord, le petit kāf ou la hamza ensuite ; et de droite à gauche : le lām avant l'alif dans لا.
+    for nom, dx, dy in sorted(corps, key=lambda c: (c[0] == "miniKehehar" or c[0] in SIGNES, -c[1])):
         if nom not in CORPS:
-            tracer = False
-            continue
+            raise SystemExit(f"« {texte} » : le geste de {nom} n'est pas écrit")
         traits += [[[x + dx, y + dy, r] for x, y, r in t] for t in traits_du(nom)]
     tout = np.concatenate([polygone(c) for c in contour])
     (x0, y0), (x1, y1) = tout.min(0), tout.max(0)
-    d = {"contour": svg(contour), "cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]}
-    if tracer and traits:
+    d = {"contour": svg(contour), "cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], "traits": traits}
+    if points:
         # Les points se posent de droite à gauche, les deux du bas d'abord pour ث et ش (l'app accepte n'importe quel ordre).
-        bas = max((p[1] for p in points), default=0)
-        points.sort(key=lambda p: (bas - p[1] > 45, -p[0]))
-        d["traits"] = traits
-        if points:
-            d["points"] = points
+        bas = max(p[1] for p in points)
+        d["points"] = sorted(points, key=lambda p: (bas - p[1] > 45, -p[0]))
     return d
 
 
@@ -336,7 +351,9 @@ def tout() -> dict:
             formes[f"{l}.{nom}"] = forme("\u06d5" if l == "ه" and nom == "seule" else modele.format(l))
     formes["ة.seule"], formes["ة.fin"] = forme("ة"), forme(Z + "ة")
     formes["ى.seule"], formes["ى.fin"] = forme("ى"), forme(Z + "ى")
-    formes["ء.seule"] = forme("ء")
+    formes |= {f"{h}.seule": forme(h) for h in "ءأإآؤ"}
+    formes["ئ.debut"] = forme("ئ" + Z)
+    formes["لا.seule"], formes["لا.fin"] = forme("لا"), forme(Z + "لا")
     return formes
 
 
@@ -364,7 +381,7 @@ def planches(formes: dict, dossier: Path) -> None:
                     q = [pos(p) for p in polygone(c)]
                     aire = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, q[1:] + q[:1]))
                     d.polygon(q, fill=(214, 214, 214) if aire > 0 else "white")
-            for t, tr in enumerate(f.get("traits", [])):
+            for t, tr in enumerate(f["traits"]):
                 q = [pos(p) for p in tr]
                 for j, (a, b) in enumerate(zip(q, q[1:])):
                     u = j / max(1, len(q) - 2)
@@ -383,7 +400,7 @@ def planches(formes: dict, dossier: Path) -> None:
                 x, y = pos(p)
                 d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(170, 60, 160))
                 d.text((x, y), str(j + 1), fill="white", font=ImageFont.load_default(13), anchor="mm")
-            d.text(((i % cols) * w + 8, (i // cols) * h + 6), n + ("" if "traits" in f else "  (pas de tracé)"), fill="black", font=ImageFont.truetype(str(POLICE), 26))
+            d.text(((i % cols) * w + 8, (i // cols) * h + 6), n, fill="black", font=ImageFont.truetype(str(POLICE), 26))
             d.rectangle([(i % cols) * w, (i // cols) * h, (i % cols + 1) * w, (i // cols + 1) * h], outline=(230, 230, 230))
         img.save(dossier / f"traces-{debut // 15}.png")
 
@@ -396,8 +413,7 @@ def main() -> None:
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     lignes = ",\n".join(f'{json.dumps(n, ensure_ascii=False)}:{json.dumps(f, ensure_ascii=False, separators=(",", ":"))}' for n, f in formes.items())
     SORTIE.write_text("{\n" + lignes + "\n}\n", encoding="utf-8")
-    sans = [n for n, f in formes.items() if "traits" not in f]
-    print(f"{len(formes)} formes, {len(formes) - len(sans)} avec leur tracé (sans : {' '.join(sans)}) ; {SORTIE.stat().st_size // 1024} Ko")
+    print(f"{len(formes)} formes, {sum(len(f['traits']) for f in formes.values())} traits ; {SORTIE.stat().st_size // 1024} Ko")
     if a.planches:
         planches(formes, a.planches)
 
