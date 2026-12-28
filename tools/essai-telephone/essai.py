@@ -448,7 +448,7 @@ class Essai:
         self.voir("Réviser", toucher=True)
         self.dire("la fenêtre du jour, puis celle qui explique Réviser")
         for _ in range(12):
-            vu = self.voir("Voir", "Je savais", "Retrouve la lettre", "Comment ça s'écrit ?", "Continuer", "Révision terminée !")
+            vu = self.voir("Voir", "Je savais", "Retrouve la lettre", "Trace la lettre que tu entends", "Comment ça s'écrit ?", "Continuer", "Révision terminée !")
             if "Révision terminée !" in vu:
                 break
             if "Je savais" in vu:
@@ -457,6 +457,11 @@ class Essai:
                 self.voir("Continuer", toucher=True)
             elif "Voir" in vu:
                 self.voir("Voir", toucher=True)
+            elif "Trace la lettre que tu entends" in vu:
+                self.ecrire(json.loads((RACINE / "app/src/main/assets/content/lire/traces.json").read_text(encoding="utf-8"))["ب.seule"])
+                self.voir("Vérifier", toucher=True)
+                self.voir("Continuer")
+                Path(f"reviser-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
             else:
                 # Un choix : la première case d'arabe ; juste ou non, la séance continue.
                 for texte, x, y in self.t.ecran():

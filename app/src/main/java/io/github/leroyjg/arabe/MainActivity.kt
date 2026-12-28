@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.ThemeMode
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.ui.LoadingScreen
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
@@ -77,10 +78,13 @@ class MainActivity : ComponentActivity() {
                     ),
                 ) {
                     val contentState by container.content.state.collectAsStateWithLifecycle()
+                    val letters by container.content.reading.collectAsStateWithLifecycle()
+                    // « Lire l'arabe », lu en premier, s'ouvre sans attendre tous les autres cours.
+                    val opening = contentState == ContentState.Loading && (settings.world != World.READING || letters == null)
                     Box(Modifier.fillMaxSize()) {
                         AppNavHost()
                         // Écran d'ouverture tant que les cours se chargent, puis fondu vers l'app.
-                        AnimatedVisibility(visible = contentState == ContentState.Loading, enter = EnterTransition.None, exit = fadeOut()) {
+                        AnimatedVisibility(visible = opening, enter = EnterTransition.None, exit = fadeOut()) {
                             LoadingScreen()
                         }
                     }

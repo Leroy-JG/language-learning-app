@@ -409,7 +409,8 @@ lettres (`ا ل ك ط`), le haut des petits corps (les dents), **la ligne d'écr
 
 Les hauteurs sont celles de la police de l'app, pas des chiffres choisis (`Ruling`, `ReadingShapes.kt`, en millièmes de cadratin) : `ا` monte à 671, les petits corps à 340, les queues descendent de 255 à
 305, un point fait 138 de haut (un `ا` d'environ cinq points, l'une des mesures traditionnelles du naskh ; elles varient d'une source à l'autre). La lettre garde donc sa vraie taille : un `د` est petit, un
-`ل` monte jusqu'en haut. Seules les lettres à hamza sur un alif dépassent la première ligne : la page leur fait de la place.
+`ل` monte jusqu'en haut. Seules les lettres à hamza sur un alif dépassent la première ligne : la page leur fait de la place. La page a 310 dp de haut, un peu moins sur un petit écran (230 au moins,
+`rememberPageHeight`) : les boutons du dessous doivent rester en vue.
 
 ### Écrire cinq fois
 

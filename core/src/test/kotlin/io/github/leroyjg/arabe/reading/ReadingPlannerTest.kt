@@ -93,7 +93,7 @@ class ReadingPlannerTest {
     @Test
     fun `les autres choix ont été appris, et aucun ne serait juste aussi`() {
         val sameSound = listOf(setOf("alif", "maqsura"), setOf("ta", "tamarbuta"))
-        for (count in listOf(4, 12, 25, 45, course.lessons.size)) {
+        for (count in listOf(1, 2, 3, 4, 12, 25, 45, course.lessons.size)) {
             val completed = course.lessons.take(count).map { it.id }.toSet()
             val known = course.lessons.take(count).flatMap { it.introduces }.toSet()
             val cards = course.lessons.take(count).flatMap { it.cards }
@@ -138,6 +138,23 @@ class ReadingPlannerTest {
     @Test
     fun `chaque carte donne une question à chaque étape`() {
         for (key in course.deck.cards.keys) for (stability in listOf(1.0, 5.0, 15.0)) for (reps in 1..6) assertNotNull(question(card(key, stability, reps)), "$key $stability $reps")
+    }
+
+    @Test
+    fun `dès la première leçon, chaque carte à revoir donne une vraie question`() {
+        for (count in 1..12) {
+            val completed = course.lessons.take(count).map { it.id }.toSet()
+            for (key in course.lessons.take(count).flatMap { it.cards }) for (reps in 1..3) {
+                val q = assertNotNull(question(card(key, 1.0, reps), completed), "$key après $count leçons")
+                if (q is PickQuestion) assertTrue(q.choices.size > 1, "$key après $count leçons : un seul choix")
+            }
+        }
+        // Le lendemain de la première leçon : bâ' à tracer, et le « a » à dire.
+        val first = course.lessons.first()
+        val made = planner.unlockedBy(first, emptySet()).map { scheduler.create(it.key, it.kind, it.grade, today) }
+        val session = planner.session(made, setOf(first.id), today + 1, Random(1))
+        assertEquals(planner.forToday(made, today + 1).size, session.size)
+        assertTrue(session.any { it is DrawQuestion && it.card.letter?.id == "ba" })
     }
 
     @Test

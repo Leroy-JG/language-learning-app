@@ -113,6 +113,8 @@ fun DailyReview(onStart: () -> Unit) {
     val due = remember(memory, today) { planner.forToday(memory, today) }
     LaunchedEffect(today, due.isEmpty()) {
         if (due.isEmpty() || settings.greetedDay == today) return@LaunchedEffect
+        // L'accueil d'abord, la fenêtre juste après.
+        delay(600)
         open = true
         container.settings.update { it.copy(greetedDay = today) }
     }

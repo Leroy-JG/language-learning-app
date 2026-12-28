@@ -120,17 +120,20 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
     private fun hearSign(card: ReadingCard, sign: Sign, memory: ReviewCard, stage: ReadingStage, known: Known): ReadingQuestion? {
         val sample = sample(sign, memory, known) ?: return null
         val others = sample.others.filter { known.canRead(it) }.take(if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3)
-        if (others.isEmpty()) return null
+        // Après la toute première leçon, aucun autre signe à lui opposer : on le montre, à l'élève de le dire.
+        if (others.isEmpty()) return SayQuestion(card, stage, sample.ar)
         return PickQuestion(card, stage, sound = sample.ar, answer = sample.ar, choices = listOf(sample.ar) + others)
     }
 
     private fun hearLetter(card: ReadingCard, letter: Letter, memory: ReviewCard, stage: ReadingStage, known: Known, random: Random): ReadingQuestion {
         val word = if (stage == ReadingStage.KNOWN && !letter.keepsName) letter.words.takeIf { it.isNotEmpty() }?.let { it[memory.reps % it.size] } else null
         // En cours : on trace. Bien sue : une fois sur deux, on choisit parmi les sons proches.
-        val draw = stage == ReadingStage.LEARNING || (stage == ReadingStage.KNOWN && memory.reps % 2 == 0)
+        // Une seule lettre vue : rien parmi quoi choisir, on la trace aussi.
+        val rivals = distractors(letter, stage, known, random)
+        val draw = stage == ReadingStage.LEARNING || (stage == ReadingStage.KNOWN && memory.reps % 2 == 0) || rivals.isEmpty()
         if (draw) return DrawQuestion(card, stage, letter.soundOf(null, memory.reps), letter.forms.first().trace, word)
         val count = if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3
-        val others = distractors(letter, stage, known, random).take(count)
+        val others = rivals.take(count)
         val form = if (stage == ReadingStage.NEW && memory.reps <= 1) letter.forms.first() else letter.forms[random.nextInt(letter.forms.size)]
         return PickQuestion(card, stage, letter.soundOf(form, memory.reps), answer = form.show, choices = listOf(form.show) + others.map { it.like(form) }, word = word)
     }
