@@ -100,7 +100,7 @@ fois, car le mot seul laisse croire qu'elles ne s'attachent à rien.
 
 | Sorte de leçon | Ce qu'on y fait |
 |---|---|
-| **Une lettre** | écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres |
+| **Une lettre** | son nom, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres |
 | **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
 | **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
 | **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
@@ -112,7 +112,7 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 
 ### Chapitre par chapitre
 
-**1. Tes premiers mots** — `ب ا ل ن`, « a », « i », « ou », « a » long, `◌ٌ` (7 leçons, 22 cartes)
+**1. Tes premiers mots** — `ب ا ل ن`, « a », « i », « ou », « a » long, `◌ٌ` (7 leçons, 31 cartes)
 1. De droite à gauche : `ب` et le « a » (`بَ`)
 2. `ن`, puis « i » et « ou » (`بِ بُ`, `نِ نُ`)
 3. `ل`, et comment les lettres s'attachent : `ل` + `ب` + `ن`
@@ -121,24 +121,24 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 6. Lecture : `لَا`, `بَابٌ`, `لَبَنٌ`
 7. Bilan
 
-**2. S'arrêter sur une lettre** — `م د ت`, sukūn (6 leçons, 11 cartes)
+**2. S'arrêter sur une lettre** — `م د ت`, sukūn (6 leçons, 15 cartes)
 1. `م`  2. `د`, la deuxième lettre orpheline  3. `ت` : un même dessin, des points différents (`ب ت ن`)
 4. Le sukūn : `مَنْ`, `مِنْ`  5. Lecture : `مَا`, `بَلَدٌ`, `بِنْتٌ`  6. Bilan
 
-**3. Les sons longs** — `و ي ر س` (8 leçons, 18 cartes)
+**3. Les sons longs** — `و ي ر س` (8 leçons, 24 cartes)
 1. `و`, et le « ou » long  2. `ي`, et le « i » long  3. L'oreille : court ou long ?  4. `ر`, le r roulé (schéma)  5. `س`
 6. « ay » et « aw » : `بَيْتٌ`, `يَوْمٌ`  7. Lecture : `وَلَدٌ`, `سَرِيرٌ`, `دَرْسٌ`, `رَسُولٌ`  8. Bilan
 
-**4. Appuyer une lettre** — `ك ف ج`, shadda (7 leçons, 16 cartes)
+**4. Appuyer une lettre** — `ك ف ج`, shadda (7 leçons, 21 cartes)
 1. `ك`  2. `ف`  3. `ج`  4. La shadda, et où se place la voyelle avec elle
 5. L'oreille : `كَتَبَ`, `كَاتَبَ`, `كَتَّبَ`  6. Lecture : `كِتَابٌ`, `مَسْجِدٌ`, `سُكَّرٌ`, `مُدَرِّسٌ`  7. Bilan
 
-**5. La hamza et les fins de mots** — `ه ء ة ى` (7 leçons, 14 cartes)
+**5. La hamza et les fins de mots** — `ه ء ة ى` (7 leçons, 18 cartes)
 1. La hamza, seule ou portée : `ء أ إ` (schéma : les étages de la gorge)  2. `آ ؤ ئ` : le dessin change, pas le son de la hamza
 3. `ه`, la lettre qui change le plus de forme  4. `ة`, à la fin des mots  5. `ى`, un « a » long sans points
 6. Lecture : `أَبٌ`, `مَاءٌ`, `هُوَ`, `سَمَكَةٌ`, `إِلَى`  7. Bilan
 
-**6. La gorge** — `ش ز ح ع` (7 leçons, 16 cartes)
+**6. La gorge** — `ش ز ح ع` (7 leçons, 18 cartes)
 1. `ش` et `ز`, deux faciles pour souffler  2. `ح` (schéma : gorge ouverte ou serrée)  3. L'oreille : `ه` ou `ح` ?  4. `ع` et ses quatre dessins
 5. L'oreille : hamza ou `ع` ?  6. Lecture : `شَمْسٌ`, `حِمَارٌ`, `عَيْنٌ`, `زَهْرَةٌ`  7. Bilan
 
@@ -151,13 +151,13 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 1. Léger ou lourd : d'abord l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
 6. L'oreille : les quatre couples `س ص`, `ت ط`, `د ض`, `ذ ظ`  7. Lecture : `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ`  8. Bilan : les 28 lettres sont vues
 
-**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 6 cartes)
+**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 8 cartes)
 1. `الْقَمَرُ` : le « l » se dit  2. `الشَّمْسُ` : le « l » se tait  3. L'alif qui disparaît quand on enchaîne : `بَابُ الْبَيْتِ`
 4. « an » et « in » : `شُكْرًا`, `◌ٍ`  5. Un nom qui se lit à sa façon : `اللَّهُ`  6. Lecture de petits groupes  7. Bilan
 On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 (chapitre 3).
 
 **10. Tu sais lire** — l'alphabet (6 leçons, pas de carte nouvelle)
-1. Les 28 lettres dans l'ordre  2. Leurs noms (`أَلِفٌ`, `بَاءٌ`…)  3. Toutes les formes, en jeu de mémoire
+1. Les 28 lettres dans l'ordre  2. Leurs noms, déjà connus, à réciter dans l'ordre  3. Toutes les formes, en jeu de mémoire
 4. Lire des phrases : `هٰذَا كِتَابٌ.`, `الْبَابُ مَفْتُوحٌ.`  5. Lire un petit texte  6. Le grand bilan, puis la porte du tome 1
 
 Mots du tome 1 que l'élève sait lire à la fin de chaque chapitre : 4, 12, 39, 96, 183, 282, 372, 445, 523. Tous les mots cités ci-dessus sont
@@ -176,31 +176,47 @@ Proposé, à confirmer :
 - À la fin du chapitre 10, l'app propose d'ouvrir le tome 1 ; les lettres restent accessibles.
 - La série de jours, le temps d'étude et la sauvegarde sont communs : on ne repart pas de zéro en arrivant au tome 1.
 
-### Réviser les lettres : un Anki à part
+### Réviser les lettres : un Anki à part, dans les deux sens
 
-**Décision de l'utilisateur (28 décembre)** : des cartes à retourner, où l'élève **se juge lui-même**. Une carte montre une lettre, une forme particulière ou un
-signe, et rien d'autre ; il doit savoir de quoi il s'agit et le dire à voix haute. Même moteur que le reste de Loura (FSRS), séance de 5 minutes au plus.
+**Décision de l'utilisateur (28 décembre)** : des cartes de lettres, de formes particulières et de signes, et rien d'autre. Même moteur que le reste de
+Loura (FSRS), séance de 5 minutes au plus. **179 cartes**, ajoutées au fil des leçons terminées.
 
-| Cartes | Nombre | Exemple |
-|---|---|---|
-| Une par **forme** de lettre (seule, début, milieu, fin) | 100 | `ب`, `بـ`, `ـبـ`, `ـب` ; deux formes seulement pour les lettres orphelines |
-| Formes particulières | 12 | `ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا` |
-| **Signes** | 20 | voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif, article, `اللَّهُ` |
-
-- **Devant** : la forme seule, en grand. L'élève la dit, puis touche « Voir ».
-- **Derrière** : le son joué, le nom de la lettre, le rappel du geste, et la forme dans un vrai mot (`ـعـ` : `نَعَمْ`), à écouter.
-- **Deux boutons** : « Je ne savais pas » / « Je savais ». Pas les quatre d'Anki : un débutant ne sait pas les départager.
+**Sens 1 : voir → dire (132 cartes)**, une par forme : 100 formes de lettres (deux seulement pour les orphelines), 12 formes particulières
+(`ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا`), 20 signes (voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif,
+article, alif de liaison, `اللَّهُ`).
+- **Devant** : la forme seule, sans dire laquelle des quatre. L'élève trouve la lettre et dit son son à voix haute, puis touche « Voir ».
+- **Derrière** : le son joué, le nom, la forme (« au milieu d'un mot »), le rappel du geste, et un vrai mot à écouter (`ـعـ` : `نَعَمْ`).
+- Il se juge : « Je ne savais pas » / « Je savais ». Pas les quatre boutons d'Anki : un débutant ne sait pas les départager.
 - Le signe change de lettre à chaque passage (`بُ`, puis `نُ`) : sinon on retient l'image de la carte, pas le signe.
-- Plus de cartes pour les noms des lettres : le nom est au dos.
 
-**Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. La carte demande donc
+**Sens 2 : entendre → retrouver (47 cartes)**, une par lettre et non par forme : 28 lettres, 4 formes particulières (hamza, `ة`, `ى`, `لا`), 15 signes
+(ceux qui s'entendent ; ni le petit alif, qui sonne comme `ا`, ni l'article, l'alif de liaison et `اللَّهُ`).
+- **Devant** : le nom de la lettre en lettres latines, et la voix qui dit le nom puis le son. La lettre n'est pas montrée.
+- **Réponse** : la choisir parmi d'autres, ou la **tracer** de mémoire sur une page blanche. Un signe se choisit toujours.
+
+La difficulté monte avec la carte (proposé) :
+
+| La carte est… | L'élève a | Il répond en |
+|---|---|---|
+| nouvelle | le nom et la voix | choisissant parmi 2, puis 4 lettres, sous n'importe laquelle des formes déjà vues |
+| en cours | le nom et la voix | traçant la lettre seule |
+| bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
+
+La dernière étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
+dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
+
+**Qui note ?** Un choix : l'app. Un tracé : le modèle vient se poser sur le dessin de l'élève, qui se juge avec les deux mêmes boutons. Il peut se faire
+confiance ici, car son erreur se voit (un point oublié, une boucle à l'envers). Une reconnaissance automatique refuserait parfois une lettre juste.
+
+**Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. Le sens 1 demande donc
 « savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
 
-**Proposé, en discussion** : 15 cartes d'écoute en plus, les seules que l'app note (on entend un son, on touche la bonne lettre parmi deux : `ه` ou `ح`, `س`
-ou `ص`, court ou long). Celui qui n'entend pas la différence se croit juste en disant `ه` pour `ح`, et aucune carte à retourner ne le lui montrera.
-Soit 147 cartes ; les nombres du § 4 les comptent.
+**Les noms en lettres latines**, écrits pour un Français : « djîm », « chîn », « khâ », « ghayn ». Deux couples ont le même nom à l'oreille d'un débutant :
+`ه` / `ح` (« hâ ») et `ت` / `ط` (« tâ »). On ajoute un repère : « hâ, le souffle » et « hâ, la gorge serrée » ; « tâ » et « tâ, le t lourd ». Pas d'alphabet
+phonétique international : ce serait un second code à apprendre avant l'arabe.
 
-L'onglet montre aussi les 28 lettres, chacune avec son trait de maîtrise.
+Les deux cartes d'une même lettre ne tombent jamais dans la même séance : la première donnerait la réponse de la seconde. L'onglet montre aussi les 28
+lettres, chacune avec son trait de maîtrise.
 
 ### Pour le code, le moment venu
 
@@ -240,7 +256,7 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 - ~~Qui enregistre les sons~~ : la voix de Google (§ 6).
 - ~~Deux dispositifs séparés, chacun avec son Réviser ; ni grammaire ni vocabulaire ; comparaison avec les sons du français~~ : décidé (§ 3 à 5).
 - **Le détail des dix chapitres (§ 4) : en discussion.** Ni maquette ni code avant son accord.
-- Les 15 cartes d'écoute (§ 5).
+- Les trois étapes du sens 2, et le nom qui disparaît à la fin (§ 5).
 - Les points « à confirmer » du § 5, et la description de `ض` (§ 3).
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
