@@ -345,7 +345,9 @@ class Essai:
             grand = min(130 * dp / cote, 0.72 * dp)
             if i and cote * k < 95 * dp and grand > 1.2 * k:
                 pres = lambda p: (round((g + d) / 2 + (p[0] - (bords[0] + bords[2]) / 2) * grand), round((h + b) / 2 + (p[1] - (bords[1] + bords[3]) / 2) * grand))
-            points = [pres(p) for p in trait[::3]] + [pres(trait[-1])]
+            # Un point sur trois, et chaque demi-tour : l'encre attend qu'on aille jusqu'au bout de la dent.
+            coins = {j for j in range(1, len(trait) - 1) if sum((trait[j][c] - trait[j - 1][c]) * (trait[j + 1][c] - trait[j][c]) for c in (0, 1)) < 0}
+            points = [pres(p) for j, p in enumerate(trait) if j % 3 == 0 or j in coins or j == len(trait) - 1]
             gestes += [f"input swipe {a[0]} {a[1]} {z[0]} {z[1]} 250" for a, z in zip(points, points[1:])]
         gestes += [f"input tap {x} {y}" for x, y in map(place, forme.get("points", []) if rang is None else [])]
         self.t.sh("; ".join(gestes), attente=600)
