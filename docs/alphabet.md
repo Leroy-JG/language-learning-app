@@ -298,7 +298,7 @@ sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à deman
 
 **Les noms, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : `--demander`, lancé sur l'environnement qui a la clé, a demandé six
 prises de chacun des 32 noms et 54 mots porteurs (1 485 caractères comptés). `--garder` juge chaque prise telle que l'app la jouera (rien de coupé, seulement la même force que
-les syllabes) et garde la meilleure. Résultat : 31 noms sur 32 bien reconnus, dont `ة`, `ى` et `لا`, qui n'en avaient aucun ; la hamza n'a plus de doute. « Sâd » reste la
+les syllabes) et garde la mieux entendue, parmi celles qui partent tout de suite (certaines s'ouvraient sur une demi-seconde de souffle). Résultat : 31 noms sur 32 bien reconnus, dont `ة`, `ى` et `لا`, qui n'en avaient aucun ; la hamza n'a plus de doute. « Sâd » reste la
 découpe d'avant : dans les six prises, le « d » de la fin paraît lourd à notre outil (la voyelle l'est). `validateContent` refuse désormais une lettre sans nom.
 Les mots porteurs donnent aussi 17 des 18 syllabes rares ; il ne manque que `ثٍ`, qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo.
 Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app).

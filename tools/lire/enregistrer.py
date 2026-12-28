@@ -16,6 +16,8 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
+
 RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(RACINE / "tools"), str(RACINE / "tools/ecoute"), str(RACINE / "tools/lire")]
 import sons  # noqa: E402
@@ -73,8 +75,16 @@ def demander(sec: bool) -> int:
     return 1 if rates else 0
 
 
+def depart(prise: Path) -> float:
+    """Quand la voix commence vraiment, en secondes : certaines prises s'ouvrent sur une demi-seconde de souffle."""
+    y = sons.pcm(prise)
+    bloc = int(0.02 * sons.HZ)
+    niveau = np.sqrt(np.convolve(y**2, np.ones(bloc) / bloc, "same"))
+    return float(np.argmax(niveau > 0.05 * niveau.max())) / sons.HZ
+
+
 def garder() -> int:
-    """La prise que le juge entend le mieux ; à égalité, celle dont la durée est la plus ordinaire."""
+    """La prise que le juge entend le mieux, et qui part tout de suite."""
     sons._pret()
     manque, finies = 0, Path(tempfile.mkdtemp())
     for l in NOMS:
@@ -92,13 +102,15 @@ def garder() -> int:
             except Exception as e:  # noqa: BLE001 : une prise illisible ne compte pas
                 print("  ", p.name, e)
                 continue
-            notes.append((sum(1 for f in q["fautes"] if f[3] < 0.2), -q["note"], p.stat().st_size, p, q))
-        notes.sort(key=lambda x: x[:2])
+            notes.append((sum(1 for f in q["fautes"] if f[3] < 0.2), -q["note"], depart(p), p, q))
         if not notes:
             manque += 1
             continue
-        fautes, note, _, p, q = notes[0]
-        print(cle, p.name, "note", round(-note, 2), "fautes", q["fautes"], "| autres", [round(-n[1], 2) for n in notes[1:]])
+        # Partir 0,1 s après la plus prompte des prises coûte 0,3 ; 0,06 s ne s'entend pas.
+        prompte = min(n[2] for n in notes)
+        notes.sort(key=lambda n: (n[0], n[1] + 3 * max(0.0, n[2] - prompte - 0.06)))
+        fautes, note, debut, p, q = notes[0]
+        print(cle, p.name, "note", round(-note, 2), f"voix à {debut:.2f} s", "fautes", q["fautes"], "| autres", [(round(-n[1], 2), round(n[2], 2)) for n in notes[1:]])
         if fautes:
             print("   aucune prise nette : on garde la découpe d'un mot")
         else:
