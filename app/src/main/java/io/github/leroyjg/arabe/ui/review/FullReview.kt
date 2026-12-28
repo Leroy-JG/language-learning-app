@@ -156,7 +156,7 @@ class FullReviewPlan(
             CardKind.ITEM -> listOfNotNull(key?.let { GradedKey(it, CardKind.ITEM, ReviewRules.itemGrade(missed = missed, remark = remark)) })
             CardKind.GRAMMAR -> listOfNotNull(key?.let { topic -> grammarGrader.answer(topic, missed)?.let { GradedKey(topic, CardKind.GRAMMAR, it) } })
             CardKind.CONJUGATION -> conjugation?.answer(screen, missed, remark, wrongParts).orEmpty()
-            null -> emptyList()
+            CardKind.READING, null -> emptyList()
         }
     }
 }
@@ -253,7 +253,7 @@ fun FullReviewScreen(onClose: () -> Unit, onOpenLesson: (String) -> Unit) {
                     when (plan.modules[screen.id]) {
                         CardKind.ITEM -> key?.let { Immersion.levelOfItem(course, it) }
                         CardKind.GRAMMAR -> key?.let { immersionOfTopic(course, it) }
-                        CardKind.CONJUGATION, null -> null
+                        CardKind.CONJUGATION, CardKind.READING, null -> null
                     } ?: Immersion.MIN
                 },
                 // Sans voyelles, كتبت vaut quatre personnes : la conjugaison les montre toujours.

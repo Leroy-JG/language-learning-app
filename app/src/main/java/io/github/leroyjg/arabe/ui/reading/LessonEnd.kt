@@ -1,0 +1,131 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
+package io.github.leroyjg.arabe.ui.reading
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.audio.SoundEffects
+import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.reading.LessonKind
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingLesson
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.LouraFlag
+import io.github.leroyjg.arabe.ui.LouraTrophy
+import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.activity.Confetti
+import io.github.leroyjg.arabe.ui.theme.AppTheme
+import java.time.LocalDate
+
+/** Au bout de combien de leçons dans la journée on propose de s'arrêter : la mémoire a besoin d'une nuit. */
+private const val ENOUGH_FOR_TODAY = 3
+
+/** La fin d'une leçon : ce qu'on sait de plus, où l'on en est, et le pas suivant, ou une pause. */
+@Composable
+fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, onClose: () -> Unit, onNextLesson: (String) -> Unit) {
+    val container = LocalAppContainer.current
+    val scheme = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
+    val course = reading.course
+    val haptics = rememberHaptics()
+    val pop = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        container.sounds.play(SoundEffects.Effect.COMPLETE)
+        haptics.success()
+        pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessLow))
+    }
+    var today by remember { mutableStateOf(1) }
+    LaunchedEffect(Unit) {
+        container.progress.idle()
+        today = container.progress.activitiesOn(LocalDate.now().toEpochDay()).filter { it.startsWith(ReadingCourse.LESSON_PREFIX) }.distinct().size
+        // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
+        container.badges.evaluate()
+    }
+    val next = course.next(completed)
+    val chapter = course.chapterOf(lesson.id)!!
+    val chapterDone = lesson.kind == LessonKind.REVIEW && chapter.lessons.all { it.id in completed }
+    val learned = lesson.introduces.mapNotNull { id -> course.letter(id)?.let { it.ar to it.name } ?: course.sign(id)?.let { it.samples.first().ar to it.name } }
+    val known = course.knownLetters(completed).size
+
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxSize().fullScreen().verticalScroll(rememberScrollState()).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
+        ) {
+            if (chapterDone) LouraTrophy(Modifier.scale(pop.value), size = 128.dp) else LouraFlag(Modifier.scale(pop.value), size = 104.dp)
+            Text(
+                if (next == null) stringResource(R.string.reading_finished) else if (chapterDone) stringResource(R.string.reading_end_chapter, chapter.number) else stringResource(R.string.reading_end),
+                style = MaterialTheme.typography.headlineMedium,
+                color = colors.text(colors.correct),
+                textAlign = TextAlign.Center,
+            )
+            if (chapterDone) Prose(stringResource(R.string.reading_end_chapter_text, chapter.goal.replaceFirstChar { it.lowercase() }), style = MaterialTheme.typography.titleMedium)
+            if (learned.isNotEmpty()) {
+                Text(stringResource(R.string.reading_end_learned), style = MaterialTheme.typography.titleMedium)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        learned.forEach { (ar, name) -> SoundTile(reading, ar, Modifier.widthIn(min = 96.dp), label = name) }
+                    }
+                }
+            }
+            if (known > 0) Text(pluralStringResource(R.plurals.reading_letters_known, known, known), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
+            val pause = today >= ENOUGH_FOR_TODAY && next != null
+            Prose(
+                stringResource(if (pause) R.string.reading_end_pause else if (lesson.cards.isNotEmpty()) R.string.reading_end_cards else R.string.reading_end_well),
+                Modifier.widthIn(max = 420.dp),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Spacer(Modifier.height(6.dp))
+            when {
+                next == null -> LouraButton(stringResource(R.string.continue_), onClick = onClose, modifier = Modifier.fillMaxWidth())
+                pause -> {
+                    LouraButton(stringResource(R.string.reading_end_stop), onClick = onClose, modifier = Modifier.fillMaxWidth())
+                    QuietButton(onClick = { onNextLesson(next.id) }) { Text(stringResource(R.string.reading_end_more)) }
+                }
+                else -> {
+                    LouraButton(stringResource(R.string.reading_end_next), onClick = { onNextLesson(next.id) }, modifier = Modifier.fillMaxWidth())
+                    QuietButton(onClick = onClose) { Text(stringResource(R.string.reading_end_enough)) }
+                }
+            }
+        }
+        if (chapterDone || learned.isNotEmpty()) {
+            Confetti(listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary), Modifier.fillMaxSize(), count = if (chapterDone) 150 else 70)
+        }
+    }
+}

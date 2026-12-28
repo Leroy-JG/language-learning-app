@@ -16,6 +16,9 @@ import androidx.room.Transaction
 import androidx.room.Upsert
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingLesson
+import io.github.leroyjg.arabe.reading.ReadingPlanner
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Completion
 import io.github.leroyjg.arabe.review.Grade
@@ -189,6 +192,16 @@ class ReviewRepository(val dao: ReviewDao, val scheduler: ReviewScheduler = Revi
                 val known = dao.allCards().map { it.key }.toSet()
                 val graded = ReviewRules.afterActivity(course, activity, itemResults, score, known)
                 apply(graded.map { it to today() }, SOURCE_LESSON)
+            }
+        })
+    }
+
+    /** Fin d'une leçon de « Lire l'arabe » : ses cartes de lettres reviendront dès demain. */
+    fun afterReadingLesson(course: ReadingCourse, lesson: ReadingLesson) {
+        track(writes.launch {
+            lock.withLock {
+                val known = dao.allCards().map { it.key }.toSet()
+                apply(ReadingPlanner(course, scheduler).unlockedBy(lesson, known).map { it to today() }, SOURCE_LESSON)
             }
         })
     }

@@ -1,0 +1,428 @@
+# Lire l'arabe : le module de l'alphabet
+
+**Écrit dans l'app le 28 décembre** : dix chapitres, 72 leçons, 179 cartes, le tracé au doigt, la bouche en coupe, les sons, un accueil et un Réviser à
+part. Décision de l'utilisateur : le contenu est le nôtre, il n'est repris d'aucun site ni d'aucun manuel. Les sources citées ici servent à choisir la
+méthode et à vérifier les faits, pas à être copiées.
+
+Où regarder : le contenu et les choix, § 3 à 5 ; les sons, § 6 ; **le tracé, § 9** ; la bouche, § 10 ; le code et les outils, § 11.
+
+Public : un adulte francophone qui ne connaît aucune lettre. But : lire n'importe quel mot vocalisé, puis ouvrir le chapitre 1 du tome 1.
+
+## 1. Ce que dit la recherche
+
+| Question | Ce qu'on a trouvé | Ce qu'on en fait |
+|---|---|---|
+| Écrire aide-t-il à lire ? | Oui, c'est le résultat le plus net. 42 adultes ont appris 20 lettres arabes en 6 séances : ceux qui les écrivaient à la main ont appris plus vite et mieux que ceux qui les tapaient ou les regardaient, y compris pour lire des mots, ce qu'on ne leur avait pas fait travailler [1] | Tracer chaque lettre au doigt, et inviter à l'écrire aussi sur papier (l'étude portait sur le papier, pas sur l'écran) |
+| Peu de lettres longtemps, ou un rythme vif avec des retours ? | Une lettre par jour avec plusieurs passages fait mieux qu'une lettre par semaine (enfants, étude menée par les auteurs de la méthode) [2] | 3 à 5 lettres par chapitre, et les anciennes reviennent dans chaque leçon |
+| Lettres qui se ressemblent : ensemble ou séparées ? | Mélanger des choses proches aide à les distinguer, surtout sur plusieurs jours ; au tout premier contact, mieux vaut les voir une à une [3]. Pas d'étude trouvée sur les lettres arabes | On présente séparément, puis on oppose (`ب` / `ت` / `ن`) |
+| Les points | Environ 80 % des lettres partagent leur dessin avec une autre : les points portent la différence [4] | « Un dessin, puis des points » est enseigné comme une règle |
+| Les sons de la gorge | Des francophones ont mieux perçu et mieux dit le `ع` après avoir **fait** un mouvement ; regarder quelqu'un le faire n'a rien donné [5] | Une consigne à faire soi-même (« souffle comme sur une vitre »), jamais un simple schéma |
+| Voyelle brève ou longue | Des hébréophones, dont la langue n'oppose pas les longueurs, les distinguent moins bien et moins vite [6]. Le français ne les oppose pas non plus : même difficulté probable | La longueur (`كَتَبَ` / `كَاتَبَ`) est travaillée à l'oreille dès le début, et tout au long du module |
+| Les voyelles écrites | Des adultes anglophones de deuxième année lisent plus juste un texte vocalisé [7] | Tout reste vocalisé, comme dans le reste de Loura |
+| Les images qui cachent une lettre | Efficaces chez des enfants, pour 9 lettres hébraïques sur 10 [8] | Un moyen de retenir quand il est évident, jamais forcé |
+
+**Ce que la recherche ne dit pas** : aucune étude trouvée ne compare, pour des adultes, l'ordre alphabétique et un autre ordre, ni la façon
+d'enseigner les quatre formes d'une lettre. Là-dessus, on décide par le raisonnement et par le calcul (§ 3).
+
+Limite de ce travail : les pages des études ne s'ouvrent pas depuis l'environnement de travail (réseau restreint). Ces lignes viennent des
+résumés donnés par la recherche, pas d'une lecture complète des articles.
+
+## 2. Les méthodes existantes
+
+- **La Nouraniyya** (`الْقَاعِدَةُ النُّورَانِيَّةُ`), 17 leçons : lettres seules, lettres liées, lettres du début des sourates, voyelles, tanwin, lettres de
+  prolongation, sukūn, shadda [9]. Point fort : la prononciation et la répétition. Limite pour nous : elle vise la récitation, avec un maître
+  qui corrige, et l'élève lit longtemps des syllabes sans sens.
+- **Alif Baa** (manuel universitaire américain) : des groupes de lettres dans l'ordre alphabétique, toutes les voyelles longues dès la première
+  unité, beaucoup d'écoute et d'écriture [10].
+- **Duolingo** : quelques lettres à la fois, beaucoup d'exercices courts. Reproche courant : on n'y apprend pas comment produire les sons
+  difficiles [11].
+
+À garder : la rigueur sur les sons (Nouraniyya), les voyelles longues très tôt (Alif Baa), les petits pas (Duolingo). À faire mieux : de vrais mots
+dès la première leçon, des repères pour une oreille **française**, et une arrivée directe dans le tome 1.
+
+## 3. L'ordre des lettres : calculé sur nos propres mots
+
+Le tome 1 a 523 mots simples (éléments `word` sans espace). On compte ceux qu'un élève peut lire en entier, lettres **et** signes, après
+14 lettres sur 28, avec les mêmes signes déjà vus :
+
+| Après 14 lettres | Mots lisibles du tome 1 | Mots lisibles du chapitre 1 (33) |
+|---|---|---|
+| Ordre alphabétique (`ا ب ت ث ج ح خ د ذ ر ز س ش ص`) | 16 | 2 |
+| Ordre proposé (`ا ب ل ن م د ت و ي ر س ك ف ج`) | **96** | **19** |
+
+Règles de cet ordre :
+1. les lettres les plus utiles d'abord (`ل ا م ر ي ن ب` sont les plus fréquentes de nos mots) ;
+2. les sons qui existent en français d'abord ;
+3. **chaque son difficile arrive après son jumeau facile** : `ت` puis `ط`, `س` puis `ص`, `د` puis `ض`, `ذ` puis `ظ`, `ك` puis `ق`, `ه` puis `ح`,
+   la hamza puis `ع` ;
+4. le tanwin `◌ٌ` dès le premier chapitre : 284 mots sur 523 (54 %) le portent, on ne peut presque rien lire sans lui.
+
+L'ordre alphabétique est enseigné au dernier chapitre, comme une chose à savoir (dictionnaire, culture).
+
+### Les 28 lettres pour une oreille française
+
+Décision de l'utilisateur : le module s'adresse à des **Français**, chaque son se compare donc à un son du français quand c'est possible. Pour un son
+nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes de travail, à relire avant l'écriture :
+
+| | Lettres | Ce que dit la fiche |
+|---|---|---|
+| **Le même son qu'en français** (13) | `ب ت د ز س ف ك ل م ن` | b, t, d, z, s, f, k, l, m, n |
+| | `ش` `و` `ي` | « ch » ; « ou » de « oui » ; « y » de « yaourt » |
+| **Un son que tu fais déjà** (3) | `ج` | « dj » de « djinn » |
+| | `غ` | le r de « rouge », un peu plus au fond, presque un gargarisme |
+| | `خ` | le r de « train », plus raclé, sans voix |
+| **Un son nouveau, facile à placer** (4) | `ث` `ذ` | un « s », puis un « z », le bout de la langue entre les dents |
+| | `ه` | un simple souffle, comme pour se réchauffer les mains |
+| | `ر` | le r roulé : la pointe de la langue tape derrière les dents du haut |
+| **Un son nouveau, à travailler** (7) | `ح` | le souffle du `ه`, la gorge serrée, toujours sans voix |
+| | `ع` | la gorge serrée comme pour `ح`, mais avec la voix |
+| | `ق` | un « k » tout au fond, contre la luette |
+| | `ص ط ض ظ` | quatre lettres au son lourd : l'arrière de la langue se lève, le « a » qui suit devient plus sombre |
+| **À part** (1) | `ا` | pas de son à elle : elle allonge le « a » ou porte la hamza |
+
+La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la damma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
+peuvent durer ; une consonne peut s'appuyer (« il courait » / « il courrait ») ; et un « n » en fin de syllabe s'entend toujours : on écrit donc « mane », « ane », « ine »,
+jamais « man », « an », « in », qu'un Français lirait avec le nez.
+
+Point à faire confirmer par le professeur : `ض`. Les anciens la décrivent avec le bord de la langue contre les molaires ; aujourd'hui on l'entend surtout
+comme un « d » lourd, et c'est ce que dit la voix de Google. La leçon le dit honnêtement (chapitre 8, leçon 4, « Et dans le Coran ? »).
+
+**Ne jamais écrire** que `ض` est « un d lourd », « un d emphatique » ou « la version lourde de `د` » : on croirait à un accent. Dire « `ض`, une autre lettre, au son
+lourd » (§ 4, chapitre 8).
+
+Quatorze lettres ont leur schéma de la bouche (§ 10) : `ث ذ ر خ غ ق ح ع ه ء ص ض ط ظ`. Les autres se disent comme en français : la comparaison suffit.
+Chaque schéma va avec un geste à faire (« la main sur le cou, rien ne vibre »), car regarder ne suffit pas (§ 1).
+
+## 4. Le contenu : dix chapitres, 72 leçons
+
+**Ni grammaire, ni vocabulaire** (décision de l'utilisateur) : on apprend des lettres, des signes et des sons. Les vrais mots ne servent qu'à lire.
+Une fois le mot lu, son image et son sens apparaissent, comme une récompense : jamais demandés, jamais mis en révision. Tous viennent du tome 1, leur son
+est donc déjà enregistré, et l'élève les retrouvera ensuite.
+
+**Lettres orphelines** (nom choisi par l'utilisateur) : `ا د ذ ر ز و`. Elles s'attachent à la lettre d'avant, jamais à celle d'après ; le dire à chaque
+fois, car le mot seul laisse croire qu'elles ne s'attachent à rien.
+
+**Deux lettres, pas deux accents** (demande de l'utilisateur). Il faut que ce soit dit clairement, une fois pour de bon : `د` et `ض` ne sont pas deux façons de dire la
+même lettre. L'écran principal ouvre le chapitre 8 ; une phrase le prépare aux premiers couples proches (`ه` / `ح` au chapitre 6, `ك` / `ق` au chapitre 7), et le bilan
+du chapitre 8 pose la question. Texte de travail :
+
+> `ض` n'est pas un `د` prononcé plus fort, ni un accent. C'est une autre lettre, avec son nom, son dessin et sa place dans l'alphabet.
+> Change une lettre, et tu changes de mot :
+> `عَدَّ` il a compté / `عَضَّ` il a mordu ; `تِينٌ` des figues / `طِينٌ` de l'argile ; `سَارَ` il a avancé / `صَارَ` il est devenu.
+> La plupart des mots arabes sont bâtis sur trois lettres : chacune compte, quand tu lis et quand tu écris.
+
+C'est le seul endroit où le sens des mots est montré avant la lecture : il est la preuve. Il n'est toujours pas à retenir.
+
+### Ce qu'il y a dans les leçons
+
+| Sorte de leçon | Ce qu'on y fait |
+|---|---|
+| **Une lettre** | son nom, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres |
+| **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
+| **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
+| **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
+| **Le bilan** | une vingtaine de questions sur le chapitre et les précédents |
+
+Exercices : écouter et choisir la lettre ; voir et choisir le son ; toucher toutes les `ب` d'une ligne ; relier les formes d'une même lettre ; tracer ;
+pareil ou différent ; poser la voyelle entendue ; assembler des lettres qui s'attachent ; retrouver le mot entendu parmi trois mots qui se
+ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 heures en tout (visée, à mesurer avec de vrais débutants).
+
+### Chapitre par chapitre
+
+**1. Tes premiers mots** — `ب ا ل ن`, « a », « i », « ou », « a » long, `◌ٌ` (7 leçons, 31 cartes)
+1. De droite à gauche : `ب` et le « a » (`بَ`)
+2. `ن`, puis « i » et « ou » (`بِ بُ`, `نِ نُ`)
+3. `ل`, et comment les lettres s'attachent : `ل` + `ب` + `ن`
+4. `ا` : « a » court ou long (`بَ` / `بَا`), et `لَا`
+5. Le « oun » de la fin : `◌ٌ`
+6. Lecture : `لَا`, `بَابٌ`, `لَبَنٌ`
+7. Bilan
+
+**2. Une lettre sans voyelle** — `م د ت`, sukūn (6 leçons, 15 cartes)
+1. `م`  2. `د`, la deuxième lettre orpheline  3. `ت` : un même dessin, des points différents (`ب ت ن`)
+4. Le sukūn : `مَنْ`, `مِنْ`  5. Lecture : `مَا`, `بَلَدٌ`, `بِنْتٌ`  6. Bilan
+
+**3. Les sons longs** — `و ي ر س` (8 leçons, 24 cartes)
+1. `و`, et le « ou » long  2. `ي`, et le « i » long  3. L'oreille : court ou long ?  4. `ر`, le r roulé (schéma)  5. `س`
+6. « ay » et « aw » : `بَيْتٌ`, `يَوْمٌ`  7. Lecture : `وَلَدٌ`, `سَرِيرٌ`, `دَرْسٌ`, `رَسُولٌ`  8. Bilan
+
+**4. Les lettres appuyées** — `ك ف ج`, shadda (7 leçons, 21 cartes)
+1. `ك`  2. `ف`  3. `ج`  4. La shadda, et où se place la voyelle avec elle
+5. L'oreille : `كَتَبَ`, `كَاتَبَ`, `كَتَّبَ`  6. Lecture : `كِتَابٌ`, `مَسْجِدٌ`, `سُكَّرٌ`, `مُدَرِّسٌ`  7. Bilan
+
+**5. La hamza et les fins de mots** — `ه ء ة ى` (7 leçons, 18 cartes)
+1. La hamza, seule ou portée : `ء أ إ` (schéma : les étages de la gorge)  2. `آ ؤ ئ` : le dessin change, pas le son de la hamza
+3. `ه`, la lettre qui change le plus de forme  4. `ة`, à la fin des mots  5. `ى`, un « a » long sans points
+6. Lecture : `أَبٌ`, `مَاءٌ`, `هُوَ`, `سَمَكَةٌ`, `إِلَى`  7. Bilan
+
+**6. La gorge** — `ش ز ح ع` (7 leçons, 18 cartes)
+1. `ش` et `ز`, deux faciles pour souffler  2. `ح` (schéma : gorge ouverte ou serrée)  3. L'oreille : `ه` ou `ح` ?  4. `ع` et ses quatre dessins
+5. L'oreille : hamza ou `ع` ?  6. Lecture : `شَمْسٌ`, `حِمَارٌ`, `عَيْنٌ`, `زَهْرَةٌ`  7. Bilan
+
+**7. Le fond de la langue, le bout des dents** — `غ خ ق ث ذ`, petit alif (9 leçons, 24 cartes)
+1. `غ`, le r de « rouge »  2. `خ`, le r de « train » ; `ج ح خ`, un dessin pour trois lettres  3. `ق` (schéma)  4. L'oreille : `ك` ou `ق` ?
+5. `ث` et `ذ` (schéma)  6. L'oreille : `ث` ou `س`, `ذ` ou `ز` ?  7. Le petit alif : `هٰذَا`, `ذٰلِكَ`
+8. Lecture : `قَلَمٌ`, `خُبْزٌ`, `غُرْفَةٌ`, `ثَوْبٌ`  9. Bilan
+
+**8. Les quatre lettres lourdes** — `ص ط ض ظ` (8 leçons, 20 cartes)
+1. Deux lettres, pas deux accents ; puis l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
+6. L'oreille : les quatre couples `س ص`, `ت ط`, `د ض`, `ذ ظ`  7. Lecture : `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ`  8. Bilan : les 28 lettres sont vues
+
+**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 8 cartes)
+1. `الْقَمَرُ` : le « l » se dit  2. `الشَّمْسُ` : le « l » se tait  3. L'alif qui disparaît quand on enchaîne : `يَوْمُ السَّبْتِ`
+4. « ane » et « ine » : `شُكْرًا`, `◌ٍ`  5. Un nom qui se lit à sa façon : `اللَّهُ`  6. Lecture de petits groupes  7. Bilan
+On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 (chapitre 3).
+
+**10. Tu sais lire** — l'alphabet (6 leçons, pas de carte nouvelle)
+1. et 2. L'alphabet dans l'ordre, en deux fois, avec les noms  3. Toutes les formes
+4. Lire des phrases : `هٰذَا مَكْتَبٌ.`, `الْبَيْتُ هُنَا.`  5. Lire un petit dialogue  6. Le grand bilan, puis la porte du tome 1
+
+Mots du tome 1 que l'élève sait lire à la fin de chaque chapitre : 4, 12, 39, 96, 183, 282, 372, 445, 523. Tous les mots cités ci-dessus sont
+contrôlés : ils n'emploient que des lettres et des signes déjà vus.
+
+## 5. Deux dispositifs dans l'app (décision de l'utilisateur)
+
+**Au tout premier lancement** : « Sais-tu lire l'arabe ? »
+- **Oui** : l'app telle qu'elle est aujourd'hui, sans aucun changement.
+- **Non** : un second dispositif, à part, avec ses propres onglets : **Apprendre** (les dix chapitres), **Réviser** (les lettres), Paramètres.
+
+Dans l'app :
+- Quelqu'un qui utilise déjà Loura ne voit jamais la question.
+- On passe d'un monde à l'autre par une carte des Paramètres (on s'est trompé, ou on veut revoir une lettre).
+- Rien n'est verrouillé : celui qui connaît déjà quelques lettres commence où il veut.
+- À la fin du chapitre 10, l'app propose d'ouvrir le tome 1 ; les lettres restent accessibles.
+- La série de jours, le temps d'étude et la sauvegarde sont communs : on ne repart pas de zéro en arrivant au tome 1. « Ma régularité » a sa ligne « Lettres ».
+
+**Ne pas faire peur** (demande de l'utilisateur : « qu'on n'ait pas l'impression qu'il y a un monde qui nous tombe sur la tête ») :
+- l'accueil ne montre qu'**une chose à faire**, en grand : la prochaine leçon, ou d'abord un petit rappel dès quatre cartes à revoir ;
+- le chapitre en cours seulement, sur une ligne qui se lit de droite à gauche ; les neuf autres attendent derrière « Voir tout le parcours » ;
+- une lettre à la fois, une idée par écran, 3 à 6 minutes par leçon ;
+- au bout de trois leçons dans la journée, l'app propose de s'arrêter : une nuit aide à retenir ;
+- jamais plus de 25 cartes par jour (5 minutes), même après une longue absence ;
+- le tracé ne compte jamais de faute : l'encre attend là où elle s'est arrêtée.
+
+### Réviser les lettres : un Anki à part, dans les deux sens
+
+**Décision de l'utilisateur (28 décembre)** : des cartes de lettres, de formes particulières et de signes, et rien d'autre. Même moteur que le reste de
+Loura (FSRS), séance de 5 minutes au plus. **179 cartes**, ajoutées au fil des leçons terminées.
+
+**Sens 1 : voir → dire (132 cartes)**, une par forme : 100 formes de lettres (deux seulement pour les orphelines), 12 formes particulières
+(`ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا`), 20 signes (voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif,
+article, alif de liaison, `اللَّهُ`).
+- **Devant** : la forme seule, sans dire laquelle des quatre. L'élève trouve la lettre et dit son son à voix haute, puis touche « Voir ».
+- **Derrière** : le son joué, le nom, la forme (« au milieu d'un mot »), le rappel du geste, et un vrai mot à écouter (`ـعـ` : `نَعَمْ`).
+- Il se juge : « Je ne savais pas » / « Je savais ». Pas les quatre boutons d'Anki : un débutant ne sait pas les départager.
+- Le signe change de lettre à chaque passage (`بُ`, puis `نُ`) : sinon on retient l'image de la carte, pas le signe.
+
+**Sens 2 : entendre → retrouver (47 cartes)**, une par lettre et non par forme : 28 lettres, 4 formes particulières (hamza, `ة`, `ى`, `لا`), 15 signes
+(ceux qui s'entendent ; ni le petit alif, qui sonne comme `ا`, ni l'article, l'alif de liaison et `اللَّهُ`).
+- **Devant** : le nom de la lettre en lettres latines, et la voix qui dit le nom puis le son. La lettre n'est pas montrée.
+- **Réponse** : la choisir parmi d'autres, ou la **tracer** de mémoire sur une page blanche. Un signe se choisit toujours.
+
+La difficulté monte avec la carte (« en cours » : la mémoire tient au moins 3 jours ; « bien sue » : au moins 10 ; ratée, elle redevient nouvelle) :
+
+| La carte est… | L'élève a | Il répond en |
+|---|---|---|
+| nouvelle | le nom et la voix | choisissant parmi 2, puis 4 lettres, sous n'importe laquelle des formes déjà vues |
+| en cours | le nom et la voix | traçant la lettre seule |
+| bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
+
+**Le schéma de la bouche** (demande de l'utilisateur), pour les 14 lettres qui en ont un :
+
+| | Avant de répondre | Dans la correction |
+|---|---|---|
+| **Voir → dire** | carte nouvelle : derrière un bouton « Indice » ; ensuite, plus rien | toujours affiché |
+| **Entendre → retrouver** | carte nouvelle : affiché, à côté du nom ; ensuite, plus rien | toujours affiché |
+
+- Dans le sens « voir », le schéma montré d'office donnerait la moitié de la réponse (le son), et l'élève se jugerait trop bien. D'où le bouton.
+- Un schéma trahit que la lettre est l'une des 14, comme l'a remarqué l'utilisateur. Quand il est affiché, les autres choix sont donc pris parmi ces 14, plus la
+  jumelle légère (`ض` : `د`, `ظ`, `ص`) : il aide à trouver le son, pas à éliminer.
+
+**À la dernière étape, deux boutons** (décision de l'utilisateur) : la voix dit d'abord la lettre seule ; un bouton « Dans un mot » la fait entendre au début
+d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à repérer la lettre, son sens n'est ni donné ni demandé.
+- La lettre cherchée est toujours **la première du mot** : sinon on ne sait pas laquelle écouter. Le mot ne contient pas la lettre jumelle, et n'est écrit
+  qu'après la réponse.
+- Trois ou quatre mots par lettre, qui changent d'une fois à l'autre, pour ne pas retenir le mot à la place du son.
+- `ا`, `ة` et `ى` gardent leur nom : seules, elles n'ont pas de son à elles (`ى` sonne comme `ا`, `ة` comme `ت`).
+- **Déjà enregistrés** : pour les 28 consonnes (hamza comprise), l'app a de 5 à 52 mots de deux ou trois lettres qui remplissent ces conditions et que
+  `tools/ecoute/` juge bien dits (`سَيْفٌ`, `ضَرَبَ`, `غَيْمٌ`, `يَدٌ`). Elle a aussi de vraies paires où seule la lettre change : `عَدَّ` / `عَضَّ`,
+  `تِينٌ` / `طِينٌ`, `سَارَ` / `صَارَ`, `كَلْبٌ` / `قَلْبٌ`, `حَالٌ` / `خَالٌ`.
+
+Cette étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
+dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
+
+**Qui note ?** Un choix : l'app. Un tracé : le modèle vient se poser sur le dessin de l'élève, qui se juge avec les deux mêmes boutons. Il peut se faire
+confiance ici, car son erreur se voit (un point oublié, une boucle à l'envers). Une reconnaissance automatique refuserait parfois une lettre juste.
+
+**Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. Le sens 1 demande donc
+« savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
+
+**Les noms en lettres latines**, écrits pour un Français : « djîm », « chîn », « khâ », « ghayn ». Deux couples ont le même nom à l'oreille d'un débutant :
+`ه` / `ح` (« hâ ») et `ت` / `ط` (« tâ »). On ajoute un repère : « hâ, le souffle » et « hâ, la gorge serrée » ; « tâ » et « tâ, la lettre lourde ». Pas d'alphabet
+phonétique international : ce serait un second code à apprendre avant l'arabe.
+
+Les deux cartes d'une même lettre ne tombent jamais dans la même séance : la première donnerait la réponse de la seconde. L'onglet montre aussi les 28
+lettres, chacune avec son trait de maîtrise.
+
+## 6. Le point difficile : les sons
+
+Tout le module repose sur l'écoute. Les mots entiers sont déjà bien dits par la voix de Google. Les **syllabes seules**, non : les quatre que
+l'app possède (`بِ أَ لِ وَ`) durent de 190 à 280 ms, et huit syllabes longues (`لَا مَا فِي ذُو`…) de 190 à 470 ms. Les deux se chevauchent, et notre
+outil d'écoute hésite sur la voyelle de `وَ`, qu'il croit plutôt longue. Une voix qui étire les brèves apprendrait la faute que l'élève doit éviter. (Mesure rapide,
+sur douze sons, consonne comprise.)
+
+**Décision de l'utilisateur (28 décembre) : la voix de Google**, pas d'enregistrement humain. Environ 200 sons : 28 noms de lettres, 84 syllabes
+brèves, 84 longues. Ce que cela implique :
+
+1. **Plusieurs essais par son**, avec la voix des mots de l'app : la syllabe seule, puis d'autres écritures si elle reste trop longue.
+2. **Un tri** par `tools/ecoute/`, avec une règle de plus à y ajouter : une brève nettement plus courte que sa longue (`بَ` / `بَا`), puisque
+   c'est là que la voix se trompe. L'outil a appris sur des mots entiers : sa justesse sur une syllabe seule reste à mesurer.
+3. **Une réécoute** de tous les sons gardés par quelqu'un qui connaît bien l'arabe, avant toute publication.
+4. Un son qui reste mauvais n'est pas enseigné seul : on le fait entendre dans un mot court, que la voix dit bien.
+
+En pratique : la clé Google n'est que sur l'environnement « language-learning-app ». Le compteur de décembre est à 799 488 caractères sur les
+900 000 permis ; 200 sons, même essayés dix fois, en demandent moins de 20 000.
+
+**Autre piste, essayée le 28 décembre : découper la syllabe dans un mot déjà bien dit** (`ضَ` dans `ضَرَبَ`). La voyelle y est naturellement brève, sans nouvel
+enregistrement. Essai pour `د ض ذ ظ`, quatre prises chacune : `tools/ecoute/` les reconnaît toutes (il a appris sur cette même voix), et le deuxième
+formant du « a », qui baisse après une lettre lourde, passe d'environ 1 490 Hz (`د`, `ذ`) à 1 080 (`ض`) et 1 000 (`ظ`), mesuré sur 166 mots. Gemini, lui, ne sait
+pas les distinguer, même dans des mots entiers : inutile ici. L'utilisateur a fait le test à l'aveugle : 8 sur 10 pour
+`د` / `ض`, 10 sur 10 pour `ذ` / `ظ`. **Décision : on part de ces sons-là.** (Il sait déjà lire ; un débutant fera moins bien, surtout sur `د` / `ض`.)
+
+Sur les 168 syllabes (28 consonnes, trois voyelles, brèves et longues), 148 se trouvent au début d'un mot déjà enregistré ; les 20 autres, presque toutes longues,
+sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à demander à Google. Chaque syllabe découpée reste à écouter une par une.
+
+**Fait le 28 décembre** (`tools/lire/sons.py`) : les syllabes brèves et longues et les tanwins, découpés dans des mots de l'app et acceptés par `tools/ecoute/`.
+**Reste à faire : une écoute complète par une oreille compétente.** Un son jugé mauvais se refait avec la voix de Google (clé de l'environnement
+« language-learning-app »), sous le même nom de fichier.
+
+**Les noms, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : `--demander`, lancé sur l'environnement qui a la clé, a demandé six
+prises de chacun des 32 noms et 54 mots porteurs (1 485 caractères comptés). `--garder` juge chaque prise telle que l'app la jouera (rien de coupé, seulement la même force que
+les syllabes) et garde la mieux entendue, parmi celles qui partent tout de suite (certaines s'ouvraient sur une demi-seconde de souffle). Résultat : 31 noms sur 32 bien reconnus, dont `ة`, `ى` et `لا`, qui n'en avaient aucun ; la hamza n'a plus de doute. « Sâd » reste la
+découpe d'avant : dans les six prises, le « d » de la fin paraît lourd à notre outil (la voyelle l'est). `validateContent` refuse désormais une lettre sans nom.
+Les mots porteurs donnent aussi 17 des 18 syllabes rares ; il ne manque que `ثٍ`, qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo.
+Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app).
+
+## 7. Relecture
+
+Même règle que pour les autres cours (`CLAUDE.md`, règle n° 1). Le 28 décembre : cinq relecteurs indépendants (tout le cours et les fiches), avec 14 fautes glissées
+exprès dans leur texte ; **ils les ont trouvées toutes les 14**, et une dizaine de vraies imprécisions, corrigées après vérification (« on s'arrête sur la lettre »,
+trompeur pour `بِنْتٌ` ; « n'importe quel mot », faux pour `كَتَبُوا` ; le premier alif de `اسْمُكَ`, jamais expliqué…). Le signe `◌ٌ` était décrit comme « deux petites
+boucles » : dans la police de l'app, c'est une boucle et un crochet.
+
+Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), et regarder un vrai débutant s'en servir.
+
+## 8. Ce qui reste ouvert
+
+- L'avis de l'utilisateur après essai, et celui du professeur sur `ض` (§ 3).
+- L'écoute des 451 sons (§ 6).
+- Badges propres à ce monde : pas commencés.
+
+## 9. Le tracé : par où commencer, dans quel sens
+
+Demande de l'utilisateur : un point de départ, des flèches, et « la vraie façon de faire les lettres ». `tools/lire/traces.py` décrit chaque forme par des points
+de passage, dans l'ordre et le sens du geste ; l'outil suit ensuite le milieu du trait dans la police de l'app (Noto Naskh) et en mesure l'épaisseur. Ainsi l'encre
+qui avance sous le doigt a exactement la forme de la lettre. `python3 tools/lire/traces.py --planches DOSSIER` dessine les planches de contrôle, départs et flèches
+compris.
+
+**Les 112 formes se tracent toutes** (100 formes des 28 lettres, `ة ى` et leurs formes attachées, `ء أ إ آ ؤ ئ`, `لا` et `ـلا`), et chacune au moins une fois dans une
+leçon : c'est contrôlé par `ReadingCourseTest`. Vérifiées une à une le 28 décembre sur la planche fléchée du calligraphe Mamoun Sakkal [18], en naskh, donc avec les
+mêmes dessins que la police de l'app (jusqu'au petit bec à gauche de `ـهـ`).
+
+| Lettres | Le geste | Source |
+|---|---|---|
+| toutes | de droite à gauche ; le corps d'un trait, les points à la fin ; une boucle tourne presque toujours dans le sens des aiguilles d'une montre | [13] [14] [15] [18] |
+| `ا` | de haut en bas ; attachée, **de bas en haut** | [13] |
+| `ب ت ث ن` | la petite pointe de droite, la ligne vers la gauche, puis on remonte | [13] |
+| `د ذ` | on part au-dessus de la ligne, on descend en biais, angle net, puis vers la gauche | [13] |
+| `ر ز` | on part en haut et on plonge sous la ligne, vers la gauche | [13] |
+| `و ف ق م` | la boucle **dans le sens des aiguilles d'une montre**, puis la queue | [13] [14] [18] |
+| `ـمـ ـم` | le trait qui arrive de la droite s'arrête au bord de la boucle ; puis la même boucle que `م`, depuis la gauche | [18] |
+| `س ش` | les dents de droite à gauche, chacune montée puis redescendue, puis le bol | [13] |
+| `ص ض` | la grande boucle d'abord (vers le haut et la droite, puis retour par le bas), la petite dent, le bol | [13] |
+| `ط ظ` | la boucle, on lève la plume, puis le trait debout **de haut en bas** | [13] [14] |
+| `ج ح خ` | le petit crochet, la barre vers la droite, demi-tour, puis le ventre | [13] [16] |
+| `ع غ` | seules : la petite bouche, puis le ventre ; attachées : on monte, on revient vers la droite, on redescend vers la gauche | [14] [16] |
+| `ك` | seule : le trait descend, la ligne, puis le petit signe ; au début et au milieu, **le bras penché en dernier** | [13] [14] |
+| `ل` | de haut en bas, puis le crochet ; attachée, on monte et on redescend | [13] |
+| `ه` | seule : une goutte, dans le sens des aiguilles d'une montre ; au début : un grand C retourné, puis la boucle intérieure ; au milieu : **la boucle du bas, puis celle du haut** ; à la fin : un petit trait qui monte, puis la boucle | [13] [14] [18] [19] |
+| `ي ى` | la tête, puis le serpent sous la ligne, qui remonte à gauche | [13] |
+| `ء` | un petit « c », puis la ligne du bas | [13] |
+| `أ إ ؤ ئ`, `آ` | la lettre d'abord, puis la hamza ou la vague, comme les points ; la vague va de droite à gauche, comme tous les signes | [13] [20] |
+| `لا` | `ل` d'abord, de haut en bas vers la gauche ; puis `ا`, depuis le haut à gauche, et la base qui ferme la lettre | [13] [19] [20] [21] |
+| `ـلا` | `ل` attachée (on monte, on redescend, on suit la ligne), puis `ا` de haut en bas | [13] [18] |
+
+**Quand deux méthodes existent**, voici ce qu'on a gardé, et pourquoi :
+- `ـهـ` : un manuel anglais commence par la boucle du haut [17] ; la planche [18] et une étude universitaire sur l'enseignement du naskh [19] (« le trait d'attache, un 6,
+  puis la courbe qui part du haut du 6 ») commencent par celle du bas. On suit ces deux-là depuis le 28 décembre.
+- `ـمـ ـم` : LibreTexts [13] décrit une écriture à la main où la boucle pend sous la ligne, et tourne dans l'autre sens. La police de l'app pose la boucle sur la ligne,
+  comme la planche : on suit la planche.
+- `ع غ` seules et au début : la planche fait la petite bouche en deux coups de plume large ; à la main, on la fait d'un trait, depuis le haut à droite, « un petit c puis un
+  grand C » [13] : c'est ce qu'on enseigne.
+- `س ش ص ض ط ظ` attachées : le calligraphe lève la plume entre deux traits ; à la main, on continue sans la lever [15]. Le sens et l'ordre sont les mêmes.
+- `ك` au début et au milieu : la planche ne numérote pas ses deux traits ; les manuels mettent le bras penché en dernier [13] [14].
+
+Dans l'app (`TraceViews.kt`, `TraceFollower`) : la lettre s'écrit d'abord toute seule en doré ; puis un rond vert qui bat marque le départ, avec le sens en blanc, et des
+flèches montrent la suite jusqu'au prochain demi-tour (pas plus loin : elles se croiseraient). L'encre n'avance que dans le bon sens, un trait après l'autre ; les
+points se posent en dernier. « Revoir le geste » le rejoue. De mémoire, on trace sur une page blanche, puis le modèle vient se poser en doré, à la taille du dessin.
+Une petite hamza, ou le petit signe du `ك`, serait cachée par le doigt : quand vient leur tour, la page s'approche d'eux, puis recule sur la lettre entière. L'écart permis au
+doigt est de 25 dp, quelle que soit la taille de la lettre.
+
+## 10. La bouche vue de côté
+
+Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« catastrophique », « il faut quelque chose de beaucoup plus anatomique »). Celui de l'app
+(`tools/lire/bouche.py`) est une vraie coupe : profil, nez, lèvres, dents, os du palais, voile et luette, langue, épiglotte, vertèbres, cordes vocales. Pas d'œil. Tout est dessiné par nous.
+
+- **Ce qui bouge** : la langue passe du repos à sa place ; l'air avance en pointillés bleus, ou attend derrière l'obstacle puis part d'un coup (`ق ط ض ء`) ; la pointe bat pour `ر`.
+- **Ce qui se lit** : un rond doré là où ça se passe, avec son nom (« derrière les dents ») ; des ondes vertes à la gorge quand la voix vibre.
+- **Deux lettres côte à côte** quand la différence est la leçon : `س`/`ص`, `ت`/`ط`, `د`/`ض`, `ذ`/`ظ`, `ك`/`ق`, `ه`/`ح`, `ح`/`ع`, `غ`/`خ`. On passe de l'une à l'autre et l'on voit
+  l'arrière de la langue se lever.
+- Pour `ق`, `ط` et la hamza, on ne dit rien de la voix : les anciens et l'usage d'aujourd'hui ne s'accordent pas.
+
+## 11. Dans le code
+
+| Quoi | Où |
+|---|---|
+| Le contenu (écrit par les outils, jamais à la main) | `app/src/main/assets/content/lire/` : `lettres.json`, `c01.json` à `c10.json`, `traces.json`, `mots.json`, `bouche.json`, `sons.json` ; sons dans `assets/audio/lire/` |
+| Écrire ou corriger une leçon | `tools/lire/chapitres_1_3.py`, `chapitres_4_6.py`, `chapitres_7_10.py` (le vocabulaire des écrans : `atelier.py`), les fiches : `lettres.py` ; puis `python3 tools/lire/cours.py --texte cours.txt` (écrit tout, contrôle les sons, et donne le cours en texte simple pour la relecture) |
+| Refaire les dessins ou les sons | `traces.py`, `bouche.py`, `sons.py`, `enregistrer.py` |
+| Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `TraceFollower` |
+| L'interface | `app/.../ui/reading/` ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
+| Voir les écrans | `tools/apercu-ecrans/run.sh lire-choix lire:n3 'lire.c08.l01#05'` (`tools/apercu-ecrans/README.md`) |
+
+Règles à garder :
+- les ids (`lire.c01.l01#04`, `lire:voir:ba.debut`) ne changent jamais : la progression et la mémoire en dépendent ;
+- dans une question, la bonne réponse est toujours écrite en premier ; l'app mélange ;
+- une lettre colorée dans un mot vient de `mots.json` (dessinée par HarfBuzz, la liaison reste intacte) : colorer le texte casserait la liaison ;
+- `ه` seul s'affiche avec le rond U+06D5 (`ReadingScript.display`) : la police dessine sinon la forme nouée des abréviations ;
+- ne rien demander avant de l'avoir montré : `validateContent` le contrôle.
+
+## Sources
+
+1. Wiley et Rapp, 2021, *Psychological Science* 32(7) : <https://doi.org/10.1177/0956797621993111>
+2. Jones et Reutzel, 2012 :
+   <https://www.researchgate.net/publication/254326159_Enhanced_Alphabet_Knowledge_Instruction_Exploring_a_Change_of_Frequency_Focus_and_Distributed_Cycles_of_Review>
+3. Alterner ou regrouper les exemples : <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12470837/>, <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12108632/>
+4. AlJassmi et Perea, 2024 : <https://dx.doi.org/10.1017/langcog.2024.20>
+5. Francophones et consonnes pharyngales, *JSLHR* : <https://doi.org/10.1044/2025_jslhr-24-00813>
+6. Durée des voyelles arabes chez des hébréophones :
+   <https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/perception-of-arabic-vowel-duration-by-l1-hebrew-speakers/3122834F8A8A9F1174108231F033CF03>
+7. Voyelles écrites et lecture chez des adultes anglophones : <https://files.eric.ed.gov/fulltext/EJ1309394.pdf>
+8. Shmidman et Ehri, 2010, *Scientific Studies of Reading* 14(2)
+9. Leçons de la Nouraniyya : <https://noorelbayanacademy.com/courses/detailed-online-explanation-of-al-qaida-al-nooraniyah/>
+10. *Alif Baa*, préface : <https://press.georgetown.edu/files/materials/9781647121853_AB3e-preface.pdf>
+11. Avis sur Duolingo : <https://www.arabnews.com/node/1531136/amp>, <https://blog.duolingo.com/what-makes-arabic-hard-and-why-that-shouldnt-stop-you-from-learning-it/>
+12. Trofimovich et collègues, 2016, « Flawed self-assessment », *Bilingualism* : <https://discovery-pp.ucl.ac.uk/1525231/1/Isaacs_Trofimovich%20et%20al%202016.pdf>
+13. *Arabic Level One* et *Introduction to Arabic*, LibreTexts (une page par lettre, « To write… ») :
+    <https://human.libretexts.org/Bookshelves/Languages/Arabic/Arabic_Level_One>
+14. Wightwick et Gaafar, *Mastering Arabic Script: A Guide to Handwriting*, Palgrave Macmillan (extraits)
+15. Brustad, Al-Batal et Al-Tonsi, *Alif Baa* (extraits)
+16. Michael Beard, *Alif Ba, a guided tour* : <https://alifbatourguide.com/>
+17. *Ultimate Arabic Handwriting* (extraits sur `ـهـ`)
+18. Mamoun Sakkal, *Arabic Alphabet Chart (In Naskh Style)*, 2007/2016 : <https://www.sakkal.com/articles/sakkal_arabic_alphabet.pdf> (lue en entier, à l'image)
+19. *Jurnal al-Tsaqafa* 16(1), 2019, sur l'enseignement du khat naskhi : <https://journal.uinsgd.ac.id/index.php/jat/article/download/3778/2759> (`ـهـ`, `لا`)
+20. *Latihan Kaligrafi Khat Naskhi*, université de Malang : <http://repository.uin-malang.ac.id/11427/1/11427.pdf> (les signes « de haut en bas et de droite à gauche » ;
+    l'alif de `لا` après le lām, depuis le haut à gauche)
+21. *For the Love of Letters*, carnet d'une élève calligraphe, jour 20 : `لا` en naskh, trois traits (le lām, l'alif, la base qui ferme)
+
+Pour le tracé (13 à 17 et 19 à 21), ce sont des extraits trouvés par la recherche, pas les textes entiers.

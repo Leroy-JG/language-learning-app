@@ -1,0 +1,163 @@
+package lab
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.*
+import androidx.lifecycle.viewmodel.compose.labViewModels
+import io.github.leroyjg.arabe.data.ActivityResultEntity
+import io.github.leroyjg.arabe.data.World
+import io.github.leroyjg.arabe.data.toEntity
+import io.github.leroyjg.arabe.reading.PenPath
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingExercise
+import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.review.CardKind
+import io.github.leroyjg.arabe.review.Grade
+import io.github.leroyjg.arabe.review.Memory
+import io.github.leroyjg.arabe.review.ReviewCard
+import io.github.leroyjg.arabe.ui.main.MainScreen
+import io.github.leroyjg.arabe.ui.reading.LettersReviewScreen
+import io.github.leroyjg.arabe.ui.reading.LettersSession
+import io.github.leroyjg.arabe.ui.reading.ReadingLessonScreen
+import io.github.leroyjg.arabe.ui.reading.ReadingLessonViewModel
+import io.github.leroyjg.arabe.ui.reading.isMark
+import io.github.leroyjg.arabe.ui.reading.page
+import java.time.LocalDate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+
+/** Le monde « Lire l'arabe ». */
+@OptIn(ExperimentalTestApi::class)
+object Lire {
+    val course: ReadingCourse by lazy { ready; runBlocking { container.content.reading.first { it != null }!! } }
+
+    /** Les [n] premières leçons faites, hier ; [days] : l'âge des cartes, [stability] : leur solidité. */
+    fun seed(n: Int, days: Long = 1, stability: Double? = null) {
+        val lessons = course.lessons.take(n)
+        runBlocking {
+            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = LocalDate.now().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true) })
+            val sch = container.review.scheduler
+            val today = container.review.today()
+            val cards = lessons.flatMap { it.cards }.mapIndexed { i, key ->
+                if (stability == null) sch.create(key, CardKind.READING, if (i % 4 == 0) Grade.GOOD else Grade.HARD, today - days)
+                else ReviewCard(key, CardKind.READING, Memory(stability, 6.0), today - 30, today, 4 + i % 3, 0, Grade.GOOD)
+            }
+            Fakes.review.upsertCards(cards.map { it.toEntity() })
+        }
+    }
+
+    private val app: @Composable () -> Unit = {
+        var lesson by remember { mutableStateOf<String?>(null) }
+        var letters by remember { mutableStateOf(false) }
+        val open = lesson
+        when {
+            open != null -> ReadingLessonScreen(open, onClose = { lesson = null; labViewModels.clear() }, onNextLesson = { lesson = it })
+            letters -> LettersReviewScreen(onClose = { letters = false; labViewModels.clear() })
+            else -> MainScreen({}, {}, {}, {}, { _, _ -> }, {}, {}, onOpenReadingLesson = { lesson = it }, onStartLetters = { letters = true })
+        }
+    }
+
+    fun run(name: String, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
+        labViewModels.clear()
+        container.settings.update { it.copy(world = if (name == "lire-choix") null else World.READING, welcomeSeen = name != "lire-choix") }
+        val n = o.firstOrNull { it.startsWith("n") && it.drop(1).toIntOrNull() != null }?.drop(1)?.toInt() ?: 3
+        when {
+            name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
+            name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
+            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") } } }
+            name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
+            name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
+            name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
+            name == "lire-fiche" -> { seed(72); phone(w, h, d, f, dark, content = app) { reviewTab(); tap(o.firstNotNullOf { course.letter(it) }.name, substring = false); pump(1800); shot(tag) } }
+            name == "lire-planche" -> plank(o.first { it.startsWith("lire.") }, w, h, d, f, dark)
+            name == "lire-cartes" -> cards(n, o, w, h, d, f, dark, tag)
+            else -> println("scène inconnue : $name")
+        }
+    }
+
+    /** L'onglet du bas, pas le bouton du même nom. */
+    private fun SkikoComposeUiTest.reviewTab() { tap("Réviser", substring = false, index = onAllNodes(hasText("Réviser")).fetchSemanticsNodes().lastIndex) }
+
+    private fun vm(id: String) = labViewModels["lire-$id"] as ReadingLessonViewModel
+
+    private fun SkikoComposeUiTest.skip(id: String, count: Int) = runOnUiThread { repeat(count) { vm(id).let { v -> if (v.screen is ReadingExercise) v.answer(true); v.next() } } }
+
+    /** `lire.c08.l02#02`, ou `lire.c08.l02#fin` pour l'écran de fin. */
+    private fun screen(name: String, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
+        val (id, at) = name.split('#')
+        val lesson = course.lesson(id)!!
+        val index = if (at == "fin") lesson.screens.size else lesson.screens.indexOfFirst { it.id == name }
+        if (at == "fin") seed(course.lessons.indexOf(lesson))
+        phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}) }) {
+            skip(id, index)
+            pump(if ("demo" in o) 1500 else 4500)
+            val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
+            repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
+            o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }
+            if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
+            shot(tag)
+        }
+    }
+
+    /** Un doigt un peu tremblant suit la lettre ; [part] : jusqu'où (1 : tout, points compris). */
+    private fun SkikoComposeUiTest.finger(screen: TraceScreen, part: Float, form: Int) {
+        val shape = course.shapes.getValue(screen.forms[form])
+        val pad = onNode(hasContentDescription("Zone où tracer", substring = true))
+        val box = pad.fetchSemanticsNode().size
+        val dp = density.density
+        val area = androidx.compose.ui.geometry.Size(box.width.toFloat(), box.height.toFloat())
+        val paths = shape.strokes.map { PenPath(it) }
+        var left0 = paths.sumOf { it.length.toDouble() }.toFloat() * part
+        val whole = density.page(shape, area, null, 0f)
+        for ((i, path) in paths.withIndex()) {
+            val at0 = if (density.isMark(shape, paths, i, area)) density.page(shape, area, path, 1f) else whole
+            if (left0 <= 0f) break
+            val end = minOf(path.length, left0)
+            left0 -= path.length
+            pad.performTouchInput {
+                fun at(s: Float) = path.point(s).let { at0.onScreen(it.x, it.y) + androidx.compose.ui.geometry.Offset(5 * dp * kotlin.math.sin(s / 40), 5 * dp * kotlin.math.cos(s / 55)) }
+                down(at(0f))
+                var s = 0f
+                while (s < end) { s += 14f; moveTo(at(minOf(s, end))) }
+                up()
+            }
+            pump(700)
+        }
+        if (part >= 1f) shape.dots.forEach { d -> pad.performTouchInput { down(whole.onScreen(d[0].toFloat(), d[1].toFloat())); up() }; pump(200) }
+        pump(300)
+    }
+
+    /** Tous les écrans d'une leçon, l'un après l'autre. */
+    private fun plank(id: String, w: Int, h: Int, d: Float, f: Float, dark: Boolean) {
+        val lesson = course.lesson(id)!!
+        phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}) }) {
+            lesson.screens.forEach { s ->
+                pump(3500)
+                shot(s.id.replace('#', '-'))
+                skip(id, 1)
+            }
+            pump(1500)
+            shot("$id-fin")
+        }
+    }
+
+    /** Les cartes d'une séance : la question, puis sa réponse. */
+    private fun cards(n: Int, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
+        seed(n, days = 3, stability = if ("bien" in o) 14.0 else if ("cours" in o) 5.0 else null)
+        phone(w, h, d, f, dark, content = { LettersReviewScreen({}) }) {
+            pump(600)
+            val session = labViewModels["lire-revision"] as LettersSession
+            var i = 0
+            while (session.question != null && i < 9) {
+                pump(1600)
+                val kind = session.question!!::class.simpleName!!.removeSuffix("Question").lowercase()
+                shot("$tag-$i-$kind")
+                runOnUiThread { session.answer(true); session.next() }
+                i++
+            }
+        }
+    }
+}

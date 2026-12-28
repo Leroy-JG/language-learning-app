@@ -1,0 +1,156 @@
+package io.github.leroyjg.arabe.reading
+
+import io.github.leroyjg.arabe.review.CardKind
+import io.github.leroyjg.arabe.review.Grade
+import io.github.leroyjg.arabe.review.Memory
+import io.github.leroyjg.arabe.review.ReviewCard
+import io.github.leroyjg.arabe.review.ReviewScheduler
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class ReadingPlannerTest {
+    private val course get() = readingCourse
+    private val scheduler = ReviewScheduler()
+    private val planner = ReadingPlanner(course, scheduler)
+    private val today = 20_000L
+    private val everything = course.lessons.map { it.id }.toSet()
+
+    private fun card(key: String, stability: Double, reps: Int = 3, grade: Grade = Grade.GOOD, last: Long = today - 30) =
+        ReviewCard(key, CardKind.READING, Memory(stability, 6.0), last, today, reps, 0, grade)
+
+    private fun question(card: ReviewCard, completed: Set<String> = everything, random: Random = Random(1)): ReadingQuestion? =
+        planner.session(listOf(card), completed, today, random).singleOrNull()
+
+    @Test
+    fun `cent soixante-dix-neuf cartes, dans les deux sens`() {
+        assertEquals(179, course.deck.cards.size)
+        assertEquals(132, course.deck.cards.values.count { it.side == CardSide.SEE })
+        assertEquals(47, course.deck.cards.values.count { it.side == CardSide.HEAR })
+    }
+
+    @Test
+    fun `les cartes d'une leçon entrent une seule fois, et reviennent le lendemain`() {
+        val lesson = course.lessons.first()
+        val cards = planner.unlockedBy(lesson, known = emptySet())
+        assertEquals(lesson.cards, cards.map { it.key })
+        assertEquals(emptyList(), planner.unlockedBy(lesson, lesson.cards.toSet()))
+        val made = cards.map { scheduler.create(it.key, it.kind, it.grade, today) }
+        assertTrue(planner.due(made, today).isEmpty(), "rien le jour même")
+        assertTrue(planner.due(made, today + 1).isNotEmpty(), "tout de suite le lendemain")
+    }
+
+    @Test
+    fun `jamais deux cartes de la même lettre le même jour`() {
+        val all = course.deck.cards.keys.map { card(it, 5.0) }
+        val families = planner.due(all, today).map { course.deck.card(it.key)!!.family }
+        assertEquals(families.size, families.toSet().size)
+        // Une carte de « ba » déjà revue ce matin : les autres attendent demain.
+        val seen = all.map { if (it.key == "lire:voir:ba.debut") it.copy(lastReviewDay = today, dueDay = today + 9) else it }
+        assertTrue(planner.due(seen, today).none { course.deck.card(it.key)!!.family == "ba" })
+    }
+
+    @Test
+    fun `cinq minutes par jour au plus, même après une longue absence`() {
+        val all = course.deck.cards.keys.map { card(it, 5.0) }
+        val first = planner.forToday(all, today)
+        assertEquals(ReadingPlanner.DAILY_CARDS, first.size)
+        assertEquals(5, planner.minutes(first.size))
+        val done = first.map { it.key }.toSet()
+        val after = all.map { if (it.key in done) it.copy(lastReviewDay = today, dueDay = today + 9) else it }
+        assertEquals(emptyList(), planner.forToday(after, today))
+        assertTrue(planner.session(after, everything, today, Random(2)).isNotEmpty(), "une séance de plus reste permise")
+    }
+
+    @Test
+    fun `plus on connaît une carte, moins on est aidé`() {
+        val fresh = assertNotNull(question(card("lire:ouir:hha", 1.0, reps = 1)) as? PickQuestion)
+        assertEquals(2, fresh.choices.size)
+        assertTrue(fresh.showsName())
+        assertNull(fresh.word)
+        assertEquals(4, (question(card("lire:ouir:hha", 2.0, reps = 2)) as PickQuestion).choices.size)
+        val learning = question(card("lire:ouir:hha", 5.0))
+        assertTrue(learning is DrawQuestion && learning.showsName())
+        val known = assertNotNull(question(card("lire:ouir:hha", 15.0, reps = 5)) as? PickQuestion)
+        assertFalse(known.showsName())
+        assertNotNull(known.word)
+        assertTrue(question(card("lire:ouir:hha", 15.0, reps = 6)) is DrawQuestion)
+        // Ratée la dernière fois : on repart avec toute l'aide.
+        assertEquals(ReadingStage.NEW, planner.stage(card("lire:ouir:hha", 40.0, grade = Grade.AGAIN)))
+    }
+
+    @Test
+    fun `le schéma de la bouche ne se propose qu'aux cartes nouvelles`() {
+        assertTrue((question(card("lire:voir:sad.debut", 1.0)) as SayQuestion).hint)
+        assertFalse((question(card("lire:voir:sad.debut", 5.0)) as SayQuestion).hint)
+        assertFalse((question(card("lire:voir:ba.debut", 1.0)) as SayQuestion).hint)
+    }
+
+    @Test
+    fun `les autres choix ont été appris, et aucun ne serait juste aussi`() {
+        val sameSound = listOf(setOf("alif", "maqsura"), setOf("ta", "tamarbuta"))
+        for (count in listOf(4, 12, 25, 45, course.lessons.size)) {
+            val completed = course.lessons.take(count).map { it.id }.toSet()
+            val known = course.lessons.take(count).flatMap { it.introduces }.toSet()
+            val cards = course.lessons.take(count).flatMap { it.cards }
+            for (key in cards.filter { it.startsWith(ReadingDeck.HEAR) }) for (stability in listOf(1.0, 5.0, 15.0)) for (reps in 1..5) {
+                val q = question(card(key, stability, reps), completed, Random(reps)) as? PickQuestion ?: continue
+                assertTrue(q.answer in q.choices, key)
+                assertTrue(q.choices.size in 2..4, "$key : ${q.choices}")
+                assertEquals(q.choices.size, q.choices.toSet().size, "$key : ${q.choices}")
+                q.choices.forEach { assertTrue(known.containsAll(ReadingScript.needs(it)), "$key après $count leçons : $it") }
+                val letter = q.card.letter ?: continue
+                val others = (q.choices - q.answer).map { ReadingScript.needs(it).single() }
+                assertFalse(letter.id in others, key)
+                sameSound.filter { letter.id in it }.forEach { pair -> assertTrue(others.none { it in pair }, "$key : ${q.choices}") }
+            }
+        }
+    }
+
+    @Test
+    fun `le son d'une hamza est celui de sa place`() {
+        val hamza = course.letter("hamza")!!
+        assertEquals("إِ", hamza.soundOf(hamza.forms.first { it.id == "alif_bas" }))
+        assertEquals("آ", hamza.soundOf(hamza.forms.first { it.id == "madda" }))
+        for (reps in 2..40) {
+            val q = question(card("lire:ouir:hamza", 2.0, reps), random = Random(reps)) as PickQuestion
+            when (q.answer) {
+                "إ" -> assertEquals("إِ", q.sound)
+                "أ" -> assertEquals("أَ", q.sound)
+                "آ" -> assertEquals("آ", q.sound)
+            }
+        }
+    }
+
+    @Test
+    fun `les lettres sans son à elles gardent leur nom`() {
+        for (id in listOf("alif", "tamarbuta", "maqsura", "lamalif")) {
+            val q = question(card("lire:ouir:$id", 20.0, reps = 5))!!
+            assertTrue(q.showsName(), id)
+        }
+        assertEquals(setOf("alif", "tamarbuta", "maqsura"), course.letters.filter { it.askedByName }.map { it.id }.toSet())
+    }
+
+    @Test
+    fun `chaque carte donne une question à chaque étape`() {
+        for (key in course.deck.cards.keys) for (stability in listOf(1.0, 5.0, 15.0)) for (reps in 1..6) assertNotNull(question(card(key, stability, reps)), "$key $stability $reps")
+    }
+
+    @Test
+    fun `un signe se montre sur des exemples qui changent`() {
+        val seen = (1..6).mapNotNull { (question(card("lire:voir:fatha", 5.0, reps = it)) as SayQuestion).ar }.toSet()
+        assertEquals(6, seen.size)
+    }
+
+    @Test
+    fun `la maîtrise d'une lettre est celle de sa carte la moins sûre`() {
+        assertNull(planner.mastery("ba", emptyList(), today))
+        val weak = card("lire:voir:ba.seule", 0.5, last = today - 5)
+        val strong = card("lire:voir:ba.debut", 200.0, last = today - 1)
+        assertEquals(scheduler.mastery(weak, today), planner.mastery("ba", listOf(weak, strong), today))
+    }
+}

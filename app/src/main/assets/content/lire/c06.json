@@ -1,0 +1,1287 @@
+{
+ "id": "lire.c06",
+ "number": 6,
+ "title": "La gorge",
+ "goal": "Lire {ar|شَمْسٌ}, « un soleil », et {ar|عَيْنٌ}, « un œil ».",
+ "lessons": [
+  {
+   "id": "lire.c06.l01",
+   "title": "{ar|ش} et {ar|ز} : deux lettres faciles",
+   "badge": "ش ز",
+   "kind": "letter",
+   "introduces": [
+    "shin",
+    "zay"
+   ],
+   "cards": [
+    "lire:voir:shin.seule",
+    "lire:voir:shin.debut",
+    "lire:voir:shin.milieu",
+    "lire:voir:shin.fin",
+    "lire:ouir:shin",
+    "lire:voir:zay.seule",
+    "lire:voir:zay.fin",
+    "lire:ouir:zay"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c06.l01#01",
+     "letter": "shin",
+     "syllables": [
+      "شَ",
+      "شِ",
+      "شُ"
+     ],
+     "text": "Le corps de {ar|س}, avec trois points au-dessus."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l01#02",
+     "letter": "shin",
+     "forms": [
+      "ش.seule"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l01#03",
+     "sound": "شَ",
+     "choices": [
+      "شَ",
+      "سَ"
+     ]
+    },
+    {
+     "type": "forms",
+     "id": "lire.c06.l01#04",
+     "letter": "shin",
+     "forms": [
+      "seule",
+      "debut",
+      "milieu",
+      "fin"
+     ],
+     "text": "Les mêmes formes que {ar|س}, avec trois points."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l01#05",
+     "letter": "shin",
+     "forms": [
+      "ش.debut",
+      "ش.milieu",
+      "ش.fin"
+     ]
+    },
+    {
+     "type": "letter",
+     "id": "lire.c06.l01#06",
+     "letter": "zay",
+     "syllables": [
+      "زَ",
+      "زِ",
+      "زُ"
+     ],
+     "text": "Le corps de {ar|ر}, avec un point au-dessus. Orpheline, comme elle."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l01#07",
+     "letter": "zay",
+     "forms": [
+      "ز.seule",
+      "ز.fin"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l01#08",
+     "sound": "زَ",
+     "choices": [
+      "زَ",
+      "جَ",
+      "سَ"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l01#09",
+     "ask": "Touche toutes les {ar|ش}",
+     "cells": [
+      "شـ",
+      "سـ",
+      "ـشـ",
+      "ـس",
+      "ش",
+      "ـتـ",
+      "ـش",
+      "س",
+      "ـيـ"
+     ],
+     "hits": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l01#10",
+     "ask": "Touche toutes les {ar|ز}",
+     "cells": [
+      "ز",
+      "ر",
+      "ـز",
+      "د",
+      "ـر",
+      "ز",
+      "و",
+      "ـز",
+      "ف"
+     ],
+     "hits": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l01#11",
+     "ar": "شُ",
+     "sounds": [
+      "شُ",
+      "سُ",
+      "زُ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l01#12",
+     "word": "شَمْسٌ",
+     "parts": [
+      "شَ",
+      "مْ",
+      "سٌ"
+     ],
+     "extra": [
+      "سُ"
+     ],
+     "fr": "un soleil"
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l01#13",
+     "word": "زَهْرَةٌ",
+     "parts": [
+      "زَ",
+      "هْ",
+      "رَ",
+      "ةٌ"
+     ],
+     "extra": [
+      "رِ"
+     ],
+     "fr": "une fleur"
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l01#14",
+     "items": [
+      {
+       "ar": "شَمْسٌ",
+       "fr": "un soleil",
+       "icon": "sun"
+      },
+      {
+       "ar": "شَايٌ",
+       "fr": "du thé",
+       "icon": "tea"
+      },
+      {
+       "ar": "زَهْرَةٌ",
+       "fr": "une fleur",
+       "icon": "flower"
+      },
+      {
+       "ar": "شَجَرَةٌ",
+       "fr": "un arbre",
+       "icon": "tree"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l01#15",
+     "letter": "shin",
+     "forms": [
+      "ش.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l02",
+   "title": "{ar|ح} : la gorge serrée",
+   "badge": "ح",
+   "kind": "letter",
+   "introduces": [
+    "hha"
+   ],
+   "cards": [
+    "lire:voir:hha.seule",
+    "lire:voir:hha.debut",
+    "lire:voir:hha.milieu",
+    "lire:voir:hha.fin",
+    "lire:ouir:hha"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c06.l02#01",
+     "letter": "hha",
+     "syllables": [
+      "حَ",
+      "حِ",
+      "حُ"
+     ],
+     "text": "Le corps de {ar|ج}, sans point."
+    },
+    {
+     "type": "mouth",
+     "id": "lire.c06.l02#02",
+     "title": "On serre le milieu de la gorge",
+     "letters": [
+      "ه",
+      "ح"
+     ],
+     "steps": [
+      "Avec {ar|ه}, la gorge est ouverte.",
+      "Avec {ar|ح}, elle se serre : l'air frotte."
+     ],
+     "tryIt": "Souffle sur des lunettes pour les embuer, en serrant la gorge. La main sur le cou, rien ne vibre.",
+     "sounds": [
+      "هَ",
+      "حَ"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l02#03",
+     "letter": "hha",
+     "forms": [
+      "ح.seule"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l02#04",
+     "sound": "حَ",
+     "choices": [
+      "حَ",
+      "هَ"
+     ],
+     "explain": "{ar|ح} : l'air frotte dans la gorge serrée."
+    },
+    {
+     "type": "forms",
+     "id": "lire.c06.l02#05",
+     "letter": "hha",
+     "forms": [
+      "seule",
+      "debut",
+      "milieu",
+      "fin"
+     ],
+     "text": "Les mêmes formes que {ar|ج}, sans le point."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l02#06",
+     "letter": "hha",
+     "forms": [
+      "ح.debut",
+      "ح.milieu",
+      "ح.fin"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l02#07",
+     "ask": "Touche toutes les {ar|ح}",
+     "cells": [
+      "حـ",
+      "جـ",
+      "ـحـ",
+      "ـج",
+      "ح",
+      "ـهـ",
+      "ـح",
+      "ج",
+      "ـجـ"
+     ],
+     "hits": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l02#08",
+     "sound": "حُ",
+     "choices": [
+      "حُ",
+      "هُ",
+      "أُ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l02#09",
+     "ar": "حَ",
+     "sounds": [
+      "حَ",
+      "هَ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l02#10",
+     "word": "حِمَارٌ",
+     "parts": [
+      "حِ",
+      "مَ",
+      "ا",
+      "رٌ"
+     ],
+     "extra": [
+      "هِ"
+     ],
+     "fr": "un âne"
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l02#11",
+     "items": [
+      {
+       "ar": "حِمَارٌ",
+       "fr": "un âne",
+       "icon": "donkey"
+      },
+      {
+       "ar": "بَحْرٌ",
+       "fr": "une mer",
+       "icon": "sea"
+      },
+      {
+       "ar": "لَحْمٌ",
+       "fr": "de la viande",
+       "icon": "meat"
+      },
+      {
+       "ar": "مِفْتَاحٌ",
+       "fr": "une clé",
+       "icon": "key"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l02#12",
+     "letter": "hha",
+     "forms": [
+      "ح.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l03",
+   "title": "L'oreille : {ar|ه} ou {ar|ح} ?",
+   "kind": "ear",
+   "screens": [
+    {
+     "type": "note",
+     "id": "lire.c06.l03#01",
+     "title": "Deux lettres, deux mots",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Pour une oreille française, elles se ressemblent. Pour un Arabe, ce sont deux lettres bien différentes : remplacer l'une par l'autre change le mot."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "نَهَرَ",
+         "label": "il a grondé"
+        },
+        {
+         "ar": "نَحَرَ",
+         "label": "il a immolé un chameau"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l03#02",
+     "first": "هَ",
+     "second": "حَ",
+     "explain": "Le second frotte dans la gorge."
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l03#03",
+     "sound": "حَ",
+     "choices": [
+      "حَ",
+      "هَ"
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l03#04",
+     "first": "حُ",
+     "second": "حُ"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l03#05",
+     "sound": "هُ",
+     "choices": [
+      "هُ",
+      "حُ"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l03#06",
+     "sound": "هَا",
+     "choices": [
+      "هَا",
+      "حَا"
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l03#07",
+     "first": "حِ",
+     "second": "هِ",
+     "explain": "Le premier frotte, le second est un simple souffle."
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l03#08",
+     "ar": "حَا",
+     "sounds": [
+      "حَا",
+      "هَا"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l03#09",
+     "sound": "بَحْرٌ",
+     "choices": [
+      "بَحْرٌ",
+      "بَهْرٌ"
+     ],
+     "explain": "{ar|ح} : « une mer »."
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l03#10",
+     "sound": "نَهْرٌ",
+     "choices": [
+      "نَهْرٌ",
+      "نَحْرٌ"
+     ],
+     "explain": "{ar|ه} : « un fleuve »."
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l03#11",
+     "ask": "Touche les lettres qu'on dit la gorge serrée",
+     "cells": [
+      "حَ",
+      "هَ",
+      "جَ",
+      "حُ",
+      "هِ",
+      "حِ",
+      "جُ",
+      "هُ"
+     ],
+     "hits": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l03#12",
+     "items": [
+      {
+       "ar": "هَا"
+      },
+      {
+       "ar": "حَا"
+      },
+      {
+       "ar": "بَحْرٌ",
+       "fr": "une mer",
+       "icon": "sea"
+      },
+      {
+       "ar": "نَهْرٌ",
+       "fr": "un fleuve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l04",
+   "title": "{ar|ع} : la gorge et la voix",
+   "badge": "ع",
+   "kind": "letter",
+   "introduces": [
+    "ayn"
+   ],
+   "cards": [
+    "lire:voir:ayn.seule",
+    "lire:voir:ayn.debut",
+    "lire:voir:ayn.milieu",
+    "lire:voir:ayn.fin",
+    "lire:ouir:ayn"
+   ],
+   "screens": [
+    {
+     "type": "letter",
+     "id": "lire.c06.l04#01",
+     "letter": "ayn",
+     "syllables": [
+      "عَ",
+      "عِ",
+      "عُ"
+     ],
+     "text": "Une petite bouche ouverte, puis un grand ventre sous la ligne."
+    },
+    {
+     "type": "mouth",
+     "id": "lire.c06.l04#02",
+     "title": "Serrer, avec la voix",
+     "letters": [
+      "ح",
+      "ع"
+     ],
+     "steps": [
+      "La gorge se serre au même endroit que pour {ar|ح}.",
+      "Cette fois, la voix vibre."
+     ],
+     "tryIt": "Dis un long « a », puis serre la gorge sans t'arrêter : le son se coince. Tu y es presque.",
+     "sounds": [
+      "حَ",
+      "عَ"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l04#03",
+     "letter": "ayn",
+     "forms": [
+      "ع.seule"
+     ]
+    },
+    {
+     "type": "note",
+     "id": "lire.c06.l04#04",
+     "title": "Pas parfait tout de suite ? Normal",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Le français n'a pas ce son. Commence par le reconnaître à l'oreille : la bouche suivra, avec le temps."
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l04#05",
+     "sound": "عَ",
+     "choices": [
+      "عَ",
+      "حَ"
+     ],
+     "explain": "{ar|ع} : la voix vibre."
+    },
+    {
+     "type": "forms",
+     "id": "lire.c06.l04#06",
+     "letter": "ayn",
+     "forms": [
+      "seule",
+      "debut",
+      "milieu",
+      "fin"
+     ],
+     "text": "Attachée à la lettre d'avant, sa tête se ferme en petit triangle."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l04#07",
+     "letter": "ayn",
+     "forms": [
+      "ع.debut",
+      "ع.milieu",
+      "ع.fin"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l04#08",
+     "ask": "Touche toutes les {ar|ع}",
+     "cells": [
+      "عـ",
+      "حـ",
+      "ـعـ",
+      "ـفـ",
+      "ـع",
+      "ع",
+      "ـمـ",
+      "فـ",
+      "ـح"
+     ],
+     "hits": [
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l04#09",
+     "sound": "عُ",
+     "choices": [
+      "عُ",
+      "حُ",
+      "هُ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l04#10",
+     "ar": "عِي",
+     "sounds": [
+      "عِي",
+      "عِ",
+      "حِي"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l04#11",
+     "word": "عَيْنٌ",
+     "parts": [
+      "عَ",
+      "يْ",
+      "نٌ"
+     ],
+     "extra": [
+      "عِ"
+     ],
+     "fr": "un œil"
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l04#12",
+     "items": [
+      {
+       "ar": "عَيْنٌ",
+       "fr": "un œil",
+       "icon": "eye"
+      },
+      {
+       "ar": "عَمٌّ",
+       "fr": "un oncle paternel"
+      },
+      {
+       "ar": "مَعَ",
+       "fr": "avec"
+      },
+      {
+       "ar": "شَارِعٌ",
+       "fr": "une rue",
+       "icon": "road"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l04#13",
+     "letter": "ayn",
+     "forms": [
+      "ع.seule"
+     ],
+     "memory": true
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l05",
+   "title": "L'oreille : la hamza ou {ar|ع} ?",
+   "kind": "ear",
+   "screens": [
+    {
+     "type": "note",
+     "id": "lire.c06.l05#01",
+     "title": "Couper ou serrer",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "La hamza coupe net, tout en bas de la gorge. {ar|ع} se serre au milieu, et le son dure."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "أَ",
+         "label": "ça coupe"
+        },
+        {
+         "ar": "عَ",
+         "label": "ça serre"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l05#02",
+     "first": "أَ",
+     "second": "عَ",
+     "explain": "Le second se serre dans la gorge."
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l05#03",
+     "sound": "عَ",
+     "choices": [
+      "عَ",
+      "أَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l05#04",
+     "sound": "أُ",
+     "choices": [
+      "أُ",
+      "عُ"
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l05#05",
+     "first": "عُ",
+     "second": "عُ"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l05#06",
+     "sound": "عِي",
+     "choices": [
+      "عِي",
+      "إِي"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l05#07",
+     "ar": "عَ",
+     "sounds": [
+      "عَ",
+      "أَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l05#08",
+     "sound": "عَمٌّ",
+     "choices": [
+      "عَمٌّ",
+      "أُمٌّ",
+      "حَمَّامٌ"
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l05#09",
+     "first": "إِ",
+     "second": "عِ",
+     "explain": "Le second se serre dans la gorge."
+    },
+    {
+     "type": "match",
+     "id": "lire.c06.l05#10",
+     "ask": "Relie chaque lettre à ce que fait la gorge",
+     "pairs": [
+      {
+       "left": "ء",
+       "right": "elle coupe net"
+      },
+      {
+       "left": "ه",
+       "right": "elle reste ouverte"
+      },
+      {
+       "left": "ح",
+       "right": "elle se serre, sans voix"
+      },
+      {
+       "left": "ع",
+       "right": "elle se serre, avec la voix"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l05#11",
+     "sound": "عَ",
+     "choices": [
+      "عَ",
+      "حَ",
+      "هَ",
+      "أَ"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l05#12",
+     "items": [
+      {
+       "ar": "عَ"
+      },
+      {
+       "ar": "أَ"
+      },
+      {
+       "ar": "سَاعَةٌ",
+       "fr": "une montre",
+       "icon": "watch"
+      },
+      {
+       "ar": "أَنْفٌ",
+       "fr": "un nez",
+       "icon": "nose"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l06",
+   "title": "Lis de vrais mots",
+   "kind": "read",
+   "screens": [
+    {
+     "type": "read",
+     "id": "lire.c06.l06#01",
+     "items": [
+      {
+       "ar": "شَجَرَةٌ",
+       "fr": "un arbre",
+       "icon": "tree"
+      },
+      {
+       "ar": "حَجَرٌ",
+       "fr": "une pierre",
+       "icon": "rock"
+      },
+      {
+       "ar": "سَاعَةٌ",
+       "fr": "une montre",
+       "icon": "watch"
+      },
+      {
+       "ar": "وَزِيرٌ",
+       "fr": "un ministre"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l06#02",
+     "sound": "حِمَارٌ",
+     "choices": [
+      "حِمَارٌ",
+      "حَجَرٌ",
+      "بَحْرٌ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l06#03",
+     "word": "سَاعَةٌ",
+     "parts": [
+      "سَ",
+      "ا",
+      "عَ",
+      "ةٌ"
+     ],
+     "extra": [
+      "حَ"
+     ],
+     "fr": "une montre"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l06#04",
+     "sound": "شَارِعٌ",
+     "choices": [
+      "شَارِعٌ",
+      "شَجَرَةٌ",
+      "شَمْسٌ"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l06#05",
+     "items": [
+      {
+       "ar": "حَمَّامٌ",
+       "fr": "une salle de bains",
+       "icon": "bath"
+      },
+      {
+       "ar": "عَلَى",
+       "fr": "sur"
+      },
+      {
+       "ar": "مُهَنْدِسٌ",
+       "fr": "un ingénieur"
+      },
+      {
+       "ar": "حَسَنٌ",
+       "fr": "bon"
+      }
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l06#06",
+     "ar": "عَلَى",
+     "sounds": [
+      "عَلَى",
+      "إِلَى",
+      "مَعَ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l06#07",
+     "word": "شَجَرَةٌ",
+     "parts": [
+      "شَ",
+      "جَ",
+      "رَ",
+      "ةٌ"
+     ],
+     "extra": [
+      "سَ"
+     ],
+     "fr": "un arbre"
+    },
+    {
+     "type": "match",
+     "id": "lire.c06.l06#08",
+     "ask": "Relie chaque mot à ses lettres",
+     "pairs": [
+      {
+       "left": "شَهْرٌ",
+       "right": "ش ه ر"
+      },
+      {
+       "left": "بَحْرٌ",
+       "right": "ب ح ر"
+      },
+      {
+       "left": "عَيْنٌ",
+       "right": "ع ي ن"
+      },
+      {
+       "left": "زَيْتٌ",
+       "right": "ز ي ت"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l06#09",
+     "ask": "Dans quel mot la gorge se serre-t-elle ?",
+     "choices": [
+      "لَحْمٌ",
+      "نَهْرٌ",
+      "شَمْسٌ"
+     ],
+     "arabic": true,
+     "explain": "{ar|لَحْمٌ} a un {ar|ح}."
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l06#10",
+     "word": "مِفْتَاحٌ",
+     "parts": [
+      "مِ",
+      "فْ",
+      "تَ",
+      "ا",
+      "حٌ"
+     ],
+     "extra": [
+      "هٌ"
+     ],
+     "fr": "une clé"
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l06#11",
+     "items": [
+      {
+       "ar": "جَامِعَةٌ",
+       "fr": "une université",
+       "icon": "university"
+      },
+      {
+       "ar": "وَاسِعٌ",
+       "fr": "spacieux"
+      },
+      {
+       "ar": "عَمَلٌ",
+       "fr": "un travail"
+      },
+      {
+       "ar": "سَرِيعٌ",
+       "fr": "rapide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lire.c06.l07",
+   "title": "Bilan du chapitre 6",
+   "kind": "review",
+   "screens": [
+    {
+     "type": "listen",
+     "id": "lire.c06.l07#01",
+     "sound": "حَ",
+     "choices": [
+      "حَ",
+      "هَ",
+      "عَ"
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l07#02",
+     "ask": "Touche toutes les {ar|ع}",
+     "cells": [
+      "عـ",
+      "فـ",
+      "ـع",
+      "ع",
+      "ـعـ",
+      "حـ",
+      "ـمـ",
+      "ـف",
+      "د"
+     ],
+     "hits": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "same",
+     "id": "lire.c06.l07#03",
+     "first": "هُ",
+     "second": "حُ",
+     "explain": "Le second frotte dans la gorge."
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l07#04",
+     "ar": "شَ",
+     "sounds": [
+      "شَ",
+      "سَ",
+      "زَ"
+     ]
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l07#05",
+     "word": "شَمْسٌ",
+     "parts": [
+      "شَ",
+      "مْ",
+      "سٌ"
+     ],
+     "extra": [
+      "سَ",
+      "حٌ"
+     ],
+     "fr": "un soleil"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l07#06",
+     "sound": "عَيْنٌ",
+     "choices": [
+      "عَيْنٌ",
+      "بَيْتٌ",
+      "زَيْتٌ"
+     ]
+    },
+    {
+     "type": "match",
+     "id": "lire.c06.l07#07",
+     "ask": "Relie chaque lettre à ce que fait la gorge",
+     "pairs": [
+      {
+       "left": "ه",
+       "right": "elle reste ouverte"
+      },
+      {
+       "left": "ح",
+       "right": "elle se serre, sans voix"
+      },
+      {
+       "left": "ع",
+       "right": "elle se serre, avec la voix"
+      }
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l07#08",
+     "sound": "أَ",
+     "choices": [
+      "أَ",
+      "عَ"
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l07#09",
+     "ask": "Quelle lettre est orpheline ?",
+     "choices": [
+      "ز",
+      "ش",
+      "ح",
+      "ع"
+     ],
+     "arabic": true,
+     "explain": "{ar|ز} a le corps de {ar|ر} : elle ne s'attache pas à la suivante."
+    },
+    {
+     "type": "build",
+     "id": "lire.c06.l07#10",
+     "word": "حِمَارٌ",
+     "parts": [
+      "حِ",
+      "مَ",
+      "ا",
+      "رٌ"
+     ],
+     "extra": [
+      "عِ",
+      "هَ"
+     ],
+     "fr": "un âne"
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l07#11",
+     "sound": "حُ",
+     "choices": [
+      "حُ",
+      "هُ",
+      "عُ",
+      "أُ"
+     ]
+    },
+    {
+     "type": "see",
+     "id": "lire.c06.l07#12",
+     "ar": "سَاعَةٌ",
+     "sounds": [
+      "سَاعَةٌ",
+      "شَجَرَةٌ",
+      "زَهْرَةٌ"
+     ]
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l07#13",
+     "letter": "ayn",
+     "forms": [
+      "ع.seule",
+      "ع.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "trace",
+     "id": "lire.c06.l07#14",
+     "letter": "hha",
+     "forms": [
+      "ح.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l07#15",
+     "items": [
+      {
+       "ar": "شَمْسٌ",
+       "fr": "un soleil",
+       "icon": "sun"
+      },
+      {
+       "ar": "عَيْنٌ",
+       "fr": "un œil",
+       "icon": "eye"
+      },
+      {
+       "ar": "مِفْتَاحٌ",
+       "fr": "une clé",
+       "icon": "key"
+      },
+      {
+       "ar": "زَهْرَةٌ",
+       "fr": "une fleur",
+       "icon": "flower"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+package io.github.leroyjg.arabe.reading
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/*
+ * Le cours « Lire l'arabe » (docs/alphabet.md) : un monde à part, pour qui ne connaît aucune lettre. On n'y apprend que des
+ * lettres, des signes et des sons ; ni grammaire ni vocabulaire. Le contenu est dans `assets/content/lire/`, écrit par
+ * `tools/lire/` ; rien n'est écrit dans le code.
+ */
+
+/** Une lettre (ou une des quatre formes à part : la hamza, `ة`, `ى`, `لا`). */
+@Serializable
+data class Letter(
+    val id: String,
+    val ar: String,
+    /** Son nom en lettres latines, écrit pour un Français (« djîm »). */
+    val name: String,
+    /** Ce qui la distingue d'une lettre de même nom à l'oreille (« le souffle »). */
+    val hint: String? = null,
+    /** Le son qu'elle fait, comparé au français quand c'est possible. */
+    val sound: String,
+    /** Le geste à faire, pour un son que le français n'a pas. */
+    val gesture: String? = null,
+    /** Clé du schéma de la bouche ([Mouth.letters]). */
+    val mouth: String? = null,
+    val forms: List<LetterForm>,
+    /** Les syllabes qui font entendre son son. */
+    val syllables: List<String>,
+    /** Mots courts qui commencent par elle (bouton « Dans un mot »). */
+    val words: List<String> = emptyList(),
+    /** Lettres au son proche, de la plus proche à la plus lointaine. */
+    val near: List<String> = emptyList(),
+    /** Lettres au dessin proche. */
+    val look: List<String> = emptyList(),
+    /** Vrai si la voix doit toujours dire son nom : le son seul ne suffit pas à la reconnaître (`ا`, `ة`, `ى`, `لا`). */
+    val keepsName: Boolean = false,
+) {
+    /** Seule, elle n'a aucun son à elle (`ا`, `ة`, `ى`) : c'est son nom qu'on demande. */
+    val askedByName: Boolean get() = keepsName && ar.length == 1
+
+    /** Le son de son nom (« djîm ») dans [ReadingCourse.sounds]. */
+    val nameSound: String get() = NAME + ar
+
+    /** Ce qu'on fait entendre pour [form] : son propre son si elle en a un (`إ` se dit toujours « i »), sinon une syllabe de la lettre. */
+    fun soundOf(form: LetterForm?, turn: Int = 0): String = form?.sound ?: syllables[turn.mod(syllables.size)]
+
+    companion object {
+        const val NAME = "nom:"
+    }
+}
+
+/** Une forme d'une lettre : seule, au début, au milieu, à la fin d'un mot, ou portée par une autre. */
+@Serializable
+data class LetterForm(
+    val id: String,
+    /** Ce qu'on affiche : la lettre et, s'il le faut, le trait qui l'attache. */
+    val show: String,
+    /** Où l'on trouve cette forme (« au début d'un mot »). */
+    val place: String,
+    /** Un vrai mot qui la contient ; clé de [WordShape]. */
+    val word: String? = null,
+    /** Clé de son dessin et de son tracé ([LetterShape]). */
+    val trace: String,
+    /** Son propre son, si toutes les syllabes de la lettre ne lui vont pas (les places de la hamza). */
+    val sound: String? = null,
+)
+
+/** Un signe : une voyelle, le sukūn, la shadda, le tanwin… */
+@Serializable
+data class Sign(
+    val id: String,
+    /** Ce qu'il fait dire (« le « a » bref »). */
+    val name: String,
+    /** Son nom arabe, en lettres latines (« la fatha »). */
+    val arabicName: String? = null,
+    /** L'explication montrée au dos de la carte. */
+    val says: String,
+    /** Des exemples, tous différents : on apprend le signe, pas l'image d'une carte. */
+    val samples: List<SignSample>,
+    /** Vrai si on peut l'interroger à l'oreille. */
+    val ear: Boolean = true,
+)
+
+/** Un signe posé sur une lettre ou dans un mot court. */
+@Serializable
+data class SignSample(
+    val ar: String,
+    /** Des écritures voisines, jamais la bonne (sens « entendre → retrouver »). */
+    val others: List<String> = emptyList(),
+)
+
+@Serializable
+data class LettersFile(val letters: List<Letter>, val signs: List<Sign>)
+
+@Serializable
+data class ReadingChapter(
+    val id: String,
+    val number: Int,
+    val title: String,
+    /** Ce qu'on saura faire à la fin du chapitre, en une phrase courte. */
+    val goal: String,
+    val lessons: List<ReadingLesson>,
+)
+
+/** Une leçon de quatre à cinq minutes. */
+@Serializable
+data class ReadingLesson(
+    val id: String,
+    val title: String,
+    /** Ce qu'on voit sur le chemin : une lettre, un signe, ou rien (lecture, oreille, bilan). */
+    val badge: String? = null,
+    val kind: LessonKind,
+    /** Lettres et signes montrés pour la première fois ici (ids). */
+    val introduces: List<String> = emptyList(),
+    /** Cartes qui entrent dans Réviser à la fin de la leçon ([ReadingDeck]). */
+    val cards: List<String> = emptyList(),
+    val screens: List<ReadingScreen>,
+)
+
+@Serializable
+enum class LessonKind {
+    @SerialName("letter") LETTER,
+    @SerialName("sign") SIGN,
+    @SerialName("ear") EAR,
+    @SerialName("read") READ,
+    @SerialName("review") REVIEW,
+}
+
+/** Un écran d'une leçon. [Exercise] : on y répond ; les autres montrent. */
+@Serializable
+sealed interface ReadingScreen {
+    val id: String
+}
+
+/** Un écran où l'on répond ; raté, il revient à la fin de la leçon. */
+sealed interface ReadingExercise : ReadingScreen
+
+/** Une explication, une idée à la fois. */
+@Serializable
+@SerialName("note")
+data class NoteScreen(
+    override val id: String,
+    val title: String,
+    val blocks: List<NoteBlock>,
+) : ReadingScreen
+
+/** Un paragraphe, un exemple à toucher, une comparaison ou un dessin. */
+@Serializable
+sealed interface NoteBlock
+
+@Serializable
+@SerialName("text")
+data class TextBlock(val text: String) : NoteBlock
+
+/** De l'arabe à écouter, avec ce qu'il faut y voir. */
+@Serializable
+@SerialName("show")
+data class ShowBlock(val items: List<ShowItem>) : NoteBlock
+
+@Serializable
+data class ShowItem(val ar: String, val label: String? = null, val sound: String? = null)
+
+/** Un dessin fait dans le code : le sens de lecture, des lettres qui s'attachent… */
+@Serializable
+@SerialName("figure")
+data class FigureBlock(val name: String, val ar: String? = null) : NoteBlock
+
+/** La fiche d'une lettre : son dessin, son nom, son son. */
+@Serializable
+@SerialName("letter")
+data class LetterScreen(override val id: String, val letter: String, val syllables: List<String>, val text: String? = null) : ReadingScreen
+
+/** La bouche en coupe : une lettre, ou deux à comparer. */
+@Serializable
+@SerialName("mouth")
+data class MouthScreen(
+    override val id: String,
+    val title: String,
+    val letters: List<String>,
+    val steps: List<String>,
+    /** À faire soi-même, sur son propre corps. */
+    val tryIt: String? = null,
+    val sounds: List<String> = emptyList(),
+) : ReadingScreen
+
+/** Les formes d'une lettre, chacune dans un vrai mot. */
+@Serializable
+@SerialName("forms")
+data class FormsScreen(override val id: String, val letter: String, val forms: List<String>, val text: String? = null) : ReadingScreen
+
+/** Tracer au doigt. [memory] : sans modèle, puis on compare. */
+@Serializable
+@SerialName("trace")
+data class TraceScreen(override val id: String, val letter: String, val forms: List<String>, val memory: Boolean = false) : ReadingScreen
+
+/** Lire à voix haute, puis toucher pour vérifier. */
+@Serializable
+@SerialName("read")
+data class ReadScreen(override val id: String, val items: List<ReadItem>) : ReadingScreen
+
+@Serializable
+data class ReadItem(
+    val ar: String,
+    val sound: String? = null,
+    /** Le sens et l'image, montrés après la lecture : une récompense, jamais demandés. */
+    val fr: String? = null,
+    val icon: String? = null,
+)
+
+/** Toucher toutes les cases qui portent la lettre (ou le signe) demandée. */
+@Serializable
+@SerialName("find")
+data class FindScreen(override val id: String, val ask: String, val cells: List<String>, val hits: List<Int>) : ReadingExercise
+
+/** Écouter, puis choisir ce qui est écrit. */
+@Serializable
+@SerialName("listen")
+data class ListenScreen(override val id: String, val sound: String, val choices: List<String>, val explain: String? = null) : ReadingExercise {
+    /** La bonne réponse est toujours la première ; l'app mélange. */
+    val answer: String get() = choices.first()
+}
+
+/** Voir, puis choisir le son. */
+@Serializable
+@SerialName("see")
+data class SeeScreen(override val id: String, val ar: String, val sounds: List<String>, val explain: String? = null) : ReadingExercise {
+    val answer: String get() = sounds.first()
+}
+
+/** Deux sons : pareils ou différents ? */
+@Serializable
+@SerialName("same")
+data class SameScreen(override val id: String, val first: String, val second: String, val explain: String? = null) : ReadingExercise {
+    val same: Boolean get() = first == second
+}
+
+/** Écrire un mot entendu avec des lettres séparées, qui s'attachent toutes seules. */
+@Serializable
+@SerialName("build")
+data class BuildScreen(
+    override val id: String,
+    val word: String,
+    val parts: List<String>,
+    val extra: List<String> = emptyList(),
+    val fr: String? = null,
+) : ReadingExercise
+
+/** Relier deux à deux. */
+@Serializable
+@SerialName("match")
+data class MatchScreen(override val id: String, val ask: String, val pairs: List<MatchPair>) : ReadingExercise
+
+@Serializable
+data class MatchPair(val left: String, val right: String)
+
+/** Une question à choix ; la bonne réponse est la première, l'app mélange. */
+@Serializable
+@SerialName("ask")
+data class AskScreen(
+    override val id: String,
+    val ask: String,
+    val ar: String? = null,
+    val sound: String? = null,
+    val choices: List<String>,
+    /** Les choix sont en arabe. */
+    val arabic: Boolean = false,
+    val explain: String? = null,
+) : ReadingExercise {
+    val answer: String get() = choices.first()
+}
+
+/** Remettre dans l'ordre (l'alphabet). */
+@Serializable
+@SerialName("order")
+data class OrderScreen(override val id: String, val ask: String, val items: List<String>) : ReadingExercise

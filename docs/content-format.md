@@ -807,3 +807,18 @@ la probabilité de s'en souvenir descend à 90 %.
 
 `listen` (`question`), `labels` (`spot`) et `parts` (`build`) n'existent que pour les exercices composés par l'app
 (`core/.../conjugation/ConjugationExercises.kt`, `docs/conjugaison.md` § 9). La validation les refuse dans un cours.
+
+---
+
+## 13. Le cours « Lire l'arabe »
+
+Un cours à part, dans `content/lire/`, avec son propre format (`core/.../reading/ReadingModel.kt`) : il ne suit pas les règles des § 4 à 12. **Il est écrit
+par `tools/lire/cours.py` : ne jamais modifier ces fichiers à la main.** Pédagogie, choix et outils : `docs/alphabet.md`.
+
+- `lettres.json` : les 32 lettres (nom, son, geste, formes, syllabes, voisines) et les 20 signes ; `c01.json` à `c10.json` : les chapitres.
+- Écrans qui montrent : `note`, `letter`, `mouth`, `forms`, `trace`, `read` ; écrans où l'on répond : `find`, `listen`, `see`, `same`, `build`, `match`, `ask`,
+  `order`. La bonne réponse est toujours la première : l'app mélange.
+- Clés des cartes : `lire:voir:ba.debut` (voir une forme et la dire), `lire:ouir:ba` (entendre et retrouver), `lire:voir:fatha`, `lire:ouir:fatha`.
+- `traces.json`, `mots.json`, `bouche.json` : des dessins calculés ; `sons.json` : quel fichier de `audio/lire/` dit quelle syllabe.
+- `validateContent` refuse : une lettre ou un signe demandé avant d'avoir été montré, un son, un tracé ou un dessin absent, une carte qu'aucune leçon n'ouvre, deux
+  choix identiques, un mot assemblé qui n'est pas le bon.

@@ -35,6 +35,8 @@ import io.github.leroyjg.arabe.ui.conjugation.ConjugationSessionScreen
 import io.github.leroyjg.arabe.ui.badges.BadgesScreen
 import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
+import io.github.leroyjg.arabe.ui.reading.LettersReviewScreen
+import io.github.leroyjg.arabe.ui.reading.ReadingLessonScreen
 import io.github.leroyjg.arabe.ui.regularity.RegularityScreen
 import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -111,6 +113,14 @@ internal data object MainRoute
 @Serializable
 internal data class ActivityRoute(val activityId: String, val fromReview: Boolean = false)
 
+/** Une leçon de « Lire l'arabe ». */
+@Serializable
+internal data class ReadingLessonRoute(val lessonId: String)
+
+/** La révision des lettres. */
+@Serializable
+internal data object LettersReviewRoute
+
 /** L'écran « Mes badges ». */
 @Serializable
 internal data object BadgesRoute
@@ -144,6 +154,8 @@ private fun AppNavHost() {
                     },
                     onOpenBadges = { nav.navigate(BadgesRoute) { launchSingleTop = true } },
                     onOpenRegularity = { nav.navigate(RegularityRoute) { launchSingleTop = true } },
+                    onOpenReadingLesson = { nav.navigate(ReadingLessonRoute(it)) { launchSingleTop = true } },
+                    onStartLetters = { nav.navigate(LettersReviewRoute) { launchSingleTop = true } },
                 )
             }
             composable<ActivityRoute> { entry ->
@@ -169,6 +181,16 @@ private fun AppNavHost() {
                     onClose = { nav.popBackStack(MainRoute, inclusive = false) },
                     onOpenLesson = openLesson,
                 )
+            }
+            composable<ReadingLessonRoute> { entry ->
+                ReadingLessonScreen(
+                    lessonId = entry.toRoute<ReadingLessonRoute>().lessonId,
+                    onClose = { nav.popBackStack(MainRoute, inclusive = false) },
+                    onNextLesson = { id -> nav.navigate(ReadingLessonRoute(id)) { popUpTo(MainRoute) } },
+                )
+            }
+            composable<LettersReviewRoute> {
+                LettersReviewScreen(onClose = { nav.popBackStack(MainRoute, inclusive = false) })
             }
             composable<BadgesRoute> {
                 BadgesScreen(onBack = { nav.popBackStack() })

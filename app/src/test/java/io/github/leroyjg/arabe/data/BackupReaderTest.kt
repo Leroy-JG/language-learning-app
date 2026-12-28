@@ -1,7 +1,9 @@
 package io.github.leroyjg.arabe.data
 
+import io.github.leroyjg.arabe.review.CardKind
 import java.io.InputStream
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
@@ -35,6 +37,21 @@ class BackupReaderTest {
         assertNull(read(backup(log = LOG.replace("\"source\":1", "\"source\":7"))))
         assertNull(read(backup(saved = SAVED.replace("w:kitab", ""))))
         assertNull(read(backup(card = CARD + "," + CARD)))
+    }
+
+    @Test
+    fun `les lettres et leur temps d'etude sont gardes`() {
+        val letters = backup(
+            result = RESULT.replace("medine-t1.l01.vocab-1", "lire.c01.l01") + "," + RESULT.replace("medine-t1.l01.vocab-1", "revision:lire"),
+            card = CARD.replace("w:kitab", "lire:voir:ba.debut").replace("\"kind\":0", "\"kind\":3"),
+            log = LOG.replace("w:kitab", "lire:ouir:ba"),
+        )
+        val days = """"studyTime":[{"localDate":"2026-12-28","lessonsMillis":1000,"vocabularyMillis":0,"grammarMillis":0,"lettersMillis":2000},""" +
+            """{"localDate":"2026-12-27","lessonsMillis":1000,"vocabularyMillis":0,"grammarMillis":0}]}"""
+        val file = assertNotNull(read(letters.dropLast(1) + "," + days))
+        assertEquals(CardKind.READING, CardKind.of(file.cards.single().kind))
+        assertEquals(listOf(2000L, 0L), file.studyTime.map { it.lettersMillis })
+        assertNull(read(letters.dropLast(1) + "," + days.replace("2000", "-1")))
     }
 
     @Test

@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Écrit le contenu du cours « Lire l'arabe » : lettres.json, c01.json … c10.json et mots.json (docs/alphabet.md).
+
+    python3 tools/lire/cours.py            écrit et contrôle
+    python3 tools/lire/cours.py --texte F  écrit en plus tout le cours en clair dans le fichier F, pour la relecture
+
+Le texte des leçons est dans chapitres_*.py, les lettres et les signes dans lettres.py. Contrôlé ici, en plus de la validation de l'app
+(`validateContent`) : deux choix d'une question d'écoute ne se disent jamais pareil, et tout mot entendu est enregistré dans l'app.
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ecoute"))
+from atelier import CONTENU, LETTRES, SIGNES, T, nfc  # noqa: E402
+from chapitres_1_3 import chapitre_1, chapitre_2, chapitre_3  # noqa: E402
+from chapitres_4_6 import chapitre_4, chapitre_5, chapitre_6  # noqa: E402
+from chapitres_7_10 import chapitre_7, chapitre_8, chapitre_9, chapitre_10  # noqa: E402
+from prononciation import phones  # noqa: E402
+from sons import fichier  # noqa: E402
+
+DOSSIER = CONTENU / "lire"
+SONS = json.loads((DOSSIER / "sons.json").read_text(encoding="utf-8"))
+MARQUES = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670"
+
+
+def dit(ar: str) -> str:
+    """Comment on le prononce : deux écritures de même son ne peuvent pas s'opposer dans une question d'écoute."""
+    return " ".join(s for m in phones(ar) if m for s in m)
+
+
+def enregistre(ar: str) -> bool:
+    return nfc(ar) in SONS or ar in SONS or fichier(ar).exists()
+
+
+def controle(chapitres: list[dict]) -> list[str]:
+    fautes = []
+    for c in chapitres:
+        for l in c["lessons"]:
+            for e in l["screens"]:
+                t = e["type"]
+                if t == "listen":
+                    if not enregistre(e["sound"]):
+                        fautes.append(f"{e['id']} : pas de son pour {e['sound']}")
+                    d = [dit(x) for x in e["choices"]]
+                    if len(set(d)) != len(d):
+                        fautes.append(f"{e['id']} : deux choix se disent pareil {e['choices']}")
+                    if dit(e["sound"]) != d[0]:
+                        fautes.append(f"{e['id']} : le son n'est pas la réponse")
+                elif t == "see":
+                    d = [dit(x) for x in e["sounds"]]
+                    if len(set(d)) != len(d):
+                        fautes.append(f"{e['id']} : deux sons pareils {e['sounds']}")
+                    if dit(e["ar"]) != d[0]:
+                        fautes.append(f"{e['id']} : le premier son n'est pas ce qui est écrit")
+                    fautes += [f"{e['id']} : pas de son pour {x}" for x in e["sounds"] if not enregistre(x)]
+                elif t == "same":
+                    fautes += [f"{e['id']} : pas de son pour {x}" for x in (e["first"], e["second"]) if not enregistre(x)]
+                    if (e["first"] == e["second"]) != (dit(e["first"]) == dit(e["second"])):
+                        fautes.append(f"{e['id']} : {e['first']} et {e['second']} s'écrivent autrement mais se disent pareil")
+                    if e["first"] == e["second"] and len(SONS.get(e["first"], [])) < 2 and " " not in e["first"] and len(e["first"]) <= 3:
+                        fautes.append(f"{e['id']} : une seule prise pour {e['first']}, deux fois le même enregistrement")
+                elif t == "read":
+                    fautes += [f"{e['id']} : pas de son pour {x['ar']}" for x in e["items"] if not enregistre(x.get("sound") or x["ar"])]
+                elif t == "build":
+                    if not enregistre(e["word"]):
+                        fautes.append(f"{e['id']} : pas de son pour {e['word']}")
+                elif t == "ask" and e.get("sound") and not enregistre(e["sound"]):
+                    fautes.append(f"{e['id']} : pas de son pour {e['sound']}")
+                elif t == "note":
+                    for b in e["blocks"]:
+                        for x in b.get("items", []):
+                            s = x.get("sound") or x["ar"]
+                            # Une lettre seule qu'on ne peut pas dire (une chadda) se regarde ; un mot doit pouvoir s'écouter.
+                            if sum(c not in MARQUES for c in s) > 1 and any(m in s for m in MARQUES) and not enregistre(s) and T not in s:
+                                fautes.append(f"{e['id']} : à toucher, mais sans son : {s}")
+    return fautes
+
+
+def mots_dessines() -> dict:
+    """Chaque mot des formes, dessiné par HarfBuzz comme sur le téléphone, la lettre à montrer à part."""
+    import numpy as np
+    import uharfbuzz as hb
+    from traces import _fonte, _noms, contours, polygone, svg
+
+    out = {}
+    for l in LETTRES:
+        for f in l["forms"]:
+            mot = f.get("word")
+            if not mot:
+                continue
+            place = _place(mot, l, f)
+            b = hb.Buffer()
+            b.add_str(mot)
+            b.direction, b.script, b.language = "rtl", "Arab", "ar"
+            b.cluster_level = hb.BufferClusterLevel.CHARACTERS
+            hb.shape(_fonte, b, {})
+            lettre, reste, x = [], [], 0
+            for i, p in zip(b.glyph_infos, b.glyph_positions):
+                nom = _noms[i.codepoint]
+                marque = mot[i.cluster] in MARQUES
+                (lettre if i.cluster in place and not marque else reste).extend(contours(nom, x + p.x_offset, -p.y_offset))
+                x += p.x_advance
+            tout = np.concatenate([polygone(c) for c in lettre + reste])
+            (x0, y0), (x1, y1) = tout.min(0), tout.max(0)
+            out[f"{mot}#{l['id']}.{f['id']}"] = {"cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], "reste": svg(reste), "lettre": svg(lettre)}
+            if not lettre:
+                raise SystemExit(f"{mot} : {l['ar']} introuvable")
+    return out
+
+
+def _place(mot: str, l: dict, f: dict) -> set[int]:
+    """Où est la lettre dans le mot : à la place que dit la forme."""
+    cible = {"hamza": {"seule": "ء", "alif_haut": "أ", "alif_bas": "إ", "madda": "آ", "waw": "ؤ", "ya": "ئ"}.get(f["id"], "")}.get(l["id"], l["ar"])
+    lettres = [i for i, c in enumerate(mot) if c not in MARQUES]
+    if l["id"] == "lamalif":
+        i = next(k for k, a in enumerate(lettres[:-1]) if mot[a] == "ل" and mot[lettres[k + 1]] == "ا")
+        return {lettres[i], lettres[i + 1]}
+    orph = set("ادذرزوأإآؤءىة")
+    for k, i in enumerate(lettres):
+        if mot[i] != cible:
+            continue
+        avant = k > 0 and mot[lettres[k - 1]] not in orph
+        apres = k + 1 < len(lettres) and mot[i] not in orph and mot[lettres[k + 1]] != "ء"
+        forme = "milieu" if avant and apres else "debut" if apres else "fin" if avant else "seule"
+        if l["id"] == "hamza" or forme == f["id"]:
+            return {i}
+    raise SystemExit(f"{mot} ne montre pas {l['ar']} ({f['id']})")
+
+
+def clair(chapitres: list[dict]) -> str:
+    """Tout le cours en texte simple, écran par écran."""
+    o = []
+    net = lambda t: re.sub(r"\{ar\|([^}]*)}", r"\1", t or "")
+    for c in chapitres:
+        o.append(f"\n# {c['number']}. {net(c['title'])} — {net(c['goal'])}")
+        for l in c["lessons"]:
+            o.append(f"\n## {l['id']} {net(l['title'])} ({l['kind']}) nouveau : {' '.join(l.get('introduces', []))} | cartes : {len(l.get('cards', []))}")
+            for e in l["screens"]:
+                n, t = e["id"].split("#")[1], e["type"]
+                if t == "note":
+                    corps = " / ".join(net(b["text"]) if b["type"] == "text" else f"[dessin {b['name']} {b.get('ar', '')}]" if b["type"] == "figure" else "[" + " ; ".join(f"{i['ar']} {net(i.get('label'))}" for i in b["items"]) + "]" for b in e["blocks"])
+                    o.append(f"{n} NOTE « {net(e['title'])} » {corps}")
+                elif t == "letter":
+                    o.append(f"{n} LETTRE {e['letter']} {' '.join(e['syllables'])} — {net(e.get('text'))}")
+                elif t == "mouth":
+                    o.append(f"{n} BOUCHE « {net(e['title'])} » {' '.join(e['letters'])} : {' '.join(map(net, e['steps']))} | Essaie : {net(e.get('tryIt'))}")
+                elif t == "forms":
+                    o.append(f"{n} FORMES {e['letter']} {' '.join(e['forms'])} — {net(e.get('text'))}")
+                elif t == "trace":
+                    o.append(f"{n} TRACE {' '.join(e['forms'])}{' de mémoire' if e.get('memory') else ''}")
+                elif t == "read":
+                    o.append(f"{n} LIS " + " ; ".join(f"{i['ar']} = {i.get('fr', '')}{' @' + i['icon'] if i.get('icon') else ''}" for i in e["items"]))
+                elif t == "find":
+                    o.append(f"{n} TROUVE « {net(e['ask'])} » {' | '.join(('*' if k in e['hits'] else '') + x for k, x in enumerate(e['cells']))}")
+                elif t == "listen":
+                    o.append(f"{n} ÉCOUTE {' / '.join(e['choices'])}  ({net(e.get('explain'))})")
+                elif t == "see":
+                    o.append(f"{n} VOIS {e['ar']} → sons {' / '.join(e['sounds'])}  ({net(e.get('explain'))})")
+                elif t == "same":
+                    o.append(f"{n} PAREIL ? {e['first']} {e['second']} ({net(e.get('explain'))})")
+                elif t == "build":
+                    o.append(f"{n} ASSEMBLE {e['word']} = {' + '.join(e['parts'])} (+ {' '.join(e.get('extra', []))}) {e.get('fr', '')}")
+                elif t == "match":
+                    o.append(f"{n} RELIE « {net(e['ask'])} » " + " ; ".join(f"{p['left']} ↔ {net(p['right'])}" for p in e["pairs"]))
+                elif t == "ask":
+                    o.append(f"{n} QUESTION « {net(e['ask'])} » {e.get('ar', '')} : {' / '.join(map(net, e['choices']))}  ({net(e.get('explain'))})")
+                elif t == "order":
+                    o.append(f"{n} RANGE « {net(e['ask'])} » {' '.join(e['items'])}")
+    return "\n".join(o) + "\n"
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--texte", type=Path)
+    a = p.parse_args()
+    chapitres = [f().json() for f in (chapitre_1, chapitre_2, chapitre_3, chapitre_4, chapitre_5, chapitre_6, chapitre_7, chapitre_8, chapitre_9, chapitre_10)]
+    ecrit = lambda nom, d: (DOSSIER / nom).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ecrit("lettres.json", {"letters": LETTRES, "signs": SIGNES})
+    for c in chapitres:
+        ecrit(f"c{c['number']:02d}.json", c)
+    mots = mots_dessines()
+    (DOSSIER / "mots.json").write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in mots.items()) + "\n}\n", encoding="utf-8")
+    fautes = controle(chapitres)
+    print("\n".join(fautes))
+    print(sum(len(c["lessons"]) for c in chapitres), "leçons,", sum(len(l["screens"]) for c in chapitres for l in c["lessons"]), "écrans,",
+          [sum(len(l.get("cards", [])) for l in c["lessons"]) for c in chapitres], "cartes,", len(mots), "mots dessinés,", len(fautes), "à revoir")
+    if a.texte:
+        a.texte.write_text(clair(chapitres), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -36,9 +36,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ContentState
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.home.LearnScreen
+import io.github.leroyjg.arabe.ui.reading.LettersReviewTab
+import io.github.leroyjg.arabe.ui.reading.ReadingHome
+import io.github.leroyjg.arabe.ui.reading.WorldChoiceScreen
 import io.github.leroyjg.arabe.ui.review.ReviewScreen
 import io.github.leroyjg.arabe.ui.settings.SettingsScreen
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -49,7 +53,7 @@ private enum class Tab(val label: Int, val icon: LouraIcon) {
     SETTINGS(R.string.tab_settings, LouraIcon.SLIDERS),
 }
 
-/** Écran principal : trois onglets en bas (Apprendre, Réviser, Paramètres). */
+/** Écran principal : trois onglets en bas (Apprendre, Réviser, Paramètres), pour les cours ou pour « Lire l'arabe » ([World]). */
 @Composable
 fun MainScreen(
     onOpenActivity: (String) -> Unit,
@@ -59,6 +63,8 @@ fun MainScreen(
     onStartConjugation: (String?, String?) -> Unit,
     onOpenBadges: () -> Unit,
     onOpenRegularity: () -> Unit,
+    onOpenReadingLesson: (String) -> Unit,
+    onStartLetters: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(Tab.LEARN.ordinal) }
     // Chaque onglet garde son état (défilement, sections ouvertes) quand on passe à un autre.
@@ -76,11 +82,23 @@ fun MainScreen(
         }
     }
 
-    // Au tout premier lancement : ce qu'il faut savoir avant de commencer (une seule fois).
     val settings by container.settings.state.collectAsStateWithLifecycle()
     // Badge « Rendez-vous » : un rappel activé.
     LaunchedEffect(settings.reminderEnabled, settings.reviewReminderEnabled) { container.badges.evaluate() }
-    if (!settings.welcomeSeen) {
+    // La question du départ : sais-tu lire l'arabe ? Jamais posée à qui a déjà fait une leçon.
+    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+    val world = settings.world
+    if (world == null) {
+        val done = completed ?: return
+        if (done.isEmpty()) {
+            WorldChoiceScreen(onChoose = { chosen -> container.settings.update { it.copy(world = chosen) } })
+        } else {
+            LaunchedEffect(Unit) { container.settings.update { it.copy(world = World.COURSES) } }
+        }
+        return
+    }
+    val reading = world == World.READING
+    if (!reading && !settings.welcomeSeen) {
         WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
     }
 
@@ -94,10 +112,20 @@ fun MainScreen(
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            states.SaveableStateProvider(tab) {
+            // Chaque monde garde ses propres onglets.
+            states.SaveableStateProvider("$world $tab") {
                 when (Tab.entries[tab]) {
-                    Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges, onOpenRegularity = onOpenRegularity)
-                    Tab.REVIEW -> ReviewScreen(
+                    Tab.LEARN -> if (reading) ReadingHome(
+                        onOpenLesson = onOpenReadingLesson,
+                        onStartReview = onStartLetters,
+                        onOpenRegularity = onOpenRegularity,
+                        onOpenCourses = { container.settings.update { it.copy(world = World.COURSES) } },
+                    ) else LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges, onOpenRegularity = onOpenRegularity)
+                    Tab.REVIEW -> if (reading) LettersReviewTab(
+                        onStart = onStartLetters,
+                        onGoLearn = { tab = Tab.LEARN.ordinal },
+                        onOpenRegularity = onOpenRegularity,
+                    ) else ReviewScreen(
                         onStartAll = onStartAll,
                         onStartVocabulary = onStartVocabulary,
                         onStartGrammar = onStartGrammar,
@@ -106,7 +134,7 @@ fun MainScreen(
                         onOpenRegularity = onOpenRegularity,
                         onGoLearn = { tab = Tab.LEARN.ordinal },
                     )
-                    Tab.SETTINGS -> SettingsScreen()
+                    Tab.SETTINGS -> SettingsScreen(onSwitchWorld = { tab = Tab.LEARN.ordinal })
                 }
             }
         }

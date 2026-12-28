@@ -15,6 +15,7 @@ import io.github.leroyjg.arabe.data.ReviewDatabase
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.data.SettingsRepository
 import io.github.leroyjg.arabe.data.StudyTimeStore
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.reminder.DailyReminder
 
 class ArabeApp : Application() {
@@ -33,7 +34,7 @@ class ArabeApp : Application() {
 /** Dépendances de l'app, créées une seule fois (injection manuelle). */
 class AppContainer(context: Context) {
     val settings = SettingsRepository(context)
-    val content = ContentRepository(context.assets)
+    val content = ContentRepository(context.assets, readingFirst = settings.current.world == World.READING)
     val progress: ProgressRepository by lazy { ProgressRepository(ProgressDatabase.create(context).progressDao()) }
     val review: ReviewRepository by lazy { ReviewRepository(ReviewDatabase.create(context).reviewDao()) }
     val studyTime: StudyTimeStore by lazy { StudyTimeStore(context) }

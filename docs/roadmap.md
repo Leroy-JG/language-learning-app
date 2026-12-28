@@ -214,6 +214,18 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
 
+## Module « Lire l'arabe » (28 décembre : écrit en entier, à essayer par l'utilisateur)
+
+L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
+de l'utilisateur). Un monde à part, choisi au premier lancement (« Sais-tu lire l'arabe ? ») ou dans Paramètres, avec son Apprendre et son
+Réviser : dix chapitres, 72 leçons, 179 cartes, tracé au doigt avec départ et flèches, bouche en coupe. Tout est dans `docs/alphabet.md`.
+
+Les 112 formes se tracent, vérifiées une à une sur la planche fléchée du calligraphe Mamoun Sakkal (§ 9).
+
+Chaque lettre a son nom enregistré (§ 6).
+
+Reste à faire : l'avis de l'utilisateur, une écoute complète des sons par une oreille compétente.
+
 ## Fait
 
 - **Moteur :** le contenu est en JSON, un validateur fait échouer le build si le contenu est incohérent, et 14 types d'écrans fonctionnent.

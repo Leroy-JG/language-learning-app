@@ -9,6 +9,8 @@ import io.github.leroyjg.arabe.content.ContentPack
 import io.github.leroyjg.arabe.content.ContentSource
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.CourseIndex
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingLoader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +27,7 @@ sealed interface ContentState {
 }
 
 /** Charge le cours une fois, en arrière-plan, au démarrage de l'app ([ContentPack] : les textes rangés dans l'APK). */
-class ContentRepository(private val assets: AssetManager, private val courseDir: String = "ar") {
+class ContentRepository(private val assets: AssetManager, private val courseDir: String = "ar", private val readingFirst: Boolean = false) {
     private val _state = MutableStateFlow<ContentState>(ContentState.Loading)
     val state: StateFlow<ContentState> = _state.asStateFlow()
 
@@ -33,18 +35,26 @@ class ContentRepository(private val assets: AssetManager, private val courseDir:
     /** Les tableaux de conjugaison, lus juste après le cours pour ne pas retarder le démarrage ; null en attendant. */
     val conjugations: StateFlow<ConjugationIndex?> = _conjugations.asStateFlow()
 
+    private val _reading = MutableStateFlow<ReadingCourse?>(null)
+    /** Le cours « Lire l'arabe » ; lu en premier si c'est lui qu'on ouvre ([readingFirst]). */
+    val reading: StateFlow<ReadingCourse?> = _reading.asStateFlow()
+
     private val source: ContentSource by lazy { ContentPack { offset, size -> assets.readPart(ContentPack.PATH, offset, size) } }
 
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            if (readingFirst) _reading.value = loadReading()
             val loaded = load()
             _state.value = loaded
+            if (!readingFirst) _reading.value = loadReading()
             if (loaded is ContentState.Ready) {
                 loaded.course.meanings.prepare()
                 _conjugations.value = Conjugations.load(source, courseDir, mutableListOf())?.let(::ConjugationIndex)
             }
         }
     }
+
+    private fun loadReading(): ReadingCourse? = runCatching { ReadingLoader(source).load() }.getOrNull()
 
     // Les chapitres sont décodés en parallèle sur tous les cœurs : c'est l'essentiel du temps de démarrage.
     private suspend fun load(): ContentState = try {

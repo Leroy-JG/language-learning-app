@@ -65,6 +65,8 @@ data class BackupStudyDay(
     val grammarMillis: Long,
     /** Absent des sauvegardes faites avant l'entraînement de conjugaison. */
     val conjugationMillis: Long = 0,
+    /** Absent des sauvegardes faites avant « Lire l'arabe ». */
+    val lettersMillis: Long = 0,
 )
 
 /** Export et import de toute la progression (leçons, révisions, favoris, temps d'étude) dans un fichier JSON. */
@@ -93,7 +95,7 @@ class BackupManager(
             },
             logs = review.allLogs().map { BackupLog(it.cardKey, it.reviewedAt, it.day, it.grade, it.source) },
             saved = review.allSaved().map { BackupSaved(it.itemId, it.savedAt) },
-            studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis) },
+            studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis, it.lettersMillis) },
             badges = badges.snapshot().copy(pending = emptyList()),
         )
         out.bufferedWriter(Charsets.UTF_8).use { it.write(json.encodeToString(BackupFile.serializer(), file)) }
@@ -119,7 +121,7 @@ class BackupManager(
             logs = file.logs.map { ReviewLogEntity(cardKey = it.cardKey, reviewedAt = it.reviewedAt, day = it.day, grade = it.grade, source = it.source) },
             saved = file.saved.map { SavedItemEntity(it.itemId, it.savedAt) },
         )
-        studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis) })
+        studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis, it.conjugationMillis, it.lettersMillis) })
         dailyReview.clear()
         // Une sauvegarde d'avant les badges : ils seront retrouvés en silence dans l'historique importé.
         badges.replace(file.badges ?: BadgeBackup())
@@ -205,7 +207,7 @@ internal object BackupReader {
 
     private fun BackupStudyDay.isValid(): Boolean =
         isDate(localDate) && lessonsMillis in 0..MAX_DAY_MILLIS && vocabularyMillis in 0..MAX_DAY_MILLIS &&
-            grammarMillis in 0..MAX_DAY_MILLIS && conjugationMillis in 0..MAX_DAY_MILLIS
+            grammarMillis in 0..MAX_DAY_MILLIS && conjugationMillis in 0..MAX_DAY_MILLIS && lettersMillis in 0..MAX_DAY_MILLIS
 
     private fun isId(text: String): Boolean = text.isNotBlank() && text.length <= MAX_ID_LENGTH
 

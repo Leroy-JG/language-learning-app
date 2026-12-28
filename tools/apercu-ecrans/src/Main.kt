@@ -85,6 +85,9 @@ fun main(args: Array<String>) {
     if (args.firstOrNull() == "controle") {
         val a = args.drop(1)
         Scan.run(a[0].toInt(), a[1].toInt(), a[2].toFloat(), a[3].toFloat(), a[4].toInt(), a[5].toInt(), a[6].toInt(), a[7] == "1", a[8])
+    } else if (args.firstOrNull() == "controle-lire") {
+        val a = args.drop(1)
+        ScanLire.run(a[0].toInt(), a[1].toInt(), a[2].toFloat(), a[3].toFloat(), a[4].toInt(), a[5].toInt(), a[6] == "1", a[7])
     } else {
         args.forEach { Scenes.run(it) }
     }

@@ -68,6 +68,11 @@ fun texts(root: SemanticsNode, box: SemanticsNode? = null): Sequence<Pair<Semant
     for (c in root.children) yieldAll(texts(c, here))
 }
 
+/** La place d'un élément à l'écran, telle qu'on la voit (un texte rapetissé compte à sa taille affichée). */
+private fun SemanticsNode.shown(): androidx.compose.ui.geometry.Rect = layoutInfo.coordinates.let { c ->
+    androidx.compose.ui.geometry.Rect(c.localToRoot(androidx.compose.ui.geometry.Offset.Zero), c.localToRoot(androidx.compose.ui.geometry.Offset(size.width.toFloat(), size.height.toFloat())))
+}
+
 /** Contrôle automatique d'un écran affiché. */
 @OptIn(ExperimentalTestApi::class)
 fun SkikoComposeUiTest.inspect(id: String, phase: String, out: MutableList<Finding>) {
@@ -89,8 +94,8 @@ fun SkikoComposeUiTest.inspect(id: String, phase: String, out: MutableList<Findi
             val widest = (0 until l.lineCount).maxOfOrNull { l.getLineRight(it) - l.getLineLeft(it) } ?: 0f
             if (widest > n.size.width + 2f) out += Finding("trop-large", id, phase, t, "texte=$widest place=${n.size.width}")
             if (box != null) {
-                val p = n.positionInRoot; val q = box.positionInRoot
-                val dx = maxOf(q.x - p.x, p.x + n.size.width - q.x - box.size.width); val dy = maxOf(q.y - p.y, p.y + n.size.height - q.y - box.size.height)
+                val p = n.shown(); val q = box.shown()
+                val dx = maxOf(q.left - p.left, p.right - q.right); val dy = maxOf(q.top - p.top, p.bottom - q.bottom)
                 if (dx > 2f) out += Finding("deborde-cote", id, phase, t, "de $dx")
                 if (dy > 2f) out += Finding("deborde-haut-bas", id, phase, t, "de $dy sur ${box.size.height}")
             }
@@ -102,8 +107,8 @@ fun SkikoComposeUiTest.inspect(id: String, phase: String, out: MutableList<Findi
                     if (letter(a) && letter(b)) out += Finding("mot-coupe", id, phase, t, "…${t.substring(maxOf(0, e - 8), e)}/${t.substring(e, minOf(t.length, e + 8))}…")
                 }
             }
-            val x = n.positionInRoot.x
-            if (x < -1f || x + n.size.width > w + 1f) out += Finding("hors-ecran", id, phase, t, "x=$x l=${n.size.width} ecran=$w")
+            val place = n.shown()
+            if (place.left < -1f || place.right > w + 1f) out += Finding("hors-ecran", id, phase, t, "x=${place.left} l=${place.width} ecran=$w")
         }
     }
 }

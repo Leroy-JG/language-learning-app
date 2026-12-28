@@ -1,15 +1,16 @@
 package io.github.leroyjg.arabe.engine
 
-/** Ce que compte le temps d'étude : les leçons (et les défis), la révision du vocabulaire, celle de la grammaire, la conjugaison. */
+/** Ce que compte le temps d'étude : les leçons (et les défis), puis la révision des mots, de la grammaire, de la conjugaison et des lettres. */
 enum class StudyKind {
     LESSONS,
     VOCABULARY,
     GRAMMAR,
     CONJUGATION,
+    LETTERS,
     ;
 
     companion object {
-        /** Les trois sortes de révision : tout, sauf les leçons. */
+        /** Les sortes de révision : tout, sauf les leçons. */
         val REVIEWS: List<StudyKind> = entries - LESSONS
     }
 }
@@ -21,14 +22,16 @@ data class StudyDay(
     val vocabularyMillis: Long = 0,
     val grammarMillis: Long = 0,
     val conjugationMillis: Long = 0,
+    val lettersMillis: Long = 0,
 ) {
-    val totalMillis: Long get() = lessonsMillis + vocabularyMillis + grammarMillis + conjugationMillis
+    val totalMillis: Long get() = StudyKind.entries.sumOf { millis(it) }
 
     fun millis(kind: StudyKind): Long = when (kind) {
         StudyKind.LESSONS -> lessonsMillis
         StudyKind.VOCABULARY -> vocabularyMillis
         StudyKind.GRAMMAR -> grammarMillis
         StudyKind.CONJUGATION -> conjugationMillis
+        StudyKind.LETTERS -> lettersMillis
     }
 
     fun millis(kinds: Collection<StudyKind>): Long = kinds.sumOf { millis(it) }
@@ -38,6 +41,7 @@ data class StudyDay(
         StudyKind.VOCABULARY -> copy(vocabularyMillis = vocabularyMillis + millis)
         StudyKind.GRAMMAR -> copy(grammarMillis = grammarMillis + millis)
         StudyKind.CONJUGATION -> copy(conjugationMillis = conjugationMillis + millis)
+        StudyKind.LETTERS -> copy(lettersMillis = lettersMillis + millis)
     }
 }
 

@@ -134,3 +134,17 @@ qui est vraiment une couleur (vert, rouge, or, encres…) est le même de jour e
   en blanc sur son encre, `Modifier.inkLabel(encre)`. Un grand mot arabe orange (les verbes de Conjugaison) garde sa couleur : il se lit.
 - **Le médaillon d'une leçon** : la nuit, le mot en blanc sur l'encre pleine ; derrière une image, la même encre en plus appuyé.
 - À vérifier après tout changement : `tools/apercu-ecrans/run.sh chemin:nuit reviser:nuit verbe:nuit 'medine-t1.l01.vocab-1#4:faux:nuit'`.
+
+## Le monde « Lire l'arabe » (28 décembre)
+
+Demande de l'utilisateur : attrayant, et surtout « qu'on ne sente pas une tonne de travail dès le début ». Pédagogie et choix : `docs/alphabet.md` ; ici, le dessin.
+
+- **Une seule carte bordée d'or**, en haut : la prochaine étape. Pas de filigrane sur elle : le lām de Loura se confondrait avec les lettres qu'on apprend.
+- **Le chapitre est une ligne d'écriture** : les leçons se suivent de droite à gauche, reliées par un trait, vertes quand elles sont faites, dorées pour la prochaine.
+- **Peu de choses à la fois** : au milieu de l'écran, centrées, avec de l'air ; une seule question, une phrase courte.
+- **Le tracé** : le modèle en gris, l'encre verte de la vraie épaisseur de la lettre, la démonstration et le modèle à comparer en doré.
+- **La bouche** : les mêmes couleurs de jour et de nuit (peau, os, chair, langue), pas d'œil ; le doré montre l'endroit, le vert la voix, le bleu l'air.
+- **Une lettre dans un mot** est en garance ; le reste du mot garde la couleur du texte.
+- **De l'arabe trop large rapetisse** (`Script`, `ReadingParts.kt`) : jamais un mot coupé en deux, même avec les plus gros caractères du téléphone.
+- Contrôle : `tools/apercu-ecrans/run.sh lire-choix lire:n3 lire:n24:nuit 'lire.c08.l01#05'`, et tous les écrans d'un coup avec `controle-lire.sh`.
+
