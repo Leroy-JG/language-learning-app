@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ecoute"))
-from atelier import CONTENU, LETTRES, SIGNES, T, nfc  # noqa: E402
+from atelier import CONTENU, LETTRES, PAR_ID, SIGNES, T, nfc  # noqa: E402
 from chapitres_1_3 import chapitre_1, chapitre_2, chapitre_3  # noqa: E402
 from chapitres_4_6 import chapitre_4, chapitre_5, chapitre_6  # noqa: E402
 from chapitres_7_10 import chapitre_7, chapitre_8, chapitre_9, chapitre_10  # noqa: E402
@@ -33,6 +33,31 @@ def dit(ar: str) -> str:
 
 def enregistre(ar: str) -> bool:
     return nfc(ar) in SONS or ar in SONS or fichier(ar).exists()
+
+
+def rappels(chapitres: list) -> None:
+    """Chaque leçon, sauf la première et les bilans, commence par une lettre passée à écrire de mémoire. Une lettre revient après une
+    leçon, puis deux, quatre, huit… : la plus en retard passe d'abord. Ses autres formes viennent quand on les a tracées."""
+    vues: dict[str, dict] = {}
+    n = 0
+    for c in chapitres:
+        for l in c.lecons:
+            n += 1
+            prete = [(v["ecart"], k) for k, v in vues.items() if n - v["derniere"] >= v["ecart"]]
+            if prete and l.sorte != "review":
+                k = max(vues, key=lambda k: ((n - vues[k]["derniere"]) / vues[k]["ecart"], -list(vues).index(k)))
+                v = vues[k]
+                l.rappel(k, v["formes"][v["fois"] % len(v["formes"])])
+                v["fois"] += 1
+                v["derniere"], v["ecart"] = n, v["ecart"] * 2
+            for e in l.ecrans:
+                if e["type"] != "trace" or e["letter"] in ("lamalif",):
+                    continue
+                v = vues.setdefault(e["letter"], {"derniere": n, "ecart": 1, "formes": [], "fois": 0})
+                cles = {f["trace"]: f["id"] for f in PAR_ID[e["letter"]]["forms"]}
+                v["formes"] += [cles[t] for t in e["forms"] if cles[t] not in v["formes"]]
+                if e.get("memory"):
+                    v["derniere"] = n
 
 
 def controle(chapitres: list[dict]) -> list[str]:
@@ -141,7 +166,7 @@ def clair(chapitres: list[dict]) -> str:
             for e in l["screens"]:
                 n, t = e["id"].split("#")[1], e["type"]
                 if t == "note":
-                    corps = " / ".join(net(b["text"]) if b["type"] == "text" else f"[dessin {b['name']} {b.get('ar', '')}]" if b["type"] == "figure" else "[" + " ; ".join(f"{i['ar']} {net(i.get('label'))}" for i in b["items"]) + "]" for b in e["blocks"])
+                    corps = " / ".join(net(b["text"]) if b["type"] == "text" else f"[dessin {b['name']} {b.get('ar', '')}]" if b["type"] == "figure" else "[" + " ; ".join(f"{i['ar']} {net(i.get('label'))} [{i.get('ipa', '')}]" for i in b["items"]) + "]" for b in e["blocks"])
                     o.append(f"{n} NOTE « {net(e['title'])} » {corps}")
                 elif t == "letter":
                     o.append(f"{n} LETTRE {e['letter']} {' '.join(e['syllables'])} — {net(e.get('text'))}")
@@ -151,10 +176,12 @@ def clair(chapitres: list[dict]) -> str:
                     o.append(f"{n} FORMES {e['letter']} {' '.join(e['forms'])} — {net(e.get('text'))}")
                 elif t == "trace":
                     o.append(f"{n} TRACE {' '.join(e['forms'])}{' de mémoire' if e.get('memory') else ''}")
+                elif t == "write":
+                    o.append(f"{n} ÉCRIS {e['form']} × {e['times']}")
                 elif t == "read":
                     o.append(f"{n} LIS " + " ; ".join(f"{i['ar']} = {i.get('fr', '')}{' @' + i['icon'] if i.get('icon') else ''}" for i in e["items"]))
                 elif t == "find":
-                    o.append(f"{n} TROUVE « {net(e['ask'])} » {' | '.join(('*' if k in e['hits'] else '') + x for k, x in enumerate(e['cells']))}")
+                    o.append(f"{n} TROUVE « {net(e['ask'])} » {'[' + e['letter'] + (', nom écrit' if e.get('named') else ', au son') + '] ' if e.get('letter') else ''}{' | '.join(('*' if k in e['hits'] else '') + x for k, x in enumerate(e['cells']))}")
                 elif t == "listen":
                     o.append(f"{n} ÉCOUTE {' / '.join(e['choices'])}  ({net(e.get('explain'))})")
                 elif t == "see":
@@ -166,7 +193,7 @@ def clair(chapitres: list[dict]) -> str:
                 elif t == "match":
                     o.append(f"{n} RELIE « {net(e['ask'])} » " + " ; ".join(f"{p['left']} ↔ {net(p['right'])}" for p in e["pairs"]))
                 elif t == "ask":
-                    o.append(f"{n} QUESTION « {net(e['ask'])} » {e.get('ar', '')} : {' / '.join(map(net, e['choices']))}  ({net(e.get('explain'))})")
+                    o.append(f"{n} QUESTION « {net(e['ask'])} » {e.get('ar', '')}{'[' + e['letter'] + ', au son]' if e.get('letter') else ''} : {' / '.join(map(net, e['choices']))}  ({net(e.get('explain'))})")
                 elif t == "order":
                     o.append(f"{n} RANGE « {net(e['ask'])} » {' '.join(e['items'])}")
     return "\n".join(o) + "\n"
@@ -176,7 +203,9 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--texte", type=Path)
     a = p.parse_args()
-    chapitres = [f().json() for f in (chapitre_1, chapitre_2, chapitre_3, chapitre_4, chapitre_5, chapitre_6, chapitre_7, chapitre_8, chapitre_9, chapitre_10)]
+    ecrits = [f() for f in (chapitre_1, chapitre_2, chapitre_3, chapitre_4, chapitre_5, chapitre_6, chapitre_7, chapitre_8, chapitre_9, chapitre_10)]
+    rappels(ecrits)
+    chapitres = [c.json() for c in ecrits]
     ecrit = lambda nom, d: (DOSSIER / nom).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ecrit("lettres.json", {"letters": LETTRES, "signs": SIGNES})
     for c in chapitres:

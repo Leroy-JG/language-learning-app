@@ -55,7 +55,10 @@ import java.time.LocalDate
 /** Au bout de combien de leçons dans la journée on propose de s'arrêter : la mémoire a besoin d'une nuit. */
 private const val ENOUGH_FOR_TODAY = 3
 
-/** La fin d'une leçon : ce qu'on sait de plus, où l'on en est, et le pas suivant, ou une pause. */
+/**
+ * La fin d'une leçon : ce qu'on a vu de plus, où l'on en est, et le pas suivant. Après trois leçons dans la journée, le grand bouton est
+ * « À demain » : rien à expliquer.
+ */
 @Composable
 fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, onClose: () -> Unit, onNextLesson: (String) -> Unit) {
     val container = LocalAppContainer.current
@@ -79,7 +82,7 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     val next = course.next(completed)
     val chapter = course.chapterOf(lesson.id)!!
     val chapterDone = lesson.kind == LessonKind.REVIEW && chapter.lessons.all { it.id in completed }
-    val learned = lesson.introduces.mapNotNull { id -> course.letter(id)?.let { it.ar to it.name } ?: course.sign(id)?.let { it.samples.first().ar to it.name } }
+    val learned = lesson.introduces.filter { course.letter(it) != null || course.sign(it) != null }
     val known = course.knownLetters(completed).size
 
     Box(Modifier.fillMaxSize()) {
@@ -100,17 +103,16 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
                 Text(stringResource(R.string.reading_end_learned), style = MaterialTheme.typography.titleMedium)
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        learned.forEach { (ar, name) -> SoundTile(reading, ar, Modifier.widthIn(min = 96.dp), label = name) }
+                        learned.forEach { id ->
+                            val letter = course.letter(id)
+                            if (letter != null) SoundTile(reading, letter.ar, Modifier.widthIn(min = 96.dp), label = letter.name, ipa = letter.ipa, sound = letter.nameSound)
+                            else course.sign(id)!!.let { SoundTile(reading, it.samples.first().ar, Modifier.widthIn(min = 96.dp), label = it.name, ipa = it.ipa) }
+                        }
                     }
                 }
             }
-            if (known > 0) Text(pluralStringResource(R.plurals.reading_letters_known, known, known), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
+            if (known > 0) Text(pluralStringResource(R.plurals.reading_letters_seen, known, known), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             val pause = today >= ENOUGH_FOR_TODAY && next != null
-            Prose(
-                stringResource(if (pause) R.string.reading_end_pause else if (lesson.cards.isNotEmpty()) R.string.reading_end_cards else R.string.reading_end_well),
-                Modifier.widthIn(max = 420.dp),
-                style = MaterialTheme.typography.bodyLarge,
-            )
             Spacer(Modifier.height(6.dp))
             when {
                 next == null -> LouraButton(stringResource(R.string.continue_), onClick = onClose, modifier = Modifier.fillMaxWidth())

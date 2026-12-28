@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -34,7 +35,10 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -42,6 +46,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.content.Course
@@ -128,6 +133,40 @@ private val ARABIC_PART = Regex("\\{ar\\|([^}]*)\\}")
 fun Prose(text: String, modifier: Modifier = Modifier, style: TextStyle = LocalTextStyle.current, color: Color = LocalContentColor.current, align: TextAlign = TextAlign.Center) =
     RichText(remember(text) { text.replace(ARABIC_PART) { "{ar|${ReadingScript.display(it.groupValues[1])}}" } }, modifier, style, color, align, keepHarakat = true)
 
+/** Baloo n'a pas les symboles de la phonétique : ils ont leur petite police (`tools/lire/police_phonetique.py`). */
+private val PhoneticFont = FontFamily(Font(R.font.phonetique))
+
+/** « [baːʔ] » : comment ça se lit en phonétique, petit et gris, sous toute lecture écrite en lettres latines. */
+@Composable
+fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp, align: TextAlign = TextAlign.Center) {
+    if (ipa.isNullOrEmpty()) return
+    Text(
+        remember(ipa) { ipa.split(", ").joinToString(", ") { "[$it]" } },
+        modifier,
+        style = TextStyle(fontFamily = PhoneticFont, fontSize = size, lineHeight = size * 1.35f, textAlign = align, textDirection = TextDirection.Ltr),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** Une lettre qu'on entend et dont on lit le nom, puis la phonétique. */
+@Composable
+fun NamedLetter(letter: Letter, reading: Reading, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        MiniSpeaker { reading.playName(letter) }
+        LetterName(letter)
+    }
+}
+
+/** Son nom, sa phonétique, et ce qui la distingue d'une lettre de même nom. */
+@Composable
+fun LetterName(letter: Letter) {
+    Column {
+        Text(letter.name, style = MaterialTheme.typography.headlineSmall)
+        Phonetic(letter.ipa, size = 16.sp, align = TextAlign.Start)
+        letter.hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+}
+
 /** Joue [key] à l'arrivée de l'écran (réglage « lecture automatique »). */
 @Composable
 fun PlayOnArrival(turn: Any, reading: Reading, vararg keys: String) {
@@ -141,7 +180,7 @@ fun PlayOnArrival(turn: Any, reading: Reading, vararg keys: String) {
 
 /** Une case d'arabe : on la touche pour l'entendre, si elle a un son. */
 @Composable
-fun SoundTile(reading: Reading, ar: String, modifier: Modifier = Modifier, label: String? = null, sound: String = ar, size: TextUnit = 40.sp) {
+fun SoundTile(reading: Reading, ar: String, modifier: Modifier = Modifier, label: String? = null, ipa: String? = null, sound: String = ar, size: TextUnit = 40.sp) {
     val scheme = MaterialTheme.colorScheme
     val plays = reading.canPlay(sound)
     Surface(
@@ -159,6 +198,7 @@ fun SoundTile(reading: Reading, ar: String, modifier: Modifier = Modifier, label
             ) {
                 Script(ar, size)
                 if (label != null) Prose(label, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                Phonetic(ipa, size = 14.sp)
             }
             if (plays) Box(Modifier.align(Alignment.TopEnd).padding(9.dp)) { SpeakerGlyph(18.dp, body = Brand.Emerald, waves = AppTheme.colors.gold) }
         } }
@@ -194,8 +234,8 @@ fun WordDrawing(shape: WordShape, modifier: Modifier = Modifier, height: Dp = 64
 
 /** Le titre d'un écran du cours. */
 @Composable
-fun ScreenTitle(text: String, modifier: Modifier = Modifier) =
-    Prose(text, modifier, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
+fun ScreenTitle(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Center) =
+    Prose(text, modifier, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground, align = align)
 
 /** Ce que l'écran demande de faire. */
 @Composable

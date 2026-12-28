@@ -17,7 +17,30 @@ data class LetterShape(
     @SerialName("traits") val strokes: List<List<List<Int>>>,
     /** Les points de la lettre `[x, y, taille]`, posés après les traits. */
     @SerialName("points") val dots: List<List<Int>> = emptyList(),
-)
+) {
+    /** Son corps passe sous la ligne d'écriture (`ن`, `ر`, `ج`…). Une hamza posée sous un alif ne compte pas. */
+    val goesBelow: Boolean
+        get() = strokes.any { s -> s.maxOf { it[1] } > Ruling.TAILS / 3 && s.maxOf { it[1] } - s.minOf { it[1] } > -Ruling.BODY * 0.6f }
+}
+
+/**
+ * Les lignes d'un cahier d'écriture arabe, dans les unités des lettres (docs/alphabet.md § 8). Elles sont mesurées sur elles : un alif monte
+ * de deux interlignes, le corps des petites lettres en occupe un, les queues descendent jusqu'à la ligne du bas.
+ */
+object Ruling {
+    /** Le haut de `ا`, `ل`, `ك`, `ط`. */
+    const val TOP = -671f
+
+    /** Le haut du corps de `ر`, `س`, `ح`, `م`, `و`. */
+    const val BODY = -340f
+
+    /** La ligne où l'on écrit. */
+    const val BASE = 0f
+
+    /** Le bas de `ن`, `ق`, `ي`, `ج`, `ع`. */
+    const val TAILS = 280f
+    val LINES = listOf(TOP, BODY, BASE, TAILS)
+}
 
 /** Un mot dessiné lettre par lettre, pour en colorer une sans casser la liaison. */
 @Serializable

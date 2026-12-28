@@ -2,6 +2,7 @@
 
 package io.github.leroyjg.arabe.ui.reading
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +12,11 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -48,6 +52,7 @@ import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.reading.AskScreen
 import io.github.leroyjg.arabe.reading.BuildScreen
 import io.github.leroyjg.arabe.reading.FindScreen
+import io.github.leroyjg.arabe.reading.Letter
 import io.github.leroyjg.arabe.reading.ListenScreen
 import io.github.leroyjg.arabe.reading.MatchScreen
 import io.github.leroyjg.arabe.reading.OrderScreen
@@ -77,7 +82,7 @@ fun ExerciseContent(screen: ReadingExercise, reading: Reading, turn: Any, answer
         is SeeScreen -> SeeContent(screen, reading, answering)
         is SameScreen -> SameContent(screen, reading, turn, answering)
         is AskScreen -> AskContent(screen, reading, turn, answering)
-        is FindScreen -> FindContent(screen, answering)
+        is FindScreen -> FindContent(screen, reading, turn, answering)
         is BuildScreen -> BuildContent(screen, reading, turn, answering)
         is MatchScreen -> MatchContent(screen, answering)
         is OrderScreen -> OrderContent(screen, answering)
@@ -147,9 +152,20 @@ private fun ListenContent(screen: ListenScreen, reading: Reading, turn: Any, ans
 
 /** Le grand haut-parleur d'une question d'écoute. */
 @Composable
-fun BigSpeaker(modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun BigSpeaker(modifier: Modifier = Modifier, glyph: Dp = 50.dp, onClick: () -> Unit) {
     Surface(onClick = onClick, modifier = modifier, shape = CircleShape, color = Brand.Emerald) {
-        Box(Modifier.padding(23.dp)) { SpeakerGlyph(50.dp, body = Color.White, waves = Brand.Gold, description = stringResource(R.string.listen)) }
+        Box(Modifier.padding(glyph * 0.46f)) { SpeakerGlyph(glyph, body = Color.White, waves = Brand.Gold, description = stringResource(R.string.listen)) }
+    }
+}
+
+/** La lettre dont parle la question : on l'entend. Son dessin donnerait la réponse, il n'arrive qu'après ; son nom aussi, sauf si [named]. */
+@Composable
+private fun AskedLetter(letter: Letter, reading: Reading, turn: Any, named: Boolean, answered: Boolean, drawn: Boolean) {
+    PlayOnArrival(turn, reading, letter.nameSound, letter.syllables.first())
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        BigSpeaker(glyph = 38.dp) { reading.playName(letter) }
+        AnimatedVisibility(answered && drawn) { Row { Spacer(Modifier.width(22.dp)); Script(letter.ar, 62.sp) } }
+        AnimatedVisibility(named || answered) { Row { Spacer(Modifier.width(18.dp)); LetterName(letter) } }
     }
 }
 
@@ -238,6 +254,7 @@ private fun AskContent(screen: AskScreen, reading: Reading, turn: Any, answering
     }
     Lesson(24) {
         Ask(screen.ask)
+        screen.letter?.let(reading.course::letter)?.let { AskedLetter(it, reading, turn, named = false, answered = answering.answered, drawn = true) }
         screen.ar?.let { ar ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Script(ar, if (ar.length > 9) 44.sp else 84.sp)
@@ -249,7 +266,12 @@ private fun AskContent(screen: AskScreen, reading: Reading, turn: Any, answering
         } else {
             Column(Modifier.widthIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 options.forEach { option ->
-                    ChoiceCard(stateOf(option, screen.answer, chosen, answering.answered), onClick = { choose(option) }) { Prose(option, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)) }
+                    ChoiceCard(stateOf(option, screen.answer, chosen, answering.answered), onClick = { choose(option) }) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Prose(option, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp))
+                            Phonetic(screen.ipaOf(option))
+                        }
+                    }
                 }
             }
         }
@@ -273,7 +295,7 @@ private fun rememberTouch(): (Boolean) -> Unit {
 
 /** Toucher toutes les cases demandées. */
 @Composable
-private fun FindContent(screen: FindScreen, answering: Answering) {
+private fun FindContent(screen: FindScreen, reading: Reading, turn: Any, answering: Answering) {
     val found = remember(screen.id) { mutableStateListOf<Int>() }
     val missed = remember(screen.id) { mutableStateListOf<Int>() }
     val touch = rememberTouch()
@@ -285,7 +307,9 @@ private fun FindContent(screen: FindScreen, answering: Answering) {
     val columns = if (screen.cells.any { it.length > 7 }) 2 else 3
     Lesson(20) {
         Ask(screen.ask)
-        Caption(stringResource(R.string.reading_find_left, screen.hits.size - found.size))
+        screen.letter?.let(reading.course::letter)?.let { AskedLetter(it, reading, turn, screen.named, answering.answered, drawn = false) }
+        // Tout trouvé : plus rien à compter, mais la place reste, pour que la grille ne bouge pas.
+        Caption(if (found.size < screen.hits.size) stringResource(R.string.reading_find_left, screen.hits.size - found.size) else "")
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Column(Modifier.widthIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 screen.cells.indices.chunked(columns).forEach { row ->
@@ -347,16 +371,21 @@ private fun BuildContent(screen: BuildScreen, reading: Reading, turn: Any, answe
 
 private val ARABIC = Regex("[\u0621-\u064a]")
 
-/** De l'arabe seul s'écrit en grand ; un texte français reste un texte. */
+/** De l'arabe seul s'écrit en grand ; un texte français reste un texte, avec sa phonétique s'il dit comment se lit de l'arabe. */
 @Composable
-private fun Mixed(text: String, big: TextUnit) {
-    if (ARABIC.containsMatchIn(text) && "{ar|" !in text) Script(text, big) else Prose(text, style = MaterialTheme.typography.titleMedium)
+private fun Mixed(text: String, ipa: String?, big: TextUnit) {
+    if (ARABIC.containsMatchIn(text) && "{ar|" !in text) return Script(text, big)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Prose(text, style = MaterialTheme.typography.titleMedium)
+        Phonetic(ipa, size = 14.sp)
+    }
 }
 
 /** Relier deux à deux : à droite ce qu'on cherche, à gauche ses compagnons. */
 @Composable
 private fun MatchContent(screen: MatchScreen, answering: Answering) {
     val rights = remember(screen.id) { screen.pairs.map { it.right }.shuffled(Random(System.nanoTime())) }
+    val ipa = remember(screen.id) { screen.pairs.associate { it.right to it.rightIpa } }
     val solved = remember(screen.id) { mutableStateListOf<String>() }
     var left by remember(screen.id) { mutableStateOf<String?>(null) }
     var right by remember(screen.id) { mutableStateOf<String?>(null) }
@@ -386,8 +415,8 @@ private fun MatchContent(screen: MatchScreen, answering: Answering) {
                 val r = rights[i]
                 val l = screen.pairs[i].left
                 EvenRow(12.dp, columns = 2) {
-                    ChoiceCard(pairState(done(r), wrong?.second == r, right == r), onClick = { if (wrong == null) right = r }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(r, 34.sp) }
-                    ChoiceCard(pairState(l in solved, wrong?.first == l, left == l), onClick = { if (wrong == null) left = l }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(l, 34.sp) }
+                    ChoiceCard(pairState(done(r), wrong?.second == r, right == r), onClick = { if (wrong == null) right = r }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(r, ipa[r], 34.sp) }
+                    ChoiceCard(pairState(l in solved, wrong?.first == l, left == l), onClick = { if (wrong == null) left = l }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(l, screen.pairs[i].leftIpa, 34.sp) }
                 }
             }
         }

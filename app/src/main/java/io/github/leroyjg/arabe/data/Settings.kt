@@ -36,6 +36,10 @@ data class Settings(
     val welcomeSeen: Boolean = false,
     /** Le monde ouvert ; nul tant qu'on n'a pas répondu à la question du premier lancement. */
     val world: World? = null,
+    /** « Lire l'arabe » : la fenêtre qui explique Réviser a été lue. */
+    val lettersIntroSeen: Boolean = false,
+    /** « Lire l'arabe » : le jour où l'on a proposé, à l'ouverture, de revoir les lettres des fois d'avant (une fois par jour). */
+    val greetedDay: Long = NEVER,
 ) {
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
@@ -80,6 +84,8 @@ class SettingsRepository(context: Context) {
             welcomeSeen = prefs.getBoolean(WELCOME_SEEN, d.welcomeSeen),
             // Qui utilisait déjà l'app sait lire : on ne lui pose pas la question.
             world = World.entries.firstOrNull { it.name == prefs.getString(WORLD, null) } ?: World.COURSES.takeIf { prefs.getBoolean(WELCOME_SEEN, false) },
+            lettersIntroSeen = prefs.getBoolean(LETTERS_INTRO, d.lettersIntroSeen),
+            greetedDay = prefs.getLong(GREETED_DAY, d.greetedDay),
         )
     }
 
@@ -102,6 +108,8 @@ class SettingsRepository(context: Context) {
             .putInt(REVIEW_REMINDER_MINUTE, s.reviewReminderMinute)
             .putBoolean(WELCOME_SEEN, s.welcomeSeen)
             .putString(WORLD, s.world?.name)
+            .putBoolean(LETTERS_INTRO, s.lettersIntroSeen)
+            .putLong(GREETED_DAY, s.greetedDay)
             .apply()
     }
 
@@ -123,5 +131,7 @@ class SettingsRepository(context: Context) {
         const val REVIEW_REMINDER_MINUTE = "minute_rappel_revision"
         const val WELCOME_SEEN = "accueil_vu"
         const val WORLD = "monde"
+        const val LETTERS_INTRO = "lettres_reviser_vu"
+        const val GREETED_DAY = "lettres_jour"
     }
 }

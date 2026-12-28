@@ -1,0 +1,212 @@
+package io.github.leroyjg.arabe.ui.reading
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.reading.Letter
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingPlanner
+import io.github.leroyjg.arabe.review.ReviewCard
+import io.github.leroyjg.arabe.ui.CalamDot
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.LouraButton
+import io.github.leroyjg.arabe.ui.MetaLine
+import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.home.durationText
+import io.github.leroyjg.arabe.ui.theme.AppTheme
+import kotlinx.coroutines.delay
+
+/*
+ * Ce que « Lire l'arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, et, chaque
+ * nouveau jour, les lettres des fois d'avant à revoir.
+ */
+
+/** Une petite fenêtre : une page de cahier en haut, puis le texte et les boutons. */
+@Composable
+private fun PageWindow(onDismiss: () -> Unit, page: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(28.dp), color = scheme.surface, modifier = Modifier.widthIn(max = 420.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Box(Modifier.fillMaxWidth().background(scheme.background)) { page() }
+                Column(
+                    Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    content = content,
+                )
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- chaque nouveau jour
+
+/** Combien de lettres au plus tiennent sur la ligne d'écriture de la fenêtre. */
+private const val LETTERS_SHOWN = 5
+
+/**
+ * À la première ouverture de chaque nouveau jour, à l'horloge du téléphone : les lettres des fois d'avant, à revoir. Une seule fois par
+ * jour ; rien le jour de la première leçon, ni s'il n'y a rien à revoir.
+ */
+@Composable
+fun DailyReview(onStart: () -> Unit) {
+    val container = LocalAppContainer.current
+    val settings by container.settings.state.collectAsStateWithLifecycle()
+    val course by container.content.reading.collectAsStateWithLifecycle()
+    val cards by container.review.cards.collectAsStateWithLifecycle(initialValue = null)
+    // L'app peut rester ouverte d'un jour à l'autre : on regarde la date à chaque retour.
+    var today by remember { mutableLongStateOf(container.review.today()) }
+    LifecycleResumeEffect(Unit) {
+        today = container.review.today()
+        onPauseOrDispose { }
+    }
+    var open by rememberSaveable { mutableStateOf(false) }
+    val loaded = course ?: return
+    val memory = cards ?: return
+    val planner = remember(loaded) { ReadingPlanner(loaded, container.review.scheduler) }
+    val due = remember(memory, today) { planner.forToday(memory, today) }
+    LaunchedEffect(today, due.isEmpty()) {
+        if (due.isEmpty() || settings.greetedDay == today) return@LaunchedEffect
+        open = true
+        container.settings.update { it.copy(greetedDay = today) }
+    }
+    if (!open || due.isEmpty()) return
+    val shapes = remember(due) { lettersOf(loaded, due).take(LETTERS_SHOWN).map { loaded.shapes.getValue(it.forms.first().trace) } }
+    // Vues un seul jour : « la dernière fois ». Sur plusieurs : « les dernières fois ».
+    val days = remember(due) { due.map { it.lastReviewDay }.distinct().size }
+    PageWindow(onDismiss = { open = false }, page = { if (shapes.isNotEmpty()) RuledLine(shapes, Modifier.fillMaxWidth().height(132.dp)) }) {
+        Text(stringResource(if (days == 1) R.string.reading_day_once else R.string.reading_day_many), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        MetaLine(pluralStringResource(R.plurals.reading_step_review, due.size, due.size), durationText(planner.minutes(due.size)))
+        Spacer(Modifier.height(2.dp))
+        LouraButton(stringResource(R.string.reading_review_start), onClick = {
+            open = false
+            onStart()
+        }, modifier = Modifier.fillMaxWidth())
+        QuietButton(onClick = { open = false }) { Text(stringResource(R.string.reading_day_later)) }
+    }
+}
+
+/** Les lettres de ces cartes, sans répétition. */
+private fun lettersOf(course: ReadingCourse, cards: List<ReviewCard>): List<Letter> = cards.mapNotNull { course.deck.card(it.key)?.letter }.distinctBy { it.id }
+
+// ---------------------------------------------------------------- Réviser, la première fois
+
+/** Au bout de combien de jours une lettre revient, si on la sait à chaque fois : la répétition espacée de l'app, à partir d'une carte neuve. */
+private val RETURNS = listOf(1, 3, 9, 25)
+
+/** La toute première visite de Réviser : à quoi il sert, comment on y répond, et pourquoi y revenir. [due] : des cartes attendent déjà. */
+@Composable
+fun ReviewIntro(ar: String, due: Boolean, onDone: (start: Boolean) -> Unit) {
+    PageWindow(onDismiss = { onDone(false) }, page = { ReturningLetter(ar) }) {
+        Text(stringResource(R.string.reading_intro_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        listOf(R.string.reading_intro_what, R.string.reading_intro_how, R.string.reading_intro_why).forEach {
+            Text(stringResource(it), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        }
+        Spacer(Modifier.height(2.dp))
+        LouraButton(stringResource(if (due) R.string.reading_review_start else R.string.reading_intro_ok), onClick = { onDone(due) }, modifier = Modifier.fillMaxWidth())
+        if (due) QuietButton(onClick = { onDone(false) }) { Text(stringResource(R.string.reading_day_later)) }
+    }
+}
+
+/** La même lettre, de plus en plus loin sur la ligne : demain, trois jours après, neuf jours après… */
+@Composable
+private fun ReturningLetter(ar: String) {
+    val lines = AppTheme.colors.grammar
+    val label = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp * (1.2f / LocalDensity.current.fontScale).coerceAtMost(1f))
+    Box(
+        Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 14.dp).drawBehind {
+            val y = 64.dp.toPx()
+            drawLine(lines, Offset(0f, y), Offset(size.width, y), 2.dp.toPx(), alpha = 0.75f)
+        }.padding(horizontal = 22.dp),
+    ) {
+        RETURNS.forEachIndexed { i, days ->
+            Column(Modifier.align(BiasAlignment(RETURN_PLACES[i], -1f)), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.height(64.dp), contentAlignment = Alignment.BottomCenter) { Script(ar, 38.sp, Modifier.offset(y = 21.dp), color = AppTheme.colors.accent) }
+                CalamDot(AppTheme.colors.gold, Modifier.padding(top = 20.dp, bottom = 4.dp), size = 9.dp)
+                Text(if (days == 1) stringResource(R.string.reading_intro_tomorrow) else pluralStringResource(R.plurals.reading_intro_days, days, days), style = label, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Où se posent les retours sur la ligne, de gauche (-1) à droite (1) : l'écart grandit. */
+private val RETURN_PLACES = listOf(-1f, -0.52f, 0.12f, 1f)
+
+// ---------------------------------------------------------------- Réviser, encore fermé
+
+/** La bulle au-dessus de l'onglet Réviser, touché avant la première leçon ; elle s'en va toute seule. */
+@Composable
+fun LockedBubble(visible: Boolean, onGone: () -> Unit, modifier: Modifier = Modifier) {
+    LaunchedEffect(visible) {
+        if (visible) {
+            delay(BUBBLE_MILLIS)
+            onGone()
+        }
+    }
+    AnimatedVisibility(visible, modifier, enter = fadeIn() + slideInVertically { it / 3 }, exit = fadeOut()) {
+        val scheme = MaterialTheme.colorScheme
+        val gold = AppTheme.colors.gold
+        Box(Modifier.padding(horizontal = 24.dp).padding(bottom = 12.dp), contentAlignment = Alignment.BottomCenter) {
+            // La pointe : un point de calame, à moitié caché par la bulle.
+            CalamDot(gold, Modifier.offset(y = 10.dp), size = 26.dp)
+            Surface(
+                onClick = onGone,
+                shape = RoundedCornerShape(16.dp),
+                color = scheme.surface,
+                border = BorderStroke(2.dp, gold),
+                shadowElevation = 6.dp,
+                modifier = Modifier.widthIn(max = 320.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            ) {
+                Text(stringResource(R.string.reading_locked), Modifier.padding(horizontal = 18.dp, vertical = 12.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+private const val BUBBLE_MILLIS = 4000L

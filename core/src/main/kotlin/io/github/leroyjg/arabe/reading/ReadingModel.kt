@@ -16,6 +16,14 @@ data class Letter(
     val ar: String,
     /** Son nom en lettres latines, écrit pour un Français (« djîm »). */
     val name: String,
+    /** Comment une phrase la nomme (« la lettre djîm », « la hamza »). */
+    val called: String,
+    /** Son nom en phonétique, sans les crochets (« dʒiːm »). */
+    val ipa: String,
+    /** Sa place dans l'alphabet, de 1 à 28 ; nulle pour les quatre formes à part. */
+    val rank: Int? = null,
+    /** Une forme à part : ce qu'elle est, puisqu'elle n'est pas une des 28 lettres. */
+    val aside: String? = null,
     /** Ce qui la distingue d'une lettre de même nom à l'oreille (« le souffle »). */
     val hint: String? = null,
     /** Le son qu'elle fait, comparé au français quand c'est possible. */
@@ -72,8 +80,11 @@ data class Sign(
     val id: String,
     /** Ce qu'il fait dire (« le « a » bref »). */
     val name: String,
-    /** Son nom arabe, en lettres latines (« la fatha »). */
+    /** Le son qu'il ajoute, en phonétique ; nul s'il n'en ajoute aucun. */
+    val ipa: String? = null,
+    /** Son nom arabe, en lettres latines (« la fatha »), puis en phonétique. */
     val arabicName: String? = null,
+    val arabicIpa: String? = null,
     /** L'explication montrée au dos de la carte. */
     val says: String,
     /** Des exemples, tous différents : on apprend le signe, pas l'image d'une carte. */
@@ -159,7 +170,13 @@ data class TextBlock(val text: String) : NoteBlock
 data class ShowBlock(val items: List<ShowItem>) : NoteBlock
 
 @Serializable
-data class ShowItem(val ar: String, val label: String? = null, val sound: String? = null)
+data class ShowItem(
+    val ar: String,
+    val label: String? = null,
+    /** Comment ça se lit, en phonétique : toujours là quand la légende le dit en lettres latines. */
+    val ipa: String? = null,
+    val sound: String? = null,
+)
 
 /** Un dessin fait dans le code : le sens de lecture, des lettres qui s'attachent… */
 @Serializable
@@ -194,6 +211,11 @@ data class FormsScreen(override val id: String, val letter: String, val forms: L
 @SerialName("trace")
 data class TraceScreen(override val id: String, val letter: String, val forms: List<String>, val memory: Boolean = false) : ReadingScreen
 
+/** Écrire la même forme plusieurs fois de suite : le modèle, sous les yeux au début, s'efface peu à peu. */
+@Serializable
+@SerialName("write")
+data class WriteScreen(override val id: String, val letter: String, val form: String, val times: Int) : ReadingScreen
+
 /** Lire à voix haute, puis toucher pour vérifier. */
 @Serializable
 @SerialName("read")
@@ -211,7 +233,16 @@ data class ReadItem(
 /** Toucher toutes les cases qui portent la lettre (ou le signe) demandée. */
 @Serializable
 @SerialName("find")
-data class FindScreen(override val id: String, val ask: String, val cells: List<String>, val hits: List<Int>) : ReadingExercise
+data class FindScreen(
+    override val id: String,
+    val ask: String,
+    /** La lettre à trouver : on l'entend, sans la voir, sinon la question donnerait la réponse. */
+    val letter: String? = null,
+    /** Vrai si son nom est aussi écrit : une aide des tout premiers chapitres. */
+    val named: Boolean = false,
+    val cells: List<String>,
+    val hits: List<Int>,
+) : ReadingExercise
 
 /** Écouter, puis choisir ce qui est écrit. */
 @Serializable
@@ -252,7 +283,7 @@ data class BuildScreen(
 data class MatchScreen(override val id: String, val ask: String, val pairs: List<MatchPair>) : ReadingExercise
 
 @Serializable
-data class MatchPair(val left: String, val right: String)
+data class MatchPair(val left: String, val leftIpa: String? = null, val right: String, val rightIpa: String? = null)
 
 /** Une question à choix ; la bonne réponse est la première, l'app mélange. */
 @Serializable
@@ -262,12 +293,18 @@ data class AskScreen(
     val ask: String,
     val ar: String? = null,
     val sound: String? = null,
+    /** La lettre dont on parle : on l'entend, et elle n'apparaît qu'une fois la réponse donnée. */
+    val letter: String? = null,
     val choices: List<String>,
+    /** La phonétique de chaque choix, dans le même ordre ; vide pour un choix qui n'est pas une lecture. */
+    val ipa: List<String> = emptyList(),
     /** Les choix sont en arabe. */
     val arabic: Boolean = false,
     val explain: String? = null,
 ) : ReadingExercise {
     val answer: String get() = choices.first()
+
+    fun ipaOf(choice: String): String? = ipa.getOrNull(choices.indexOf(choice))?.ifEmpty { null }
 }
 
 /** Remettre dans l'ordre (l'alphabet). */

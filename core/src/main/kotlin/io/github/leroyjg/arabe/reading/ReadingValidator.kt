@@ -21,7 +21,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         unique("lettres.json", course.letters.map { it.id } + course.signs.map { it.id })
         course.letters.forEach(::letter)
         course.signs.forEach(::sign)
-        if (course.letters.count { it.id !in ReadingCourse.EXTRA_LETTERS } != ReadingCourse.LETTERS_IN_ALPHABET) issue("lettres.json", "il faut les 28 lettres")
+        if (course.alphabet.map { it.rank } != (1..ReadingCourse.LETTERS_IN_ALPHABET).toList()) issue("lettres.json", "il faut les 28 lettres, chacune à sa place")
         course.sounds.forEach { (key, names) ->
             if (names.isEmpty()) issue("sons.json", "$key : aucun son")
             names.filterNot { hasAudio(ReadingSounds.path(it)) }.forEach { issue("sons.json", "$key : le son $it manque") }
@@ -49,6 +49,9 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         unique(where, l.forms.map { it.id })
         if (l.mouth != null && l.mouth !in course.mouth.letters) issue(where, "schéma inconnu : ${l.mouth}")
         if ((l.mouth == null) != (l.gesture == null)) issue(where, "un schéma va avec un geste")
+        if ((l.rank == null) != (l.id in ReadingCourse.EXTRA_LETTERS) || (l.rank == null) != (l.aside != null)) issue(where, "sa place dans l'alphabet, ou ce qu'elle est")
+        l.aside?.let { text(where, it) }
+        phonetic(where, l.ipa)
         for (f in l.forms) {
             if (course.shapes[f.trace]?.strokes.isNullOrEmpty()) issue(where, "tracé inconnu : ${f.trace}")
             f.sound?.let { sound(where, it) }
@@ -71,6 +74,8 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
     private fun sign(s: Sign) {
         val where = "lettres.json ${s.id}"
         if (s.samples.size < MIN_SAMPLES) issue(where, "il faut au moins $MIN_SAMPLES exemples")
+        if ((s.arabicName == null) != (s.arabicIpa == null)) issue(where, "un nom arabe va avec sa phonétique")
+        listOfNotNull(s.ipa, s.arabicIpa).forEach { phonetic(where, it) }
         unique(where, s.samples.map { it.ar })
         s.samples.forEach { sample ->
             sound(where, sample.ar)
@@ -115,6 +120,17 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         if (ARABIC.containsMatchIn(Regex("\\{ar\\|[^}]*\\}").replace(value, ""))) issue(where, "arabe sans balise {ar|…} : $value")
     }
 
+    /** Seulement les symboles que la police de la phonétique sait écrire. */
+    private fun phonetic(where: String, value: String) {
+        if (value.isBlank() || value.any { it !in IPA }) issue(where, "phonétique : $value")
+    }
+
+    /** Une lecture en lettres latines (« bâ ») a toujours sa phonétique. */
+    private fun reading(where: String, label: String?, ipa: String?) {
+        if (label != null && label.startsWith("«") && ipa == null) issue(where, "$label n'a pas de phonétique")
+        ipa?.let { phonetic(where, it) }
+    }
+
     private fun choices(where: String, choices: List<String>) {
         if (choices.size !in 2..4) issue(where, "${choices.size} choix")
         unique(where, choices)
@@ -130,6 +146,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                         is TextBlock -> text(s.id, b.text)
                         is ShowBlock -> b.items.forEach { i ->
                             i.label?.let { text(s.id, it) }
+                            reading(s.id, i.label, i.ipa)
                             i.sound?.let { sound(s.id, it) }
                         }
                         is FigureBlock -> if (b.name !in FIGURES) issue(s.id, "dessin inconnu : ${b.name}")
@@ -153,6 +170,10 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 s.text?.let { text(s.id, it) }
             }
             is TraceScreen -> s.forms.forEach { if (course.shapes[it]?.strokes.isNullOrEmpty()) issue(s.id, "tracé inconnu : $it") }
+            is WriteScreen -> {
+                if (course.shapes[s.form]?.strokes.isNullOrEmpty() || course.letter(s.letter)?.forms?.none { it.trace == s.form } != false) issue(s.id, "forme inconnue : ${s.form}")
+                if (s.times !in 2..5) issue(s.id, "${s.times} fois")
+            }
             is ReadScreen -> {
                 if (s.items.size !in 1..5) issue(s.id, "${s.items.size} choses à lire")
                 s.items.forEach { i ->
@@ -166,6 +187,13 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 text(s.id, s.ask)
                 if (s.hits.isEmpty() || s.hits.any { it !in s.cells.indices } || s.hits.toSet().size != s.hits.size) issue(s.id, "cases à trouver : ${s.hits}")
                 if (s.cells.size !in 6..16 || s.hits.size >= s.cells.size) issue(s.id, "${s.cells.size} cases")
+                if (s.letter != null) {
+                    if (course.letter(s.letter) == null || s.letter !in known) issue(s.id, "lettre pas encore vue : ${s.letter}")
+                    if (ARABIC.containsMatchIn(s.ask)) issue(s.id, "la question montre la lettre à trouver")
+                    // Toutes les cases qui la contiennent, et elles seules.
+                    val holds = s.cells.indices.filter { s.letter in ReadingScript.needs(s.cells[it]) || (s.letter == "alif" && "ا" in s.cells[it]) }
+                    if (holds != s.hits.sorted()) issue(s.id, "cases de ${s.letter} : $holds, écrites ${s.hits}")
+                }
                 val right = s.hits.mapNotNull { s.cells.getOrNull(it) }.toSet()
                 s.cells.filterIndexed { i, c -> i !in s.hits && c in right }.forEach { issue(s.id, "$it est à la fois juste et faux") }
             }
@@ -197,6 +225,10 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 if (s.pairs.size !in 3..5) issue(s.id, "${s.pairs.size} paires")
                 unique(s.id, s.pairs.map { it.left })
                 unique(s.id, s.pairs.map { it.right })
+                s.pairs.forEach {
+                    reading(s.id, it.left, it.leftIpa)
+                    reading(s.id, it.right, it.rightIpa)
+                }
             }
             is AskScreen -> {
                 text(s.id, s.ask)
@@ -204,6 +236,9 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 if (s.arabic) s.choices.forEach { readable(s.id, it) } else s.choices.forEach { text(s.id, it) }
                 s.sound?.let { sound(s.id, it) }
                 s.explain?.let { text(s.id, it) }
+                if (s.ipa.isNotEmpty() && s.ipa.size != s.choices.size) issue(s.id, "${s.ipa.size} phonétiques pour ${s.choices.size} choix")
+                s.choices.filter { it.startsWith("«") && it.endsWith("»") }.forEach { reading(s.id, it, s.ipaOf(it)) }
+                if (s.letter != null && (course.letter(s.letter) == null || s.ar != null || s.letter !in known || ARABIC.containsMatchIn(s.ask))) issue(s.id, "${s.letter} ne s'entend pas sans se voir")
             }
             is OrderScreen -> {
                 text(s.id, s.ask)
@@ -217,6 +252,9 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         private const val MIN_SAMPLES = 3
         private val LESSON_SIZE = 6..26
         private val ARABIC = Regex("[\u0621-\u0652\u0670]")
+
+        /** Les symboles de `res/font/phonetique.ttf` (`tools/lire/police_phonetique.py`). */
+        val IPA = "abdfhijklmnqrstuwxzðħɣʃʒʔʕθˤː ,".toSet()
 
         /** Dessins faits dans le code de l'app ([FigureBlock]). */
         val FIGURES = setOf("sens", "attache", "orpheline", "points", "alphabet")

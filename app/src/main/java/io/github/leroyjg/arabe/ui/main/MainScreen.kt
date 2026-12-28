@@ -1,6 +1,7 @@
 package io.github.leroyjg.arabe.ui.main
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,8 +9,10 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -19,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -30,6 +35,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,10 +44,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.World
+import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.home.LearnScreen
+import io.github.leroyjg.arabe.ui.reading.DailyReview
 import io.github.leroyjg.arabe.ui.reading.LettersReviewTab
+import io.github.leroyjg.arabe.ui.reading.LockedBubble
 import io.github.leroyjg.arabe.ui.reading.ReadingHome
 import io.github.leroyjg.arabe.ui.reading.WorldChoiceScreen
 import io.github.leroyjg.arabe.ui.review.ReviewScreen
@@ -98,6 +108,11 @@ fun MainScreen(
         return
     }
     val reading = world == World.READING
+    // « Lire l'arabe » : rien à réviser avant la première leçon, l'onglet reste fermé ; touché, il dit pourquoi.
+    val locked = reading && completed?.none { it.startsWith(ReadingCourse.LESSON_PREFIX) } == true
+    var bubble by remember { mutableStateOf(false) }
+    LaunchedEffect(locked) { if (locked && tab == Tab.REVIEW.ordinal) tab = Tab.LEARN.ordinal else if (!locked) bubble = false }
+    if (reading) DailyReview(onStart = { if (settings.lettersIntroSeen) onStartLetters() else tab = Tab.REVIEW.ordinal })
     if (!reading && !settings.welcomeSeen) {
         WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
     }
@@ -107,7 +122,13 @@ fun MainScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                Tab.entries.forEach { t -> TabItem(t, selected = tab == t.ordinal, onClick = { tab = t.ordinal }) }
+                Tab.entries.forEach { t ->
+                    val closed = locked && t == Tab.REVIEW
+                    TabItem(t, selected = tab == t.ordinal, locked = closed, onClick = {
+                        bubble = closed
+                        if (!closed) tab = t.ordinal
+                    })
+                }
             }
         },
     ) { padding ->
@@ -137,30 +158,40 @@ fun MainScreen(
                     Tab.SETTINGS -> SettingsScreen(onSwitchWorld = { tab = Tab.LEARN.ordinal })
                 }
             }
+            LockedBubble(bubble, onGone = { bubble = false }, Modifier.align(Alignment.BottomCenter))
         }
     }
 }
 
-/** Un onglet ; ouvert, son icône prend ses couleurs. */
+/** Un onglet ; ouvert, son icône prend ses couleurs. [locked] : encore fermé, plus pâle et sous un cadenas. */
 @Composable
-private fun RowScope.TabItem(tab: Tab, selected: Boolean, onClick: () -> Unit) {
+private fun RowScope.TabItem(tab: Tab, selected: Boolean, locked: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    val closed = stringResource(R.string.reading_locked)
     Column(
         Modifier.weight(1f)
             .heightIn(min = 80.dp)
             .clip(RoundedCornerShape(16.dp))
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .then(if (locked) Modifier.semantics { stateDescription = closed } else Modifier)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         // Fermé : d'une seule teinte, opaque pour que les formes qui se croisent ne se voient pas.
-        LouraIcon(tab.icon, size = 27.dp, tint = if (selected) Color.Unspecified else lerp(scheme.onSurfaceVariant, scheme.surface, 0.3f))
+        Box {
+            LouraIcon(tab.icon, size = 27.dp, tint = if (selected) Color.Unspecified else lerp(scheme.onSurfaceVariant, scheme.surface, if (locked) 0.66f else 0.3f))
+            if (locked) {
+                Box(Modifier.align(Alignment.BottomEnd).offset(x = 9.dp, y = 5.dp).background(scheme.surface, CircleShape).padding(2.dp)) {
+                    LouraIcon(LouraIcon.LOCK, size = 17.dp, tint = scheme.onSurfaceVariant)
+                }
+            }
+        }
         Text(
             stringResource(tab.label),
             // Les gros caractères du téléphone sont suivis jusqu'où trois mots tiennent côte à côte.
             style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp * (1.4f / LocalDensity.current.fontScale).coerceAtMost(1f), fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
-            color = if (selected) AppTheme.colors.accent else scheme.onSurfaceVariant,
+            color = if (selected) AppTheme.colors.accent else scheme.onSurfaceVariant.copy(alpha = if (locked) 0.5f else 1f),
             maxLines = 1,
         )
     }

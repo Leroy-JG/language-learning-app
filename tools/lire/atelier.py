@@ -5,6 +5,7 @@ import unicodedata
 from pathlib import Path
 
 from lettres import LETTRES, PAR_ID, SIGNES
+from phonetique import phonetique
 
 T = "\u0640"
 RACINE = Path(__file__).resolve().parent.parent.parent
@@ -35,6 +36,23 @@ def sens(mot: str) -> tuple[str, str | None]:
     return fr.split(",")[0].split(";")[0].strip(), image
 
 
+SIGNES_POSES = re.compile("[\u064b-\u0652\u0670]")
+HAMZAS = "ءأإؤئآ"
+
+
+def contient(case: str, id: str) -> bool:
+    """La lettre [id] est-elle dans cette case ?"""
+    nue = SIGNES_POSES.sub("", case).replace(T, "")
+    return any(h in nue for h in HAMZAS) if id == "hamza" else PAR_ID[id]["ar"] in nue
+
+
+def _lecture(ar: str, legende: str | None) -> str | None:
+    """La phonétique d'un exemple : dès qu'il se lit (il a un signe), ou que sa légende dit son son en lettres latines."""
+    if SIGNES_POSES.search(ar) or (ar == "آ") or (legende and "«" in legende):
+        return phonetique(ar)
+    return None
+
+
 def _choix(texte: str) -> list[str]:
     """Des choix séparés par des espaces ; dans une phrase, « | » tient lieu d'espace."""
     return [c.replace("|", " ") for c in texte.split()]
@@ -63,7 +81,7 @@ class Lecon:
         return out
 
     def _ecran(self, **d) -> None:
-        self.ecrans.append({"type": d.pop("type"), "id": f"{self.id}#{len(self.ecrans) + 1:02d}"} | {k: v for k, v in d.items() if v not in (None, [], False)})
+        self.ecrans.append({"type": d.pop("type"), "id": ""} | {k: v for k, v in d.items() if v not in (None, [], False)})
 
     # ---- montrer
     def note(self, titre: str, *blocs) -> None:
@@ -78,7 +96,12 @@ class Lecon:
                 items = []
                 for x in b:
                     ar, legende, *son = x if isinstance(x, tuple) else (x, None)
-                    items.append({"ar": ar} | ({"label": legende} if legende else {}) | ({"sound": son[0]} if son and son[0] else {}))
+                    nom = PAR_ID.get(legende)  # une lettre nommée : [("ب", "ba")] montre son nom, sa phonétique, et le fait entendre
+                    if nom:
+                        items.append({"ar": ar, "label": nom["name"], "ipa": nom["ipa"], "sound": son[0] if son else "nom:" + nom["ar"]})
+                        continue
+                    ipa = _lecture(ar, legende)
+                    items.append({"ar": ar} | ({"label": legende} if legende else {}) | ({"ipa": ipa} if ipa else {}) | ({"sound": son[0]} if son and son[0] else {}))
                 out.append({"type": "show", "items": items})
         self._ecran(type="note", title=titre, blocks=out)
 
@@ -95,6 +118,16 @@ class Lecon:
         cles = {f["id"]: f.get("trace") for f in PAR_ID[id]["forms"]}
         self._ecran(type="trace", letter=id, forms=[cles[f] for f in formes.split()], memory=memoire)
 
+    def ecris(self, id: str, forme: str = "seule", fois: int = 5) -> None:
+        """La même lettre, plusieurs fois de suite : le modèle s'efface peu à peu."""
+        cle = next(f["trace"] for f in PAR_ID[id]["forms"] if f["id"] == forme)
+        self._ecran(type="write", letter=id, form=cle, times=fois)
+
+    def rappel(self, id: str, forme: str) -> None:
+        """Pour commencer, une lettre d'une leçon passée, à écrire de mémoire (choisie par `cours.py`)."""
+        self.trace(id, forme, memoire=True)
+        self.ecrans.insert(0, self.ecrans.pop())
+
     def lis(self, *choses: str) -> None:
         """Des syllabes, ou des mots avec leur sens. « mot=sens » pour un sens écrit ici, « mot=sens@image » avec une image."""
         items = []
@@ -110,6 +143,14 @@ class Lecon:
     def trouve(self, demande: str, cases: str, justes: str) -> None:
         c, j = cases.split(), justes.split()
         self._ecran(type="find", ask=demande, cells=c, hits=[i for i, x in enumerate(c) if x in j])
+
+    def cherche(self, id: str, cases: str) -> None:
+        """Entendre une lettre et la toucher partout. La question ne la montre jamais : elle donnerait la réponse. Son nom reste écrit
+        au chapitre 1, puis la première fois seulement au chapitre 2, puis plus du tout."""
+        c = cases.split()
+        chapitre = int(self.id[len("lire.c"):][:2])
+        ecrit = chapitre == 1 or (chapitre == 2 and id in self.nouveau and all(e["type"] != "find" for e in self.ecrans))
+        self._ecran(type="find", ask="Touche cette lettre partout où tu la vois", letter=id, named=ecrit, cells=c, hits=[i for i, x in enumerate(c) if contient(x, id)])
 
     def ecoute(self, choix: str, pourquoi: str | None = None, son: str | None = None) -> None:
         c = _choix(choix)
@@ -130,15 +171,31 @@ class Lecon:
         self._ecran(type="build", word=mot, parts=p, extra=plus.split(), fr=fr)
 
     def relie(self, demande: str, *paires: str) -> None:
-        self._ecran(type="match", ask=demande, pairs=[dict(zip(("left", "right"), p.split("|"))) for p in paires])
+        """« ب|un point dessous ». À gauche, l'id d'une lettre met son nom et sa phonétique à la place de son dessin. Une troisième part :
+        la phonétique de la droite, si elle ne se déduit pas de la gauche."""
+        out = []
+        for p in paires:
+            gauche, droite, *api = p.split("|")
+            nom = PAR_ID.get(gauche)
+            d = {"left": nom["name"], "leftIpa": nom["ipa"]} if nom else {"left": gauche}
+            lecture = api[0] if api else phonetique(gauche) if not nom and droite.startswith("« ") else None
+            out.append(d | {"right": droite} | ({"rightIpa": lecture} if lecture else {}))
+        self._ecran(type="match", ask=demande, pairs=out)
 
-    def question(self, demande: str, *choix: str, ar: str | None = None, son: str | None = None, arabe: bool = False, pourquoi: str | None = None) -> None:
-        self._ecran(type="ask", ask=demande, ar=ar, sound=son, choices=list(choix), arabic=arabe, explain=pourquoi)
+    def question(self, demande: str, *choix: str, ar: str | None = None, son: str | None = None, arabe: bool = False, pourquoi: str | None = None, lettre: str | None = None,
+                 api: str | None = None) -> None:
+        """[lettre] : on l'entend sans la voir ; elle n'apparaît qu'après la réponse. Un choix qui est l'id d'une lettre montre son nom.
+        [api] : la phonétique de chaque choix, séparée par « | »."""
+        noms = [PAR_ID.get(c) for c in choix]
+        ipa = [n["ipa"] for n in noms] if all(noms) else api.split("|") if api else None
+        self._ecran(type="ask", ask=demande, ar=ar, sound=son, letter=lettre, choices=[n["name"] if n else c for n, c in zip(noms, choix)], ipa=ipa, arabic=arabe, explain=pourquoi)
 
     def range(self, demande: str, choses: str) -> None:
         self._ecran(type="order", ask=demande, items=choses.split())
 
     def json(self) -> dict:
+        for n, e in enumerate(self.ecrans, 1):
+            e["id"] = f"{self.id}#{n:02d}"
         d = {"id": self.id, "title": self.titre, "badge": self.signe, "kind": self.sorte, "introduces": self.nouveau, "cards": self.cartes, "screens": self.ecrans}
         return {k: v for k, v in d.items() if v is not None and not (k in ("introduces", "cards") and not v)}
 
@@ -158,4 +215,4 @@ class Chapitre:
         return {"id": self.id, "number": self.numero, "title": self.titre, "goal": self.but, "lessons": [l.json() for l in self.lecons]}
 
 
-__all__ = ["Chapitre", "Lecon", "LETTRES", "SIGNES", "PAR_ID", "T", "CONTENU", "ELEMENTS", "nfc", "sens"]
+__all__ = ["contient", "Chapitre", "Lecon", "LETTRES", "SIGNES", "PAR_ID", "T", "CONTENU", "ELEMENTS", "nfc", "sens"]

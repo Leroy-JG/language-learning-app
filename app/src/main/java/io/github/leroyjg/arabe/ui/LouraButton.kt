@@ -116,8 +116,8 @@ fun LouraFloatingButton(icon: ImageVector, onClick: () -> Unit, modifier: Modifi
 
 /** Un bouton discret, fait d'un seul texte (« Fermer », « Pourquoi ? ») : vert le jour, blanc la nuit. */
 @Composable
-fun QuietButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) =
-    TextButton(onClick, modifier, colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.accent), content = content)
+fun QuietButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
+    TextButton(onClick, modifier, enabled, colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.accent), content = content)
 
 /** Un bouton en contour, pour une seconde action (« Voir la leçon ») : son texte est vert le jour, blanc la nuit. */
 @Composable

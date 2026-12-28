@@ -6,7 +6,7 @@
  "lessons": [
   {
    "id": "lire.c06.l01",
-   "title": "{ar|ش} et {ar|ز} : deux lettres faciles",
+   "title": "Les lettres {ar|ش} et {ar|ز}",
    "badge": "ش ز",
    "kind": "letter",
    "introduces": [
@@ -25,19 +25,28 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c06.l01#01",
+     "letter": "ra",
+     "forms": [
+      "ر.fin"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c06.l01#02",
      "letter": "shin",
      "syllables": [
       "شَ",
       "شِ",
       "شُ"
      ],
-     "text": "Le corps de {ar|س}, avec trois points au-dessus."
+     "text": "Le corps de {ar|س}, avec trois points au-dessus, à toutes ses places."
     },
     {
      "type": "trace",
-     "id": "lire.c06.l01#02",
+     "id": "lire.c06.l01#03",
      "letter": "shin",
      "forms": [
       "ش.seule"
@@ -45,24 +54,12 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l01#03",
+     "id": "lire.c06.l01#04",
      "sound": "شَ",
      "choices": [
       "شَ",
       "سَ"
      ]
-    },
-    {
-     "type": "forms",
-     "id": "lire.c06.l01#04",
-     "letter": "shin",
-     "forms": [
-      "seule",
-      "debut",
-      "milieu",
-      "fin"
-     ],
-     "text": "Les mêmes formes que {ar|س}, avec trois points."
     },
     {
      "type": "trace",
@@ -107,7 +104,8 @@
     {
      "type": "find",
      "id": "lire.c06.l01#09",
-     "ask": "Touche toutes les {ar|ش}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "shin",
      "cells": [
       "شـ",
       "سـ",
@@ -127,9 +125,17 @@
      ]
     },
     {
-     "type": "find",
+     "type": "write",
      "id": "lire.c06.l01#10",
-     "ask": "Touche toutes les {ar|ز}",
+     "letter": "shin",
+     "form": "ش.seule",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l01#11",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "zay",
      "cells": [
       "ز",
       "ر",
@@ -149,8 +155,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c06.l01#12",
+     "letter": "zay",
+     "form": "ز.seule",
+     "times": 5
+    },
+    {
      "type": "see",
-     "id": "lire.c06.l01#11",
+     "id": "lire.c06.l01#13",
      "ar": "شُ",
      "sounds": [
       "شُ",
@@ -160,7 +173,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l01#12",
+     "id": "lire.c06.l01#14",
      "word": "شَمْسٌ",
      "parts": [
       "شَ",
@@ -174,7 +187,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l01#13",
+     "id": "lire.c06.l01#15",
      "word": "زَهْرَةٌ",
      "parts": [
       "زَ",
@@ -189,7 +202,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l01#14",
+     "id": "lire.c06.l01#16",
      "items": [
       {
        "ar": "شَمْسٌ",
@@ -215,7 +228,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l01#15",
+     "id": "lire.c06.l01#17",
      "letter": "shin",
      "forms": [
       "ش.seule"
@@ -241,8 +254,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c06.l02#01",
+     "letter": "sin",
+     "forms": [
+      "س.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c06.l02#02",
      "letter": "hha",
      "syllables": [
       "حَ",
@@ -253,7 +275,7 @@
     },
     {
      "type": "mouth",
-     "id": "lire.c06.l02#02",
+     "id": "lire.c06.l02#03",
      "title": "On serre le milieu de la gorge",
      "letters": [
       "ه",
@@ -271,7 +293,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l02#03",
+     "id": "lire.c06.l02#04",
      "letter": "hha",
      "forms": [
       "ح.seule"
@@ -279,7 +301,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l02#04",
+     "id": "lire.c06.l02#05",
      "sound": "حَ",
      "choices": [
       "حَ",
@@ -289,7 +311,7 @@
     },
     {
      "type": "forms",
-     "id": "lire.c06.l02#05",
+     "id": "lire.c06.l02#06",
      "letter": "hha",
      "forms": [
       "seule",
@@ -301,7 +323,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l02#06",
+     "id": "lire.c06.l02#07",
      "letter": "hha",
      "forms": [
       "ح.debut",
@@ -311,8 +333,9 @@
     },
     {
      "type": "find",
-     "id": "lire.c06.l02#07",
-     "ask": "Touche toutes les {ar|ح}",
+     "id": "lire.c06.l02#08",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "hha",
      "cells": [
       "حـ",
       "جـ",
@@ -332,8 +355,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c06.l02#09",
+     "letter": "hha",
+     "form": "ح.seule",
+     "times": 5
+    },
+    {
      "type": "listen",
-     "id": "lire.c06.l02#08",
+     "id": "lire.c06.l02#10",
      "sound": "حُ",
      "choices": [
       "حُ",
@@ -343,7 +373,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c06.l02#09",
+     "id": "lire.c06.l02#11",
      "ar": "حَ",
      "sounds": [
       "حَ",
@@ -352,7 +382,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l02#10",
+     "id": "lire.c06.l02#12",
      "word": "حِمَارٌ",
      "parts": [
       "حِ",
@@ -367,7 +397,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l02#11",
+     "id": "lire.c06.l02#13",
      "items": [
       {
        "ar": "حِمَارٌ",
@@ -393,7 +423,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l02#12",
+     "id": "lire.c06.l02#14",
      "letter": "hha",
      "forms": [
       "ح.seule"
@@ -408,8 +438,17 @@
    "kind": "ear",
    "screens": [
     {
-     "type": "note",
+     "type": "trace",
      "id": "lire.c06.l03#01",
+     "letter": "tamarbuta",
+     "forms": [
+      "ة.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "note",
+     "id": "lire.c06.l03#02",
      "title": "Deux lettres, deux mots",
      "blocks": [
       {
@@ -421,11 +460,13 @@
        "items": [
         {
          "ar": "نَهَرَ",
-         "label": "il a grondé"
+         "label": "il a grondé",
+         "ipa": "nahara"
         },
         {
          "ar": "نَحَرَ",
-         "label": "il a immolé un chameau"
+         "label": "il a immolé un chameau",
+         "ipa": "naħara"
         }
        ]
       }
@@ -433,14 +474,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l03#02",
+     "id": "lire.c06.l03#03",
      "first": "هَ",
      "second": "حَ",
      "explain": "Le second frotte dans la gorge."
     },
     {
      "type": "listen",
-     "id": "lire.c06.l03#03",
+     "id": "lire.c06.l03#04",
      "sound": "حَ",
      "choices": [
       "حَ",
@@ -449,13 +490,13 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l03#04",
+     "id": "lire.c06.l03#05",
      "first": "حُ",
      "second": "حُ"
     },
     {
      "type": "listen",
-     "id": "lire.c06.l03#05",
+     "id": "lire.c06.l03#06",
      "sound": "هُ",
      "choices": [
       "هُ",
@@ -464,7 +505,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l03#06",
+     "id": "lire.c06.l03#07",
      "sound": "هَا",
      "choices": [
       "هَا",
@@ -473,14 +514,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l03#07",
+     "id": "lire.c06.l03#08",
      "first": "حِ",
      "second": "هِ",
      "explain": "Le premier frotte, le second est un simple souffle."
     },
     {
      "type": "see",
-     "id": "lire.c06.l03#08",
+     "id": "lire.c06.l03#09",
      "ar": "حَا",
      "sounds": [
       "حَا",
@@ -489,7 +530,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l03#09",
+     "id": "lire.c06.l03#10",
      "sound": "بَحْرٌ",
      "choices": [
       "بَحْرٌ",
@@ -499,7 +540,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l03#10",
+     "id": "lire.c06.l03#11",
      "sound": "نَهْرٌ",
      "choices": [
       "نَهْرٌ",
@@ -509,8 +550,8 @@
     },
     {
      "type": "find",
-     "id": "lire.c06.l03#11",
-     "ask": "Touche les lettres qu'on dit la gorge serrée",
+     "id": "lire.c06.l03#12",
+     "ask": "Touche les lettres qui se disent la gorge serrée",
      "cells": [
       "حَ",
       "هَ",
@@ -529,7 +570,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l03#12",
+     "id": "lire.c06.l03#13",
      "items": [
       {
        "ar": "هَا"
@@ -567,8 +608,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c06.l04#01",
+     "letter": "maqsura",
+     "forms": [
+      "ى.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c06.l04#02",
      "letter": "ayn",
      "syllables": [
       "عَ",
@@ -579,7 +629,7 @@
     },
     {
      "type": "mouth",
-     "id": "lire.c06.l04#02",
+     "id": "lire.c06.l04#03",
      "title": "Serrer, avec la voix",
      "letters": [
       "ح",
@@ -589,7 +639,7 @@
       "La gorge se serre au même endroit que pour {ar|ح}.",
       "Cette fois, la voix vibre."
      ],
-     "tryIt": "Dis un long « a », puis serre la gorge sans t'arrêter : le son se coince. Tu y es presque.",
+     "tryIt": "Dis un long « a », puis serre la gorge sans t'arrêter : le son se coince.",
      "sounds": [
       "حَ",
       "عَ"
@@ -597,21 +647,10 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l04#03",
+     "id": "lire.c06.l04#04",
      "letter": "ayn",
      "forms": [
       "ع.seule"
-     ]
-    },
-    {
-     "type": "note",
-     "id": "lire.c06.l04#04",
-     "title": "Pas parfait tout de suite ? Normal",
-     "blocks": [
-      {
-       "type": "text",
-       "text": "Le français n'a pas ce son. Commence par le reconnaître à l'oreille : la bouche suivra, avec le temps."
-      }
      ]
     },
     {
@@ -649,7 +688,8 @@
     {
      "type": "find",
      "id": "lire.c06.l04#08",
-     "ask": "Touche toutes les {ar|ع}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ayn",
      "cells": [
       "عـ",
       "حـ",
@@ -669,8 +709,15 @@
      ]
     },
     {
-     "type": "listen",
+     "type": "write",
      "id": "lire.c06.l04#09",
+     "letter": "ayn",
+     "form": "ع.seule",
+     "times": 5
+    },
+    {
+     "type": "listen",
+     "id": "lire.c06.l04#10",
      "sound": "عُ",
      "choices": [
       "عُ",
@@ -680,7 +727,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c06.l04#10",
+     "id": "lire.c06.l04#11",
      "ar": "عِي",
      "sounds": [
       "عِي",
@@ -690,7 +737,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l04#11",
+     "id": "lire.c06.l04#12",
      "word": "عَيْنٌ",
      "parts": [
       "عَ",
@@ -704,7 +751,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l04#12",
+     "id": "lire.c06.l04#13",
      "items": [
       {
        "ar": "عَيْنٌ",
@@ -728,7 +775,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c06.l04#13",
+     "id": "lire.c06.l04#14",
      "letter": "ayn",
      "forms": [
       "ع.seule"
@@ -743,8 +790,17 @@
    "kind": "ear",
    "screens": [
     {
-     "type": "note",
+     "type": "trace",
      "id": "lire.c06.l05#01",
+     "letter": "fa",
+     "forms": [
+      "ف.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "note",
+     "id": "lire.c06.l05#02",
      "title": "Couper ou serrer",
      "blocks": [
       {
@@ -756,11 +812,13 @@
        "items": [
         {
          "ar": "أَ",
-         "label": "ça coupe"
+         "label": "ça coupe",
+         "ipa": "ʔa"
         },
         {
          "ar": "عَ",
-         "label": "ça serre"
+         "label": "ça serre",
+         "ipa": "ʕa"
         }
        ]
       }
@@ -768,14 +826,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l05#02",
+     "id": "lire.c06.l05#03",
      "first": "أَ",
      "second": "عَ",
      "explain": "Le second se serre dans la gorge."
     },
     {
      "type": "listen",
-     "id": "lire.c06.l05#03",
+     "id": "lire.c06.l05#04",
      "sound": "عَ",
      "choices": [
       "عَ",
@@ -784,7 +842,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l05#04",
+     "id": "lire.c06.l05#05",
      "sound": "أُ",
      "choices": [
       "أُ",
@@ -793,13 +851,13 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l05#05",
+     "id": "lire.c06.l05#06",
      "first": "عُ",
      "second": "عُ"
     },
     {
      "type": "listen",
-     "id": "lire.c06.l05#06",
+     "id": "lire.c06.l05#07",
      "sound": "عِي",
      "choices": [
       "عِي",
@@ -808,7 +866,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c06.l05#07",
+     "id": "lire.c06.l05#08",
      "ar": "عَ",
      "sounds": [
       "عَ",
@@ -817,7 +875,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l05#08",
+     "id": "lire.c06.l05#09",
      "sound": "عَمٌّ",
      "choices": [
       "عَمٌّ",
@@ -827,14 +885,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c06.l05#09",
+     "id": "lire.c06.l05#10",
      "first": "إِ",
      "second": "عِ",
      "explain": "Le second se serre dans la gorge."
     },
     {
      "type": "match",
-     "id": "lire.c06.l05#10",
+     "id": "lire.c06.l05#11",
      "ask": "Relie chaque lettre à ce que fait la gorge",
      "pairs": [
       {
@@ -857,7 +915,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l05#11",
+     "id": "lire.c06.l05#12",
      "sound": "عَ",
      "choices": [
       "عَ",
@@ -868,7 +926,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l05#12",
+     "id": "lire.c06.l05#13",
      "items": [
       {
        "ar": "عَ"
@@ -896,8 +954,17 @@
    "kind": "read",
    "screens": [
     {
-     "type": "read",
+     "type": "trace",
      "id": "lire.c06.l06#01",
+     "letter": "ha",
+     "forms": [
+      "ه.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l06#02",
      "items": [
       {
        "ar": "شَجَرَةٌ",
@@ -922,7 +989,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l06#02",
+     "id": "lire.c06.l06#03",
      "sound": "حِمَارٌ",
      "choices": [
       "حِمَارٌ",
@@ -932,7 +999,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l06#03",
+     "id": "lire.c06.l06#04",
      "word": "سَاعَةٌ",
      "parts": [
       "سَ",
@@ -947,7 +1014,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c06.l06#04",
+     "id": "lire.c06.l06#05",
      "sound": "شَارِعٌ",
      "choices": [
       "شَارِعٌ",
@@ -957,7 +1024,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l06#05",
+     "id": "lire.c06.l06#06",
      "items": [
       {
        "ar": "حَمَّامٌ",
@@ -980,7 +1047,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c06.l06#06",
+     "id": "lire.c06.l06#07",
      "ar": "عَلَى",
      "sounds": [
       "عَلَى",
@@ -990,7 +1057,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l06#07",
+     "id": "lire.c06.l06#08",
      "word": "شَجَرَةٌ",
      "parts": [
       "شَ",
@@ -1005,7 +1072,7 @@
     },
     {
      "type": "match",
-     "id": "lire.c06.l06#08",
+     "id": "lire.c06.l06#09",
      "ask": "Relie chaque mot à ses lettres",
      "pairs": [
       {
@@ -1028,7 +1095,7 @@
     },
     {
      "type": "ask",
-     "id": "lire.c06.l06#09",
+     "id": "lire.c06.l06#10",
      "ask": "Dans quel mot la gorge se serre-t-elle ?",
      "choices": [
       "لَحْمٌ",
@@ -1040,7 +1107,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c06.l06#10",
+     "id": "lire.c06.l06#11",
      "word": "مِفْتَاحٌ",
      "parts": [
       "مِ",
@@ -1056,7 +1123,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c06.l06#11",
+     "id": "lire.c06.l06#12",
      "items": [
       {
        "ar": "جَامِعَةٌ",
@@ -1097,7 +1164,8 @@
     {
      "type": "find",
      "id": "lire.c06.l07#02",
-     "ask": "Touche toutes les {ar|ع}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ayn",
      "cells": [
       "عـ",
       "فـ",

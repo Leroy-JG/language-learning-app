@@ -57,6 +57,7 @@ import io.github.leroyjg.arabe.reading.ReadingPlanner
 import io.github.leroyjg.arabe.reading.ReadingQuestion
 import io.github.leroyjg.arabe.reading.ReadingStage
 import io.github.leroyjg.arabe.reading.SayQuestion
+import io.github.leroyjg.arabe.reading.Sign
 import io.github.leroyjg.arabe.reading.showsName
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
@@ -214,10 +215,7 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     val sign = card.sign
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         MiniSpeaker(onListen)
-        Column {
-            Prose(letter?.name ?: sign!!.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
-            (letter?.hint ?: sign?.arabicName)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant) }
-        }
+        if (letter != null) LetterName(letter) else SignName(sign!!)
     }
     if (letter != null) {
         Prose(letter.sound, style = MaterialTheme.typography.bodyLarge)
@@ -226,6 +224,22 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
         FormsList(letter, listOf(card.form ?: letter.forms.first()), reading)
     } else {
         Prose(sign!!.says, Modifier.widthIn(max = 420.dp), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** Ce que fait un signe, puis son nom arabe, avec leur phonétique. */
+@Composable
+private fun SignName(sign: Sign) {
+    val scheme = MaterialTheme.colorScheme
+    Column {
+        Prose(sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
+        Phonetic(sign.ipa, size = 16.sp, align = TextAlign.Start)
+        sign.arabicName?.let {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                Phonetic(sign.arabicIpa, size = 14.sp)
+            }
+        }
     }
 }
 
@@ -241,10 +255,7 @@ private fun Heard(question: ReadingQuestion, sound: String, word: String?, readi
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (name != null) reading.playAll(listOf(name, sound)) else reading.play(sound) }
         if (named || answered) {
-            Column {
-                Prose(letter?.name ?: question.card.sign!!.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
-                letter?.hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
+            if (letter != null) LetterName(letter) else SignName(question.card.sign!!)
         }
     }
     if (word != null) {
@@ -330,7 +341,6 @@ private fun SessionEnd(session: LettersSession, onClose: () -> Unit) {
         LouraTrophy(size = 120.dp)
         Text(stringResource(R.string.end_review_title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         if (total > 0) Text(stringResource(R.string.reading_review_score, right, total), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Text(stringResource(if (total == 0) R.string.reading_review_done_text else R.string.reading_review_end_text), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         LouraButton(stringResource(R.string.continue_), onClick = onClose, modifier = Modifier.fillMaxWidth())
     }
 }

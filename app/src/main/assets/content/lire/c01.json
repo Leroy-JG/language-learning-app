@@ -26,17 +26,26 @@
      "blocks": [
       {
        "type": "text",
-       "text": "L'arabe a 28 lettres. On va les apprendre une par une, jamais toutes d'un coup."
+       "text": "L'arabe est une langue très ancienne, cousine de l'hébreu et de l'araméen."
       },
       {
        "type": "text",
-       "text": "Aujourd'hui, une seule."
+       "text": "Son alphabet a 28 lettres. Commençons par en apprendre une."
       }
      ]
     },
     {
-     "type": "note",
+     "type": "letter",
      "id": "lire.c01.l01#02",
+     "letter": "ba",
+     "syllables": [
+      "بَ"
+     ],
+     "text": "Son corps ressemble à un bol, avec un point dessous."
+    },
+    {
+     "type": "note",
+     "id": "lire.c01.l01#03",
      "title": "De droite à gauche",
      "blocks": [
       {
@@ -48,15 +57,6 @@
        "text": "En arabe, on commence à droite et on avance vers la gauche."
       }
      ]
-    },
-    {
-     "type": "letter",
-     "id": "lire.c01.l01#03",
-     "letter": "ba",
-     "syllables": [
-      "بَ"
-     ],
-     "text": "Son corps ressemble à un bol, avec un point dessous."
     },
     {
      "type": "trace",
@@ -80,7 +80,8 @@
        "items": [
         {
          "ar": "بَ",
-         "label": "« ba »"
+         "label": "« ba »",
+         "ipa": "ba"
         }
        ]
       }
@@ -89,8 +90,8 @@
     {
      "type": "ask",
      "id": "lire.c01.l01#06",
-     "ask": "Où se pose le point de {ar|ب} ?",
-     "ar": "ب",
+     "ask": "Écoute cette lettre. Où se pose son point ?",
+     "letter": "ba",
      "choices": [
       "Dessous",
       "Dessus"
@@ -99,7 +100,9 @@
     {
      "type": "find",
      "id": "lire.c01.l01#07",
-     "ask": "Touche toutes les {ar|ب}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ba",
+     "named": true,
      "cells": [
       "ب",
       "ت",
@@ -119,19 +122,30 @@
      ]
     },
     {
-     "type": "ask",
+     "type": "write",
      "id": "lire.c01.l01#08",
+     "letter": "ba",
+     "form": "ب.seule",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l01#09",
      "ask": "Que dit le petit trait au-dessus ?",
      "ar": "بَ",
      "choices": [
       "« a »",
       "« i »"
      ],
-     "explain": "Un trait au-dessus : « a ». Tu verras le « i » à la prochaine leçon."
+     "ipa": [
+      "a",
+      "i"
+     ],
+     "explain": "Un trait au-dessus : « a »."
     },
     {
      "type": "ask",
-     "id": "lire.c01.l01#09",
+     "id": "lire.c01.l01#10",
      "ask": "En arabe, on lit…",
      "choices": [
       "de droite à gauche",
@@ -140,7 +154,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c01.l01#10",
+     "id": "lire.c01.l01#11",
      "items": [
       {
        "ar": "بَ"
@@ -149,7 +163,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l01#11",
+     "id": "lire.c01.l01#12",
      "letter": "ba",
      "forms": [
       "ب.seule"
@@ -160,7 +174,7 @@
   },
   {
    "id": "lire.c01.l02",
-   "title": "{ar|ن}, puis « i » et « ou »",
+   "title": "La lettre noûn, puis « i » et « ou »",
    "badge": "ن",
    "kind": "letter",
    "introduces": [
@@ -179,8 +193,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c01.l02#01",
+     "letter": "ba",
+     "forms": [
+      "ب.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c01.l02#02",
      "letter": "nun",
      "syllables": [
       "نَ"
@@ -189,23 +212,27 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l02#02",
+     "id": "lire.c01.l02#03",
      "title": "Presque le même dessin",
      "blocks": [
       {
        "type": "text",
-       "text": "C'est le point qui dit de quelle lettre il s'agit."
+       "text": "C'est le point qui les distingue : dessous pour bâ', dessus pour noûn."
       },
       {
        "type": "show",
        "items": [
         {
          "ar": "ب",
-         "label": "dessous : « b »"
+         "label": "bâ'",
+         "ipa": "baːʔ",
+         "sound": "nom:ب"
         },
         {
          "ar": "ن",
-         "label": "dessus : « n »"
+         "label": "noûn",
+         "ipa": "nuːn",
+         "sound": "nom:ن"
         }
        ]
       }
@@ -213,7 +240,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l02#03",
+     "id": "lire.c01.l02#04",
      "letter": "nun",
      "forms": [
       "ن.seule"
@@ -221,18 +248,20 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l02#04",
+     "id": "lire.c01.l02#05",
      "sound": "نَ",
      "choices": [
       "نَ",
       "بَ"
      ],
-     "explain": "{ar|ن} : le point est dessus."
+     "explain": "Le point est dessus : c'est noûn ({ar|ن})."
     },
     {
      "type": "find",
-     "id": "lire.c01.l02#05",
-     "ask": "Touche toutes les {ar|ن}",
+     "id": "lire.c01.l02#06",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "nun",
+     "named": true,
      "cells": [
       "ن",
       "ب",
@@ -252,8 +281,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c01.l02#07",
+     "letter": "nun",
+     "form": "ن.seule",
+     "times": 5
+    },
+    {
      "type": "note",
-     "id": "lire.c01.l02#06",
+     "id": "lire.c01.l02#08",
      "title": "Le « i »",
      "blocks": [
       {
@@ -265,11 +301,13 @@
        "items": [
         {
          "ar": "بِ",
-         "label": "« bi »"
+         "label": "« bi »",
+         "ipa": "bi"
         },
         {
          "ar": "نِ",
-         "label": "« ni »"
+         "label": "« ni »",
+         "ipa": "ni"
         }
        ]
       }
@@ -277,7 +315,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l02#07",
+     "id": "lire.c01.l02#09",
      "sound": "بِ",
      "choices": [
       "بِ",
@@ -287,7 +325,7 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l02#08",
+     "id": "lire.c01.l02#10",
      "title": "Le « ou »",
      "blocks": [
       {
@@ -299,11 +337,13 @@
        "items": [
         {
          "ar": "بُ",
-         "label": "« bou »"
+         "label": "« bou »",
+         "ipa": "bu"
         },
         {
          "ar": "نُ",
-         "label": "« nou »"
+         "label": "« nou »",
+         "ipa": "nu"
         }
        ]
       }
@@ -311,7 +351,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l02#09",
+     "id": "lire.c01.l02#11",
      "sound": "بُ",
      "choices": [
       "بُ",
@@ -322,7 +362,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c01.l02#10",
+     "id": "lire.c01.l02#12",
      "ar": "نُ",
      "sounds": [
       "نُ",
@@ -333,7 +373,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l02#11",
+     "id": "lire.c01.l02#13",
      "sound": "نِ",
      "choices": [
       "نِ",
@@ -345,8 +385,8 @@
     },
     {
      "type": "find",
-     "id": "lire.c01.l02#12",
-     "ask": "Touche tous les « ou »",
+     "id": "lire.c01.l02#14",
+     "ask": "Touche les lettres qui portent la voyelle « ou »",
      "cells": [
       "بُ",
       "نَ",
@@ -366,7 +406,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c01.l02#13",
+     "id": "lire.c01.l02#15",
      "items": [
       {
        "ar": "نَ"
@@ -384,7 +424,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l02#14",
+     "id": "lire.c01.l02#16",
      "letter": "nun",
      "forms": [
       "ن.seule"
@@ -395,7 +435,7 @@
   },
   {
    "id": "lire.c01.l03",
-   "title": "{ar|ل} : les lettres s'attachent",
+   "title": "La lettre lâm : les lettres s'attachent",
    "badge": "ل",
    "kind": "letter",
    "introduces": [
@@ -413,8 +453,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c01.l03#01",
+     "letter": "nun",
+     "forms": [
+      "ن.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c01.l03#02",
      "letter": "lam",
      "syllables": [
       "لَ",
@@ -425,15 +474,22 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l03#02",
+     "id": "lire.c01.l03#03",
      "letter": "lam",
      "forms": [
       "ل.seule"
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c01.l03#04",
+     "letter": "lam",
+     "form": "ل.seule",
+     "times": 5
+    },
+    {
      "type": "listen",
-     "id": "lire.c01.l03#03",
+     "id": "lire.c01.l03#05",
      "sound": "لَ",
      "choices": [
       "لَ",
@@ -443,7 +499,7 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l03#04",
+     "id": "lire.c01.l03#06",
      "title": "Elles se donnent la main",
      "blocks": [
       {
@@ -453,18 +509,18 @@
       },
       {
        "type": "text",
-       "text": "Dans un mot, la plupart des lettres s'attachent l'une à l'autre."
+       "text": "Dans un mot, la plupart des lettres s'attachent l'une à l'autre. Ici : lâm, bâ' et noûn."
       }
      ]
     },
     {
      "type": "note",
-     "id": "lire.c01.l03#05",
+     "id": "lire.c01.l03#07",
      "title": "La tête reste, la queue tombe",
      "blocks": [
       {
        "type": "text",
-       "text": "Attachée à la suivante, une lettre perd sa queue. Ses points ne bougent pas : ce sont eux qu'il faut regarder."
+       "text": "Attachée à la suivante, une lettre perd sa queue, mais garde ses points. Regarde la lettre bâ' :"
       },
       {
        "type": "show",
@@ -487,7 +543,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l03#06",
+     "id": "lire.c01.l03#08",
      "letter": "ba",
      "forms": [
       "ب.debut",
@@ -497,8 +553,10 @@
     },
     {
      "type": "find",
-     "id": "lire.c01.l03#07",
-     "ask": "Touche toutes les {ar|ب}",
+     "id": "lire.c01.l03#09",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ba",
+     "named": true,
      "cells": [
       "بـ",
       "ـنـ",
@@ -519,18 +577,18 @@
     },
     {
      "type": "forms",
-     "id": "lire.c01.l03#08",
+     "id": "lire.c01.l03#10",
      "letter": "lam",
      "forms": [
       "debut",
       "milieu",
       "fin"
      ],
-     "text": "Tu ne sais pas encore lire ces mots : regarde seulement la lettre en couleur."
+     "text": "Regarde la lettre en couleur."
     },
     {
      "type": "trace",
-     "id": "lire.c01.l03#09",
+     "id": "lire.c01.l03#11",
      "letter": "lam",
      "forms": [
       "ل.debut",
@@ -540,7 +598,7 @@
     },
     {
      "type": "match",
-     "id": "lire.c01.l03#10",
+     "id": "lire.c01.l03#12",
      "ask": "Relie chaque lettre à sa forme du début",
      "pairs": [
       {
@@ -559,8 +617,8 @@
     },
     {
      "type": "ask",
-     "id": "lire.c01.l03#11",
-     "ask": "Quel mot commence par {ar|ل} ?",
+     "id": "lire.c01.l03#13",
+     "ask": "Quel mot commence par la lettre lâm ?",
      "choices": [
       "لبن",
       "نبل",
@@ -571,7 +629,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c01.l03#12",
+     "id": "lire.c01.l03#14",
      "ar": "لُ",
      "sounds": [
       "لُ",
@@ -581,7 +639,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c01.l03#13",
+     "id": "lire.c01.l03#15",
      "items": [
       {
        "ar": "لَ"
@@ -601,7 +659,7 @@
   },
   {
    "id": "lire.c01.l04",
-   "title": "{ar|ا} : le « a » qui dure",
+   "title": "La lettre alif, le « a » qui dure",
    "badge": "ا",
    "kind": "letter",
    "introduces": [
@@ -621,8 +679,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c01.l04#01",
+     "letter": "ba",
+     "forms": [
+      "ب.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c01.l04#02",
      "letter": "alif",
      "syllables": [
       "بَا",
@@ -632,7 +699,7 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l04#02",
+     "id": "lire.c01.l04#03",
      "title": "Court ou long ?",
      "blocks": [
       {
@@ -644,11 +711,13 @@
        "items": [
         {
          "ar": "بَ",
-         "label": "« ba », court"
+         "label": "« ba », court",
+         "ipa": "ba"
         },
         {
          "ar": "بَا",
-         "label": "« bâ », long"
+         "label": "« bâ », long",
+         "ipa": "baː"
         }
        ]
       }
@@ -656,24 +725,24 @@
     },
     {
      "type": "same",
-     "id": "lire.c01.l04#03",
+     "id": "lire.c01.l04#04",
      "first": "بَ",
      "second": "بَا",
-     "explain": "Le second dure plus longtemps : il a un {ar|ا}."
+     "explain": "Le second dure plus longtemps : il a un alif ({ar|ا})."
     },
     {
      "type": "listen",
-     "id": "lire.c01.l04#04",
+     "id": "lire.c01.l04#05",
      "sound": "بَا",
      "choices": [
       "بَا",
       "بَ"
      ],
-     "explain": "Le « a » dure : c'est {ar|ا}."
+     "explain": "Le « a » dure : il y a un alif ({ar|ا})."
     },
     {
      "type": "trace",
-     "id": "lire.c01.l04#05",
+     "id": "lire.c01.l04#06",
      "letter": "alif",
      "forms": [
       "ا.seule",
@@ -681,8 +750,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c01.l04#07",
+     "letter": "alif",
+     "form": "ا.seule",
+     "times": 5
+    },
+    {
      "type": "note",
-     "id": "lire.c01.l04#06",
+     "id": "lire.c01.l04#08",
      "title": "Une lettre orpheline",
      "blocks": [
       {
@@ -692,14 +768,14 @@
       },
       {
        "type": "text",
-       "text": "{ar|ا} s'attache à la lettre d'avant, jamais à celle d'après. On l'appelle une lettre orpheline. Il y en a six."
+       "text": "Alif ({ar|ا}) s'attache à la lettre d'avant, jamais à celle d'après. On l'appelle une lettre orpheline. Il y en a six."
       }
      ]
     },
     {
      "type": "ask",
-     "id": "lire.c01.l04#07",
-     "ask": "Après {ar|ا}, la lettre suivante…",
+     "id": "lire.c01.l04#09",
+     "ask": "Après un alif ({ar|ا}), la lettre suivante…",
      "choices": [
       "recommence sans s'attacher",
       "s'attache à elle"
@@ -707,19 +783,20 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l04#08",
-     "title": "{ar|ل} et {ar|ا} se croisent",
+     "id": "lire.c01.l04#10",
+     "title": "Lâm et alif se croisent",
      "blocks": [
       {
        "type": "text",
-       "text": "Quand {ar|ا} suit {ar|ل}, les deux traits se rejoignent. On écrit {ar|ل}, puis {ar|ا}."
+       "text": "Quand alif ({ar|ا}) suit lâm ({ar|ل}), les deux traits se rejoignent. On écrit lâm, puis alif."
       },
       {
        "type": "show",
        "items": [
         {
          "ar": "لَا",
-         "label": "« lâ »"
+         "label": "« lâ »",
+         "ipa": "laː"
         }
        ]
       }
@@ -727,7 +804,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l04#09",
+     "id": "lire.c01.l04#11",
      "letter": "lamalif",
      "forms": [
       "لا.seule",
@@ -736,8 +813,8 @@
     },
     {
      "type": "find",
-     "id": "lire.c01.l04#10",
-     "ask": "Touche tous les {ar|لا}",
+     "id": "lire.c01.l04#12",
+     "ask": "Touche les cases où lâm et alif se croisent",
      "cells": [
       "لا",
       "ل",
@@ -758,7 +835,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l04#11",
+     "id": "lire.c01.l04#13",
      "sound": "لَا",
      "choices": [
       "لَا",
@@ -768,24 +845,24 @@
     },
     {
      "type": "see",
-     "id": "lire.c01.l04#12",
+     "id": "lire.c01.l04#14",
      "ar": "نَا",
      "sounds": [
       "نَا",
       "نَ",
       "نِ"
      ],
-     "explain": "{ar|ا} fait durer le « a »."
+     "explain": "Alif fait durer le « a »."
     },
     {
      "type": "same",
-     "id": "lire.c01.l04#13",
+     "id": "lire.c01.l04#15",
      "first": "نَ",
      "second": "نَ"
     },
     {
      "type": "read",
-     "id": "lire.c01.l04#14",
+     "id": "lire.c01.l04#16",
      "items": [
       {
        "ar": "لَا",
@@ -815,8 +892,17 @@
    ],
    "screens": [
     {
-     "type": "note",
+     "type": "trace",
      "id": "lire.c01.l05#01",
+     "letter": "lam",
+     "forms": [
+      "ل.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "note",
+     "id": "lire.c01.l05#02",
      "title": "Une boucle et un crochet",
      "blocks": [
       {
@@ -828,15 +914,18 @@
        "items": [
         {
          "ar": "بٌ",
-         "label": "« boun »"
+         "label": "« boun »",
+         "ipa": "bun"
         },
         {
          "ar": "لٌ",
-         "label": "« loun »"
+         "label": "« loun »",
+         "ipa": "lun"
         },
         {
          "ar": "نٌ",
-         "label": "« noun »"
+         "label": "« noun »",
+         "ipa": "nun"
         }
        ]
       }
@@ -844,14 +933,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c01.l05#02",
+     "id": "lire.c01.l05#03",
      "first": "بُ",
      "second": "بٌ",
      "explain": "La boucle seule : « bou ». Avec le crochet : « boun »."
     },
     {
      "type": "listen",
-     "id": "lire.c01.l05#03",
+     "id": "lire.c01.l05#04",
      "sound": "بٌ",
      "choices": [
       "بٌ",
@@ -861,7 +950,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l05#04",
+     "id": "lire.c01.l05#05",
      "sound": "لٌ",
      "choices": [
       "لٌ",
@@ -871,7 +960,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c01.l05#05",
+     "id": "lire.c01.l05#06",
      "ar": "نٌ",
      "sounds": [
       "نٌ",
@@ -881,8 +970,8 @@
     },
     {
      "type": "find",
-     "id": "lire.c01.l05#06",
-     "ask": "Touche tous les « oun »",
+     "id": "lire.c01.l05#07",
+     "ask": "Touche les syllabes qui finissent par « oun »",
      "cells": [
       "بٌ",
       "لُ",
@@ -902,19 +991,20 @@
     },
     {
      "type": "note",
-     "id": "lire.c01.l05#07",
+     "id": "lire.c01.l05#08",
      "title": "Ton premier mot",
      "blocks": [
       {
        "type": "text",
-       "text": "Trois lettres : {ar|ب}, {ar|ا}, {ar|ب}. Lis-les de droite à gauche."
+       "text": "Trois lettres : bâ', alif, bâ'. Lis-les de droite à gauche."
       },
       {
        "type": "show",
        "items": [
         {
          "ar": "بَابٌ",
-         "label": "« bâboun »"
+         "label": "« bâboun »",
+         "ipa": "baːbun"
         }
        ]
       }
@@ -922,7 +1012,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c01.l05#08",
+     "id": "lire.c01.l05#09",
      "word": "بَابٌ",
      "parts": [
       "بَ",
@@ -933,7 +1023,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c01.l05#09",
+     "id": "lire.c01.l05#10",
      "word": "لَبَنٌ",
      "parts": [
       "لَ",
@@ -944,7 +1034,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c01.l05#10",
+     "id": "lire.c01.l05#11",
      "items": [
       {
        "ar": "بَابٌ",
@@ -960,13 +1050,18 @@
     },
     {
      "type": "ask",
-     "id": "lire.c01.l05#11",
-     "ask": "Que dit ce signe ?",
+     "id": "lire.c01.l05#12",
+     "ask": "Que dit le signe posé sur cette lettre ?",
      "ar": "بٌ",
      "choices": [
       "« oun »",
       "« ou »",
       "« a »"
+     ],
+     "ipa": [
+      "un",
+      "u",
+      "a"
      ]
     }
    ]
@@ -982,15 +1077,13 @@
    ],
    "screens": [
     {
-     "type": "note",
+     "type": "trace",
      "id": "lire.c01.l06#01",
-     "title": "Quatre lettres suffisent",
-     "blocks": [
-      {
-       "type": "text",
-       "text": "Tu connais {ar|ب}, {ar|ن}, {ar|ل} et {ar|ا}. Avec elles, tu lis déjà de vrais mots."
-      }
-     ]
+     "letter": "alif",
+     "forms": [
+      "ا.seule"
+     ],
+     "memory": true
     },
     {
      "type": "read",
@@ -1021,7 +1114,7 @@
       "milieu",
       "fin"
      ],
-     "text": "Attachée à la suivante, elle a le même dessin que {ar|ب} : son point au-dessus la fait reconnaître."
+     "text": "Attachée à la suivante, noûn a le même dessin que bâ' ({ar|ب}). Son point, au-dessus, la fait reconnaître."
     },
     {
      "type": "trace",
@@ -1078,7 +1171,7 @@
       "Deux",
       "Quatre"
      ],
-     "explain": "{ar|ب}, {ar|ا}, {ar|ب}. Les petits signes ne sont pas des lettres."
+     "explain": "Bâ', alif, bâ'. Les petits signes ne sont pas des lettres."
     },
     {
      "type": "build",
@@ -1167,7 +1260,9 @@
     {
      "type": "find",
      "id": "lire.c01.l07#02",
-     "ask": "Touche toutes les {ar|ن}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "nun",
+     "named": true,
      "cells": [
       "نـ",
       "بـ",
@@ -1274,7 +1369,7 @@
       "ل"
      ],
      "arabic": true,
-     "explain": "{ar|ا} ne s'attache jamais à la lettre d'après."
+     "explain": "Alif ({ar|ا}) ne s'attache jamais à la lettre d'après."
     },
     {
      "type": "listen",

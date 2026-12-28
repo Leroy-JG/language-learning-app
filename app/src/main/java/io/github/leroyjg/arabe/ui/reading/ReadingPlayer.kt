@@ -85,6 +85,7 @@ import io.github.leroyjg.arabe.reading.ReadingSession
 import io.github.leroyjg.arabe.reading.SameScreen
 import io.github.leroyjg.arabe.reading.SeeScreen
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
@@ -178,7 +179,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: 
     if (report) ReportProblemDialog(screenId = vm.screen?.id, onDismiss = { report = false })
     val screen = vm.screen ?: return
     // Un écran qui montre est prêt tout de suite, sauf le tracé et la lecture ; un exercice à vérifier donne son geste.
-    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is ReadScreen) }
+    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is WriteScreen && screen !is ReadScreen) }
     var check by remember(vm.turn) { mutableStateOf<(() -> Unit)?>(null) }
     Column(Modifier.fillMaxSize().then(touches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         SessionTopBar(vm.progress, onClose = { confirmQuit = true }, onReport = { report = true })
@@ -192,7 +193,8 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: 
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, onReady = { ready = true })
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, onReady = { ready = true })
+                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true })
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
                 }

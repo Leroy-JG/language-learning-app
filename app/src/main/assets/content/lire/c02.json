@@ -6,7 +6,7 @@
  "lessons": [
   {
    "id": "lire.c02.l01",
-   "title": "La lettre {ar|م}",
+   "title": "La lettre mîm",
    "badge": "م",
    "kind": "letter",
    "introduces": [
@@ -21,8 +21,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c02.l01#01",
+     "letter": "nun",
+     "forms": [
+      "ن.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c02.l01#02",
      "letter": "mim",
      "syllables": [
       "مَ",
@@ -33,7 +42,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l01#02",
+     "id": "lire.c02.l01#03",
      "letter": "mim",
      "forms": [
       "م.seule"
@@ -41,7 +50,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l01#03",
+     "id": "lire.c02.l01#04",
      "sound": "مَ",
      "choices": [
       "مَ",
@@ -50,8 +59,10 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l01#04",
-     "ask": "Touche toutes les {ar|م}",
+     "id": "lire.c02.l01#05",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "mim",
+     "named": true,
      "cells": [
       "م",
       "ن",
@@ -71,8 +82,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c02.l01#06",
+     "letter": "mim",
+     "form": "م.seule",
+     "times": 5
+    },
+    {
      "type": "forms",
-     "id": "lire.c02.l01#05",
+     "id": "lire.c02.l01#07",
      "letter": "mim",
      "forms": [
       "seule",
@@ -84,7 +102,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l01#06",
+     "id": "lire.c02.l01#08",
      "letter": "mim",
      "forms": [
       "م.debut",
@@ -94,8 +112,9 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l01#07",
-     "ask": "Touche toutes les {ar|م}",
+     "id": "lire.c02.l01#09",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "mim",
      "cells": [
       "مـ",
       "نـ",
@@ -116,7 +135,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l01#08",
+     "id": "lire.c02.l01#10",
      "sound": "مُ",
      "choices": [
       "مُ",
@@ -127,7 +146,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c02.l01#09",
+     "id": "lire.c02.l01#11",
      "ar": "مِ",
      "sounds": [
       "مِ",
@@ -137,14 +156,14 @@
     },
     {
      "type": "same",
-     "id": "lire.c02.l01#10",
+     "id": "lire.c02.l01#12",
      "first": "مَ",
      "second": "مَا",
-     "explain": "Le second dure : il a un {ar|ا}."
+     "explain": "Le second dure : il a un alif ({ar|ا})."
     },
     {
      "type": "build",
-     "id": "lire.c02.l01#11",
+     "id": "lire.c02.l01#13",
      "word": "مَالٌ",
      "parts": [
       "مَ",
@@ -158,7 +177,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c02.l01#12",
+     "id": "lire.c02.l01#14",
      "items": [
       {
        "ar": "مَا",
@@ -176,7 +195,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l01#13",
+     "id": "lire.c02.l01#15",
      "letter": "mim",
      "forms": [
       "م.seule"
@@ -187,7 +206,7 @@
   },
   {
    "id": "lire.c02.l02",
-   "title": "La lettre {ar|د}, une orpheline",
+   "title": "La lettre dâl, une orpheline",
    "badge": "د",
    "kind": "letter",
    "introduces": [
@@ -200,8 +219,17 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c02.l02#01",
+     "letter": "lam",
+     "forms": [
+      "ل.debut"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c02.l02#02",
      "letter": "dal",
      "syllables": [
       "دَ",
@@ -212,7 +240,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l02#02",
+     "id": "lire.c02.l02#03",
      "letter": "dal",
      "forms": [
       "د.seule"
@@ -220,7 +248,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l02#03",
+     "id": "lire.c02.l02#04",
      "sound": "دَ",
      "choices": [
       "دَ",
@@ -230,7 +258,7 @@
     },
     {
      "type": "note",
-     "id": "lire.c02.l02#04",
+     "id": "lire.c02.l02#05",
      "title": "La deuxième orpheline",
      "blocks": [
       {
@@ -240,13 +268,13 @@
       },
       {
        "type": "text",
-       "text": "Comme {ar|ا}, elle s'attache à la lettre d'avant, jamais à celle d'après."
+       "text": "Comme alif ({ar|ا}), dâl ({ar|د}) s'attache à la lettre d'avant, jamais à celle d'après."
       }
      ]
     },
     {
      "type": "forms",
-     "id": "lire.c02.l02#05",
+     "id": "lire.c02.l02#06",
      "letter": "dal",
      "forms": [
       "seule",
@@ -255,7 +283,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l02#06",
+     "id": "lire.c02.l02#07",
      "letter": "dal",
      "forms": [
       "د.fin"
@@ -263,8 +291,10 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l02#07",
-     "ask": "Touche toutes les {ar|د}",
+     "id": "lire.c02.l02#08",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "dal",
+     "named": true,
      "cells": [
       "د",
       "ـا",
@@ -284,8 +314,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c02.l02#09",
+     "letter": "dal",
+     "form": "د.seule",
+     "times": 5
+    },
+    {
      "type": "listen",
-     "id": "lire.c02.l02#08",
+     "id": "lire.c02.l02#10",
      "sound": "دُ",
      "choices": [
       "دُ",
@@ -295,7 +332,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c02.l02#09",
+     "id": "lire.c02.l02#11",
      "ar": "دِ",
      "sounds": [
       "دِ",
@@ -305,7 +342,7 @@
     },
     {
      "type": "ask",
-     "id": "lire.c02.l02#10",
+     "id": "lire.c02.l02#12",
      "ask": "Quelles lettres sont orphelines ?",
      "choices": [
       "ا د",
@@ -313,11 +350,11 @@
       "ل ا"
      ],
      "arabic": true,
-     "explain": "{ar|ا} et {ar|د} ne s'attachent jamais à la lettre d'après."
+     "explain": "Alif ({ar|ا}) et dâl ({ar|د}) ne s'attachent jamais à la lettre d'après."
     },
     {
      "type": "build",
-     "id": "lire.c02.l02#11",
+     "id": "lire.c02.l02#13",
      "word": "بَلَدٌ",
      "parts": [
       "بَ",
@@ -331,7 +368,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c02.l02#12",
+     "id": "lire.c02.l02#14",
      "items": [
       {
        "ar": "بَلَدٌ",
@@ -347,7 +384,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l02#13",
+     "id": "lire.c02.l02#15",
      "letter": "dal",
      "forms": [
       "د.seule"
@@ -358,7 +395,7 @@
   },
   {
    "id": "lire.c02.l03",
-   "title": "{ar|ت} : un dessin, des points",
+   "title": "La lettre tâ' : un dessin, des points",
    "badge": "ت",
    "kind": "letter",
    "introduces": [
@@ -373,19 +410,28 @@
    ],
    "screens": [
     {
-     "type": "letter",
+     "type": "trace",
      "id": "lire.c02.l03#01",
+     "letter": "alif",
+     "forms": [
+      "ا.fin"
+     ],
+     "memory": true
+    },
+    {
+     "type": "letter",
+     "id": "lire.c02.l03#02",
      "letter": "ta",
      "syllables": [
       "تَ",
       "تِ",
       "تُ"
      ],
-     "text": "Le même bol que {ar|ب}, avec deux points au-dessus."
+     "text": "Le même bol que bâ' ({ar|ب}), avec deux points au-dessus."
     },
     {
      "type": "note",
-     "id": "lire.c02.l03#02",
+     "id": "lire.c02.l03#03",
      "title": "Compte les points",
      "blocks": [
       {
@@ -401,7 +447,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l03#03",
+     "id": "lire.c02.l03#04",
      "letter": "ta",
      "forms": [
       "ت.seule"
@@ -409,8 +455,10 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l03#04",
-     "ask": "Touche toutes les {ar|ت}",
+     "id": "lire.c02.l03#05",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ta",
+     "named": true,
      "cells": [
       "ت",
       "ب",
@@ -430,8 +478,15 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c02.l03#06",
+     "letter": "ta",
+     "form": "ت.seule",
+     "times": 5
+    },
+    {
      "type": "listen",
-     "id": "lire.c02.l03#05",
+     "id": "lire.c02.l03#07",
      "sound": "تَ",
      "choices": [
       "تَ",
@@ -440,7 +495,7 @@
     },
     {
      "type": "forms",
-     "id": "lire.c02.l03#06",
+     "id": "lire.c02.l03#08",
      "letter": "ta",
      "forms": [
       "seule",
@@ -451,7 +506,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l03#07",
+     "id": "lire.c02.l03#09",
      "letter": "ta",
      "forms": [
       "ت.debut",
@@ -461,8 +516,9 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l03#08",
-     "ask": "Touche toutes les {ar|ت}",
+     "id": "lire.c02.l03#10",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ta",
      "cells": [
       "تـ",
       "نـ",
@@ -483,26 +539,29 @@
     },
     {
      "type": "match",
-     "id": "lire.c02.l03#09",
+     "id": "lire.c02.l03#11",
      "ask": "Relie chaque lettre à ses points",
      "pairs": [
       {
-       "left": "ب",
+       "left": "bâ'",
+       "leftIpa": "baːʔ",
        "right": "un point dessous"
       },
       {
-       "left": "ن",
+       "left": "noûn",
+       "leftIpa": "nuːn",
        "right": "un point dessus"
       },
       {
-       "left": "ت",
+       "left": "tâ'",
+       "leftIpa": "taːʔ",
        "right": "deux points dessus"
       }
      ]
     },
     {
      "type": "listen",
-     "id": "lire.c02.l03#10",
+     "id": "lire.c02.l03#12",
      "sound": "تُ",
      "choices": [
       "تُ",
@@ -513,7 +572,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c02.l03#11",
+     "id": "lire.c02.l03#13",
      "ar": "تَ",
      "sounds": [
       "تَ",
@@ -523,7 +582,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c02.l03#12",
+     "id": "lire.c02.l03#14",
      "word": "بَاتَ",
      "parts": [
       "بَ",
@@ -537,7 +596,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c02.l03#13",
+     "id": "lire.c02.l03#15",
      "items": [
       {
        "ar": "تَ"
@@ -554,7 +613,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l03#14",
+     "id": "lire.c02.l03#16",
      "letter": "ta",
      "forms": [
       "ت.seule"
@@ -577,8 +636,17 @@
    ],
    "screens": [
     {
-     "type": "note",
+     "type": "trace",
      "id": "lire.c02.l04#01",
+     "letter": "mim",
+     "forms": [
+      "م.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "note",
+     "id": "lire.c02.l04#02",
      "title": "Rien après la lettre",
      "blocks": [
       {
@@ -590,11 +658,13 @@
        "items": [
         {
          "ar": "مَنْ",
-         "label": "« mane »"
+         "label": "« mane »",
+         "ipa": "man"
         },
         {
          "ar": "مِنْ",
-         "label": "« mine »"
+         "label": "« mine »",
+         "ipa": "min"
         }
        ]
       }
@@ -602,17 +672,17 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l04#02",
+     "id": "lire.c02.l04#03",
      "sound": "مَنْ",
      "choices": [
       "مَنْ",
       "مَنَ"
      ],
-     "explain": "Le petit rond : pas de voyelle après {ar|ن}."
+     "explain": "Le petit rond : pas de voyelle après noûn ({ar|ن})."
     },
     {
      "type": "listen",
-     "id": "lire.c02.l04#03",
+     "id": "lire.c02.l04#04",
      "sound": "مِنْ",
      "choices": [
       "مِنْ",
@@ -622,7 +692,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c02.l04#04",
+     "id": "lire.c02.l04#05",
      "ar": "مَنْ",
      "sounds": [
       "مَنْ",
@@ -631,8 +701,8 @@
     },
     {
      "type": "find",
-     "id": "lire.c02.l04#05",
-     "ask": "Touche toutes les lettres sans voyelle",
+     "id": "lire.c02.l04#06",
+     "ask": "Touche les lettres qui n'ont pas de voyelle",
      "cells": [
       "نْ",
       "بَ",
@@ -652,19 +722,20 @@
     },
     {
      "type": "note",
-     "id": "lire.c02.l04#06",
+     "id": "lire.c02.l04#07",
      "title": "Une fille",
      "blocks": [
       {
        "type": "text",
-       "text": "{ar|ن} porte le petit rond : « bine », puis « toun »."
+       "text": "Noûn ({ar|ن}) porte le petit rond : « bine », puis « toun »."
       },
       {
        "type": "show",
        "items": [
         {
          "ar": "بِنْتٌ",
-         "label": "« bine-toun »"
+         "label": "« bine-toun »",
+         "ipa": "bintun"
         }
        ]
       }
@@ -672,7 +743,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c02.l04#07",
+     "id": "lire.c02.l04#08",
      "word": "بِنْتٌ",
      "parts": [
       "بِ",
@@ -686,34 +757,39 @@
     },
     {
      "type": "ask",
-     "id": "lire.c02.l04#08",
+     "id": "lire.c02.l04#09",
      "ask": "Que veut dire le petit rond ?",
      "ar": "نْ",
      "choices": [
       "Pas de voyelle",
       "« ou »",
       "« oun »"
+     ],
+     "ipa": [
+      "",
+      "u",
+      "un"
      ]
     },
     {
      "type": "listen",
-     "id": "lire.c02.l04#09",
+     "id": "lire.c02.l04#10",
      "sound": "بَلْ",
      "choices": [
       "بَلْ",
       "بَلَ"
      ],
-     "explain": "Le petit rond : pas de voyelle après {ar|ل}."
+     "explain": "Le petit rond : pas de voyelle après lâm ({ar|ل})."
     },
     {
      "type": "same",
-     "id": "lire.c02.l04#10",
+     "id": "lire.c02.l04#11",
      "first": "مِنْ",
      "second": "مِنْ"
     },
     {
      "type": "build",
-     "id": "lire.c02.l04#11",
+     "id": "lire.c02.l04#12",
      "word": "مَنْ",
      "parts": [
       "مَ",
@@ -726,7 +802,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c02.l04#12",
+     "id": "lire.c02.l04#13",
      "items": [
       {
        "ar": "مَنْ",
@@ -751,8 +827,17 @@
    "kind": "read",
    "screens": [
     {
-     "type": "read",
+     "type": "trace",
      "id": "lire.c02.l05#01",
+     "letter": "dal",
+     "forms": [
+      "د.seule"
+     ],
+     "memory": true
+    },
+    {
+     "type": "read",
+     "id": "lire.c02.l05#02",
      "items": [
       {
        "ar": "مَا",
@@ -770,7 +855,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l05#02",
+     "id": "lire.c02.l05#03",
      "sound": "بَلَدٌ",
      "choices": [
       "بَلَدٌ",
@@ -780,7 +865,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c02.l05#03",
+     "id": "lire.c02.l05#04",
      "word": "بِنْتٌ",
      "parts": [
       "بِ",
@@ -795,7 +880,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c02.l05#04",
+     "id": "lire.c02.l05#05",
      "sound": "بِنْتٌ",
      "choices": [
       "بِنْتٌ",
@@ -805,7 +890,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c02.l05#05",
+     "id": "lire.c02.l05#06",
      "items": [
       {
        "ar": "نَامَ",
@@ -823,7 +908,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c02.l05#06",
+     "id": "lire.c02.l05#07",
      "ar": "مِنْ",
      "sounds": [
       "مِنْ",
@@ -833,7 +918,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c02.l05#07",
+     "id": "lire.c02.l05#08",
      "word": "لَنْدَنُ",
      "parts": [
       "لَ",
@@ -848,7 +933,7 @@
     },
     {
      "type": "match",
-     "id": "lire.c02.l05#08",
+     "id": "lire.c02.l05#09",
      "ask": "Relie chaque mot à ses lettres",
      "pairs": [
       {
@@ -871,7 +956,7 @@
     },
     {
      "type": "ask",
-     "id": "lire.c02.l05#09",
+     "id": "lire.c02.l05#10",
      "ask": "Dans quel mot le « a » est-il long ?",
      "choices": [
       "مَالٌ",
@@ -879,11 +964,11 @@
       "لَبَنٌ"
      ],
      "arabic": true,
-     "explain": "{ar|مَالٌ} a un {ar|ا} : « mâloun »."
+     "explain": "{ar|مَالٌ} a un alif : « mâloun »."
     },
     {
      "type": "read",
-     "id": "lire.c02.l05#10",
+     "id": "lire.c02.l05#11",
      "items": [
       {
        "ar": "مَنَامٌ",
@@ -897,7 +982,7 @@
     },
     {
      "type": "trace",
-     "id": "lire.c02.l05#11",
+     "id": "lire.c02.l05#12",
      "letter": "ta",
      "forms": [
       "ت.seule",
@@ -926,7 +1011,8 @@
     {
      "type": "find",
      "id": "lire.c02.l06#02",
-     "ask": "Touche toutes les {ar|ت}",
+     "ask": "Touche cette lettre partout où tu la vois",
+     "letter": "ta",
      "cells": [
       "تـ",
       "بـ",
@@ -997,7 +1083,7 @@
       "د"
      ],
      "arabic": true,
-     "explain": "{ar|ا} et {ar|د} sont orphelines."
+     "explain": "Alif ({ar|ا}) et dâl ({ar|د}) sont orphelines."
     },
     {
      "type": "match",
@@ -1067,6 +1153,11 @@
       "Pas de voyelle",
       "« a »",
       "« i »"
+     ],
+     "ipa": [
+      "",
+      "a",
+      "i"
      ]
     },
     {

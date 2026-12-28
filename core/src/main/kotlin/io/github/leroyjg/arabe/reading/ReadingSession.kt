@@ -42,7 +42,8 @@ private fun seconds(screen: ReadingScreen): Int = when (screen) {
     is LetterScreen -> 20
     is MouthScreen -> 35
     is FormsScreen -> 25
-    is TraceScreen -> 18 * screen.forms.size
+    is TraceScreen -> (if (screen.memory) 12 else 18) * screen.forms.size
+    is WriteScreen -> 7 * screen.times
     is ReadScreen -> 9 * screen.items.size
     is FindScreen, is BuildScreen, is MatchScreen, is OrderScreen -> 20
     is ListenScreen, is SeeScreen, is SameScreen, is AskScreen -> 12

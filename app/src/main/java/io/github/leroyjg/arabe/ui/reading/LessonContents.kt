@@ -42,6 +42,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,11 +50,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -75,6 +79,7 @@ import io.github.leroyjg.arabe.reading.ReadScreen
 import io.github.leroyjg.arabe.reading.ShowBlock
 import io.github.leroyjg.arabe.reading.TextBlock
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.QuietButton
@@ -107,7 +112,7 @@ fun NoteContent(screen: NoteScreen, reading: Reading) = Lesson(20) {
             is ShowBlock -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 EvenRow(12.dp, columns = block.items.size, modifier = Modifier.widthIn(max = if (block.items.size == 1) 220.dp else 420.dp)) {
                     block.items.forEach { item ->
-                        SoundTile(reading, item.ar, label = item.label, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
+                        SoundTile(reading, item.ar, label = item.label, ipa = item.ipa, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
                     }
                 }
             }
@@ -217,8 +222,13 @@ private fun DotsFigure(letters: String, reading: Reading) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
             letters.forEach { l ->
                 val shape = reading.course.shapes["$l.seule"] ?: return@forEach
-                Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.weight(1f).widthIn(max = 180.dp)) {
-                    LetterDrawing(shape, Modifier.fillMaxWidth().aspectRatio(if (letters.length == 1) 1.5f else 0.9f).padding(8.dp), dots = AppTheme.colors.dialogue)
+                val letter = reading.course.letters.first { it.ar == l.toString() }
+                Surface(onClick = { reading.playName(letter) }, shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.weight(1f).widthIn(max = 180.dp)) {
+                    Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        LetterDrawing(shape, Modifier.fillMaxWidth().aspectRatio(if (letters.length == 1) 1.5f else 0.95f), dots = AppTheme.colors.dialogue)
+                        Text(letter.name, style = MaterialTheme.typography.titleMedium)
+                        Phonetic(letter.ipa, size = 14.sp)
+                    }
                 }
             }
         }
@@ -238,7 +248,8 @@ private fun AlphabetFigure(letters: String, reading: Reading) {
                         Surface(onClick = { reading.play(letter.nameSound) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
                             Column(Modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Script(ar, 32.sp)
-                                Text(letter.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                                Text(letter.name, style = MaterialTheme.typography.bodyMedium)
+                                Phonetic(letter.ipa, size = 13.sp)
                             }
                         }
                     }
@@ -266,21 +277,29 @@ fun LetterContent(screen: LetterScreen, reading: Reading, turn: Any) {
     }
 }
 
-/** La lettre en grand, son nom, et le haut-parleur qui le dit. */
+/** La lettre en grand, posée sur ses lignes, le haut-parleur qui dit son nom, et sa place dans l'alphabet. */
 @Composable
 fun LetterHero(letter: Letter, reading: Reading, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    val shape = reading.course.shapes.getValue(letter.forms.first().trace)
     Surface(modifier.widthIn(max = 380.dp).fillMaxWidth(), shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
         Column(Modifier.clickable { reading.playName(letter) }.padding(bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Script(letter.ar, 92.sp, Modifier.padding(horizontal = 16.dp))
+            RuledLetter(shape, Modifier.fillMaxWidth().height(168.dp).semantics { contentDescription = letter.name })
+            Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(letter.name, style = MaterialTheme.typography.headlineSmall)
                 SpeakerGlyph(26.dp, body = Brand.Emerald, waves = AppTheme.colors.gold, description = stringResource(R.string.listen))
             }
+            Phonetic(letter.ipa, size = 17.sp)
             letter.hint?.let { Caption(it) }
+            Prose(letter.aside ?: rankText(letter.rank!!), Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
         }
     }
 }
+
+/** « 2e lettre de l'alphabet ». */
+@Composable
+private fun rankText(rank: Int): String = if (rank == 1) stringResource(R.string.reading_rank_first) else stringResource(R.string.reading_rank, rank)
 
 // ---------------------------------------------------------------- la bouche
 
@@ -321,7 +340,7 @@ fun TryIt(text: String) {
 fun FormsContent(screen: FormsScreen, reading: Reading) {
     val letter = reading.course.letter(screen.letter) ?: return
     Lesson {
-        ScreenTitle(stringResource(if (letter.id == "hamza") R.string.reading_forms_hamza else R.string.reading_forms))
+        ScreenTitle(stringResource(if (letter.id == "hamza") R.string.reading_forms_hamza else R.string.reading_forms, letter.called))
         screen.text?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         FormsList(letter, screen.forms.mapNotNull { id -> letter.forms.firstOrNull { it.id == id } }, reading)
     }
@@ -360,21 +379,15 @@ fun FormsList(letter: Letter, forms: List<LetterForm>, reading: Reading) {
 
 /** Tracer une ou plusieurs formes. [onReady] : l'élève peut continuer. */
 @Composable
-fun TraceContent(screen: TraceScreen, reading: Reading, onReady: () -> Unit) {
-    var index by remember(screen.id) { mutableIntStateOf(0) }
+fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, onReady: () -> Unit) {
+    val letter = reading.course.letter(screen.letter) ?: return
+    var index by remember(turn) { mutableIntStateOf(0) }
     val key = screen.forms[index.coerceIn(screen.forms.indices)]
-    val letter = reading.course.letter(screen.letter)
-    val form = letter?.forms?.firstOrNull { it.trace == key }
-    val sound = letter?.soundOf(form)
+    val form = letter.forms.firstOrNull { it.trace == key }
+    val sound = letter.soundOf(form)
     Lesson(14) {
-        ScreenTitle(stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace))
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
-        if (screen.memory && letter != null) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                MiniSpeaker { sound?.let { reading.play(it) } }
-                Text(letter.name, style = MaterialTheme.typography.headlineSmall)
-            }
-        }
+        WritingTitle(letter, if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, reading, turn)
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(index, screen.forms.size)
         val next: () -> Unit = { if (index < screen.forms.lastIndex) index += 1 else onReady() }
@@ -382,6 +395,19 @@ fun TraceContent(screen: TraceScreen, reading: Reading, onReady: () -> Unit) {
             MemoryTrace(key, reading, last = index == screen.forms.lastIndex, onNext = next)
         } else {
             GuidedTrace(key, reading, sound, last = index == screen.forms.lastIndex, onNext = next)
+        }
+    }
+}
+
+/** Ce qu'on écrit : la lettre se dit à l'arrivée, puis chaque fois qu'on touche le haut-parleur. */
+@Composable
+private fun WritingTitle(letter: Letter, title: Int, reading: Reading, turn: Any) {
+    PlayOnArrival(turn, reading, letter.nameSound)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        MiniSpeaker { reading.playName(letter) }
+        Column(Modifier.weight(1f, fill = false)) {
+            ScreenTitle(stringResource(title, letter.called), align = TextAlign.Start)
+            Phonetic(letter.ipa, size = 16.sp, align = TextAlign.Start)
         }
     }
 }
@@ -417,7 +443,7 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
         onNext()
     }
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (complete) 3.dp else 1.dp, if (complete) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
-        TracePad(state, demo, onDone = { complete = true }, modifier = Modifier.fillMaxWidth().height(300.dp))
+        TracePad(state, demo, onDone = { complete = true }, modifier = Modifier.fillMaxWidth().height(PAGE))
     }
     val hint = when {
         complete -> R.string.reading_trace_done
@@ -454,7 +480,7 @@ private fun MemoryTrace(key: String, reading: Reading, last: Boolean, onNext: ()
 fun MemoryCard(state: DrawingState, shape: LetterShape) {
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
-        MemoryPad(state, shape, Modifier.fillMaxWidth().height(280.dp))
+        MemoryPad(state, shape, Modifier.fillMaxWidth().height(PAGE))
     }
     if (!state.compared) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -463,6 +489,53 @@ fun MemoryCard(state: DrawingState, shape: LetterShape) {
         }
     }
 }
+
+/** La hauteur de la page où l'on écrit : ses quatre lignes y tiennent, et la lettre reste assez grande pour un doigt. */
+internal val PAGE = 310.dp
+
+/**
+ * Écrire la même lettre plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai fini se range à côté des autres, de
+ * droite à gauche, comme une ligne d'écriture. Rien n'est noté : on compare soi-même.
+ */
+@Composable
+fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onReady: () -> Unit) {
+    val letter = reading.course.letter(screen.letter) ?: return
+    val shape = reading.course.shapes.getValue(screen.form)
+    val scheme = MaterialTheme.colorScheme
+    val written = remember(turn) { mutableStateListOf<List<List<Offset>>>() }
+    var page by remember(turn) { mutableStateOf(Size.Zero) }
+    val state = remember(turn, written.size) { DrawingState() }
+    val over = written.size == screen.times
+    Lesson(14) {
+        WritingTitle(letter, R.string.reading_write, reading, turn)
+        Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (over) 3.dp else 1.dp, if (over) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+            if (over) RuledLetter(shape, Modifier.fillMaxWidth().height(PAGE), color = scheme.primary)
+            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(PAGE), model = MODEL_FADES.getOrElse(written.size) { 0f })
+        }
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(screen.times) { i ->
+                    val here = i == written.size
+                    Surface(shape = RoundedCornerShape(12.dp), color = scheme.surface, border = BorderStroke(if (here) 2.dp else 1.dp, if (here) AppTheme.colors.gold else scheme.outlineVariant), modifier = Modifier.weight(1f)) {
+                        SmallPage(written.getOrNull(i), shape, page, Modifier.fillMaxWidth().height(58.dp))
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietButton(onClick = { state.clear() }, enabled = !over && !state.empty) { Text(stringResource(R.string.reading_trace_erase)) }
+            QuietButton(onClick = {
+                page = state.page
+                written += state.strokes.toList()
+                reading.play(letter.nameSound)
+                if (written.size == screen.times) onReady()
+            }, enabled = !over && !state.empty) { Text(stringResource(if (written.size >= screen.times - 1) R.string.reading_write_last else R.string.reading_write_again)) }
+        }
+    }
+}
+
+/** Combien le modèle se voit, d'un essai au suivant ; aux derniers, on écrit de mémoire. */
+private val MODEL_FADES = listOf(1f, 0.6f, 0.28f)
 
 // ---------------------------------------------------------------- lire
 
