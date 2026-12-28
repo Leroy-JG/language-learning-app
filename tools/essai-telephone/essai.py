@@ -12,7 +12,8 @@
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
 « lire » répond « Pas encore » à la question du départ, joue toute la première leçon de « Lire l'arabe » (en traçant vraiment la lettre), revient le
-lendemain réviser ses cartes, puis passe aux cours par les Paramètres.
+lendemain réviser ses cartes, passe aux cours par les Paramètres, revient, et ouvre un schéma de la bouche (photo : bouche-*.png). Pour « Loura essai »
+(tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
@@ -33,7 +34,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent.parent
 SDK = Path(os.environ.get("ANDROID_HOME", "/opt/android-sdk"))
 AVD = Path(os.environ.get("ANDROID_AVD_HOME", "/opt/avd"))
-APP = "io.github.leroyjg.arabe"
+APP = os.environ.get("LOURA_APP", "io.github.leroyjg.arabe")  # « Loura essai » : io.github.leroyjg.arabe.essai
+OUVRIR = f"am start -n {APP}/io.github.leroyjg.arabe.MainActivity"
 OUTILS = "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip"
 IMAGES = {"26": "system-images;android-26;default;x86_64", "30": "system-images;android-30;aosp_atd;x86_64"}
 PORTS = {"26": 5554, "30": 5558}
@@ -169,7 +171,7 @@ class Essai:
         if "Success" not in self.t.sh("pm install -r /data/local/tmp/loura.apk; rm /data/local/tmp/loura.apk", attente=900):
             self.echec("l'APK ne s'installe pas")
         self.dire("installé")
-        self.t.sh(f"am start -n {APP}/.MainActivity")
+        self.t.sh(OUVRIR)
         self.voir("Sais-tu lire l'arabe ?")
 
     def jouer(self, apk: str) -> None:
@@ -236,7 +238,27 @@ class Essai:
         self.voir("Ta prochaine étape", "D'abord, un petit rappel")
         self.sans_plantage()
         self.dire("et revenu aux lettres, sans rien perdre")
+        self.bouche()
         print("TOUT VA BIEN")
+
+    def bouche(self) -> None:
+        """Le schéma de la bouche du « r » roulé, au chapitre 3, ouvert depuis le parcours entier."""
+        for _ in range(12):
+            if any("le « r » roulé" in texte for texte, _, _ in self.t.ecran()):
+                break
+            for texte, x, y in self.t.ecran():
+                if texte == "Voir tout le parcours":
+                    self.t.sh(f"input tap {x} {y}")
+            self.t.sh("input swipe 540 1300 540 500 400")
+        self.voir("le « r » roulé", toucher=True)
+        self.voir("Commencer", toucher=True)
+        self.voir("râ")
+        self.voir("Continuer", toucher=True)
+        self.voir("La pointe de la langue")
+        time.sleep(8)
+        Path(f"bouche-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+        self.sans_plantage()
+        self.dire("le schéma de la bouche s'affiche")
 
     def premiere_lecon(self) -> None:
         """Répond juste à tout, écran par écran, d'après le contenu du dépôt."""
@@ -302,7 +324,7 @@ class Essai:
         self.t.adb("root")
         time.sleep(3)
         self.t.sh(f"settings put global auto_time 0; am force-stop {APP}; date @$(($(date +%s) + 86400)); am broadcast -a android.intent.action.TIME_SET > /dev/null")
-        self.t.sh(f"am start -n {APP}/.MainActivity")
+        self.t.sh(OUVRIR)
         self.voir("Ta prochaine étape", "D'abord, un petit rappel")
         self.voir("Réviser", toucher=True)
         self.voir("Les lettres")
