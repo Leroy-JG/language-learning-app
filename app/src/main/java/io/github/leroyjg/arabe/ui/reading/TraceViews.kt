@@ -123,12 +123,17 @@ class TraceState(val shape: LetterShape, tolerance: Float) {
     var done by mutableStateOf(false)
         private set
 
+    /** Les traits sont écrits : il ne reste que les points. */
+    var strokesDone by mutableStateOf(false)
+        private set
+
     /** L'élève a commencé : la démonstration s'efface. */
     var started by mutableStateOf(false)
         internal set
 
     internal fun changed() {
         version++
+        strokesDone = follower.strokesDone
         done = follower.done
     }
 }

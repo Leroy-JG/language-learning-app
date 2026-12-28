@@ -35,9 +35,15 @@ data class Letter(
     val near: List<String> = emptyList(),
     /** Lettres au dessin proche. */
     val look: List<String> = emptyList(),
-    /** Vrai si la voix doit toujours dire son nom : seule, elle n'a pas de son à elle (`ا`, `ة`, `ى`). */
+    /** Vrai si la voix doit toujours dire son nom : le son seul ne suffit pas à la reconnaître (`ا`, `ة`, `ى`, `لا`). */
     val keepsName: Boolean = false,
-)
+) {
+    /** Seule, elle n'a aucun son à elle (`ا`, `ة`, `ى`) : c'est son nom qu'on demande. */
+    val askedByName: Boolean get() = keepsName && ar.length == 1
+
+    /** Ce qu'on fait entendre pour [form] : son propre son si elle en a un (`إ` se dit toujours « i »), sinon une syllabe de la lettre. */
+    fun soundOf(form: LetterForm?, turn: Int = 0): String = form?.sound ?: syllables[turn.mod(syllables.size)]
+}
 
 /** Une forme d'une lettre : seule, au début, au milieu, à la fin d'un mot, ou portée par une autre. */
 @Serializable
@@ -51,6 +57,8 @@ data class LetterForm(
     val word: String? = null,
     /** Clé du tracé ([LetterShape]) ; nul si l'on n'apprend pas à la tracer. */
     val trace: String? = null,
+    /** Son propre son, si toutes les syllabes de la lettre ne lui vont pas (les places de la hamza). */
+    val sound: String? = null,
 )
 
 /** Un signe : une voyelle, le sukūn, la shadda, le tanwin… */

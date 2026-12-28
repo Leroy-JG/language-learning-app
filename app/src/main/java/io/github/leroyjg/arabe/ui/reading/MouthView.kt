@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package io.github.leroyjg.arabe.ui.reading
 
 import androidx.compose.animation.core.Animatable
@@ -14,6 +16,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -264,13 +268,18 @@ fun MouthCard(reading: Reading, letters: List<String>, modifier: Modifier = Modi
 
 @Composable
 private fun MouthLegend(position: MouthPosition, onListen: (() -> Unit)?) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (onListen != null) MiniSpeaker(onListen)
-        CalamDot(AppTheme.colors.gold, size = 11.dp)
-        Text(position.place, style = MaterialTheme.typography.titleMedium)
-        position.voiced?.let {
-            CalamDot(if (it) Brand.Emerald else MaterialTheme.colorScheme.outline, Modifier.padding(start = 10.dp), size = 11.dp)
-            Text(stringResource(if (it) R.string.reading_voice_on else R.string.reading_voice_off), style = MaterialTheme.typography.titleMedium)
-        }
+    FlowRow(verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally)) {
+        val middle = Modifier.align(Alignment.CenterVertically)
+        if (onListen != null) Box(middle) { MiniSpeaker(onListen) }
+        LegendItem(AppTheme.colors.gold, position.place, middle)
+        position.voiced?.let { LegendItem(if (it) Brand.Emerald else MaterialTheme.colorScheme.outline, stringResource(if (it) R.string.reading_voice_on else R.string.reading_voice_off), middle) }
+    }
+}
+
+@Composable
+private fun LegendItem(color: Color, text: String, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        CalamDot(color, size = 11.dp)
+        Text(text, style = MaterialTheme.typography.titleMedium)
     }
 }

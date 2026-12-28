@@ -196,7 +196,7 @@ class TraceFollower(shape: LetterShape, private val tolerance: Float) {
         const val START_REACH = 1.25f
         const val DOT_REACH = 1.5f
         const val LOOK_AHEAD = 1.8f
-        const val TURN_REACH = 26f
-        const val END_REACH = 16f
+        const val TURN_REACH = 32f
+        const val END_REACH = 30f
     }
 }

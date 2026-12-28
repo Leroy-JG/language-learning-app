@@ -3,7 +3,7 @@ from atelier import T, Chapitre
 
 
 def chapitre_4() -> Chapitre:
-    c = Chapitre(4, "Appuyer une lettre", "Lire {ar|كِتَابٌ}, « un livre », et {ar|سُكَّرٌ}, « du sucre ».")
+    c = Chapitre(4, "Les lettres appuyées", "Lire {ar|كِتَابٌ}, « un livre », et {ar|سُكَّرٌ}, « du sucre ».")
 
     l = c.lecon("La lettre {ar|ك}", "letter", "ك", "kaf")
     l.lettre("kaf", "كَ كِ كُ", "Un grand trait, une ligne posée, et un petit signe à l'intérieur.")
@@ -244,7 +244,7 @@ def chapitre_6() -> Chapitre:
     l = c.lecon("{ar|ح} : la gorge serrée", "letter", "ح", "hha")
     l.lettre("hha", "حَ حِ حُ", "Le corps de {ar|ج}, sans point.")
     l.bouche("On serre le milieu de la gorge", "ه ح", "Avec {ar|ه}, la gorge est ouverte.", "Avec {ar|ح}, elle se serre : l'air frotte.",
-             essaie="Souffle sur des lunettes pour les embuer, en serrant la gorge. Pose la main dessus : rien ne vibre.", sons="هَ حَ")
+             essaie="Souffle sur des lunettes pour les embuer, en serrant la gorge. La main sur le cou, rien ne vibre.", sons="هَ حَ")
     l.trace("hha")
     l.ecoute("حَ هَ", "{ar|ح} : l'air frotte dans la gorge serrée.")
     l.formes("hha", "Les mêmes formes que {ar|ج}, sans le point.")
@@ -257,7 +257,7 @@ def chapitre_6() -> Chapitre:
     l.trace("hha", memoire=True)
 
     l = c.lecon("L'oreille : {ar|ه} ou {ar|ح} ?", "ear")
-    l.note("Deux lettres, deux mots", "Pour une oreille française, elles se ressemblent. Pour un Arabe, ce sont deux lettres sans rapport : changer l'une pour l'autre change le mot.",
+    l.note("Deux lettres, deux mots", "Pour une oreille française, elles se ressemblent. Pour un Arabe, ce sont deux lettres sans rapport : remplacer l'une par l'autre change le mot.",
            [("نَهَرَ", "il a repoussé"), ("نَحَرَ", "il a immolé un chameau")])
     l.pareil("هَ", "حَ", "Le second frotte dans la gorge.")
     l.ecoute("حَ هَ")

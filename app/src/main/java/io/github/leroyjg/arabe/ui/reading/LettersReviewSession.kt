@@ -173,7 +173,9 @@ private fun OneButton(text: Int, enabled: Boolean = true, onClick: () -> Unit) {
 private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, reading: Reading) {
     var open by remember { mutableStateOf(false) }
     var hinted by remember { mutableStateOf(false) }
-    val sound = question.card.letter?.syllables?.first() ?: question.ar
+    val letter = question.card.letter
+    val sound = letter?.soundOf(question.card.form) ?: question.ar
+    val say = { if (letter?.askedByName == true) reading.playAll(listOfNotNull(reading.nameOf(letter), sound)) else reading.play(sound) }
     val done = { known: Boolean ->
         session.answer(known, hinted)
         session.next()
@@ -182,18 +184,18 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
         bottom = {
             if (open) JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) }) else OneButton(R.string.reading_reveal) {
                 open = true
-                reading.play(sound)
+                say()
             }
         },
     ) {
-        Ask(stringResource(if (question.card.letter != null) R.string.reading_say_letter else R.string.reading_say_sign))
+        Ask(stringResource(if (letter == null) R.string.reading_say_sign else if (letter.askedByName) R.string.reading_say_name else R.string.reading_say_letter))
         Surface(shape = CardShape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
             Box(Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) { Script(question.ar, if (question.ar.length > 9) 48.sp else 96.sp) }
         }
         if (open) {
-            Answer(question.card, sound, reading)
+            Answer(question.card, reading, onListen = say)
         } else if (question.hint) {
-            val mouth = question.card.letter!!.mouth!!
+            val mouth = letter!!.mouth!!
             if (hinted) MouthCard(reading, listOf(mouth)) else QuietButton(onClick = { hinted = true }) { Text(stringResource(R.string.reading_hint)) }
         }
     }
@@ -201,12 +203,12 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
 
 /** Le dos d'une carte : le nom, la forme, le geste, le schéma, un vrai mot. */
 @Composable
-private fun Answer(card: ReadingCard, sound: String, reading: Reading) {
+private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val letter = card.letter
     val sign = card.sign
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        MiniSpeaker { reading.play(sound) }
+        MiniSpeaker(onListen)
         Column {
             Prose(letter?.name ?: sign!!.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
             (letter?.hint ?: sign?.arabicName)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant) }

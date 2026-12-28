@@ -200,9 +200,9 @@ private fun SameContent(screen: SameScreen, reading: Reading, turn: Any, answeri
     Lesson(24) {
         Ask(stringResource(R.string.reading_same))
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            listOf(screen.first, screen.second).forEach { sound ->
+            listOf(screen.first, screen.second).forEachIndexed { i, sound ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    BigSpeaker { reading.play(sound) }
+                    BigSpeaker { reading.play(sound, take = i) }
                     Box(Modifier.heightIn(min = 76.dp), contentAlignment = Alignment.Center) { if (answering.answered) Script(sound, if (sound.length > 6) 30.sp else 42.sp) }
                 }
             }
@@ -363,7 +363,6 @@ private fun MatchContent(screen: MatchScreen, answering: Answering) {
     var wrong by remember(screen.id) { mutableStateOf<Pair<String, String>?>(null) }
     var mistakes by remember(screen.id) { mutableIntStateOf(0) }
     val touch = rememberTouch()
-    val scope = remember(screen.id) { mutableIntStateOf(0) }
     LaunchedEffect(left, right) {
         val l = left ?: return@LaunchedEffect
         val r = right ?: return@LaunchedEffect
@@ -377,7 +376,6 @@ private fun MatchContent(screen: MatchScreen, answering: Answering) {
         }
         left = null
         right = null
-        scope.intValue++
         if (solved.size == screen.pairs.size) answering.onAnswer(mistakes == 0)
     }
     val done = { r: String -> screen.pairs.first { it.right == r }.left in solved }

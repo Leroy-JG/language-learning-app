@@ -405,9 +405,6 @@
     "lire:voir:ba.debut",
     "lire:voir:ba.milieu",
     "lire:voir:ba.fin",
-    "lire:voir:nun.debut",
-    "lire:voir:nun.milieu",
-    "lire:voir:nun.fin",
     "lire:voir:lam.seule",
     "lire:voir:lam.debut",
     "lire:voir:lam.milieu",
@@ -811,11 +808,11 @@
     {
      "type": "note",
      "id": "lire.c01.l05#01",
-     "title": "Deux petites boucles",
+     "title": "Une boucle et un crochet",
      "blocks": [
       {
        "type": "text",
-       "text": "Beaucoup de mots arabes finissent par « oun ». On l'écrit avec deux petites boucles."
+       "text": "Beaucoup de mots arabes finissent par « oun ». On l'écrit avec la petite boucle du « ou », prolongée par un crochet."
       },
       {
        "type": "show",
@@ -841,7 +838,7 @@
      "id": "lire.c01.l05#02",
      "first": "بُ",
      "second": "بٌ",
-     "explain": "Une boucle : « bou ». Deux boucles : « boun »."
+     "explain": "La boucle seule : « bou ». Avec le crochet : « boun »."
     },
     {
      "type": "listen",
@@ -851,7 +848,7 @@
       "بٌ",
       "بُ"
      ],
-     "explain": "Deux boucles : on entend un « n » à la fin."
+     "explain": "Avec le crochet, on entend un « n » à la fin."
     },
     {
      "type": "listen",
@@ -955,12 +952,12 @@
     {
      "type": "ask",
      "id": "lire.c01.l05#11",
-     "ask": "Que disent ces deux boucles ?",
+     "ask": "Que dit ce signe ?",
      "ar": "بٌ",
      "choices": [
       "« oun »",
       "« ou »",
-      "« an »"
+      "« a »"
      ]
     }
    ]
@@ -969,6 +966,11 @@
    "id": "lire.c01.l06",
    "title": "Lis tes premiers mots",
    "kind": "read",
+   "cards": [
+    "lire:voir:nun.debut",
+    "lire:voir:nun.milieu",
+    "lire:voir:nun.fin"
+   ],
    "screens": [
     {
      "type": "note",
@@ -1002,8 +1004,29 @@
      ]
     },
     {
-     "type": "listen",
+     "type": "forms",
      "id": "lire.c01.l06#03",
+     "letter": "nun",
+     "forms": [
+      "debut",
+      "milieu",
+      "fin"
+     ],
+     "text": "Attachée à la suivante, elle a le même dessin que {ar|ب} : son point au-dessus la fait reconnaître."
+    },
+    {
+     "type": "trace",
+     "id": "lire.c01.l06#04",
+     "letter": "nun",
+     "forms": [
+      "ن.debut",
+      "ن.milieu",
+      "ن.fin"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "lire.c01.l06#05",
      "sound": "بَابٌ",
      "choices": [
       "بَابٌ",
@@ -1013,7 +1036,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c01.l06#04",
+     "id": "lire.c01.l06#06",
      "word": "بَابٌ",
      "parts": [
       "بَ",
@@ -1028,7 +1051,7 @@
     },
     {
      "type": "listen",
-     "id": "lire.c01.l06#05",
+     "id": "lire.c01.l06#07",
      "sound": "لَبَنٌ",
      "choices": [
       "لَبَنٌ",
@@ -1038,7 +1061,7 @@
     },
     {
      "type": "ask",
-     "id": "lire.c01.l06#06",
+     "id": "lire.c01.l06#08",
      "ask": "Combien de lettres dans ce mot ?",
      "ar": "بَابٌ",
      "choices": [
@@ -1050,7 +1073,7 @@
     },
     {
      "type": "build",
-     "id": "lire.c01.l06#07",
+     "id": "lire.c01.l06#09",
      "word": "لَبَنٌ",
      "parts": [
       "لَ",
@@ -1065,7 +1088,7 @@
     },
     {
      "type": "match",
-     "id": "lire.c01.l06#08",
+     "id": "lire.c01.l06#10",
      "ask": "Relie chaque mot à ses lettres",
      "pairs": [
       {
@@ -1084,7 +1107,7 @@
     },
     {
      "type": "see",
-     "id": "lire.c01.l06#09",
+     "id": "lire.c01.l06#11",
      "ar": "لَا",
      "sounds": [
       "لَا",
@@ -1094,7 +1117,7 @@
     },
     {
      "type": "read",
-     "id": "lire.c01.l06#10",
+     "id": "lire.c01.l06#12",
      "items": [
       {
        "ar": "نَابٌ",
@@ -1108,19 +1131,10 @@
     },
     {
      "type": "trace",
-     "id": "lire.c01.l06#11",
+     "id": "lire.c01.l06#13",
      "letter": "lam",
      "forms": [
       "ل.seule"
-     ],
-     "memory": true
-    },
-    {
-     "type": "trace",
-     "id": "lire.c01.l06#12",
-     "letter": "alif",
-     "forms": [
-      "ا.seule"
      ],
      "memory": true
     }

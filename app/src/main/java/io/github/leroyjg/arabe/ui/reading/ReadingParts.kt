@@ -28,11 +28,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -57,24 +60,25 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /** Ce dont tous les écrans du monde « Lire l'arabe » ont besoin : le cours, et de quoi faire entendre un son. */
 class Reading(val course: ReadingCourse, private val words: Course, val audio: AudioPlayer) {
 
-    /** Le son de [key] : une syllabe découpée (l'une de ses prises, au hasard), ou un mot enregistré. */
-    fun sound(key: String): Sound {
+    /** Le son de [key] : une syllabe découpée (la prise [take], ou l'une d'elles au hasard), ou un mot enregistré. */
+    fun sound(key: String, take: Int? = null): Sound {
         val takes = course.sounds[key] ?: return Sound.OfText(key)
-        return Sound.OfFile(ReadingSounds.path(takes[Random.nextInt(takes.size)]), key.removePrefix(NAME))
+        return Sound.OfFile(ReadingSounds.path(takes[(take ?: Random.nextInt(takes.size)).mod(takes.size)]), key.removePrefix(NAME))
     }
 
     /** Peut-on toucher [ar] pour l'entendre ? Une lettre sans voyelle se regarde seulement. */
     fun canPlay(ar: String): Boolean = ar in course.sounds || (ReadingScript.letters(ar) > 1 && ReadingScript.hasMarks(ar))
 
-    fun play(key: String, slow: Boolean = false) = audio.play(words, sound(key), slow)
+    fun play(key: String, take: Int? = null) = audio.play(words, sound(key, take))
 
-    /** Plusieurs sons de suite, avec une courte pause entre deux. */
-    fun playAll(keys: List<String>) = audio.playSequence(words, keys.map(::sound)) { }
+    /** Plusieurs sons de suite, avec une courte pause entre deux ; deux fois le même : deux prises différentes, si elles existent. */
+    fun playAll(keys: List<String>) = audio.playSequence(words, keys.mapIndexed { i, key -> sound(key, if (keys.count { it == key } > 1) i else null) }) { }
 
     /** Le nom d'une lettre, puis son son ; « lâm-alif » et les autres formes à part n'ont que leur son. */
     fun playName(letter: Letter) = playAll(listOfNotNull(nameOf(letter), letter.syllables.first()))
@@ -104,10 +108,24 @@ fun WithReading(content: @Composable (Reading) -> Unit) {
     }
 }
 
-/** De l'arabe dans la police de l'app, toujours avec ses signes. */
+/** De l'arabe dans la police de l'app, toujours avec ses signes. Trop large pour sa case, il rapetisse : jamais un mot coupé en deux. */
 @Composable
 fun Script(ar: String, size: TextUnit, modifier: Modifier = Modifier, color: Color = Color.Unspecified) =
-    ArabicText(ReadingScript.display(ar), modifier, size = size, color = color, keepHarakat = true)
+    ArabicText(ReadingScript.display(ar), modifier.shrinkToFit(), size = size, color = color, keepHarakat = true)
+
+/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. */
+private fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
+    val word = text.minIntrinsicWidth(Constraints.Infinity)
+    val scale = if (constraints.hasBoundedWidth && word > constraints.maxWidth) constraints.maxWidth / word.toFloat() else 1f
+    val placed = text.measure(if (scale == 1f) constraints else Constraints(maxWidth = word))
+    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt()) {
+        if (scale == 1f) placed.place(0, 0) else placed.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
+    }
+}
 
 private val ARABIC_PART = Regex("\\{ar\\|([^}]*)}")
 

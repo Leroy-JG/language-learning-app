@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -67,6 +68,7 @@ import io.github.leroyjg.arabe.reading.FormsScreen
 import io.github.leroyjg.arabe.reading.Letter
 import io.github.leroyjg.arabe.reading.LetterForm
 import io.github.leroyjg.arabe.reading.LetterScreen
+import io.github.leroyjg.arabe.reading.LetterShape
 import io.github.leroyjg.arabe.reading.MouthScreen
 import io.github.leroyjg.arabe.reading.NoteScreen
 import io.github.leroyjg.arabe.reading.ReadItem
@@ -82,6 +84,7 @@ import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
 import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.calamStroke
+import io.github.leroyjg.arabe.ui.text.FitRichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
@@ -173,7 +176,7 @@ private fun JoiningFigure(word: String) {
         }
     }
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth()) {
-        Box(Modifier.height(150.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.heightIn(min = 150.dp), contentAlignment = Alignment.Center) {
             val t = close.value
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Row(Modifier.graphicsLayer { alpha = ((0.92f - t) * 9f).coerceIn(0f, 1f) }, horizontalArrangement = Arrangement.spacedBy((34 * (1 - t)).dp)) {
@@ -203,7 +206,7 @@ private fun OrphanFigure() {
 @Composable
 private fun Neighbour(text: String, modifier: Modifier, color: Color, ink: Color) {
     Surface(modifier, shape = RoundedCornerShape(14.dp), color = color, contentColor = ink, border = BorderStroke(1.5.dp, if (color == MaterialTheme.colorScheme.surface) MaterialTheme.colorScheme.outline else color)) {
-        Text(text, Modifier.padding(horizontal = 6.dp, vertical = 14.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp))
+        FitRichText(text, Modifier.padding(horizontal = 6.dp, vertical = 14.dp), style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp))
     }
 }
 
@@ -422,7 +425,7 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
     }
     val hint = when {
         complete -> R.string.reading_trace_done
-        state.started && state.shape.dots.isNotEmpty() && state.follower.strokesDone -> R.string.reading_trace_dots
+        state.strokesDone -> R.string.reading_trace_dots
         else -> R.string.reading_trace_hint
     }
     Caption(stringResource(hint))
@@ -452,7 +455,7 @@ private fun MemoryTrace(key: String, reading: Reading, last: Boolean, onNext: ()
 
 /** La page blanche et ses boutons « Effacer » et « Comparer ». */
 @Composable
-fun MemoryCard(state: DrawingState, shape: io.github.leroyjg.arabe.reading.LetterShape) {
+fun MemoryCard(state: DrawingState, shape: LetterShape) {
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
         MemoryPad(state, shape, Modifier.fillMaxWidth().height(280.dp))

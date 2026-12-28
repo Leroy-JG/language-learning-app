@@ -194,10 +194,9 @@ private fun HomeHeader(onOpenRegularity: () -> Unit) {
 @Composable
 private fun StepCard(label: String, title: String, minutes: Int, action: String, onStart: () -> Unit, medal: @Composable () -> Unit, more: @Composable () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
-    val mark = scheme.primary.copy(alpha = if (AppTheme.colors.dark) 0.24f else 0.10f)
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), shadowElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Column(
-            Modifier.drawBehind { lamLogo(Offset(size.width - 40.dp.toPx(), 36.dp.toPx()), 150.dp.toPx(), mark, 2.dp.toPx()) }.padding(20.dp),
+            Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
