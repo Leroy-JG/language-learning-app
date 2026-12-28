@@ -202,7 +202,17 @@ La difficulté monte avec la carte (proposé) :
 | en cours | le nom et la voix | traçant la lettre seule |
 | bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
 
-La dernière étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
+**À la dernière étape, deux boutons** (décision de l'utilisateur) : la voix dit d'abord la lettre seule ; un bouton « Dans un mot » la fait entendre au début
+d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à repérer la lettre, son sens n'est ni donné ni demandé.
+- La lettre cherchée est toujours **la première du mot** : sinon on ne sait pas laquelle écouter. Le mot ne contient pas la lettre jumelle, et n'est écrit
+  qu'après la réponse.
+- Trois ou quatre mots par lettre, qui changent d'une fois à l'autre, pour ne pas retenir le mot à la place du son.
+- `ا`, `ة` et `ى` gardent leur nom : seules, elles n'ont pas de son à elles (`ى` sonne comme `ا`, `ة` comme `ت`).
+- **Déjà enregistrés** : pour les 28 consonnes (hamza comprise), l'app a de 5 à 52 mots de deux ou trois lettres qui remplissent ces conditions et que
+  `tools/ecoute/` juge bien dits (`سَيْفٌ`, `ضَرَبَ`, `غَيْمٌ`, `يَدٌ`). Elle a aussi de vraies paires où seule la lettre change : `عَدَّ` / `عَضَّ`,
+  `تِينٌ` / `طِينٌ`, `سَارَ` / `صَارَ`, `كَلْبٌ` / `قَلْبٌ`, `حَالٌ` / `خَالٌ`.
+
+Cette étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
 dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
 
 **Qui note ?** Un choix : l'app. Un tracé : le modèle vient se poser sur le dessin de l'élève, qui se juge avec les deux mêmes boutons. Il peut se faire
@@ -246,6 +256,11 @@ brèves, 84 longues. Ce que cela implique :
 En pratique : la clé Google n'est que sur l'environnement « language-learning-app ». Le compteur de décembre est à 799 488 caractères sur les
 900 000 permis ; 200 sons, même essayés dix fois, en demandent moins de 20 000.
 
+**Autre piste, essayée le 28 décembre : découper la syllabe dans un mot déjà bien dit** (`ضَ` dans `ضَرَبَ`). La voyelle y est naturellement brève, sans nouvel
+enregistrement. Essai pour `د ض ذ ظ`, quatre prises chacune : `tools/ecoute/` les reconnaît toutes (il a appris sur cette même voix), et le deuxième
+formant du « a », qui baisse après une lettre lourde, passe d'environ 1 490 Hz (`د`, `ذ`) à 1 080 (`ض`) et 1 000 (`ظ`), mesuré sur 166 mots. Gemini, lui, ne sait
+pas les distinguer, même dans des mots entiers : inutile ici. L'oreille de l'utilisateur doit confirmer.
+
 ## 7. Relecture
 
 Même règle que pour les autres cours (`CLAUDE.md`, règle n° 1) : relecteurs indépendants, chaque remarque vérifiée, validation du contenu. En plus :
@@ -256,7 +271,7 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 - ~~Qui enregistre les sons~~ : la voix de Google (§ 6).
 - ~~Deux dispositifs séparés, chacun avec son Réviser ; ni grammaire ni vocabulaire ; comparaison avec les sons du français~~ : décidé (§ 3 à 5).
 - **Le détail des dix chapitres (§ 4) : en discussion.** Ni maquette ni code avant son accord.
-- Les trois étapes du sens 2, et le nom qui disparaît à la fin (§ 5).
+- ~~Les trois étapes du sens 2, le nom qui disparaît à la fin, le bouton « Dans un mot »~~ : décidé (§ 5).
 - Les points « à confirmer » du § 5, et la description de `ض` (§ 3).
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
