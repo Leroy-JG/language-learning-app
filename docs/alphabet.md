@@ -93,6 +93,9 @@ dents (`ث ذ`) ; léger ou lourd (`س` / `ص`) ; `ض`. Chacun va avec un geste 
 Une fois le mot lu, son image et son sens apparaissent, comme une récompense : jamais demandés, jamais mis en révision. Tous viennent du tome 1, leur son
 est donc déjà enregistré, et l'élève les retrouvera ensuite.
 
+**Lettres orphelines** (nom choisi par l'utilisateur) : `ا د ذ ر ز و`. Elles s'attachent à la lettre d'avant, jamais à celle d'après ; le dire à chaque
+fois, car le mot seul laisse croire qu'elles ne s'attachent à rien.
+
 ### Ce qu'il y a dans les leçons
 
 | Sorte de leçon | Ce qu'on y fait |
@@ -119,7 +122,7 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 7. Bilan
 
 **2. S'arrêter sur une lettre** — `م د ت`, sukūn (6 leçons, 11 cartes)
-1. `م`  2. `د`, la deuxième lettre qui ne s'attache pas à la suivante  3. `ت` : un même dessin, des points différents (`ب ت ن`)
+1. `م`  2. `د`, la deuxième lettre orpheline  3. `ت` : un même dessin, des points différents (`ب ت ن`)
 4. Le sukūn : `مَنْ`, `مِنْ`  5. Lecture : `مَا`, `بَلَدٌ`, `بِنْتٌ`  6. Bilan
 
 **3. Les sons longs** — `و ي ر س` (8 leçons, 18 cartes)
@@ -153,7 +156,7 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 4. « an » et « in » : `شُكْرًا`, `◌ٍ`  5. Un nom qui se lit à sa façon : `اللَّهُ`  6. Lecture de petits groupes  7. Bilan
 On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 (chapitre 3).
 
-**10. Tu sais lire** — l'alphabet (6 leçons, 28 cartes)
+**10. Tu sais lire** — l'alphabet (6 leçons, pas de carte nouvelle)
 1. Les 28 lettres dans l'ordre  2. Leurs noms (`أَلِفٌ`, `بَاءٌ`…)  3. Toutes les formes, en jeu de mémoire
 4. Lire des phrases : `هٰذَا كِتَابٌ.`, `الْبَابُ مَفْتُوحٌ.`  5. Lire un petit texte  6. Le grand bilan, puis la porte du tome 1
 
@@ -175,19 +178,29 @@ Proposé, à confirmer :
 
 ### Réviser les lettres : un Anki à part
 
-Même moteur de répétition espacée que le reste de Loura (FSRS), mais des cartes et une séance à lui, 5 minutes au plus. **175 cartes** au total,
-ajoutées au fil des leçons terminées :
+**Décision de l'utilisateur (28 décembre)** : des cartes à retourner, où l'élève **se juge lui-même**. Une carte montre une lettre, une forme particulière ou un
+signe, et rien d'autre ; il doit savoir de quoi il s'agit et le dire à voix haute. Même moteur que le reste de Loura (FSRS), séance de 5 minutes au plus.
 
 | Cartes | Nombre | Exemple |
 |---|---|---|
-| Une par **forme** de lettre (seule, début, milieu, fin) | 100 | `ب`, `بـ`, `ـبـ`, `ـب` ; deux formes seulement pour `ا د ذ ر ز و` |
+| Une par **forme** de lettre (seule, début, milieu, fin) | 100 | `ب`, `بـ`, `ـبـ`, `ـب` ; deux formes seulement pour les lettres orphelines |
 | Formes particulières | 12 | `ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا` |
 | **Signes** | 20 | voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif, article, `اللَّهُ` |
-| **Sons à distinguer** | 15 | `س` / `ص`, `ه` / `ح`, court / long |
-| **Noms** des lettres | 28 | `ج` : `جِيمٌ` |
 
-Une carte ne se retourne pas : on répond en touchant, et l'app note elle-même. La question change d'une fois à l'autre : voir la forme et choisir le son ; entendre
-et choisir la forme ; de temps en temps, tracer. L'onglet montre aussi les 28 lettres, chacune avec son trait de maîtrise.
+- **Devant** : la forme seule, en grand. L'élève la dit, puis touche « Voir ».
+- **Derrière** : le son joué, le nom de la lettre, le rappel du geste, et la forme dans un vrai mot (`ـعـ` : `نَعَمْ`), à écouter.
+- **Deux boutons** : « Je ne savais pas » / « Je savais ». Pas les quatre d'Anki : un débutant ne sait pas les départager.
+- Le signe change de lettre à chaque passage (`بُ`, puis `نُ`) : sinon on retient l'image de la carte, pas le signe.
+- Plus de cartes pour les noms des lettres : le nom est au dos.
+
+**Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. La carte demande donc
+« savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
+
+**Proposé, en discussion** : 15 cartes d'écoute en plus, les seules que l'app note (on entend un son, on touche la bonne lettre parmi deux : `ه` ou `ح`, `س`
+ou `ص`, court ou long). Celui qui n'entend pas la différence se croit juste en disant `ه` pour `ح`, et aucune carte à retourner ne le lui montrera.
+Soit 147 cartes ; les nombres du § 4 les comptent.
+
+L'onglet montre aussi les 28 lettres, chacune avec son trait de maîtrise.
 
 ### Pour le code, le moment venu
 
@@ -227,6 +240,7 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 - ~~Qui enregistre les sons~~ : la voix de Google (§ 6).
 - ~~Deux dispositifs séparés, chacun avec son Réviser ; ni grammaire ni vocabulaire ; comparaison avec les sons du français~~ : décidé (§ 3 à 5).
 - **Le détail des dix chapitres (§ 4) : en discussion.** Ni maquette ni code avant son accord.
+- Les 15 cartes d'écoute (§ 5).
 - Les points « à confirmer » du § 5, et la description de `ض` (§ 3).
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
@@ -246,3 +260,4 @@ Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essay�
 9. Leçons de la Nouraniyya : <https://noorelbayanacademy.com/courses/detailed-online-explanation-of-al-qaida-al-nooraniyah/>
 10. *Alif Baa*, préface : <https://press.georgetown.edu/files/materials/9781647121853_AB3e-preface.pdf>
 11. Avis sur Duolingo : <https://www.arabnews.com/node/1531136/amp>, <https://blog.duolingo.com/what-makes-arabic-hard-and-why-that-shouldnt-stop-you-from-learning-it/>
+12. Trofimovich et collègues, 2016, « Flawed self-assessment », *Bilingualism* : <https://discovery-pp.ucl.ac.uk/1525231/1/Isaacs_Trofimovich%20et%20al%202016.pdf>
