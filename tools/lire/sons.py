@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -172,6 +173,15 @@ def decoupe(mot: str, k: int, n: int) -> tuple[np.ndarray, dict]:
     return y, {"voyelle": duree, "premier": premier, "dernier": dernier}
 
 
+def force(y: np.ndarray) -> float:
+    """Le passage le plus fort, sur 60 ms."""
+    bloc = int(0.02 * HZ)
+    return float(np.sqrt(np.max(np.convolve(y**2, np.ones(3 * bloc) / (3 * bloc), "same"))))
+
+
+FORCE = 5200
+
+
 def finir(y: np.ndarray, info: dict) -> np.ndarray:
     """Blanc retiré, entrée et sortie adoucies, même force pour tous les sons."""
     fort = np.where(np.abs(y) > 0.02 * np.abs(y).max())[0]
@@ -179,15 +189,19 @@ def finir(y: np.ndarray, info: dict) -> np.ndarray:
     e, s = int(0.004 * HZ), int((0.03 if info["dernier"] else 0.028) * HZ)
     y[:e] *= np.linspace(0, 1, e)
     y[-s:] *= np.linspace(1, 0, s) ** 1.4
-    bloc = int(0.02 * HZ)
-    rms = np.sqrt(np.max(np.convolve(y**2, np.ones(3 * bloc) / (3 * bloc), "same")))
-    y *= min(5200 / max(rms, 1), 30000 / max(np.abs(y).max(), 1))
+    y *= min(FORCE / max(force(y), 1), 30000 / max(np.abs(y).max(), 1))
     return np.concatenate([np.zeros(int(0.02 * HZ)), y, np.zeros(int(0.12 * HZ))])
 
 
-def webm(y: np.ndarray, sortie: Path) -> None:
-    subprocess.run(["ffmpeg", "-v", "error", "-nostdin" if False else "-y", "-f", "s16le", "-ar", str(HZ), "-ac", "1", "-i", "-", "-codec:a", "libopus", "-b:a", "32k",
+def webm(y: np.ndarray, sortie: Path, debit: str = "32k") -> None:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(HZ), "-ac", "1", "-i", "-", "-codec:a", "libopus", "-b:a", debit,
                     "-application", "audio", str(sortie)], input=y.clip(-32767, 32767).astype(np.int16).tobytes(), check=True)
+
+
+def a_la_meme_force(prise: Path, sortie: Path) -> None:
+    """Un nom demandé exprès à la voix : rien n'est coupé, il devient seulement aussi fort que les syllabes qui le suivent."""
+    y = pcm(prise)
+    webm(y * (FORCE / force(y)), sortie, "48k")
 
 
 # Les noms qu'aucun mot de l'app ne contient : on joint deux mots de la même voix au milieu de la voyelle longue, là où ils se ressemblent
@@ -295,19 +309,20 @@ def essayer(travail: tuple[str, dict, list[tuple[float, str, int]]]) -> tuple[st
     return cle, out
 
 
-def chercher(sortie: Path, seulement: str | None = None) -> None:
+def chercher(sortie: Path, seulement: str | None = None, manquants: bool = False) -> None:
+    ont = set(json.loads(INDEX.read_text(encoding="utf-8"))) if manquants else set()
     mots = [(m, [s for w in phones(m) if w for s in w]) for m in mots_enregistres()]
     print(len(mots), "mots enregistrés")
     travaux = []
     for cle, c in cibles().items():
-        if (seulement and not cle.startswith(seulement)) or not c["sons"]:
+        if (seulement and not cle.startswith(seulement)) or not c["sons"] or cle in ont:
             continue
         cand = [(attrait(s, k, c), m, k) for m, s in mots if len(s) <= 14 for k in places(s, c["sons"], c.get("fin", False))]
         cand = sorted((x for x in cand if x[0] > -90), key=lambda x: (-x[0], x[1]))[: 26]
         travaux.append((cle, c, cand))
     with ProcessPoolExecutor(4, initializer=_pret) as ex:
         res = dict(ex.map(essayer, travaux, chunksize=2))
-    if seulement and sortie.exists():
+    if (seulement or manquants) and sortie.exists():
         res = json.loads(sortie.read_text(encoding="utf-8")) | res
     sortie.write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
     vides = [k for k, v in res.items() if not any(not r["fautes"] for r in v)]
@@ -334,13 +349,15 @@ def _nommer(cle: str) -> tuple[str, str, str]:
     """Un nom demandé exprès à la voix ; à défaut, assemblé, ou pris au début d'un groupe de mots."""
     nom = cibles()[cle]["fichier"]
     if (PRISES / f"{nom}.webm").exists():
-        y, info = pcm(PRISES / f"{nom}.webm"), {"dernier": True, "mots": "enregistré"}
-    elif cle in ASSEMBLES:
-        y, info = assembler(cle)
+        shutil.copyfile(PRISES / f"{nom}.webm", DOSSIER / f"{nom}.webm")
+        info = {"mots": "enregistré"}
     else:
-        y, info = decoupe(DANS_UN_GROUPE[cle], 0, len(cibles()[cle]["sons"]))
-        info["mots"] = DANS_UN_GROUPE[cle]
-    webm(finir(y, info), DOSSIER / f"{nom}.webm")
+        if cle in ASSEMBLES:
+            y, info = assembler(cle)
+        else:
+            y, info = decoupe(DANS_UN_GROUPE[cle], 0, len(cibles()[cle]["sons"]))
+            info["mots"] = DANS_UN_GROUPE[cle]
+        webm(finir(y, info), DOSSIER / f"{nom}.webm")
     q = _juge.juger(DOSSIER / f"{nom}.webm", ecrit_comme(cle))
     return cle, nom, f"{cle} {info['mots']} {info.get('ecart', '')} note {q['note']} {q['fautes']}"
 
@@ -376,12 +393,13 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--chercher", type=Path)
     p.add_argument("--seulement", help="ne chercher que les sons dont la clé commence ainsi (« nom: »), et garder les autres")
+    p.add_argument("--manquants", action="store_true", help="avec --chercher : seulement les sons que l'app n'a pas encore")
     p.add_argument("--ecrire", type=Path)
     p.add_argument("--nom", help="refaire un seul nom assemblé (« nom:ج »)")
     p.add_argument("--table", type=Path)
     a = p.parse_args()
     if a.chercher:
-        chercher(a.chercher, a.seulement)
+        chercher(a.chercher, a.seulement, a.manquants)
     if a.ecrire:
         ecrire(a.ecrire)
     if a.nom:

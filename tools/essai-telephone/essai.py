@@ -12,8 +12,8 @@
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
 « lire » répond « Pas encore » à la question du départ, joue toute la première leçon de « Lire l'arabe » (en traçant vraiment la lettre), revient le
-lendemain réviser ses cartes, passe aux cours par les Paramètres, revient, et ouvre un schéma de la bouche (photo : bouche-*.png). Pour « Loura essai »
-(tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
+lendemain réviser ses cartes, passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa
+fiche (photos : hamza-*.png). Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
@@ -239,6 +239,7 @@ class Essai:
         self.sans_plantage()
         self.dire("et revenu aux lettres, sans rien perdre")
         self.bouche()
+        self.hamza()
         print("TOUT VA BIEN")
 
     def bouche(self) -> None:
@@ -259,6 +260,27 @@ class Essai:
         Path(f"bouche-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
         self.sans_plantage()
         self.dire("le schéma de la bouche s'affiche")
+
+    def hamza(self) -> None:
+        """La fiche de la hamza : l'alif au doigt, puis la petite hamza dont la page s'approche (photos : hamza-*.png)."""
+        self.t.sh(f"am force-stop {APP}; {OUVRIR}")
+        self.voir("Ta prochaine étape", "D'abord, un petit rappel")
+        self.voir("Réviser", toucher=True)
+        for cherche in ("Voir toutes les lettres", "hamza", "Forme suivante"):
+            for _ in range(15):
+                if any(cherche == texte for texte, _, _ in self.t.ecran()):
+                    break
+                self.t.sh("input swipe 540 1300 540 700 400")
+            self.voir(cherche, toucher=True)
+        time.sleep(3)
+        self.t.ecran()
+        forme = json.loads((RACINE / "app/src/main/assets/content/lire/traces.json").read_text(encoding="utf-8"))["أ.seule"]
+        for nom, rang in (("alif", 0), ("signe", 1)):
+            self.tracer(forme, rang)
+            time.sleep(4)
+            Path(f"hamza-{nom}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+        self.sans_plantage()
+        self.dire("la hamza d'un alif se trace")
 
     def premiere_lecon(self) -> None:
         """Répond juste à tout, écran par écran, d'après le contenu du dépôt."""
@@ -305,18 +327,26 @@ class Essai:
                     self.voir(chose["ar"], toucher=True)
             self.voir("Continuer", toucher=True)
 
-    def tracer(self, forme: dict) -> None:
-        """Suit les traits de [forme] au doigt, par petits glissés : l'encre attend là où le précédent s'est arrêté."""
+    def tracer(self, forme: dict, rang: int | None = None) -> None:
+        """Suit les traits de [forme] au doigt (ou le seul trait [rang]), par petits glissés : l'encre attend là où le précédent s'est arrêté."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
         dp = int(re.search(r"(\d+)$", self.t.sh("wm density")).group(1)) / 160
         x0, y0, large, haut = forme["cadre"]
         k = min((d - g - 60 * dp) / large, (b - h - 60 * dp) / haut, 0.46 * dp)
         place = lambda p: (round(g + (d - g - large * k) / 2 + (p[0] - x0) * k), round(h + (b - h - haut * k) / 2 + (p[1] - y0) * k))
         gestes = []
-        for trait in forme["traits"]:
-            points = [place(p) for p in trait[::3]] + [place(trait[-1])]
+        for i, trait in enumerate(forme["traits"]):
+            if rang not in (None, i):
+                continue
+            # Un petit signe : la page s'approche de lui (la même règle que dans TraceViews.kt).
+            bords = [min(p[0] - p[2] for p in trait), min(p[1] - p[2] for p in trait), max(p[0] + p[2] for p in trait), max(p[1] + p[2] for p in trait)]
+            cote, pres = max(bords[2] - bords[0], bords[3] - bords[1]), place
+            grand = min(130 * dp / cote, 0.72 * dp)
+            if i and cote * k < 95 * dp and grand > 1.2 * k:
+                pres = lambda p: (round((g + d) / 2 + (p[0] - (bords[0] + bords[2]) / 2) * grand), round((h + b) / 2 + (p[1] - (bords[1] + bords[3]) / 2) * grand))
+            points = [pres(p) for p in trait[::3]] + [pres(trait[-1])]
             gestes += [f"input swipe {a[0]} {a[1]} {z[0]} {z[1]} 250" for a, z in zip(points, points[1:])]
-        gestes += [f"input tap {x} {y}" for x, y in map(place, forme.get("points", []))]
+        gestes += [f"input tap {x} {y}" for x, y in map(place, forme.get("points", []) if rang is None else [])]
         self.t.sh("; ".join(gestes), attente=600)
 
     def lendemain(self) -> None:

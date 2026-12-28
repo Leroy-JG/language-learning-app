@@ -39,8 +39,15 @@ data class Letter(
     /** Seule, elle n'a aucun son à elle (`ا`, `ة`, `ى`) : c'est son nom qu'on demande. */
     val askedByName: Boolean get() = keepsName && ar.length == 1
 
+    /** Le son de son nom (« djîm ») dans [ReadingCourse.sounds]. */
+    val nameSound: String get() = NAME + ar
+
     /** Ce qu'on fait entendre pour [form] : son propre son si elle en a un (`إ` se dit toujours « i »), sinon une syllabe de la lettre. */
     fun soundOf(form: LetterForm?, turn: Int = 0): String = form?.sound ?: syllables[turn.mod(syllables.size)]
+
+    companion object {
+        const val NAME = "nom:"
+    }
 }
 
 /** Une forme d'une lettre : seule, au début, au milieu, à la fin d'un mot, ou portée par une autre. */

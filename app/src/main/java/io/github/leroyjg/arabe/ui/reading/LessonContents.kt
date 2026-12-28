@@ -235,7 +235,7 @@ private fun AlphabetFigure(letters: String, reading: Reading) {
                 EvenRow(8.dp, columns = 4) {
                     row.forEach { ar ->
                         val letter = reading.course.letters.firstOrNull { it.ar == ar } ?: return@forEach
-                        Surface(onClick = { reading.play(reading.nameOf(letter) ?: letter.syllables.first()) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+                        Surface(onClick = { reading.play(letter.nameSound) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
                             Column(Modifier.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Script(ar, 32.sp)
                                 Text(letter.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
@@ -253,7 +253,7 @@ private fun AlphabetFigure(letters: String, reading: Reading) {
 @Composable
 fun LetterContent(screen: LetterScreen, reading: Reading, turn: Any) {
     val letter = reading.course.letter(screen.letter) ?: return
-    PlayOnArrival(turn, reading, *listOfNotNull(reading.nameOf(letter), screen.syllables.first()).toTypedArray())
+    PlayOnArrival(turn, reading, letter.nameSound, screen.syllables.first())
     Lesson {
         LetterHero(letter, reading)
         Prose(letter.sound, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp))

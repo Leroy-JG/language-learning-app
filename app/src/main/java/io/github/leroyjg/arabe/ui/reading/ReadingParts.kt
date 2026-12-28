@@ -69,7 +69,7 @@ class Reading(val course: ReadingCourse, private val words: Course, val audio: A
     /** Le son de [key] : une syllabe découpée (la prise [take], ou l'une d'elles au hasard), ou un mot enregistré. */
     fun sound(key: String, take: Int? = null): Sound {
         val takes = course.sounds[key] ?: return Sound.OfText(key)
-        return Sound.OfFile(ReadingSounds.path(takes[(take ?: Random.nextInt(takes.size)).mod(takes.size)]), key.removePrefix(NAME))
+        return Sound.OfFile(ReadingSounds.path(takes[(take ?: Random.nextInt(takes.size)).mod(takes.size)]), key.removePrefix(Letter.NAME))
     }
 
     /** Peut-on toucher [ar] pour l'entendre ? Une lettre sans voyelle se regarde seulement. */
@@ -80,16 +80,10 @@ class Reading(val course: ReadingCourse, private val words: Course, val audio: A
     /** Plusieurs sons de suite, avec une courte pause entre deux ; deux fois le même : deux prises différentes, si elles existent. */
     fun playAll(keys: List<String>) = audio.playSequence(words, keys.mapIndexed { i, key -> sound(key, if (keys.count { it == key } > 1) i else null) }) { }
 
-    /** Le nom d'une lettre, puis son son ; « lâm-alif » et les autres formes à part n'ont que leur son. */
-    fun playName(letter: Letter) = playAll(listOfNotNull(nameOf(letter), letter.syllables.first()))
-
-    fun nameOf(letter: Letter): String? = (NAME + letter.ar).takeIf { it in course.sounds }
+    /** Le nom d'une lettre, puis son son. */
+    fun playName(letter: Letter) = playAll(listOf(letter.nameSound, letter.syllables.first()))
 
     fun stop() = audio.stop()
-
-    private companion object {
-        const val NAME = "nom:"
-    }
 }
 
 /** Montre [content] quand le cours est chargé. Les voyelles sont toujours visibles ici, même si l'élève les masque ailleurs. */

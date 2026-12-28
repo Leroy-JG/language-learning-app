@@ -180,7 +180,7 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
     var hinted by remember { mutableStateOf(false) }
     val letter = question.card.letter
     val sound = letter?.soundOf(question.card.form) ?: question.ar
-    val say = { if (letter?.askedByName == true) reading.playAll(listOfNotNull(reading.nameOf(letter), sound)) else reading.play(sound) }
+    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.play(sound) }
     val done = { known: Boolean ->
         session.answer(known, hinted)
         session.next()
@@ -236,7 +236,7 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
 private fun Heard(question: ReadingQuestion, sound: String, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean) {
     val letter = question.card.letter
     val named = question.showsName()
-    val name = letter?.takeIf { named }?.let { reading.nameOf(it) }
+    val name = letter?.takeIf { named }?.nameSound
     PlayOnArrival(question, reading, *listOfNotNull(name, sound).toTypedArray())
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (name != null) reading.playAll(listOf(name, sound)) else reading.play(sound) }

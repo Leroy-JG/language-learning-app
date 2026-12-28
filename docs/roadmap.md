@@ -222,8 +222,9 @@ Réviser : dix chapitres, 72 leçons, 179 cartes, tracé au doigt avec départ e
 
 Les 112 formes se tracent, vérifiées une à une sur la planche fléchée du calligraphe Mamoun Sakkal (§ 9).
 
-Reste à faire : l'avis de l'utilisateur, les noms des lettres et dix-huit syllabes rares à demander à la voix de Google (`tools/lire/enregistrer.py`, § 6), une
-écoute complète des sons par une oreille compétente.
+Chaque lettre a son nom enregistré (§ 6).
+
+Reste à faire : l'avis de l'utilisateur, une écoute complète des sons par une oreille compétente.
 
 ## Fait
 

@@ -292,15 +292,16 @@ pas les distinguer, même dans des mots entiers : inutile ici. L'utilisateur a f
 Sur les 168 syllabes (28 consonnes, trois voyelles, brèves et longues), 148 se trouvent au début d'un mot déjà enregistré ; les 20 autres, presque toutes longues,
 sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à demander à Google. Chaque syllabe découpée reste à écouter une par une.
 
-**Fait le 28 décembre** (`tools/lire/sons.py`) : 263 sons (syllabes brèves et longues, tanwins, noms des lettres), en 431 prises, 0,9 Mo, tous découpés dans des
-mots de l'app et acceptés par `tools/ecoute/`. Quatre noms sont assemblés avec deux mots de la même voix, faute d'un mot qui les contienne en entier : djîm, dâl,
-zây, dâd. La hamza est le nom le moins net (léger doute entre « m » et « n »). Dix-huit syllabes rares manquent (`ثًا`, `خٍ`, `ظٍ`…) : aucun écran ne les demande.
+**Fait le 28 décembre** (`tools/lire/sons.py`) : les syllabes brèves et longues et les tanwins, découpés dans des mots de l'app et acceptés par `tools/ecoute/`.
 **Reste à faire : une écoute complète par une oreille compétente.** Un son jugé mauvais se refait avec la voix de Google (clé de l'environnement
 « language-learning-app »), sous le même nom de fichier.
 
-**Prêt depuis le 28 décembre : `tools/lire/enregistrer.py`**, pour ce qu'aucun mot de l'app ne contient. `--demander` (là où est la clé) enregistre six prises de chacun des
-32 noms (`ة`, `ى` et `لا` n'en ont pas du tout) et 54 mots porteurs, dans `tools/lire/voix/` : 1 400 caractères. `--garder` écoute les prises et garde la meilleure ; puis
-`sons.py --chercher T` et `sons.py --ecrire T` s'en servent.
+**Les noms, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : `--demander`, lancé sur l'environnement qui a la clé, a demandé six
+prises de chacun des 32 noms et 54 mots porteurs (1 485 caractères comptés). `--garder` juge chaque prise telle que l'app la jouera (rien de coupé, seulement la même force que
+les syllabes) et garde la meilleure. Résultat : 31 noms sur 32 bien reconnus, dont `ة`, `ى` et `لا`, qui n'en avaient aucun ; la hamza n'a plus de doute. « Sâd » reste la
+découpe d'avant : dans les six prises, le « d » de la fin paraît lourd à notre outil (la voyelle l'est). `validateContent` refuse désormais une lettre sans nom.
+Les mots porteurs donnent aussi 17 des 18 syllabes rares ; il ne manque que `ثٍ`, qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo.
+Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app).
 
 ## 7. Relecture
 
@@ -314,8 +315,7 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 ## 8. Ce qui reste ouvert
 
 - L'avis de l'utilisateur après essai, et celui du professeur sur `ض` (§ 3).
-- L'écoute des 431 sons (§ 6).
-- Les noms des lettres et dix-huit syllabes rares, à demander à la voix de Google (§ 6, `tools/lire/enregistrer.py`).
+- L'écoute des 451 sons (§ 6).
 - Badges propres à ce monde : pas commencés.
 
 ## 9. Le tracé : par où commencer, dans quel sens

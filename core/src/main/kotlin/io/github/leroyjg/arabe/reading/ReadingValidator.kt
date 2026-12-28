@@ -57,6 +57,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 if (!wordAudio(f.word)) issue(where, "mot sans son : ${f.word}")
             }
         }
+        sound(where, l.nameSound)
         l.syllables.forEach { sound(where, it) }
         l.words.forEach { w ->
             if (!wordAudio(w)) issue(where, "mot sans son : $w")

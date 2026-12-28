@@ -10,7 +10,9 @@ comptés dans tools/google-caracteres.json comme les autres.
 """
 import argparse
 import os
+import shutil
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -74,7 +76,7 @@ def demander(sec: bool) -> int:
 def garder() -> int:
     """La prise que le juge entend le mieux ; à égalité, celle dont la durée est la plus ordinaire."""
     sons._pret()
-    manque = 0
+    manque, finies = 0, Path(tempfile.mkdtemp())
     for l in NOMS:
         cle = "nom:" + l
         nom = sons.cibles()[cle]["fichier"]
@@ -82,8 +84,10 @@ def garder() -> int:
         if not prises:
             continue
         notes = []
-        for p in prises:
+        for brut in prises:
+            p = finies / brut.name  # jugée telle que l'app la jouera
             try:
+                sons.a_la_meme_force(brut, p)
                 q = sons._juge.juger(p, sons.ecrit_comme(cle))
             except Exception as e:  # noqa: BLE001 : une prise illisible ne compte pas
                 print("  ", p.name, e)
@@ -95,9 +99,12 @@ def garder() -> int:
             continue
         fautes, note, _, p, q = notes[0]
         print(cle, p.name, "note", round(-note, 2), "fautes", q["fautes"], "| autres", [round(-n[1], 2) for n in notes[1:]])
-        p.rename(sons.PRISES / f"{nom}.webm")
-        for *_, autre, _ in notes[1:]:
-            autre.unlink()
+        if fautes:
+            print("   aucune prise nette : on garde la découpe d'un mot")
+        else:
+            shutil.copyfile(p, sons.PRISES / f"{nom}.webm")
+        for brut in prises:
+            brut.unlink()
     return 1 if manque else 0
 
 
