@@ -216,8 +216,7 @@ n'a pas de place à elle dans l'alphabet », `lettres.py`).
 - à la toute première visite, une fenêtre explique une fois pour toutes ce qu'on y fait, comment, et pourquoi c'est ce qui garde les lettres en tête. Les quatre
   retours dessinés (demain, 3, 9, 25 jours) sont les vrais écarts de FSRS pour une carte nouvelle toujours sue ;
 - à la première ouverture de chaque **nouveau jour** (date du téléphone), une petite fenêtre « Révisons ce qu'on a vu la dernière fois », une seule fois, s'il y a des
-  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`). Elle vient juste après l'accueil, jamais sur l'écran de démarrage : « Lire l'arabe », lu en premier, s'ouvre sans attendre
-  les autres cours (`MainActivity`).
+  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`). Elle vient une fois l'accueil affiché, jamais par-dessus l'écran d'ouverture.
 
 ### Réviser les lettres : un Anki à part, dans les deux sens
 

@@ -48,6 +48,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.reading.Letter
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingPlanner
@@ -99,6 +100,7 @@ fun DailyReview(onStart: () -> Unit) {
     val container = LocalAppContainer.current
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val course by container.content.reading.collectAsStateWithLifecycle()
+    val content by container.content.state.collectAsStateWithLifecycle()
     val cards by container.review.cards.collectAsStateWithLifecycle(initialValue = null)
     // L'app peut rester ouverte d'un jour à l'autre : on regarde la date à chaque retour.
     var today by remember { mutableLongStateOf(container.review.today()) }
@@ -107,13 +109,14 @@ fun DailyReview(onStart: () -> Unit) {
         onPauseOrDispose { }
     }
     var open by rememberSaveable { mutableStateOf(false) }
+    // Pas avant que l'écran d'ouverture ait laissé la place à l'accueil.
+    if (content == ContentState.Loading) return
     val loaded = course ?: return
     val memory = cards ?: return
     val planner = remember(loaded) { ReadingPlanner(loaded, container.review.scheduler) }
     val due = remember(memory, today) { planner.forToday(memory, today) }
     LaunchedEffect(today, due.isEmpty()) {
         if (due.isEmpty() || settings.greetedDay == today) return@LaunchedEffect
-        // L'accueil d'abord, la fenêtre juste après.
         delay(600)
         open = true
         container.settings.update { it.copy(greetedDay = today) }
