@@ -17,6 +17,10 @@ val signingKeystore: String? = System.getenv("SIGNING_KEYSTORE")
 val signingPassphrase: String? = System.getenv("SIGNING_PASSPHRASE")
 val hasReleaseKey = !signingKeystore.isNullOrBlank() && !signingPassphrase.isNullOrBlank()
 
+// « Loura essai » (tools/version_essai.py) : une version qui s'installe à côté de la vraie, sans toucher à sa progression, pour essayer
+// une nouveauté quand GitHub ne peut pas compiler. La valeur est le dossier de ses fichiers (allégés). Jamais donné par la CI.
+val trialAssets = findProperty("essai") as String?
+
 android {
     namespace = "io.github.leroyjg.arabe"
     compileSdk = 35
@@ -27,6 +31,8 @@ android {
         targetSdk = 35
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
+        if (trialAssets != null) applicationIdSuffix = ".essai"
+        manifestPlaceholders["appName"] = if (trialAssets != null) "Loura essai" else "@string/app_name"
     }
 
     // Les fichiers des sons et des cours sont lus par morceaux directement dans l'APK : ils ne doivent pas y être compressés
@@ -116,7 +122,7 @@ val contentTools: Configuration by configurations.creating {
 
 val prepareAssets = tasks.register<PrepareAssets>("prepareAssets") {
     description = "Prépare les fichiers embarqués dans l'APK (docs/poids.md)."
-    source.set(layout.projectDirectory.dir("src/main/assets"))
+    source.set(trialAssets?.let { file(it) } ?: file("src/main/assets"))
     tools.from(contentTools)
 }
 

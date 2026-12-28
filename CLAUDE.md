@@ -133,6 +133,10 @@ puis publication de la release `v0.1.<numéro du run>`. Après le push :
 Branches : chaque conversation travaille sur sa branche `claude/…`, puis la fusionne dans `main`
 (pull request) pour que la conversation suivante parte du travail à jour.
 
+Si GitHub refuse de démarrer la compilation (dépôt privé, quota du mois épuisé : le run échoue en quelques secondes, « The job was not started… ») : le dire à
+l'utilisateur, qui peut rendre le dépôt public le temps d'une compilation ; en attendant, `tools/version_essai.py` fabrique ici « Loura essai », à installer à côté de la
+vraie app (`docs/poids.md` § 5).
+
 ## Architecture (où est quoi)
 
 Carte détaillée fichier par fichier avec numéros de ligne : `docs/carte-du-code.md` (à lire avant de

@@ -71,6 +71,10 @@ python3 tools/essai-telephone/essai.py essayer app/build/outputs/apk/release/app
 python3 tools/essai-telephone/essai.py lire app/build/outputs/apk/release/app-release.apk 26      # « Lire l'arabe » : la première leçon, la révision du lendemain
 ```
 
+**Quand GitHub refuse de compiler** (quota épuisé, dépôt privé) : `ANDROID_HOME=/opt/android-sdk python3 tools/version_essai.py loura-essai.apk` fabrique
+« Loura essai », une dizaine de Mo, qui s'installe **à côté** de la vraie app sans toucher à sa progression. Elle n'a que les sons de « Lire l'arabe » (ailleurs, la voix
+du téléphone les remplace). À donner à l'utilisateur pour qu'il voie une nouveauté sans attendre ; ce n'est jamais une version à garder.
+
 Avec le même accès, l'app entière se compile ici sans GitHub : `ANDROID_HOME=/opt/android-sdk ./gradlew :app:assembleRelease` (SDK :
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), signée avec une clé d'essai : à ne pas donner à l'utilisateur, elle ne s'installe
 pas par-dessus la sienne.
