@@ -216,7 +216,8 @@ n'a pas de place à elle dans l'alphabet », `lettres.py`).
 - à la toute première visite, une fenêtre explique une fois pour toutes ce qu'on y fait, comment, et pourquoi c'est ce qui garde les lettres en tête. Les quatre
   retours dessinés (demain, 3, 9, 25 jours) sont les vrais écarts de FSRS pour une carte nouvelle toujours sue ;
 - à la première ouverture de chaque **nouveau jour** (date du téléphone), une petite fenêtre « Révisons ce qu'on a vu la dernière fois », une seule fois, s'il y a des
-  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`).
+  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`). Elle vient juste après l'accueil, jamais sur l'écran de démarrage : « Lire l'arabe », lu en premier, s'ouvre sans attendre
+  les autres cours (`MainActivity`).
 
 ### Réviser les lettres : un Anki à part, dans les deux sens
 
@@ -264,6 +265,9 @@ d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à 
 - **Déjà enregistrés** : pour les 28 consonnes (hamza comprise), l'app a de 5 à 52 mots de deux ou trois lettres qui remplissent ces conditions et que
   `tools/ecoute/` juge bien dits (`سَيْفٌ`, `ضَرَبَ`, `غَيْمٌ`, `يَدٌ`). Elle a aussi de vraies paires où seule la lettre change : `عَدَّ` / `عَضَّ`,
   `تِينٌ` / `طِينٌ`, `سَارَ` / `صَارَ`, `كَلْبٌ` / `قَلْبٌ`, `حَالٌ` / `خَالٌ`.
+
+**Le lendemain de la toute première leçon**, l'élève ne connaît que `ب` et le « a » : rien parmi quoi choisir. La lettre se trace, le « a » se lit à voix haute ; une question n'a jamais un seul choix
+(`ReadingPlannerTest`).
 
 Cette étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
 dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
