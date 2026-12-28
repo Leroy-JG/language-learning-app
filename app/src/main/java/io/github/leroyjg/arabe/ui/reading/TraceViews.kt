@@ -220,14 +220,15 @@ fun TracePad(state: TraceState, demo: Int, onDone: () -> Unit, modifier: Modifie
         modifier.semantics { contentDescription = zone }.onSizeChanged { area = Size(it.width.toFloat(), it.height.toFloat()) }.pointerInput(state) {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
-                // Consommé tout de suite : l'écran ne défile pas pendant qu'on écrit.
-                down.consume()
                 state.started = true
                 val at = page(shape, area, mark, zoom.value)
                 state.follower.tolerance = FINGER.dp.toPx() / at.scale
                 val from = at.onLetter(down.position)
-                state.follower.down(from.x, from.y)
+                val writing = state.follower.down(from.x, from.y)
                 state.changed()
+                // Parti du bon endroit, le doigt écrit et l'écran ne défile pas ; ailleurs, il fait défiler la page.
+                if (!writing) return@awaitEachGesture
+                down.consume()
                 while (true) {
                     val event = awaitPointerEvent()
                     val change = event.changes.firstOrNull { it.id == down.id } ?: break

@@ -5,6 +5,7 @@
     python3 tools/essai-telephone/essai.py demarrer  [26|30]    l'allume et attend qu'il soit prêt
     python3 tools/essai-telephone/essai.py essayer   loura.apk [26|30]
     python3 tools/essai-telephone/essai.py lire      loura.apk [26|30]
+    python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -264,13 +265,13 @@ class Essai:
     def hamza(self) -> None:
         """La fiche de la hamza : l'alif au doigt, puis la petite hamza dont la page s'approche (photos : hamza-*.png)."""
         self.t.sh(f"am force-stop {APP}; {OUVRIR}")
-        self.voir("Ta prochaine étape", "D'abord, un petit rappel")
+        self.voir("Ta première leçon", "Ta prochaine étape", "D'abord, un petit rappel")
         self.voir("Réviser", toucher=True)
         for cherche in ("Voir toutes les lettres", "hamza", "Forme suivante"):
             for _ in range(15):
                 if any(cherche == texte for texte, _, _ in self.t.ecran()):
                     break
-                self.t.sh("input swipe 540 1300 540 700 400")
+                self.t.sh("input swipe 540 1200 540 700 400")
             self.voir(cherche, toucher=True)
         time.sleep(3)
         self.t.ecran()
@@ -418,6 +419,12 @@ def main() -> None:
         Essai(Telephone(version)).jouer(next(r for r in reste if r not in IMAGES))
     elif ordre == "lire":
         Essai(Telephone(version)).lire(next(r for r in reste if r not in IMAGES))
+    elif ordre == "hamza":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Pas encore", toucher=True)
+        essai.voir("Ta première leçon")
+        essai.hamza()
     elif ordre == "pile":
         Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])
     elif ordre == "eteindre":
