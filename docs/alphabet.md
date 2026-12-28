@@ -74,7 +74,7 @@ nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes 
 | **Un son nouveau, à travailler** (7) | `ح` | le souffle du `ه`, la gorge serrée, toujours sans voix |
 | | `ع` | la gorge serrée comme pour `ح`, mais avec la voix |
 | | `ق` | un « k » tout au fond, contre la luette |
-| | `ص ط ض ظ` | `س ت د ذ` en version lourde : l'arrière de la langue se lève, le « a » qui suit devient plus sombre |
+| | `ص ط ض ظ` | quatre lettres au son lourd : l'arrière de la langue se lève, le « a » qui suit devient plus sombre |
 | **À part** (1) | `ا` | pas de son à elle : elle allonge le « a » ou porte la hamza |
 
 La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la damma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
@@ -83,9 +83,15 @@ peuvent durer ; une consonne peut s'appuyer (« il mourait » / « il mourrait �
 Point à faire confirmer par le professeur : `ض`. Les anciens la décrivent avec le bord de la langue contre les molaires ; aujourd'hui on l'entend surtout
 comme un « d » lourd. La voix de Google dira la seconde.
 
+**Ne jamais écrire** que `ض` est « un d lourd », « un d emphatique » ou « la version lourde de `د` » : on croirait à un accent. Dire « `ض`, une autre lettre, au son
+lourd » (§ 4, chapitre 8).
+
 **Sept schémas maison** : la bouche en coupe (lèvres, dents, langue, palais, gorge), sans œil ni visage, dans le style des images de Loura.
 `ر` ; les trois étages de la gorge (`ء ه` en bas, `ع ح` au milieu, `غ خ` en haut) ; gorge ouverte ou serrée (`ه` / `ح ع`) ; `ك` / `ق` ; la langue entre les
 dents (`ث ذ`) ; léger ou lourd (`س` / `ص`) ; `ض`. Chacun va avec un geste à faire (« pose la main sur ta gorge : ça vibre ? »), car regarder ne suffit pas (§ 1).
+
+Dans les cartes, chaque lettre a son propre dessin, tiré de la même coupe : **14 lettres** en ont un (`ث ذ ر خ غ ق ح ع ه ء ص ض ط ظ`), avec une marque sur la gorge
+quand elle vibre. Les autres se disent comme en français : la comparaison suffit (« comme le d de « dé » »).
 
 ## 4. Le contenu : dix chapitres, 72 leçons
 
@@ -95,6 +101,17 @@ est donc déjà enregistré, et l'élève les retrouvera ensuite.
 
 **Lettres orphelines** (nom choisi par l'utilisateur) : `ا د ذ ر ز و`. Elles s'attachent à la lettre d'avant, jamais à celle d'après ; le dire à chaque
 fois, car le mot seul laisse croire qu'elles ne s'attachent à rien.
+
+**Deux lettres, pas deux accents** (demande de l'utilisateur). Il faut que ce soit dit clairement, une fois pour de bon : `د` et `ض` ne sont pas deux façons de dire la
+même lettre. L'écran principal ouvre le chapitre 8 ; une phrase le prépare aux premiers couples proches (`ه` / `ح` au chapitre 6, `ك` / `ق` au chapitre 7), et le bilan
+du chapitre 8 pose la question. Texte de travail :
+
+> `ض` n'est pas un `د` prononcé plus fort, ni un accent. C'est une autre lettre, avec son nom, son dessin et sa place dans l'alphabet.
+> Change une lettre, et tu changes de mot :
+> `عَدَّ` il a compté / `عَضَّ` il a mordu ; `تِينٌ` des figues / `طِينٌ` de l'argile ; `سَارَ` il a avancé / `صَارَ` il est devenu.
+> La plupart des mots arabes sont bâtis sur trois lettres : chacune compte, quand tu lis et quand tu écris.
+
+C'est le seul endroit où le sens des mots est montré avant la lecture : il est la preuve. Il n'est toujours pas à retenir.
 
 ### Ce qu'il y a dans les leçons
 
@@ -148,7 +165,7 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 8. Lecture : `قَلَمٌ`, `خُبْزٌ`, `غُرْفَةٌ`, `ثَوْبٌ`  9. Bilan
 
 **8. Les quatre lettres lourdes** — `ص ط ض ظ` (8 leçons, 20 cartes)
-1. Léger ou lourd : d'abord l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
+1. Deux lettres, pas deux accents ; puis l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
 6. L'oreille : les quatre couples `س ص`, `ت ط`, `د ض`, `ذ ظ`  7. Lecture : `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ`  8. Bilan : les 28 lettres sont vues
 
 **9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 8 cartes)
@@ -202,6 +219,17 @@ La difficulté monte avec la carte (proposé) :
 | en cours | le nom et la voix | traçant la lettre seule |
 | bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
 
+**Le schéma de la bouche** (demande de l'utilisateur), pour les 14 lettres qui en ont un :
+
+| | Avant de répondre | Dans la correction |
+|---|---|---|
+| **Voir → dire** | carte nouvelle : derrière un bouton « Indice » ; ensuite, plus rien | toujours affiché |
+| **Entendre → retrouver** | carte nouvelle : affiché, à côté du nom ; ensuite, plus rien | toujours affiché |
+
+- Dans le sens « voir », le schéma montré d'office donnerait la moitié de la réponse (le son), et l'élève se jugerait trop bien. D'où le bouton.
+- Un schéma trahit que la lettre est l'une des 14, comme l'a remarqué l'utilisateur. Quand il est affiché, les autres choix sont donc pris parmi ces 14, plus la
+  jumelle légère (`ض` : `د`, `ظ`, `ص`) : il aide à trouver le son, pas à éliminer.
+
 **À la dernière étape, deux boutons** (décision de l'utilisateur) : la voix dit d'abord la lettre seule ; un bouton « Dans un mot » la fait entendre au début
 d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à repérer la lettre, son sens n'est ni donné ni demandé.
 - La lettre cherchée est toujours **la première du mot** : sinon on ne sait pas laquelle écouter. Le mot ne contient pas la lettre jumelle, et n'est écrit
@@ -222,7 +250,7 @@ confiance ici, car son erreur se voit (un point oublié, une boucle à l'envers)
 « savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
 
 **Les noms en lettres latines**, écrits pour un Français : « djîm », « chîn », « khâ », « ghayn ». Deux couples ont le même nom à l'oreille d'un débutant :
-`ه` / `ح` (« hâ ») et `ت` / `ط` (« tâ »). On ajoute un repère : « hâ, le souffle » et « hâ, la gorge serrée » ; « tâ » et « tâ, le t lourd ». Pas d'alphabet
+`ه` / `ح` (« hâ ») et `ت` / `ط` (« tâ »). On ajoute un repère : « hâ, le souffle » et « hâ, la gorge serrée » ; « tâ » et « tâ, la lettre lourde ». Pas d'alphabet
 phonétique international : ce serait un second code à apprendre avant l'arabe.
 
 Les deux cartes d'une même lettre ne tombent jamais dans la même séance : la première donnerait la réponse de la seconde. L'onglet montre aussi les 28
@@ -259,7 +287,11 @@ En pratique : la clé Google n'est que sur l'environnement « language-learning-
 **Autre piste, essayée le 28 décembre : découper la syllabe dans un mot déjà bien dit** (`ضَ` dans `ضَرَبَ`). La voyelle y est naturellement brève, sans nouvel
 enregistrement. Essai pour `د ض ذ ظ`, quatre prises chacune : `tools/ecoute/` les reconnaît toutes (il a appris sur cette même voix), et le deuxième
 formant du « a », qui baisse après une lettre lourde, passe d'environ 1 490 Hz (`د`, `ذ`) à 1 080 (`ض`) et 1 000 (`ظ`), mesuré sur 166 mots. Gemini, lui, ne sait
-pas les distinguer, même dans des mots entiers : inutile ici. L'oreille de l'utilisateur doit confirmer.
+pas les distinguer, même dans des mots entiers : inutile ici. L'utilisateur a fait le test à l'aveugle : 8 sur 10 pour
+`د` / `ض`, 10 sur 10 pour `ذ` / `ظ`. **Décision : on part de ces sons-là.** (Il sait déjà lire ; un débutant fera moins bien, surtout sur `د` / `ض`.)
+
+Sur les 168 syllabes (28 consonnes, trois voyelles, brèves et longues), 148 se trouvent au début d'un mot déjà enregistré ; les 20 autres, presque toutes longues,
+sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à demander à Google. Chaque syllabe découpée reste à écouter une par une.
 
 ## 7. Relecture
 
@@ -272,6 +304,7 @@ les descriptions de sons et les enregistrements sont à faire entendre à une or
 - ~~Deux dispositifs séparés, chacun avec son Réviser ; ni grammaire ni vocabulaire ; comparaison avec les sons du français~~ : décidé (§ 3 à 5).
 - **Le détail des dix chapitres (§ 4) : en discussion.** Ni maquette ni code avant son accord.
 - ~~Les trois étapes du sens 2, le nom qui disparaît à la fin, le bouton « Dans un mot »~~ : décidé (§ 5).
+- ~~Les sons : syllabes découpées dans les mots déjà enregistrés ; le schéma dans les cartes ; l'écran « Deux lettres, pas deux accents »~~ : décidé (§ 3 à 6).
 - Les points « à confirmer » du § 5, et la description de `ض` (§ 3).
 
 Ensuite : maquette de la fiche de lettre et du tracé, chapitre 1 complet essayé par un vrai débutant, puis les neuf autres.
