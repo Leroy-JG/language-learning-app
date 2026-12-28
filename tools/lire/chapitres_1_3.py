@@ -10,7 +10,7 @@ def chapitre_1() -> Chapitre:
     l.note("De droite à gauche", {"dessin": "sens"}, "En arabe, on commence à droite et on avance vers la gauche.")
     l.lettre("ba", "بَ", "Son corps ressemble à un bol, avec un point dessous.")
     l.trace("ba")
-    l.note("Et le « a » ?", "« a », « i » et « ou » sont de petits signes posés sur la lettre. Un trait au-dessus se dit « a ».", [("بَ", "« ba »")])
+    l.note("Et le « a » ?", "« a », « i » et « ou » sont de petits signes, au-dessus ou au-dessous de la lettre. Un trait au-dessus se dit « a ».", [("بَ", "« ba »")])
     l.question("Où se pose le point de {ar|ب} ?", "Dessous", "Dessus", ar="ب")
     l.trouve("Touche toutes les {ar|ب}", "ب ت ن ب ل ب ح ب م", "ب")
     l.question("Que dit le petit trait au-dessus ?", "« a »", "« i »", ar="بَ", pourquoi="Un trait au-dessus : « a ». Tu verras le « i » à la prochaine leçon.")
@@ -38,7 +38,7 @@ def chapitre_1() -> Chapitre:
     l.lettre("lam", "لَ لِ لُ", "Un grand trait, puis un crochet qui descend sous la ligne.")
     l.trace("lam")
     l.ecoute("لَ نَ بَ")
-    l.note("Elles se donnent la main", {"dessin": "attache", "ar": "لبن"}, "Dans un mot, les lettres s'attachent l'une à l'autre.")
+    l.note("Elles se donnent la main", {"dessin": "attache", "ar": "لبن"}, "Dans un mot, la plupart des lettres s'attachent l'une à l'autre.")
     l.note("La tête reste, la queue tombe", "Attachée à la suivante, une lettre perd sa queue. Ses points ne bougent pas : ce sont eux qu'il faut regarder.",
            [("ب" + T, "au début"), (T + "ب" + T, "au milieu"), (T + "ب", "à la fin")])
     l.trace("ba", "debut milieu fin")
@@ -90,7 +90,7 @@ def chapitre_1() -> Chapitre:
     l.assemble("لَ بَ نٌ", "بُ ا")
     l.relie("Relie chaque mot à ses lettres", "بَابٌ|ب ا ب", "لَبَنٌ|ل ب ن", "نَابٌ|ن ا ب")
     l.vois("لَا لَ نَا")
-    l.lis("نَابٌ=une canine (la dent pointue)", "بَالٌ=l'esprit")
+    l.lis("نَابٌ=une canine (la dent pointue)", "بَالٌ=un état d'esprit")
     l.trace("lam", memoire=True)
 
     l = c.lecon("Bilan du chapitre 1", "review")
@@ -113,7 +113,7 @@ def chapitre_1() -> Chapitre:
 
 
 def chapitre_2() -> Chapitre:
-    c = Chapitre(2, "S'arrêter sur une lettre", "Lire {ar|مَنْ}, « qui ? », et {ar|بِنْتٌ}, « une fille ».")
+    c = Chapitre(2, "Une lettre sans voyelle", "Lire {ar|مَنْ}, « qui ? », et {ar|بِنْتٌ}, « une fille ».")
 
     l = c.lecon("La lettre {ar|م}", "letter", "م", "mim")
     l.lettre("mim", "مَ مِ مُ", "Une petite boucle fermée, puis une queue qui descend.")
@@ -162,15 +162,15 @@ def chapitre_2() -> Chapitre:
     l.trace("ta", memoire=True)
 
     l = c.lecon("Le petit rond : pas de voyelle", "sign", "مْ", "sukun")
-    l.note("On s'arrête", "Un petit rond au-dessus : la lettre n'a pas de voyelle. On la dit seule, et on s'arrête dessus.", [("مَنْ", "« mane »"), ("مِنْ", "« mine »")])
-    l.ecoute("مَنْ مَنَ", "Le petit rond : on s'arrête sur {ar|ن}.")
+    l.note("Rien après la lettre", "Un petit rond au-dessus : la lettre n'a pas de voyelle. On la dit juste après le son d'avant, sans rien ajouter.", [("مَنْ", "« mane »"), ("مِنْ", "« mine »")])
+    l.ecoute("مَنْ مَنَ", "Le petit rond : pas de voyelle après {ar|ن}.")
     l.ecoute("مِنْ مَنْ", "Le trait est dessous : « i ».")
     l.vois("مَنْ مِنْ")
     l.trouve("Touche toutes les lettres sans voyelle", "نْ بَ مْ لُ تْ دِ بْ مُ", "نْ مْ تْ بْ")
     l.note("Une fille", "{ar|ن} porte le petit rond : « bine », puis « toun ».", [("بِنْتٌ", "« bine-toun »")])
     l.assemble("بِ نْ تٌ", "دَ", fr="une fille")
     l.question("Que veut dire le petit rond ?", "Pas de voyelle", "« ou »", "« oun »", ar="نْ")
-    l.ecoute("بَلْ بَلَ", "Le petit rond : on s'arrête sur {ar|ل}.")
+    l.ecoute("بَلْ بَلَ", "Le petit rond : pas de voyelle après {ar|ل}.")
     l.pareil("مِنْ", "مِنْ")
     l.assemble("مَ نْ", "نِ", fr="qui ?")
     l.lis("مَنْ=qui ?", "مِنْ=de", "بِنْتٌ")

@@ -20,7 +20,7 @@ def L(id, ar, nom, son, mots_formes, syllabes, mots="", pres="", dessin="", gest
             trace = None if ar == "م" and n in ("milieu", "fin") else f"{ar}.{n}"
             place = "seule, ou au début d'un mot" if ar in ORPHELINES and n == "seule" else "après une lettre qui l'attache" if ar in ORPHELINES else PLACES[n]
             formes.append(dict(id=n, show=montre[n], place=place, word=None if m == "-" else m, trace=trace))
-    d = dict(id=id, ar=ar, name=nom, hint=repere, sound=son, gesture=geste, mouth=ar if geste else None, orphan=ar in ORPHELINES, forms=formes,
+    d = dict(id=id, ar=ar, name=nom, hint=repere, sound=son, gesture=geste, mouth=ar if geste else None, forms=formes,
              syllables=syllabes.split(), words=mots.split(), near=pres.split(), look=dessin.split(), keepsName=garde_nom)
     return {k: v for k, v in d.items() if v not in (None, False) or k in ("id",)}
 
@@ -72,8 +72,8 @@ LETTRES = [
       formes=[dict(id="seule", show="ء", place="posée sur la ligne", word="مَاءٌ", trace="ء.seule"),
               dict(id="alif_haut", show="أ", place="posée sur un {ar|ا}", word="أَبٌ", sound="أَ"),
               dict(id="alif_bas", show="إ", place="sous un {ar|ا} : elle porte toujours un « i »", word="إِلَى", sound="إِ"),
-              dict(id="madda", show="آ", place="suivie d'un « a » long : une vague sur un {ar|ا}", word="آخَرُ", sound="آ"),
-              dict(id="waw", show="ؤ", place="posée sur un {ar|و}", word="سُؤَالٌ", sound="أُ"),
+              dict(id="madda", show="آ", place="avec un « a » long : une vague sur un {ar|ا}", word="آخَرُ", sound="آ"),
+              dict(id="waw", show="ؤ", place="posée sur un {ar|و}", word="سُؤَالٌ", sound="أَ"),
               dict(id="ya", show="ئ" + T, place="posée sur le corps d'un {ar|ي}, sans ses points", word="طَائِرَةٌ", sound="إِ")]),
     L("tamarbuta", "ة", "tâ marboûta", "Elle se dit « t », comme {ar|ت}. Si l'on s'arrête sur le mot, il ne reste qu'un léger souffle.", "", "سَمَكَةٌ بَقَرَةٌ شَجَرَةٌ", "", "ha maqsura", "ha ta",
       garde_nom=True,
@@ -118,7 +118,7 @@ SIGNES = [
     S("damma", "le « ou » bref", "la damma", "Une petite boucle au-dessus : « ou », très court. Jamais « u ».", syll(U, [A, I, U + "و"])),
     S("a_long", "le « a » long", None, "Le trait du « a », puis {ar|ا} : le « a » dure deux fois plus longtemps.", syll(A + "ا", [A, I + "ي", U + "و"])),
     S("tanwin_oun", "« oun »", "le tanwin", "La petite boucle du « ou », prolongée par un crochet, à la fin d'un mot : « oun ».", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ")),
-    S("sukun", "pas de voyelle", "le sukoûn", "Un petit rond : la lettre se dit seule, on s'arrête dessus.",
+    S("sukun", "pas de voyelle", "le sukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",
       mots("مَنْ/مَنَ/مَنُ | مِنْ/مِنَ/مِنُ | بِنْتٌ/بِنَتٌ/بِنُتٌ | بَلْ/بَلَ/بَلُ | لَمْ/لَمَ/لَمُ | كَمْ/كَمَ/كَمُ | عَنْ/عَنَ/عَنُ | قَدْ/قَدَ/قَدُ")),
     S("ou_long", "le « ou » long", None, "La petite boucle, puis {ar|و} sans signe : le « ou » dure.", syll(U + "و", [U, A + "ا", I + "ي"])),
     S("i_long", "le « i » long", None, "Le trait dessous, puis {ar|ي} sans signe : le « i » dure.", syll(I + "ي", [I, A + "ا", U + "و"])),
@@ -135,8 +135,8 @@ SIGNES = [
     S("petit_alif", "le petit alif", None, "Un petit {ar|ا} au-dessus : un « a » long, comme avec un vrai {ar|ا}.", mots("هٰذَا | ذٰلِكَ | هٰذِهِ | لٰكِنْ"), False),
     S("article_lune", "{ar|ال} : on entend le « l »", None, "Devant cette lettre, le « l » se dit : « al- ».", mots("الْبَيْتُ | الْقُرْآنُ | الْكُتُبُ | الْكَلَامُ | الْيَمَنُ | الْهِنْدُ"), False),
     S("article_soleil", "{ar|ال} : le « l » se tait", None, "Une chadda sur la lettre d'après : le « l » ne se dit pas, on appuie sur elle.",
-      mots("الشَّمْسَ | السَّلَامُ | الطَّالِبُ | الصِّينُ | النَّبِيُّ | الرَّبِيعُ"), False),
-    S("liaison", "le {ar|ا} qui disparaît", None, "Quand un mot précède, le {ar|ا} du début ne se dit plus : on enchaîne.",
+      mots("السَّلَامُ | الطَّالِبُ | الصِّينُ | النَّبِيُّ | الرَّبِيعُ"), False),
+    S("liaison", "le {ar|ا} qui disparaît", None, "Quand un mot précède, le {ar|ا} de {ar|ال} ne se dit plus : on enchaîne.",
       mots("يَوْمُ السَّبْتِ | يَوْمُ الْجُمُعَةِ | يَوْمُ الْأَحَدِ | إِلَى اللِّقَاءِ"), False),
     S("tanwin_an", "« ane »", "le tanwin", "Deux petits traits au-dessus, le plus souvent suivis d'un {ar|ا} : « ane ».",
       [dict(ar=c + AN + "ا", others=[c + A, c + A + "ا", c + UN, c + IN]) for c in "بجدرسفقلمني"]),

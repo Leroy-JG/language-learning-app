@@ -24,8 +24,6 @@ data class Letter(
     val gesture: String? = null,
     /** Clé du schéma de la bouche ([Mouth.letters]). */
     val mouth: String? = null,
-    /** Lettre orpheline : elle s'attache à la lettre d'avant, jamais à celle d'après. */
-    val orphan: Boolean = false,
     val forms: List<LetterForm>,
     /** Les syllabes qui font entendre son son. */
     val syllables: List<String>,

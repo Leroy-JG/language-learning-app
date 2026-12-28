@@ -29,7 +29,8 @@ private fun SessionKind.studyKind(screen: Screen?): StudyKind = when (this) {
     is SessionKind.FullReview -> when (modules[screen?.id]) {
         CardKind.GRAMMAR -> StudyKind.GRAMMAR
         CardKind.CONJUGATION -> StudyKind.CONJUGATION
-        CardKind.ITEM, CardKind.READING, null -> StudyKind.VOCABULARY
+        CardKind.READING -> StudyKind.LETTERS
+        CardKind.ITEM, null -> StudyKind.VOCABULARY
     }
 }
 
@@ -44,7 +45,7 @@ fun rememberStudyTimer(kind: SessionKind, screen: Screen?): Modifier = rememberS
 
 /** Le temps passé dans « Lire l'arabe » : ses leçons comptent avec les leçons, ses cartes avec les révisions de vocabulaire. */
 @Composable
-fun rememberReadingTimer(review: Boolean = false): Modifier = rememberStudyTimer(if (review) StudyKind.VOCABULARY else StudyKind.LESSONS)
+fun rememberReadingTimer(review: Boolean = false): Modifier = rememberStudyTimer(if (review) StudyKind.LETTERS else StudyKind.LESSONS)
 
 @Composable
 private fun rememberStudyTimer(studyKind: StudyKind): Modifier {

@@ -54,7 +54,7 @@ def chapitre_7() -> Chapitre:
     l.trace("qaf", memoire=True)
 
     l = c.lecon("L'oreille : {ar|ك} ou {ar|ق} ?", "ear")
-    l.note("Deux lettres sans rapport", "Pour nous, deux « k ». Pour un Arabe, deux lettres aussi différentes que « b » et « m ».", [("كُلْ", "mange !"), ("قُلْ", "dis !")])
+    l.note("Deux lettres bien différentes", "Pour nous, deux « k ». Pour un Arabe, deux lettres aussi différentes que « b » et « m ».", [("كُلْ", "mange !"), ("قُلْ", "dis !")])
     l.pareil("كَ", "قَ", "Le second se dit plus au fond.")
     l.ecoute("قَ كَ")
     l.pareil("قُ", "قُ")
@@ -280,7 +280,7 @@ def chapitre_9() -> Chapitre:
 
     l = c.lecon("{ar|الْبَيْتُ} : on entend le « l »", "sign", "الْ", "article_lune")
     l.note("Deux lettres au début", "Beaucoup de mots commencent par {ar|ال}. On lit « al- », collé au mot.", [("الْبَيْتُ", "« al-baïtou »"), ("الْكُتُبُ", "« al-koutoubou »")])
-    l.note("Le petit rond t'aide", "Le {ar|ل} porte le petit rond : il se dit, et on s'arrête dessus.", [("الْقُرْآنُ", "« al-qour'ânou »")])
+    l.note("Le petit rond t'aide", "Le {ar|ل} porte le petit rond : il se dit, sans voyelle.", [("الْقُرْآنُ", "« al-qour'ânou »")])
     l.ecoute("الْبَيْتُ بَيْتٌ")
     l.vois("الْكَلَامُ الْقُرْآنُ الْبَيْتُ")
     l.assemble("ا لْ بَ يْ تُ", "لِ", fr="la maison")
@@ -301,7 +301,7 @@ def chapitre_9() -> Chapitre:
     l.assemble("ا ل سَّ لَ ا مُ", "لْ", fr="la paix")
     l.ecoute("الرَّبِيعُ الصِّينُ الْيَمَنُ")
     l.question("Dans quel mot entends-tu le « l » ?", "الْقَمَرُ", "الشَّمْسُ", "النَّجْمُ", arabe=True, pourquoi="{ar|الْقَمَرُ} : petit rond sur le {ar|ل}.")
-    l.relie("Relie chaque début à sa lecture", "الْقَ|« al-qa »", "الشَّ|« ach-cha »", "النَّ|« ann-na »", "الْبَ|« al-ba »")
+    l.relie("Relie chaque début à sa lecture", "الْقَ|« al-qa »", "الشَّ|« ach-cha »", "النَّ|« ane-na »", "الْبَ|« al-ba »")
     l.lis("السَّلَامُ=la paix", "الطَّالِبُ=l'étudiant", "الصِّينُ=la Chine", "الرَّبِيعُ=le printemps")
 
     l = c.lecon("Le {ar|ا} qui disparaît", "sign", "ُ ال", "liaison")
@@ -309,7 +309,7 @@ def chapitre_9() -> Chapitre:
     l.ecoute("يَوْمُ|الْأَحَدِ يَوْمُ|السَّبْتِ")
     l.question("Entre ces deux mots, le {ar|ا}…", "ne se dit pas", "se dit « a »", ar="يَوْمُ الْأَحَدِ", son="يَوْمُ الْأَحَدِ")
     l.vois("يَوْمُ|السَّبْتِ يَوْمُ|الْأَحَدِ")
-    l.note("Même chose avec les petits mots", "Un « a » long juste avant devient court : on glisse vers le {ar|ل}.", [("إِلَى اللِّقَاءِ", "« ilal-liqâ'i » : au revoir")])
+    l.note("Même chose avec les petits mots", "Un « a » long juste avant devient court, et l'on glisse vers la lettre qu'on entend ensuite.", [("إِلَى اللِّقَاءِ", "« ilal-liqâ'i » : au revoir")])
     l.ecoute("إِلَى|اللِّقَاءِ يَوْمُ|الْجُمُعَةِ")
     l.question("Que lis-tu ici ?", "« yaoumous-sabti »", "« yaoumou as-sabti »", "« yaoumou al-sabti »", ar="يَوْمُ السَّبْتِ", pourquoi="On enchaîne, et le « l » se tait devant {ar|س}.")
     l.ecoute("يَوْمُ|الْجُمُعَةِ يَوْمُ|السَّبْتِ يَوْمُ|الْأَحَدِ")
@@ -402,7 +402,7 @@ def chapitre_10() -> Chapitre:
     l.lis("طَالِبٌ", "قَلَمٌ", "يَوْمٌ")
 
     l = c.lecon("Toutes les formes", "read", f"{T}ه{T}")
-    l.note("Rien que tes yeux", "Une lettre, quatre dessins. Voyons si plus aucun ne te surprend.")
+    l.note("Rien que tes yeux", "Une lettre, jusqu'à quatre dessins. Voyons si plus aucun ne te surprend.")
     l.relie("Relie les deux formes d'une même lettre", f"ع|{T}ع{T}", f"ه|ه{T}", f"ك|ك{T}", f"ي|{T}ي{T}")
     l.trouve("Touche toutes les {ar|ي}", f"ي{T} {T}ي ى {T}ي{T} ت{T} ي ئ{T} {T}ن{T} {T}ث{T}", f"ي{T} {T}ي {T}ي{T} ي")
     l.relie("Relie les deux formes d'une même lettre", f"ج|{T}ج{T}", f"س|{T}س", f"غ|{T}غ{T}", f"م|م{T}")
@@ -421,6 +421,8 @@ def chapitre_10() -> Chapitre:
     l.ecoute("هٰذَا|مَكْتَبٌ. هٰذِهِ|غُرْفَةٌ.")
     l.lis("الْبَيْتُ هُنَا.=La maison est ici.", "الْوَلَدُ جَالِسٌ.=Le garçon est assis.")
     l.vois("الْبَابُ|مُغْلَقٌ. الْبَيْتُ|هُنَا.")
+    l.note("Deux petits mots à part", "Dans {ar|أَنَا}, « je », le dernier {ar|ا} ne s'entend pas quand la phrase continue.", [("أَنَا طَالِبٌ.", "« ana tâliboun »")],
+           "Le premier {ar|ا} de {ar|اسْمُكَ}, « ton nom », disparaît après un autre mot, comme celui de {ar|ال}.", [("مَا اسْمُكَ؟", "« masmouka »")])
     l.lis("أَنَا طَالِبٌ.=Je suis étudiant.", "مَا اسْمُكَ؟=Quel est ton nom ?")
     l.ecoute("أَنَا|طَالِبٌ. أَنَا|جَوْعَانُ.")
     l.question("Dans cette phrase, le {ar|ل} de {ar|ال}…", "s'entend", "se tait", ar="الْبَيْتُ هُنَا.", son="الْبَيْتُ هُنَا.")
@@ -433,7 +435,7 @@ def chapitre_10() -> Chapitre:
     l.lis("مَنْ بِالْبَابِ؟=Qui est à la porte ?")
     l.lis("أَهْلًا وَسَهْلًا.=Bienvenue.", "كَيْفَ حَالُكَ؟=Comment vas-tu ?")
     l.lis("الْحَمْدُ لِلَّهِ.=La louange est à Allah.", "مَا اسْمُكَ؟=Quel est ton nom ?")
-    l.lis("اِسْمِي مُحَمَّدٌ.=Mon nom est Muḥammad.")
+    l.lis("اِسْمِي مُحَمَّدٌ.=Mon nom est Mouhammad.")
     l.ecoute("كَيْفَ|حَالُكَ؟ مَا|اسْمُكَ؟")
     l.ecoute("مَنْ|بِالْبَابِ؟ مَا|هٰذَا؟")
     l.vois("اِسْمِي|مُحَمَّدٌ. أَنَا|طَالِبٌ.")
@@ -460,5 +462,5 @@ def chapitre_10() -> Chapitre:
     l.trace("ayn", memoire=True)
     l.trace("kaf", "seule debut", memoire=True)
     l.lis("هٰذَا مَكْتَبٌ.=C'est un bureau.", "الْوَلَدُ جَالِسٌ.=Le garçon est assis.")
-    l.note("Tu sais lire l'arabe", "Tu peux lire n'importe quel mot écrit avec ses voyelles. Le reste, c'est de la vitesse : elle vient en lisant.", "Le premier cours t'attend. Ses premiers mots, tu les connais déjà : {ar|بَابٌ}, {ar|بَيْتٌ}, {ar|قَلَمٌ}.")
+    l.note("Tu sais lire l'arabe", "Tu peux lire presque tous les mots écrits avec leurs voyelles. Le reste, c'est de la vitesse : elle vient en lisant.", "Le premier cours t'attend. Ses premiers mots, tu les connais déjà : {ar|بَابٌ}, {ar|بَيْتٌ}, {ar|قَلَمٌ}.")
     return c

@@ -65,6 +65,7 @@ import io.github.leroyjg.arabe.engine.RegularityDay
 import io.github.leroyjg.arabe.engine.RegularityMonth
 import io.github.leroyjg.arabe.engine.StudyKind
 import io.github.leroyjg.arabe.engine.splitMinutes
+import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.FigureRow
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -262,6 +263,7 @@ private fun StudyKind.label(): Int = when (this) {
     StudyKind.VOCABULARY -> R.string.review_vocabulary
     StudyKind.GRAMMAR -> R.string.review_grammar
     StudyKind.CONJUGATION -> R.string.review_conjugation
+    StudyKind.LETTERS -> R.string.review_letters
 }
 
 /** La marge des lignes de détail : sous le mot, pas sous le point de calame. */
@@ -354,6 +356,24 @@ private fun LessonsDone(course: Course, ids: List<String>) {
             lessons.filter { it.file.title != label }.forEach { RichText(it.file.title, style = style, color = soft) }
         }
     }
+    LettersDone(ids, style, soft)
+}
+
+/** Les leçons de « Lire l'arabe » de ce jour-là. */
+@Composable
+private fun LettersDone(ids: List<String>, style: TextStyle, color: Color) {
+    val reading = LocalAppContainer.current.content.reading.collectAsStateWithLifecycle().value ?: return
+    val lessons = remember(reading, ids) { ids.distinct().mapNotNull { reading.lesson(it) } }
+    lessons.groupBy { reading.chapterOf(it.id)!! }.forEach { (chapter, done) ->
+        Column(Modifier.padding(start = DetailStart, bottom = 8.dp)) {
+            Text(
+                stringResource(R.string.regularity_chapter, stringResource(R.string.reading_title), stringResource(R.string.chapter_label, chapter.number).replaceFirstChar { it.lowercase(Locale.FRENCH) }),
+                style = style.copy(fontWeight = FontWeight.SemiBold),
+                color = color,
+            )
+            done.forEach { RichText(it.title, style = style, color = color, keepHarakat = true) }
+        }
+    }
 }
 
 /** Ce qu'a fait réviser une séance de l'historique ; null pour une leçon. Une révision d'un seul point de grammaire porte l'id de ce point. */
@@ -362,6 +382,7 @@ private fun reviewKind(activityId: String): StudyKind? {
     return when (activityId.removePrefix(ProgressRepository.REVIEW_PREFIX)) {
         ReviewKind.VOCABULARY -> StudyKind.VOCABULARY
         ReviewKind.CONJUGATION -> StudyKind.CONJUGATION
+        ReadingCourse.DIR -> StudyKind.LETTERS
         else -> StudyKind.GRAMMAR
     }
 }

@@ -101,7 +101,7 @@ def chapitre_4() -> Chapitre:
     l.assemble("كِ تَ ا بٌ", "تُ كَ")
     l.ecoute("جَمَلٌ جَبَلٌ رَجُلٌ")
     l.relie("Relie chaque lettre à sa forme du début", f"ج|ج{T}", f"ك|ك{T}", f"ف|ف{T}", f"ي|ي{T}")
-    l.question("Que fait la chadda ?", "On appuie sur la lettre", "On s'arrête sans voyelle", "On allonge la voyelle", ar="بَّ")
+    l.question("Que fait la chadda ?", "On appuie sur la lettre", "La lettre n'a pas de voyelle", "On allonge la voyelle", ar="بَّ")
     l.ecoute("فِي فِ فُو فَا")
     l.vois("كَلْبٌ كِتَابٌ جَدٌّ")
     l.assemble("سُ كَّ رٌ", "كِ دُ")
@@ -143,7 +143,7 @@ def chapitre_5() -> Chapitre:
     l.ecoute("آ أَ إِ أُ")
     l.assemble("سُ ؤَ ا لٌ", "وَ", fr="une question")
     l.vois("سُؤَالٌ مَاءٌ إِمَامٌ")
-    l.lis("سُؤَالٌ", "أَنَا=moi, je", "أَنْتَ=toi")
+    l.lis("سُؤَالٌ", "أَنَا=moi, je", "أَنْتَ=toi (à un homme)")
 
     l = c.lecon("{ar|ه} : un simple souffle", "letter", "ه", "ha")
     l.lettre("ha", "هَ هِ هُ", "Une petite goutte ronde.")
@@ -257,8 +257,8 @@ def chapitre_6() -> Chapitre:
     l.trace("hha", memoire=True)
 
     l = c.lecon("L'oreille : {ar|ه} ou {ar|ح} ?", "ear")
-    l.note("Deux lettres, deux mots", "Pour une oreille française, elles se ressemblent. Pour un Arabe, ce sont deux lettres sans rapport : remplacer l'une par l'autre change le mot.",
-           [("نَهَرَ", "il a repoussé"), ("نَحَرَ", "il a immolé un chameau")])
+    l.note("Deux lettres, deux mots", "Pour une oreille française, elles se ressemblent. Pour un Arabe, ce sont deux lettres bien différentes : remplacer l'une par l'autre change le mot.",
+           [("نَهَرَ", "il a grondé"), ("نَحَرَ", "il a immolé un chameau")])
     l.pareil("هَ", "حَ", "Le second frotte dans la gorge.")
     l.ecoute("حَ هَ")
     l.pareil("حُ", "حُ")
