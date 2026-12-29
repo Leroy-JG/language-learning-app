@@ -347,6 +347,9 @@ Il a fallu trois essais pour y arriver :
 
 La même demande redonne la même lecture ; un pour cent de vitesse en moins la change. Un point d'exclamation fait souvent crier la voix.
 
+Les 1 266 lectures brutes sont sur la branche `claude/lire-voix` (dossier `tools/lire/voix/essais/`, jamais fusionnée) : pour en préférer une autre, la prendre là, sans rien redemander. Quatre lectures
+de « bâ' » ont été proposées à l'utilisateur le 29 décembre : `nom-ba.43.5` (dans l'app), `48.5` (plus longue), `35.3` (plus vive) et `29.4` (plus rapide).
+
 **Des voix humaines libres de droits ?** L'utilisateur en voulait. Ce qu'on a trouvé le 28 décembre :
 
 | Banque | Ce qu'elle a | Pourquoi elle ne sert pas |
