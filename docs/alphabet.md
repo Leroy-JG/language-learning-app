@@ -343,7 +343,8 @@ Il a fallu trois essais pour y arriver :
   « ih » de l'utilisateur. À 45 dB, on ne l'entend plus ;
 - **la mélodie monte puis redescend, comme dans « noûn »**, que l'utilisateur trouve bien prononcé (et qui arrive premier avec ces critères) ;
 - un second auditeur (le modèle de `tools/second_lecteur.py`), qui ne sait pas quel nom il entend, l'écrit juste, le trouve naturel et entend une voyelle longue. Un seul son par demande : par paquets,
-  il mélange ses réponses. Il n'entend pas `ث`, `ظ` et `غ` : pour elles, on a vérifié à la mesure (le deuxième formant) que la consonne se fait au bon endroit.
+  il mélange ses réponses. Il ne distingue pas `ث` de `ف`, `ظ` de `ذ`, `غ` de `ر`, même quand on lui donne le choix entre les deux. Pour `ث` et `ظ`, la mesure (le deuxième formant) dit que la
+  consonne se fait au bon endroit ; `غ` est resté celui d'avant. **Ces trois noms sont les premiers à faire écouter par une oreille compétente.**
 
 La même demande redonne la même lecture ; un pour cent de vitesse en moins la change. Un point d'exclamation fait souvent crier la voix.
 
