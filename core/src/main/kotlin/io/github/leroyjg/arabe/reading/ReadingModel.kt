@@ -147,6 +147,9 @@ sealed interface ReadingScreen {
 /** Un écran où l'on répond ; raté, il revient à la fin de la leçon. */
 sealed interface ReadingExercise : ReadingScreen
 
+/** Vrai si l'app note cet écran : une question, ou une lettre tracée de mémoire. */
+val ReadingScreen.graded: Boolean get() = this is ReadingExercise || (this is TraceScreen && memory)
+
 /** Une explication, une idée à la fois. */
 @Serializable
 @SerialName("note")
@@ -206,7 +209,7 @@ data class MouthScreen(
 @SerialName("forms")
 data class FormsScreen(override val id: String, val letter: String, val forms: List<String>, val text: String? = null) : ReadingScreen
 
-/** Tracer au doigt. [memory] : sans modèle, puis on compare. */
+/** Tracer au doigt. [memory] : sans modèle ; l'app vérifie le dessin ([Handwriting]), et une forme ratée revient à la fin de la leçon. */
 @Serializable
 @SerialName("trace")
 data class TraceScreen(override val id: String, val letter: String, val forms: List<String>, val memory: Boolean = false) : ReadingScreen

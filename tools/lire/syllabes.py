@@ -6,6 +6,7 @@ l'entende ; et parfois la voyelle seule (« a », « i », « ou »).
 
     python3 tools/lire/syllabes.py --sec        ce qui serait demandé, sans rien envoyer
     python3 tools/lire/syllabes.py --demander   chaque syllabe de treize à quinze façons, dans tools/lire/voix/syllabes/ (il faut la clé de la voix, docs/alphabet.md § 6)
+    python3 tools/lire/syllabes.py --demander --encore "dad-i zza-i"   d'autres façons pour celles-là, quand aucune ne convient
     python3 tools/lire/syllabes.py --garder     garde les meilleures : app/src/main/assets/audio/lire/, content/lire/sons.json, et leur recette dans tools/lire/voix/syllabes.json
 
 Pourquoi tant de façons : demandée telle quelle, une syllabe sort souvent fausse (« مَ » : un bruit ; « بِ » : presque « ba »). La prononciation imposée en alphabet
@@ -69,6 +70,26 @@ def recettes(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple
     return [("api", n, api + v[0] + "n", (-25, -12)), ("noun", n, None, (-25, -12)), ("noun-point", n + ".", None, (-25, -12)), ("trois", f"{n}، {n}، {n}.", None, (-25, -12))]
 
 
+def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple[int, ...]]]:
+    """D'autres façons et d'autres vitesses, quand aucune des premières ne convient. `vite` : la voix ne sait pas dire « ẓi » ni « ḍi » seuls, mais elle dit bien
+    « ẓî » et « ḍî » ; dite sans traîner, la longue devient brève, avec la bonne lettre."""
+    s, nue = ecrit(l, v), lettre(l, v)
+    if v in sons.BREVES:
+        longue = ecrit(l, v + v)
+        trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
+        r = [("vite", longue, None, (-20, -10, 0, 10, 20)), ("vite-point", longue + ".", None, (-15, 0, 15)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-10, 5, 20)), ("vite-trio", trio, None, (-5, 10)),
+             ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
+        return [(n, x or next(y for m, y, _, _ in recettes(l, son, v) if m == n), a, k) for n, x, a, k in r]
+    if v in sons.LONGUES:
+        trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
+        return [("nue", s, None, (-35, -40, -50, -60)), ("point", s + ".", None, (-40, -45, -55)), ("etiree", s + s[-1], None, (-35, -45, -55)), ("etiree-point", s + s[-1] + ".", None, (-40, -50)),
+                ("trois", f"{s}، {s}، {s}.", None, (-35, -45, -55)), ("trio", trio, None, (-35, -45, -55)), ("api", s, API[son] + v[0] + "ː", (-40, -50))]
+    n = nue + sons.BREVES[v[0]] + "نْ"
+    trio = "، ".join(lettre(l, w) + sons.BREVES[w] + "نْ" for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
+    return [("noun", n, None, (-30, -18, -5)), ("noun-point", n + ".", None, (-32, -18, -5)), ("trois", f"{n}، {n}، {n}.", None, (-32, -18, -5)), ("trio", trio, None, (-25, -12, 0)),
+            ("tanwin", s + ".", None, (-25, -10)), ("vite", lettre(l, v) + sons.LONGUES[v[0] * 2] + "نْ", None, (0, 15))]
+
+
 def seules() -> list[tuple[str, str, str | None, int]]:
     """La voyelle seule."""
     out = []
@@ -88,6 +109,16 @@ def utiles() -> list[tuple[str, str, str, str]]:
 
     dites = {v for f in (sons.ASSETS / "content/lire").glob("*.json") if f.name != "sons.json" for v in valeurs(json.loads(f.read_text(encoding="utf-8")))}
     return [(f"{nom}-{v}", l, son, v) for nom, l, son in sons.LETTRES for v in (*sons.BREVES, *sons.LONGUES, *sons.TANWIN) if ecrit(l, v) in dites]
+
+
+def encore(noms: str) -> list[tuple[str, str, str | None, int]]:
+    """D'autres lectures de ces syllabes (« dad-i zza-i ») ; « voy-a » : de la voyelle seule."""
+    out = [(f"{f}.{r}.{t:+d}", texte, api, t) for f, l, son, v in utiles() if f in noms.split() for r, texte, api, vitesses in recettes_encore(l, son, v) for t in vitesses]
+    for v, s in (("a", "أَ"), ("i", "إِ"), ("u", "أُ")):
+        if f"voy-{v}" in noms.split():
+            out += [(f"voy-{v}.{r}.{t:+d}", texte, api, t) for f, l, son, w in [("", "أ", "?", v)] for r, texte, api, vitesses in recettes_encore(l, son, w) for t in vitesses]
+            out += [(f"voy-{v}.api-claire.{t:+d}", s, {"a": "æ", "i": "i", "u": "u"}[v], t) for t in (-30, -20, -10, 0)]
+    return out
 
 
 def toutes() -> list[tuple[str, str, str | None, int]]:
@@ -135,7 +166,9 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
 
 # ---------------------------------------------------------------- le choix
 
-LISTES = {"trois", "trio"}  # la voix dit trois syllabes, séparées par un silence : on garde la dernière, dont la mélodie redescend
+# Écartées : la syllabe fermée par une hamza (« بَأْ », sèche et criée) ou par un « h » (« بَهْ », qu'on entend).
+ECARTEES = {"fermee", "api-fermee", "souffle", "cri"}
+LISTES = {"trois", "trio", "vite-trois", "vite-trio"}  # la voix dit trois syllabes, séparées par un silence : on garde la dernière, dont la mélodie redescend
 DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
 LOURDES, GORGE = "صضطظ", "حع"
 
@@ -233,7 +266,7 @@ def choisir(lectures: list[dict], n: int) -> list[dict]:
 
 def garder() -> int:
     """Écoute chaque lecture, garde les meilleures, et refait la liste des sons de l'app."""
-    prises = [f for f in sorted(ESSAIS.glob("*.webm")) if not f.stem.endswith(".fini")]
+    prises = [f for f in sorted(ESSAIS.glob("*.webm")) if not f.stem.endswith(".fini") and f.stem.split(".")[1] not in ECARTEES]
     par_nom: dict[str, list[dict]] = defaultdict(list)
     with ProcessPoolExecutor(4, initializer=sons._pret) as ex:
         for m in ex.map(mesurer, prises, chunksize=8):
@@ -269,10 +302,11 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
+    p.add_argument("--encore", default="", metavar="SYLLABES", help="avec --demander ou --sec : d'autres lectures de ces syllabes")
     p.add_argument("--garder", action="store_true")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(toutes(), a.sec)
+        return demander(encore(a.encore) if a.encore else toutes(), a.sec)
     if a.garder:
         return garder()
     p.print_help()

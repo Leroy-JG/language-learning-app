@@ -441,7 +441,9 @@ en quelques millisecondes 48 points répartis sur le dessin aux formes de toutes
 - **Où** : dans les leçons, quand on trace de mémoire, et dans Réviser, quand une carte demande de tracer. Pas dans « Écris cinq fois ».
 - **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la
   lettre noûn. ») ; ou rien, quand elle hésite : l'élève compare. Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
-- **Le sens du geste n'est pas jugé**, seulement le résultat. Une leçon continue quoi qu'elle en pense.
+- **Une lettre mal tracée est une erreur comme une autre** (demande de l'utilisateur, 29 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules formes ratées ; dans Réviser,
+  la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe ; quand elle hésite, rien n'est compté.
+- **Le sens du geste n'est pas jugé**, seulement le résultat.
 - **Réglages** (`GOOD`, `OTHER`) : mieux vaut laisser passer une lettre moyenne que refuser une bonne. Sur des dessins tremblés, penchés et déformés par le calcul (`HandwritingTest`) : 97 à 99 % des lettres
   justes reconnues, moins de 0,4 % refusées à tort, moins de 0,4 % d'une autre lettre acceptée, plus de 94 % des points oubliés ou en trop signalés.
 - **Pas encore essayé** : de vraies mains. Si de bons dessins sont refusés, monter `GOOD`.
@@ -502,6 +504,7 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
     coupée ou assemblée (§ 6).
 11. **Une syllabe est vraiment dite, jamais coupée dans un mot** (29 décembre) : on entend bien la lettre, puis sa voyelle ; et parfois la voyelle seule (« a », « i », « ou »), qui a son
     haut-parleur à elle (§ 6).
+12. **Une lettre mal tracée de mémoire compte comme une erreur**, et la question revient à la fin, comme n'importe quelle autre (29 décembre, § 9).
 
 ## Sources
 

@@ -45,6 +45,28 @@ class ReadingSessionTest {
     }
 
     @Test
+    fun `une lettre mal tracée de mémoire compte comme une erreur, et ses formes ratées reviennent à la fin`() {
+        val guided = TraceScreen("l#04", "ba", listOf("ب.seule"))
+        val memory = TraceScreen("l#05", "ba", listOf("ب.debut", "ب.fin"), memory = true)
+        val s = ReadingSession(listOf(guided, memory, first))
+        assertEquals(2, s.exerciseCount)
+        // Suivre les flèches ne se note pas.
+        s.answered(false)
+        s.next()
+        s.answered(false, again = memory.copy(forms = listOf("ب.fin")))
+        s.next()
+        s.answered(true)
+        s.next()
+        assertTrue(s.isRetry)
+        assertEquals(listOf("ب.fin"), (s.current as TraceScreen).forms)
+        s.answered(false)
+        s.next()
+        assertTrue(s.finished)
+        assertEquals(1, s.firstTryCorrect)
+        assertEquals(0.5, s.score)
+    }
+
+    @Test
     fun `une leçon qui montre seulement compte comme réussie`() {
         val s = ReadingSession(listOf(note))
         s.answered(false)

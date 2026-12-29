@@ -388,14 +388,21 @@ fun FormsList(letter: Letter, forms: List<LetterForm>, reading: Reading) {
 
 // ---------------------------------------------------------------- le tracé
 
-/** Ce que fait le grand bouton du bas pendant qu'on trace de mémoire : [check], « Vérifier » ; sinon, « Continuer » vers la forme suivante. */
-class TraceStep(val check: Boolean, val run: () -> Unit)
+/**
+ * Le bas de l'écran pendant qu'on trace de mémoire : « Vérifier » si [check], sinon « Continuer » ; avec un [verdict], la correction. [mine] : l'app
+ * a compté faux un dessin que l'élève trouve bon.
+ */
+class TraceStep(val check: Boolean, val verdict: InkVerdict? = null, val mine: (() -> Unit)? = null, val run: () -> Unit)
 
-/** Tracer une ou plusieurs formes. [onReady] : l'élève peut continuer. [onStep] : le geste du grand bouton, nul s'il n'y a rien à faire. */
+/**
+ * Tracer une ou plusieurs formes. [onReady] : les flèches sont suivies, l'élève peut continuer. [onTraced] : tout est tracé de mémoire, avec les
+ * formes ratées. [onStep] : le bas de l'écran, nul s'il n'y a rien à faire.
+ */
 @Composable
-fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<String>, onReady: () -> Unit, onStep: (TraceStep?) -> Unit) {
+fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<String>, onReady: () -> Unit, onTraced: (List<String>) -> Unit, onStep: (TraceStep?) -> Unit) {
     val letter = reading.course.letter(screen.letter) ?: return
     var index by remember(turn) { mutableIntStateOf(0) }
+    val missed = remember(turn) { mutableListOf<String>() }
     val key = screen.forms[index.coerceIn(screen.forms.indices)]
     val form = letter.forms.firstOrNull { it.trace == key }
     val sound = letter.soundOf(form)
@@ -404,11 +411,14 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
         WritingTitle(letter, if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, reading, turn)
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(index, screen.forms.size)
-        val next: () -> Unit = { if (index < screen.forms.lastIndex) index += 1 else onReady() }
+        val last = index == screen.forms.lastIndex
         if (screen.memory) {
-            MemoryTrace(key, reading, known, last = index == screen.forms.lastIndex, onNext = next, onStep = onStep)
+            MemoryTrace(key, reading, known, onStep) { right ->
+                if (!right) missed += key
+                if (last) onTraced(missed) else index += 1
+            }
         } else {
-            GuidedTrace(key, reading, sound, last = index == screen.forms.lastIndex, onNext = next)
+            GuidedTrace(key, reading, sound, last) { if (last) onReady() else index += 1 }
         }
     }
 }
@@ -474,26 +484,27 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
     }
 }
 
+/** Une forme, sans modèle : l'app la vérifie. Quand elle hésite, elle ne compte rien : l'élève compare, et recommence s'il veut. */
 @Composable
-private fun MemoryTrace(key: String, reading: Reading, known: Set<String>, last: Boolean, onNext: () -> Unit, onStep: (TraceStep?) -> Unit) {
+private fun MemoryTrace(key: String, reading: Reading, known: Set<String>, onStep: (TraceStep?) -> Unit, onNext: (right: Boolean) -> Unit) {
     val shape = reading.course.shapes.getValue(key)
     val state = remember(key) { DrawingState() }
     val check = rememberInkCheck(state, key, reading, known)
     MemoryCard(state, shape)
     val verdict = state.verdict
     AnswerFeel(verdict.isRight())
-    LaunchedEffect(state.empty, state.compared, verdict != null) {
+    LaunchedEffect(key, state.empty, state.compared, verdict) {
         onStep(
-            when {
-                !state.empty && !state.compared -> TraceStep(check = true, run = check)
-                verdict != null && !last -> TraceStep(check = false, run = onNext)
-                else -> null
+            when (verdict) {
+                null -> TraceStep(check = true, run = check).takeIf { !state.empty && !state.compared }
+                is InkVerdict.Right -> TraceStep(check = false, verdict) { onNext(true) }
+                is InkVerdict.Wrong -> TraceStep(check = false, verdict, mine = { onNext(true) }) { onNext(false) }
+                InkVerdict.Unsure -> TraceStep(check = false) { onNext(true) }
             },
         )
-        if (verdict != null && last) onNext()
     }
-    if (verdict != null) {
-        InkAnswer(verdict)
+    if (verdict == InkVerdict.Unsure) {
+        Caption(stringResource(R.string.reading_trace_compared))
         QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_retry)) }
     }
 }
@@ -505,20 +516,11 @@ fun InkVerdict?.isRight(): Boolean? = when (this) {
     InkVerdict.Unsure, null -> null
 }
 
-/** Ce que l'app dit du dessin, à côté d'une coche ou d'une croix ; dans le doute, elle montre seulement le modèle. */
+/** Le détail d'une correction : ce que l'app dit du dessin, et le dernier mot de l'élève si elle s'est trompée ([onMine]). */
 @Composable
-private fun InkAnswer(verdict: InkVerdict) {
-    val colors = AppTheme.colors
-    val right = verdict.isRight()
-    Row(Modifier.widthIn(max = 420.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (right != null) Box(Modifier.size(26.dp).background(if (right) colors.correct else colors.wrong, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(if (right) Icons.Filled.Check else Icons.Filled.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-        }
-        Column(Modifier.weight(1f, fill = false)) {
-            if (right == true) Prose(stringResource(R.string.reading_trace_done), style = MaterialTheme.typography.titleMedium, align = TextAlign.Start)
-            inkText(verdict)?.let { Prose(it, style = if (right == true) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium, align = TextAlign.Start) }
-        }
-    }
+fun InkDetail(verdict: InkVerdict, onMine: (() -> Unit)?) {
+    inkText(verdict)?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start) }
+    if (onMine != null) QuietButton(onClick = onMine) { Text(stringResource(R.string.reading_ink_mine)) }
 }
 
 /** Ce qu'il y a à dire de ce dessin : ce qui manque, la lettre écrite à la place, ou un conseil pour la poser sur ses lignes. */

@@ -75,6 +75,7 @@ import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.reading.AskScreen
 import io.github.leroyjg.arabe.reading.BuildScreen
 import io.github.leroyjg.arabe.reading.FormsScreen
+import io.github.leroyjg.arabe.reading.InkVerdict
 import io.github.leroyjg.arabe.reading.LetterScreen
 import io.github.leroyjg.arabe.reading.ListenScreen
 import io.github.leroyjg.arabe.reading.MouthScreen
@@ -123,6 +124,13 @@ class ReadingLessonViewModel(lesson: ReadingLesson, private val onFinished: (Les
         if (correct != null) return
         correct = right
         session.answered(right)
+    }
+
+    /** Des formes tracées de mémoire : celles de [missed] reviendront à la fin. */
+    fun traced(missed: List<String>) {
+        val trace = screen as? TraceScreen ?: return
+        session.answered(missed.isEmpty(), again = trace.copy(forms = missed.toList()))
+        next()
     }
 
     fun next() {
@@ -196,7 +204,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onStep = { step = it })
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onTraced = vm::traced, onStep = { step = it })
                     is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true }, onSkip = vm::next)
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
@@ -212,8 +220,14 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
 private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?, step: TraceStep?) {
     val correct = vm.correct
     AnswerFeel(correct)
+    val praise = stringArrayResource(R.array.praise)
+    val ink = step?.verdict
+    if (ink != null) {
+        val right = ink is InkVerdict.Right
+        Correction(right, title = if (right) praise[vm.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = step.run) { InkDetail(ink, step.mine) }
+        return
+    }
     if (correct != null) {
-        val praise = stringArrayResource(R.array.praise)
         Correction(
             correct,
             title = if (correct) praise[vm.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong),
@@ -224,8 +238,8 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
     val exercise = screen is ReadingExercise
     // Choisir suffit pour répondre : pas de bouton tant qu'il n'y a rien à vérifier.
     if (exercise && screen !is SeeScreen && screen !is BuildScreen) return
-    // De mémoire aussi, on vérifie d'abord (et de nouveau après « Recommencer ») ; le modèle vient ensuite, et l'on continue.
-    val checks = exercise || step?.check ?: (screen is TraceScreen && screen.memory && !ready)
+    // De mémoire aussi, on vérifie d'abord (et de nouveau après « Recommencer »).
+    val checks = exercise || step?.check ?: (screen is TraceScreen && screen.memory)
     val act = if (exercise) check else step?.run ?: vm::next.takeIf { ready }
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
         LouraButton(stringResource(if (checks) R.string.check else R.string.continue_), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
