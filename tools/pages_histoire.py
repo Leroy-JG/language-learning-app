@@ -206,8 +206,9 @@ def rose(x, y, r):
 
 
 def chameau(x, y, t):
-    """Le chameau de Loura (tools/images_mots/camel.svg), les pieds en (x, y)."""
+    """Le chameau de Loura (tools/images_mots/camel.svg), les pieds en (x, y) ; sans son licol, qu'on prendrait en si petit pour un œil."""
     corps = re.search(r"<svg[^>]*>(.*)</svg>", (ICI / "images_mots/camel.svg").read_text(encoding="utf-8"), re.S)[1].replace("d38_5", "selle")
+    corps = re.sub(r'<path d="M10 16[^>]*/>$', "", corps)
     return f'<g transform="translate({x - t / 2:.1f} {y - t * .94:.1f}) scale({t / 64:.3f})">{corps}</g>'
 
 
@@ -252,17 +253,17 @@ def traces(cotes) -> str:
 
 
 def voyage(cotes) -> str:
-    """L'arabe, du Moyen-Orient à l'Afrique du Nord : un seul trait de calame, qui finit par la pointe dorée du logo."""
+    """L'arabe, du Moyen-Orient à l'Afrique du Nord : un seul trait de calame, parti du Hedjaz, qui finit par la pointe dorée du logo."""
     v = Vue((23.6, 28.2), 6.35, 29)
     s = fond(v, cotes, .3, 1.6, vagues(12, 1.2, 12, 5, [(180, 76, 262, 94)]), (5, 1.2), ((EUPHRATE, 1.4), (TIGRE, 1.3), (NIL, 1.6), (HAUT_NIL, 1.6), (ROSETTE, 1), (DAMIETTE, 1)))
     for chaine, t in (([(-6.0, 30.0), (-4.0, 30.8)], 5), ([(4.6, 22.0), (6.6, 21.6)], 5), ([(20.6, 21.4), (22.3, 20.9)], 5), ([(47.2, 34.9), (49.3, 33.2), (51.4, 31.4)], 5.5),
                       ([(43.6, 16.6), (44.5, 15.2)], 4.6), ([(31, 38.2), (34, 38.0), (37, 38.6)], 5)):
         s += monts(v.tous(chaine), t)
-    s += dunes(v.tous([(-3, 25.6), (0.6, 24.2), (24.6, 24.4), (27.4, 25.4), (26.0, 17.0), (54.0, 21.6), (-9, 20.5), (1, 18.6), (11, 17.2), (27, 18.6)]))
-    route = courbe(v.tous([(47.2, 24.2), (43.4, 27.6), (38.6, 29.9), (33.0, 30.4), (26.5, 29.9), (20.0, 29.9), (13.6, 31.2), (8.0, 33.0), (2.2, 34.1), (-3.0, 33.8), (-6.9, 32.7)]), 20)
+    s += dunes(v.tous([(-3, 25.6), (0.6, 24.2), (24.6, 24.4), (27.4, 25.4), (26.0, 17.0), (46.8, 26.0), (-9, 20.5), (1, 18.6), (11, 17.2), (27, 18.6)]))
+    route = courbe(v.tous([(41.0, 23.4), (39.4, 26.6), (36.6, 29.4), (32.4, 30.5), (26.5, 30.0), (20.0, 29.9), (13.6, 31.2), (8.0, 33.0), (2.2, 34.1), (-3.0, 33.8), (-6.9, 32.7)]), 20)
     bec = len(route) - 26
     s += plein(trait(route[:bec - 3], 14, 62), EMERAUDE) + plein(trait(route[bec:], 14, 62), OR)
-    s += nom(v(9.5, 26.4), "Afrique du Nord", 17) + nom(v(47.7, 20.2), "Moyen-Orient", 16) + mer(v(27.4, 33.35), "Méditerranée", 11.5)
+    s += nom(v(9.5, 26.4), "Afrique du Nord", 17) + nom(v(48.4, 20.4), "Moyen-Orient", 15) + mer(v(27.4, 33.35), "Méditerranée", 11.5)
     return svg(s + chameau(*v(13.0, 19.0), 36))
 
 
@@ -324,7 +325,6 @@ def petra(_cotes=None) -> str:
         s += plein(f"M{a - 2} {h0 + 5}H{b + 2}V{h0 + 11.5}H{a - 2}Z", pierre) + plein(f"M{a - 3} {h0 + 3}H{b + 3}V{h0 + 5.6}H{a - 3}Z", arete)
         loin, pres = cx + g * 61, cx + g * 31
         s += plein(f"M{loin} {h0 + 3}L{pres} {h0 - 10}V{h0 + 3}Z", pierre) + plein(f"M{loin} {h0 + 3}L{pres} {h0 - 10}V{h0 - 7.4}L{cx + g * 55} {h0 + 3}Z", arete)
-        s += plein(f"M{cx + g * 40 - 3.4} {h0 - 6}V30H{cx + g * 40 + 3.4}V{h0 - 6}Z", pierre)
     s += bloc(184, h0 + 12, 216, h1 - 3, demi, relief) + bloc(193, h0 + 20, 207, h1 - 3, ombre, ombre2) + colonne(185.5, h0 + 10, h1 - 3, 5.4) + colonne(214.5, h0 + 10, h1 - 3, 5.4)
     s += bloc(180, h0 + 4, 220, h0 + 11) + bloc(178.5, h0 + 2, 221.5, h0 + 4.6, lumiere, clair)
     u = h0 - 17.6
