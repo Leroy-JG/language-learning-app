@@ -182,7 +182,7 @@ class Juge:
         return s / s.sum(1, keepdims=True)
 
     def juger(self, son: Path | str, texte: str) -> dict:
-        """note (0 = parfait, plus c'est bas, plus c'est mauvais), fautes, vraisemblance moyenne."""
+        """note (0 = parfait, plus c'est bas, plus c'est mauvais), fautes, vraisemblance moyenne, et la consonne la moins sûre (de 0 à 1)."""
         x = ecouter(son)
         f = traits(x)
         if self.voix:
@@ -194,19 +194,21 @@ class Juge:
         while mots and mots[0] is None:
             mots.pop(0)
         if not mots or len(f) < 2 * sum(len(m) for m in mots if m):
-            return {"note": -99.0, "fautes": [("trop court", "", "", 0.0)], "vrai": -99.0}
+            return {"note": -99.0, "fautes": [("trop court", "", "", 0.0)], "vrai": -99.0, "nette": 0.0}
         m, mesures, vrai = morceaux(f, ll, mots)
         nc = len(CASE)
         base = np.hstack([(mesures - self.z["moy"]) / self.z["ect"], np.array([np.concatenate([_un(nc, a["avant"]), _un(nc, a["apres"])]) for a in m])])
         fautes, note = ([("saturé", "", "", 0.0)], -5.0) if sature(x) else ([], 0.0)
+        nette = 1.0
         for nom, ligne, quoi, attendu, classes in self._questions(m, base):
             p = self._reseau(nom, ligne)
             for k, (a, att) in enumerate(zip(quoi, attendu)):
                 pa = float(p[k, att])
                 note += max(np.log(max(pa, 1e-6)), -7.0) * POIDS[nom]
+                nette = min(nette, pa) if nom == "consonne" else nette
                 if p[k].argmax() != att:
                     fautes.append((nom, f"{a['son']} n° {a['rang']}", classes[int(p[k].argmax())], round(pa, 3)))
-        return {"note": round(float(note), 2), "fautes": fautes, "vrai": round(vrai, 2)}
+        return {"note": round(float(note), 2), "fautes": fautes, "vrai": round(vrai, 2), "nette": round(nette, 2)}
 
     def _questions(self, m: list[dict], base: np.ndarray):
         v = [k for k, a in enumerate(m) if a["son"] in VOYELLES]
