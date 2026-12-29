@@ -230,6 +230,9 @@ Chaque lettre a son nom enregistré : le mot entier (`بَاءْ`), lu par la vo
 (« bâ' »), la phonétique sous chaque lecture, des questions posées à l'oreille, les lignes de la page, la lettre écrite cinq fois, une ancienne lettre à chaque leçon, l'app qui vérifie le tracé, la place dans
 l'alphabet, Réviser fermé jusqu'à la première leçon, ses deux petites fenêtres.
 
+**Deuxième série de retours (29 décembre)** : le nom d'une lettre est un mot, que la voix lit en entier ; chaque syllabe (« ba », « bi », « bou ») est vraiment dite par la voix, avec une voyelle qu'on entend, et parfois la
+voyelle seule ; une lettre mal tracée de mémoire compte comme une erreur, et la question revient à la fin (§ 6 et 9).
+
 Reste à faire :
 - la suite de son essai ; la vérification du tracé par de vraies mains ;
 - une écoute complète des sons par une oreille compétente.

@@ -129,7 +129,7 @@ class ReadingLessonViewModel(lesson: ReadingLesson, private val onFinished: (Les
     /** Des formes tracées de mémoire : celles de [missed] reviendront à la fin. */
     fun traced(missed: List<String>) {
         val trace = screen as? TraceScreen ?: return
-        session.answered(missed.isEmpty(), again = trace.copy(forms = missed.toList()))
+        session.answered(missed.isEmpty(), again = trace.copy(forms = missed))
         next()
     }
 

@@ -77,17 +77,17 @@ def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None
     if v in sons.BREVES:
         longue = ecrit(l, v + v)
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
-        r = [("vite", longue, None, (-20, -10, 0, 10, 20)), ("vite-point", longue + ".", None, (-15, 0, 15)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-10, 5, 20)), ("vite-trio", trio, None, (-5, 10)),
-             ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
+        r = [("vite", longue, None, (-20, -15, -10, -5, 0, 5, 10, 20)), ("vite-point", longue + ".", None, (-20, -15, -10, -5, 0, 7, 15)),
+             ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-22, -16, -10, -4, 5, 20)), ("vite-trio", trio, None, (-24, -18, -12, -5, 3, 10)), ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
         return [(n, x or next(y for m, y, _, _ in recettes(l, son, v) if m == n), a, k) for n, x, a, k in r]
     if v in sons.LONGUES:
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
         return [("nue", s, None, (-35, -40, -50, -60)), ("point", s + ".", None, (-40, -45, -55)), ("etiree", s + s[-1], None, (-35, -45, -55)), ("etiree-point", s + s[-1] + ".", None, (-40, -50)),
-                ("trois", f"{s}، {s}، {s}.", None, (-35, -45, -55)), ("trio", trio, None, (-35, -45, -55)), ("api", s, API[son] + v[0] + "ː", (-40, -50))]
-    n = nue + sons.BREVES[v[0]] + "نْ"
+                ("trois", f"{s}، {s}، {s}.", None, (-30, -35, -40, -45, -55)), ("trio", trio, None, (-30, -35, -40, -45, -50, -55)), ("api", s, API[son] + v[0] + "ː", (-40, -50))]
+    n, longue = nue + sons.BREVES[v[0]] + "نْ", nue + sons.LONGUES[v[0] * 2] + "نْ"
     trio = "، ".join(lettre(l, w) + sons.BREVES[w] + "نْ" for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
     return [("noun", n, None, (-30, -18, -5)), ("noun-point", n + ".", None, (-32, -18, -5)), ("trois", f"{n}، {n}، {n}.", None, (-32, -18, -5)), ("trio", trio, None, (-25, -12, 0)),
-            ("tanwin", s + ".", None, (-25, -10)), ("vite", lettre(l, v) + sons.LONGUES[v[0] * 2] + "نْ", None, (0, 15))]
+            ("tanwin", s + ".", None, (-25, -10)), ("vite", longue, None, (-20, -12, -6, 0, 7, 15)), ("vite-point", longue + ".", None, (-20, -10, 0, 10)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-20, -10, 0, 10))]
 
 
 def seules() -> list[tuple[str, str, str | None, int]]:
@@ -99,12 +99,16 @@ def seules() -> list[tuple[str, str, str | None, int]]:
     return out
 
 
+# Ce qui se lit à l'écran sans jamais se faire entendre : les autres réponses, les cases d'une chasse, les morceaux d'un mot.
+MUETS = {"others", "choices", "cells", "parts", "extra", "pairs"}
+
+
 def utiles() -> list[tuple[str, str, str, str]]:
     """Les syllabes que les leçons et les fiches font entendre : (fichier, lettre, son, voyelle)."""
     def valeurs(x):
         if isinstance(x, str):
             yield x
-        for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+        for y in (v for k, v in x.items() if k not in MUETS) if isinstance(x, dict) else x if isinstance(x, list) else ():
             yield from valeurs(y)
 
     dites = {v for f in (sons.ASSETS / "content/lire").glob("*.json") if f.name != "sons.json" for v in valeurs(json.loads(f.read_text(encoding="utf-8")))}

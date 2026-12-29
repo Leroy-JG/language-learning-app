@@ -33,7 +33,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -58,6 +57,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -402,23 +402,25 @@ class TraceStep(val check: Boolean, val verdict: InkVerdict? = null, val mine: (
 fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<String>, onReady: () -> Unit, onTraced: (List<String>) -> Unit, onStep: (TraceStep?) -> Unit) {
     val letter = reading.course.letter(screen.letter) ?: return
     var index by remember(turn) { mutableIntStateOf(0) }
-    val missed = remember(turn) { mutableListOf<String>() }
-    val key = screen.forms[index.coerceIn(screen.forms.indices)]
+    val missed = remember(turn) { mutableSetOf<String>() }
+    // Gardé par chaque bouton : deux touchers très rapprochés ne font pas sauter une forme.
+    val at = index
+    val key = screen.forms[at]
     val form = letter.forms.firstOrNull { it.trace == key }
     val sound = letter.soundOf(form)
     Lesson(14) {
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
         WritingTitle(letter, if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, reading, turn)
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (screen.forms.size > 1) Steps(index, screen.forms.size)
-        val last = index == screen.forms.lastIndex
+        if (screen.forms.size > 1) Steps(at, screen.forms.size)
+        val last = at == screen.forms.lastIndex
         if (screen.memory) {
             MemoryTrace(key, reading, known, onStep) { right ->
                 if (!right) missed += key
-                if (last) onTraced(missed) else index += 1
+                if (last) onTraced(missed.toList()) else index = at + 1
             }
         } else {
-            GuidedTrace(key, reading, sound, last) { if (last) onReady() else index += 1 }
+            GuidedTrace(key, reading, sound, last) { if (last) onReady() else index = at + 1 }
         }
     }
 }
@@ -536,14 +538,18 @@ fun inkText(verdict: InkVerdict): String? = when (verdict) {
     }
     is InkVerdict.Wrong -> when (verdict.fault) {
         InkFault.OTHER_LETTER -> stringResource(R.string.reading_ink_other, verdict.other!!.called)
-        InkFault.MISSING_DOT -> stringResource(R.string.reading_ink_missing)
-        InkFault.EXTRA_DOT -> stringResource(R.string.reading_ink_extra)
+        InkFault.MISSING_DOT -> counted(R.array.reading_ink_missing, verdict.dots)
+        InkFault.EXTRA_DOT -> counted(R.array.reading_ink_extra, verdict.dots)
         InkFault.DOTS_ABOVE -> pluralStringResource(R.plurals.reading_ink_above, verdict.dots)
         InkFault.DOTS_INSIDE -> pluralStringResource(R.plurals.reading_ink_inside, verdict.dots)
         InkFault.DOTS_BELOW -> pluralStringResource(R.plurals.reading_ink_below, verdict.dots)
         InkFault.SHAPE -> stringResource(R.string.reading_ink_shape)
     }
 }
+
+/** La phrase d'un point, de deux, ou de trois et plus. */
+@Composable
+private fun counted(texts: Int, dots: Int): String = stringArrayResource(texts).let { it[(dots - 1).coerceIn(it.indices)] }
 
 /** La page lignée où l'on écrit de mémoire, et de quoi tout effacer. */
 @Composable
