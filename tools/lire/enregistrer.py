@@ -105,8 +105,9 @@ def demander(sec: bool, encore: str = "") -> int:
 
 # ---------------------------------------------------------------- le choix
 
-# Ce que doit durer la voyelle du nom, en secondes : longue, comme un maître qui fait réciter l'alphabet, sans traîner.
-VOYELLE = {**dict.fromkeys("بتثحخرطظفهي", 0.42), **dict.fromkeys("جدذزسشصضقكلمنو", 0.46), **dict.fromkeys("عغ", 0.40)}
+# Ce que doit durer la voyelle du nom, en secondes : longue, comme un maître qui fait réciter l'alphabet, sans traîner. Pour les noms en « î » et en « oû »,
+# et pour ع et غ, tout ce qui chante d'un seul tenant, avec la consonne d'après (« noûn » : 0,53).
+VOYELLE = {**dict.fromkeys("بتثحخرطظفهي", 0.38), **dict.fromkeys("دذزصضقكلو", 0.32), **dict.fromkeys("جسشمن", 0.48), **dict.fromkeys("عغ", 0.43)}
 
 
 def niveau(x: np.ndarray) -> np.ndarray:
@@ -126,18 +127,19 @@ def sans_silence(x: np.ndarray) -> np.ndarray:
     return y
 
 
-def premiere_consonne(x: np.ndarray) -> float:
-    """Ce que dure la consonne du début, en secondes : du premier son au moment où la voyelle est là (entre 350 et 1500 Hz)."""
+def consonne_et_voyelle(x: np.ndarray) -> tuple[float, float]:
+    """Ce que durent la consonne du début et la voyelle longue qui la suit, en secondes : la voyelle est là quand la voix est forte entre 350 et 1500 Hz (le « b »
+    qui vibre bouche fermée est fort, lui aussi, mais plus bas)."""
     f, w = np.fft.rfftfreq(480, 1 / sons.HZ), np.hanning(480)
     s = np.array([np.abs(np.fft.rfft(x[i : i + 480] * w)) ** 2 for i in range(0, len(x) - 480, 120)])
     tout, voyelle = 10 * np.log10(s[:, f >= 60].sum(1) + 1e-9), 10 * np.log10(s[:, (f >= 350) & (f < 1500)].sum(1) + 1e-9)
     fort = np.where(voyelle > voyelle.max() - 13)[0]
-    passages = [g for g in np.split(fort, np.where(np.diff(fort) > 4)[0] + 1) if len(g) >= 12]
-    return (passages[0][0] - np.where(tout > tout.max() - 34)[0][0]) * 0.005 if passages else 0.0
+    v = max(np.split(fort, np.where(np.diff(fort) > 4)[0] + 1), key=len)
+    return (v[0] - np.where(tout > tout.max() - 34)[0][0]) * 0.005, len(v) * 0.005
 
 
-def duree_voyelle(x: np.ndarray) -> float:
-    """Le plus long morceau sonore, en secondes : la voyelle, et la consonne qui chante après elle (« noûn », « mîm »)."""
+def tenue(x: np.ndarray) -> float:
+    """Le plus long morceau qui chante d'un seul tenant, en secondes."""
     n = niveau(x)
     fort = np.where(n > n.max() - 14)[0]
     return max(len(g) for g in np.split(fort, np.where(np.diff(fort) > 3)[0] + 1)) * 0.005
@@ -193,12 +195,15 @@ def noter(lettre: str, brut: Path, sortie: Path) -> dict:
     sons.a_la_meme_force(propre, sortie)
     propre.unlink()
     q = sons._juge.juger(sortie, sons.ecrit_comme("nom:" + lettre))
-    v = duree_voyelle(y)
-    ecart = abs(np.log(v / VOYELLE[lettre])) if lettre in VOYELLE else 0.0
+    consonne, v = consonne_et_voyelle(y)
+    if lettre in "جسشمنعغ":
+        v = tenue(y)
     haut, trois_quarts, fin = melodie(y)
     chant = 0.25 * max(0.0, fin + 4) + 0.12 * max(0.0, trois_quarts + 2) + 0.2 * max(0.0, haut - 13) + 0.1 * max(0.0, 3 - haut)
-    consonne, ouvert, (chute, souffle) = premiere_consonne(y), ouverture(y), hamza_finale(y)
-    score = 10 * len(q["fautes"]) - q["note"] + 1.5 * ecart + chant + 4 * max(0.0, consonne - 0.18)
+    ouvert, (chute, souffle) = ouverture(y), hamza_finale(y)
+    score = 10 * len(q["fautes"]) - q["note"] + chant
+    if lettre in VOYELLE:  # pas « alif », ni les noms de deux mots
+        score += 1.5 * abs(np.log(v / VOYELLE[lettre])) + 4 * max(0.0, consonne - 0.18)
     if lettre not in "جسشمن":  # les noms en « î » et en « oû »
         score += 0.01 * max(0.0, 540 - ouvert)
     if NOMS[lettre].endswith("اءْ"):
@@ -236,12 +241,15 @@ def second_auditeur(prise: str, f: Path) -> list[str] | None:
 
 
 def reconnu(lettre: str, entendu: list[str] | None) -> bool:
+    """Le second auditeur a écrit ce nom, le trouve naturel, et, pour un nom en « â' », entend une voyelle longue."""
     nu = lambda t: re.sub("[\u064b-\u0652\u0670 .]", "", t)
-    return bool(entendu) and len(entendu) > 2 and nu(entendu[0]) == nu(NOMS[lettre]) and entendu[2][:1] in "45"
+    if not entendu or len(entendu) < 3 or nu(entendu[0]) != nu(NOMS[lettre]) or entendu[2][:1] not in "45":
+        return False
+    return entendu[1].startswith("long") or not NOMS[lettre].endswith("اءْ")
 
 
 def garder() -> int:
-    """La meilleure lecture de chaque nom ; parmi les cinq premières, la première que le second auditeur reconnaît."""
+    """La meilleure lecture de chaque nom : dans l'ordre des scores, la première que le second auditeur reconnaît (parmi les huit premières)."""
     tmp, manque, travaux_ = Path(tempfile.mkdtemp()), 0, [(l, p) for l in NOMS for p in lectures(l)]
     with ProcessPoolExecutor(4, initializer=sons._pret) as ex:
         notes = list(ex.map(noter, *zip(*travaux_), [tmp / p.name for _, p in travaux_], chunksize=4))
@@ -250,7 +258,7 @@ def garder() -> int:
         if not r:
             continue
         nettes = [x for x in r if not x["fautes"]] or r[:1]
-        m = nettes[0] if l in "ثظغ" else next((x for x in nettes[:5] if x["score"] < nettes[0]["score"] + 1.5 and reconnu(l, second_auditeur(x["prise"], x["f"]))), nettes[0])
+        m = nettes[0] if l in "ثظغ" else next((x for x in nettes[:8] if x["score"] < nettes[0]["score"] + 1 and reconnu(l, second_auditeur(x["prise"], x["f"]))), nettes[0])
         print(nom, m["prise"], f"note {m['note']:.2f}, consonne {m['consonne'] * 1000:.0f} et voyelle {m['voyelle'] * 1000:.0f} ms, souffle {m['hamza'][1]:.0f} dB, mélodie {m['melodie']}", "" if l in "ثظغ" else second_auditeur(m["prise"], m["f"]), [x[:3] for x in m["fautes"]] or "")
         manque += bool(m["fautes"])
         shutil.copyfile(m["f"], sons.PRISES / f"{sons.cibles()['nom:' + l]['fichier']}.webm")
