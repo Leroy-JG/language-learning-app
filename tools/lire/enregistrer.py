@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fait lire à la voix de l'app le nom de chaque lettre, et des mots d'où découper les syllabes rares.
+"""Fait lire à la voix de l'app le nom de chaque lettre.
 
 Le nom d'une lettre est un mot : on l'écrit en toutes lettres, comme en arabe (ب s'appelle بَاءْ : un bâ', un alif, une hamza), et la voix lit ce mot
 (règle de l'utilisateur, 29 décembre). Aucun trucage ensuite, ni étiré, ni coupé dans un autre mot : seulement le silence ôté aux deux bouts, et la même
@@ -10,7 +10,7 @@ force pour tous.
     python3 tools/lire/enregistrer.py --demander --encore "ب ظ لا"     d'autres lectures de ces lettres, quand aucune des neuf ne convient
     python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/ et dans l'app
 
-Les syllabes, elles, viennent de sons.py, qui prend aussi des mots dans tools/lire/voix/.
+Les syllabes, elles, viennent de syllabes.py.
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
 comptés dans tools/google-caracteres.json comme les autres. Les lectures écartées ne restent pas dans le dépôt.
 
@@ -68,11 +68,11 @@ def entree(texte: str, lenteur: str | None = None) -> dict:
 def travaux(encore: str = "") -> list[tuple[Path, str, str | None]]:
     """Ce qui manque : (fichier, texte, lenteur) ; [encore] : seulement d'autres lectures de ces lettres."""
     if encore:
-        noms = [(sons.cibles()["nom:" + l]["fichier"], NOMS[l]) for l in encore.split()]
+        noms = [(sons.noms()[l], NOMS[l]) for l in encore.split()]
         return [x for f, nom in noms for v in ENCORE for i, fin in enumerate(FINS_CALMES, 4) if not (x := (ESSAIS / f"{f}.{v}.{i}.webm", nom + fin, f"-{v}%"))[0].exists()]
-    out = [(sons.PRISES / f"{sons.empreinte(m)}.webm", m, None) for m in sons.PORTEURS]
+    out = []
     for l, nom in NOMS.items():
-        f = sons.cibles()["nom:" + l]["fichier"]
+        f = sons.noms()[l]
         out += [(ESSAIS / f"{f}.{v}.{i}.webm", nom + fin, f"-{v}%") for v in LENTEURS for i, fin in enumerate(FINS, 1)]
     return [x for x in out if not x[0].exists()]
 
@@ -153,7 +153,7 @@ GARDEES = "نغ"
 
 def lectures(lettre: str) -> list[Path]:
     """Les essais d'un nom, et la lecture gardée la dernière fois : on ne la remplace que par une meilleure."""
-    f = sons.cibles()["nom:" + lettre]["fichier"]
+    f = sons.noms()[lettre]
     return sorted(ESSAIS.glob(f + ".*.*.webm")) + [p for p in [sons.PRISES / f"{f}.webm"] if p.exists()]
 
 
@@ -198,11 +198,8 @@ def melodie(x: np.ndarray) -> tuple[float, float, float]:
 def noter(lettre: str, brut: Path, sortie: Path) -> dict:
     """Une lecture, telle que l'app la jouera ([sortie]) : ce que le juge y entend, la durée de sa voyelle, sa mélodie. Plus le score est bas, mieux c'est."""
     y = sans_silence(sons.pcm(brut))
-    propre = sortie.with_suffix(".brut.webm")
-    sons.webm(y * min(1, 29000 / np.abs(y).max()), propre, "64k")
-    sons.a_la_meme_force(propre, sortie)
-    propre.unlink()
-    q = sons._juge.juger(sortie, sons.ecrit_comme("nom:" + lettre))
+    sons.webm(sons.finir(y), sortie)
+    q = sons._juge.juger(sortie, sons.ecrit_comme(lettre))
     attente, consonne, v = attente_consonne_voyelle(y)
     if lettre in "جسشمنعغ":
         v = tenue(y)
@@ -272,7 +269,7 @@ def garder() -> int:
         m = nettes[0] if l in "ثظغ" else next((x for x in nettes[:8] if x["score"] < nettes[0]["score"] + 1 and reconnu(l, second_auditeur(x["prise"], x["f"]))), nettes[0])
         print(nom, m["prise"], f"note {m['note']:.2f}, consonnes {m['nette']:.2f}, consonne {m['consonne'] * 1000:.0f} et voyelle {m['voyelle'] * 1000:.0f} ms, souffle {m['hamza'][1]:.0f} dB, mélodie {m['melodie']}", "" if l in "ثظغ" else second_auditeur(m["prise"], m["f"]), [x[:3] for x in m["fautes"]] or "")
         manque += bool(m["fautes"])
-        fichier = sons.cibles()["nom:" + l]["fichier"]
+        fichier = sons.noms()[l]
         if m["prise"] != fichier:  # la lecture déjà gardée ne se copie pas sur elle-même
             for dossier in (sons.PRISES, sons.DOSSIER):
                 shutil.copyfile(m["f"], dossier / f"{fichier}.webm")

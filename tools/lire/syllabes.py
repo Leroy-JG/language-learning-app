@@ -6,17 +6,27 @@ l'entende ; et parfois la voyelle seule (« a », « i », « ou »).
 
     python3 tools/lire/syllabes.py --sec        ce qui serait demandé, sans rien envoyer
     python3 tools/lire/syllabes.py --demander   chaque syllabe de treize à quinze façons, dans tools/lire/voix/syllabes/ (il faut la clé de la voix, docs/alphabet.md § 6)
+    python3 tools/lire/syllabes.py --garder     garde les meilleures : app/src/main/assets/audio/lire/, content/lire/sons.json, et leur recette dans tools/lire/voix/syllabes.json
 
 Pourquoi tant de façons : demandée telle quelle, une syllabe sort souvent fausse (« مَ » : un bruit ; « بِ » : presque « ba »). La prononciation imposée en alphabet
 phonétique (`api`) donne des « i » et des « ou » justes, mais pas les lettres de la gorge ni les lettres lourdes, que la voix dit mieux dans une courte liste (`trois`, `trio`).
+
+Comment une lecture est choisie :
+1. le juge phonétique (tools/ecoute, formé sur cette voix) y entend la bonne consonne et la bonne voyelle ;
+2. la voyelle a sa couleur à elle (ses deux premiers formants), celle qu'elle a après cette lettre dans les mots que la voix dit bien : « i » n'est pas « é » ;
+3. elle dure ce qu'il faut : 0,18 s pour une brève, plus du double pour une longue. Coupées dans des mots, les brèves n'avaient que 0,06 à 0,11 s de voix pleine,
+   et les longues à peine plus ;
+4. elle s'éteint doucement, et sa mélodie redescend : rien de sec ni de crié.
 """
 import argparse
 import base64
 import json
 import os
+import shutil
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +34,7 @@ import numpy as np
 RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(RACINE / "tools"), str(RACINE / "tools/ecoute"), str(RACINE / "tools/lire")]
 import sons  # noqa: E402
+from enregistrer import attente_consonne_voyelle, melodie, niveau  # noqa: E402
 
 ESSAIS = sons.PRISES / "syllabes"
 API = {"b": "b", "t": "t", "th": "θ", "j": "dʒ", "H": "ħ", "x": "x", "d": "d", "dh": "ð", "r": "r", "z": "z", "s": "s", "sh": "ʃ", "S": "sˤ", "D": "dˤ", "T": "tˤ", "Z": "ðˤ",
@@ -122,13 +133,148 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
     return 1 if rates else 0
 
 
+# ---------------------------------------------------------------- le choix
+
+LISTES = {"trois", "trio"}  # la voix dit trois syllabes, séparées par un silence : on garde la dernière, dont la mélodie redescend
+DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
+LOURDES, GORGE = "صضطظ", "حع"
+
+
+def sorte(v: str) -> str:
+    return "brève" if v in sons.BREVES else "longue" if v in sons.LONGUES else "tanwin"
+
+
+def couleur(l: str, v: str) -> tuple[float, float]:
+    """Les deux premiers formants de la voyelle après cette lettre, relevés dans les mots que la voix dit bien (médianes de 168 syllabes)."""
+    if v[0] == "a":
+        return (560, 1040) if l in LOURDES + "ق" else (540, 1180) if l in "رو" else (690, 1400) if l in GORGE else (545, 1500)
+    if v[0] == "i":
+        return (320, 1700) if l in LOURDES else (450, 1800) if l == "ع" else (390, 1900) if l in "حخق" else (310, 1960)
+    return (370, 850)
+
+
+def segments(y: np.ndarray) -> list[tuple[int, int]]:
+    """Ce que la voix dit d'un seul tenant, entre deux silences de plus de 0,11 s."""
+    n = niveau(y)
+    p = np.where(n > n.max() - 38)[0]
+    return [(max(0, g[0] * 120 - 960), g[-1] * 120 + 1700) for g in np.split(p, np.where(np.diff(p) > 22)[0] + 1) if len(g) > 8 and n[g].max() > n.max() - 16]
+
+
+def mesurer(prise: Path) -> dict | None:
+    """Une lecture prête pour l'app, et ce qu'on y entend ; None si la voix n'a pas dit une syllabe."""
+    import parselmouth
+
+    nom, recette, vitesse = prise.stem.split(".")
+    id_, v = nom.rsplit("-", 1)
+    l, son = next(((l, s) for n, l, s in sons.LETTRES if n == id_), ("أ", "?"))
+    y = sons.pcm(prise)
+    dits = segments(y) if np.abs(y).max() > 300 else []
+    if len(dits) != (3 if recette in LISTES else 1):
+        return None
+    z = y[slice(*dits[-1])].copy()
+    z[:96] *= np.linspace(0, 1, 96)
+    z[-720:] *= np.linspace(1, 0, 720)
+    n = niveau(z)
+    n = n - np.percentile(n, 98)
+    fort = np.where(n > -10)[0]
+    g = max(np.split(fort, np.where(np.diff(fort) > 4)[0] + 1), key=len)
+    a, b = g[0] * 0.005, g[-1] * 0.005 + 0.01
+    f = parselmouth.Sound(z / 32768, sons.HZ).to_formant_burg(0.005, 5, 5000, 0.025)
+    coeur = [(f.get_value_at_time(1, x), f.get_value_at_time(2, x)) for x in np.linspace(a + 0.3 * (b - a), a + 0.7 * (b - a), 9)]
+    haut, trois_quarts, fin = melodie(z)
+    attente, consonne, _ = attente_consonne_voyelle(z)
+    z = sons.finir(z)
+    sortie = prise.with_suffix(".fini.webm")
+    sons.webm(z, sortie)
+    signe = sons.LONGUES[v] if v in sons.LONGUES else sons.BREVES[v[0]] + ("ن" if len(v) == 2 else "")
+    q = sons._juge.juger(sortie, lettre(l, v) + signe)
+    return {"prise": prise.stem, "nom": nom, "lettre": l, "v": v, "recette": recette, "vitesse": int(vitesse), "f": str(sortie), "voyelle": b - a, "consonne": float(consonne),
+            "extinction": float(np.where(n > -32)[0][-1] * 0.005 - b), "f1": float(np.nanmedian([x[0] for x in coeur])), "f2": float(np.nanmedian([x[1] for x in coeur])),
+            "melodie": [round(haut, 1), round(trois_quarts, 1), round(fin, 1)], "note": q["note"], "nette": q["nette"],
+            # « longue » ne compte pas : le juge a appris sur des mots, où une voyelle seule paraît toujours longue. Sa durée est mesurée ici.
+            "fautes": [list(map(str, x[:3])) for x in q["fautes"] if x[0] != "longue"]}
+
+
+def ecart_de_couleur(m: dict) -> float:
+    """À quel point la voyelle s'éloigne de la sienne ; plus claire encore qu'elle, elle ne perd rien."""
+    f1, f2 = couleur(m["lettre"], m["v"])
+    d1, d2 = float(np.log(m["f1"] / f1)), float(np.log(m["f2"] / f2))
+    if m["v"][0] == "a":
+        return abs(min(d1, 0.0)) / 0.25 + abs(d2) / 0.2 + max(0.0, d1 - 0.35) / 0.25
+    return max(0.0, d1) / 0.25 + (max(0.0, -d2) if m["v"][0] == "i" else max(0.0, d2)) / 0.2
+
+
+def score(m: dict) -> float:
+    """Plus il est bas, mieux c'est."""
+    haut, trois_quarts, fin = m["melodie"]
+    s = 6.0 * len(m["fautes"]) + 3 * max(0.0, 0.9 - m["nette"]) + ecart_de_couleur(m)
+    s += 2.5 * abs(float(np.log(m["voyelle"] / DUREE[sorte(m["v"])])))
+    s += 15 * max(0.0, 0.06 - m["extinction"]) + 4 * max(0.0, m["consonne"] - 0.18)
+    return s + 0.12 * max(0.0, fin + 4) + 0.06 * max(0.0, trois_quarts) + 0.15 * max(0.0, haut - 12)
+
+
+def combien(l: str, v: str) -> int:
+    """Combien de lectures différentes d'un même son : l'oreille apprend le son, pas l'enregistrement."""
+    return {"brève": 3 if l in sons.PROCHES else 2, "longue": 2 if l in sons.PROCHES else 1, "tanwin": 1}[sorte(v)]
+
+
+def choisir(lectures: list[dict], n: int) -> list[dict]:
+    """Les [n] meilleures, demandées autrement l'une de l'autre ; une deuxième n'est gardée que si elle vaut presque la première."""
+    gardees: list[dict] = []
+    for m in sorted(lectures, key=score):
+        pareille = any(m["recette"] == g["recette"] and abs(m["vitesse"] - g["vitesse"]) < 5 for g in gardees)
+        if gardees and (pareille or m["fautes"] or score(m) > score(gardees[0]) + 1.2):
+            continue
+        gardees.append(m)
+        if len(gardees) == n:
+            break
+    return gardees
+
+
+def garder() -> int:
+    """Écoute chaque lecture, garde les meilleures, et refait la liste des sons de l'app."""
+    prises = [f for f in sorted(ESSAIS.glob("*.webm")) if not f.stem.endswith(".fini")]
+    par_nom: dict[str, list[dict]] = defaultdict(list)
+    with ProcessPoolExecutor(4, initializer=sons._pret) as ex:
+        for m in ex.map(mesurer, prises, chunksize=8):
+            if m:
+                par_nom[m["nom"]].append(m)
+    return ecrire(par_nom)
+
+
+def ecrire(par_nom: dict[str, list[dict]]) -> int:
+    index = {"nom:" + l: [f] for l, f in sons.noms().items()}
+    faits, manque = {}, []
+    for nom, l, v in [(f"voy-{v}", "", v) for v in sons.BREVES] + [(f, l, v) for f, l, _, v in utiles()]:
+        gardees = choisir(par_nom[nom], combien(l or "ا", v))
+        if not gardees or gardees[0]["fautes"]:
+            manque.append(nom)
+        cle = ecrit(l, v) if l else sons.SEULES[v]
+        for i, m in enumerate(gardees, 1):
+            f = f"{nom}{i if len(gardees) > 1 else ''}"
+            shutil.copyfile(m["f"], sons.DOSSIER / f"{f}.webm")
+            index.setdefault(cle, []).append(f)
+            faits[f] = {"lecture": m["prise"], "voyelle_ms": round(m["voyelle"] * 1000), "score": round(score(m), 2)}
+    gardes = {f for fichiers in index.values() for f in fichiers}
+    for f in sons.DOSSIER.glob("*.webm"):
+        if f.stem not in gardes:
+            f.unlink()
+    sons.INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    (sons.PRISES / "syllabes.json").write_text(json.dumps(faits, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(len(index), "sons,", len(gardes), "fichiers,", sum(f.stat().st_size for f in sons.DOSSIER.glob("*.webm")) // 1024, "Ko ; sans lecture sûre :", " ".join(manque) or "aucun")
+    return 1 if manque else 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
+    p.add_argument("--garder", action="store_true")
     a = p.parse_args()
     if a.demander or a.sec:
         return demander(toutes(), a.sec)
+    if a.garder:
+        return garder()
     p.print_help()
     return 0
 

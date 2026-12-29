@@ -20,7 +20,8 @@ API = {"?": "ʔ", "b": "b", "t": "t", "th": "θ", "j": "dʒ", "H": "ħ", "x": "x
 VOYELLES = {"a", "i", "u", "aa", "ii", "uu"}
 SIGNES = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670"
 # Une consonne seule, sans signe : le son qu'elle fait.
-SEULES = {"ب": "b", "ن": "n", "ت": "t", "س": "s", "ل": "l", "م": "m", "د": "d", "و": "w", "ي": "j", "ر": "r"}
+SEULES = {"ب": "b", "ن": "n", "ت": "t", "س": "s", "ل": "l", "م": "m", "د": "d", "و": "w", "ي": "j", "ر": "r",
+         "\u25cc\u064e": "a", "\u25cc\u0650": "i", "\u25cc\u064f": "u"}  # la voyelle seule, sur le cercle en pointillé
 
 
 def _mot(sons: list[str]) -> str:
