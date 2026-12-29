@@ -280,6 +280,9 @@ class Essai:
         self.t.sh(f"am force-stop {APP}; {OUVRIR}")
         self.voir("Ta prochaine étape", "La révision du jour")
         self.onglet_reviser()
+        time.sleep(5)
+        if any(texte == "Garde tes lettres en tête" for texte, _, _ in self.t.ecran()):
+            self.voir("D'accord", toucher=True)
         for cherche in ("Voir toutes les lettres", "hamza", "Forme suivante"):
             for _ in range(15):
                 if any(cherche == texte for texte, _, _ in self.t.ecran()):
