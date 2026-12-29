@@ -15,7 +15,8 @@ Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène
   `fin-lecon`, `fin-quiz`, `fin-quiz-0` (bilan raté), `tout-juste` (chaque exercice répondu juste) ;
 - ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` ou `:juste` pour voir sa correction ;
 - « Lire l'arabe » : `lire-choix` (la question du départ), `lire:n3` (l'accueil après trois leçons), `lire-reviser:n12`, `lire-fiche:ayn` (la fiche d'une lettre), `lire-reglages`,
-  `lire-cartes:n30` (une séance ; `:cours` ou `:bien` pour des cartes mieux connues), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, ou `:doigt0.6` : un doigt
+  `lire-cartes:n30` (une séance ; `:cours` ou `:bien` pour des cartes mieux connues, `:ecrit` pour voir la correction des tracés), `lire:n0:bulle` (Réviser encore fermé), `lire:n1:jour` (la fenêtre du jour),
+  `lire-reviser:n1:intro` (la première visite de Réviser), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, `:ecrit` : une main l'écrit de mémoire puis vérifie, `:ecrit-sans-point`, `:ecrit-ن` : une autre lettre, ou `:doigt0.6` : un doigt
   qui trace 60 % de la lettre), `'lire.c01.l07#fin'` (la fin d'une leçon), `lire-planche:lire.c01.l01` (toute une leçon) ;
 - options : `w360`, `h740` (taille de l'écran), `f1.3` (texte agrandi), `a1.3` (arabe agrandi), `nuit` (thème sombre), `sv` (voyelles masquées), `d1` (image
   deux fois plus petite).

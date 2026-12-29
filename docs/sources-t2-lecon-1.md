@@ -6,6 +6,8 @@ Les outils de `tools/` acceptent la variable `LURATA_NIVEAU=medine-t2` (généra
 `lire_chapitre.py`) ; `deja_enseigne.py` liste maintenant tous les niveaux (les éléments du tome 2 sont
 préfixés `t2/l01`).
 
+La première leçon s'ouvre sur « Une page d'histoire » (29 décembre, demande de l'utilisateur) : `docs/sources.md`, section du même nom.
+
 ## Support
 
 Deux PDF de diapositives (« Livre de Médine, Tome 2 », cours numéro 1) :

@@ -1012,6 +1012,27 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
 - **Aucune nouvelle icône ni modification de `core`.**
 - **À confirmer avec le professeur :** `اِطْلَعْ` / `يَطْلَعُ` (forme du PDF pour `طَلَعَ`), `وَجْدًا` comme nom d'action de `وَجَدَ`, `مَوَاضِيعُ` ; le genre de `تَقْوَى`.
 
+## Une page d'histoire (tomes 1, 2 et 3, 29 décembre)
+
+Trois cartes sur l'histoire de l'arabe, à partir d'un texte de l'utilisateur découpé en huit informations. Il en a retiré trois (les points des lettres, les signes des voyelles, les peuples qui ont adopté
+l'arabe), en a fusionné quatre deux par deux et a choisi les places. Nous avons trouvé le nom et fait les dessins (`docs/design.md`, « Les pages d'histoire »).
+
+| Où | Texte | Dessin |
+|---|---|---|
+| Tome 1, chapitre 1, début de la 2ᵉ leçon (`medine-t1.l01.vocab-1#0`) | la famille de l'arabe, l'alphabet venu des Nabatéens | `petra` |
+| Tome 2, chapitre 1, début de la 1ʳᵉ leçon (`medine-t2.l01.revue-1#0`) | les plus anciennes traces : où, et de quand | `traces` |
+| Tome 3, chapitre 1, début de la 1ʳᵉ leçon (`medine-t3.l01.classe-1#0`) | du Moyen-Orient à l'Afrique du Nord, à partir du VIIe siècle | `voyage` |
+
+Ce sont des présentations (`"review": false`) : jamais dans Réviser, et aucune question ne porte dessus. **Faits vérifiés** :
+- **l'alphabet** : l'origine nabatéenne est la thèse admise aujourd'hui, l'origine syriaque est devenue marginale (<https://en.wikipedia.org/wiki/History_of_the_Arabic_alphabet>,
+  <https://en.wikipedia.org/wiki/Nabataean_script>) ;
+- **les premières traces** : la première attestation claire d'un mot arabe est assyrienne (monolithe de Kurkh, IXe siècle avant notre ère), les textes en vieil arabe viennent du désert de basalte du sud de la
+  Syrie, de Jordanie (prière de Bāyir) et du nord-ouest de l'Arabie (Ahmad Al-Jallad, *The Earliest Stages of Arabic and its Linguistic Classification*, <https://almuslih.org/wp-content/uploads/Library/Jallad,%20A%20al%20–%20The%20earliest%20stages.pdf> ;
+  <https://en.wikipedia.org/wiki/Old_Arabic>). D'où « environ » et une région sans limite nette sur la carte.
+
+**Relecture (un relecteur indépendant, sur les textes et les images)** : aucune erreur de fait, de géographie ni de langue. Repris après elle : le trait du voyage part du Hedjaz (il partait du Golfe), Pétra n'a plus deux
+piliers qu'on prenait pour des cheminées, le chameau n'a plus son licol (en si petit, on dirait un œil fermé), et la phrase des plus anciennes traces a perdu un « et… et » (« du sud de… au nord-ouest de… »).
+
 ## Audio
 
 Aucun MP3 n'est encore généré : l'app utilise la synthèse vocale arabe du téléphone en attendant

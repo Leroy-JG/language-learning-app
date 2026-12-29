@@ -12,9 +12,10 @@
 26 = Android 8 (le plus ancien accepté), 30 = Android 11. « essayer » installe l'APK à neuf, ouvre la première leçon, écoute un mot
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
-« lire » répond « Pas encore » à la question du départ, joue toute la première leçon de « Lire l'arabe » (en traçant vraiment la lettre), revient le
-lendemain réviser ses cartes, passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa
-fiche (photos : hamza-*.png). Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
+« lire » répond « Pas encore » à la question du départ, touche l'onglet Réviser encore fermé, joue toute la première leçon de « Lire l'arabe » (en traçant
+vraiment la lettre, en l'écrivant cinq fois puis de mémoire : l'app doit la reconnaître), revient le lendemain par la petite fenêtre du jour réviser ses cartes,
+passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa fiche (photos :
+hamza-*.png). Le parcours entier ne s'ouvre qu'après deux leçons : la seconde est inscrite d'office dans la base. Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
@@ -25,8 +26,10 @@ pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fen�
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -220,15 +223,21 @@ class Essai:
     def lire(self, apk: str) -> None:
         self.installer(apk)
         self.voir("Pas encore", toucher=True)
-        self.voir("Ta première leçon")
-        self.dire("l'accueil de « Lire l'arabe » est ouvert")
+        self.voir("Ta première lettre")
+        if any(t in ("Voir tout le parcours", "Tes premiers mots") for t, _, _ in self.t.ecran()):
+            self.echec("la toute première ouverture montre autre chose que la première lettre")
+        self.voir("Réviser", toucher=True)
+        self.voir("Finis ta première leçon pour ouvrir cet écran.")
+        self.dire("l'accueil n'a qu'une carte, et Réviser dit pourquoi il est fermé")
         self.voir("Commencer", toucher=True)
         self.premiere_lecon()
         self.voir("Leçon terminée !")
         self.dire("la première leçon est finie")
         self.voir("C'est tout pour aujourd'hui", toucher=True)
-        self.voir("Tu connais 1 lettre sur 28")
+        if "Voir tout le parcours" in self.voir("1 lettre vue sur 28"):
+            self.echec("le parcours entier s'ouvre après une seule leçon")
         self.lendemain()
+        self.inscrire("lire.c01.l02")
         self.voir("Paramètres", toucher=True)
         self.voir("Passer aux cours d'arabe", toucher=True)
         self.voir("C'est parti !", toucher=True)
@@ -236,7 +245,7 @@ class Essai:
         self.dire("on est passé aux cours")
         self.voir("Paramètres", toucher=True)
         self.voir("Apprendre à lire l'arabe", toucher=True)
-        self.voir("Ta prochaine étape", "D'abord, un petit rappel")
+        self.voir("Ta prochaine étape", "La révision du jour")
         self.sans_plantage()
         self.dire("et revenu aux lettres, sans rien perdre")
         self.bouche()
@@ -254,7 +263,11 @@ class Essai:
             self.t.sh("input swipe 540 1300 540 500 400")
         self.voir("le « r » roulé", toucher=True)
         self.voir("Commencer", toucher=True)
-        self.voir("râ")
+        self.voir("Vérifier")
+        self.glisser([(300, 900), (700, 950), (500, 1000)])  # n'importe quoi : la lettre du rappel n'est pas l'objet de cet essai
+        self.voir("Vérifier", toucher=True)
+        self.voir("Continuer", toucher=True)
+        self.voir("râ'")
         self.voir("Continuer", toucher=True)
         self.voir("La pointe de la langue")
         time.sleep(8)
@@ -265,8 +278,8 @@ class Essai:
     def hamza(self) -> None:
         """La fiche de la hamza : l'alif au doigt, puis la petite hamza dont la page s'approche (photos : hamza-*.png)."""
         self.t.sh(f"am force-stop {APP}; {OUVRIR}")
-        self.voir("Ta première leçon", "Ta prochaine étape", "D'abord, un petit rappel")
-        self.voir("Réviser", toucher=True)
+        self.voir("Ta prochaine étape", "La révision du jour")
+        self.onglet_reviser()
         for cherche in ("Voir toutes les lettres", "hamza", "Forme suivante"):
             for _ in range(15):
                 if any(cherche == texte for texte, _, _ in self.t.ecran()):
@@ -283,6 +296,71 @@ class Essai:
         self.sans_plantage()
         self.dire("la hamza d'un alif se trace")
 
+    def onglet_reviser(self) -> None:
+        """L'onglet du bas : le dernier « Réviser » de l'écran, sous le grand bouton de la révision du jour."""
+        _, x, y = [e for e in self.t.ecran() if e[0] == "Réviser"][-1]
+        self.t.sh(f"input tap {x} {y}")
+
+    def inscrire(self, *lecons: str) -> None:
+        """Inscrit ces leçons comme faites dans la base de l'app, sans les jouer."""
+        base = f"/data/data/{APP}/databases/progression.db"
+        self.t.adb("root")
+        time.sleep(3)
+        self.t.sh(f"am force-stop {APP}")
+        valeurs = ", ".join(f"('{l}', strftime('%s','now') * 1000, date('now'), 1.0, 5, 5, 10, 1)" for l in lecons)
+        reponse = self.t.sh(f'sqlite3 {base} "INSERT INTO activity_result (activity_id, finished_at, local_date, score, first_try_correct, exercise_count, xp, passed) '
+                            f'VALUES {valeurs}; SELECT count(*) FROM activity_result;"')
+        self.dire(f"{len(lecons)} leçon(s) inscrite(s), {reponse.strip()} dans la base")
+        self.t.sh(OUVRIR)
+        self.voir("Ta prochaine étape", "La révision du jour")
+
+    def glisser(self, points: list[tuple[int, int]]) -> None:
+        """Un seul geste continu, doigt posé, par ces points : `input swipe` ne sait faire que des droites, une à une."""
+        if not hasattr(self, "ecran_tactile"):
+            self.t.adb("root")
+            time.sleep(2)
+            for bloc in self.t.sh("getevent -lp").split("add device")[1:]:
+                m = re.search(r"ABS_MT_POSITION_X.*?max (\d+)", bloc)
+                if m:
+                    self.ecran_tactile = re.search(r"(/dev/input/event\d+)", bloc)[1], int(m[1]) + 1
+                    break
+            self.taille = tuple(map(int, re.search(r"(\d+)x(\d+)", self.t.sh("wm size")).groups()))
+        entree, grand = self.ecran_tactile
+        ev = lambda *t: b"".join(struct.pack("<qqHHi", 0, 0, *x) for x in t)
+        ou = lambda p: ((3, 53, p[0] * grand // self.taille[0]), (3, 54, p[1] * grand // self.taille[1]))
+        geste = [ev((3, 47, 0), (3, 57, 7), *ou(points[0]), (3, 58, 1024), (1, 330, 1), (0, 0, 0))]
+        geste += [ev(*ou(p), (0, 0, 0)) for p in points[1:]] + [ev((3, 57, -1), (1, 330, 0), (0, 0, 0))]
+        with tempfile.NamedTemporaryFile() as f:
+            f.write(b"".join(geste))
+            f.flush()
+            self.t.adb("push", f.name, "/data/local/tmp/geste")
+        # Le noyau veut des événements entiers : 24 octets chacun.
+        place, ordres = 0, []
+        for g in geste:
+            ordres.append(f"dd if=/data/local/tmp/geste of={entree} bs=24 skip={place} count={len(g) // 24} 2>/dev/null; sleep 0.02")
+            place += len(g) // 24
+        self.t.sh("; ".join(ordres), attente=300)
+
+    def ecrire(self, forme: dict) -> None:
+        """Écrit la lettre à main levée, un geste par trait, puis pose ses points."""
+        place, _ = self.page(forme)
+        for trait in forme["traits"]:
+            self.glisser([place(p) for j, p in enumerate(trait) if j % 3 == 0 or j == len(trait) - 1])
+        for p in forme.get("points", []):
+            x, y = place(p)
+            self.t.sh(f"input tap {x} {y}")
+        time.sleep(1)
+
+    def page(self, forme: dict):
+        """Où l'app pose [forme] sur les lignes de la page (la même règle que `ruled`, TraceViews.kt), et son échelle."""
+        g, h, d, b = self.t.zones["Zone où tracer au doigt"]
+        dp = int(re.search(r"(\d+)$", self.t.sh("wm density")).group(1)) / 160
+        x0, y0, large, haut = forme["cadre"]
+        dessus = max(-y0, 671)
+        dessous = max(y0 + haut, 0 if dessus > 738 else 280)
+        k = min((d - g - 28 * dp) / large, (b - h - 28 * dp) / (dessus + dessous))
+        return (lambda p: (round(g + (d - g - large * k) / 2 + (p[0] - x0) * k), round(h + (b - h - (dessus + dessous) * k) / 2 + (dessus + p[1]) * k))), k
+
     def premiere_lecon(self) -> None:
         """Répond juste à tout, écran par écran, d'après le contenu du dépôt."""
         contenu = RACINE / "app/src/main/assets/content/lire"
@@ -293,7 +371,7 @@ class Essai:
             if sorte == "note":
                 self.voir(net(ecran["title"]))
             elif sorte == "letter":
-                self.voir("bâ")
+                self.voir("bâ'")
                 self.t.sh("logcat -c")
                 self.voir("Écouter", toucher=True)
                 fin = time.time() + 120
@@ -303,16 +381,23 @@ class Essai:
                     time.sleep(2)
                 self.dire("la lettre se fait entendre")
             elif sorte == "trace" and not ecran.get("memory"):
-                self.voir("Trace la lettre")
+                self.voir("Trace la lettre bâ'")
                 self.tracer(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]])
                 self.voir("C'est ça !")
                 self.dire("la lettre est tracée au doigt")
             elif sorte == "trace":
-                self.voir("Trace-la de mémoire")
-                g, h, d, b = self.t.zones["Zone où tracer au doigt"]
-                self.t.sh(f"input swipe {d - 150} {h + 150} {g + 150} {b - 150} 400")
-                self.voir("Comparer", toucher=True)
-                self.voir("En doré, le modèle")
+                self.voir("Trace de mémoire la lettre bâ'")
+                self.ecrire(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]])
+                self.voir("Vérifier", toucher=True)
+                self.voir("C'est ça !")
+                Path(f"memoire-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                self.dire("l'app reconnaît la lettre écrite de mémoire")
+            elif sorte == "write":
+                for fois in range(ecran["times"]):
+                    self.voir("Écris la lettre bâ' cinq fois")
+                    self.ecrire(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["form"]])
+                    self.voir("Terminé" if fois == ecran["times"] - 1 else "Encore une fois", toucher=True)
+                self.dire("la lettre est écrite cinq fois")
             elif sorte == "ask":
                 self.voir(net(ecran["ask"]))
                 self.voir(ecran["choices"][0], toucher=True)
@@ -332,9 +417,7 @@ class Essai:
         """Suit les traits de [forme] au doigt (ou le seul trait [rang]), par petits glissés : l'encre attend là où le précédent s'est arrêté."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
         dp = int(re.search(r"(\d+)$", self.t.sh("wm density")).group(1)) / 160
-        x0, y0, large, haut = forme["cadre"]
-        k = min((d - g - 60 * dp) / large, (b - h - 60 * dp) / haut, 0.46 * dp)
-        place = lambda p: (round(g + (d - g - large * k) / 2 + (p[0] - x0) * k), round(h + (b - h - haut * k) / 2 + (p[1] - y0) * k))
+        place, k = self.page(forme)
         gestes = []
         for i, trait in enumerate(forme["traits"]):
             if rang not in (None, i):
@@ -358,14 +441,14 @@ class Essai:
         time.sleep(3)
         self.t.sh(f"settings put global auto_time 0; am force-stop {APP}; date @$(($(date +%s) + 86400)); am broadcast -a android.intent.action.TIME_SET > /dev/null")
         self.t.sh(OUVRIR)
-        self.voir("Ta prochaine étape", "D'abord, un petit rappel")
+        self.voir("Révisons ce qu'on a vu la dernière fois")
+        Path(f"jour-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
         self.voir("Réviser", toucher=True)
-        self.voir("Les lettres")
-        # Trois « Réviser » : le titre, le grand bouton de la carte, puis l'onglet.
-        _, x, y = [e for e in self.t.ecran() if e[0] == "Réviser"][1]
-        self.t.sh(f"input tap {x} {y}")
+        self.voir("Garde tes lettres en tête")
+        self.voir("Réviser", toucher=True)
+        self.dire("la fenêtre du jour, puis celle qui explique Réviser")
         for _ in range(12):
-            vu = self.voir("Voir", "Je savais", "Retrouve la lettre", "Comment ça s'écrit ?", "Continuer", "Révision terminée !")
+            vu = self.voir("Voir", "Je savais", "Retrouve la lettre", "Trace la lettre que tu entends", "Comment ça s'écrit ?", "Continuer", "Révision terminée !")
             if "Révision terminée !" in vu:
                 break
             if "Je savais" in vu:
@@ -374,6 +457,11 @@ class Essai:
                 self.voir("Continuer", toucher=True)
             elif "Voir" in vu:
                 self.voir("Voir", toucher=True)
+            elif "Trace la lettre que tu entends" in vu:
+                self.ecrire(json.loads((RACINE / "app/src/main/assets/content/lire/traces.json").read_text(encoding="utf-8"))["ب.seule"])
+                self.voir("Vérifier", toucher=True)
+                self.voir("Continuer")
+                Path(f"reviser-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
             else:
                 # Un choix : la première case d'arabe ; juste ou non, la séance continue.
                 for texte, x, y in self.t.ecran():
@@ -425,7 +513,8 @@ def main() -> None:
         essai = Essai(Telephone(version))
         essai.installer(next(r for r in reste if r not in IMAGES))
         essai.voir("Pas encore", toucher=True)
-        essai.voir("Ta première leçon")
+        essai.voir("Ta première lettre")
+        essai.inscrire("lire.c01.l01", "lire.c01.l02")
         essai.hamza()
     elif ordre == "pile":
         Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])

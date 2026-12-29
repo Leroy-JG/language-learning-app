@@ -98,6 +98,9 @@ object IconImages {
         "tomes" to R.drawable.illustration_tomes,
         "sarf" to R.drawable.illustration_sarf,
         "ajroumiya" to R.drawable.illustration_ajroumiya,
+        "petra" to R.drawable.illustration_petra,
+        "traces" to R.drawable.illustration_traces,
+        "voyage" to R.drawable.illustration_voyage,
     )
 
     @DrawableRes

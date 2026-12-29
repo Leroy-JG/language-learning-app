@@ -10,10 +10,12 @@ import androidx.lifecycle.viewmodel.compose.labViewModels
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.toEntity
+import io.github.leroyjg.arabe.reading.DrawQuestion
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingExercise
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
 import io.github.leroyjg.arabe.review.Memory
@@ -62,12 +64,20 @@ object Lire {
 
     fun run(name: String, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
         labViewModels.clear()
-        container.settings.update { it.copy(world = if (name == "lire-choix") null else World.READING, welcomeSeen = name != "lire-choix") }
+        // Les petites fenêtres ne s'ouvrent que si on les demande : « jour » (chaque nouveau jour), « intro » (Réviser, la première fois).
+        container.settings.update {
+            it.copy(
+                world = if (name == "lire-choix") null else World.READING,
+                welcomeSeen = name != "lire-choix",
+                lettersIntroSeen = "intro" !in o,
+                greetedDay = if ("jour" in o) -1L else container.review.today(),
+            )
+        }
         val n = o.firstOrNull { it.startsWith("n") && it.drop(1).toIntOrNull() != null }?.drop(1)?.toInt() ?: 3
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") } } }
+            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
@@ -97,9 +107,41 @@ object Lire {
             val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
             repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
             o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }
+            // De mémoire : « ecrit », « ecrit-sans-point », ou « ecrit-ن » (une autre lettre), puis « Vérifier ».
+            o.firstOrNull { it.startsWith("ecrit") }?.let { how ->
+                val screen = lesson.screens[index]
+                if (screen is WriteScreen) repeat(how.drop(5).toIntOrNull() ?: 5) { hand(screen.form, screen.form, true); tap(if (it == screen.times - 1) "Terminé" else "Encore une fois"); pump(400) }
+                else (screen as TraceScreen).forms[0].let { form ->
+                    val other = how.drop(6).takeIf { it.length == 1 }?.let { it + form.drop(1) } ?: form
+                    hand(form, other, dots = how != "ecrit-sans-point")
+                    tap("Vérifier"); pump(1500)
+                    // « encore » : on recommence, et l'app vérifie de nouveau.
+                    if ("encore" in o) { shot("$tag-avant"); tap("Recommencer"); pump(400); hand(form, form, dots = true); tap("Vérifier"); pump(1500) }
+                }
+            }
             if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
             shot(tag)
         }
+    }
+
+    /** Écrit [other] à main levée sur la page de [form]. */
+    private fun SkikoComposeUiTest.hand(form: String, other: String, dots: Boolean) {
+        val pad = onNode(hasContentDescription("Zone où tracer", substring = true))
+        val area = pad.fetchSemanticsNode().size.let { androidx.compose.ui.geometry.Size(it.width.toFloat(), it.height.toFloat()) }
+        val at = density.page(course.shapes.getValue(form), area, null, 0f)
+        val shape = course.shapes.getValue(other)
+        val dp = density.density
+        shape.strokes.map { PenPath(it) }.forEach { path ->
+            pad.performTouchInput {
+                fun on(s: Float) = path.point(s).let { at.onScreen(it.x, it.y) + androidx.compose.ui.geometry.Offset(4 * dp * kotlin.math.sin(s / 60), 4 * dp * kotlin.math.cos(s / 70)) }
+                down(on(0f))
+                var s = 0f
+                while (s < path.length) { s += 16f; moveTo(on(minOf(s, path.length))) }
+                up()
+            }
+            pump(120)
+        }
+        if (dots) shape.dots.forEach { d -> pad.performTouchInput { down(at.onScreen(d[0].toFloat(), d[1].toFloat())); up() }; pump(80) }
     }
 
     /** Un doigt un peu tremblant suit la lettre ; [part] : jusqu'où (1 : tout, points compris). */
@@ -151,10 +193,21 @@ object Lire {
             pump(600)
             val session = labViewModels["lire-revision"] as LettersSession
             var i = 0
+            var drawn = 0
             while (session.question != null && i < 9) {
                 pump(1600)
                 val kind = session.question!!::class.simpleName!!.removeSuffix("Question").lowercase()
-                shot("$tag-$i-$kind")
+                // « ecrit » : seulement les cartes à tracer, une fois juste, une fois faux.
+                if ("ecrit" in o) {
+                    (session.question as? DrawQuestion)?.let { q ->
+                        val sure = drawn++ % 2 == 0
+                        // Faux : les points oubliés, ou une autre lettre quand celle-ci n'en a pas.
+                        val dotted = course.shapes.getValue(q.shape).dots.isNotEmpty()
+                        hand(q.shape, if (sure || dotted) q.shape else "ب.seule", dots = sure || !dotted)
+                        tap("Vérifier"); pump(1600)
+                        shot("$tag-$i-${if (sure) "juste" else "faux"}")
+                    }
+                } else shot("$tag-$i-$kind")
                 runOnUiThread { session.answer(true); session.next() }
                 i++
             }

@@ -39,9 +39,20 @@ class ReadingCourse(
     /** La prochaine leçon : la première pas encore faite, ou null quand tout est fait. */
     fun next(completed: Set<String>): ReadingLesson? = lessons.firstOrNull { it.id !in completed }
 
-    /** Les lettres de l'alphabet déjà apprises, dans l'ordre où on les a vues. */
-    fun knownLetters(completed: Set<String>): List<Letter> =
-        lessons.filter { it.id in completed }.flatMap { it.introduces }.mapNotNull(::letter).filter { it.id !in EXTRA_LETTERS }
+    /** Les 28 lettres, dans l'ordre de l'alphabet. */
+    val alphabet: List<Letter> = letters.filter { it.rank != null }.sortedBy { it.rank }
+
+    /** Les lettres de l'alphabet déjà vues dans une leçon, dans l'ordre de l'alphabet. */
+    fun knownLetters(completed: Set<String>): List<Letter> {
+        val met = lessons.filter { it.id in completed }.flatMap { it.introduces }.toSet()
+        return alphabet.filter { it.id in met }
+    }
+
+    /** Les lettres (et formes à part) vues jusqu'à la leçon [lessonId], elle comprise. */
+    fun metUpTo(lessonId: String): Set<String> = lessons.take(lessons.indexOfFirst { it.id == lessonId } + 1).flatMap { it.introduces }.filter { it in lettersById }.toSet()
+
+    /** Combien de leçons de ce cours sont faites : l'accueil et Réviser s'ouvrent peu à peu. */
+    fun lessonsDone(completed: Set<String>): Int = lessons.count { it.id in completed }
 
     companion object {
         /** Dossier du cours dans le contenu. */

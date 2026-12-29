@@ -66,7 +66,7 @@ import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import java.time.LocalDate
 
-/** L'onglet « Réviser » de « Lire l'arabe » : les cartes du jour, puis toutes les lettres et leur maîtrise. */
+/** L'onglet « Réviser » de « Lire l'arabe » : les cartes du jour, puis les lettres vues et leur maîtrise, dans l'ordre de l'alphabet. */
 @Composable
 fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularity: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -87,20 +87,28 @@ fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularit
             // Il en reste, mais la journée est faite : une séance de plus est permise, jamais réclamée.
             val more = remember(memory) { due == 0 && planner.due(memory, today).isNotEmpty() }
             val met = remember(done) { course.lessons.filter { it.id in done }.flatMap { it.introduces }.toSet() }
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            if (!settings.lettersIntroSeen) {
+                ReviewIntro(course.knownLetters(done).firstOrNull { it.id != "alif" }?.ar ?: course.alphabet[1].ar, due = due > 0) { start ->
+                    container.settings.update { it.copy(lettersIntroSeen = true) }
+                    if (start) onStart()
+                }
+            }
             var opened by rememberSaveable { mutableStateOf<String?>(null) }
             var everything by rememberSaveable { mutableStateOf(false) }
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 ReviewHeader(onOpenRegularity)
                 TodayCard(due, planner.minutes(due), started = planner.cards(memory).isNotEmpty(), more = more, onStart, onGoLearn)
-                // Les lettres déjà vues seulement ; les autres attendent derrière un bouton, pour ne pas montrer une montagne.
-                val (seen, ahead) = course.letters.partition { it.id in met }
+                // Les lettres déjà vues seulement ; le bouton qui montre les autres n'arrive, comme le parcours, qu'après deux leçons.
+                val all = course.alphabet + course.letters.filter { it.rank == null }
+                val (seen, ahead) = all.partition { it.id in met }
                 if (seen.isNotEmpty() || everything) {
                     SectionTitle(stringResource(R.string.reading_my_letters), Modifier.padding(start = 6.dp))
-                    Grid(if (everything) seen + ahead else seen, columns = 4) { letter ->
-                        LetterTile(letter.ar, letter.name, letter.id in met, remember(memory) { planner.mastery(letter.id, memory, today) }) { opened = letter.id }
+                    Grid(if (everything) all else seen, columns = 4) { letter ->
+                        LetterTile(letter, letter.id in met, remember(memory) { planner.mastery(letter.id, memory, today) }) { opened = letter.id }
                     }
                 }
-                if (ahead.isNotEmpty()) {
+                if (ahead.isNotEmpty() && course.lessonsDone(done) >= WHOLE_PATH_FROM) {
                     QuietButton(onClick = { everything = !everything }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                         Text(stringResource(if (everything) R.string.reading_letters_mine else R.string.reading_letters_all))
                     }
@@ -151,12 +159,13 @@ private fun TodayCard(due: Int, minutes: Int, started: Boolean, more: Boolean, o
                 MetaLine(durationText(minutes))
                 LouraButton(stringResource(R.string.reading_review_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
             } else {
-                Text(stringResource(if (started) R.string.reading_review_done_text else R.string.reading_review_none_text), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 if (more) QuietButton(onClick = onStart) { Text(stringResource(R.string.reading_review_more)) } else QuietButton(onClick = onGoLearn) { Text(stringResource(R.string.reading_go_learn)) }
             }
         }
     }
 }
+
+private const val SHORT_IPA = 10
 
 /** Une grille qui se lit de droite à gauche. */
 @Composable
@@ -169,12 +178,14 @@ private fun <T> Grid(items: List<T>, columns: Int, cell: @Composable (T) -> Unit
 }
 
 @Composable
-private fun LetterTile(ar: String, name: String, met: Boolean, mastery: Mastery?, onClick: () -> Unit) {
+private fun LetterTile(letter: Letter, met: Boolean, mastery: Mastery?, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Surface(onClick = onClick, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.alpha(if (met) 1f else 0.5f)) {
         Column(Modifier.padding(horizontal = 4.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Script(ar, 32.sp)
-            Text(name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 1)
+            Script(letter.ar, 32.sp)
+            LatinName(letter.name)
+            // Le nom des deux formes de fin de mot est long : leur phonétique est dans leur fiche.
+            if (letter.ipa.length <= SHORT_IPA) Phonetic(letter.ipa, size = 12.sp)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { MasteryGauge(mastery, Modifier.padding(top = 6.dp)) }
         }
     }
@@ -187,7 +198,8 @@ private fun SignTile(sign: Sign, reading: Reading) {
     Surface(onClick = { reading.play(ar) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
         Column(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Script(ar, if (ar.length > 12) 18.sp else if (ar.length > 6) 22.sp else 30.sp)
-            Prose(sign.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            Prose(sign.name, style = MaterialTheme.typography.bodyMedium)
+            Phonetic(sign.ipa, size = 12.sp)
         }
     }
 }

@@ -45,8 +45,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -85,6 +87,7 @@ import io.github.leroyjg.arabe.reading.ReadingSession
 import io.github.leroyjg.arabe.reading.SameScreen
 import io.github.leroyjg.arabe.reading.SeeScreen
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
@@ -163,13 +166,13 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
                 LessonEnd(reading, lesson, completed.orEmpty() + lesson.id, onClose, onNextLesson)
                 return@WithReading
             }
-            LessonPlayer(vm, reading, onClose)
+            LessonPlayer(vm, reading, remember(lessonId) { reading.course.metUpTo(lessonId) }, onClose)
         }
     }
 }
 
 @Composable
-private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: () -> Unit) {
+private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Set<String>, onClose: () -> Unit) {
     val touches = rememberReadingTimer()
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     var report by rememberSaveable { mutableStateOf(false) }
@@ -178,8 +181,9 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: 
     if (report) ReportProblemDialog(screenId = vm.screen?.id, onDismiss = { report = false })
     val screen = vm.screen ?: return
     // Un écran qui montre est prêt tout de suite, sauf le tracé et la lecture ; un exercice à vérifier donne son geste.
-    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is ReadScreen) }
+    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is WriteScreen && screen !is ReadScreen) }
     var check by remember(vm.turn) { mutableStateOf<(() -> Unit)?>(null) }
+    var step by remember(vm.turn) { mutableStateOf<TraceStep?>(null) }
     Column(Modifier.fillMaxSize().then(touches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         SessionTopBar(vm.progress, onClose = { confirmQuit = true }, onReport = { report = true })
         key(vm.turn) {
@@ -192,19 +196,20 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, onClose: 
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, onReady = { ready = true })
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onStep = { step = it })
+                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true }, onSkip = vm::next)
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
                 }
             }
         }
-        LessonBottom(vm, screen, reading, ready, check)
+        LessonBottom(vm, screen, reading, ready, check, step)
     }
 }
 
 /** Le bas de l'écran : « Continuer », « Vérifier », ou la correction. */
 @Composable
-private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?) {
+private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?, step: TraceStep?) {
     val correct = vm.correct
     AnswerFeel(correct)
     if (correct != null) {
@@ -219,13 +224,11 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
     val exercise = screen is ReadingExercise
     // Choisir suffit pour répondre : pas de bouton tant qu'il n'y a rien à vérifier.
     if (exercise && screen !is SeeScreen && screen !is BuildScreen) return
+    // De mémoire aussi, on vérifie d'abord (et de nouveau après « Recommencer ») ; le modèle vient ensuite, et l'on continue.
+    val checks = exercise || step?.check ?: (screen is TraceScreen && screen.memory && !ready)
+    val act = if (exercise) check else step?.run ?: vm::next.takeIf { ready }
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-        LouraButton(
-            stringResource(if (exercise) R.string.check else R.string.continue_),
-            onClick = { if (exercise) check?.invoke() else vm.next() },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = if (exercise) check != null else ready,
-        )
+        LouraButton(stringResource(if (checks) R.string.check else R.string.continue_), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
     }
 }
 
@@ -253,13 +256,18 @@ private fun CorrectionDetail(screen: ReadingExercise, reading: Reading, correct:
 
 // ---------------------------------------------------------------- partagé avec Réviser
 
+/** La hauteur du milieu de l'écran, entre la barre du haut et le bouton du bas ([CentredScroll]). */
+val LocalRoom = compositionLocalOf { 600.dp }
+
 /** Le milieu d'un écran : il défile s'il est long ; court, il se tient au milieu, un peu plus haut que le centre. */
 @Composable
 fun CentredScroll(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val room = maxHeight
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Column(Modifier.fillMaxWidth().heightIn(min = room).padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 40.dp), verticalArrangement = Arrangement.Center, content = content)
+        CompositionLocalProvider(LocalRoom provides room) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                Column(Modifier.fillMaxWidth().heightIn(min = room).padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 40.dp), verticalArrangement = Arrangement.Center, content = content)
+            }
         }
     }
 }

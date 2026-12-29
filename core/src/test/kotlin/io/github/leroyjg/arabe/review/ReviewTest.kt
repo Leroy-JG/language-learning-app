@@ -5,6 +5,7 @@ import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.CourseIndex
 import io.github.leroyjg.arabe.content.Exercise
+import io.github.leroyjg.arabe.content.IllustrationBlock
 import io.github.leroyjg.arabe.content.ItemKind
 import io.github.leroyjg.arabe.content.McqMode
 import io.github.leroyjg.arabe.content.McqScreen
@@ -203,6 +204,21 @@ class ReviewPlannerTest {
         val opening = lesson.screens.first() as TipScreen
         assertFalse(opening.review)
         assertTrue(planner.grammarSession(lesson, withReminder = true).none { it.screen == opening })
+    }
+
+    @Test
+    fun `les trois pages d'histoire ouvrent leur leçon et n'en sortent pas`() {
+        val pages = course.activities.flatMap { lesson ->
+            lesson.screens.filterIsInstance<TipScreen>().filter { it.blocks.firstOrNull() is IllustrationBlock }.map { lesson to it }
+        }
+        // La deuxième leçon du tome 1, puis la première des tomes 2 et 3 (demande de l'utilisateur, 29 décembre).
+        val places = listOf("medine-t1" to 1, "medine-t2" to 0, "medine-t3" to 0)
+        assertEquals(places.map { (level, rank) -> course.levels.first { it.id == level }.chapters.first().activities[rank].id }, pages.map { it.first.id })
+        assertEquals(1, pages.map { it.second.title }.distinct().size)
+        for ((lesson, page) in pages) {
+            assertEquals(page, lesson.screens.first())
+            assertFalse(page.review || lesson.isGrammarTopic)
+        }
     }
 
     @Test

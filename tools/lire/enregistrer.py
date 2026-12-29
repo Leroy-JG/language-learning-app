@@ -1,19 +1,43 @@
 #!/usr/bin/env python3
-"""Demande à la voix de l'app ce qu'aucun de ses mots ne contient : les noms des lettres, et des mots d'où découper les syllabes rares.
+"""Fait lire à la voix de l'app le nom de chaque lettre, et des mots d'où découper les syllabes rares.
 
-    python3 tools/lire/enregistrer.py --demander   plusieurs prises de chaque nom et les mots, dans tools/lire/voix/ (il faut la clé de la voix)
-    python3 tools/lire/enregistrer.py --garder     écoute les prises (tools/ecoute), garde la meilleure de chaque nom, jette les autres
+Le nom d'une lettre est un mot : on l'écrit en toutes lettres, comme en arabe (ب s'appelle بَاءْ : un bâ', un alif, une hamza), et la voix lit ce mot
+(règle de l'utilisateur, 29 décembre). Aucun trucage ensuite, ni étiré, ni coupé dans un autre mot : seulement le silence ôté aux deux bouts, et la même
+force pour tous.
 
-Ensuite : `sons.py --chercher T`, puis `sons.py --ecrire T`, qui prennent aussi dans tools/lire/voix/ (jamais mis dans l'app tel quel).
+    python3 tools/lire/enregistrer.py --sec        ce qui serait demandé, sans rien envoyer
+    python3 tools/lire/enregistrer.py --demander   neuf lectures de chaque nom, plus ou moins lentes, dans tools/lire/voix/essais/ (il faut la clé de la voix)
+    python3 tools/lire/enregistrer.py --demander --encore "ب ظ لا"     d'autres lectures de ces lettres, quand aucune des neuf ne convient
+    python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/ et dans l'app
+
+Les syllabes, elles, viennent de sons.py, qui prend aussi des mots dans tools/lire/voix/.
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
-comptés dans tools/google-caracteres.json comme les autres.
+comptés dans tools/google-caracteres.json comme les autres. Les lectures écartées ne restent pas dans le dépôt.
+
+Comment une lecture est choisie :
+1. le juge phonétique (tools/ecoute, formé sur cette voix) y entend chaque son du nom, la hamza comprise, et **sans hésiter sur une consonne** : c'est elle
+   qu'on apprend. (« Sâd » et « dâd » font exception : leur « d » final est toujours un peu lourd, à cause de leur voyelle.) ;
+2. sa voyelle est longue et bien ouverte, et sa première consonne ne traîne pas (très lente, la voix dit « mmbâ' ») ;
+3. **la hamza de la fin s'entend** : la voyelle s'arrête net, puis la gorge se rouvre avec un petit souffle, comme dans une voix humaine. Sans ce souffle,
+   « bâ' » n'est plus qu'un « bâ » : c'est ce que l'utilisateur entendait (« c'est plus "baaih" ») ;
+4. sa mélodie monte puis redescend, comme « noûn », que l'utilisateur trouve bien prononcé : une lecture qui reste en l'air sonne comme une liste interrompue,
+   une lecture qui finit dans les aigus comme un cri ;
+5. un second auditeur (le modèle de tools/second_lecteur.py, clé de l'environnement « Default »), qui ne sait pas quel nom il entend, l'écrit juste et la
+   trouve naturelle. Un son par demande : par paquets, il mélange ses réponses. Il n'entend pas trois consonnes (ث pour lui est un ف, غ un ر, ظ un و) : là, le
+   juge décide seul. On a vérifié autrement qu'elles sont justes : au début de la voyelle, le deuxième formant est à 1490 Hz après ث et à 1230 après ف (les dents,
+   pas les lèvres), et vers 950 Hz après ظ et ط, contre 1500 à 1570 après ذ et ت (lourd, pas léger).
 """
 import argparse
+import base64
+import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -22,47 +46,52 @@ RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(RACINE / "tools"), str(RACINE / "tools/ecoute"), str(RACINE / "tools/lire")]
 import sons  # noqa: E402
 
-PRISES = 6
-# Le nom dit comme l'app l'écrit : « bâ », « tâ » (comme au début des sourates), « djîm » ; un ou deux textes pour le demander.
+# Le nom de chaque lettre, écrit en toutes lettres ; le sukūn final : on s'arrête dessus, comme en récitant l'alphabet.
 NOMS = {
-    "ا": "أَلِفْ|أَلِف", "ب": "بَا|بَا.", "ت": "تَا|تَا.", "ث": "ثَا|ثَا.", "ج": "جِيمْ|جِيم", "ح": "حَا|حَا.", "خ": "خَا|خَا.", "د": "دَالْ|دَال", "ذ": "ذَالْ|ذَال",
-    "ر": "رَا|رَا.", "ز": "زَايْ|زَاي", "س": "سِينْ|سِين", "ش": "شِينْ|شِين", "ص": "صَادْ|صَاد", "ض": "ضَادْ|ضَاد", "ط": "طَا|طَا.", "ظ": "ظَا|ظَا.", "ع": "عَيْنْ|عَيْن",
-    "غ": "غَيْنْ|غَيْن", "ف": "فَا|فَا.", "ق": "قَافْ|قَاف", "ك": "كَافْ|كَاف", "ل": "لَامْ|لَام", "م": "مِيمْ|مِيم", "ن": "نُونْ|نُون", "ه": "هَا|هَا.", "و": "وَاوْ|وَاو",
-    "ي": "يَا|يَا.", "ء": "هَمْزَةْ|هَمْزَة", "ة": "تَا مَرْبُوطَة|تَاءْ مَرْبُوطَةْ", "ى": "أَلِفْ مَقْصُورَة|أَلِف مَقْصُورَةْ", "لا": "لَامْ أَلِفْ|لَام أَلِف",
+    "ا": "أَلِفْ", "ب": "بَاءْ", "ت": "تَاءْ", "ث": "ثَاءْ", "ج": "جِيمْ", "ح": "حَاءْ", "خ": "خَاءْ", "د": "دَالْ", "ذ": "ذَالْ", "ر": "رَاءْ", "ز": "زَايْ", "س": "سِينْ", "ش": "شِينْ", "ص": "صَادْ",
+    "ض": "ضَادْ", "ط": "طَاءْ", "ظ": "ظَاءْ", "ع": "عَيْنْ", "غ": "غَيْنْ", "ف": "فَاءْ", "ق": "قَافْ", "ك": "كَافْ", "ل": "لَامْ", "م": "مِيمْ", "ن": "نُونْ", "ه": "هَاءْ", "و": "وَاوْ", "ي": "يَاءْ",
+    "ء": "هَمْزَةْ", "ة": "تَاءْ مَرْبُوطَةْ", "ى": "أَلِفْ مَقْصُورَةْ", "لا": "لَامْ أَلِفْ",
 }
+# Neuf lectures : trois lenteurs, et trois façons de finir (rien, un point, un point d'exclamation), qui changent la mélodie.
+LENTEURS, FINS = (25, 35, 45), ("", ".", "!")
+# Et quand aucune ne convient : toutes les autres lenteurs, sans point d'exclamation, qui fait souvent crier la voix. (La même demande redonne la même lecture ;
+# un pour cent de lenteur en plus la change.)
+ENCORE, FINS_CALMES = [v for v in range(22, 51) if v not in LENTEURS], ("", ".")
+ESSAIS = sons.PRISES / "essais"
 
 
-def entree(texte: str) -> dict:
+def entree(texte: str, lenteur: str | None = None) -> dict:
     fournisseur, voix, vitesse, _ = sons.VOIX.split("|")
-    return {"provider": fournisseur, "voice": voix, "rate": vitesse, "text": texte}
+    return {"provider": fournisseur, "voice": voix, "rate": lenteur or vitesse, "text": texte}
 
 
-def travaux() -> list[tuple[Path, str]]:
-    """Ce qui manque encore : (fichier, texte)."""
-    out = [(sons.PRISES / f"{sons.empreinte(m)}.webm", m) for m in sons.PORTEURS]
-    for l, textes in NOMS.items():
-        nom = sons.cibles()["nom:" + l]["fichier"]
-        if not (sons.PRISES / f"{nom}.webm").exists():
-            t = textes.split("|")
-            out += [(sons.PRISES / f"{nom}.{i + 1}.webm", t[i % len(t)]) for i in range(PRISES)]
+def travaux(encore: str = "") -> list[tuple[Path, str, str | None]]:
+    """Ce qui manque : (fichier, texte, lenteur) ; [encore] : seulement d'autres lectures de ces lettres."""
+    if encore:
+        noms = [(sons.cibles()["nom:" + l]["fichier"], NOMS[l]) for l in encore.split()]
+        return [x for f, nom in noms for v in ENCORE for i, fin in enumerate(FINS_CALMES, 4) if not (x := (ESSAIS / f"{f}.{v}.{i}.webm", nom + fin, f"-{v}%"))[0].exists()]
+    out = [(sons.PRISES / f"{sons.empreinte(m)}.webm", m, None) for m in sons.PORTEURS]
+    for l, nom in NOMS.items():
+        f = sons.cibles()["nom:" + l]["fichier"]
+        out += [(ESSAIS / f"{f}.{v}.{i}.webm", nom + fin, f"-{v}%") for v in LENTEURS for i, fin in enumerate(FINS, 1)]
     return [x for x in out if not x[0].exists()]
 
 
-def demander(sec: bool) -> int:
-    a_faire = travaux()
-    print(len(a_faire), "enregistrements à demander,", sum(len(t) for _, t in a_faire), "caractères")
+def demander(sec: bool, encore: str = "") -> int:
+    a_faire = travaux(encore)
+    print(len(a_faire), "enregistrements à demander,", sum(len(x[1]) for x in a_faire), "caractères")
     if sec:
         return 0
     import requests
     from generate_audio import Compteur, synthese
 
-    sons.PRISES.mkdir(parents=True, exist_ok=True)
+    ESSAIS.mkdir(parents=True, exist_ok=True)
     session, compteur, cle = requests.Session(), Compteur(), os.environ.get("GOOGLE_TTS_KEY", "cle-ajoutee-par-le-proxy")
 
-    def un(x: tuple[Path, str]) -> str | None:
-        f, texte = x
+    def un(x: tuple[Path, str, str | None]) -> str | None:
+        f, texte, lenteur = x
         try:
-            son = synthese(session, cle, compteur, entree(texte))
+            son = synthese(session, cle, compteur, entree(texte, lenteur))
         except RuntimeError as e:
             return f"{f.name} « {texte} » : {e}"
         f.with_suffix(".part").write_bytes(son)
@@ -75,48 +104,178 @@ def demander(sec: bool) -> int:
     return 1 if rates else 0
 
 
-def depart(prise: Path) -> float:
-    """Quand la voix commence vraiment, en secondes : certaines prises s'ouvrent sur une demi-seconde de souffle."""
-    y = sons.pcm(prise)
-    bloc = int(0.02 * sons.HZ)
-    niveau = np.sqrt(np.convolve(y**2, np.ones(bloc) / bloc, "same"))
-    return float(np.argmax(niveau > 0.05 * niveau.max())) / sons.HZ
+# ---------------------------------------------------------------- le choix
+
+# Ce que doit durer la voyelle du nom, en secondes : longue, comme un maître qui fait réciter l'alphabet, sans traîner. Pour les noms en « î » et en « oû »,
+# et pour ع et غ, tout ce qui chante d'un seul tenant, avec la consonne d'après (« noûn » : 0,53).
+VOYELLE = {**dict.fromkeys("بتثحخرطظفهي", 0.38), **dict.fromkeys("دذزصضقكلو", 0.32), **dict.fromkeys("جسشمن", 0.48), **dict.fromkeys("عغ", 0.43)}
+
+
+def niveau(x: np.ndarray) -> np.ndarray:
+    """La force du son, en décibels, toutes les 5 ms."""
+    return np.array([20 * np.log10(np.sqrt(np.mean(x[i : i + 240] ** 2)) + 1e-3) for i in range(0, len(x) - 240, 120)])
+
+
+def sans_silence(x: np.ndarray) -> np.ndarray:
+    """La lecture, sans le silence de ses deux bouts ; rien d'autre n'est touché."""
+    n = niveau(x)
+    entend = n > n.max() - 40
+    debut = next(i for i in range(len(entend)) if entend[i : i + 12].mean() > 0.8)
+    fin = np.where(n > n.max() - 38)[0][-1]
+    y = x[max(0, debut * 120 - 900) : fin * 120 + 2400].astype(float).copy()
+    y[:240] *= np.linspace(0, 1, 240)
+    y[-900:] *= np.linspace(1, 0, 900)
+    return y
+
+
+def attente_consonne_voyelle(x: np.ndarray) -> tuple[float, float, float]:
+    """Ce que durent l'attente avant le premier son, la consonne du début et la voyelle longue qui la suit, en secondes : la voyelle est là quand la voix est forte
+    entre 350 et 1500 Hz (le « b » qui vibre bouche fermée est fort, lui aussi, mais plus bas)."""
+    f, w = np.fft.rfftfreq(480, 1 / sons.HZ), np.hanning(480)
+    s = np.array([np.abs(np.fft.rfft(x[i : i + 480] * w)) ** 2 for i in range(0, len(x) - 480, 120)])
+    tout, voyelle = 10 * np.log10(s[:, f >= 60].sum(1) + 1e-9), 10 * np.log10(s[:, (f >= 350) & (f < 1500)].sum(1) + 1e-9)
+    fort = np.where(voyelle > voyelle.max() - 13)[0]
+    v = max(np.split(fort, np.where(np.diff(fort) > 4)[0] + 1), key=len)
+    debut = np.where(tout > tout.max() - 34)[0][0]
+    return debut * 0.005, (v[0] - debut) * 0.005, len(v) * 0.005
+
+
+def tenue(x: np.ndarray) -> float:
+    """Le plus long morceau qui chante d'un seul tenant, en secondes."""
+    n = niveau(x)
+    fort = np.where(n > n.max() - 14)[0]
+    return max(len(g) for g in np.split(fort, np.where(np.diff(fort) > 3)[0] + 1)) * 0.005
+
+
+# On n'y touche plus : « noûn », que l'utilisateur trouve bien prononcé, et « ghayn », dont le « a » est plus ouvert que dans les autres lectures.
+GARDEES = "نغ"
+
+
+def lectures(lettre: str) -> list[Path]:
+    """Les essais d'un nom, et la lecture gardée la dernière fois : on ne la remplace que par une meilleure."""
+    f = sons.cibles()["nom:" + lettre]["fichier"]
+    return sorted(ESSAIS.glob(f + ".*.*.webm")) + [p for p in [sons.PRISES / f"{f}.webm"] if p.exists()]
+
+
+def hamza_finale(x: np.ndarray) -> tuple[float, float]:
+    """La hamza de la fin : le temps que met la voyelle à se taire, en secondes, et la force du souffle quand la gorge se rouvre, en dB sous la voyelle (-99 : aucun)."""
+    n = niveau(x)
+    n = n - np.percentile(n, 99)
+    a = np.where(n > -10)[0][-1]
+    bas = np.where(n[a:] < -32)[0]
+    if not len(bas):
+        return (len(n) - a) * 0.005, -99.0
+    lisse, creux, bosse, souffle = np.convolve(n, np.ones(4) / 4, "same"), 0.0, 6.0, -99.0
+    for v in lisse[a + bas[0] : -2]:
+        creux = min(creux, v)
+        if v - creux > bosse:
+            bosse, souffle = v - creux, float(v)
+    return bas[0] * 0.005, souffle
+
+
+def ouverture(x: np.ndarray) -> float:
+    """À quel point la bouche s'ouvre sur la voyelle (premier formant, en Hz) : un « a » passe 550, un « è » reste en dessous."""
+    import parselmouth
+
+    f, n = parselmouth.Sound(x / 32768, sons.HZ).to_formant_burg(0.01, 5, 5000, 0.025), niveau(x)
+    v = [f.get_value_at_time(1, i * 0.005) for i in np.where(n > n.max() - 9)[0]]
+    v = [h for h in v if h == h and h < 1000]
+    return float(np.percentile(v, 70)) if v else 0.0
+
+
+def melodie(x: np.ndarray) -> tuple[float, float, float]:
+    """La hauteur de la voix au plus haut, aux trois quarts et à la fin, en demi-tons au-dessus de 110 Hz."""
+    import parselmouth
+
+    hz = parselmouth.Sound(x / 32768, sons.HZ).to_pitch_ac(0.01, 60, pitch_ceiling=320).selected_array["frequency"]
+    d = 12 * np.log2(hz[hz > 0] / 110)
+    if len(d) < 8:
+        return 99.0, 99.0, 99.0
+    a, b, c = int(0.65 * len(d)), int(0.8 * len(d)), int(0.88 * len(d))
+    return float(np.percentile(d, 95)), float(np.median(d[a : b + 1])), float(np.median(d[c:]))
+
+
+def noter(lettre: str, brut: Path, sortie: Path) -> dict:
+    """Une lecture, telle que l'app la jouera ([sortie]) : ce que le juge y entend, la durée de sa voyelle, sa mélodie. Plus le score est bas, mieux c'est."""
+    y = sans_silence(sons.pcm(brut))
+    propre = sortie.with_suffix(".brut.webm")
+    sons.webm(y * min(1, 29000 / np.abs(y).max()), propre, "64k")
+    sons.a_la_meme_force(propre, sortie)
+    propre.unlink()
+    q = sons._juge.juger(sortie, sons.ecrit_comme("nom:" + lettre))
+    attente, consonne, v = attente_consonne_voyelle(y)
+    if lettre in "جسشمنعغ":
+        v = tenue(y)
+    haut, trois_quarts, fin = melodie(y)
+    chant = 0.25 * max(0.0, fin + 4) + 0.12 * max(0.0, trois_quarts + 2) + 0.2 * max(0.0, haut - 13) + 0.1 * max(0.0, 3 - haut)
+    ouvert, (chute, souffle) = ouverture(y), hamza_finale(y)
+    score = 10 * len(q["fautes"]) - q["note"] + chant + 4 * max(0.0, attente - 0.2)
+    if lettre in VOYELLE:  # pas « alif », ni les noms de deux mots
+        score += 2 * abs(np.log(v / VOYELLE[lettre])) + 4 * max(0.0, consonne - 0.18)
+    if lettre not in "جسشمن":  # les noms en « î » et en « oû »
+        score += 0.01 * max(0.0, 540 - ouvert)
+    if NOMS[lettre].endswith("اءْ"):
+        # Le souffle : ni perdu, ni si fort qu'on croirait une syllabe de plus. Dans une voix humaine (AlNatiq), 24 et 34 dB sous la voyelle.
+        score += 6 * max(0.0, chute - 0.07) + 0.05 * (min(18.0, max(0.0, -26 - souffle)) + max(0.0, souffle + 20))
+    return {"prise": brut.stem, "f": sortie, "fautes": q["fautes"], "note": q["note"], "nette": q["nette"], "consonne": consonne, "voyelle": v, "ouverture": ouvert, "hamza": (chute, souffle),
+            "melodie": (round(haut), round(fin)), "score": score}
+
+
+NETTE = 0.75  # la probabilité, pour le juge, de la consonne dont il est le moins sûr
+ENTENDU = ESSAIS / "entendu.json"  # ce que le second auditeur a déjà dit : il n'a que 500 demandes gratuites par jour
+CONSIGNE = ("Tu es professeur d'arabe et phonéticien. Tu entends le nom d'une lettre de l'alphabet arabe, lu par une voix. Écris exactement ce que tu entends, en arabe vocalisé. Si le nom finit "
+            "net par une hamza (la gorge se ferme), écris-la ; si la voix s'éteint sur la voyelle longue sans hamza, ne l'écris pas.")
+QUESTION = "Réponds seulement par une ligne, au format « nom entendu, en arabe|durée de la voyelle : brève ou longue|naturel de 1 à 5 »."
+
+
+def second_auditeur(prise: str, f: Path) -> list[str] | None:
+    """[nom entendu, durée, naturel], ou None s'il ne répond pas."""
+    import requests
+    from second_lecteur import MODELE, URL
+
+    deja = json.loads(ENTENDU.read_text(encoding="utf-8")) if ENTENDU.exists() else {}
+    if prise not in deja:
+        mp3 = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "24000", "-b:a", "64k", "-f", "mp3", "-"], capture_output=True).stdout
+        son = {"type": "input_audio", "input_audio": {"data": base64.b64encode(mp3).decode(), "format": "mp3"}}
+        corps = {"model": MODELE, "temperature": 0, "messages": [{"role": "system", "content": CONSIGNE}, {"role": "user", "content": [{"type": "text", "text": QUESTION}, son]}]}
+        for essai in range(4):
+            rep = requests.post(URL, json=corps, headers={"Authorization": f"Bearer {os.environ.get('GEMINI_API_KEY', 'cle-ajoutee-par-le-proxy')}"}, timeout=120)
+            if rep.ok:
+                break
+            time.sleep(10 * (essai + 1))
+        else:
+            return None
+        deja[prise] = [x.strip() for x in rep.json()["choices"][0]["message"]["content"].strip().splitlines()[-1].split("|")]
+        ENTENDU.write_text(json.dumps(deja, ensure_ascii=False), encoding="utf-8")
+    return deja[prise]
+
+
+def reconnu(lettre: str, entendu: list[str] | None) -> bool:
+    """Le second auditeur a écrit ce nom, le trouve naturel, et, pour un nom en « â' », entend une voyelle longue."""
+    nu = lambda t: re.sub("[\u064b-\u0652\u0670 .]", "", t)
+    if not entendu or len(entendu) < 3 or nu(entendu[0]) != nu(NOMS[lettre]) or entendu[2][:1] not in "45":
+        return False
+    return entendu[1].startswith("long") or not NOMS[lettre].endswith("اءْ")
 
 
 def garder() -> int:
-    """La prise que le juge entend le mieux, et qui part tout de suite."""
-    sons._pret()
-    manque, finies = 0, Path(tempfile.mkdtemp())
-    for l in NOMS:
-        cle = "nom:" + l
-        nom = sons.cibles()[cle]["fichier"]
-        prises = sorted(sons.PRISES.glob(f"{nom}.[0-9]*.webm"))
-        if not prises:
+    """La meilleure lecture de chaque nom : dans l'ordre des scores, la première que le second auditeur reconnaît (parmi les huit premières)."""
+    tmp, manque, travaux_ = Path(tempfile.mkdtemp()), 0, [(l, p) for l in NOMS if l not in GARDEES for p in lectures(l)]
+    with ProcessPoolExecutor(4, initializer=sons._pret) as ex:
+        notes = list(ex.map(noter, *zip(*travaux_), [tmp / p.name for _, p in travaux_], chunksize=4))
+    for l, nom in NOMS.items():
+        r = sorted((x for (k, _), x in zip(travaux_, notes) if k == l), key=lambda x: x["score"])
+        if not r:
             continue
-        notes = []
-        for brut in prises:
-            p = finies / brut.name  # jugée telle que l'app la jouera
-            try:
-                sons.a_la_meme_force(brut, p)
-                q = sons._juge.juger(p, sons.ecrit_comme(cle))
-            except Exception as e:  # noqa: BLE001 : une prise illisible ne compte pas
-                print("  ", p.name, e)
-                continue
-            notes.append((sum(1 for f in q["fautes"] if f[3] < 0.2), -q["note"], depart(p), p, q))
-        if not notes:
-            manque += 1
-            continue
-        # Partir 0,1 s après la plus prompte des prises coûte 0,3 ; 0,06 s ne s'entend pas.
-        prompte = min(n[2] for n in notes)
-        notes.sort(key=lambda n: (n[0], n[1] + 3 * max(0.0, n[2] - prompte - 0.06)))
-        fautes, note, debut, p, q = notes[0]
-        print(cle, p.name, "note", round(-note, 2), f"voix à {debut:.2f} s", "fautes", q["fautes"], "| autres", [(round(-n[1], 2), round(n[2], 2)) for n in notes[1:]])
-        if fautes:
-            print("   aucune prise nette : on garde la découpe d'un mot")
-        else:
-            shutil.copyfile(p, sons.PRISES / f"{nom}.webm")
-        for brut in prises:
-            brut.unlink()
+        justes = [x for x in r if not x["fautes"]] or r[:1]
+        nettes = [x for x in justes if x["nette"] >= NETTE] or justes
+        m = nettes[0] if l in "ثظغ" else next((x for x in nettes[:8] if x["score"] < nettes[0]["score"] + 1 and reconnu(l, second_auditeur(x["prise"], x["f"]))), nettes[0])
+        print(nom, m["prise"], f"note {m['note']:.2f}, consonnes {m['nette']:.2f}, consonne {m['consonne'] * 1000:.0f} et voyelle {m['voyelle'] * 1000:.0f} ms, souffle {m['hamza'][1]:.0f} dB, mélodie {m['melodie']}", "" if l in "ثظغ" else second_auditeur(m["prise"], m["f"]), [x[:3] for x in m["fautes"]] or "")
+        manque += bool(m["fautes"])
+        fichier = sons.cibles()["nom:" + l]["fichier"]
+        if m["prise"] != fichier:  # la lecture déjà gardée ne se copie pas sur elle-même
+            for dossier in (sons.PRISES, sons.DOSSIER):
+                shutil.copyfile(m["f"], dossier / f"{fichier}.webm")
     return 1 if manque else 0
 
 
@@ -124,10 +283,11 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
+    p.add_argument("--encore", default="", metavar="LETTRES", help="avec --demander ou --sec : d'autres lectures de ces lettres")
     p.add_argument("--garder", action="store_true")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(a.sec)
+        return demander(a.sec, a.encore)
     if a.garder:
         return garder()
     p.print_help()
