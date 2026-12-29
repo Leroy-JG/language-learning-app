@@ -67,10 +67,10 @@ def cibles() -> dict[str, dict]:
         for v, signe in TANWIN.items():
             ar = ("ء" if l == "أ" else l) + signe + ("ا" if v == "an" and l != "أ" else "")
             out[ar] = dict(fichier=f"{nom}-{v}", sons=[p, v[0], "n"], prises=1, fin=True)
-    # Les noms : « bâ », « tâ »… comme au début des sourates (يس se lit « yâ sîn ») ; les autres finissent par une consonne.
+    # Les noms, en entier : « bâ' » finit par une hamza (بَاءْ), les autres par une consonne. Ils viennent d'enregistrer.py.
     for nom, l, p in LETTRES:
         if l in "بتثحخرطظفهي":
-            out["nom:" + l] = dict(fichier=f"nom-{nom}", sons=[p, "aa"], prises=1, nom=True)
+            out["nom:" + l] = dict(fichier=f"nom-{nom}", sons=[p, "aa", "?"], prises=1, nom=True)
     for nom, l, s in [("alif", "ا", "? a l i f"), ("jim", "ج", "j ii m"), ("dal", "د", "d aa l"), ("dhal", "ذ", "dh aa l"), ("zay", "ز", "z aa y"),
                       ("sin", "س", "s ii n"), ("shin", "ش", "sh ii n"), ("sad", "ص", "S aa d"), ("dad", "ض", "D aa d"), ("ayn", "ع", "3 a y n"),
                       ("ghayn", "غ", "gh a y n"), ("qaf", "ق", "q aa f"), ("kaf", "ك", "k aa f"), ("lam", "ل", "l aa m"), ("mim", "م", "m ii m"),
@@ -282,9 +282,9 @@ def ecrit_comme(cle: str) -> str:
     l = cle[4:]
     # Sans sukūn à la fin : `prononciation.py` lirait un « a » bref devant une consonne sans voyelle.
     noms = {"ا": "أَلِف", "ج": "جِيم", "د": "دَال", "ذ": "ذَال", "ز": "زَاي", "س": "سِين", "ش": "شِين", "ص": "صَاد", "ض": "ضَاد", "ع": "عَيْن", "غ": "غَيْن",
-            "ق": "قَاف", "ك": "كَاف", "ل": "لَام", "م": "مِيم", "ن": "نُون", "و": "وَاو", "ء": "هَمْزَ", "ة": "تَا مَرْبُوطَ", "ى": "أَلِف مَقْصُورَ",
+            "ق": "قَاف", "ك": "كَاف", "ل": "لَام", "م": "مِيم", "ن": "نُون", "و": "وَاو", "ء": "هَمْزَ", "ة": "تَاء مَرْبُوطَ", "ى": "أَلِف مَقْصُورَ",
             "لا": "لَام أَلِف"}
-    return noms.get(l, l + "\u064eا")
+    return noms.get(l, l + "\u064eاء")
 
 
 def essayer(travail: tuple[str, dict, list[tuple[float, str, int]]]) -> tuple[str, list]:
