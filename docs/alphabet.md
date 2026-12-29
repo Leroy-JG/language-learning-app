@@ -316,9 +316,10 @@ pleine pour une brève, et à peine plus pour une longue (0,10 à 0,16 s) : leur
 | fermée par une hamza (`بَأْ`) | juste, mais sèche et criée : écartée |
 
 **Comment la meilleure est choisie** : le juge phonétique y entend la bonne consonne et la bonne voyelle ; la voyelle a la couleur (ses deux premiers formants) qu'elle a après cette lettre dans
-les mots que la voix dit bien ; elle dure 0,18 s si elle est brève, plus du double si elle est longue ; elle s'éteint doucement et sa mélodie redescend. Deux ou trois lectures différentes d'une même
+les mots que la voix dit bien, le « a » un peu plus ouvert ; après une lettre lourde, le « i » part de très bas (le deuxième formant vers 1 250 Hz, contre 1 850 après une lettre légère : c'est ce
+qui fait entendre « ṣi » et non « si ») ; elle dure 0,18 s si elle est brève, plus du double si elle est longue ; elle s'éteint doucement et sa mélodie redescend. Deux ou trois lectures différentes d'une même
 brève : l'oreille apprend le son, pas l'enregistrement. Quand aucune lecture ne convient, on en demande d'autres (`--encore`) ; les plus délicates passent devant un second auditeur, qui dit quelle
-voyelle il entend. On n'enregistre que ce qui se fait entendre, jamais les autres réponses d'une question, qui sont seulement écrites. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
+voyelle il entend, sans savoir laquelle c'est (deux petits modèles gratuits, `REFUSEES` dans `syllabes.py`). L'app n'embarque que ce qui se fait entendre, jamais les autres réponses d'une question, qui sont seulement écrites. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
 
 **La voyelle seule** se montre sur le petit cercle en pointillé (`◌َ`), qui tient la place d'une lettre : à côté de « ba », « bi » et « bou » quand chacune arrive (chapitre 1), dans une question
 d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque voyelle brève).
