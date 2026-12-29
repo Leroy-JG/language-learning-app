@@ -4,6 +4,8 @@
 
 Le niveau `medine-t3` est créé ici : `app/src/main/assets/content/ar/medine-t3/level.json` (titre « Tome de Médine 3 », un seul chapitre `l01`), ajouté à `levels` dans `course.json`. Aucune modification de `core/` ni de l'app : l'écran d'accueil et le menu des tomes lisent la liste des niveaux. `tools/nouveau_chapitre.py` accepte maintenant `LURATA_NIVEAU` (par exemple `medine-t3`). Icônes déjà dans l'app (`puzzle`, `pointing`, `question`, `star`, `books`). Chapitre généré avec `tools/generateur_contenu.py` (scripts hors du dépôt : `LURATA_NIVEAU=medine-t3 LURATA_CHAPITRE=01`).
 
+La première leçon s'ouvre sur « Une page d'histoire » (29 décembre, demande de l'utilisateur) : `docs/sources.md`, section du même nom.
+
 ## Support
 
 Trois PDF de diapositives (« Livre de Médine, Tome 3 », leçon 1) qui se recoupent :

@@ -213,6 +213,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
+- **« Une page d'histoire » (29 décembre)** : trois cartes à image sur l'histoire de l'arabe, au début de la deuxième leçon du tome 1 et de la première leçon des tomes 2 et 3
+  (`docs/sources.md`, `docs/design.md`). Texte et places : l'utilisateur.
 
 ## Module « Lire l'arabe » (28 décembre : écrit en entier, essayé une première fois par l'utilisateur)
 
@@ -229,7 +231,6 @@ Chaque lettre a son nom enregistré (§ 6).
 l'alphabet, Réviser fermé jusqu'à la première leçon, ses deux petites fenêtres.
 
 Reste à faire :
-- **les « bribes » d'histoire de l'arabe dans les premières leçons du tome 1** : l'utilisateur dira comment les répartir ;
 - la suite de son essai ; la vérification du tracé par de vraies mains ;
 - une écoute complète des sons par une oreille compétente.
 

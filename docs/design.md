@@ -78,6 +78,16 @@ l'icône du cours. Il ferme l'écran « Les Tomes de Médine, c'est quoi ? », �
 plante et sa racine `ك ت ب`) et `ajroumiya` (le livre, l'encrier et le calame) font de même pour les deux cours bonus. L'arabe d'un dessin
 s'écrit en `<text>` dans la police de l'app, que l'outil fournit ; un livre arabe a sa reliure à droite.
 
+## Les pages d'histoire (29 décembre)
+
+Trois cartes « Une page d'histoire » ouvrent trois leçons (`docs/sources.md`) : l'image d'un bord à l'autre, un titre, une ou deux phrases, rien d'autre (`PictureCard`, `ScreenContents.kt` : toute
+astuce dont le premier bloc est un dessin).
+
+- **Une seule famille d'images**, comme les pages d'un vieil atlas arabe : mers et ciel en lapis avec leurs petites vagues, terres en parchemin, terre cuite, or, émeraude, un chameau de Loura dans chacune.
+- **Les marques de Loura y ont un sens** : les plus anciennes traces sont un champ de points de calame ; le voyage de l'arabe est un seul trait de calame, qui finit par la pointe dorée du logo.
+- **Les cartes sont justes** : côtes de Natural Earth (domaine public), fleuves et noms à leur vraie place. **Aucune frontière**, et seulement les noms que cite le texte (plus deux mers pour se repérer).
+- 400 sur 240, dessinées par `tools/pages_histoire.py`, rendues par `node tools/images_mots.js --illustrations petra traces voyage`. Les mêmes de jour et de nuit.
+
 ## Les sept choix du 23 décembre
 
 L'utilisateur a demandé quels éléments avaient été décidés sans lui, avec des options tirées de ce qu'on avait choisi ensemble (logo

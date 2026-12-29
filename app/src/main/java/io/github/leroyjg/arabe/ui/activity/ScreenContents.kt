@@ -3,6 +3,7 @@
 package io.github.leroyjg.arabe.ui.activity
 
 import android.graphics.BitmapFactory
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -72,6 +73,7 @@ import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.content.BiText
+import io.github.leroyjg.arabe.content.Block
 import io.github.leroyjg.arabe.content.BreakdownBlock
 import io.github.leroyjg.arabe.content.CompareBlock
 import io.github.leroyjg.arabe.content.Course
@@ -286,20 +288,44 @@ private fun InfoCard(content: @Composable () -> Unit) {
 
 @Composable
 fun TipContent(screen: TipScreen, playback: Playback) {
+    val picture = (screen.blocks.firstOrNull() as? IllustrationBlock)?.let { IconImages.illustrations[it.image] }
+    if (picture != null) return PictureCard(picture, screen, playback)
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RichText(screen.title, style = MaterialTheme.typography.titleLarge, keepHarakat = true)
-        for (block in screen.blocks) when (block) {
-            is ParagraphBlock -> RichText(block.text, style = MaterialTheme.typography.bodyLarge, keepHarakat = true)
-            is ExampleBlock -> ExampleCard(block, playback)
-            is TableBlock -> TipTable(block)
-            is NoteBlock -> NoteBox(block)
-            is CompareBlock -> CompareView(block, playback)
-            is BreakdownBlock -> BreakdownView(block, playback)
-            is GalleryBlock -> GalleryView(block, playback)
-            is IllustrationBlock -> IllustrationView(block)
-            is ResumeBlock -> ResumeView(block, playback)
-            is RappelBlock -> RappelView(block, playback)
+        TipBlocks(screen.blocks, playback)
+    }
+}
+
+/** Une astuce qui s'ouvre sur son dessin : une carte, l'image d'un bord à l'autre, puis le titre et le texte (« Une page d'histoire »). */
+@Composable
+private fun PictureCard(@DrawableRes picture: Int, screen: TipScreen, playback: Playback) {
+    val scheme = MaterialTheme.colorScheme
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Surface(shape = RoundedCornerShape(24.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth()) {
+            Column {
+                Image(painterResource(picture), contentDescription = null, modifier = Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth)
+                Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    RichText(screen.title, style = MaterialTheme.typography.titleLarge, keepHarakat = true)
+                    TipBlocks(screen.blocks.drop(1), playback)
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun TipBlocks(blocks: List<Block>, playback: Playback) {
+    for (block in blocks) when (block) {
+        is ParagraphBlock -> RichText(block.text, style = MaterialTheme.typography.bodyLarge, keepHarakat = true)
+        is ExampleBlock -> ExampleCard(block, playback)
+        is TableBlock -> TipTable(block)
+        is NoteBlock -> NoteBox(block)
+        is CompareBlock -> CompareView(block, playback)
+        is BreakdownBlock -> BreakdownView(block, playback)
+        is GalleryBlock -> GalleryView(block, playback)
+        is IllustrationBlock -> IllustrationView(block)
+        is ResumeBlock -> ResumeView(block, playback)
+        is RappelBlock -> RappelView(block, playback)
     }
 }
 

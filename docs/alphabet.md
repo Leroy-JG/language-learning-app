@@ -356,8 +356,6 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 - La suite de l'essai de l'utilisateur, et l'avis du professeur sur `ض` (§ 3).
 - L'écoute de tous les sons (§ 6), et des treize noms refaits.
 - La vérification du tracé par de vraies mains (§ 9).
-- **Quelques mots sur l'histoire de l'arabe dans les premières leçons du tome 1** : l'utilisateur a donné un texte à couper en petites « bribes » ; il dira lui-même comment
-  les répartir. Ne rien ajouter au tome 1 d'ici là.
 - Badges propres à ce monde : pas commencés.
 
 ## 9. Le tracé : par où commencer, dans quel sens

@@ -21,7 +21,7 @@ object Icons {
     )
 
     /** Dessins des astuces (bloc `illustration`), plus larges qu'une image de mot. Chaque nom a son dessin dans l'app (même test). */
-    val ILLUSTRATIONS: Set<String> = setOf("tomes", "sarf", "ajroumiya")
+    val ILLUSTRATIONS: Set<String> = setOf("tomes", "sarf", "ajroumiya", "petra", "traces", "voyage")
 
     /**
      * Images qu'on peut prendre l'une pour l'autre : devant un médecin, « un homme » est juste aussi ; le thé est servi
