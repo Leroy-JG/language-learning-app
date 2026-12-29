@@ -83,6 +83,10 @@ class Lecon:
     def _ecran(self, **d) -> None:
         self.ecrans.append({"type": d.pop("type"), "id": ""} | {k: v for k, v in d.items() if v not in (None, [], False)})
 
+    def glisse(self) -> None:
+        """L'écran qu'on vient d'écrire est arrivé après coup : son id finit par « b » (#10b), les écrans d'après gardent le leur."""
+        self.ecrans[-1]["glisse"] = True
+
     # ---- montrer
     def note(self, titre: str, *blocs) -> None:
         """Un bloc : un texte, une liste [(arabe, légende[, son])], ou {"dessin": nom, "ar": …}."""
@@ -194,8 +198,11 @@ class Lecon:
         self._ecran(type="order", ask=demande, items=choses.split())
 
     def json(self) -> dict:
-        for n, e in enumerate(self.ecrans, 1):
-            e["id"] = f"{self.id}#{n:02d}"
+        n = 0
+        for e in self.ecrans:
+            glisse = e.pop("glisse", False)
+            n += not glisse
+            e["id"] = f"{self.id}#{n:02d}" + ("b" if glisse else "")
         d = {"id": self.id, "title": self.titre, "badge": self.signe, "kind": self.sorte, "introduces": self.nouveau, "cards": self.cartes, "screens": self.ecrans}
         return {k: v for k, v in d.items() if v is not None and not (k in ("introduces", "cards") and not v)}
 

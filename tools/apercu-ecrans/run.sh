@@ -2,6 +2,8 @@
 # run.sh scène… : compile les écrans de l'app et enregistre une image de chaque scène dans out/ (voir README.md)
 set -e
 cd "$(dirname "$0")"
+# Sans cela, une lettre arabe donnée en option (« ecrit-ن ») arrive illisible à Java.
+export LC_ALL=C.UTF-8
 JAR=libs/collection-desktop.jar
 if [ ! -f $JAR ]; then
   mkdir -p libs

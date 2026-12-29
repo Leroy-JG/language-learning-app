@@ -15,18 +15,18 @@ class ReadingSession(private val screens: List<ReadingScreen>) {
     val finished: Boolean get() = index >= queue.size
     val progress: Float get() = if (queue.isEmpty()) 1f else index.toFloat() / queue.size
 
-    val exerciseCount: Int = screens.count { it is ReadingExercise }
+    val exerciseCount: Int = screens.count { it.graded }
     val firstTryCorrect: Int get() = exerciseCount - missed.size
 
     /** Part de bonnes réponses du premier coup ; 1 pour une leçon sans question. */
     val score: Double get() = if (exerciseCount == 0) 1.0 else firstTryCorrect.toDouble() / exerciseCount
 
-    /** Une réponse à l'écran en cours : raté, il reviendra une fois, à la fin. */
-    fun answered(correct: Boolean) {
-        val screen = current as? ReadingExercise ?: return
+    /** Une réponse à l'écran en cours : raté, il reviendra une fois, à la fin. [again] : ce qui reviendra, s'il ne faut en refaire qu'une partie. */
+    fun answered(correct: Boolean, again: ReadingScreen? = null) {
+        val screen = current?.takeIf { it.graded } ?: return
         if (correct || isRetry) return
         missed += screen.id
-        queue += screen
+        queue += again ?: screen
     }
 
     fun next() {

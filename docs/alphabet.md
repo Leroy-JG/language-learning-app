@@ -290,39 +290,39 @@ lettres, chacune avec son trait de maîtrise.
 
 ## 6. Le point difficile : les sons
 
-Tout le module repose sur l'écoute. Les mots entiers sont déjà bien dits par la voix de Google. Les **syllabes seules**, non : les quatre que
-l'app possède (`بِ أَ لِ وَ`) durent de 190 à 280 ms, et huit syllabes longues (`لَا مَا فِي ذُو`…) de 190 à 470 ms. Les deux se chevauchent, et notre
-outil d'écoute hésite sur la voyelle de `وَ`, qu'il croit plutôt longue. Une voix qui étire les brèves apprendrait la faute que l'élève doit éviter. (Mesure rapide,
-sur douze sons, consonne comprise.)
+Tout le module repose sur l'écoute. **Décisions de l'utilisateur** : la voix de Google, pas d'enregistrement humain (28 décembre) ; et des sons **que la voix dit en entier**, jamais un
+morceau coupé dans un mot, jamais une voix étirée ou assemblée (29 décembre). Les mots sont ceux de l'app ; les noms des lettres et les syllabes sont demandés exprès.
 
-**Décision de l'utilisateur (28 décembre) : la voix de Google**, pas d'enregistrement humain. Environ 200 sons : 28 noms de lettres, 84 syllabes
-brèves, 84 longues. Ce que cela implique :
+La clé de Google n'est que sur l'environnement « language-learning-app » : les demandes s'y lancent (`--demander`), le tri se fait n'importe où. Chaque caractère est compté dans
+`tools/google-caracteres.json`, comme pour les autres sons. Tous les sons du module ont la force des mots de l'app (`FORCE`, `sons.py`) ; ils étaient 4 dB plus faibles jusqu'au 29 décembre.
 
-1. **Plusieurs essais par son**, avec la voix des mots de l'app : la syllabe seule, puis d'autres écritures si elle reste trop longue.
-2. **Un tri** par `tools/ecoute/`, avec une règle de plus à y ajouter : une brève nettement plus courte que sa longue (`بَ` / `بَا`), puisque
-   c'est là que la voix se trompe. L'outil a appris sur des mots entiers : sa justesse sur une syllabe seule reste à mesurer.
-3. **Une réécoute** de tous les sons gardés par quelqu'un qui connaît bien l'arabe, avant toute publication.
-4. Un son qui reste mauvais n'est pas enseigné seul : on le fait entendre dans un mot court, que la voix dit bien.
+### Les syllabes : dites en entier, et choisies (29 décembre)
 
-En pratique : la clé Google n'est que sur l'environnement « language-learning-app ». Le compteur de décembre est à 799 488 caractères sur les
-900 000 permis ; 200 sons, même essayés dix fois, en demandent moins de 20 000.
+**Premier essai, abandonné** : des syllabes découpées dans des mots de l'app (`ضَ` dans `ضَرَبَ`). À l'aveugle, l'utilisateur les reconnaissait (8 sur 10 pour `د` / `ض`, 10 sur 10 pour `ذ` / `ظ`).
+Mais en leçon : « on dirait que tu as pris un mot et que tu l'as coupé… trop saccadé, trop brut, on n'entend pas très bien la voyelle ». La mesure lui donne raison : 0,06 à 0,11 s de voix
+pleine pour une brève, et à peine plus pour une longue (0,10 à 0,16 s) : leur différence, qu'on apprend au chapitre 1, s'entendait à peine.
 
-**Autre piste, essayée le 28 décembre : découper la syllabe dans un mot déjà bien dit** (`ضَ` dans `ضَرَبَ`). La voyelle y est naturellement brève, sans nouvel
-enregistrement. Essai pour `د ض ذ ظ`, quatre prises chacune : `tools/ecoute/` les reconnaît toutes (il a appris sur cette même voix), et le deuxième
-formant du « a », qui baisse après une lettre lourde, passe d'environ 1 490 Hz (`د`, `ذ`) à 1 080 (`ض`) et 1 000 (`ظ`), mesuré sur 166 mots. Gemini, lui, ne sait
-pas les distinguer, même dans des mots entiers : inutile ici. L'utilisateur a fait le test à l'aveugle : 8 sur 10 pour
-`د` / `ض`, 10 sur 10 pour `ذ` / `ظ`. **Décision : on part de ces sons-là.** (Il sait déjà lire ; un débutant fera moins bien, surtout sur `د` / `ض`.)
+**Sa demande** : de vraies syllabes dites par la voix (« ba », « bi », « bou »), et parfois **la voyelle seule** (« a », « i », « ou »). C'est `tools/lire/syllabes.py`.
 
-Sur les 168 syllabes (28 consonnes, trois voyelles, brèves et longues), 148 se trouvent au début d'un mot déjà enregistré ; les 20 autres, presque toutes longues,
-sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à demander à Google. Chaque syllabe découpée reste à écouter une par une.
+**Demandée telle quelle, une syllabe sort souvent fausse** : `مَ` ne donne qu'un bruit, `بِ` sonne presque « ba ». On demande donc chacune de dix à soixante façons et vitesses, et l'on choisit :
 
-**Fait le 28 décembre** (`tools/lire/sons.py`) : les syllabes brèves et longues et les tanwins, découpés dans des mots de l'app et acceptés par `tools/ecoute/`.
-**Reste à faire : une écoute complète par une oreille compétente.** Un son jugé mauvais se refait avec la voix de Google (clé de l'environnement
-« language-learning-app »), sous le même nom de fichier.
+| Façon de demander | Ce qu'elle vaut |
+|---|---|
+| `api` : la prononciation imposée en alphabet phonétique (`customPronunciations`) | des « i » et des « ou » justes, une voyelle claire ; mais `ع` devient « y » et les lettres lourdes deviennent légères |
+| `trois`, `trio` : une courte liste (`بَ، بَ، بَ.` ou `بِ، بُ، بَ.`), dont on garde la dernière syllabe, entre deux silences | juste pour les lettres de la gorge et les lettres lourdes ; la mélodie redescend |
+| `nue`, `point` : la syllabe seule | parfois très bien, parfois un bruit |
+| `vite` : la syllabe longue dite sans traîner (`ضِي` pour `ضِ`), seule ou en liste | la seule façon d'avoir un vrai « ḍi » et un vrai « ẓi » : la voix les dit mal seuls, mais bien quand ils sont longs |
+| `nom` : le nom de la lettre, un silence, puis la syllabe (`ضَادْ. ضِ.`) | la voix sait de quelle lettre il s'agit |
+| fermée par une hamza (`بَأْ`) | juste, mais sèche et criée : écartée |
 
-**Des mots porteurs, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : 54 mots, pour 17 des 18 syllabes rares ; il ne manque que `ثٍ`,
-qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo. Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app). `validateContent` refuse
-une lettre sans nom.
+**Comment la meilleure est choisie** : le juge phonétique y entend la bonne consonne et la bonne voyelle ; la voyelle a la couleur (ses deux premiers formants) qu'elle a après cette lettre dans
+les mots que la voix dit bien, le « a » un peu plus ouvert ; après une lettre lourde, le « i » part de très bas (le deuxième formant vers 1 250 Hz, contre 1 850 après une lettre légère : c'est ce
+qui fait entendre « ṣi » et non « si ») ; elle dure 0,18 s si elle est brève, plus du double si elle est longue ; elle s'éteint doucement et sa mélodie redescend. Deux ou trois lectures différentes d'une même
+brève : l'oreille apprend le son, pas l'enregistrement. Quand aucune lecture ne convient, on en demande d'autres (`--encore`) ; les plus délicates passent devant un second auditeur, qui dit quelle
+voyelle il entend, sans savoir laquelle c'est (deux petits modèles gratuits, `REFUSEES` dans `syllabes.py`). L'app n'embarque que ce qui se fait entendre, jamais les autres réponses d'une question, qui sont seulement écrites. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
+
+**La voyelle seule** se montre sur le petit cercle en pointillé (`◌َ`), qui tient la place d'une lettre : à côté de « ba », « bi » et « bou » quand chacune arrive (chapitre 1), dans une question
+d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque voyelle brève).
 
 ### Les noms des lettres : un mot, lu en entier (29 décembre)
 
@@ -445,7 +445,9 @@ en quelques millisecondes 48 points répartis sur le dessin aux formes de toutes
 - **Où** : dans les leçons, quand on trace de mémoire, et dans Réviser, quand une carte demande de tracer. Pas dans « Écris cinq fois ».
 - **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la
   lettre noûn. ») ; ou rien, quand elle hésite : l'élève compare. Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
-- **Le sens du geste n'est pas jugé**, seulement le résultat. Une leçon continue quoi qu'elle en pense.
+- **Une lettre mal tracée est une erreur comme une autre** (demande de l'utilisateur, 29 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules formes ratées ; dans Réviser,
+  la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe ; quand elle hésite, rien n'est compté.
+- **Le sens du geste n'est pas jugé**, seulement le résultat.
 - **Réglages** (`GOOD`, `OTHER`) : mieux vaut laisser passer une lettre moyenne que refuser une bonne. Sur des dessins tremblés, penchés et déformés par le calcul (`HandwritingTest`) : 97 à 99 % des lettres
   justes reconnues, moins de 0,4 % refusées à tort, moins de 0,4 % d'une autre lettre acceptée, plus de 94 % des points oubliés ou en trop signalés.
 - **Pas encore essayé** : de vraies mains. Si de bons dessins sont refusés, monter `GOOD`.
@@ -474,7 +476,7 @@ Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« 
 |---|---|
 | Le contenu (écrit par les outils, jamais à la main) | `app/src/main/assets/content/lire/` : `lettres.json`, `c01.json` à `c10.json`, `traces.json`, `mots.json`, `bouche.json`, `sons.json` ; sons dans `assets/audio/lire/` |
 | Écrire ou corriger une leçon | `tools/lire/chapitres_1_3.py`, `chapitres_4_6.py`, `chapitres_7_10.py` (le vocabulaire des écrans : `atelier.py`), les fiches : `lettres.py` ; puis `python3 tools/lire/cours.py --texte cours.txt` (écrit tout, contrôle les sons, et donne le cours en texte simple pour la relecture) |
-| Refaire les dessins ou les sons | `traces.py`, `bouche.py`, `sons.py`, `enregistrer.py` |
+| Refaire les dessins ou les sons | `traces.py`, `bouche.py` ; `enregistrer.py` (les noms), `syllabes.py` (les syllabes, `sons.json`), `sons.py` (ce qu'ils partagent) |
 | L'écriture phonétique | `phonetique.py` (depuis l'arabe), `police_phonetique.py` (la police) |
 | Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `TraceFollower` (l'encre qui suit le doigt), `Handwriting` (le dessin libre), `Ruling` (les lignes) |
 | L'interface | `app/.../ui/reading/` ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
@@ -504,6 +506,9 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
 9. **Répéter, revenir** : cinq fois la lettre du jour, et une ancienne à chaque leçon.
 10. **Le nom d'une lettre est un mot, et c'est ce mot que la voix lit** (29 décembre) : `بَاءْ`, écrit en toutes lettres, hamza comprise ; jamais « bâ » tout court, jamais une voix étirée,
     coupée ou assemblée (§ 6).
+11. **Une syllabe est vraiment dite, jamais coupée dans un mot** (29 décembre) : on entend bien la lettre, puis sa voyelle ; et parfois la voyelle seule (« a », « i », « ou »), qui a son
+    haut-parleur à elle (§ 6).
+12. **Une lettre mal tracée de mémoire compte comme une erreur**, et la question revient à la fin, comme n'importe quelle autre (29 décembre, § 9).
 
 ## Sources
 

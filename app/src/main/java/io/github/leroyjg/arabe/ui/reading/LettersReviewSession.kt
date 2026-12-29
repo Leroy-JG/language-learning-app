@@ -328,8 +328,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
                 // Dans le doute, l'élève compare et se juge ; et si l'app se trompe, il a le dernier mot.
                 right == null -> JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) })
                 else -> Correction(right, if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = { done(right) }) {
-                    inkText(verdict!!)?.let { Prose(it, style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start) }
-                    if (!right) QuietButton(onClick = { done(true) }) { Text(stringResource(R.string.reading_ink_mine)) }
+                    InkDetail(verdict!!, onMine = { done(true) }.takeIf { !right })
                 }
             }
         },

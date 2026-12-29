@@ -130,6 +130,8 @@ class HandwritingTest {
         val ta = course.shapes.getValue("ت.seule")
         val dash = ta.dots.map { InkPoint(it[0].toFloat(), it[1].toFloat()) }
         assertIs<InkVerdict.Right>(reader.check("ت.seule", ta.strokes.map(::ink) + listOf(dash), all))
+        assertEquals(InkVerdict.Wrong(InkFault.MISSING_DOT, dots = 2), reader.check("ت.seule", ta.strokes.map(::ink), all))
+        assertEquals(InkVerdict.Wrong(InkFault.MISSING_DOT, dots = 1), reader.check("ت.seule", ta.strokes.map(::ink) + listOf(dot(dash[0].x, dash[0].y)), all))
     }
 
     @Test

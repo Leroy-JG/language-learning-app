@@ -280,6 +280,9 @@ class Essai:
         self.t.sh(f"am force-stop {APP}; {OUVRIR}")
         self.voir("Ta prochaine étape", "La révision du jour")
         self.onglet_reviser()
+        time.sleep(5)
+        if any(texte == "Garde tes lettres en tête" for texte, _, _ in self.t.ecran()):
+            self.voir("D'accord", toucher=True)
         for cherche in ("Voir toutes les lettres", "hamza", "Forme suivante"):
             for _ in range(15):
                 if any(cherche == texte for texte, _, _ in self.t.ecran()):
@@ -386,10 +389,19 @@ class Essai:
                 self.voir("C'est ça !")
                 self.dire("la lettre est tracée au doigt")
             elif sorte == "trace":
+                forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]]
                 self.voir("Trace de mémoire la lettre bâ'")
-                self.ecrire(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]])
+                self.ecrire(forme | {"points": []})
                 self.voir("Vérifier", toucher=True)
-                self.voir("C'est ça !")
+                self.voir("Il manque un point.")
+                Path(f"memoire-fausse-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                self.voir("Continuer", toucher=True)
+                self.voir("Exercice repris")
+                self.dire("une lettre écrite sans son point est une erreur : elle revient à la fin")
+                self.ecrire(forme)
+                self.voir("Vérifier", toucher=True)
+                if "Ce n'est pas ça" in self.voir("Continuer"):
+                    self.echec("la lettre bien écrite est comptée fausse")
                 Path(f"memoire-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.dire("l'app reconnaît la lettre écrite de mémoire")
             elif sorte == "write":

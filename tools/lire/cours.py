@@ -19,7 +19,7 @@ from chapitres_1_3 import chapitre_1, chapitre_2, chapitre_3  # noqa: E402
 from chapitres_4_6 import chapitre_4, chapitre_5, chapitre_6  # noqa: E402
 from chapitres_7_10 import chapitre_7, chapitre_8, chapitre_9, chapitre_10  # noqa: E402
 from prononciation import phones  # noqa: E402
-from sons import fichier  # noqa: E402
+from sons import SEULES, fichier  # noqa: E402
 
 DOSSIER = CONTENU / "lire"
 SONS = json.loads((DOSSIER / "sons.json").read_text(encoding="utf-8"))
@@ -28,7 +28,8 @@ MARQUES = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670"
 
 def dit(ar: str) -> str:
     """Comment on le prononce : deux écritures de même son ne peuvent pas s'opposer dans une question d'écoute."""
-    return " ".join(s for m in phones(ar) if m for s in m)
+    seule = next((v for v, signe in SEULES.items() if signe == ar), None)
+    return seule or " ".join(s for m in phones(ar) if m for s in m)
 
 
 def enregistre(ar: str) -> bool:

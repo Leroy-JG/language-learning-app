@@ -40,8 +40,9 @@ object ReadingScript {
     private fun units(word: String): List<Unit> {
         val out = mutableListOf<Unit>()
         for (c in ArabicScript.nfc(word)) when {
-            c == TATWEEL || c == JOINER -> Unit
-            c in MARKS -> out.lastOrNull()?.marks?.add(c)
+            c == TATWEEL || c == JOINER || c == ArabicScript.CIRCLE -> Unit
+            // Un signe montré seul (« ◌َ ») : aucune lettre ne le porte.
+            c in MARKS -> (out.lastOrNull() ?: Unit(ArabicScript.CIRCLE).also { out += it }).marks.add(c)
             else -> out += Unit(c)
         }
         return out
@@ -91,6 +92,7 @@ object ReadingScript {
                     out += if (sun) "article_soleil" else "article_lune"
                     if (!first) out += "liaison"
                 }
+                x.letter == ArabicScript.CIRCLE -> Unit
                 x.letter == 'ا' && i == 0 -> out += "liaison"
                 x.letter == 'ا' && x.bare && before != null && TANWIN_AN in before.marks -> out += "alif"
                 x.letter == 'ا' && x.bare && before != null && FATHA in before.marks -> {

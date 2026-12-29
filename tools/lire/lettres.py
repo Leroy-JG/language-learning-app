@@ -7,6 +7,7 @@ from phonetique import nom as nom_api, phonetique
 
 Z = "\u200d"  # liant sans chasse
 T = "\u0640"  # trait d'attache
+CERCLE = "\u25cc"  # tient la place d'une lettre, sous un signe montré seul
 
 PLACES = {"seule": "seule", "debut": "au début d'un mot", "milieu": "au milieu d'un mot", "fin": "à la fin d'un mot"}
 ORPHELINES = "ادذرزو"
@@ -108,6 +109,12 @@ def syll(suffixe, autres, lettres=CONS):
     return [dict(ar=c + suffixe, others=[c + a for a in autres]) for c in lettres]
 
 
+def breve(voyelle, autres, longue, lettres=CONS):
+    """Une voyelle brève : d'abord sur une lettre, puis seule de temps en temps (le deuxième exemple), puis sur toutes les autres."""
+    une, *suite = syll(voyelle, autres + [longue], lettres)
+    return [une, dict(ar=CERCLE + voyelle, others=[CERCLE + a for a in autres])] + suite
+
+
 def mots(texte):
     """« mot autre autre | mot autre autre »"""
     out = []
@@ -118,9 +125,9 @@ def mots(texte):
 
 
 SIGNES = [
-    S("fatha", "le « a » bref", "la fatha", "Un petit trait au-dessus : « a », très court.", syll(A, [U, I, A + "ا"]), api="a"),
-    S("kasra", "le « i » bref", "la kasra", "Un petit trait dessous : « i », très court.", syll(I, [A, U, I + "ي"], CONS.replace("ي", "")), api="i"),
-    S("damma", "le « ou » bref", "la damma", "Une petite boucle au-dessus : « ou », très court. Jamais « u ».", syll(U, [A, I, U + "و"]), api="u"),
+    S("fatha", "le « a » bref", "la fatha", "Un petit trait au-dessus : « a », très court.", breve(A, [U, I], A + "ا"), api="a"),
+    S("kasra", "le « i » bref", "la kasra", "Un petit trait dessous : « i », très court.", breve(I, [A, U], I + "ي", CONS.replace("ي", "")), api="i"),
+    S("damma", "le « ou » bref", "la damma", "Une petite boucle au-dessus : « ou », très court. Jamais « u ».", breve(U, [A, I], U + "و"), api="u"),
     S("a_long", "le « a » long", None, "Le trait du « a », puis {ar|ا} : le « a » dure deux fois plus longtemps.", syll(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
     S("tanwin_oun", "« oun »", "le tanwin", "La petite boucle du « ou », prolongée par un crochet, à la fin d'un mot : « oun ».", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
     S("sukun", "pas de voyelle", "le sukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",

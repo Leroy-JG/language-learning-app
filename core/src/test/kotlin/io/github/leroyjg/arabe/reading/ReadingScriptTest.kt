@@ -39,6 +39,8 @@ class ReadingScriptTest {
         assertEquals(setOf("ha"), needs("ه"))
         assertEquals(setOf("ba"), needs("ـبـ"))
         assertEquals(setOf("alif"), needs("ا"))
+        // Une voyelle montrée seule : le signe, aucune lettre.
+        assertEquals(listOf(setOf("fatha"), setOf("kasra"), setOf("damma")), listOf("◌َ", "◌ِ", "◌ُ").map { needs(it) })
         assertEquals(1, ReadingScript.letters("ـبـ"))
         assertEquals(3, ReadingScript.letters("كَلْبٌ"))
         assertFalse(ReadingScript.hasMarks("كلب"))

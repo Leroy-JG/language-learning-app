@@ -24,7 +24,7 @@ sealed interface InkVerdict {
     /** C'est bien elle ; [tip] : un conseil de tenue, s'il y en a un. */
     data class Right(val tip: InkTip? = null) : InkVerdict
 
-    /** Ce n'est pas elle, et l'app sait dire pourquoi. [other] : la lettre écrite à sa place ; [dots] : combien de points elle devait avoir. */
+    /** Ce n'est pas elle, et l'app sait dire pourquoi. [other] : la lettre écrite à sa place ; [dots] : combien de points manquent, sont de trop ou sont mal placés. */
     data class Wrong(val fault: InkFault, val other: Letter? = null, val dots: Int = 0) : InkVerdict
 
     /** L'app n'est pas sûre : l'élève compare avec le modèle et se juge. */
@@ -95,12 +95,11 @@ class Handwriting(course: ReadingCourse) {
             if (dotsRight) return InkVerdict.Wrong(InkFault.SHAPE)
         }
         if (!dotsRight && own < GOOD + 0.05) {
-            val fault = when {
-                count < target.dots -> InkFault.MISSING_DOT
-                count > target.dots -> InkFault.EXTRA_DOT
-                else -> SIDES.getValue(side(target.dotZone!!))
+            return when {
+                count < target.dots -> InkVerdict.Wrong(InkFault.MISSING_DOT, dots = target.dots - count)
+                count > target.dots -> InkVerdict.Wrong(InkFault.EXTRA_DOT, dots = count - target.dots)
+                else -> InkVerdict.Wrong(SIDES.getValue(side(target.dotZone!!)), dots = target.dots)
             }
-            return InkVerdict.Wrong(fault, dots = target.dots)
         }
         return if (own > 0.34 && nearest > 0.3) InkVerdict.Wrong(InkFault.SHAPE) else InkVerdict.Unsure
     }

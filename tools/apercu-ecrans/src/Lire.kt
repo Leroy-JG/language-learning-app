@@ -111,12 +111,22 @@ object Lire {
             o.firstOrNull { it.startsWith("ecrit") }?.let { how ->
                 val screen = lesson.screens[index]
                 if (screen is WriteScreen) repeat(how.drop(5).toIntOrNull() ?: 5) { hand(screen.form, screen.form, true); tap(if (it == screen.times - 1) "Terminé" else "Encore une fois"); pump(400) }
-                else (screen as TraceScreen).forms[0].let { form ->
-                    val other = how.drop(6).takeIf { it.length == 1 }?.let { it + form.drop(1) } ?: form
-                    hand(form, other, dots = how != "ecrit-sans-point")
-                    tap("Vérifier"); pump(1500)
-                    // « encore » : on recommence, et l'app vérifie de nouveau.
-                    if ("encore" in o) { shot("$tag-avant"); tap("Recommencer"); pump(400); hand(form, form, dots = true); tap("Vérifier"); pump(1500) }
+                else {
+                    val forms = (screen as TraceScreen).forms
+                    fun write(form: String, other: String = form, dots: Boolean = true) { hand(form, other, dots); tap("Vérifier"); pump(1500) }
+                    write(forms[0], how.drop(6).takeIf { it.length == 1 }?.let { it + forms[0].drop(1) } ?: forms[0], dots = how != "ecrit-sans-point")
+                    // « encore » : les autres formes bien écrites, et la suite de la leçon ; la forme ratée revient à la fin, et l'on finit la leçon.
+                    if ("encore" in o) {
+                        shot("$tag-avant")
+                        tap("Continuer"); pump(1500)
+                        forms.drop(1).forEach { write(it); tap("Continuer"); pump(1500) }
+                        skip(id, lesson.screens.size - index - 1); pump(4500)
+                        println("  repris : ${vm(id).isRetry} ${(vm(id).screen as? TraceScreen)?.forms}")
+                        shot("$tag-repris")
+                        write(forms[0]); shot("$tag-refait")
+                        tap("Continuer"); pump(2500)
+                        println("  fini : ${vm(id).result?.run { "$firstTryCorrect/$exerciseCount" }}")
+                    }
                 }
             }
             if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
