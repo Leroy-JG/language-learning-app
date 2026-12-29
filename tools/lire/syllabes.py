@@ -35,7 +35,7 @@ import numpy as np
 RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(RACINE / "tools"), str(RACINE / "tools/ecoute"), str(RACINE / "tools/lire")]
 import sons  # noqa: E402
-from enregistrer import attente_consonne_voyelle, melodie, niveau  # noqa: E402
+from enregistrer import NOMS, attente_consonne_voyelle, melodie, niveau  # noqa: E402
 
 ESSAIS = sons.PRISES / "syllabes"
 API = {"b": "b", "t": "t", "th": "θ", "j": "dʒ", "H": "ħ", "x": "x", "d": "d", "dh": "ð", "r": "r", "z": "z", "s": "s", "sh": "ʃ", "S": "sˤ", "D": "dˤ", "T": "tˤ", "Z": "ðˤ",
@@ -72,21 +72,21 @@ def recettes(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple
 
 def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple[int, ...]]]:
     """D'autres façons et d'autres vitesses, quand aucune des premières ne convient. `vite` : la voix ne sait pas dire « ẓi » ni « ḍi » seuls, mais elle dit bien
-    « ẓî » et « ḍî » ; dite sans traîner, la longue devient brève, avec la bonne lettre."""
-    s, nue = ecrit(l, v), lettre(l, v)
+    « ẓî » et « ḍî » ; dite sans traîner, la longue devient brève, avec la bonne lettre. `nom` : le nom de la lettre, un silence, puis la syllabe, qu'on garde."""
+    s, nue, nom = ecrit(l, v), lettre(l, v), "هَمْزَةْ" if l == "أ" else NOMS[l]
     if v in sons.BREVES:
         longue = ecrit(l, v + v)
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
         r = [("vite", longue, None, (-20, -15, -10, -5, 0, 5, 10, 20)), ("vite-point", longue + ".", None, (-20, -15, -10, -5, 0, 7, 15)),
-             ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-22, -16, -10, -4, 5, 20)), ("vite-trio", trio, None, (-24, -18, -12, -5, 3, 10)), ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
+             ("nom", f"{nom}. {s}.", None, (-25, -15, -5)), ("nom-vite", f"{nom}. {longue}.", None, (-20, -12, -4, 4, 12)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-22, -16, -10, -4, 5, 20)), ("vite-trio", trio, None, (-24, -18, -12, -5, 3, 10)), ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
         return [(n, x or next(y for m, y, _, _ in recettes(l, son, v) if m == n), a, k) for n, x, a, k in r]
     if v in sons.LONGUES:
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
-        return [("nue", s, None, (-35, -40, -50, -60)), ("point", s + ".", None, (-40, -45, -55)), ("etiree", s + s[-1], None, (-35, -45, -55)), ("etiree-point", s + s[-1] + ".", None, (-40, -50)),
+        return [("nom", f"{nom}. {s}.", None, (-30, -38, -46, -54)), ("nue", s, None, (-35, -40, -50, -60)), ("point", s + ".", None, (-40, -45, -55)), ("etiree", s + s[-1], None, (-35, -45, -55)), ("etiree-point", s + s[-1] + ".", None, (-40, -50)),
                 ("trois", f"{s}، {s}، {s}.", None, (-30, -35, -40, -45, -55)), ("trio", trio, None, (-30, -35, -40, -45, -50, -55)), ("api", s, API[son] + v[0] + "ː", (-40, -50))]
     n, longue = nue + sons.BREVES[v[0]] + "نْ", nue + sons.LONGUES[v[0] * 2] + "نْ"
     trio = "، ".join(lettre(l, w) + sons.BREVES[w] + "نْ" for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
-    return [("noun", n, None, (-30, -18, -5)), ("noun-point", n + ".", None, (-32, -18, -5)), ("trois", f"{n}، {n}، {n}.", None, (-32, -18, -5)), ("trio", trio, None, (-25, -12, 0)),
+    return [("nom", f"{nom}. {n}.", None, (-25, -15, -5)), ("nom-vite", f"{nom}. {longue}.", None, (-12, 0, 12)), ("noun", n, None, (-30, -18, -5)), ("noun-point", n + ".", None, (-32, -18, -5)), ("trois", f"{n}، {n}، {n}.", None, (-32, -18, -5)), ("trio", trio, None, (-25, -12, 0)),
             ("tanwin", s + ".", None, (-25, -10)), ("vite", longue, None, (-20, -12, -6, 0, 7, 15)), ("vite-point", longue + ".", None, (-20, -10, 0, 10)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-20, -10, 0, 10))]
 
 
@@ -172,7 +172,8 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
 
 # Écartées : la syllabe fermée par une hamza (« بَأْ », sèche et criée) ou par un « h » (« بَهْ », qu'on entend).
 ECARTEES = {"fermee", "api-fermee", "souffle", "cri"}
-LISTES = {"trois", "trio", "vite-trois", "vite-trio"}  # la voix dit trois syllabes, séparées par un silence : on garde la dernière, dont la mélodie redescend
+# La voix dit plusieurs choses, séparées par un silence : on garde la dernière syllabe, dont la mélodie redescend.
+LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2}
 DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
 LOURDES, GORGE = "صضطظ", "حع"
 
@@ -206,7 +207,7 @@ def mesurer(prise: Path) -> dict | None:
     l, son = next(((l, s) for n, l, s in sons.LETTRES if n == id_), ("أ", "?"))
     y = sons.pcm(prise)
     dits = segments(y) if np.abs(y).max() > 300 else []
-    if len(dits) != (3 if recette in LISTES else 1):
+    if len(dits) != LISTES.get(recette, 1):
         return None
     z = y[slice(*dits[-1])].copy()
     z[:96] *= np.linspace(0, 1, 96)
