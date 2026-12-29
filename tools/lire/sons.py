@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Les sons du cours « Lire l'arabe » : syllabes et noms de lettres, découpés dans des mots que la voix de l'app dit déjà bien.
+"""Les sons du cours « Lire l'arabe » : les syllabes, découpées dans des mots que la voix de l'app dit déjà bien, et les noms des lettres, lus en
+entier par cette voix (enregistrer.py : jamais découpés).
 
     python3 tools/lire/sons.py --chercher T    note les découpes possibles de chaque son (quelques minutes), écrites dans le fichier T
     python3 tools/lire/sons.py --ecrire T      garde les meilleures : app/src/main/assets/audio/lire/*.webm et content/lire/sons.json
@@ -67,15 +68,9 @@ def cibles() -> dict[str, dict]:
         for v, signe in TANWIN.items():
             ar = ("ء" if l == "أ" else l) + signe + ("ا" if v == "an" and l != "أ" else "")
             out[ar] = dict(fichier=f"{nom}-{v}", sons=[p, v[0], "n"], prises=1, fin=True)
-    # Les noms, en entier : « bâ' » finit par une hamza (بَاءْ), les autres par une consonne. Ils viennent d'enregistrer.py.
-    for nom, l, p in LETTRES:
-        if l in "بتثحخرطظفهي":
-            out["nom:" + l] = dict(fichier=f"nom-{nom}", sons=[p, "aa", "?"], prises=1, nom=True)
-    for nom, l, s in [("alif", "ا", "? a l i f"), ("jim", "ج", "j ii m"), ("dal", "د", "d aa l"), ("dhal", "ذ", "dh aa l"), ("zay", "ز", "z aa y"),
-                      ("sin", "س", "s ii n"), ("shin", "ش", "sh ii n"), ("sad", "ص", "S aa d"), ("dad", "ض", "D aa d"), ("ayn", "ع", "3 a y n"),
-                      ("ghayn", "غ", "gh a y n"), ("qaf", "ق", "q aa f"), ("kaf", "ك", "k aa f"), ("lam", "ل", "l aa m"), ("mim", "م", "m ii m"),
-                      ("nun", "ن", "n uu n"), ("waw", "و", "w aa w"), ("hamza", "ء", "h a m z a"), ("tamarbuta", "ة", ""), ("maqsura", "ى", ""), ("lamalif", "لا", "")]:
-        out["nom:" + l] = dict(fichier=f"nom-{nom}", sons=s.split(), prises=1, nom=True)
+    # Les noms des lettres : des mots entiers, lus par la voix (enregistrer.py).
+    for nom, l in [(nom, l) for nom, l, _ in LETTRES if l != "أ"] + [("alif", "ا"), ("hamza", "ء"), ("tamarbuta", "ة"), ("maqsura", "ى"), ("lamalif", "لا")]:
+        out["nom:" + l] = dict(fichier=f"nom-{nom}", nom=True)
     return out
 
 
@@ -122,9 +117,6 @@ def attrait(sons: list[str], k: int, c: dict) -> float:
     note -= 0 if avant is None else 2.0 if avant in VOY else 4.0
     if avant == c["sons"][0] or apres == c["sons"][-1]:
         return -99  # lettre doublée ou voyelle qui continue
-    if c.get("nom") and c["sons"][-1] not in VOY:
-        # Un nom qui finit par une consonne (« sîn ») : idéalement la fin du mot, sinon la voyelle d'après est coupée.
-        return note - 0.15 * len(sons) - (0 if apres is None else 1.5 if apres in VOY else 1.0)
     if apres is not None:
         if apres in ("w", "y") or apres in VOY:
             return -99 if apres in VOY or c["sons"][-1] in VOY else note - 3
@@ -204,77 +196,6 @@ def a_la_meme_force(prise: Path, sortie: Path) -> None:
     webm(y * (FORCE / force(y)), sortie, "48k")
 
 
-# Les noms qu'aucun mot de l'app ne contient : on joint deux mots de la même voix au milieu de la voyelle longue, là où ils se ressemblent
-# le plus (timbre et hauteur). (début, fin) : « djî » d'un mot, « îm » d'un autre.
-ASSEMBLES = {"nom:ج": (["j", "ii"], ["ii", "m"]), "nom:د": (["d", "aa"], ["aa", "l"]), "nom:ز": (["z", "aa"], ["aa", "y"]), "nom:ض": (["D", "aa"], ["aa", "d"])}
-# Ceux qu'on ne trouve qu'au début d'un groupe de mots.
-DANS_UN_GROUPE = {"nom:ا": "أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ", "nom:ء": "هَمْزَةُ الْوَصْلِ"}
-
-
-def _voyelle(mot: str, k: int) -> dict | None:
-    """La voyelle longue de rang k d'un mot : le son, sa place, et son timbre et sa hauteur toutes les 10 ms."""
-    import parselmouth
-
-    from couper import debut, niveaux
-
-    if any(q[3] < 0.2 for q in _juge.juger(fichier(mot), mot)["fautes"]):
-        return None
-    x16 = ecouter(fichier(mot))
-    blanc = debut(niveaux(x16))
-    f = traits(x16)
-    m, _, _ = morceaux(f, _juge.etats(f), phones(mot))
-    r = {a["rang"]: a["trames"] for a in m}
-    if k not in r or r[k][1] - r[k][0] < 11:
-        return None
-    x = pcm(fichier(mot))
-    ton = parselmouth.Sound(x / 32768, HZ).to_pitch(time_step=0.01, pitch_floor=65, pitch_ceiling=300)
-    haut = lambda t: ton.get_value_at_time(blanc + t * 0.01) or np.nan
-    return {"mot": mot, "k": k, "r": r, "blanc": blanc, "x": x, "f": f, "h": [haut(t) for t in range(len(f))]}
-
-
-def assembler(cle: str) -> tuple[np.ndarray, dict]:
-    debut_, fin_ = ASSEMBLES[cle]
-    mots = [(m, [s for w in phones(m) if w for s in w]) for m in mots_enregistres()]
-    # Les voisins qui colorent la voyelle, ou la font passer par le nez, viennent en dernier.
-    genants = GORGE | SOMBRES | {"w", "y", "n", "m"}
-    sombre = debut_[0] in SOMBRES
-    gauches, droites = [], []
-    for m, s in mots:
-        if len(s) > 10:
-            continue
-        for k in places(s, debut_, False):
-            suivant = s[k + 2] if k + 2 < len(s) else None
-            gauches.append((2 * (k != 0) + (suivant in genants) + 0.1 * len(s), m, k + 1))
-        for k in places(s, fin_, False):
-            if k and s[k + 2 : k + 3] != [fin_[1]]:
-                droites.append((3 * ((s[k - 1] in SOMBRES) != sombre) + (s[k - 1] in GORGE) + (k + 2 != len(s)) + 0.1 * len(s), m, k))
-    debuts = [x for x in gauches if x[2] == 1]  # la consonne au début d'un mot : rien avant elle ne la colore
-    g = [v for v in (_voyelle(m, k) for _, m, k in sorted(debuts if len(debuts) >= 3 else gauches)[:24]) if v]
-    d = [v for v in (_voyelle(m, k) for _, m, k in sorted(droites)[:24]) if v]
-    meilleur = None
-    for a in g:
-        for b in d:
-            (a0, a1), (b0, b1) = a["r"][a["k"]], b["r"][b["k"]]
-            for ta in range(a0 + (a1 - a0) * 4 // 10, a0 + (a1 - a0) * 7 // 10):
-                for tb in range(b0 + (b1 - b0) * 3 // 10, b0 + (b1 - b0) * 6 // 10):
-                    if np.isnan(a["h"][ta]) or np.isnan(b["h"][tb]):
-                        continue
-                    ecart = 12 * abs(np.log2(a["h"][ta] / b["h"][tb])) + 0.25 * np.linalg.norm(a["f"][ta][1:13] - b["f"][tb][1:13]) + 0.15 * abs(a["f"][ta][0] - b["f"][tb][0])
-                    if meilleur is None or ecart < meilleur[0]:
-                        meilleur = (float(ecart), a, ta, b, tb)
-    ecart, a, ta, b, tb = meilleur
-    ia, ib = int((a["blanc"] + ta * 0.01) * HZ), int((b["blanc"] + tb * 0.01) * HZ)
-    n = int(0.03 * HZ)
-    # Les deux ondes se joignent en phase : on cherche le décalage où elles se superposent le mieux.
-    x, y = a["x"], b["x"] * (np.sqrt(np.mean(a["x"][ia - n : ia + n] ** 2)) / max(1.0, np.sqrt(np.mean(b["x"][ib - n : ib + n] ** 2))))
-    lag = max(range(-int(0.008 * HZ), int(0.008 * HZ)), key=lambda q: float(np.dot(x[ia : ia + n], y[ib + q : ib + q + n])))
-    w = np.linspace(0, 1, n)
-    k = b["k"] + 1
-    bout = len(y) if k == max(b["r"]) else int((b["blanc"] + b["r"][k][1] * 0.01 + 0.016) * HZ)
-    z = np.concatenate([x[:ia], x[ia : ia + n] * (1 - w) + y[ib + lag : ib + lag + n] * w, y[ib + lag + n : bout]])
-    return z, {"mots": (a["mot"], b["mot"]), "ecart": round(ecart, 2), "dernier": False}
-
-
 def ecrit_comme(cle: str) -> str:
     """Ce que le juge doit entendre."""
     if not cle.startswith("nom:"):
@@ -315,7 +236,7 @@ def chercher(sortie: Path, seulement: str | None = None, manquants: bool = False
     print(len(mots), "mots enregistrés")
     travaux = []
     for cle, c in cibles().items():
-        if (seulement and not cle.startswith(seulement)) or not c["sons"] or cle in ont:
+        if (seulement and not cle.startswith(seulement)) or c.get("nom") or cle in ont:
             continue
         cand = [(attrait(s, k, c), m, k) for m, s in mots if len(s) <= 14 for k in places(s, c["sons"], c.get("fin", False))]
         cand = sorted((x for x in cand if x[0] > -90), key=lambda x: (-x[0], x[1]))[: 26]
@@ -333,7 +254,7 @@ def choisir(c: dict, essais: list[dict]) -> list[dict]:
     """Les meilleures prises : entendues sans faute, voyelle d'une durée normale, mots différents."""
     v = next((s for s in reversed(c["sons"]) if s in VOY), None)
     bas, haut, bon = (60, 190, 115) if v in ("a", "i", "u") else (150, 420, 250)
-    ok = [e for e in essais if not e["fautes"] and (c.get("nom") or c.get("fin") or bas <= e["voyelle"] <= haut)]
+    ok = [e for e in essais if not e["fautes"] and (c.get("fin") or bas <= e["voyelle"] <= haut)]
     ok = ok or [e for e in essais if all(f[0] == "longue" or f[3] > 0.1 for f in e["fautes"])]
     ok.sort(key=lambda e: -(e["note"] + 0.35 * e["attrait"] - abs(e["voyelle"] - bon) / (60 if bon < 200 else 160)))
     return ok[: c["prises"]]
@@ -346,30 +267,20 @@ def _garder(travail: tuple[str, str, int, int]) -> None:
 
 
 def _nommer(cle: str) -> tuple[str, str, str]:
-    """Un nom demandé exprès à la voix ; à défaut, assemblé, ou pris au début d'un groupe de mots."""
+    """Le nom d'une lettre, tel que la voix l'a lu (enregistrer.py)."""
     nom = cibles()[cle]["fichier"]
-    if (PRISES / f"{nom}.webm").exists():
-        shutil.copyfile(PRISES / f"{nom}.webm", DOSSIER / f"{nom}.webm")
-        info = {"mots": "enregistré"}
-    else:
-        if cle in ASSEMBLES:
-            y, info = assembler(cle)
-        else:
-            y, info = decoupe(DANS_UN_GROUPE[cle], 0, len(cibles()[cle]["sons"]))
-            info["mots"] = DANS_UN_GROUPE[cle]
-        webm(finir(y, info), DOSSIER / f"{nom}.webm")
+    shutil.copyfile(PRISES / f"{nom}.webm", DOSSIER / f"{nom}.webm")
     q = _juge.juger(DOSSIER / f"{nom}.webm", ecrit_comme(cle))
-    return cle, nom, f"{cle} {info['mots']} {info.get('ecart', '')} note {q['note']} {q['fautes']}"
+    return cle, nom, f"{cle} note {q['note']} {q['fautes']}"
 
 
 def ecrire(table: Path) -> None:
     res, index = json.loads(table.read_text(encoding="utf-8")), {}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     travaux = []
-    # Les noms demandés exprès à la voix, puis ceux qu'on ne sait qu'assembler.
-    a_part = [k for k, c in cibles().items() if c.get("nom") and ((PRISES / f"{c['fichier']}.webm").exists() or k in ASSEMBLES or k in DANS_UN_GROUPE)]
+    a_part = [k for k, c in cibles().items() if c.get("nom")]
     for cle, c in cibles().items():
-        prises = [] if cle in a_part else choisir(c, res.get(cle, []))
+        prises = [] if c.get("nom") else choisir(c, res.get(cle, []))
         for n, e in enumerate(prises, 1):
             nom = f"{c['fichier']}{n if len(prises) > 1 else ''}"
             travaux.append((nom, e["mot"], e["rang"], len(c["sons"])))
@@ -392,22 +303,18 @@ def ecrire(table: Path) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--chercher", type=Path)
-    p.add_argument("--seulement", help="ne chercher que les sons dont la clé commence ainsi (« nom: »), et garder les autres")
+    p.add_argument("--seulement", help="ne chercher que les sons dont la clé commence ainsi (« ب »), et garder les autres")
     p.add_argument("--manquants", action="store_true", help="avec --chercher : seulement les sons que l'app n'a pas encore")
     p.add_argument("--ecrire", type=Path)
-    p.add_argument("--nom", help="refaire un seul nom assemblé (« nom:ج »)")
     p.add_argument("--table", type=Path)
     a = p.parse_args()
     if a.chercher:
         chercher(a.chercher, a.seulement, a.manquants)
     if a.ecrire:
         ecrire(a.ecrire)
-    if a.nom:
-        _pret()
-        print(_nommer(a.nom)[2])
     if a.table:
         res = json.loads(a.table.read_text(encoding="utf-8"))
-        for cle, c in cibles().items():
+        for cle, c in ((k, c) for k, c in cibles().items() if not c.get("nom")):
             print(cle, " | ".join(f"{e['mot']}:{e['rang']} {e['note']} {e['voyelle']}ms{'' if not e['fautes'] else ' !' + str(e['fautes'][0][:3])}" for e in choisir(c, res.get(cle, []))) or "RIEN")
 
 
