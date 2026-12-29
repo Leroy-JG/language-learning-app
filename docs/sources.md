@@ -1030,6 +1030,9 @@ Ce sont des présentations (`"review": false`) : jamais dans Réviser, et aucune
   Syrie, de Jordanie (prière de Bāyir) et du nord-ouest de l'Arabie (Ahmad Al-Jallad, *The Earliest Stages of Arabic and its Linguistic Classification*, <https://almuslih.org/wp-content/uploads/Library/Jallad,%20A%20al%20–%20The%20earliest%20stages.pdf> ;
   <https://en.wikipedia.org/wiki/Old_Arabic>). D'où « environ » et une région sans limite nette sur la carte.
 
+**Relecture (un relecteur indépendant, sur les textes et les images)** : aucune erreur de fait, de géographie ni de langue. Repris après elle : le trait du voyage part du Hedjaz (il partait du Golfe), Pétra n'a plus deux
+piliers qu'on prenait pour des cheminées, le chameau n'a plus son licol (en si petit, on dirait un œil fermé), et la phrase des plus anciennes traces a perdu un « et… et » (« du sud de… au nord-ouest de… »).
+
 ## Audio
 
 Aucun MP3 n'est encore généré : l'app utilise la synthèse vocale arabe du téléphone en attendant
