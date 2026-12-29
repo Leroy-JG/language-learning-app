@@ -261,7 +261,7 @@ def choisir(lectures: list[dict], n: int) -> list[dict]:
     gardees: list[dict] = []
     for m in sorted(lectures, key=score):
         pareille = any(m["recette"] == g["recette"] and abs(m["vitesse"] - g["vitesse"]) < 5 for g in gardees)
-        if gardees and (pareille or m["fautes"] or score(m) > score(gardees[0]) + 1.2):
+        if gardees and (pareille or m["fautes"] or score(m) > max(score(gardees[0]) + 1.2, 1.5)):
             continue
         gardees.append(m)
         if len(gardees) == n:

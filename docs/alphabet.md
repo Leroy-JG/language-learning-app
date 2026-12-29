@@ -304,18 +304,21 @@ pleine pour une brève, et à peine plus pour une longue (0,10 à 0,16 s) : leur
 
 **Sa demande** : de vraies syllabes dites par la voix (« ba », « bi », « bou »), et parfois **la voyelle seule** (« a », « i », « ou »). C'est `tools/lire/syllabes.py`.
 
-**Demandée telle quelle, une syllabe sort souvent fausse** : `مَ` ne donne qu'un bruit, `بِ` sonne presque « ba ». On demande donc chacune de huit à quinze façons, et l'on choisit :
+**Demandée telle quelle, une syllabe sort souvent fausse** : `مَ` ne donne qu'un bruit, `بِ` sonne presque « ba ». On demande donc chacune de dix à soixante façons et vitesses, et l'on choisit :
 
 | Façon de demander | Ce qu'elle vaut |
 |---|---|
 | `api` : la prononciation imposée en alphabet phonétique (`customPronunciations`) | des « i » et des « ou » justes, une voyelle claire ; mais `ع` devient « y » et les lettres lourdes deviennent légères |
 | `trois`, `trio` : une courte liste (`بَ، بَ، بَ.` ou `بِ، بُ، بَ.`), dont on garde la dernière syllabe, entre deux silences | juste pour les lettres de la gorge et les lettres lourdes ; la mélodie redescend |
 | `nue`, `point` : la syllabe seule | parfois très bien, parfois un bruit |
+| `vite` : la syllabe longue dite sans traîner (`ضِي` pour `ضِ`), seule ou en liste | la seule façon d'avoir un vrai « ḍi » et un vrai « ẓi » : la voix les dit mal seuls, mais bien quand ils sont longs |
+| `nom` : le nom de la lettre, un silence, puis la syllabe (`ضَادْ. ضِ.`) | la voix sait de quelle lettre il s'agit |
 | fermée par une hamza (`بَأْ`) | juste, mais sèche et criée : écartée |
 
 **Comment la meilleure est choisie** : le juge phonétique y entend la bonne consonne et la bonne voyelle ; la voyelle a la couleur (ses deux premiers formants) qu'elle a après cette lettre dans
 les mots que la voix dit bien ; elle dure 0,18 s si elle est brève, plus du double si elle est longue ; elle s'éteint doucement et sa mélodie redescend. Deux ou trois lectures différentes d'une même
-brève : l'oreille apprend le son, pas l'enregistrement. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
+brève : l'oreille apprend le son, pas l'enregistrement. Quand aucune lecture ne convient, on en demande d'autres (`--encore`) ; les plus délicates passent devant un second auditeur, qui dit quelle
+voyelle il entend. On n'enregistre que ce qui se fait entendre, jamais les autres réponses d'une question, qui sont seulement écrites. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
 
 **La voyelle seule** se montre sur le petit cercle en pointillé (`◌َ`), qui tient la place d'une lettre : à côté de « ba », « bi » et « bou » quand chacune arrive (chapitre 1), dans une question
 d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque voyelle brève).
