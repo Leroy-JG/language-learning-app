@@ -327,20 +327,28 @@ découpe d'avant : dans les six prises, le « d » de la fin paraît lourd à no
 Les mots porteurs donnent aussi 17 des 18 syllabes rares ; il ne manque que `ثٍ`, qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo.
 Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app).
 
-### Les noms des lettres, repris après l'essai (28 décembre au soir)
+### Les noms des lettres : un mot, lu en entier (29 décembre)
 
-L'utilisateur trouvait « bâ » trop court (« c'est plus *baaih* ») et « noûn » bien dit. Il avait raison : on avait demandé à la voix « bâ », sans sa hamza. Il voulait une **banque de voix humaines
-libre de droits**. Ce qu'on a trouvé :
+**Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bâ', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la voix doit lire.
+`tools/lire/enregistrer.py` le fait pour les 32 noms, de `أَلِفْ` à `يَاءْ`, plus `هَمْزَةْ`, `تَاءْ مَرْبُوطَةْ`, `أَلِفْ مَقْصُورَةْ` et `لَامْ أَلِفْ`. **Rien n'est retouché** : ni étiré, ni coupé dans un autre mot ; on ôte
+seulement le silence aux deux bouts, et tous ont la même force.
+
+Il a fallu trois essais pour y arriver :
+1. on avait demandé « bâ » (`بَا`), sans la hamza : trop court, l'utilisateur l'a entendu tout de suite (« c'est plus *baaih* ») ;
+2. on a coupé les noms dans l'alphabet récité (`بَاءْ، تَاءْ، ثَاءْ`…), puis étiré leur voyelle à l'ordinateur : le mot était juste, mais il restait en l'air, comme une liste interrompue, et sonnait faux ;
+3. chaque nom lu seul, lentement, neuf fois ou plus (de 25 à 50 % moins vite qu'à l'ordinaire), et la meilleure lecture gardée telle quelle.
+
+**Comment la meilleure est choisie** (en tête d'`enregistrer.py`) : le juge phonétique y entend chaque son, hamza comprise ; la voyelle est longue ; **la mélodie monte puis redescend, comme « noûn »**, que l'utilisateur
+trouve bien prononcé ; un second auditeur (le modèle de `tools/second_lecteur.py`), qui ne sait pas quel nom il entend, l'écrit juste et la trouve naturelle. Un seul son par demande : par paquets, il mélange ses
+réponses. Un point d'exclamation à la fin du texte fait souvent crier la voix, un point la fait redescendre.
+
+**Des voix humaines libres de droits ?** L'utilisateur en voulait. Ce qu'on a trouvé le 28 décembre :
 
 | Banque | Ce qu'elle a | Pourquoi elle ne sert pas |
 |---|---|---|
-| Lingua Libre (Wikimedia Commons) | AlNatiq, 23 noms (CC0) ; Zinou2go, 25 (CC BY-SA 3.0) ; Rashed Aljahdali, `ز ظ ء` (CC BY 4.0) | aucune voix n'a tout ; le site refuse nos téléchargements (429), et `lingualibre.org` ne donne plus ses archives. Les quatre fichiers obtenus (`ج ح ف ك`) ont un « â » **plus court** que le nôtre (145 à 180 ms, contre 175 à 270) |
+| Lingua Libre (Wikimedia Commons) | AlNatiq, 23 noms (CC0) ; Zinou2go, 25 (CC BY-SA 3.0) ; Rashed Aljahdali, `ز ظ ء` (CC BY 4.0) | aucune voix n'a tout ; le site refuse nos téléchargements (429), et `lingualibre.org` ne donne plus ses archives. Les quatre fichiers obtenus (`ج ح ف ك`) ont un « â » de 145 à 180 ms, court |
 | KLettres (KDE) | les 28 noms | une voix d'enfant, du bruit de fond, licence GPL-2+ |
 | GCompris | pas de voix arabe dans le paquet | |
-
-**Ce qu'on a fait** : la voix qui dit bien « noûn » a récité l'alphabet, avec les noms entiers et leur hamza (`بَاءْ، تَاءْ، ثَاءْ`…) : `enregistrer.py --demander --reciter`, puis `--garder --reciter`, qui
-coupe la récitation en 28 noms, choisit les mieux entendus par `tools/ecoute/` et met leur voyelle à la même longueur (0,36 s, un allongement doux, sans changer la hauteur). Ont changé : `ب ت ث ح خ ر ط ظ ف ه ي`, et
-`ص ض`, dont le « â » a été allongé. « Noûn » et les autres noms fermés (`ج د س`…) sont ceux d'avant. Compteur de Google : 802 513 caractères en décembre.
 
 ## 7. Relecture
 
