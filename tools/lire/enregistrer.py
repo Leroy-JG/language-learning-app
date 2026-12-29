@@ -8,9 +8,9 @@ force pour tous.
     python3 tools/lire/enregistrer.py --sec        ce qui serait demandé, sans rien envoyer
     python3 tools/lire/enregistrer.py --demander   neuf lectures de chaque nom, plus ou moins lentes, dans tools/lire/voix/essais/ (il faut la clé de la voix)
     python3 tools/lire/enregistrer.py --demander --encore "ب ظ لا"     d'autres lectures de ces lettres, quand aucune des neuf ne convient
-    python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/
+    python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/ et dans l'app
 
-Ensuite : `sons.py --chercher T`, puis `sons.py --ecrire T`, qui prennent aussi dans tools/lire/voix/ (jamais mis dans l'app tel quel).
+Les syllabes, elles, viennent de sons.py, qui prend aussi des mots dans tools/lire/voix/.
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
 comptés dans tools/google-caracteres.json comme les autres. Les lectures écartées ne restent pas dans le dépôt.
 
@@ -51,7 +51,7 @@ NOMS = {
     "ض": "ضَادْ", "ط": "طَاءْ", "ظ": "ظَاءْ", "ع": "عَيْنْ", "غ": "غَيْنْ", "ف": "فَاءْ", "ق": "قَافْ", "ك": "كَافْ", "ل": "لَامْ", "م": "مِيمْ", "ن": "نُونْ", "ه": "هَاءْ", "و": "وَاوْ", "ي": "يَاءْ",
     "ء": "هَمْزَةْ", "ة": "تَاءْ مَرْبُوطَةْ", "ى": "أَلِفْ مَقْصُورَةْ", "لا": "لَامْ أَلِفْ",
 }
-# Neuf lectures : trois lenteurs, et trois façons de finir (rien, un point, un point d'exclamation), car la voix ne lit jamais deux fois pareil.
+# Neuf lectures : trois lenteurs, et trois façons de finir (rien, un point, un point d'exclamation), qui changent la mélodie.
 LENTEURS, FINS = (25, 35, 45), ("", ".", "!")
 # Et quand aucune ne convient : toutes les autres lenteurs, sans point d'exclamation, qui fait souvent crier la voix. (La même demande redonne la même lecture ;
 # un pour cent de lenteur en plus la change.)
@@ -203,11 +203,12 @@ def noter(lettre: str, brut: Path, sortie: Path) -> dict:
     ouvert, (chute, souffle) = ouverture(y), hamza_finale(y)
     score = 10 * len(q["fautes"]) - q["note"] + chant
     if lettre in VOYELLE:  # pas « alif », ni les noms de deux mots
-        score += 1.5 * abs(np.log(v / VOYELLE[lettre])) + 4 * max(0.0, consonne - 0.18)
+        score += 2 * abs(np.log(v / VOYELLE[lettre])) + 4 * max(0.0, consonne - 0.18)
     if lettre not in "جسشمن":  # les noms en « î » et en « oû »
         score += 0.01 * max(0.0, 540 - ouvert)
     if NOMS[lettre].endswith("اءْ"):
-        score += 6 * max(0.0, chute - 0.07) + 0.05 * min(18.0, max(0.0, -26 - souffle))
+        # Le souffle : ni perdu, ni si fort qu'on croirait une syllabe de plus. Dans une voix humaine (AlNatiq), 24 et 34 dB sous la voyelle.
+        score += 6 * max(0.0, chute - 0.07) + 0.05 * (min(18.0, max(0.0, -26 - souffle)) + max(0.0, souffle + 20))
     return {"prise": brut.stem, "f": sortie, "fautes": q["fautes"], "note": q["note"], "consonne": consonne, "voyelle": v, "ouverture": ouvert, "hamza": (chute, souffle),
             "melodie": (round(haut), round(fin)), "score": score}
 
@@ -261,7 +262,8 @@ def garder() -> int:
         m = nettes[0] if l in "ثظغ" else next((x for x in nettes[:8] if x["score"] < nettes[0]["score"] + 1 and reconnu(l, second_auditeur(x["prise"], x["f"]))), nettes[0])
         print(nom, m["prise"], f"note {m['note']:.2f}, consonne {m['consonne'] * 1000:.0f} et voyelle {m['voyelle'] * 1000:.0f} ms, souffle {m['hamza'][1]:.0f} dB, mélodie {m['melodie']}", "" if l in "ثظغ" else second_auditeur(m["prise"], m["f"]), [x[:3] for x in m["fautes"]] or "")
         manque += bool(m["fautes"])
-        shutil.copyfile(m["f"], sons.PRISES / f"{sons.cibles()['nom:' + l]['fichier']}.webm")
+        for dossier in (sons.PRISES, sons.DOSSIER):
+            shutil.copyfile(m["f"], dossier / f"{sons.cibles()['nom:' + l]['fichier']}.webm")
     return 1 if manque else 0
 
 

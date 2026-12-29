@@ -320,27 +320,32 @@ sont à chercher au milieu d'un mot (`ثِي` dans `كَثِيرٌ`) ou à deman
 **Reste à faire : une écoute complète par une oreille compétente.** Un son jugé mauvais se refait avec la voix de Google (clé de l'environnement
 « language-learning-app »), sous le même nom de fichier.
 
-**Les noms, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : `--demander`, lancé sur l'environnement qui a la clé, a demandé six
-prises de chacun des 32 noms et 54 mots porteurs (1 485 caractères comptés). `--garder` juge chaque prise telle que l'app la jouera (rien de coupé, seulement la même force que
-les syllabes) et garde la mieux entendue, parmi celles qui partent tout de suite (certaines s'ouvraient sur une demi-seconde de souffle). Résultat : 31 noms sur 32 bien reconnus, dont `ة`, `ى` et `لا`, qui n'en avaient aucun ; la hamza n'a plus de doute. « Sâd » reste la
-découpe d'avant : dans les six prises, le « d » de la fin paraît lourd à notre outil (la voyelle l'est). `validateContent` refuse désormais une lettre sans nom.
-Les mots porteurs donnent aussi 17 des 18 syllabes rares ; il ne manque que `ثٍ`, qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo.
-Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app).
+**Des mots porteurs, enregistrés exprès le même soir** (`tools/lire/enregistrer.py`, avec l'accord de l'utilisateur) : 54 mots, pour 17 des 18 syllabes rares ; il ne manque que `ثٍ`,
+qu'aucun écran ne demande. En tout : 283 sons, 451 fichiers, 1 Mo. Les enregistrements bruts restent dans `tools/lire/voix/` (0,5 Mo, jamais mis dans l'app). `validateContent` refuse
+une lettre sans nom.
 
 ### Les noms des lettres : un mot, lu en entier (29 décembre)
 
-**Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bâ', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la voix doit lire.
-`tools/lire/enregistrer.py` le fait pour les 32 noms, de `أَلِفْ` à `يَاءْ`, plus `هَمْزَةْ`, `تَاءْ مَرْبُوطَةْ`, `أَلِفْ مَقْصُورَةْ` et `لَامْ أَلِفْ`. **Rien n'est retouché** : ni étiré, ni coupé dans un autre mot ; on ôte
-seulement le silence aux deux bouts, et tous ont la même force.
+**Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bâ', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la
+voix lit. `tools/lire/enregistrer.py` le fait pour les 28 lettres, et pour `هَمْزَةْ`, `تَاءْ مَرْبُوطَةْ`, `أَلِفْ مَقْصُورَةْ` et `لَامْ أَلِفْ`. **Rien n'est retouché** : ni étiré, ni coupé, ni assemblé ;
+on ôte seulement le silence aux deux bouts, et tous ont la même force.
 
 Il a fallu trois essais pour y arriver :
 1. on avait demandé « bâ » (`بَا`), sans la hamza : trop court, l'utilisateur l'a entendu tout de suite (« c'est plus *baaih* ») ;
-2. on a coupé les noms dans l'alphabet récité (`بَاءْ، تَاءْ، ثَاءْ`…), puis étiré leur voyelle à l'ordinateur : le mot était juste, mais il restait en l'air, comme une liste interrompue, et sonnait faux ;
-3. chaque nom lu seul, lentement, neuf fois ou plus (de 25 à 50 % moins vite qu'à l'ordinaire), et la meilleure lecture gardée telle quelle.
+2. on a coupé les noms dans l'alphabet récité (`بَاءْ، تَاءْ، ثَاءْ`…), puis étiré leur voyelle à l'ordinateur : le mot était juste, mais il restait en l'air, comme une liste interrompue ;
+   et dans « bâ' », la hamza de la fin avait disparu (mesuré : plus aucun son après la voyelle) ;
+3. chaque nom lu seul, à toutes les vitesses, de 22 à 50 % moins vite qu'à l'ordinaire (dix à soixante lectures par nom), et la meilleure gardée telle quelle.
 
-**Comment la meilleure est choisie** (en tête d'`enregistrer.py`) : le juge phonétique y entend chaque son, hamza comprise ; la voyelle est longue ; **la mélodie monte puis redescend, comme « noûn »**, que l'utilisateur
-trouve bien prononcé ; un second auditeur (le modèle de `tools/second_lecteur.py`), qui ne sait pas quel nom il entend, l'écrit juste et la trouve naturelle. Un seul son par demande : par paquets, il mélange ses
-réponses. Un point d'exclamation à la fin du texte fait souvent crier la voix, un point la fait redescendre.
+**Comment la meilleure est choisie** (en tête d'`enregistrer.py`) :
+- le juge phonétique (`tools/ecoute/`) y entend chaque son ;
+- la voyelle est longue (vers 0,38 s pour « bâ' ») et ouverte, la première consonne ne traîne pas ;
+- **la hamza de la fin s'entend** : la voyelle s'arrête net, puis la gorge se rouvre avec un petit souffle. Dans une voix humaine (AlNatiq, « fâ' »), ce souffle est à 24 dB sous la voyelle : c'est le
+  « ih » de l'utilisateur. À 45 dB, on ne l'entend plus ;
+- **la mélodie monte puis redescend, comme dans « noûn »**, que l'utilisateur trouve bien prononcé (et qui arrive premier avec ces critères) ;
+- un second auditeur (le modèle de `tools/second_lecteur.py`), qui ne sait pas quel nom il entend, l'écrit juste, le trouve naturel et entend une voyelle longue. Un seul son par demande : par paquets,
+  il mélange ses réponses. Il n'entend pas `ث`, `ظ` et `غ` : pour elles, on a vérifié à la mesure (le deuxième formant) que la consonne se fait au bon endroit.
+
+La même demande redonne la même lecture ; un pour cent de vitesse en moins la change. Un point d'exclamation fait souvent crier la voix.
 
 **Des voix humaines libres de droits ?** L'utilisateur en voulait. Ce qu'on a trouvé le 28 décembre :
 
@@ -362,7 +367,7 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 ## 8. Ce qui reste ouvert
 
 - La suite de l'essai de l'utilisateur, et l'avis du professeur sur `ض` (§ 3).
-- L'écoute de tous les sons (§ 6), et des treize noms refaits.
+- L'écoute de tous les sons par une oreille compétente (§ 6).
 - La vérification du tracé par de vraies mains (§ 9).
 - Badges propres à ce monde : pas commencés.
 
@@ -491,6 +496,8 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
 7. **Une petite note phonétique sous chaque lecture en lettres latines**, partout.
 8. **Le bienvenue tient en deux phrases** : un mot sur l'arabe, ses 28 lettres, on commence par une.
 9. **Répéter, revenir** : cinq fois la lettre du jour, et une ancienne à chaque leçon.
+10. **Le nom d'une lettre est un mot, et c'est ce mot que la voix lit** (29 décembre) : `بَاءْ`, écrit en toutes lettres, hamza comprise ; jamais « bâ » tout court, jamais une voix étirée,
+    coupée ou assemblée (§ 6).
 
 ## Sources
 

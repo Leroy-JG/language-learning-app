@@ -224,7 +224,7 @@ Réviser : dix chapitres, 72 leçons, 179 cartes, tracé au doigt avec départ e
 
 Les 112 formes se tracent, vérifiées une à une sur la planche fléchée du calligraphe Mamoun Sakkal (§ 9).
 
-Chaque lettre a son nom enregistré (§ 6).
+Chaque lettre a son nom enregistré : le mot entier (`بَاءْ`), lu par la voix, choisi parmi des dizaines de lectures et jamais retouché (§ 6).
 
 **Premiers retours, traités le soir même** (`docs/alphabet.md`, § 5, 6, 9 et 12) : une seule carte à la première ouverture, plus de phrases qui exhibent l'intention ni d'annonce de la suite, les noms des lettres en entier
 (« bâ' »), la phonétique sous chaque lecture, des questions posées à l'oreille, les lignes de la page, la lettre écrite cinq fois, une ancienne lettre à chaque leçon, l'app qui vérifie le tracé, la place dans
