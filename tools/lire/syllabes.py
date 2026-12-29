@@ -2,16 +2,20 @@
 """Fait dire à la voix de l'app chaque syllabe du cours « Lire l'arabe » (« ba », « bâ », « boun »…), seule et en entier.
 
 Règle de l'utilisateur (29 décembre) : une syllabe est vraiment dite par la voix, jamais un morceau coupé dans un mot, où la voyelle est trop courte pour qu'on
-l'entende.
+l'entende ; et parfois la voyelle seule (« a », « i », « ou »).
 
-    python3 tools/lire/syllabes.py --essai --sec     l'essai des façons de demander, sur quelques lettres : ce qui serait demandé
-    python3 tools/lire/syllabes.py --essai           les demande, dans tools/lire/voix/syllabes/ (il faut la clé de la voix, docs/alphabet.md § 6)
+    python3 tools/lire/syllabes.py --sec        ce qui serait demandé, sans rien envoyer
+    python3 tools/lire/syllabes.py --demander   chaque syllabe de treize à quinze façons, dans tools/lire/voix/syllabes/ (il faut la clé de la voix, docs/alphabet.md § 6)
+
+Pourquoi tant de façons : demandée telle quelle, une syllabe sort souvent fausse (« مَ » : un bruit ; « بِ » : presque « ba »). La prononciation imposée en alphabet
+phonétique (`api`) donne des « i » et des « ou » justes, mais pas les lettres de la gorge ni les lettres lourdes, que la voix dit mieux dans une courte liste (`trois`, `trio`).
 """
 import argparse
 import base64
 import json
 import os
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -24,7 +28,6 @@ import sons  # noqa: E402
 ESSAIS = sons.PRISES / "syllabes"
 API = {"b": "b", "t": "t", "th": "θ", "j": "dʒ", "H": "ħ", "x": "x", "d": "d", "dh": "ð", "r": "r", "z": "z", "s": "s", "sh": "ʃ", "S": "sˤ", "D": "dˤ", "T": "tˤ", "Z": "ðˤ",
        "3": "ʕ", "gh": "ɣ", "f": "f", "q": "q", "k": "k", "l": "l", "m": "m", "n": "n", "h": "h", "w": "w", "y": "j", "?": "ʔ"}
-SUPPORT = {"a": "أْ", "i": "ئْ", "u": "ؤْ"}  # la hamza qui ferme la syllabe, écrite selon la voyelle d'avant
 
 
 def lettre(l: str, v: str) -> str:
@@ -40,30 +43,45 @@ def ecrit(l: str, v: str) -> str:
     return ("ء" if l == "أ" else l) + sons.TANWIN[v] + ("ا" if v == "an" and l != "أ" else "")
 
 
-def recettes(l: str, son: str, v: str) -> dict[str, tuple[str, str | None]]:
-    """Les façons de demander une syllabe : (texte, prononciation imposée en alphabet phonétique)."""
+def recettes(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple[int, ...]]]:
+    """Les façons de demander une syllabe : (nom, texte, prononciation imposée en alphabet phonétique, vitesses). Dans une liste, on ne garde que la dernière."""
     s, api = ecrit(l, v), API[son]
     if v in sons.BREVES:
-        trio = "، ".join(ecrit(l, w) for w in "aiu") + "."
-        r = {"nue": (s, None), "point": (s + ".", None), "cri": (s + "!", None), "fermee": (s + SUPPORT[v], None), "souffle": (s + "هْ", None),
-             "trois": (f"{s}، {s}، {s}.", None), "api": (s, api + v), "api-fermee": (s, api + v + "ʔ")}
-        return r | ({"trio": (trio, None)} if v == "a" else {})
+        trio = "، ".join(ecrit(l, w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
+        return [("api", s, api + v, (-25, -15, -5)), ("api-point", s + ".", api + v, (-20, -8)), ("nue", s, None, (-25, -15, -5)), ("point", s + ".", None, (-20, -8)),
+                ("trois", f"{s}، {s}، {s}.", None, (-25, -15, -5)), ("trio", trio, None, (-20, -8))]
     if v in sons.LONGUES:
-        return {"nue": (s, None), "point": (s + ".", None), "api": (s, api + v[0] + "ː")}
-    return {"nue": (s, None), "noun": (lettre(l, v) + sons.BREVES[v[0]] + "نْ", None), "noun-point": (lettre(l, v) + sons.BREVES[v[0]] + "نْ.", None)}
+        longue = api + v[0] + "ː"
+        return [("api", s, longue, (-45, -55)), ("api-longue", s, longue + "ː", (-35, -45, -55)), ("api-double", s, longue + v[0], (-45,)), ("nue", s, None, (-45, -55)),
+                ("etiree", s + s[-1], None, (-40, -50)), ("point", s + ".", None, (-50,)), ("trois", f"{s}، {s}، {s}.", None, (-40, -50))]
+    n = lettre(l, v) + sons.BREVES[v[0]] + "نْ"  # le tanwin ne se dit pas toujours en fin de phrase ; « boun » écrit avec un noûn, si
+    return [("api", n, api + v[0] + "n", (-25, -12)), ("noun", n, None, (-25, -12)), ("noun-point", n + ".", None, (-25, -12)), ("trois", f"{n}، {n}، {n}.", None, (-25, -12))]
 
 
-def essai() -> list[tuple[str, str, str | None, int]]:
-    """(fichier, texte, prononciation, vitesse) : huit lettres pour les brèves, quatre pour les longues et les tanwins."""
+def seules() -> list[tuple[str, str, str | None, int]]:
+    """La voyelle seule."""
     out = []
-    for nom, l, son in sons.LETTRES:
-        for v in "aiu" if l in "بدسكعهضم" else "":
-            out += [(f"{nom}-{v}.{r}.{t:+d}", x, api, t) for r, (x, api) in recettes(l, son, v).items() for t in (-30, -15, 0)]
-        for v in ("aa", "ii", "uu") if l in "بدسك" else ():
-            out += [(f"{nom}-{v}.{r}.{t:+d}", x, api, t) for r, (x, api) in recettes(l, son, v).items() for t in (-45, -30, -15)]
-        for v in ("un", "an", "in") if l in "بدسك" else ():
-            out += [(f"{nom}-{v}.{r}.{t:+d}", x, api, t) for r, (x, api) in recettes(l, son, v).items() for t in (-30, -15, 0)]
+    for v, s in (("a", "أَ"), ("i", "إِ"), ("u", "أُ")):
+        for nom, texte, api, vitesses in (("api", s, v, (-35, -25, -15, -5)), ("api-point", s + ".", v, (-25, -12)), ("api-hamza", s, "ʔ" + v, (-25, -12)), ("nue", s, None, (-25, -12)), ("trois", f"{s}، {s}، {s}.", None, (-25, -12))):
+            out += [(f"voy-{v}.{nom}.{t:+d}", texte, api, t) for t in vitesses]
     return out
+
+
+def utiles() -> list[tuple[str, str, str, str]]:
+    """Les syllabes que les leçons et les fiches font entendre : (fichier, lettre, son, voyelle)."""
+    def valeurs(x):
+        if isinstance(x, str):
+            yield x
+        for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            yield from valeurs(y)
+
+    dites = {v for f in (sons.ASSETS / "content/lire").glob("*.json") if f.name != "sons.json" for v in valeurs(json.loads(f.read_text(encoding="utf-8")))}
+    return [(f"{nom}-{v}", l, son, v) for nom, l, son in sons.LETTRES for v in (*sons.BREVES, *sons.LONGUES, *sons.TANWIN) if ecrit(l, v) in dites]
+
+
+def toutes() -> list[tuple[str, str, str | None, int]]:
+    """(fichier, texte, prononciation, vitesse)"""
+    return seules() + [(f"{f}.{r}.{t:+d}", texte, api, t) for f, l, son, v in utiles() for r, texte, api, vitesses in recettes(l, son, v) for t in vitesses]
 
 
 def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
@@ -82,7 +100,7 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
         nom, texte, api, lenteur = x
         entree = {"text": texte}
         if api:
-            entree["customPronunciations"] = {"pronunciations": [{"phrase": texte, "phoneticEncoding": "PHONETIC_ENCODING_IPA", "pronunciation": api}]}
+            entree["customPronunciations"] = {"pronunciations": [{"phrase": texte.rstrip("."), "phoneticEncoding": "PHONETIC_ENCODING_IPA", "pronunciation": api}]}
         corps = {"input": entree, "voice": {"languageCode": "ar-XA", "name": voix},
                  "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": sons.HZ, "speakingRate": round(1 + lenteur / 100, 3)}}
         for essai_ in range(6):
@@ -90,15 +108,14 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
             r = session.post(URL, json=corps, timeout=60, headers={"X-Goog-Api-Key": cle, "User-Agent": "audio-tool"})
             if r.status_code == 200:
                 y = np.frombuffer(base64.b64decode(r.json()["audioContent"])[44:], np.int16).astype(np.float64)
-                sons.webm(y, ESSAIS / f"{nom}.webm", "64k")  # tel que la voix le dit, silences compris
+                sons.webm(y, ESSAIS / f"{nom}.webm", "48k")  # tel que la voix le dit, silences compris
                 return None
             if r.status_code not in (429, 500, 502, 503, 504):
                 return f"{nom} « {texte} » {api or ''} : {r.status_code} {r.text[:200]}"
-            import time
             time.sleep(4 * (essai_ + 1))
         return f"{nom} : trop d'échecs"
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(10) as pool:
         rates = [r for r in pool.map(une, a_faire) if r]
     (ESSAIS / "refus.json").write_text(json.dumps(rates, ensure_ascii=False, indent=0), encoding="utf-8")
     print(len(a_faire) - len(rates), "enregistrées ;", len(rates), "refusées", *rates[:5], sep="\n  " if rates else " ")
@@ -107,11 +124,11 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--essai", action="store_true")
+    p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
     a = p.parse_args()
-    if a.essai:
-        return demander(essai(), a.sec)
+    if a.demander or a.sec:
+        return demander(toutes(), a.sec)
     p.print_help()
     return 0
 
