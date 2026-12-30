@@ -109,11 +109,19 @@ NOMS_DES_SIGNES = {
 SEULS = {"fatha": "\u064e", "kasra": "\u0650", "damma": "\u064f", "soukoun": "\u0652", "chadda": "\u0651", "fathatayn": "\u064b", "kasratayn": "\u064d", "dammatayn": "\u064c"}
 
 
+# Un nom fait de deux : la chadda et la voyelle qu'elle porte, le madd et la lettre qui allonge. (Ce qu'on dit en français, ce qu'on écrit, comment ça se prononce, les deux sons.)
+NOMS_DOUBLES = {
+    **{f"chadda et {v}": (f"شَدَّة وَ{NOMS_DES_SIGNES[v][1]}", f"{nom_api('chadda')}, {nom_api(v)}", ["nom:chadda", f"nom:{v}"]) for v in ("fatha", "kasra", "damma")},
+    "le madd par alif": ("مَدّ بِالْأَلِف", f"{nom_api('madd')} bilʔalif", ["nom:madd", "nom:ا"]), "le madd par wâw": ("مَدّ بِالْوَاو", f"{nom_api('madd')} bilwaːw", ["nom:madd", "nom:و"]),
+    "le madd par yâ'": ("مَدّ بِالْيَاء", f"{nom_api('madd')} biljaːʔ", ["nom:madd", "nom:ي"]),
+}
+
+
 def S(id, nom, arabe, dit, exemples, oreille=True, api=None):
     """[nom] : ce que fait le signe. [arabe] : son nom, « la fatha » pour {ar|فَتْحَة}."""
     cle = next((k for k, (latin, _) in NOMS_DES_SIGNES.items() if arabe and arabe.endswith(latin)), None)
-    d = dict(id=id, name=nom, ipa=api, arabicName=arabe, arabicIpa=nom_api(cle) if cle else None, script=NOMS_DES_SIGNES[cle][1] if cle else None, nameSound=f"nom:{cle}" if cle else None,
-             says=dit, samples=exemples, ear=oreille)
+    ecrit, dite, sons = NOMS_DOUBLES[arabe] if arabe in NOMS_DOUBLES else (NOMS_DES_SIGNES[cle][1], nom_api(cle), [f"nom:{cle}"]) if cle else (None, None, None)
+    d = dict(id=id, name=nom, ipa=api, arabicName=arabe, arabicIpa=dite, script=ecrit, nameSounds=sons, says=dit, samples=exemples, ear=oreille)
     return {k: v for k, v in d.items() if v is not None and not (k == "ear" and v)}
 
 
@@ -140,21 +148,21 @@ SIGNES = [
     S("fatha", "« a »", "la fatha", "Un petit trait au-dessus : « a », une voyelle courte.", breve(A, [U, I], A + "ا"), api="a"),
     S("kasra", "« i »", "la kasra", "Un petit trait dessous : « i », une voyelle courte.", breve(I, [A, U], I + "ي", CONS.replace("ي", "")), api="i"),
     S("damma", "« ou »", "la damma", "Une petite boucle au-dessus : « ou », une voyelle courte. Jamais « u ».", breve(U, [A, I], U + "و"), api="u"),
-    S("a_long", "« a » long", "le madd", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", syll(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
+    S("a_long", "« a » long", "le madd par alif", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", syll(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
     S("tanwin_oun", "« oun »", "dammatayn", "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
     S("sukun", "pas de voyelle", "le soukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",
       mots("مَنْ/مَنَ/مَنُ | مِنْ/مِنَ/مِنُ | بِنْتٌ/بِنَتٌ/بِنُتٌ | بَلْ/بَلَ/بَلُ | لَمْ/لَمَ/لَمُ | كَمْ/كَمَ/كَمُ | عَنْ/عَنَ/عَنُ | قَدْ/قَدَ/قَدُ")),
-    S("ou_long", "« ou » long", "le madd", "Une damma, puis {ar|و} sans signe : une voyelle longue.", syll(U + "و", [U, A + "ا", I + "ي"]), api="uː"),
-    S("i_long", "« i » long", "le madd", "Une kasra, puis {ar|ي} sans signe : une voyelle longue.", syll(I + "ي", [I, A + "ا", U + "و"]), api="iː"),
+    S("ou_long", "« ou » long", "le madd par wâw", "Une damma, puis {ar|و} sans signe : une voyelle longue.", syll(U + "و", [U, A + "ا", I + "ي"]), api="uː"),
+    S("i_long", "« i » long", "le madd par yâ'", "Une kasra, puis {ar|ي} sans signe : une voyelle longue.", syll(I + "ي", [I, A + "ا", U + "و"]), api="iː"),
     S("ay", "« aï »", None, "Une fatha, puis {ar|ي} avec un soukoûn : « aï », comme dans « ail ».",
       mots("بَيْتٌ/بِيتٌ/بَاتٌ/بُوتٌ | لَيْسَ/لِيسَ/لَاسَ/لُوسَ | سَيْفٌ/سِيفٌ/سَافٌ/سُوفٌ | عَيْنٌ/عِينٌ/عَانٌ/عُونٌ | ضَيْفٌ/ضِيفٌ/ضَافٌ/ضُوفٌ"), api="aj"),
     S("aw", "« aou »", None, "Une fatha, puis {ar|و} avec un soukoûn : « aou », dit d'un trait.",
       mots("يَوْمٌ/يُومٌ/يَامٌ | لَوْنٌ/لُونٌ/لَانٌ/لِينٌ | نَوْمٌ/نُومٌ/نَامٌ/نِيمٌ | ثَوْبٌ/ثُوبٌ/ثَابٌ/ثِيبٌ | خَوْفٌ/خُوفٌ/خَافٌ/خِيفٌ"), api="aw"),
-    S("shadda_a", "on appuie, avec une fatha", "la chadda", "Un petit « w » au-dessus : on appuie sur la lettre, puis vient la fatha.",
+    S("shadda_a", "on appuie", "chadda et fatha", "Un petit « w » au-dessus : on appuie sur la lettre, puis vient la fatha.",
       mots("دَلَّ/دَلَ/دَلِّ/دَلُّ | رَدَّ/رَدَ/رَدِّ/رَدُّ | مَرَّ/مَرَ/مَرِّ/مَرُّ | سُكَّرٌ/سُكَرٌ/سُكِّرٌ/سُكُّرٌ | سَلَّمَ/سَلَمَ/سَلِّمَ/سَلُّمَ")),
-    S("shadda_i", "on appuie, avec une kasra", "la chadda", "Avec la chadda, la kasra se met le plus souvent juste sous elle, au-dessus de la lettre.",
+    S("shadda_i", "on appuie", "chadda et kasra", "Avec la chadda, la kasra se met le plus souvent juste sous elle, au-dessus de la lettre.",
       mots("سَيِّدٌ/سَيَّدٌ/سَيُّدٌ | جَيِّدٌ/جَيَّدٌ/جَيُّدٌ | رَتِّبْ/رَتَّبْ/رَتُّبْ/رَتِبْ | مُدَرِّسٌ/مُدَرَّسٌ/مُدَرُّسٌ/مُدَرِسٌ")),
-    S("shadda_ou", "on appuie, avec une damma", "la chadda", "On appuie sur la lettre, puis vient la damma, ou dammatayn à la fin d'un mot.",
+    S("shadda_ou", "on appuie", "chadda et damma", "On appuie sur la lettre, puis vient la damma, ou dammatayn à la fin d'un mot.",
       mots("رَبٌّ/رَبٌ/رَبَّ/رَبِّ | كُلٌّ/كُلٌ/كُلَّ/كُلِّ | جَدٌّ/جَدٌ/جَدَّ/جَدِّ | سِنٌّ/سِنٌ/سِنَّ/سِنِّ | سِرٌّ/سِرٌ/سِرَّ/سِرِّ")),
     S("petit_alif", "le petit alif", "l'alif khandjariyya", "Un petit {ar|ا} au-dessus : un « a » long, comme avec un vrai {ar|ا}.", mots("هٰذَا | ذٰلِكَ | هٰذِهِ | لٰكِنْ"), False, api="aː"),
     S("article_lune", "{ar|ال} : on entend le « l »", "lâm qamariyya", "Devant cette lettre, le « l » se dit : « al- ».", mots("الْبَيْتُ | الْقُرْآنُ | الْكُتُبُ | الْكَلَامُ | الْيَمَنُ | الْهِنْدُ"), False, api="ʔal"),

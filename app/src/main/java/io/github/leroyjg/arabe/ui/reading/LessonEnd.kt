@@ -106,7 +106,7 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
                         learned.forEach { id ->
                             val letter = course.letter(id)
                             if (letter != null) SoundTile(reading, letter.ar, Modifier.widthIn(min = 96.dp), label = letter.name, ipa = letter.ipa, sound = letter.nameSound)
-                            else course.sign(id)!!.let { SoundTile(reading, it.samples.first().ar, Modifier.widthIn(min = 96.dp), label = it.name, ipa = it.ipa) }
+                            else course.sign(id)!!.let { s -> s.samples.first().ar.let { SoundTile(reading, it, Modifier.widthIn(min = 96.dp), label = s.arabicName ?: s.name, ipa = s.arabicIpa ?: s.ipa, sound = s.nameSounds.firstOrNull() ?: it) } }
                         }
                     }
                 }

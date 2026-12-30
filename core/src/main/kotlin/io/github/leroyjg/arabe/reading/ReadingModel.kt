@@ -78,13 +78,15 @@ data class LetterForm(
 @Serializable
 data class Sign(
     val id: String,
-    /** Ce qu'il fait dire (« le « a » bref »). */
+    /** Ce qu'il fait dire (« a »). */
     val name: String,
     /** Le son qu'il ajoute, en phonétique ; nul s'il n'en ajoute aucun. */
     val ipa: String? = null,
-    /** Son nom arabe, en lettres latines (« la fatha »), puis en phonétique. */
+    /** Son nom arabe, celui qu'on emploie partout : en lettres latines (« la fatha »), en phonétique, comme il s'écrit, et les sons qui le disent. */
     val arabicName: String? = null,
     val arabicIpa: String? = null,
+    val script: String? = null,
+    val nameSounds: List<String> = emptyList(),
     /** L'explication montrée au dos de la carte. */
     val says: String,
     /** Des exemples, tous différents : on apprend le signe, pas l'image d'une carte. */

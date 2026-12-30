@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -374,12 +376,19 @@ private fun BuildContent(screen: BuildScreen, reading: Reading, turn: Any, answe
 
 private val ARABIC = Regex("[\u0621-\u064a]")
 
-/** De l'arabe seul s'écrit en grand ; un texte français reste un texte, avec sa phonétique s'il dit comment se lit de l'arabe. */
+/** Un nom, puis comme il s'écrit : « fatha, {ar|فَتْحَة} ». */
+private val NAME_AND_SCRIPT = Regex("([^{]+), \\{ar\\|([^}]*)\\}")
+
+/** De l'arabe seul s'écrit en grand ; un texte français reste un texte, avec sa phonétique s'il dit comment se lit de l'arabe ; un nom a son écriture dessous. */
 @Composable
 private fun Mixed(text: String, ipa: String?, big: TextUnit) {
+    // Un signe montré seul (« ◌َ ») est tout petit : il s'écrit bien plus grand, sans agrandir sa case.
+    if (text.startsWith('\u25cc')) return Box(Modifier.height(54.dp), contentAlignment = Alignment.Center) { Script(text, big * 1.8f, Modifier.wrapContentHeight(unbounded = true)) }
     if (ARABIC.containsMatchIn(text) && "{ar|" !in text) return Script(text, big)
+    val (name, script) = remember(text) { NAME_AND_SCRIPT.matchEntire(text)?.destructured?.let { (n, s) -> n to s } ?: (text to null) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Prose(text, style = MaterialTheme.typography.titleMedium)
+        Prose(name, style = MaterialTheme.typography.titleMedium)
+        script?.let { Script(it, 24.sp) }
         Phonetic(ipa, size = 14.sp)
     }
 }

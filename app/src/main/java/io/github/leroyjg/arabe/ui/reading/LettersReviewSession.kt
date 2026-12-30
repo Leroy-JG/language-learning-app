@@ -72,6 +72,7 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.rememberReadingTimer
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
 
 /** Une séance de Réviser les lettres. Une carte ratée revient une fois, à la fin, sans être notée de nouveau. */
@@ -185,7 +186,8 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
     var hinted by remember { mutableStateOf(false) }
     val letter = question.card.letter
     val sound = letter?.soundOf(question.card.form) ?: question.ar
-    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.play(sound) }
+    // Un signe se lit, puis son nom se dit.
+    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.playAll(listOf(sound) + question.card.sign?.nameSounds.orEmpty()) }
     val done = { known: Boolean ->
         session.answer(known, hinted)
         session.next()
@@ -198,7 +200,7 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
             }
         },
     ) {
-        Ask(stringResource(if (letter == null) R.string.reading_say_sign else if (letter.askedByName) R.string.reading_say_name else R.string.reading_say_letter))
+        Ask(stringResource(if (letter == null) (if (question.card.sign?.arabicName != null) R.string.reading_say_sign else R.string.reading_say_aloud) else if (letter.askedByName) R.string.reading_say_name else R.string.reading_say_letter))
         Surface(shape = CardShape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
             Box(Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) { Script(question.ar, if (question.ar.length > 9) 48.sp else 96.sp) }
         }
@@ -231,17 +233,19 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     }
 }
 
-/** Ce que fait un signe, puis son nom arabe, avec leur phonétique. */
+/** Le nom arabe d'un signe, comme il se dit et comme il s'écrit, puis ce qu'il fait dire. Celui qui n'a pas de nom à lui (« aï ») n'a que cela. */
 @Composable
 private fun SignName(sign: Sign) {
     val scheme = MaterialTheme.colorScheme
+    val name = sign.arabicName
     Column {
-        Prose(sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
-        Phonetic(sign.ipa, size = 16.sp, align = TextAlign.Start)
-        sign.arabicName?.let {
+        Prose(name ?: sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
+        Phonetic(if (name == null) sign.ipa else sign.arabicIpa, size = 16.sp, align = TextAlign.Start)
+        if (name != null) {
+            sign.script?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-                Phonetic(sign.arabicIpa, size = 14.sp)
+                Prose(sign.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start)
+                Phonetic(sign.ipa, size = 14.sp)
             }
         }
     }

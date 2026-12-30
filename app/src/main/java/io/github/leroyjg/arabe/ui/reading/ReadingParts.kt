@@ -146,7 +146,7 @@ fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp
     if (ipa.isNullOrEmpty()) return
     Text(
         remember(ipa) { ipa.split(", ").joinToString(", ") { "[$it]" } },
-        modifier,
+        modifier.shrinkToFit(),
         style = TextStyle(fontFamily = PhoneticFont, fontSize = size, lineHeight = size * 1.35f, textAlign = align, textDirection = TextDirection.Ltr),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -155,7 +155,7 @@ fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp
 /** Le nom d'une lettre (« bâ' »), toujours de gauche à droite : dans une rangée arabe, son apostrophe passerait devant. */
 @Composable
 fun LatinName(name: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) =
-    Text(name, modifier, style = style.copy(textDirection = TextDirection.Ltr), textAlign = TextAlign.Center, maxLines = 1)
+    Text(name, modifier.shrinkToFit(), style = style.copy(textDirection = TextDirection.Ltr), textAlign = TextAlign.Center)
 
 /** Son nom, sa phonétique, et ce qui la distingue d'une lettre de même nom. */
 @Composable
@@ -197,7 +197,7 @@ fun SoundTile(reading: Reading, ar: String, modifier: Modifier = Modifier, label
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Script(ar, size)
-                if (label != null) Prose(label, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                if (label != null) Prose(label, Modifier.shrinkToFit(), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 Phonetic(ipa, size = 14.sp)
             }
             if (plays) Box(Modifier.align(Alignment.TopEnd).padding(9.dp)) { SpeakerGlyph(18.dp, body = Brand.Emerald, waves = AppTheme.colors.gold) }

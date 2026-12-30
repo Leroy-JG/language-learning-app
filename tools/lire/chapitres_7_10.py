@@ -107,7 +107,7 @@ def chapitre_7() -> Chapitre:
     l.lis("ثَمَنٌ", "ذَكَرَ", "ثَوْبٌ")
 
     l = c.lecon("Le petit alif", "sign", "ـٰ", "petit_alif")
-    l.note("Un « a » long, en tout petit", "Dans quelques mots très courants, le « a » long s'écrit avec un petit {ar|ا} posé au-dessus de la lettre. Son nom : alif khandjariyya ({ar|أَلِف خَنْجَرِيَّة}), l'alif en forme de poignard.", [("هٰذَا", "« hâdhâ »"), ("ذٰلِكَ", "« dhâlika »")])
+    l.note("Un « a » long, en tout petit", "Dans quelques mots très courants, le « a » long s'écrit avec un petit {ar|ا} posé au-dessus de la lettre. Son nom : alif khandjariyya ({ar|أَلِف خَنْجَرِيَّة}), l'alif en forme de poignard.", [("هٰذَا", "« hâdhâ »"), ("ذٰلِكَ", "« dhâlika »")])
     l.pareil("هَ", "هَا", "Le second dure. C'est ce qu'on entend dans {ar|هٰذَا}.")
     l.ecoute("هٰذَا هٰذِهِ ذٰلِكَ")
     l.trouve("Touche les syllabes qui ont une voyelle longue", "هٰ بَ نَا ذٰ لُ مَى كِ دَا", "هٰ نَا ذٰ مَى دَا")
@@ -294,7 +294,7 @@ def chapitre_9() -> Chapitre:
 
     l = c.lecon("{ar|الْبَيْتُ} : on entend le « l »", "sign", "الْ", "article_lune")
     l.note("Deux lettres au début", "Beaucoup de mots commencent par {ar|ال}. On lit « al- », collé au mot.", [("الْبَيْتُ", "« al-baïtou »"), ("الْكُتُبُ", "« al-koutoubou »")])
-    l.note("Le soukoûn t'aide", "Le {ar|ل} porte un soukoûn ({ar|سُكُون}) : il se dit, sans voyelle. C'est lâm qamariyya ({ar|لَام قَمَرِيَّة}), le lâm « lunaire », celui de {ar|الْقَمَرُ}, la lune.",
+    l.note("Le soukoûn t'aide", "Le {ar|ل} porte un soukoûn ({ar|سُكُون}) : il se dit, sans voyelle. C'est lâm qamariyya ({ar|لَام قَمَرِيَّة}), le lâm « lunaire », celui de {ar|الْقَمَرُ}, la lune.",
            [("الْقُرْآنُ", "« al-qour'ânou »"), ("الْقَمَرُ", "« al-qamarou »")])
     l.ecoute("الْبَيْتُ بَيْتٌ")
     l.vois("الْكَلَامُ الْقُرْآنُ الْبَيْتُ")
@@ -307,7 +307,7 @@ def chapitre_9() -> Chapitre:
     l.lis("الْبَيْتُ=la maison", "الْهِنْدُ=l'Inde", "الْيَمَنُ=le Yémen", "الْقُرْآنُ=le Coran")
 
     l = c.lecon("{ar|السَّلَامُ} : le « l » se tait", "sign", "السَّ", "article_soleil")
-    l.note("Le « l » s'efface", "Devant certaines lettres, le {ar|ل} s'écrit mais ne se dit pas. On appuie à la place sur la lettre suivante. C'est lâm chamsiyya ({ar|لَام شَمْسِيَّة}), le lâm « solaire », celui de {ar|الشَّمْسُ}, le soleil.", [("السَّلَامُ", "« as-salâmou »"), ("الطَّالِبُ", "« at-tâlibou »")])
+    l.note("Le « l » s'efface", "Devant certaines lettres, le {ar|ل} s'écrit mais ne se dit pas. On appuie à la place sur la lettre suivante. C'est lâm chamsiyya ({ar|لَام شَمْسِيَّة}), le lâm « solaire », celui de {ar|الشَّمْسُ}, le soleil.", [("السَّلَامُ", "« as-salâmou »"), ("الطَّالِبُ", "« at-tâlibou »")])
     l.note("Comment le savoir ?", "Regarde les signes. Soukoûn ({ar|سُكُون}) sur le {ar|ل} : il se dit. Chadda ({ar|شَدَّة}) sur la lettre d'après : il se tait.", [("الْبَيْتُ", "soukoûn : « al-baïtou »"), ("الصِّينُ", "chadda : « as-sînou »")])
     l.ecoute("السَّلَامُ الْكَلَامُ")
     l.vois("النَّبِيُّ الْبَيْتُ")
@@ -320,7 +320,7 @@ def chapitre_9() -> Chapitre:
     l.lis("السَّلَامُ=la paix", "الطَّالِبُ=l'étudiant", "الصِّينُ=la Chine", "الرَّبِيعُ=le printemps")
 
     l = c.lecon("Le {ar|ا} qui disparaît", "sign", "ُ ال", "liaison")
-    l.note("On enchaîne", "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus : c'est hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}), la hamza de liaison. La voyelle d'avant rejoint directement la lettre qu'on entend ensuite.", [("يَوْمُ الْأَحَدِ", "« yaoumoul-ahadi »"), ("يَوْمُ السَّبْتِ", "« yaoumous-sabti »")])
+    l.note("On enchaîne", "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus : c'est hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}), la hamza de liaison. La voyelle d'avant rejoint directement la lettre qu'on entend ensuite.", [("يَوْمُ الْأَحَدِ", "« yaoumoul-ahadi »"), ("يَوْمُ السَّبْتِ", "« yaoumous-sabti »")])
     l.ecoute("يَوْمُ|الْأَحَدِ يَوْمُ|السَّبْتِ")
     l.question("Entre ces deux mots, le {ar|ا}…", "ne se dit pas", "se dit « a »", ar="يَوْمُ الْأَحَدِ", son="يَوْمُ الْأَحَدِ")
     l.vois("يَوْمُ|السَّبْتِ يَوْمُ|الْأَحَدِ")

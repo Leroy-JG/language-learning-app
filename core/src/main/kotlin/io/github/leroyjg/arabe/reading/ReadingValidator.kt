@@ -74,7 +74,8 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
     private fun sign(s: Sign) {
         val where = "lettres.json ${s.id}"
         if (s.samples.size < MIN_SAMPLES) issue(where, "il faut au moins $MIN_SAMPLES exemples")
-        if ((s.arabicName == null) != (s.arabicIpa == null)) issue(where, "un nom arabe va avec sa phonétique")
+        if (listOf(s.arabicName == null, s.arabicIpa == null, s.script == null, s.nameSounds.isEmpty()).toSet().size > 1) issue(where, "un nom arabe va avec sa phonétique, son écriture et son son")
+        s.nameSounds.forEach { sound(where, it) }
         listOfNotNull(s.ipa, s.arabicIpa).forEach { phonetic(where, it) }
         unique(where, s.samples.map { it.ar })
         s.samples.forEach { sample ->
@@ -125,6 +126,13 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         if (value.isBlank() || value.any { it !in IPA }) issue(where, "phonétique : $value")
     }
 
+    /** Les mots que montre ce dessin sont-ils dessinés ? */
+    private fun drawn(figure: FigureBlock): Boolean = when (figure.name) {
+        "mot" -> figure.ar in course.words
+        "suite" -> figure.ar.orEmpty().split(' ').let { w -> w.size == 3 && w.drop(1).all { "$it>${w[0]}" in course.words } }
+        else -> true
+    }
+
     /** Une lecture en lettres latines (« bâ ») a toujours sa phonétique. */
     private fun reading(where: String, label: String?, ipa: String?) {
         if (label != null && label.startsWith("«") && ipa == null) issue(where, "$label n'a pas de phonétique")
@@ -149,7 +157,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                             reading(s.id, i.label, i.ipa)
                             i.sound?.let { sound(s.id, it) }
                         }
-                        is FigureBlock -> if (b.name !in FIGURES || (b.name == "mot" && b.ar !in course.words)) issue(s.id, "dessin inconnu : ${b.name} ${b.ar.orEmpty()}")
+                        is FigureBlock -> if (b.name !in FIGURES || !drawn(b)) issue(s.id, "dessin inconnu : ${b.name} ${b.ar.orEmpty()}")
                     }
                 }
             }
@@ -258,13 +266,13 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
 
     companion object {
         private const val MIN_SAMPLES = 3
-        private val LESSON_SIZE = 6..26
+        private val LESSON_SIZE = 6..30
         private val ARABIC = Regex("[\u0621-\u0652\u0670]")
 
         /** Les symboles de `res/font/phonetique.ttf` (`tools/lire/police_phonetique.py`). */
         val IPA = "abdfhijklmnqrstuwxzðħɣʃʒʔʕθˤː ,".toSet()
 
         /** Dessins faits dans le code de l'app ([FigureBlock]). */
-        val FIGURES = setOf("sens", "attache", "orpheline", "points", "alphabet", "mot")
+        val FIGURES = setOf("sens", "attache", "orpheline", "suite", "points", "alphabet", "mot")
     }
 }

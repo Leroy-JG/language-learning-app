@@ -90,6 +90,9 @@ def au_doigt(chapitres: list) -> None:
                            {"dessin": "mot", "ar": "لَبَنٌ"}, "Chaque lettre prend la forme de sa place : au début, au milieu, à la fin, ou toute seule.")
                 premier = False
             lecon.mot(*mot.replace("_", " ").split("="))
+            if lecon.ecrans[-2]["type"] == "note" and lecon is chapitres[-1].lecons[-1]:
+                lecon.glisse()
+                lecon.ecrans[-2:] = [lecon.ecrans[-1], lecon.ecrans[-2]]  # « Tu sais lire l'arabe » reste le dernier mot du cours
 
 
 def ouvre_bilans(chapitres: list) -> None:

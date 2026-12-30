@@ -236,6 +236,10 @@ voyelle seule ; une lettre mal tracée de mémoire compte comme une erreur, et l
 **Troisième série de retours (30 décembre)** : `جَ` dit « ga » et un « a » qui sonnait « alif » (sons refaits, et le `ج` de toute l'app contrôlé, § 6) ; un dessin loin de la lettre est toujours refusé, « Écris cinq
 fois » compris (§ 9) ; « voyelle longue » dès `ا`, les deux rôles de `و` et `ي` (§ 4) ; « Réussi, avec une erreur » quand on s'est corrigé en route ; un mot entier à écrire au doigt à la fin de presque chaque leçon.
 
+**Quatrième série de retours (30 décembre, chapitres 1 et 2)** : deux bonnes lettres refusées, un `ن` et un `ل` au long trait de liaison (la vérification du tracé est réécrite, et ses dessins sont devenus des tests) ; les gestes de `م` et de
+`ج ح خ` attachés refaits d'après son image et les manuels (§ 9) ; « Écris cinq fois » n'est plus vérifié, et vaut pour **chaque forme** de chaque lettre ; près de 200 questions de plus sur les lettres sous leurs formes ; après chaque
+orpheline, la forme que prend la lettre suivante ; une ouverture au bilan de chaque chapitre ; les signes par leur nom arabe, avec seize noms enregistrés (§ 4, 6 et 12).
+
 Reste à faire :
 - la suite de son essai ; la vérification du tracé par de vraies mains ;
 - une écoute complète des sons par une oreille compétente ;

@@ -365,6 +365,21 @@ class Essai:
             self.t.sh(f"input tap {x} {y}")
         time.sleep(1)
 
+    def cinq_fois(self, forme: dict, fois: int) -> None:
+        """« Écris cinq fois » n'est que de l'entraînement : la première fois bien écrite, puis de simples traits, que l'app range sans les juger."""
+        self.voir("Écris la lettre bâ'")
+        for n in range(fois):
+            if n == 0:
+                self.ecrire(forme)
+            else:
+                g, h, d, b = self.t.zones["Zone où tracer au doigt"]
+                self.t.sh(f"input swipe {(g + 3 * d) // 4} {(h + b) // 2} {(3 * g + d) // 4} {(h + b) // 2 + 40} 300")
+                time.sleep(1)
+            if n < fois - 1:
+                self.voir("Encore une fois", toucher=True)
+        if "Ce n'est pas ça" in self.voir("Continuer"):
+            self.echec("« Écris cinq fois » juge ce qu'on écrit")
+
     def gribouiller(self, forme: dict) -> None:
         """Un dessin qui n'est pas une lettre : deux dents, sans point."""
         place, _ = self.page(forme)
@@ -411,22 +426,15 @@ class Essai:
             elif sorte == "trace":
                 forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]]
                 self.voir("Trace de mémoire la lettre bâ'")
-                self.ecrire(forme | {"points": []})
+                self.gribouiller(forme)
                 self.voir("Vérifier", toucher=True)
-                self.voir("Il manque un point.")
-                Path(f"memoire-fausse-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
-                self.voir("Continuer", toucher=True)
-                self.voir("Écris la lettre bâ' deux fois")
-                self.voir("Exercice repris")
-                self.ecrire(forme)
-                self.voir("Encore une fois", toucher=True)
-                self.ecrire(forme)
-                self.voir("Terminé", toucher=True)
-                self.dire("la lettre gribouillée revient à la fin de la leçon, à écrire deux fois")
+                self.voir("Ce n'est pas ça")
+                Path(f"gribouillis-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                self.dire("un gribouillis est refusé")
                 self.voir("Continuer", toucher=True)
                 self.voir("Trace de mémoire la lettre bâ'")
                 self.voir("Exercice repris")
-                self.dire("une lettre écrite sans son point est une erreur : elle revient à la fin")
+                self.dire("la lettre gribouillée est une erreur : elle revient à la fin")
                 self.ecrire(forme)
                 self.voir("Vérifier", toucher=True)
                 if "Ce n'est pas ça" in self.voir("Continuer"):
@@ -434,19 +442,8 @@ class Essai:
                 Path(f"memoire-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.dire("l'app reconnaît la lettre écrite de mémoire")
             elif sorte == "write":
-                forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["form"]]
-                self.voir("Écris la lettre bâ' cinq fois")
-                self.gribouiller(forme)
-                self.voir("Encore une fois", toucher=True)
-                self.voir("Ce n'est pas ça")
-                Path(f"gribouillis-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
-                self.dire("un gribouillis est refusé")
-                self.voir("Continuer", toucher=True)
-                for fois in range(ecran["times"]):
-                    self.voir("Écris la lettre bâ' cinq fois")
-                    self.ecrire(forme)
-                    self.voir("Terminé" if fois == ecran["times"] - 1 else "Encore une fois", toucher=True)
-                self.dire("la lettre est écrite cinq fois")
+                self.cinq_fois(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["form"]], ecran["times"])
+                self.dire("la lettre est écrite cinq fois, sans que rien ne soit jugé")
             elif sorte == "ask":
                 self.voir(net(ecran["ask"]))
                 self.voir(ecran["choices"][0], toucher=True)
@@ -480,6 +477,8 @@ class Essai:
                     self.voir("Trace de mémoire")
                     self.ecrire(formes[f])
                     self.voir("Vérifier", toucher=True)
+            elif sorte == "write":
+                self.cinq_fois(formes[e["form"]], e["times"])
             elif sorte == "same":
                 self.voir("Pareil ou différent ?")
                 self.voir("Pareil" if e["first"] == e["second"] else "Différent", toucher=True)

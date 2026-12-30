@@ -60,7 +60,7 @@ def chapitre_1() -> Chapitre:
 
     l = c.lecon("La lettre alif, le « a » qui dure", "letter", "ا", "alif a_long lamalif")
     l.lettre("alif", "بَا نَا", "Un simple trait debout.")
-    l.note("Voyelle courte, voyelle longue", "La fatha toute seule est une voyelle courte. Avec un alif ({ar|ا}) juste après, c'est une voyelle longue : elle dure deux fois plus longtemps. En arabe, cela peut changer le mot.",
+    l.note("Voyelle courte, voyelle longue", "La fatha toute seule est une voyelle courte. Avec un alif ({ar|ا}) juste après, c'est une voyelle longue, le madd : elle dure deux fois plus longtemps. En arabe, cela peut changer le mot.",
            [("بَ", "« ba », voyelle courte"), ("بَا", "« bâ », voyelle longue")])
     l.pareil("بَ", "بَا", "Le second a une voyelle longue : il a un alif ({ar|ا}).")
     l.ecoute("بَا بَ", "La voyelle est longue : il y a un alif ({ar|ا}).")
@@ -135,7 +135,7 @@ def chapitre_2() -> Chapitre:
     l.ecoute("مَ نَ")
     l.cherche("mim", "م ن ل م ب م ا ن م")
     l.ecris("mim")
-    l.formes("mim", "Attachée à la suivante, elle n'est presque plus qu'une boucle.")
+    l.formes("mim", "Attachée à la suivante, elle n'est presque plus qu'une boucle. À la main, après une autre lettre, cette boucle se fait sous la ligne.")
     l.trace("mim", "debut milieu fin")
     l.cherche("mim", f"م{T} ن{T} {T}م{T} {T}م {T}ل ب{T} م {T}ن{T} {T}ب")
     l.ecoute("مُ مِ نُ لُ")

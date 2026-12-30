@@ -123,11 +123,11 @@ fun NoteContent(screen: NoteScreen, reading: Reading) = Lesson(20) {
     screen.blocks.forEach { block ->
         when (block) {
             is TextBlock -> Prose(block.text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 27.sp))
-            // De droite à gauche, comme on lit ; un exemple seul reste au milieu, quatre se mettent deux par deux.
+            // De droite à gauche, comme on lit ; un exemple seul reste au milieu ; quatre se mettent deux par deux, trois longs aussi.
             is ShowBlock -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                val columns = if (block.items.size == 4) 2 else block.items.size
+                val columns = if (block.items.size == 4 || block.items.size == 3 && block.items.any { item -> item.ar.count { it in '\u0621'..'\u064a' } > 5 }) 2 else block.items.size
                 block.items.chunked(columns).forEach { row ->
-                    EvenRow(12.dp, columns = columns, modifier = Modifier.widthIn(max = if (columns == 1) 220.dp else 420.dp)) {
+                    EvenRow(12.dp, columns = row.size, modifier = Modifier.widthIn(max = if (columns == 1) 220.dp else 420.dp).fillMaxWidth(if (row.size < columns) 0.48f else 1f)) {
                         row.forEach { item ->
                             SoundTile(reading, item.ar, label = item.label, ipa = item.ipa, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
                         }
@@ -148,6 +148,7 @@ private fun FigureContent(figure: FigureBlock, reading: Reading) {
             WordModel(reading.course.words.getValue(figure.ar!!), 260.dp)
         }
         "orpheline" -> OrphanFigure()
+        "suite" -> AfterOrphanFigure(figure.ar.orEmpty(), reading)
         "points" -> DotsFigure(figure.ar.orEmpty(), reading)
         "alphabet" -> AlphabetFigure(figure.ar.orEmpty(), reading)
     }
@@ -232,6 +233,27 @@ private fun OrphanFigure() {
 private fun Neighbour(text: String, modifier: Modifier, color: Color, ink: Color) {
     Surface(modifier, shape = RoundedCornerShape(14.dp), color = color, contentColor = ink, border = BorderStroke(1.5.dp, if (color == MaterialTheme.colorScheme.surface) MaterialTheme.colorScheme.outline else color)) {
         FitRichText(text, Modifier.padding(horizontal = 6.dp, vertical = 14.dp), style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp))
+    }
+}
+
+/** La lettre qui suit une orpheline, en couleur dans deux mots ([words] : l'orpheline, puis eux) : d'autres lettres viennent après elle, ou c'est la dernière. */
+@Composable
+private fun AfterOrphanFigure(words: String, reading: Reading) {
+    val scheme = MaterialTheme.colorScheme
+    val (orphan, more, last) = words.split(' ')
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        EvenRow(12.dp, columns = 2, modifier = Modifier.widthIn(max = 420.dp)) {
+            listOf(more to R.string.reading_orphan_more, last to R.string.reading_orphan_last).forEach { (word, text) ->
+                Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Column(Modifier.padding(horizontal = 12.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            WordDrawing(reading.course.words.getValue("$word>$orphan"), height = 84.dp)
+                            Prose(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -592,7 +614,8 @@ fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onStep: (Trac
     val written = remember(turn) { mutableStateListOf<List<List<Offset>>>() }
     var page by remember(turn) { mutableStateOf(Size.Zero) }
     val state = remember(turn, written.size) { DrawingState() }
-    val height = rememberPageHeight()
+    // La ligne d'écriture reste en vue sous la page, même sur un petit écran.
+    val height = (rememberPageHeight() - 40.dp).coerceAtLeast(196.dp)
     val last = written.size >= screen.times - 1
     LaunchedEffect(written.size, state.empty) {
         onStep(
