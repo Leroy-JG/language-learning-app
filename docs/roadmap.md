@@ -238,7 +238,9 @@ fois » compris (§ 9) ; « voyelle longue » dès `ا`, les deux rôles de `و`
 
 Reste à faire :
 - la suite de son essai ; la vérification du tracé par de vraies mains ;
-- une écoute complète des sons par une oreille compétente.
+- une écoute complète des sons par une oreille compétente ;
+- dans les dialogues, cinq répliques ont un silence de 1,5 à 2 secondes entre deux phrases (`لَا. لَمْ نَجِدْهَا يَا شَيْخُ.`, `نَعَمْ. أَنَا طَالِبٌ جَدِيدٌ.`, `لَا. أَنَا زَائِرٌ.`…) ;
+  à redemander avec le prochain lot de sons.
 
 ## Fait
 
