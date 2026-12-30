@@ -200,7 +200,7 @@ se présente une fois par ce qu'il fait (« un petit trait au-dessus : « a » �
 tanwîn, alif khandjariyya, lâm qamariyya et lâm chamsiyya, hamzat al-wasl. Trois étapes :
 1. **en lettres latines**, dès la leçon du signe, puis dans les questions (« Comment s'appelle le signe posé sur cette lettre ? », « Relie chaque signe à son nom ») ;
 2. **en lettres latines avec l'arabe à côté** (`فَتْحَة`), à partir de « Leurs noms en arabe » (chapitre 2, leçon 4) ; l'élève les lit même en entier dès qu'il connaît leurs lettres (`سُكُونٌ` au chapitre 4, `فَتْحَةٌ` au 6, `ضَمَّةٌ` au 8) ;
-3. **en arabe seulement**, dans les bilans des chapitres 9 et 10.
+3. **en arabe seulement**, au bilan du chapitre 9 et au chapitre 10.
 Les noms sont dans `NOMS_DES_SIGNES` (`lettres.py`) ; dans Réviser, la carte d'un signe donne son nom, comme il se dit et comme il s'écrit, avant ce qu'il fait dire.
 
 **« Voyelle courte », « voyelle longue »** (demande de l'utilisateur, 30 décembre) : on les nomme ainsi dès que `ا` arrive (chapitre 1, leçon 4). `ا` ne sert qu'à cela pour l'instant : « Seule, elle n'a pas de
