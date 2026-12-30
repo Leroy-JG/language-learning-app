@@ -149,7 +149,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                             reading(s.id, i.label, i.ipa)
                             i.sound?.let { sound(s.id, it) }
                         }
-                        is FigureBlock -> if (b.name !in FIGURES) issue(s.id, "dessin inconnu : ${b.name}")
+                        is FigureBlock -> if (b.name !in FIGURES || (b.name == "mot" && b.ar !in course.words)) issue(s.id, "dessin inconnu : ${b.name} ${b.ar.orEmpty()}")
                     }
                 }
             }
@@ -170,6 +170,14 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 s.text?.let { text(s.id, it) }
             }
             is TraceScreen -> s.forms.forEach { if (course.shapes[it]?.strokes.isNullOrEmpty()) issue(s.id, "tracé inconnu : $it") }
+            is WordScreen -> {
+                readable(s.id, s.word)
+                sound(s.id, s.word)
+                val shape = course.words[s.word]
+                // Trop long, un mot ne tient pas sous le doigt.
+                if (shape == null) issue(s.id, "mot à écrire sans dessin : ${s.word}") else if (shape.frame[2] > 2200) issue(s.id, "${s.word} est trop long pour l'écrire au doigt")
+                s.fr?.let { text(s.id, it) }
+            }
             is WriteScreen -> {
                 if (course.shapes[s.form]?.strokes.isNullOrEmpty() || course.letter(s.letter)?.forms?.none { it.trace == s.form } != false) issue(s.id, "forme inconnue : ${s.form}")
                 if (s.times !in 2..5) issue(s.id, "${s.times} fois")
@@ -257,6 +265,6 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         val IPA = "abdfhijklmnqrstuwxzðħɣʃʒʔʕθˤː ,".toSet()
 
         /** Dessins faits dans le code de l'app ([FigureBlock]). */
-        val FIGURES = setOf("sens", "attache", "orpheline", "points", "alphabet")
+        val FIGURES = setOf("sens", "attache", "orpheline", "points", "alphabet", "mot")
     }
 }

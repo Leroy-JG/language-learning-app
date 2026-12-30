@@ -789,6 +789,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
     val title = when {
         otherWord -> stringResource(R.string.feedback_other_word)
         feedback.matchMistakes > 0 -> pluralStringResource(R.plurals.feedback_match_mistakes, feedback.matchMistakes, feedback.matchMistakes)
+        feedback.stepMistakes > 0 -> pluralStringResource(R.plurals.feedback_step_mistakes, feedback.stepMistakes, feedback.stepMistakes)
         feedback.verdict == Verdict.CORRECT -> praise[turn.mod(praise.size)]
         feedback.verdict == Verdict.CORRECT_WITH_REMARK -> stringResource(R.string.feedback_remark)
         else -> stringResource(R.string.feedback_wrong)

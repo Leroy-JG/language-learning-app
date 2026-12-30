@@ -454,8 +454,13 @@
     <string name="feedback_other_word">C\'est juste aussi\u00A0!</string>
     <string name="feedback_word_asked">Le mot qu\'on travaille ici\u00A0:</string>
     <string name="feedback_wrong">Ce n\'est pas ça</string>
+    <!-- Toutes les paires reliées, toutes les cases trouvées : on s'est corrigé en route. -->
     <plurals name="feedback_match_mistakes">
-        <item quantity="one">Terminé, avec %1$d erreur</item>
+        <item quantity="one">Réussi, avec une erreur</item>
+        <item quantity="other">Réussi, avec %1$d erreurs</item>
+    </plurals>
+    <plurals name="feedback_step_mistakes">
+        <item quantity="one">Terminé, avec une erreur</item>
         <item quantity="other">Terminé, avec %1$d erreurs</item>
     </plurals>
     <string name="feedback_combo">%1$d bonnes réponses d\'affilée\u00A0!</string>
@@ -696,7 +701,14 @@
     <string name="reading_forms_hamza">Où se pose la hamza</string>
     <string name="reading_trace">Trace %s</string>
     <string name="reading_trace_memory">Trace de mémoire %s</string>
-    <string name="reading_write">Écris %s cinq fois</string>
+    <string name="reading_write">Écris %1$s %2$s</string>
+    <string-array name="reading_times">
+        <item>une fois</item>
+        <item>deux fois</item>
+        <item>trois fois</item>
+        <item>quatre fois</item>
+        <item>cinq fois</item>
+    </string-array>
     <string name="reading_write_again">Encore une fois</string>
     <string name="reading_write_last">Terminé</string>
     <string name="reading_trace_zone">Zone où tracer au doigt</string>
@@ -706,7 +718,6 @@
     <string name="reading_trace_again">Revoir le geste</string>
     <string name="reading_trace_skip">Passer</string>
     <string name="reading_trace_erase">Effacer</string>
-    <string name="reading_trace_compared">Compare avec le modèle, en doré.</string>
     <string name="reading_ink_on_line">Pose-la bien sur la ligne.</string>
     <string name="reading_ink_below_line">Sa queue passe sous la ligne.</string>
     <string name="reading_ink_taller">Elle monte jusqu\'à la ligne du haut.</string>
@@ -734,9 +745,10 @@
         <item quantity="one">Son point va dessous.</item>
         <item quantity="other">Ses points vont dessous.</item>
     </plurals>
-    <string name="reading_ink_shape">Ce n\'est pas tout à fait elle.</string>
+    <string name="reading_ink_missing_part">Il en manque une partie.</string>
+    <string name="reading_ink_extra_part">Il y a une partie en trop.</string>
+    <string name="reading_ink_shape">Compare avec le modèle, en doré.</string>
     <string name="reading_ink_mine">J\'avais bon</string>
-    <string name="reading_trace_retry">Recommencer</string>
     <string name="reading_trace_next">Forme suivante</string>
     <string name="reading_read">Lis à voix haute</string>
     <string name="reading_read_hint">Lis d\'abord, puis touche pour vérifier.</string>
@@ -749,6 +761,11 @@
     <string name="reading_was_different">Les deux sons étaient différents.</string>
     <string name="reading_find_left">Encore %d</string>
     <string name="reading_build">Écris ce que tu entends</string>
+    <string name="reading_word">Écris ce mot au doigt</string>
+    <string name="reading_compare">Comparer</string>
+    <string name="reading_word_right">As-tu bien écrit le mot\u00A0?</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
     <string name="reading_build_hint">Touche les lettres dans l\'ordre</string>
     <string name="reading_build_undo">Effacer la dernière</string>
     <string name="reading_quit">Cette leçon reprendra du début.</string>

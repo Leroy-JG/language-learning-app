@@ -61,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -88,6 +89,7 @@ import io.github.leroyjg.arabe.reading.ReadingSession
 import io.github.leroyjg.arabe.reading.SameScreen
 import io.github.leroyjg.arabe.reading.SeeScreen
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WordScreen
 import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -115,21 +117,26 @@ class ReadingLessonViewModel(lesson: ReadingLesson, private val onFinished: (Les
     /** Nul tant qu'on n'a pas répondu. */
     var correct by mutableStateOf<Boolean?>(null)
         private set
+
+    /** Combien d'erreurs avant de réussir, dans un jeu où l'on se corrige en route (toucher les cases, relier, ranger). */
+    var slips by mutableIntStateOf(0)
+        private set
     var result by mutableStateOf<LessonResult?>(null)
         private set
     val progress: Float get() = if (turn >= 0) session.progress else 0f
     val isRetry: Boolean get() = session.isRetry
 
-    fun answer(right: Boolean) {
+    fun answer(right: Boolean, slips: Int = 0) {
         if (correct != null) return
+        this.slips = slips
         correct = right
         session.answered(right)
     }
 
-    /** Des formes tracées de mémoire : celles de [missed] reviendront à la fin. */
-    fun traced(missed: List<String>) {
-        val trace = screen as? TraceScreen ?: return
-        session.answered(missed.isEmpty(), again = trace.copy(forms = missed))
+    /** Des lettres écrites à la main ; ratées, [again] reviendra à la fin. */
+    fun drawn(from: ReadingScreen, right: Boolean, again: ReadingScreen) {
+        if (screen !== from) return
+        session.answered(right, again)
         next()
     }
 
@@ -189,7 +196,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
     if (report) ReportProblemDialog(screenId = vm.screen?.id, onDismiss = { report = false })
     val screen = vm.screen ?: return
     // Un écran qui montre est prêt tout de suite, sauf le tracé et la lecture ; un exercice à vérifier donne son geste.
-    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is WriteScreen && screen !is ReadScreen) }
+    var ready by remember(vm.turn) { mutableStateOf(screen !is TraceScreen && screen !is WriteScreen && screen !is WordScreen && screen !is ReadScreen) }
     var check by remember(vm.turn) { mutableStateOf<(() -> Unit)?>(null) }
     var step by remember(vm.turn) { mutableStateOf<TraceStep?>(null) }
     Column(Modifier.fillMaxSize().then(touches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
@@ -204,10 +211,11 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
                     is LetterScreen -> LetterContent(screen, reading, vm.turn)
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
-                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onTraced = vm::traced, onStep = { step = it })
-                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onReady = { ready = true }, onSkip = vm::next)
+                    is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onTraced = { missed -> vm.drawn(screen, missed.isEmpty(), screen.copy(forms = missed)) }, onStep = { step = it })
+                    is WriteScreen -> WriteContent(screen, reading, vm.turn, known, onStep = { step = it }) { right -> vm.drawn(screen, right, screen.copy(times = WRITE_AGAIN)) }
+                    is WordScreen -> WordContent(screen, reading, vm.turn, onStep = { step = it }) { right -> vm.drawn(screen, right, screen) }
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
-                    is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, vm::answer) { check = it })
+                    is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, { vm.answer(it) }, { vm.answer(it == 0, slips = it) }) { check = it })
                 }
             }
         }
@@ -219,18 +227,22 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
 @Composable
 private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, reading: Reading, ready: Boolean, check: (() -> Unit)?, step: TraceStep?) {
     val correct = vm.correct
-    AnswerFeel(correct)
+    AnswerFeel(correct?.let { it || vm.slips > 0 })
     val praise = stringArrayResource(R.array.praise)
     val ink = step?.verdict
     if (ink != null) {
         val right = ink is InkVerdict.Right
-        Correction(right, title = if (right) praise[vm.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = step.run) { InkDetail(ink, step.mine) }
+        Correction(tone(right), title = if (right) praise[vm.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = step.run) { InkDetail(ink, step.mine) }
         return
     }
     if (correct != null) {
         Correction(
-            correct,
-            title = if (correct) praise[vm.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong),
+            if (vm.slips > 0) Tone.SLIPPED else tone(correct),
+            title = when {
+                correct -> praise[vm.turn.mod(praise.size)]
+                vm.slips > 0 -> pluralStringResource(R.plurals.feedback_match_mistakes, vm.slips, vm.slips)
+                else -> stringResource(R.string.feedback_wrong)
+            },
             onContinue = vm::next,
         ) { CorrectionDetail(screen as ReadingExercise, reading, correct) }
         return
@@ -238,11 +250,14 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
     val exercise = screen is ReadingExercise
     // Choisir suffit pour répondre : pas de bouton tant qu'il n'y a rien à vérifier.
     if (exercise && screen !is SeeScreen && screen !is BuildScreen) return
-    // De mémoire aussi, on vérifie d'abord (et de nouveau après « Recommencer »).
-    val checks = exercise || step?.check ?: (screen is TraceScreen && screen.memory)
+    step?.judge?.let { judge ->
+        JudgeButtons(stringResource(R.string.no), stringResource(R.string.yes), onNo = { judge(false) }, onYes = { judge(true) }, question = stringResource(R.string.reading_word_right))
+        return
+    }
+    val label = step?.label ?: if (exercise || (screen is TraceScreen && screen.memory)) R.string.check else if (screen is WordScreen) R.string.reading_compare else R.string.continue_
     val act = if (exercise) check else step?.run ?: vm::next.takeIf { ready }
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-        LouraButton(stringResource(if (checks) R.string.check else R.string.continue_), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
+        LouraButton(stringResource(label), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
     }
 }
 
@@ -343,11 +358,20 @@ fun SessionTopBar(progress: Float, onClose: () -> Unit, onReport: () -> Unit) {
     }
 }
 
-/** Le panneau de correction, vert ou rouge, avec son bouton. */
+/** Juste, réussi après s'être corrigé en route, ou faux. */
+enum class Tone { RIGHT, SLIPPED, WRONG }
+
+fun tone(right: Boolean) = if (right) Tone.RIGHT else Tone.WRONG
+
+/** Le panneau de correction, vert, doré ou rouge, avec son bouton. */
 @Composable
-fun Correction(correct: Boolean, title: String, onContinue: () -> Unit, detail: @Composable () -> Unit) {
+fun Correction(tone: Tone, title: String, onContinue: () -> Unit, detail: @Composable () -> Unit) {
     val colors = AppTheme.colors
-    val accent = if (correct) colors.correct else colors.wrong
+    val (accent, container) = when (tone) {
+        Tone.RIGHT -> colors.correct to colors.correctContainer
+        Tone.SLIPPED -> colors.remark to colors.remarkContainer
+        Tone.WRONG -> colors.wrong to colors.wrongContainer
+    }
     val pop = remember { Animatable(0.4f) }
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMedium)) }
     var visible by remember { mutableStateOf(false) }
@@ -355,14 +379,14 @@ fun Correction(correct: Boolean, title: String, onContinue: () -> Unit, detail: 
     AnimatedVisibility(visible, enter = slideInVertically(spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)) { it } + fadeIn()) {
         Column(
             Modifier.fillMaxWidth()
-                .background(if (correct) colors.correctContainer else colors.wrongContainer, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(container, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .navigationBarsPadding()
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.size(34.dp).scale(pop.value).background(accent, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(if (correct) Icons.Filled.Check else Icons.Filled.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                    Icon(if (tone == Tone.WRONG) Icons.Filled.Close else Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
                 }
                 Text(title, style = MaterialTheme.typography.titleLarge, color = colors.text(accent))
             }

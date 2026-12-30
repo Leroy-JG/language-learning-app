@@ -15,6 +15,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -86,6 +87,8 @@ import io.github.leroyjg.arabe.reading.ReadScreen
 import io.github.leroyjg.arabe.reading.ShowBlock
 import io.github.leroyjg.arabe.reading.TextBlock
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WordScreen
+import io.github.leroyjg.arabe.reading.WordShape
 import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -137,6 +140,9 @@ private fun FigureContent(figure: FigureBlock, reading: Reading) {
     when (figure.name) {
         "sens" -> DirectionFigure()
         "attache" -> JoiningFigure(figure.ar.orEmpty())
+        "mot" -> Surface(shape = CardShape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+            WordModel(reading.course.words.getValue(figure.ar!!), 260.dp)
+        }
         "orpheline" -> OrphanFigure()
         "points" -> DotsFigure(figure.ar.orEmpty(), reading)
         "alphabet" -> AlphabetFigure(figure.ar.orEmpty(), reading)
@@ -389,10 +395,10 @@ fun FormsList(letter: Letter, forms: List<LetterForm>, reading: Reading) {
 // ---------------------------------------------------------------- le tracé
 
 /**
- * Le bas de l'écran pendant qu'on trace de mémoire : « Vérifier » si [check], sinon « Continuer » ; avec un [verdict], la correction. [mine] : l'app
- * a compté faux un dessin que l'élève trouve bon.
+ * Le bas de l'écran pendant qu'on écrit au doigt : le grand bouton, « Vérifier », « Comparer » ou « Continuer » ([label]) ; avec un [verdict], la correction,
+ * où [mine] veut dire que l'app a compté faux un dessin que l'élève trouve bon ; avec [judge], la question à laquelle il répond lui-même.
  */
-class TraceStep(val check: Boolean, val verdict: InkVerdict? = null, val mine: (() -> Unit)? = null, val run: () -> Unit)
+class TraceStep(val label: Int, val verdict: InkVerdict? = null, val mine: (() -> Unit)? = null, val judge: ((Boolean) -> Unit)? = null, val run: () -> Unit = {})
 
 /**
  * Tracer une ou plusieurs formes. [onReady] : les flèches sont suivies, l'élève peut continuer. [onTraced] : tout est tracé de mémoire, avec les
@@ -410,7 +416,7 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
     val sound = letter.soundOf(form)
     Lesson(14) {
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
-        WritingTitle(letter, if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, reading, turn)
+        WritingTitle(letter, stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, letter.called), reading, turn)
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(at, screen.forms.size)
         val last = at == screen.forms.lastIndex
@@ -427,12 +433,12 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
 
 /** Ce qu'on écrit : la lettre se dit à l'arrivée, puis chaque fois qu'on touche le haut-parleur. */
 @Composable
-private fun WritingTitle(letter: Letter, title: Int, reading: Reading, turn: Any) {
+private fun WritingTitle(letter: Letter, title: String, reading: Reading, turn: Any) {
     PlayOnArrival(turn, reading, letter.nameSound)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         MiniSpeaker { reading.playName(letter) }
         Column(Modifier.weight(1f, fill = false)) {
-            ScreenTitle(stringResource(title, letter.called), align = TextAlign.Start)
+            ScreenTitle(title, align = TextAlign.Start)
             Phonetic(letter.ipa, size = 16.sp, align = TextAlign.Start)
         }
     }
@@ -486,7 +492,7 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
     }
 }
 
-/** Une forme, sans modèle : l'app la vérifie. Quand elle hésite, elle ne compte rien : l'élève compare, et recommence s'il veut. */
+/** Une forme, sans modèle : l'app la vérifie. */
 @Composable
 private fun MemoryTrace(key: String, reading: Reading, known: Set<String>, onStep: (TraceStep?) -> Unit, onNext: (right: Boolean) -> Unit) {
     val shape = reading.course.shapes.getValue(key)
@@ -498,25 +504,16 @@ private fun MemoryTrace(key: String, reading: Reading, known: Set<String>, onSte
     LaunchedEffect(key, state.empty, state.compared, verdict) {
         onStep(
             when (verdict) {
-                null -> TraceStep(check = true, run = check).takeIf { !state.empty && !state.compared }
-                is InkVerdict.Right -> TraceStep(check = false, verdict) { onNext(true) }
-                is InkVerdict.Wrong -> TraceStep(check = false, verdict, mine = { onNext(true) }) { onNext(false) }
-                InkVerdict.Unsure -> TraceStep(check = false) { onNext(true) }
+                null -> TraceStep(R.string.check, run = check).takeIf { !state.empty && !state.compared }
+                is InkVerdict.Right -> TraceStep(R.string.continue_, verdict) { onNext(true) }
+                is InkVerdict.Wrong -> TraceStep(R.string.continue_, verdict, mine = { onNext(true) }) { onNext(false) }
             },
         )
     }
-    if (verdict == InkVerdict.Unsure) {
-        Caption(stringResource(R.string.reading_trace_compared))
-        QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_retry)) }
-    }
 }
 
-/** Juste, faux, ou nul si l'app laisse l'élève juger. */
-fun InkVerdict?.isRight(): Boolean? = when (this) {
-    is InkVerdict.Right -> true
-    is InkVerdict.Wrong -> false
-    InkVerdict.Unsure, null -> null
-}
+/** Juste, faux, ou nul tant que le dessin n'est pas vérifié. */
+fun InkVerdict?.isRight(): Boolean? = this?.let { it is InkVerdict.Right }
 
 /** Le détail d'une correction : ce que l'app dit du dessin, et le dernier mot de l'élève si elle s'est trompée ([onMine]). */
 @Composable
@@ -528,7 +525,6 @@ fun InkDetail(verdict: InkVerdict, onMine: (() -> Unit)?) {
 /** Ce qu'il y a à dire de ce dessin : ce qui manque, la lettre écrite à la place, ou un conseil pour la poser sur ses lignes. */
 @Composable
 fun inkText(verdict: InkVerdict): String? = when (verdict) {
-    InkVerdict.Unsure -> stringResource(R.string.reading_trace_compared)
     is InkVerdict.Right -> when (verdict.tip) {
         null -> null
         InkTip.ON_THE_LINE -> stringResource(R.string.reading_ink_on_line)
@@ -543,6 +539,8 @@ fun inkText(verdict: InkVerdict): String? = when (verdict) {
         InkFault.DOTS_ABOVE -> pluralStringResource(R.plurals.reading_ink_above, verdict.dots)
         InkFault.DOTS_INSIDE -> pluralStringResource(R.plurals.reading_ink_inside, verdict.dots)
         InkFault.DOTS_BELOW -> pluralStringResource(R.plurals.reading_ink_below, verdict.dots)
+        InkFault.MISSING_PART -> stringResource(R.string.reading_ink_missing_part)
+        InkFault.EXTRA_PART -> stringResource(R.string.reading_ink_extra_part)
         InkFault.SHAPE -> stringResource(R.string.reading_ink_shape)
     }
 }
@@ -577,30 +575,55 @@ private fun rememberPageHeight(): Dp {
 }
 
 /**
- * Écrire la même lettre plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai fini se range à côté des autres, de
- * droite à gauche, comme une ligne d'écriture. Rien n'est noté : on compare soi-même.
+ * Écrire la même lettre plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai juste se range à côté des autres, de
+ * droite à gauche, comme une ligne d'écriture. Un essai faux est à refaire, et compte comme une erreur. [onWritten] : tout est écrit ; vrai sans une
+ * faute. [onStep] : le bas de l'écran.
  */
 @Composable
-fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onReady: () -> Unit, onSkip: () -> Unit) {
+fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, known: Set<String>, onStep: (TraceStep?) -> Unit, onWritten: (right: Boolean) -> Unit) {
     val letter = reading.course.letter(screen.letter) ?: return
     val shape = reading.course.shapes.getValue(screen.form)
     val scheme = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
     val written = remember(turn) { mutableStateListOf<List<List<Offset>>>() }
     var page by remember(turn) { mutableStateOf(Size.Zero) }
+    var missed by remember(turn) { mutableStateOf(false) }
     val state = remember(turn, written.size) { DrawingState() }
+    val check = rememberInkCheck(state, screen.form, reading, known)
     val over = written.size == screen.times
+    val verdict = state.verdict
     val height = rememberPageHeight()
+    val keep = {
+        page = state.page
+        written += state.strokes.toList()
+        reading.play(letter.nameSound)
+    }
+    AnswerFeel(verdict.isRight().takeIf { it == false })
+    LaunchedEffect(over, verdict) {
+        onStep(
+            when {
+                over -> TraceStep(R.string.continue_) { onWritten(!missed) }
+                verdict is InkVerdict.Wrong -> TraceStep(R.string.continue_, verdict, mine = keep) {
+                    missed = true
+                    state.clear()
+                }
+                else -> null
+            },
+        )
+        if (verdict is InkVerdict.Right) keep()
+    }
     Lesson(14) {
-        WritingTitle(letter, R.string.reading_write, reading, turn)
-        Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(if (over) 3.dp else 1.dp, if (over) scheme.primary else scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+        WritingTitle(letter, stringResource(R.string.reading_write, letter.called, stringArrayResource(R.array.reading_times).let { it[(screen.times - 1).coerceIn(it.indices)] }), reading, turn)
+        val border = if (over) BorderStroke(3.dp, scheme.primary) else if (verdict is InkVerdict.Wrong) BorderStroke(3.dp, colors.wrong) else BorderStroke(1.dp, scheme.outlineVariant)
+        Surface(shape = CardShape, color = scheme.surface, border = border, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().keepVisible(verdict is InkVerdict.Wrong, LocalRoom.current)) {
             if (over) RuledLetter(shape, Modifier.fillMaxWidth().height(height), color = scheme.primary)
-            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(height), model = MODEL_FADES.getOrElse(written.size) { 0f })
+            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(height), model = if (state.compared) 0f else MODEL_FADES.getOrElse(written.size + FULL_LINE - screen.times) { 0f })
         }
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 repeat(screen.times) { i ->
-                    val here = i == written.size
-                    Surface(shape = RoundedCornerShape(12.dp), color = scheme.surface, border = BorderStroke(if (here) 2.dp else 1.dp, if (here) AppTheme.colors.gold else scheme.outlineVariant), modifier = Modifier.weight(1f)) {
+                    val edge = if (i < written.size) BorderStroke(2.dp, colors.correct) else if (i == written.size) BorderStroke(2.dp, colors.gold) else BorderStroke(1.dp, scheme.outlineVariant)
+                    Surface(shape = RoundedCornerShape(12.dp), color = scheme.surface, border = edge, modifier = if (screen.times < FULL_LINE) Modifier.width(76.dp) else Modifier.weight(1f)) {
                         SmallPage(written.getOrNull(i), shape, page, Modifier.fillMaxWidth().height(58.dp))
                     }
                 }
@@ -609,19 +632,69 @@ fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onReady: () -
         // La place des boutons reste, même quand il n'y en a plus : la page ne bouge pas.
         Row(Modifier.heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
-                over -> Unit
-                state.empty -> QuietButton(onClick = onSkip) { Text(stringResource(R.string.reading_trace_skip)) }
+                over || state.compared -> Unit
+                state.empty -> QuietButton(onClick = { onWritten(!missed) }) { Text(stringResource(R.string.reading_trace_skip)) }
                 else -> {
                     QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) }
-                    QuietButton(onClick = {
-                        page = state.page
-                        written += state.strokes.toList()
-                        reading.play(letter.nameSound)
-                        if (written.size == screen.times) onReady()
-                    }) { Text(stringResource(if (written.size >= screen.times - 1) R.string.reading_write_last else R.string.reading_write_again)) }
+                    QuietButton(onClick = check) { Text(stringResource(if (written.size >= screen.times - 1) R.string.reading_write_last else R.string.reading_write_again)) }
                 }
             }
         }
+    }
+}
+
+/** Une lettre s'écrit cinq fois ; ratée, elle revient à la fin de la leçon, à écrire deux fois sans modèle. */
+private const val FULL_LINE = 5
+const val WRITE_AGAIN = 2
+
+/**
+ * Écrire au doigt un mot entier : on l'entend, on choisit la forme de chaque lettre, on l'attache ou non. Puis le modèle vient dessous, sur les mêmes
+ * lignes, et l'élève dit s'il a bien écrit le mot.
+ */
+@Composable
+fun WordContent(screen: WordScreen, reading: Reading, turn: Any, onStep: (TraceStep?) -> Unit, onJudged: (right: Boolean) -> Unit) {
+    val word = reading.course.words.getValue(screen.word)
+    val page = remember(word) { word.page() }
+    val scheme = MaterialTheme.colorScheme
+    val state = remember(turn) { DrawingState() }
+    PlayOnArrival(turn, reading, screen.word)
+    LaunchedEffect(state.empty, state.compared) {
+        onStep(
+            when {
+                state.compared -> TraceStep(R.string.continue_, judge = onJudged)
+                state.empty -> null
+                else -> TraceStep(R.string.reading_compare) {
+                    state.compared = true
+                    reading.play(screen.word)
+                }
+            },
+        )
+    }
+    val height = rememberPageHeight()
+    Lesson(14) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            MiniSpeaker { reading.play(screen.word) }
+            Column(Modifier.weight(1f, fill = false)) {
+                ScreenTitle(stringResource(R.string.reading_word), align = TextAlign.Start)
+                screen.fr?.let { Prose(it, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start) }
+            }
+        }
+        Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().keepVisible(state.compared, LocalRoom.current)) {
+            MemoryPad(state, page, Modifier.fillMaxWidth().height(height), pen = 7.dp)
+        }
+        if (state.compared) {
+            Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) { WordModel(word, height) }
+        } else {
+            Box(Modifier.heightIn(min = 48.dp)) { if (!state.empty) QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) } }
+        }
+    }
+}
+
+/** Le modèle d'un mot, à la même échelle que la page où on l'a écrit ([page] : sa hauteur). */
+@Composable
+private fun WordModel(word: WordShape, page: Dp) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        RuledWord(word, Modifier.fillMaxWidth().height(wordHeight(word, maxWidth, page)))
     }
 }
 

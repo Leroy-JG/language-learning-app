@@ -122,7 +122,7 @@ def chapitre_5() -> Chapitre:
     l.lettre("hamza", "أَ إِ أُ")
     l.bouche("Tout en bas de la gorge", "ء", "La gorge se ferme un instant.", "Puis elle s'ouvre d'un coup, et le son part.",
              essaie="Dis « oh-oh ! » : entre les deux « o », ta gorge se ferme. C'est la hamza.", sons="أَ أُ")
-    l.note("Elle se fait porter", "La hamza est toute petite. Souvent, un alif ({ar|ا}) la porte : ce n'est alors plus un « a » long, juste un support.",
+    l.note("Elle se fait porter", "La hamza est toute petite. Souvent, un alif ({ar|ا}) la porte : ce n'est alors plus une voyelle longue, juste un support.",
            [("أَ", "au-dessus : « a »"), ("أُ", "au-dessus : « ou »"), ("إِ", "dessous : « i »")])
     l.trace("hamza")
     l.ecoute("أَ إِ أُ")

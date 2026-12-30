@@ -159,12 +159,16 @@ private fun ColumnScope.CardLayout(bottom: @Composable () -> Unit, content: @Com
     bottom()
 }
 
+/** L'élève se juge : deux boutons, et la [question] s'il en faut une. */
 @Composable
-private fun JudgeButtons(onUnknown: () -> Unit, onKnown: () -> Unit) {
-    // De la même hauteur, même si l'un des deux textes prend deux lignes.
-    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlineButton(onClick = onUnknown, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight()) { Text(stringResource(R.string.reading_unknown), textAlign = TextAlign.Center) }
-        LouraButton(stringResource(R.string.reading_known), onClick = onKnown, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight(), small = true)
+fun JudgeButtons(no: String, yes: String, onNo: () -> Unit, onYes: () -> Unit, question: String? = null) {
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (question != null) Text(question, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        // De la même hauteur, même si l'un des deux textes prend deux lignes.
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlineButton(onClick = onNo, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight()) { Text(no, textAlign = TextAlign.Center) }
+            LouraButton(yes, onClick = onYes, modifier = Modifier.weight(1f).heightIn(min = 56.dp).fillMaxHeight(), small = true)
+        }
     }
 }
 
@@ -188,7 +192,7 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
     }
     CardLayout(
         bottom = {
-            if (open) JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) }) else OneButton(R.string.reading_reveal) {
+            if (open) JudgeButtons(stringResource(R.string.reading_unknown), stringResource(R.string.reading_known), onNo = { done(false) }, onYes = { done(true) }) else OneButton(R.string.reading_reveal) {
                 open = true
                 say()
             }
@@ -278,7 +282,7 @@ private fun ColumnScope.PickCard(question: PickQuestion, session: LettersSession
     val praise = stringArrayResource(R.array.praise)
     CardLayout(
         bottom = {
-            if (right != null) Correction(right, if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = session::next) {
+            if (right != null) Correction(tone(right), if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = session::next) {
                 val says = question.card.sign?.says ?: question.card.letter?.gesture ?: question.card.letter!!.sound
                 Prose(says, style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
             }
@@ -324,10 +328,9 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
         bottom = {
             when {
                 !state.compared -> OneButton(R.string.check, enabled = !state.empty, onClick = check)
-                verdict == null -> Unit
-                // Dans le doute, l'élève compare et se juge ; et si l'app se trompe, il a le dernier mot.
-                right == null -> JudgeButtons(onUnknown = { done(false) }, onKnown = { done(true) })
-                else -> Correction(right, if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = { done(right) }) {
+                right == null -> Unit
+                // Si l'app se trompe, l'élève a le dernier mot.
+                else -> Correction(tone(right), if (right) praise[session.turn.mod(praise.size)] else stringResource(R.string.feedback_wrong), onContinue = { done(right) }) {
                     InkDetail(verdict!!, onMine = { done(true) }.takeIf { !right })
                 }
             }
@@ -336,7 +339,6 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
         Ask(stringResource(R.string.reading_draw_letter))
         Heard(question, question.sound, question.word, reading, answered = state.compared, showMouth = false)
         MemoryCard(state, reading.course.shapes.getValue(question.shape))
-        if (verdict != null && right == null) Caption(stringResource(R.string.reading_trace_compared))
     }
 }
 

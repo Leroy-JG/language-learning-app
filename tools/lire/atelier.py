@@ -174,6 +174,10 @@ class Lecon:
             fr = sens(mot)[0]
         self._ecran(type="build", word=mot, parts=p, extra=plus.split(), fr=fr)
 
+    def mot(self, mot: str, fr: str | None = None) -> None:
+        """Le mot entier, à écrire au doigt : l'élève choisit la forme de chaque lettre, puis compare et se juge."""
+        self._ecran(type="word", word=mot, fr=fr or (sens(mot)[0] if nfc(mot) in ELEMENTS else None))
+
     def relie(self, demande: str, *paires: str) -> None:
         """« ب|un point dessous ». À gauche, l'id d'une lettre met son nom et sa phonétique à la place de son dessin. Une troisième part :
         la phonétique de la droite, si elle ne se déduit pas de la gauche."""

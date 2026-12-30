@@ -13,7 +13,7 @@ import kotlin.math.sqrt
 /*
  * L'app vérifie elle-même une lettre écrite à main levée (demande de l'utilisateur, 28 décembre ; docs/alphabet.md § 9). Pas de
  * bibliothèque ni de réseau : le dessin est comparé aux 112 formes du cours, par leur forme, leurs points et leur place sur les lignes.
- * Dans le doute, elle ne tranche pas : refuser une lettre juste serait pire que de laisser l'élève se juger.
+ * Elle tranche toujours (demande de l'utilisateur, 30 décembre) : juste, ou faux. « J'avais bon » laisse le dernier mot à l'élève.
  */
 
 /** Un point du doigt, dans les unités des lettres : la ligne où l'on écrit est à 0, vers le bas ([Ruling]). */
@@ -26,12 +26,9 @@ sealed interface InkVerdict {
 
     /** Ce n'est pas elle, et l'app sait dire pourquoi. [other] : la lettre écrite à sa place ; [dots] : combien de points manquent, sont de trop ou sont mal placés. */
     data class Wrong(val fault: InkFault, val other: Letter? = null, val dots: Int = 0) : InkVerdict
-
-    /** L'app n'est pas sûre : l'élève compare avec le modèle et se juge. */
-    data object Unsure : InkVerdict
 }
 
-enum class InkFault { OTHER_LETTER, MISSING_DOT, EXTRA_DOT, DOTS_ABOVE, DOTS_INSIDE, DOTS_BELOW, SHAPE }
+enum class InkFault { OTHER_LETTER, MISSING_DOT, EXTRA_DOT, DOTS_ABOVE, DOTS_INSIDE, DOTS_BELOW, MISSING_PART, EXTRA_PART, SHAPE }
 
 /** La lettre est la bonne, mais mal posée sur ses lignes. */
 enum class InkTip { ON_THE_LINE, BELOW_THE_LINE, TALLER, SMALLER }
@@ -55,6 +52,9 @@ class Handwriting(course: ReadingCourse) {
 
         /** Les petites marques du corps : une hamza, le signe du kāf. */
         val marks = strokes.filter { it !== main && box(it).size < MARK_SIZE }.map(::box)
+
+        /** Les traits qui, écrits un peu petits, passeraient pour des points : ces marques, et le bras du kāf attaché. */
+        val slight = strokes.filter { it !== main }.map(::box).filter { it.size < 540 && it.height < 385 }
         val dots = shape.dots.size
         val raw = sample(strokes)!!
         val model = normal(raw)
@@ -77,16 +77,17 @@ class Handwriting(course: ReadingCourse) {
         val main = strokes.maxByOrNull(::length) ?: return InkVerdict.Wrong(InkFault.SHAPE)
         if (box(main).size < 60) return InkVerdict.Wrong(InkFault.SHAPE)
         val (body, dots) = split(strokes, main, target)
-        val raw = sample(body) ?: return InkVerdict.Unsure
+        val raw = sample(body) ?: return InkVerdict.Wrong(InkFault.SHAPE)
         val ink = normal(raw)
         val rivals = Rivals(ink, raw, forms.values.filter { it.place == target.place })
         val own = rivals.cost(target)
         val nearest = rivals.best { !same(it, target) }!!.second
+        val (missing, extra) = rivals.leftover(target)
         val frame = box(body.flatten())
         val zone = if (dots.isEmpty()) null else (dots.map { box(it).y }.average() - frame.top) / max(frame.height, 60.0)
         val count = count(dots, target.dots)
         val dotsRight = count == target.dots && (target.dots == 0 || side(zone!!) == side(target.dotZone!!) || abs(zone - target.dotZone) < 0.45)
-        if (own < GOOD && own < nearest + 0.03 && dotsRight) return InkVerdict.Right(tip(target, frame))
+        if (own < GOOD && own < nearest + 0.03 && missing < PART && extra < PART && dotsRight) return InkVerdict.Right(tip(target, frame))
         // Une autre lettre, écrite pour de bon : le même corps qu'elle, et ses points.
         val other = rivals.best { f -> f !== target && f.dots == count(dots, f.dots) && (zone == null || f.dotZone != null && side(zone) == side(f.dotZone)) }
         if (other != null && other.second < OTHER && other.second < own - if (dotsRight) 0.05 else -0.02) {
@@ -94,14 +95,14 @@ class Handwriting(course: ReadingCourse) {
             if (named != null) return InkVerdict.Wrong(InkFault.OTHER_LETTER, named)
             if (dotsRight) return InkVerdict.Wrong(InkFault.SHAPE)
         }
-        if (!dotsRight && own < GOOD + 0.05) {
+        if (!dotsRight && own < GOOD + 0.05 && missing < PART + 0.05 && extra < PART + 0.05) {
             return when {
                 count < target.dots -> InkVerdict.Wrong(InkFault.MISSING_DOT, dots = target.dots - count)
                 count > target.dots -> InkVerdict.Wrong(InkFault.EXTRA_DOT, dots = count - target.dots)
                 else -> InkVerdict.Wrong(SIDES.getValue(side(target.dotZone!!)), dots = target.dots)
             }
         }
-        return if (own > 0.34 && nearest > 0.3) InkVerdict.Wrong(InkFault.SHAPE) else InkVerdict.Unsure
+        return InkVerdict.Wrong(if (missing >= PART && extra < PART) InkFault.MISSING_PART else if (extra >= PART && missing < PART) InkFault.EXTRA_PART else InkFault.SHAPE)
     }
 
     // ---------------------------------------------------------------- les points
@@ -110,13 +111,13 @@ class Handwriting(course: ReadingCourse) {
     private fun split(strokes: List<List<InkPoint>>, main: List<InkPoint>, target: Form): Pair<List<List<InkPoint>>, List<List<InkPoint>>> {
         val small = strokes.filter { it !== main && box(it).size < 380 && box(it).height < 270 && length(it) < 700 }.toMutableList()
         val body = strokes.filter { s -> small.none { it === s } }.toMutableList()
-        if (target.marks.isNotEmpty() && small.isNotEmpty()) {
+        if (target.slight.isNotEmpty() && small.isNotEmpty()) {
             val here = box(main)
             val there = box(target.main)
             fun Box.x(b: Box) = (b.x - left) / max(width, 80.0)
             fun Box.y(b: Box) = (b.y - top) / max(height, 80.0)
-            for (mark in target.marks) {
-                if (small.size <= target.dots) break
+            for (mark in target.slight) {
+                if (small.size <= target.dots || body.size >= target.strokes.size) break
                 val found = small.minBy { s -> box(s).let { hypot(here.x(it) - there.x(mark), here.y(it) - there.y(mark)) + if (it.size > 60) 0.0 else 0.5 } }
                 small.removeAll { it === found }
                 body += found
@@ -162,6 +163,9 @@ class Handwriting(course: ReadingCourse) {
 
         /** De combien le dessin s'écarte de [form] : 0, le modèle même. */
         fun cost(form: Form): Double = exact.getOrPut(form) { fits.getValue(form).let { pair(it.first, form.model) + it.second } }
+
+        /** Ce qui manque au dessin, et ce qui y est de trop ([leftover]). */
+        fun leftover(form: Form): Pair<Double, Double> = leftover(fits.getValue(form).first, form.model)
 
         fun best(accept: (Form) -> Boolean): Pair<Form, Double>? {
             var found: Pair<Form, Double>? = null
@@ -236,6 +240,37 @@ class Handwriting(course: ReadingCourse) {
         return (1..n).sumOf { gap(a, match[it] - 1, b, it - 1, 0.25) } / n
     }
 
+    /**
+     * Ce qui manque et ce qui dépasse : le dessin se pose au mieux sur le modèle, puis on regarde les endroits les plus loin de l'autre, un septième du
+     * tracé. L'écart moyen ne suffit pas : un bout oublié, ou une dent en trop, s'y noie.
+     */
+    private fun leftover(ink: Sample, model: Sample): Pair<Double, Double> {
+        var best = ink
+        var least = Double.MAX_VALUE
+        for ((x, y) in STARTS) {
+            var dx = x
+            var dy = y
+            repeat(6) {
+                // Chaque point de l'un tire vers le plus proche de l'autre ; les plus lointains, qui n'ont peut-être pas de pendant, ne tirent pas.
+                val pulls = List(2 * POINTS) { n ->
+                    val i = if (n < POINTS) n else (0 until POINTS).minBy { hypot(ink.x[it] + dx - model.x[n - POINTS], ink.y[it] + dy - model.y[n - POINTS]) }
+                    val j = if (n >= POINTS) n - POINTS else (0 until POINTS).minBy { hypot(ink.x[n] + dx - model.x[it], ink.y[n] + dy - model.y[it]) }
+                    doubleArrayOf(hypot(ink.x[i] + dx - model.x[j], ink.y[i] + dy - model.y[j]), model.x[j] - ink.x[i], model.y[j] - ink.y[i])
+                }.sortedBy { it[0] }.take(2 * POINTS * 4 / 5)
+                dx = pulls.sumOf { it[1] } / pulls.size
+                dy = pulls.sumOf { it[2] } / pulls.size
+            }
+            val placed = Sample(DoubleArray(POINTS) { ink.x[it] + dx }, DoubleArray(POINTS) { ink.y[it] + dy }, ink.angle)
+            val cost = half(placed, model, 0.12) + half(model, placed, 0.12)
+            if (cost < least) {
+                least = cost
+                best = placed
+            }
+        }
+        fun far(p: Sample, q: Sample) = List(POINTS) { i -> (0 until POINTS).minOf { gap(p, i, q, it, 0.12) } }.sortedDescending().take(POINTS / 7 + 1).average()
+        return far(model, best) to far(best, model)
+    }
+
     /** L'écart de deux modèles entre eux, au point le plus proche. */
     private fun near(a: Sample, b: Sample): Double = (half(a, b, 0.16) + half(b, a, 0.16)) / 2
 
@@ -293,9 +328,13 @@ class Handwriting(course: ReadingCourse) {
     private companion object {
         const val POINTS = 48
 
-        /** En dessous, le corps est bien celui de la lettre ; en dessous de [OTHER], on ose nommer une autre lettre. */
-        const val GOOD = 0.225
+        /** En dessous, le corps est bien celui de la lettre ; en dessous de [OTHER], on ose nommer une autre lettre. Au-delà de [PART], une partie manque, ou est de trop. */
+        const val GOOD = 0.21
         const val OTHER = 0.17
+        const val PART = 0.19
+
+        /** D'où essayer de poser le dessin sur le modèle : au centre, ou un peu à côté, quand une partie manque. */
+        val STARTS = listOf(0.0 to 0.0, 0.18 to 0.0, -0.18 to 0.0, 0.0 to 0.18, 0.0 to -0.18)
         const val MARK_SIZE = 330.0
         val SIDES = mapOf(0 to InkFault.DOTS_ABOVE, 1 to InkFault.DOTS_INSIDE, 2 to InkFault.DOTS_BELOW)
     }
