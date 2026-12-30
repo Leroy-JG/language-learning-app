@@ -233,6 +233,9 @@ l'alphabet, Réviser fermé jusqu'à la première leçon, ses deux petites fenê
 **Deuxième série de retours (29 décembre)** : le nom d'une lettre est un mot, que la voix lit en entier ; chaque syllabe (« ba », « bi », « bou ») est vraiment dite par la voix, avec une voyelle qu'on entend, et parfois la
 voyelle seule ; une lettre mal tracée de mémoire compte comme une erreur, et la question revient à la fin (§ 6 et 9).
 
+**Troisième série de retours (30 décembre)** : `جَ` dit « ga » et un « a » qui sonnait « alif » (sons refaits, et le `ج` de toute l'app contrôlé, § 6) ; un dessin loin de la lettre est toujours refusé, « Écris cinq
+fois » compris (§ 9) ; « voyelle longue » dès `ا`, les deux rôles de `و` et `ي` (§ 4) ; « Réussi, avec une erreur » quand on s'est corrigé en route ; un mot entier à écrire au doigt à la fin de presque chaque leçon.
+
 Reste à faire :
 - la suite de son essai ; la vérification du tracé par de vraies mains ;
 - une écoute complète des sons par une oreille compétente.

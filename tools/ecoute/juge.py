@@ -144,9 +144,9 @@ def morceaux(f: np.ndarray, ll: np.ndarray, mots: list) -> tuple[list[dict], np.
 FROTTE = 30  # ms : en dessous, un `ج` s'entend « g »
 
 
-def frottement(x: np.ndarray, de: float, a: float) -> int:
+def frottement(x: np.ndarray, de: float, a: float, marge: int = 6) -> int:
     """Combien de temps l'air frotte (en ms) entre deux instants du son (en secondes) : l'aigu (3 300 à 7 400 Hz) y domine les formants d'une voyelle (450 à 2 600 Hz ; plus bas,
-    c'est la voix qui continue pendant la consonne)."""
+    c'est la voix qui continue pendant la consonne), à [marge] décibels près."""
     t = np.lib.stride_tricks.sliding_window_view(np.pad(x / 32768, 96), 192)[::80] * np.hanning(192)
     p, hz = np.abs(np.fft.rfft(t, 512)) ** 2, np.fft.rfftfreq(512, 1 / HZ)
     aigu, formants = (10 * np.log10(p[:, (hz > b) & (hz < h)].sum(1) + 1e-9) for b, h in ((3300, 7400), (450, 2600)))
@@ -155,16 +155,20 @@ def frottement(x: np.ndarray, de: float, a: float) -> int:
         return 0
     fond, haut = np.percentile(aigu[max(0, i - 60):j + 60], 3), aigu[max(0, i - 40):j + 40].max()
     n = best = 0
-    for ok in (aigu[i:j] - formants[i:j] > -6) & (aigu[i:j] > fond + 9) & (aigu[i:j] > haut - 30):
+    for ok in (aigu[i:j] - formants[i:j] > -marge) & (aigu[i:j] > fond + 9) & (aigu[i:j] > haut - 30):
         n = n + 1 if ok else 0
         best = max(best, n)
     return best * 5
 
 
-def durs(x: np.ndarray, m: list[dict]) -> list[tuple[str, str, str, float]]:
-    """Les `ج` dits « g » dans un son découpé par `morceaux`."""
-    t0 = debut(niveaux(x))
-    dits = [(a["rang"], frottement(x, t0 + a["trames"][0] / 100, t0 + a["trames"][1] / 100 + 0.025)) for a in m if a["son"] == "j"]
+def durs(x: np.ndarray, m: list[dict], strict: bool = False) -> list[tuple[str, str, str, float]]:
+    """Les `ج` dits « g » dans un son découpé par `morceaux`. [strict], pour choisir une nouvelle prise : il faut aussi un frottement net (devant une consonne, `اِجْلِسْ`, la voix
+    s'ouvre parfois d'un coup, avec un peu de souffle)."""
+    t0, dits = debut(niveaux(x)), []
+    for a in (a for a in m if a["son"] == "j"):
+        ici = t0 + a["trames"][0] / 100, t0 + a["trames"][1] / 100 + 0.025
+        ms = frottement(x, *ici)
+        dits.append((a["rang"], min(ms, 2 * frottement(x, *ici, marge=3)) if strict else ms))
     return [("djim", f"j n° {r}", "g", ms / 100) for r, ms in dits if ms < FROTTE]
 
 
@@ -211,7 +215,7 @@ class Juge:
         s = np.exp(s - s.max(1, keepdims=True))
         return s / s.sum(1, keepdims=True)
 
-    def juger(self, son: Path | str, texte: str) -> dict:
+    def juger(self, son: Path | str, texte: str, strict: bool = False) -> dict:
         """note (0 = parfait, plus c'est bas, plus c'est mauvais), fautes, vraisemblance moyenne, et la consonne la moins sûre (de 0 à 1)."""
         x = ecouter(son)
         f = traits(x)
@@ -229,9 +233,9 @@ class Juge:
         nc = len(CASE)
         base = np.hstack([(mesures - self.z["moy"]) / self.z["ect"], np.array([np.concatenate([_un(nc, a["avant"]), _un(nc, a["apres"])]) for a in m])])
         fautes, note = ([("saturé", "", "", 0.0)], -5.0) if sature(x) else ([], 0.0)
-        for f_ in durs(x, m):
-            fautes.append(f_)
-            note -= 5 * (1 - 100 * f_[3] / FROTTE)
+        for faute in durs(x, m, strict):
+            fautes.append(faute)
+            note -= 5 * (1 - 100 * faute[3] / FROTTE)
         nette = 1.0
         for nom, ligne, quoi, attendu, classes in self._questions(m, base):
             p = self._reseau(nom, ligne)

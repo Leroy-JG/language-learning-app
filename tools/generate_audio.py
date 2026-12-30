@@ -147,7 +147,7 @@ def synthese(session: requests.Session, cle: str, compteur: Compteur, entree: di
         compteur.reserver(len(entree["text"]))  # chaque requête compte, même refusée
         try:
             r = session.post(URL, json=corps, timeout=60,
-                             headers={"X-Goog-Api-Key": cle, "User-Agent": "loura-audio"})
+                             headers={"X-Goog-Api-Key": cle, "User-Agent": "audio-tool"})
         except requests.RequestException as e:
             print(f"  réseau ({e.__class__.__name__}), nouvel essai dans {attente:.0f} s", file=sys.stderr)
             time.sleep(attente)

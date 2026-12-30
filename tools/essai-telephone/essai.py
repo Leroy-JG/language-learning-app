@@ -13,7 +13,7 @@
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
 « lire » répond « Pas encore » à la question du départ, touche l'onglet Réviser encore fermé, joue toute la première leçon de « Lire l'arabe » (en traçant
-vraiment la lettre, en l'écrivant cinq fois puis de mémoire : l'app doit la reconnaître), revient le lendemain par la petite fenêtre du jour réviser ses cartes,
+vraiment la lettre, en l'écrivant cinq fois puis de mémoire : l'app doit la reconnaître, et refuser un gribouillis), revient le lendemain par la petite fenêtre du jour réviser ses cartes,
 passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa fiche (photos :
 hamza-*.png). Le parcours entier ne s'ouvre qu'après deux leçons : la seconde est inscrite d'office dans la base. Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
 
@@ -354,6 +354,15 @@ class Essai:
             self.t.sh(f"input tap {x} {y}")
         time.sleep(1)
 
+    def gribouiller(self, forme: dict) -> None:
+        """Un dessin qui n'est pas une lettre : deux dents, sans point."""
+        place, _ = self.page(forme)
+        x0, _, large, _ = forme["cadre"]
+        coins = [(0.95, -420), (0.8, 0), (0.55, -30), (0.5, -430), (0.42, 0), (0.12, 10), (0.05, -400)]
+        points = [(x0 + large * (a + (c - a) * k / 5), b + (d - b) * k / 5) for (a, b), (c, d) in zip(coins, coins[1:]) for k in range(5)]
+        self.glisser([place(p) for p in points])
+        time.sleep(1)
+
     def page(self, forme: dict):
         """Où l'app pose [forme] sur les lignes de la page (la même règle que `ruled`, TraceViews.kt), et son échelle."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
@@ -396,6 +405,15 @@ class Essai:
                 self.voir("Il manque un point.")
                 Path(f"memoire-fausse-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.voir("Continuer", toucher=True)
+                self.voir("Écris la lettre bâ' deux fois")
+                self.voir("Exercice repris")
+                self.ecrire(forme)
+                self.voir("Encore une fois", toucher=True)
+                self.ecrire(forme)
+                self.voir("Terminé", toucher=True)
+                self.dire("la lettre gribouillée revient à la fin de la leçon, à écrire deux fois")
+                self.voir("Continuer", toucher=True)
+                self.voir("Trace de mémoire la lettre bâ'")
                 self.voir("Exercice repris")
                 self.dire("une lettre écrite sans son point est une erreur : elle revient à la fin")
                 self.ecrire(forme)
@@ -405,9 +423,17 @@ class Essai:
                 Path(f"memoire-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.dire("l'app reconnaît la lettre écrite de mémoire")
             elif sorte == "write":
+                forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["form"]]
+                self.voir("Écris la lettre bâ' cinq fois")
+                self.gribouiller(forme)
+                self.voir("Encore une fois", toucher=True)
+                self.voir("Ce n'est pas ça")
+                Path(f"gribouillis-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                self.dire("un gribouillis est refusé")
+                self.voir("Continuer", toucher=True)
                 for fois in range(ecran["times"]):
                     self.voir("Écris la lettre bâ' cinq fois")
-                    self.ecrire(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["form"]])
+                    self.ecrire(forme)
                     self.voir("Terminé" if fois == ecran["times"] - 1 else "Encore une fois", toucher=True)
                 self.dire("la lettre est écrite cinq fois")
             elif sorte == "ask":
