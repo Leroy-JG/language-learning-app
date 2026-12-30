@@ -33,6 +33,10 @@ large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire es
 
 `tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 1 369 écrans et les 179 cartes de « Lire l'arabe » (une demi-minute).
 
+**Le texte arabe n'est pas tout à fait à la même hauteur que sur un téléphone** (les marges de la police y comptent autrement) : ne jamais l'enfermer dans une case de
+hauteur fixe. Le 30 décembre, une kasra affichée ici était coupée sur Android 8. Un écran nouveau se photographie sur le téléphone virtuel :
+`tools/essai-telephone/essai.py ecran loura.apk 'lire.c02.l04#10b'`.
+
 Pièges : ne jamais laisser l'horloge d'un test avancer seule (`mainClock.autoAdvance = false`, certaines animations ne finissent
 pas) ; une classe d'Android nouvelle dans l'interface se déclare dans `remplacants/`. Ce que cet outil ne montre pas : un vrai
 téléphone, le son, les notifications, et la compilation d'Android elle-même (la CI).

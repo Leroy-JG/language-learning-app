@@ -97,8 +97,7 @@ fun SkikoComposeUiTest.inspect(id: String, phase: String, out: MutableList<Findi
                 val p = n.shown(); val q = box.shown()
                 val dx = maxOf(q.left - p.left, p.right - q.right); val dy = maxOf(q.top - p.top, p.bottom - q.bottom)
                 if (dx > 2f) out += Finding("deborde-cote", id, phase, t, "de $dx")
-                // Un signe montré seul (« ◌َ ») : sa ligne dépasse, mais elle est vide (Mixed, Exercises.kt).
-                if (dy > 2f && !t.startsWith('\u25cc')) out += Finding("deborde-haut-bas", id, phase, t, "de $dy sur ${box.size.height}")
+                if (dy > 2f) out += Finding("deborde-haut-bas", id, phase, t, "de $dy sur ${box.size.height}")
             }
             for (i in 0 until l.lineCount - 1) {
                 val e = l.getLineEnd(i)

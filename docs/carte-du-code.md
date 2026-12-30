@@ -48,7 +48,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/reading/ReadingScript.kt` (143 l.) — ReadingScript:9
 - `core/src/main/kotlin/io/github/leroyjg/arabe/reading/ReadingSession.kt` (51 l.) — ReadingSession:4, ReadingLesson.minutes:38, seconds:40
 - `core/src/main/kotlin/io/github/leroyjg/arabe/reading/ReadingShapes.kt` (237 l.) — LetterShape:12, Ruling:32, WordShape:49, Mouth:61, MouthPosition:77, MouthGesture:89, PenPoint:101, PenPath:104, TraceFollower:161
-- `core/src/main/kotlin/io/github/leroyjg/arabe/reading/ReadingValidator.kt` (278 l.) — ReadingValidator:12
+- `core/src/main/kotlin/io/github/leroyjg/arabe/reading/ReadingValidator.kt` (279 l.) — ReadingValidator:12
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/Fsrs.kt` (116 l.) — Grade:10, Memory:30, Fsrs:42
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewCard.kt` (109 l.) — CardKind:4, ReviewCard:27, Mastery:39, ReviewScheduler:51
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewMix.kt` (33 l.) — ReviewMix:10
@@ -107,7 +107,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/home/StatsViews.kt` (252 l.) — StreakCount:60, StreakIcon:68, StatsKind:71, StatsDialog:94, StreakBlock:122, StudyTimeSection:144, studyDuration:165, durationText:169, StreakSummary:180, dayColor:196, ActivityCalendar:201, CalendarCell:228, CalendarLegend:240, LegendItem:249
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/MainScreen.kt` (198 l.) — Tab:60, MainScreen:68, RowScope.TabItem:168
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (48 l.) — WelcomeDialog:31
-- `app/src/main/java/io/github/leroyjg/arabe/ui/reading/Exercises.kt` (501 l.) — Answering:83, ExerciseContent:86, stateOf:100, shuffled:109, sizeFor:112, columnsFor:120, ArabicChoices:128, ListenContent:146, BigSpeaker:162, AskedLetter:170, SeeContent:181, SameContent:220, AskContent:254, rememberTouch:292, FindContent:305, BuildContent:349, Mixed:386, MatchContent:403, pairState:443, OrderContent:452
+- `app/src/main/java/io/github/leroyjg/arabe/ui/reading/Exercises.kt` (496 l.) — Answering:81, ExerciseContent:84, stateOf:98, shuffled:107, sizeFor:110, columnsFor:118, ArabicChoices:126, ListenContent:144, BigSpeaker:160, AskedLetter:168, SeeContent:179, SameContent:218, AskContent:252, rememberTouch:290, FindContent:303, BuildContent:347, Mixed:384, MatchContent:398, pairState:438, OrderContent:447
 - `app/src/main/java/io/github/leroyjg/arabe/ui/reading/LessonContents.kt` (774 l.) — Lesson:115, NoteContent:121, FigureContent:143, DirectionFigure:159, JoiningFigure:193, OrphanFigure:219, Neighbour:233, AfterOrphanFigure:241, DotsFigure:262, AlphabetFigure:283, LetterContent:308, LetterHero:325, rankText:345, MouthContent:350, TryIt:370, FormsContent:383, FormsList:394, TraceStep:427, TraceContent:434, WritingTitle:462, Steps:475, GuidedTrace:485, MemoryTrace:523, InkVerdict:542, InkDetail:546, inkText:553, counted:577, MemoryCard:581, rememberPageHeight:598, WriteContent:609, WordContent:655, Modifier.shrunk:707, WordModel:720, ReadContent:733, ReadCard:751
 - `app/src/main/java/io/github/leroyjg/arabe/ui/reading/LessonEnd.kt` (133 l.) — LessonEnd:63
 - `app/src/main/java/io/github/leroyjg/arabe/ui/reading/LettersReview.kt` (248 l.) — LettersReviewTab:71, ReviewHeader:129, TodayCard:149, <T>:172, LetterTile:181, SignTile:195, LetterSheet:209, WritingDemo:233

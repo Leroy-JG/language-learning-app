@@ -239,6 +239,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
             is MatchScreen -> {
                 text(s.id, s.ask)
                 if (s.pairs.size !in 3..5) issue(s.id, "${s.pairs.size} paires")
+                s.pairs.map { it.left }.filter { it.startsWith('\u25cc') && it !in course.words }.forEach { issue(s.id, "signe sans dessin : $it") }
                 unique(s.id, s.pairs.map { it.left })
                 unique(s.id, s.pairs.map { it.right })
                 s.pairs.forEach {

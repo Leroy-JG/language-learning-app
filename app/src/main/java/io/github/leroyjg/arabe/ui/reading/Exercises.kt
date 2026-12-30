@@ -14,12 +14,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -41,9 +39,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -68,7 +67,6 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
 import io.github.leroyjg.arabe.ui.activity.TokenChip
-import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
@@ -91,7 +89,7 @@ fun ExerciseContent(screen: ReadingExercise, reading: Reading, turn: Any, answer
         is AskScreen -> AskContent(screen, reading, turn, answering)
         is FindScreen -> FindContent(screen, reading, turn, answering)
         is BuildScreen -> BuildContent(screen, reading, turn, answering)
-        is MatchScreen -> MatchContent(screen, answering)
+        is MatchScreen -> MatchContent(screen, reading, answering)
         is OrderScreen -> OrderContent(screen, answering)
     }
 }
@@ -383,12 +381,9 @@ private val NAME_AND_SCRIPT = Regex("([^{]+), \\{ar\\|([^}]*)\\}")
 
 /** De l'arabe seul s'écrit en grand ; un texte français reste un texte, avec sa phonétique s'il dit comment se lit de l'arabe ; un nom a son écriture dessous. */
 @Composable
-private fun Mixed(text: String, ipa: String?, big: TextUnit) {
-    // Un signe montré seul (« ◌َ ») est tout petit : il s'écrit bien plus grand. Sa ligne, presque vide, ne compte pas : seule compte la place du signe.
-    if (text.startsWith('\u25cc')) {
-        val place = with(LocalDensity.current) { (big * 1.75f * LocalReadingPrefs.current.arabicScale).toDp() }
-        return Box(Modifier.height(place), contentAlignment = Alignment.Center) { Script(text, big * 1.8f, Modifier.wrapContentHeight(unbounded = true)) }
-    }
+private fun Mixed(text: String, ipa: String?, big: TextUnit, reading: Reading) {
+    // Un signe montré seul (« ◌َ ») est tout petit : il est dessiné, bien plus grand, à la même place sur tous les téléphones.
+    if (text.startsWith('\u25cc')) return WordDrawing(reading.course.words.getValue(text), Modifier.semantics { contentDescription = text }, height = 60.dp)
     if (ARABIC.containsMatchIn(text) && "{ar|" !in text) return Script(text, big)
     val (name, script) = remember(text) { NAME_AND_SCRIPT.matchEntire(text)?.destructured?.let { (n, s) -> n to s } ?: (text to null) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -400,7 +395,7 @@ private fun Mixed(text: String, ipa: String?, big: TextUnit) {
 
 /** Relier deux à deux : à droite ce qu'on cherche, à gauche ses compagnons. */
 @Composable
-private fun MatchContent(screen: MatchScreen, answering: Answering) {
+private fun MatchContent(screen: MatchScreen, reading: Reading, answering: Answering) {
     val rights = remember(screen.id) { screen.pairs.map { it.right }.shuffled(Random(System.nanoTime())) }
     val ipa = remember(screen.id) { screen.pairs.associate { it.right to it.rightIpa } }
     val solved = remember(screen.id) { mutableStateListOf<String>() }
@@ -432,8 +427,8 @@ private fun MatchContent(screen: MatchScreen, answering: Answering) {
                 val r = rights[i]
                 val l = screen.pairs[i].left
                 EvenRow(12.dp, columns = 2) {
-                    ChoiceCard(pairState(done(r), wrong?.second == r, right == r), onClick = { if (wrong == null) right = r }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(r, ipa[r], 34.sp) }
-                    ChoiceCard(pairState(l in solved, wrong?.first == l, left == l), onClick = { if (wrong == null) left = l }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(l, screen.pairs[i].leftIpa, 34.sp) }
+                    ChoiceCard(pairState(done(r), wrong?.second == r, right == r), onClick = { if (wrong == null) right = r }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(r, ipa[r], 34.sp, reading) }
+                    ChoiceCard(pairState(l in solved, wrong?.first == l, left == l), onClick = { if (wrong == null) left = l }, padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) { Mixed(l, screen.pairs[i].leftIpa, 34.sp, reading) }
                 }
             }
         }

@@ -545,6 +545,8 @@ Règles à garder :
 - les ids (`lire.c01.l01#04`, `lire:voir:ba.debut`) ne changent jamais : la progression et la mémoire en dépendent ;
 - dans une question, la bonne réponse est toujours écrite en premier ; l'app mélange ;
 - une lettre colorée dans un mot vient de `mots.json` (dessinée par HarfBuzz, la liaison reste intacte) : colorer le texte casserait la liaison ;
+- un signe montré seul dans une petite case (« ◌َ », « Relie chaque signe à son nom ») est **dessiné** lui aussi (`signes_seuls`, `cours.py`), pas écrit : écrit, il n'est pas à la même hauteur sur tous les
+  téléphones, et la kasra sortait de sa case ;
 - `ه` seul s'affiche avec le rond U+06D5 (`ReadingScript.display`) : la police dessine sinon la forme nouée des abréviations ;
 - ne rien demander avant de l'avoir montré : `validateContent` le contrôle.
 
