@@ -450,6 +450,12 @@ class DrawingState {
     /** Le modèle vient se poser sur le dessin. */
     var compared by mutableStateOf(false)
 
+    /** L'app lit le dessin : on n'y touche plus. */
+    internal var busy by mutableStateOf(false)
+
+    /** De combien déplacer le modèle pour qu'il tombe sur la lettre ; nul, il se met au milieu du dessin. */
+    internal var shift: Float? = null
+
     /** Ce que l'app pense du dessin ; nul tant qu'il n'est pas vérifié. */
     var verdict by mutableStateOf<InkVerdict?>(null)
         internal set
@@ -460,6 +466,7 @@ class DrawingState {
         current.clear()
         compared = false
         verdict = null
+        shift = null
     }
 
     /** Le dessin, mesuré sur les lignes comme les lettres du cours. */
@@ -476,10 +483,16 @@ fun rememberInkCheck(state: DrawingState, key: String, reading: Reading, known: 
     val density = LocalDensity.current
     val shape = reading.course.shapes.getValue(key)
     return {
-        if (!state.empty && !state.compared) {
-            state.compared = true
+        if (!state.empty && !state.compared && !state.busy) {
+            state.busy = true
             val ink = state.ink(shape, density)
-            scope.launch { state.verdict = withContext(Dispatchers.Default) { reading.handwriting.check(key, ink, known) } }
+            scope.launch {
+                val read = withContext(Dispatchers.Default) { reading.handwriting.read(key, ink, known) }
+                state.shift = read.shift
+                state.verdict = read.verdict
+                state.compared = true
+                state.busy = false
+            }
         }
     }
 }
@@ -503,7 +516,7 @@ fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modi
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
-                    if (state.compared) return@awaitEachGesture
+                    if (state.compared || state.busy) return@awaitEachGesture
                     state.current += down.position
                     while (true) {
                         val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
@@ -522,10 +535,10 @@ fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modi
             if (model > 0f) placed(at) { drawPath(outline, pale, alpha = model) }
             (state.strokes + listOf(state.current.toList())).forEach { stroke(it, scheme.primary, pen.toPx()) }
             if (state.compared) {
-                // À gauche ou à droite, peu importe : le modèle vient sur le dessin. En hauteur, ce sont les lignes qui commandent.
+                // À gauche ou à droite, peu importe : le modèle vient sur la lettre. En hauteur, ce sont les lignes qui commandent.
                 val (left, _, width, _) = shape.frame
                 val from = at.onScreen(left.toFloat(), 0f).x
-                val to = (bounds(state.strokes.flatten()).center.x - width * at.scale / 2).coerceIn(0f, size.width - width * at.scale)
+                val to = (state.shift?.let { from + it * at.scale } ?: (bounds(state.strokes.flatten()).center.x - width * at.scale / 2)).coerceIn(0f, size.width - width * at.scale)
                 placed(Placement(at.scale, at.dx + to - from, at.dy)) {
                     drawPath(outline, Brand.Gold, alpha = 0.42f * show.value)
                     drawPath(outline, Brand.GoldDeep, alpha = show.value, style = Stroke(2.5.dp.toPx() / at.scale, join = StrokeJoin.Round))

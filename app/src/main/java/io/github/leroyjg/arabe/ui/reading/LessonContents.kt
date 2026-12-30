@@ -538,6 +538,7 @@ fun inkText(verdict: InkVerdict): String? = when (verdict) {
     }
     is InkVerdict.Wrong -> when (verdict.fault) {
         InkFault.OTHER_LETTER -> stringResource(R.string.reading_ink_other, verdict.other!!.called)
+        InkFault.OTHER_FORM -> stringResource(R.string.reading_ink_other_form, verdict.form!!.place.substringBefore(" :"))
         InkFault.MISSING_DOT -> counted(R.array.reading_ink_missing, verdict.dots)
         InkFault.EXTRA_DOT -> counted(R.array.reading_ink_extra, verdict.dots)
         InkFault.DOTS_ABOVE -> pluralStringResource(R.plurals.reading_ink_above, verdict.dots)
