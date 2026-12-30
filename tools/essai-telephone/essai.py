@@ -586,6 +586,7 @@ class Essai:
             if "Révision terminée !" in vu:
                 break
             if "Je savais" in vu:
+                Path(f"carte-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.voir("Je savais", toucher=True)
             elif "Continuer" in vu:
                 self.voir("Continuer", toucher=True)
