@@ -6,6 +6,7 @@
     python3 tools/essai-telephone/essai.py essayer   loura.apk [26|30]
     python3 tools/essai-telephone/essai.py lire      loura.apk [26|30]
     python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
+    python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -16,6 +17,9 @@ jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première
 vraiment la lettre, en l'écrivant cinq fois puis de mémoire : l'app doit la reconnaître, et refuser un gribouillis), revient le lendemain par la petite fenêtre du jour réviser ses cartes,
 passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa fiche (photos :
 hamza-*.png). Le parcours entier ne s'ouvre qu'après deux leçons : la seconde est inscrite d'office dans la base. Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
+
+« mot » joue la leçon 5 du premier chapitre : une erreur en route dans « Touche les syllabes… » (« Réussi, avec une erreur »), puis un mot entier écrit au doigt,
+jugé « Non » : les deux reviennent à la fin (photos : erreur-*.png, mot-*.png).
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
@@ -458,6 +462,92 @@ class Essai:
                     self.voir(chose["ar"], toucher=True)
             self.voir("Continuer", toucher=True)
 
+    def mot(self) -> None:
+        contenu = RACINE / "app/src/main/assets/content/lire"
+        formes = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))
+        ecrans = json.loads((contenu / "c01.json").read_text(encoding="utf-8"))["lessons"][4]["screens"]
+        net = lambda texte: re.sub(r"\{ar\|([^}]*)}", r"\1", texte)
+        self.inscrire("lire.c01.l01", "lire.c01.l02", "lire.c01.l03", "lire.c01.l04")
+        self.voir("Commencer", toucher=True)
+        rates = []
+
+        def jouer(e: dict, reprise: bool) -> None:
+            sorte = e["type"]
+            if sorte == "note":
+                self.voir(net(e["title"]))
+            elif sorte == "trace":
+                for f in e["forms"]:
+                    self.voir("Trace de mémoire")
+                    self.ecrire(formes[f])
+                    self.voir("Vérifier", toucher=True)
+            elif sorte == "same":
+                self.voir("Pareil ou différent ?")
+                self.voir("Pareil" if e["first"] == e["second"] else "Différent", toucher=True)
+            elif sorte == "listen":
+                self.voir("Qu'entends-tu ?")
+                self.voir(e["choices"][0], toucher=True)
+            elif sorte == "see":
+                # Les sons sont mélangés : le premier, juste ou non.
+                self.voir("Comment ça se lit ?")
+                self.voir("1", toucher=True)
+                self.voir("Vérifier", toucher=True)
+                if "Ce n'est pas ça" in self.voir("Continuer") and not reprise:
+                    rates.append(e)
+            elif sorte == "find":
+                self.voir(net(e["ask"]))
+                cases = [(x, y) for texte, x, y in self.t.ecran() if texte in e["cells"]]
+                if len(cases) != len(e["cells"]):
+                    self.echec(f"{len(cases)} cases au lieu de {len(e['cells'])}")
+                for k in e["hits"][:1] + ([] if reprise else [1]) + e["hits"][1:]:
+                    self.t.sh(f"input tap {cases[k][0]} {cases[k][1]}")
+                    time.sleep(1)
+                if not reprise:
+                    if "Ce n'est pas ça" in self.voir("Réussi, avec une erreur"):
+                        self.echec("tout est trouvé, et l'app dit « Ce n'est pas ça »")
+                    Path(f"erreur-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                    self.dire("tout trouvé après une erreur : « Réussi, avec une erreur »")
+                    rates.append(e)
+            elif sorte == "build":
+                self.voir("Écris ce que tu entends")
+                for morceau in e["parts"]:
+                    self.voir(morceau, toucher=True)
+                self.voir("Vérifier", toucher=True)
+            elif sorte == "read":
+                self.voir("Lis à voix haute")
+                for chose in e["items"]:
+                    self.voir(chose["ar"], toucher=True)
+            elif sorte == "ask":
+                self.voir(net(e["ask"]))
+                self.voir(e["choices"][0], toucher=True)
+            elif sorte == "word":
+                self.voir("Écris ce mot au doigt")
+                g, h, d, b = self.t.zones["Zone où tracer au doigt"]
+                large, haut = d - g, b - h
+                ici = lambda p: (round(g + p[0] * large), round(h + p[1] * haut))
+                for trait in ([(0.86, 0.36), (0.84, 0.5), (0.74, 0.54), (0.62, 0.54), (0.6, 0.4), (0.59, 0.16)], [(0.5, 0.38), (0.48, 0.52), (0.34, 0.55), (0.2, 0.52), (0.17, 0.38)]):
+                    self.glisser([ici((a + (c - a) * k / 4, u + (v - u) * k / 4)) for (a, u), (c, v) in zip(trait, trait[1:]) for k in range(5)])
+                for p in ((0.75, 0.66), (0.34, 0.68)):
+                    self.t.sh("input tap {} {}".format(*ici(p)))
+                self.voir("Comparer", toucher=True)
+                self.voir("As-tu bien écrit le mot ?")
+                Path(f"mot-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                self.voir("Oui" if reprise else "Non", toucher=True)
+                self.dire("le mot écrit au doigt, " + ("jugé bon" if reprise else "jugé faux"))
+                if not reprise:
+                    rates.append(e)
+                return
+            self.voir("Continuer", toucher=True)
+
+        for e in ecrans:
+            jouer(e, reprise=False)
+        for e in rates:
+            self.voir("Exercice repris")
+            jouer(e, reprise=True)
+        self.voir("Leçon terminée !")
+        self.dire(f"ce qui était raté est revenu à la fin : {', '.join(e['type'] for e in rates)}")
+        self.sans_plantage()
+        print("TOUT VA BIEN")
+
     def tracer(self, forme: dict, rang: int | None = None) -> None:
         """Suit les traits de [forme] au doigt (ou le seul trait [rang]), par petits glissés : l'encre attend là où le précédent s'est arrêté."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
@@ -561,6 +651,12 @@ def main() -> None:
         essai.voir("Ta première lettre")
         essai.inscrire("lire.c01.l01", "lire.c01.l02")
         essai.hamza()
+    elif ordre == "mot":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Pas encore", toucher=True)
+        essai.voir("Ta première lettre")
+        essai.mot()
     elif ordre == "pile":
         Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])
     elif ordre == "eteindre":

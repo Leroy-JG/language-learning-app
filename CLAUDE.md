@@ -119,7 +119,7 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
   changement d'interface. Après chaque push, vérifier que la CI passe (outil GitHub `actions_list` / `get_job_logs`).
 - `core/` est compilé avec `allWarningsAsErrors` : pas d'avertissement toléré.
 - Noms de tests Kotlin entre backticks : pas de `:` ni de `%`.
-- **Un écran nouveau s'essaie sur le téléphone virtuel avant d'être publié** (`tools/essai-telephone/essai.py essayer` et `lire`) : l'aperçu sur ordinateur ne
+- **Un écran nouveau s'essaie sur le téléphone virtuel avant d'être publié** (`tools/essai-telephone/essai.py essayer`, `lire` et `mot`) : l'aperçu sur ordinateur ne
   voit pas tout. Le 28 décembre, l'app plantait dès l'ouverture à cause d'une accolade `}` non protégée dans un `Regex` : l'ordinateur l'accepte, Android
   non (contrôlé depuis par `AndroidRegexTest`).
 - Piège de l'outil Write : il transforme les échappements ` ` en caractères réels ; dans
