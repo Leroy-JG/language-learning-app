@@ -50,14 +50,15 @@ def sons(texte: str) -> list[str]:
     return [s for m in phones(texte) if m for s in m]
 
 
-def ruses(texte: str, fautes: list) -> list[str]:
+def ruses(texte: str, fautes: list) -> list[str | tuple[str, int, int]]:
     """D'autres écritures du mot, quand la voix s'obstine à le lire comme un mot plus courant.
 
     Pour une voyelle fausse, la même voyelle écrite longue (مِلْتُنَّ → مِيلْتُنَّ : la voix ne peut plus lire « maltunna », et le
     juge garde la prise où elle s'entend brève) ; pour une lettre qui devrait être doublée, la lettre écrite deux fois
     (فَهِّمِي → فَهْهِمِي, même prononciation) ; pour un tanwin, son nūn écrit (أَبٌ → أَبُنْ) ; pour une voyelle longue dite brève, un
-    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ) ; pour un ج dit « g », le mot dit trois fois de suite (`dernier` garde
-    le troisième), l'alif du début écrit autrement (اِجْلِسْ → إِجْلِسْ), une autre ponctuation, ou la voyelle d'avant écrite longue.
+    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ) ; pour un ج dit « g », l'alif du début écrit autrement (اِجْلِسْ →
+    إِجْلِسْ), une autre ponctuation, la voyelle d'avant écrite longue, ou le mot dit en compagnie, entre deux silences : trois fois de suite, après « oui, »,
+    avant « , Khâlid. » (alors un triplet : le texte, combien de morceaux on doit entendre, et lequel garder).
     """
     juste, r = sons(texte), []
     longue = {"\u064e": "ا", "\u064f": "و", "\u0650": "ي"}
@@ -68,7 +69,8 @@ def ruses(texte: str, fautes: list) -> list[str]:
         rang = int(ou.rsplit(" ", 1)[1])
         if question == "djim":
             autres = [x for x in ("إ" + texte[1:], "ٱ" + texte[1:]) if texte.startswith("اِ") and sons(x) == juste] + [texte.rstrip(".") + fin for fin in ("!", "،")]
-            r += [x for y in autres for x in (f"{texte}، {texte}، {texte}.", y)] if " " not in texte else autres
+            ensemble = [(f"{texte}، {texte}، {texte}.", 3, 2), (f"نَعَمْ، {texte}.", 2, 1), (f"{texte}، يَا خَالِدُ.", 2, 0)]
+            r += [x for k, y in enumerate(autres) for x in (ensemble[k % 3], y)] if " " not in texte else autres
         for k, c in enumerate(texte):
             if question == "djim" and c in longue and rang and juste[rang - 1] in ("a", "i", "u"):
                 essai = texte[:k + 1] + longue[c] + texte[k + 1:]
@@ -96,16 +98,16 @@ def ruses(texte: str, fautes: list) -> list[str]:
     return r
 
 
-def dernier(wav: bytes) -> bytes | None:
-    """Le troisième mot de « اِجْلِسْ، اِجْلِسْ، اِجْلِسْ. », dit en entier entre deux silences ; None si l'on n'entend pas trois mots."""
+def morceau(wav: bytes, combien: int, rang: int) -> bytes | None:
+    """Un mot dit en entier entre deux silences (le troisième de « اِجْلِسْ، اِجْلِسْ، اِجْلِسْ. ») ; None si l'on n'entend pas [combien] morceaux."""
     with wave.open(io.BytesIO(wav)) as w:
         hz, x = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), np.int16)
     e = niveaux(x.astype(np.float32), hz)
     fort = np.where(e > np.percentile(e, 98) - 32)[0]
     mots = np.split(fort, np.where(np.diff(fort) > 16)[0] + 1)  # une consonne qui se ferme se tait moins longtemps
-    if len(mots) != 3 or min(len(m) for m in mots) < 0.6 * max(len(m) for m in mots):
+    if len(mots) != combien or combien == 3 and min(len(m) for m in mots) < 0.6 * max(len(m) for m in mots):
         return None
-    y = x[max(0, mots[2][0] - 6) * hz // 100:(mots[2][-1] + 14) * hz // 100].astype(np.float32)
+    y = x[max(0, mots[rang][0] - 6) * hz // 100:(mots[rang][-1] + 14) * hz // 100].astype(np.float32)
     y[-hz // 33:] *= np.linspace(1, 0, len(y[-hz // 33:]))
     sortie = io.BytesIO()
     with wave.open(sortie, "wb") as w:
@@ -154,11 +156,14 @@ def main() -> int:
             rythme = f"{int(e['rate'].rstrip('%')) + (n + 1) // 2 * (1 if n % 2 else -1)}%"
             n += 1
             try:
-                liste = texte.startswith(f"{e['text']}، ")
-                son = g.synthese(session, cle, compteur, {**e, "text": texte, "rate": rythme}, "wav" if liste else "webm")
-                if liste and (son := dernier(son)) is None:
-                    continue
-                essai.write_bytes(g.en_opus(son) if liste else son)
+                if isinstance(texte, tuple):
+                    son = morceau(g.synthese(session, cle, compteur, {**e, "text": texte[0], "rate": rythme}, "wav"), *texte[1:])
+                    if son is None:
+                        continue
+                    son = g.en_opus(son)
+                else:
+                    son = g.synthese(session, cle, compteur, {**e, "text": texte, "rate": rythme}, "webm")
+                essai.write_bytes(son)
             except RuntimeError as erreur:
                 if "trop d'échecs" not in str(erreur):
                     raise

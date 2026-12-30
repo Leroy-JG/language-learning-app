@@ -265,7 +265,7 @@ def chapitre_3() -> Chapitre:
     l.trace("ya", memoire=True)
 
     l = c.lecon("L'oreille : court ou long ?", "ear")
-    l.note("Trois voyelles courtes, trois voyelles longues", "Les longues s'écrivent avec alif ({ar|ا}), yâ' ({ar|ي}) ou wâw ({ar|و}). Elles durent à peu près deux fois plus longtemps.",
+    l.note("Trois voyelles courtes, trois voyelles longues", "Les longues s'écrivent presque toujours avec alif ({ar|ا}), yâ' ({ar|ي}) ou wâw ({ar|و}). Elles durent à peu près deux fois plus longtemps.",
            [("بَ", "courte"), ("بَا", "longue")], [("بِ", "courte"), ("بِي", "longue")], [("بُ", "courte"), ("بُو", "longue")])
     l.pareil("مَ", "مَا", "Le second a une voyelle longue.")
     l.pareil("دُو", "دُو")

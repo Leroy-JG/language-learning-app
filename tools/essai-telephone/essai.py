@@ -163,6 +163,14 @@ class Essai:
         self.echec(f"« {' » ou « '.join(cherches)} » n'apparaît pas")
         return []
 
+    def bulle(self, bouton: str, texte: str) -> None:
+        """Touche [bouton] jusqu'à lire sa bulle : elle ne reste que quelques secondes, parfois moins que le téléphone virtuel n'en met à lire son écran."""
+        for _ in range(20):
+            self.voir(bouton, toucher=True)
+            if any(texte in t for t, _, _ in self.t.ecran()):
+                return
+        self.echec(f"« {texte} » n'apparaît pas")
+
     def toucher(self, ecran, texte: str) -> None:
         for t, x, y in ecran:
             if t == texte or (len(texte) > 12 and texte in t):
@@ -226,8 +234,7 @@ class Essai:
         self.voir("Ta première lettre")
         if any(t in ("Voir tout le parcours", "Tes premiers mots") for t, _, _ in self.t.ecran()):
             self.echec("la toute première ouverture montre autre chose que la première lettre")
-        self.voir("Réviser", toucher=True)
-        self.voir("Finis ta première leçon pour ouvrir cet écran.")
+        self.bulle("Réviser", "Finis ta première leçon pour ouvrir cet écran.")
         self.dire("l'accueil n'a qu'une carte, et Réviser dit pourquoi il est fermé")
         self.voir("Commencer", toucher=True)
         self.premiere_lecon()
