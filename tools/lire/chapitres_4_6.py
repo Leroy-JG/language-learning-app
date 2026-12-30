@@ -58,9 +58,9 @@ def chapitre_4() -> Chapitre:
            [("دَلَّ", "« dal-la »"), ("سُكَّرٌ", "« souk-karoun »")])
     l.ecoute("سُكَّرٌ سُكَرٌ", "La chadda : on appuie sur kâf ({ar|ك}).")
     l.ecoute("دَلَّ دَلَ")
-    l.note("Où va la voyelle ?", "La fatha et la damma se posent au-dessus de la chadda. La kasra se glisse juste dessous, entre elle et la lettre.",
+    l.note("Où va la voyelle ?", "La fatha et la damma se posent au-dessus de la chadda. La kasra se glisse juste dessous, entre elle et la lettre ; certains livres la laissent sous la lettre.",
            [("لَّ", "chadda et fatha"), ("لُّ", "chadda et damma"), ("لِّ", "chadda et kasra")])
-    l.question("Quels signes porte cette lettre ?", "Chadda et kasra", "Chadda et fatha", "Soukoûn et kasra", ar="بِّ", pourquoi="Le trait est sous la chadda, même s'il reste au-dessus de la lettre : c'est une kasra.")
+    l.question("Quels signes porte cette lettre ?", "Chadda et kasra", "Chadda et fatha", "Soukoûn et kasra", ar="بِّ", pourquoi="Le trait est sous la chadda : c'est une kasra, même au-dessus de la lettre.")
     l.ecoute("سَيِّدٌ سَيَّدٌ", "Le trait est sous la chadda : c'est une kasra.")
     l.vois("رَبٌّ كُلٌّ جَدٌّ")
     l.assemble("سُ كَّ رٌ", "كَ", fr="du sucre")
@@ -177,7 +177,7 @@ def chapitre_5() -> Chapitre:
 
     l = c.lecon("La tâ' marboûta, à la fin des mots", "letter", "ة", "tamarbuta")
     l.lettre("tamarbuta", "سَمَكَةٌ", "Le corps de hâ' ({ar|ه}), avec les deux points de tâ' ({ar|ت}).")
-    l.note("Seulement à la fin", "On ne la trouve qu'au bout d'un mot, après une fatha. Elle se dit « t ». Si l'on s'arrête dessus, il ne reste qu'un léger souffle.", [("سَنَةٌ", "« sanatoun »"), ("سَمَكَةٌ", "« samakatoun »")])
+    l.note("Seulement à la fin", "On ne la trouve qu'au bout d'un mot, après une fatha ou un alif. Elle se dit « t ». Si l'on s'arrête dessus, il ne reste qu'un léger souffle.", [("سَنَةٌ", "« sanatoun »"), ("سَمَكَةٌ", "« samakatoun »")])
     l.formes("tamarbuta")
     l.trace("tamarbuta", "seule fin")
     l.cherche("tamarbuta", f"ة ه {T}ة ت {T}ه ة {T}ت م {T}ة")

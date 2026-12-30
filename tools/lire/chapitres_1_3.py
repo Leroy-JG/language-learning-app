@@ -188,7 +188,7 @@ def chapitre_2() -> Chapitre:
     l.trouve("Touche les lettres qui portent un soukoûn", "نْ بَ مْ لُ تْ دِ بْ مُ", "نْ مْ تْ بْ")
     l.note("Une fille", "Noûn ({ar|ن}) porte un soukoûn : « bine », puis « toun ».", [("بِنْتٌ", "« bine-toun »")])
     l.assemble("بِ نْ تٌ", "دَ", fr="une fille")
-    l.note("Leurs noms en arabe", "Les quatre petits signes que tu connais s'écrivent ainsi.", tuiles("fatha kasra damma soukoun"))
+    l.note("Leurs noms en arabe", "Fatha, kasra, damma, soukoûn : voici comment on les écrit.", tuiles("fatha kasra damma soukoun"))
     l.glisse()
     l.question("Que veut dire le soukoûn ?", "Pas de voyelle", "« ou »", "« oun »", ar="نْ", api="|u|un")
     l.ecoute("بَلْ بَلَ", "Le soukoûn : pas de voyelle après lâm ({ar|ل}).")

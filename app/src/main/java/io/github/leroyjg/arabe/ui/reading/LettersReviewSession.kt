@@ -233,17 +233,20 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     }
 }
 
-/** Le nom arabe d'un signe, comme il se dit et comme il s'écrit, puis ce qu'il fait dire. Celui qui n'a pas de nom à lui (« aï ») n'a que cela. */
+/**
+ * Le nom arabe d'un signe, comme il se dit et comme il s'écrit ([script] : pas dans une question, son nom porte parfois ce signe), puis ce qu'il fait dire ([does]).
+ * Celui qui n'a pas de nom à lui (« aï ») n'a que cela.
+ */
 @Composable
-private fun SignName(sign: Sign) {
+private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
     val scheme = MaterialTheme.colorScheme
     val name = sign.arabicName
     Column {
         Prose(name ?: sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
         Phonetic(if (name == null) sign.ipa else sign.arabicIpa, size = 16.sp, align = TextAlign.Start)
         if (name != null) {
-            sign.script?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            sign.script?.takeIf { script }?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }
+            if (does) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Prose(sign.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start)
                 Phonetic(sign.ipa, size = 14.sp)
             }
@@ -263,7 +266,7 @@ private fun Heard(question: ReadingQuestion, sound: String, word: String?, readi
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (name != null) reading.playAll(listOf(name, sound)) else reading.play(sound) }
         if (named || answered) {
-            if (letter != null) LetterName(letter) else SignName(question.card.sign!!)
+            if (letter != null) LetterName(letter) else SignName(question.card.sign!!, script = answered, does = answered || question.stage == ReadingStage.NEW)
         }
     }
     if (word != null) {

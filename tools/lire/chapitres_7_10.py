@@ -454,7 +454,7 @@ def chapitre_10() -> Chapitre:
     l.lis("رَنَّ الْجَرَسُ.=La sonnette a sonné.", "أَنَا جَوْعَانُ.=J'ai faim.")
 
     l = c.lecon("Lis un petit dialogue", "read", "أَنَا")
-    l.note("Un alif qui se dit « i »", "Au tout début d'une phrase, l'alif de {ar|اِسْمٌ}, « un nom », porte une kasra : on le dit « i ».", [("اِسْمٌ", "« ismoun »")])
+    l.note("Un alif qui se dit « i »", "L'alif de {ar|اِسْمٌ}, « un nom », est aussi une hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}). Quand on commence par ce mot, elle porte une kasra : on la dit « i ».", [("اِسْمٌ", "« ismoun »")])
     l.lis("مَنْ بِالْبَابِ؟=Qui est à la porte ?")
     l.lis("أَهْلًا وَسَهْلًا.=Bienvenue.", "كَيْفَ حَالُكَ؟=Comment vas-tu ?")
     l.lis("الْحَمْدُ لِلَّهِ.=La louange est à Allah.", "مَا اسْمُكَ؟=Quel est ton nom ?")
@@ -480,7 +480,7 @@ def chapitre_10() -> Chapitre:
     l.vois("مٍ مٌ مًا")
     l.noms("fathatayn kasratayn dammatayn chadda soukoun", "arabe")
     l.glisse()
-    l.lis("فَتْحَةٌ", "كَسْرَةٌ", "ضَمَّةٌ", "تَنْوِينٌ")
+    l.lis("فَتْحَةٌ=une fatha", "كَسْرَةٌ=une kasra", "ضَمَّةٌ=une damma", "تَنْوِينٌ=un tanwîn")
     l.glisse()
     l.assemble("طَ ا ئِ رَ ةٌ", "تَ ءِ")
     l.pareil("ذَ", "زَ", "Le premier se dit la langue entre les dents.")

@@ -163,7 +163,7 @@ SIGNES = [
     S("shadda_i", "on appuie", "chadda et kasra", "Avec la chadda, la kasra se met le plus souvent juste sous elle, au-dessus de la lettre.",
       mots("سَيِّدٌ/سَيَّدٌ/سَيُّدٌ | جَيِّدٌ/جَيَّدٌ/جَيُّدٌ | رَتِّبْ/رَتَّبْ/رَتُّبْ/رَتِبْ | مُدَرِّسٌ/مُدَرَّسٌ/مُدَرُّسٌ/مُدَرِسٌ")),
     S("shadda_ou", "on appuie", "chadda et damma", "On appuie sur la lettre, puis vient la damma, ou dammatayn à la fin d'un mot.",
-      mots("رَبٌّ/رَبٌ/رَبَّ/رَبِّ | كُلٌّ/كُلٌ/كُلَّ/كُلِّ | جَدٌّ/جَدٌ/جَدَّ/جَدِّ | سِنٌّ/سِنٌ/سِنَّ/سِنِّ | سِرٌّ/سِرٌ/سِرَّ/سِرِّ")),
+      mots("يَمُرُّ/يَمُرُ/يَمُرَّ/يَمُرِّ | يَرُدُّ/يَرُدُ/يَرُدَّ/يَرُدِّ | يَدُلُّ/يَدُلُ/يَدُلَّ/يَدُلِّ | يَرِنُّ/يَرِنُ/يَرِنَّ/يَرِنِّ | نَوَدُّ/نَوَدُ/نَوَدَّ/نَوَدِّ")),  # une vraie damma : {ar|رَبٌّ} porte dammatayn
     S("petit_alif", "le petit alif", "l'alif khandjariyya", "Un petit {ar|ا} au-dessus : un « a » long, comme avec un vrai {ar|ا}.", mots("هٰذَا | ذٰلِكَ | هٰذِهِ | لٰكِنْ"), False, api="aː"),
     S("article_lune", "{ar|ال} : on entend le « l »", "lâm qamariyya", "Devant cette lettre, le « l » se dit : « al- ».", mots("الْبَيْتُ | الْقُرْآنُ | الْكُتُبُ | الْكَلَامُ | الْيَمَنُ | الْهِنْدُ"), False, api="ʔal"),
     S("article_soleil", "{ar|ال} : le « l » se tait", "lâm chamsiyya", "Une chadda sur la lettre d'après : le « l » ne se dit pas, on appuie sur elle.",
