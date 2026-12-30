@@ -130,7 +130,7 @@ class ReadingCourseTest {
         for (name in listOf("fatha", "kasra", "damma", "soukoûn", "chadda", "dammatayn", "fathatayn", "kasratayn", "tanwîn", "madd", "madda", "khandjariyya", "qamariyya", "chamsiyya", "hamzat al-wasl")) {
             assertTrue(Regex("(?i)(?<![\\p{L}])$name(?![\\p{L}])").containsMatchIn(texts), name)
         }
-        for (script in listOf("شَدَّة", "سُكُون", "تَنْوِين", "مَدَّة", "حَرَكَات", "هَمْزَةُ\u00a0الْوَصْل", "لَام\u00a0قَمَرِيَّة", "لَام\u00a0شَمْسِيَّة")) assertTrue(script in texts, script)
+        for (script in listOf("شَدَّة", "سُكُون", "تَنْوِين", "مَدَّة", "حَرَكَات", "هَمْزَةُ الْوَصْل", "لَام قَمَرِيَّة", "لَام شَمْسِيَّة")) assertTrue(script in texts, script)
     }
 
     /** « On ne questionne pas assez sur les lettres dans une forme » : chaque forme est au moins une fois à reconnaître, ou à choisir, hors de son simple tracé. */

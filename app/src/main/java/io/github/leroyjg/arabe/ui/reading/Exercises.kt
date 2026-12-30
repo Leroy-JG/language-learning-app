@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -67,6 +68,7 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
 import io.github.leroyjg.arabe.ui.activity.TokenChip
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
@@ -382,8 +384,11 @@ private val NAME_AND_SCRIPT = Regex("([^{]+), \\{ar\\|([^}]*)\\}")
 /** De l'arabe seul s'écrit en grand ; un texte français reste un texte, avec sa phonétique s'il dit comment se lit de l'arabe ; un nom a son écriture dessous. */
 @Composable
 private fun Mixed(text: String, ipa: String?, big: TextUnit) {
-    // Un signe montré seul (« ◌َ ») est tout petit : il s'écrit bien plus grand, sans agrandir sa case.
-    if (text.startsWith('\u25cc')) return Box(Modifier.height(54.dp), contentAlignment = Alignment.Center) { Script(text, big * 1.8f, Modifier.wrapContentHeight(unbounded = true)) }
+    // Un signe montré seul (« ◌َ ») est tout petit : il s'écrit bien plus grand. Sa ligne, presque vide, ne compte pas : seule compte la place du signe.
+    if (text.startsWith('\u25cc')) {
+        val place = with(LocalDensity.current) { (big * 1.75f * LocalReadingPrefs.current.arabicScale).toDp() }
+        return Box(Modifier.height(place), contentAlignment = Alignment.Center) { Script(text, big * 1.8f, Modifier.wrapContentHeight(unbounded = true)) }
+    }
     if (ARABIC.containsMatchIn(text) && "{ar|" !in text) return Script(text, big)
     val (name, script) = remember(text) { NAME_AND_SCRIPT.matchEntire(text)?.destructured?.let { (n, s) -> n to s } ?: (text to null) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
