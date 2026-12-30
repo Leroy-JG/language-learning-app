@@ -109,6 +109,12 @@ object Lire {
             val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
             repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
             o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }
+            // « vrai » : un dessin de l'utilisateur, au long trait de liaison (HandwritingTest).
+            if ("vrai" in o) {
+                real(course.shapes.getValue((lesson.screens[index] as TraceScreen).forms[0]), REAL.getValue((lesson.screens[index] as TraceScreen).forms[0]))
+                // La lecture du dessin se fait à côté, en vrai temps.
+                tap("Vérifier"); pump(100); Thread.sleep(500); pump(1500)
+            }
             // De mémoire : « ecrit », « ecrit-sans-point », ou « ecrit-ن » (une autre lettre), puis « Vérifier ».
             o.firstOrNull { it.startsWith("ecrit") }?.let { how ->
                 val screen = lesson.screens[index]
@@ -125,24 +131,13 @@ object Lire {
                         println("  fini : ${vm(id).result?.run { "$firstTryCorrect/$exerciseCount" }}")
                     }
                 } else if (screen is WriteScreen) {
-                    fun line(times: Int, of: Int) = repeat(times) { hand(screen.form, screen.form, true); tap(if (it == of - 1) "Terminé" else "Encore une fois"); pump(900) }
-                    val wrong = how == "ecrit-sans-point" || how.drop(6).length == 1
-                    if (!wrong) line(how.drop(5).toIntOrNull() ?: 5, screen.times)
-                    else {
-                        hand(screen.form, how.drop(6).takeIf { it.length == 1 }?.let { it + screen.form.drop(1) } ?: screen.form, dots = how != "ecrit-sans-point"); tap("Encore une fois"); pump(1500)
-                        // « encore » : l'essai faux est refait, la leçon continue, et la lettre revient à la fin.
-                        if ("encore" in o) {
-                            shot("$tag-avant")
-                            tap("Continuer"); pump(900)
-                            line(5, 5); tap("Continuer"); pump(1500)
-                            skip(id, lesson.screens.size - index - 1); pump(4500)
-                            println("  repris : ${vm(id).isRetry} ${(vm(id).screen as? WriteScreen)?.times} fois")
-                            shot("$tag-repris")
-                            line(2, 2); shot("$tag-refait")
-                            tap("Continuer"); pump(2500)
-                            println("  fini : ${vm(id).result?.run { "$firstTryCorrect/$exerciseCount" }}")
-                        }
+                    // « ecrit3 » : deux essais rangés, le troisième encore sous le doigt.
+                    val times = how.drop(5).toIntOrNull() ?: screen.times
+                    repeat(times) {
+                        hand(screen.form, screen.form, true)
+                        if (it < times - 1) { tap("Encore une fois"); pump(900) }
                     }
+                    pump(400)
                 } else {
                     val forms = (screen as TraceScreen).forms
                     fun write(form: String, other: String = form, dots: Boolean = true) { hand(form, other, dots); tap("Vérifier"); pump(1500) }
@@ -189,6 +184,27 @@ object Lire {
             x = left + if (after) 10f else -40f
         }
     }
+
+    private fun SkikoComposeUiTest.real(shape: LetterShape, strokes: List<List<Int>>) {
+        val pad = onNode(hasContentDescription("Zone où tracer", substring = true))
+        val area = pad.fetchSemanticsNode().size.let { androidx.compose.ui.geometry.Size(it.width.toFloat(), it.height.toFloat()) }
+        val at = density.page(shape, area, null, 0f)
+        strokes.forEach { s ->
+            val points = s.chunked(2).map { (x, y) -> at.onScreen(x.toFloat(), y.toFloat()) }
+            pad.performTouchInput { down(points[0]); points.drop(1).forEach { moveTo(it) }; up() }
+            pump(120)
+        }
+    }
+
+    private val REAL = mapOf(
+        "ن.debut" to listOf(
+            listOf(225, -314, 218, -294, 210, -271, 204, -247, 200, -223, 198, -198, 200, -173, 206, -150, 217, -128, 229, -107, 239, -85, 238, -61, 220, -44, 200, -31, 178, -20, 155, -14, 130, -10, 105, -8, 79, -6, 54, -5, 28, -5, 4, -2, -21, -2, -45, -9, -70, -10, -94, -14, -119, -18, -143, -14, -168, -13, -194, -12, -219, -10, -244, -6, -267, 1, -284, 13),
+            listOf(242, -419, 246, -415),
+        ),
+        "ل.debut" to listOf(
+            listOf(183, -447, 181, -423, 181, -397, 179, -372, 178, -346, 180, -321, 183, -296, 188, -272, 193, -248, 199, -225, 200, -200, 193, -176, 175, -158, 156, -141, 137, -123, 116, -110, 95, -99, 72, -91, 51, -78, 28, -70, 4, -64, -19, -59, -44, -54, -69, -53, -94, -56, -120, -58, -145, -61, -167, -65),
+        ),
+    )
 
     /** Écrit [other] à main levée sur la page de [form]. */
     private fun SkikoComposeUiTest.hand(form: String, other: String, dots: Boolean) {
@@ -268,8 +284,8 @@ object Lire {
                     (session.question as? DrawQuestion)?.let { q ->
                         val sure = drawn++ % 2 == 0
                         // Faux : les points oubliés, ou une autre lettre quand celle-ci n'en a pas.
-                        val dotted = course.shapes.getValue(q.shape).dots.isNotEmpty()
-                        hand(q.shape, if (sure || dotted) q.shape else "ب.seule", dots = sure || !dotted)
+                        val dotted = course.shapes.getValue(q.form.trace).dots.isNotEmpty()
+                        hand(q.form.trace, if (sure || dotted) q.form.trace else "ب.seule", dots = sure || !dotted)
                         tap("Vérifier"); pump(1600)
                         shot("$tag-$i-${if (sure) "juste" else "faux"}")
                     }

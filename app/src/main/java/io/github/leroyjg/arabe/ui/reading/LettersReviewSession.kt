@@ -72,6 +72,7 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.rememberReadingTimer
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
 
 /** Une séance de Réviser les lettres. Une carte ratée revient une fois, à la fin, sans être notée de nouveau. */
@@ -185,7 +186,8 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
     var hinted by remember { mutableStateOf(false) }
     val letter = question.card.letter
     val sound = letter?.soundOf(question.card.form) ?: question.ar
-    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.play(sound) }
+    // Un signe se lit, puis son nom se dit.
+    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.playAll(listOf(sound) + question.card.sign?.nameSounds.orEmpty()) }
     val done = { known: Boolean ->
         session.answer(known, hinted)
         session.next()
@@ -198,7 +200,7 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
             }
         },
     ) {
-        Ask(stringResource(if (letter == null) R.string.reading_say_sign else if (letter.askedByName) R.string.reading_say_name else R.string.reading_say_letter))
+        Ask(stringResource(if (letter == null) (if (question.card.sign?.arabicName != null) R.string.reading_say_sign else R.string.reading_say_aloud) else if (letter.askedByName) R.string.reading_say_name else R.string.reading_say_letter))
         Surface(shape = CardShape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
             Box(Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) { Script(question.ar, if (question.ar.length > 9) 48.sp else 96.sp) }
         }
@@ -231,17 +233,22 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     }
 }
 
-/** Ce que fait un signe, puis son nom arabe, avec leur phonétique. */
+/**
+ * Le nom arabe d'un signe, comme il se dit et comme il s'écrit ([script] : pas dans une question, son nom porte parfois ce signe), puis ce qu'il fait dire ([does]).
+ * Celui qui n'a pas de nom à lui (« aï ») n'a que cela.
+ */
 @Composable
-private fun SignName(sign: Sign) {
+private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
     val scheme = MaterialTheme.colorScheme
+    val name = sign.arabicName
     Column {
-        Prose(sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
-        Phonetic(sign.ipa, size = 16.sp, align = TextAlign.Start)
-        sign.arabicName?.let {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-                Phonetic(sign.arabicIpa, size = 14.sp)
+        Prose(name ?: sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
+        Phonetic(if (name == null) sign.ipa else sign.arabicIpa, size = 16.sp, align = TextAlign.Start)
+        if (name != null) {
+            sign.script?.takeIf { script }?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }
+            if (does) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Prose(sign.name, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start)
+                Phonetic(sign.ipa, size = 14.sp)
             }
         }
     }
@@ -259,7 +266,7 @@ private fun Heard(question: ReadingQuestion, sound: String, word: String?, readi
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (name != null) reading.playAll(listOf(name, sound)) else reading.play(sound) }
         if (named || answered) {
-            if (letter != null) LetterName(letter) else SignName(question.card.sign!!)
+            if (letter != null) LetterName(letter) else SignName(question.card.sign!!, script = answered, does = answered || question.stage == ReadingStage.NEW)
         }
     }
     if (word != null) {
@@ -315,7 +322,8 @@ private fun ColumnScope.PickCard(question: PickQuestion, session: LettersSession
 @Composable
 private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession, reading: Reading, met: Set<String>) {
     val state = remember { DrawingState() }
-    val check = rememberInkCheck(state, question.shape, reading, met)
+    val form = question.form
+    val check = rememberInkCheck(state, form.trace, reading, met)
     val done = { known: Boolean ->
         session.answer(known)
         session.next()
@@ -338,7 +346,9 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
     ) {
         Ask(stringResource(R.string.reading_draw_letter))
         Heard(question, question.sound, question.word, reading, answered = state.compared, showMouth = false)
-        MemoryCard(state, reading.course.shapes.getValue(question.shape))
+        // Sous quelle forme l'écrire : une lettre n'en a jamais une seule.
+        Prose(form.place, style = MaterialTheme.typography.titleMedium)
+        MemoryCard(state, reading.course.shapes.getValue(form.trace))
     }
 }
 

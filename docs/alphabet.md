@@ -118,21 +118,32 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 
 | Sorte de leçon | Ce qu'on y fait |
 |---|---|
-| **Une lettre** | son nom et sa place dans l'alphabet, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres, **l'écrire cinq fois**, puis **écrire un mot entier** |
+| **Une lettre** | son nom et sa place dans l'alphabet, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, **écrire cinq fois chacune de ses formes** à différents moments, la reconnaître sous chaque forme, seule puis **dans de vrais mots**, puis **écrire un mot entier** |
 | **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
 | **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
 | **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
-| **Le bilan** | une vingtaine de questions sur le chapitre et les précédents |
+| **Le bilan** | il s'ouvre sur « Il est temps de vérifier ce que tu as appris dans ce chapitre », avec les lettres du chapitre à réentendre ; puis une vingtaine de questions sur le chapitre et les précédents |
 
 **Chaque leçon, sauf la première et les bilans, s'ouvre sur une lettre d'avant à écrire de mémoire** (demande de l'utilisateur : « c'est la répétition qui paye »).
 `cours.py` les choisit : une lettre revient après 1, 2, 4, 8… leçons.
+
+**Chaque lettre sous toutes ses formes** (demandes de l'utilisateur, 30 décembre : « on ne questionne pas assez sur les lettres dans une de leurs formes… c'est crucial dans l'écriture et la lecture »).
+`tools/lire/formes.py` ajoute à ce que disent les chapitres :
+- **les 112 formes s'écrivent cinq fois**, au plus trois lignes par leçon, jamais deux à la suite ; ce qui déborde passe à la leçon suivante (test `ReadingCourseTest`) ;
+- **dans la leçon de la lettre** : « Relie chaque forme à sa place », « Comment s'écrit la lettre bâ' à la fin d'un mot, attachée à la lettre d'avant ? », « Quelle est cette lettre ? », et une chasse dans de vrais mots, « Touche les
+  mots où tu vois cette lettre », au milieu de lettres qui lui ressemblent (les mots sont ceux des tomes 1 et 2 : on ne demande que de reconnaître la lettre, le mot ne se lit pas toujours en entier) ;
+- **ensuite, dans toutes les leçons**, une à trois questions sur les formes déjà vues, de plus en plus espacées, et « Où est la lettre thâ' dans ce mot ? ».
+Au total, 186 questions de plus sur les formes. On précise « attachée à la lettre d'avant » : à la fin d'un mot, après une orpheline, la lettre s'écrit seule.
+
+**Après une orpheline** (demande de l'utilisateur, 30 décembre), à chacune des six : la lettre suivante repart comme au début d'un mot s'il reste des lettres (`بابنا`), et s'écrit seule si c'est la dernière (`باب`). Les deux mots sont
+dessinés, cette lettre-là en couleur (figure `suite`).
 
 **Presque toutes les leçons finissent par un mot à écrire en entier, au doigt** (demande de l'utilisateur, 30 décembre), dès la leçon 5 du chapitre 1 : c'est là qu'on se demande si une lettre s'attache et
 quelle forme elle prend. Une cinquantaine de mots, un par leçon (`MOTS_AU_DOIGT`, `cours.py`) ; § 9.
 
 Exercices : écouter et choisir la lettre ; voir et choisir le son ; toucher partout la lettre entendue ; relier les formes d'une même lettre ; tracer ;
 pareil ou différent ; poser la voyelle entendue ; assembler des lettres qui s'attachent ; retrouver le mot entendu parmi trois mots qui se
-ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 heures en tout (visée, à mesurer avec de vrais débutants).
+ressemblent ; lire puis vérifier. La leçon d'une lettre dure 8 minutes environ depuis que toutes ses formes s'écrivent (10 au plus), les autres 4 à 5 : un peu plus de 7 heures en tout (calcul de l'app, à mesurer avec de vrais débutants).
 
 ### Chapitre par chapitre
 
@@ -183,6 +194,14 @@ On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 
 **10. Tu sais lire** — l'alphabet (6 leçons, pas de carte nouvelle)
 1. et 2. L'alphabet dans l'ordre, en deux fois, avec les noms  3. Toutes les formes
 4. Lire des phrases : `هٰذَا مَكْتَبٌ.`, `الْبَيْتُ هُنَا.`  5. Lire un petit dialogue  6. Le grand bilan, puis la porte du tome 1
+
+**Les signes par leur nom arabe** (demande de l'utilisateur, 30 décembre : « à la fin de tout ce cursus, il doit savoir c'est quoi kasratayn, damma, soukoûn, sans qu'on décrive ce que c'est en français »). Un signe
+se présente une fois par ce qu'il fait (« un petit trait au-dessus : « a » »), et son nom vient dans la même phrase ; ensuite on ne dit plus que le nom : fatha, kasra, damma, soukoûn, chadda, madd, dammatayn, fathatayn, kasratayn,
+tanwîn, alif khandjariyya, lâm qamariyya et lâm chamsiyya, hamzat al-wasl. Trois étapes :
+1. **en lettres latines**, dès la leçon du signe, puis dans les questions (« Comment s'appelle le signe posé sur cette lettre ? », « Relie chaque signe à son nom ») ;
+2. **en lettres latines avec l'arabe à côté** (`فَتْحَة`), à partir de « Leurs noms en arabe » (chapitre 2, leçon 4) ; l'élève les lit même en entier dès qu'il connaît leurs lettres (`سُكُونٌ` au chapitre 4, `فَتْحَةٌ` au 6, `ضَمَّةٌ` au 8) ;
+3. **en arabe seulement**, au bilan du chapitre 9 et au chapitre 10.
+Les noms sont dans `NOMS_DES_SIGNES` (`lettres.py`) ; dans Réviser, la carte d'un signe donne son nom, comme il se dit et comme il s'écrit, avant ce qu'il fait dire.
 
 **« Voyelle courte », « voyelle longue »** (demande de l'utilisateur, 30 décembre) : on les nomme ainsi dès que `ا` arrive (chapitre 1, leçon 4). `ا` ne sert qu'à cela pour l'instant : « Seule, elle n'a pas de
 son. Après un « a », elle l'allonge ». `و` et `ي` ont **deux rôles**, et c'est dit d'emblée : une vraie lettre, « w » ou « y », qui porte les petites voyelles comme les autres (`وَ وِ وُ`) ; ou une
@@ -248,7 +267,7 @@ La difficulté monte avec la carte (« en cours » : la mémoire tient au moins 
 | La carte est… | L'élève a | Il répond en |
 |---|---|---|
 | nouvelle | le nom et la voix | choisissant parmi 2, puis 4 lettres, sous n'importe laquelle des formes déjà vues |
-| en cours | le nom et la voix | traçant la lettre seule |
+| en cours | le nom et la voix | traçant la lettre, à chaque passage sous une autre de ses formes déjà vues (« au milieu d'un mot ») |
 | bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
 
 **Le schéma de la bouche** (demande de l'utilisateur), pour les 14 lettres qui en ont un :
@@ -366,6 +385,12 @@ Les 1 266 lectures brutes sont sur la branche `claude/lire-voix` (dossier `tools
 de « bâ' » ont été proposées à l'utilisateur le 29 décembre : `nom-ba.43.5` (dans l'app), `48.5` (plus longue), `35.3` (plus vive) et `29.4` (plus rapide).
 **Il a écouté les nouveaux noms à côté des anciens, le même jour, et préfère les nouveaux** (six ont encore été affinés juste après : `س ك ف ظ ة لا`).
 
+### Les noms des signes (30 décembre)
+
+Même règle : un nom est un mot, lu en entier (`فَتْحَةْ`, `سُكُونْ`, `هَمْزَةُ الْوَصْلْ`). `enregistrer.py --signes` en demande de huit à vingt-huit lectures, puis choisit : le juge phonétique y entend chaque son, et un second auditeur,
+qui ne sait pas ce qu'il écoute, écrit le nom. Deux particularités : à l'arrêt, la `ة` se dit « ah », ce qui allonge un peu le dernier « a » (ce n'est pas une faute) ; et le second auditeur croit entendre `مَادَّة`, un mot plus courant,
+quand la voix dit bien `مَدَّة` (mesuré : un « a » de 60 ms, un « d » de 200). Seize noms (`nom:fatha`…) et six mots nouveaux (`سُكُونٌ`, `فَتْحَةٌ`…).
+
 **Des voix humaines libres de droits ?** L'utilisateur en voulait. Ce qu'on a trouvé le 28 décembre :
 
 | Banque | Ce qu'elle a | Pourquoi elle ne sert pas |
@@ -387,7 +412,7 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 
 - La suite de l'essai de l'utilisateur, et l'avis du professeur sur `ض` (§ 3).
 - L'écoute de tous les sons par une oreille compétente (§ 6).
-- La vérification du tracé par de vraies mains (§ 9).
+- La vérification du tracé par de vraies mains : trois dessins de l'utilisateur seulement pour l'instant (§ 9).
 - Badges propres à ce monde : pas commencés.
 
 ## 9. Le tracé : par où commencer, dans quel sens
@@ -409,11 +434,12 @@ mêmes dessins que la police de l'app (jusqu'au petit bec à gauche de `ـهـ`)
 | `د ذ` | on part au-dessus de la ligne, on descend en biais, angle net, puis vers la gauche | [13] |
 | `ر ز` | on part en haut et on plonge sous la ligne, vers la gauche | [13] |
 | `و ف ق م` | la boucle **dans le sens des aiguilles d'une montre**, puis la queue | [13] [14] [18] |
-| `ـمـ ـم` | le trait qui arrive de la droite s'arrête au bord de la boucle ; puis la même boucle que `م`, depuis la gauche | [18] |
+| `مـ` | la boucle part d'en bas, à droite, monte et revient, puis le trait sort à gauche | [27] |
+| `ـمـ ـم` | **d'un seul geste** : le trait arrive de la droite, la boucle pend sous la ligne et tourne vers la gauche, puis on repart (la queue descend) | l'image de l'utilisateur, [27] [28] |
 | `س ش` | les dents de droite à gauche, chacune montée puis redescendue, puis le bol | [13] |
 | `ص ض` | la grande boucle d'abord (vers le haut et la droite, puis retour par le bas), la petite dent, le bol | [13] |
 | `ط ظ` | la boucle, on lève la plume, puis le trait debout **de haut en bas** | [13] [14] |
-| `ج ح خ` | le petit crochet, la barre vers la droite, demi-tour, puis le ventre | [13] [16] |
+| `ج ح خ` | le petit crochet, la barre vers la droite, demi-tour, puis le ventre ; attachées : on **monte** depuis la ligne jusqu'au crochet, on repasse vers la droite, puis on redescend : la lettre d'avant s'attache par le haut | [13] [16] [29] [30] |
 | `ع غ` | seules : la petite bouche, puis le ventre ; attachées : on monte, on revient vers la droite, on redescend vers la gauche | [14] [16] |
 | `ك` | seule : le trait descend, la ligne, puis le petit signe ; au début et au milieu, **le bras penché en dernier** | [13] [14] |
 | `ل` | de haut en bas, puis le crochet ; attachée, on monte et on redescend | [13] |
@@ -427,8 +453,10 @@ mêmes dessins que la police de l'app (jusqu'au petit bec à gauche de `ـهـ`)
 **Quand deux méthodes existent**, voici ce qu'on a gardé, et pourquoi :
 - `ـهـ` : un manuel anglais commence par la boucle du haut [17] ; la planche [18] et une étude universitaire sur l'enseignement du naskh [19] (« le trait d'attache, un 6,
   puis la courbe qui part du haut du 6 ») commencent par celle du bas. On suit ces deux-là depuis le 28 décembre.
-- `ـمـ ـم` : LibreTexts [13] décrit une écriture à la main où la boucle pend sous la ligne, et tourne dans l'autre sens. La police de l'app pose la boucle sur la ligne,
-  comme la planche : on suit la planche.
+- `ـمـ ـم` : on suivait la planche, où le trait s'arrête au bord de la boucle, puis la boucle repart de l'autre côté. L'utilisateur a trouvé ce geste « bizarre » (30 décembre) et envoyé une image : à la main, la boucle
+  pend sous la ligne, et tout se fait d'un trait. LibreTexts dit la même chose [27] [28] (« pour le mîm du milieu et de la fin, faites une boucle qui pend sous la ligne »). On trace donc cette forme-là, et la forme imprimée,
+  qui pose sa boucle sur la ligne, est acceptée aussi (`"imprime"` dans `traces.json`).
+- `ـجـ ـج` et leurs sœurs : on suivait le modèle imprimé en deux traits. À la main, la lettre d'avant s'attache **par le haut**, d'un seul geste [30].
 - `ع غ` seules et au début : la planche fait la petite bouche en deux coups de plume large ; à la main, on la fait d'un trait, depuis le haut à droite, « un petit c puis un
   grand C » [13] : c'est ce qu'on enseigne.
 - `س ش ص ض ط ظ` attachées : le calligraphe lève la plume entre deux traits ; à la main, on continue sans la lever [15]. Le sens et l'ordre sont les mêmes.
@@ -447,9 +475,11 @@ Les hauteurs sont celles de la police de l'app, pas des chiffres choisis (`Rulin
 
 ### Écrire cinq fois
 
-Après le tracé guidé, **la même lettre cinq fois de suite** (`WriteScreen`, `WriteContent`) : le modèle est là en entier la première fois, pâlit la deuxième et la troisième, puis disparaît ; les cinq essais
-s'alignent en petit dessous. **Chaque essai est vérifié** (30 décembre) : bon, il prend un bord vert ; raté, le panneau rouge dit pourquoi et l'on recommence ; s'il y a eu une erreur, la lettre
-revient à la fin de la leçon, à écrire deux fois. « Passer » reste possible.
+**La même forme cinq fois de suite** (`WriteScreen`, `WriteContent`), pour chacune des formes de la lettre (§ 4) : le modèle est là en entier la première fois, pâlit la deuxième et la troisième, puis disparaît ; les
+essais s'alignent en petit dessous. « Encore une fois », et « Continuer » au cinquième.
+
+**Rien n'y est vérifié ni compté** (décision de l'utilisateur, 30 décembre : « là c'est vraiment juste de l'entraînement ») : ni panneau, ni erreur, ni retour à la fin de la leçon. Mais on ne peut pas passer : il faut avoir écrit
+les cinq (« je veux que l'app me force à m'entraîner »). L'app ne juge un tracé que de mémoire.
 
 ### Écrire un mot entier
 
@@ -461,20 +491,24 @@ Le mot est toujours l'un de ceux que l'élève vient de lire, jamais plus large 
 
 ### L'app vérifie le tracé
 
-Question de l'utilisateur : « est-ce que l'app ne pourrait pas vérifier le dessin ? Si c'est trop lourd, on le fait pas ». C'est léger : `Handwriting` (Kotlin pur, sans bibliothèque ni modèle appris) compare
-en quelques millisecondes 48 points répartis sur le dessin aux formes de toutes les lettres, puis compte et place les points.
+Question de l'utilisateur : « est-ce que l'app ne pourrait pas vérifier le dessin ? Si c'est trop lourd, on le fait pas ». C'est léger : `Handwriting` (Kotlin pur, sans bibliothèque ni modèle appris) lit un dessin en quelques
+millisecondes, hors du fil de l'affichage.
 
-- **Où** : dans les leçons, quand on trace de mémoire et dans « Écris cinq fois », et dans Réviser, quand une carte demande de tracer.
-- **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la
-  lettre noûn. », « Il en manque une partie. », « Compare avec le modèle, en doré. »). Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
-- **Elle tranche toujours** (30 décembre). Avant, elle se taisait quand elle hésitait ; or trois gribouillis sur quatre la faisaient hésiter, et l'utilisateur a vu un dessin à deux dents passer pour un
-  `ب` du début. Elle mesure aussi ce qui manque et ce qui est en trop, une fois le dessin posé au mieux sur la lettre (`leftover`) : son dessin est devenu un test.
-- **Une lettre mal tracée est une erreur comme une autre** (demande de l'utilisateur, 29 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules formes ratées ; dans Réviser,
-  la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
+- **Où** : quand on trace de mémoire, dans les leçons et dans Réviser. Pas dans « Écris cinq fois ».
+- **Comment** (réécrit le 30 décembre). Avant, elle posait le dessin sur la lettre et mesurait ce qui dépassait : un `ن` et un `ل` du début, bien écrits par l'utilisateur avec un long trait de liaison, étaient comptés faux. Elle suit
+  maintenant le dessin **à côté du geste de la lettre, dans l'ordre**, et chaque partie peut être jusqu'à trois fois plus longue ou plus courte que le modèle : une main a ses proportions, et le trait de liaison sa longueur. Les
+  façons justes d'écrire une même forme sont acceptées (une boucle dans l'autre sens, la petite dent ajoutée après, deux traits dans un autre ordre, la forme imprimée du `م`). Les points sont ensuite comptés et placés.
+- **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la lettre noûn. », « Tu l'as
+  écrite comme quand elle est seule. », « Il en manque une partie. », « Compare avec le modèle, en doré. »). Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
+- **Le modèle doré se pose sur la lettre dessinée**, et non au milieu de la page : on compare sans avoir à chercher.
+- **Elle tranche toujours**, et **une lettre mal tracée est une erreur comme une autre** (demandes de l'utilisateur, 29 et 30 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules
+  formes ratées ; dans Réviser, la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
 - **Le sens du geste n'est pas jugé**, seulement le résultat.
-- **Réglages** (`GOOD`, `OTHER`, `PART`) : mieux vaut laisser passer une lettre moyenne que refuser une bonne. Sur des dessins tremblés, penchés et déformés par le calcul (`HandwritingTest`) : une main normale
-  acceptée 100 fois sur 100, une main qui tremble 99, une main très maladroite 87 ; un gribouillis, un rond, un trait ou un zigzag refusés 97 à 100 fois sur 100, une autre lettre 99,8.
-- **Pas encore essayé** : de vraies mains. Si de bons dessins sont refusés, monter `GOOD`.
+- **Ses modèles se préparent dès que la page s'ouvre** (`rememberInkCheck`) : la première vérification ne fait pas attendre.
+- **Mesures** (`HandwritingTest`, mains simulées : tremblement, penché, proportions inégales, trait de liaison deux fois plus court à cinq fois plus long) : une main régulière et une main variée acceptées 100 fois sur 100, une main
+  extrême 94 (avant : 99, 92 et 80) ; un gribouillis, jamais ; une dent de trop, 5 fois sur 100 (avant : 69) ; une autre forme de la même lettre, 3. **Les trois dessins envoyés par l'utilisateur sont devenus des tests** : le `ن` et le
+  `ل` justes acceptés, le `ب` à deux dents refusé.
+- **Si un bon dessin est encore refusé** : le demander en photo, l'ajouter à `HandwritingTest` (sous-classe des dessins réels), et corriger la règle, jamais seulement le seuil (`GOOD`).
 
 Dans l'app (`TraceViews.kt`, `TraceFollower`) : la lettre s'écrit d'abord toute seule en doré ; puis un rond vert qui bat marque le départ, avec le sens en blanc, et des
 flèches montrent la suite jusqu'au prochain demi-tour (pas plus loin : elles se croiseraient). L'encre n'avance que dans le bon sens, un trait après l'autre ; les
@@ -500,7 +534,8 @@ Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« 
 |---|---|
 | Le contenu (écrit par les outils, jamais à la main) | `app/src/main/assets/content/lire/` : `lettres.json`, `c01.json` à `c10.json`, `traces.json`, `mots.json`, `bouche.json`, `sons.json` ; sons dans `assets/audio/lire/` |
 | Écrire ou corriger une leçon | `tools/lire/chapitres_1_3.py`, `chapitres_4_6.py`, `chapitres_7_10.py` (le vocabulaire des écrans : `atelier.py`), les fiches : `lettres.py` ; puis `python3 tools/lire/cours.py --texte cours.txt` (écrit tout, contrôle les sons, et donne le cours en texte simple pour la relecture) |
-| Refaire les dessins ou les sons | `traces.py`, `bouche.py` ; `enregistrer.py` (les noms), `syllabes.py` (les syllabes, `sons.json`), `sons.py` (ce qu'ils partagent) |
+| Les questions sur les formes et les lignes « cinq fois » | `formes.py`, appelé par `cours.py` : on ne les écrit pas à la main dans les chapitres |
+| Refaire les dessins ou les sons | `traces.py`, `bouche.py` ; `enregistrer.py` (les noms des lettres, et ceux des signes avec `--signes`), `syllabes.py` (les syllabes, `sons.json`), `sons.py` (ce qu'ils partagent) |
 | L'écriture phonétique | `phonetique.py` (depuis l'arabe), `police_phonetique.py` (la police) |
 | Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `TraceFollower` (l'encre qui suit le doigt), `Handwriting` (le dessin libre), `Ruling` (les lignes) |
 | L'interface | `app/.../ui/reading/` ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
@@ -510,6 +545,8 @@ Règles à garder :
 - les ids (`lire.c01.l01#04`, `lire:voir:ba.debut`) ne changent jamais : la progression et la mémoire en dépendent ;
 - dans une question, la bonne réponse est toujours écrite en premier ; l'app mélange ;
 - une lettre colorée dans un mot vient de `mots.json` (dessinée par HarfBuzz, la liaison reste intacte) : colorer le texte casserait la liaison ;
+- un signe montré seul dans une petite case (« ◌َ », « Relie chaque signe à son nom ») est **dessiné** lui aussi (`signes_seuls`, `cours.py`), pas écrit : écrit, il n'est pas à la même hauteur sur tous les
+  téléphones, et la kasra sortait de sa case ;
 - `ه` seul s'affiche avec le rond U+06D5 (`ReadingScript.display`) : la police dessine sinon la forme nouée des abréviations ;
 - ne rien demander avant de l'avoir montré : `validateContent` le contrôle.
 
@@ -538,6 +575,16 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
     revient quand même à la fin (30 décembre). La règle vaut aussi pour les cours.
 15. **Écrire des mots entiers au doigt**, et se juger soi-même : l'exercice doit être présent d'un bout à l'autre (30 décembre, § 9).
 16. **Un son faux est une faute de cours** : `ج` se dit « dja », jamais « ga » ; une syllabe, et rien après elle (30 décembre, § 6).
+
+Et après ses essais du 30 décembre, chapitres 1 et 2 :
+
+17. **Une bonne lettre n'est jamais refusée** : chaque main a ses proportions, et le trait de liaison peut être long (§ 9). Un vrai dessin qu'il envoie devient un test.
+18. **« Écris cinq fois » est un entraînement** : rien n'y est vérifié ni compté, mais on ne peut pas le passer (§ 9).
+19. **Chaque lettre s'écrit et se reconnaît sous toutes ses formes** : cinq fois chacune, à différents moments de sa leçon ; et on questionne sans cesse sur la lettre dans l'une de ses formes (§ 4). « C'est crucial. »
+20. **Le geste est celui d'une vraie main** : son image du `م` fait référence ; en cas de doute, vérifier dans les sources (§ 9).
+21. **Après chaque orpheline, dire ce que devient la lettre suivante** : forme du début s'il reste des lettres, forme seule si c'est la dernière (§ 4).
+22. **La dernière leçon de chaque chapitre s'ouvre sur un petit mot** : « Il est temps de vérifier ce que tu as appris dans ce chapitre. » On dit « bilan », pas « test ».
+23. **Les signes portent leur nom arabe**, de plus en plus, jusqu'à ne plus être décrits en français (§ 4).
 
 ## Sources
 
@@ -572,4 +619,11 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
 25. Les lettres qui descendent sous la ligne en naskh, « نُصَلِّي شُرُوقَ جُمْعَةٍ » : <https://maqall.net/education/letters-descending-from-line-naskh-line/>
 26. La même règle : <https://ma3riiffa.com/letters-descending-from-the-line-in-the-naskh-font/>, <https://estafeed.com/in-line-arabic-letters/>
 
-Pour le tracé (13 à 17 et 19 à 26), ce sont des extraits trouvés par la recherche, pas les textes entiers.
+27. Le `م`, LibreTexts : <https://human.libretexts.org/Bookshelves/Languages/Arabic/Arabic_Level_One/10:_Food__At-Tauam/10.01:_Letter_Meem>
+28. Le même manuel, `م` et ses voisines : <https://human.libretexts.org/Bookshelves/Languages/Arabic/Introduction_to_Arabic/06:_At_Home____fii_Albayet/6.01:_Letters>
+29. Le `ج`, LibreTexts : <https://human.libretexts.org/Bookshelves/Languages/Arabic/Arabic_Level_One/05:_Chapter_Five-_Where_Are_You_From/5.01:_The_Letter_Jeem->
+30. `ـجـ ـحـ ـخـ` à la main, qu'on attache « par le haut » : <https://forum.wordreference.com/threads/handwriting-medial-jiim-%D8%AC-haa-%D8%AD-khaa-%D8%AE.2840614/>
+
+Les gestes des autres lettres ont été revérifiés le même jour dans le même manuel (`ه` 10.02, `ك` 9.03, `ل` 9.04, `و` 4.02, `د` 6.01, `ط ع` 5.01 et `ص` 4.01 d'*Introduction to Arabic*) : rien à corriger.
+
+Pour le tracé (13 à 17 et 19 à 30), ce sont des extraits trouvés par la recherche, pas les textes entiers.

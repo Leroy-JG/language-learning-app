@@ -78,13 +78,15 @@ data class LetterForm(
 @Serializable
 data class Sign(
     val id: String,
-    /** Ce qu'il fait dire (« le « a » bref »). */
+    /** Ce qu'il fait dire (« a »). */
     val name: String,
     /** Le son qu'il ajoute, en phonétique ; nul s'il n'en ajoute aucun. */
     val ipa: String? = null,
-    /** Son nom arabe, en lettres latines (« la fatha »), puis en phonétique. */
+    /** Son nom arabe, celui qu'on emploie partout : en lettres latines (« la fatha »), en phonétique, comme il s'écrit, et les sons qui le disent. */
     val arabicName: String? = null,
     val arabicIpa: String? = null,
+    val script: String? = null,
+    val nameSounds: List<String> = emptyList(),
     /** L'explication montrée au dos de la carte. */
     val says: String,
     /** Des exemples, tous différents : on apprend le signe, pas l'image d'une carte. */
@@ -147,8 +149,8 @@ sealed interface ReadingScreen {
 /** Un écran où l'on répond ; raté, il revient à la fin de la leçon. */
 sealed interface ReadingExercise : ReadingScreen
 
-/** Vrai si cet écran est noté : une question, une lettre tracée de mémoire ou écrite plusieurs fois, un mot écrit au doigt. */
-val ReadingScreen.graded: Boolean get() = this is ReadingExercise || this is WriteScreen || this is WordScreen || (this is TraceScreen && memory)
+/** Vrai si cet écran est noté : une question, une lettre tracée de mémoire, un mot écrit au doigt. Écrire cinq fois n'est que de l'entraînement. */
+val ReadingScreen.graded: Boolean get() = this is ReadingExercise || this is WordScreen || (this is TraceScreen && memory)
 
 /** Une explication, une idée à la fois. */
 @Serializable
@@ -214,7 +216,7 @@ data class FormsScreen(override val id: String, val letter: String, val forms: L
 @SerialName("trace")
 data class TraceScreen(override val id: String, val letter: String, val forms: List<String>, val memory: Boolean = false) : ReadingScreen
 
-/** Écrire la même forme plusieurs fois de suite : le modèle, sous les yeux au début, s'efface peu à peu. Chaque essai est vérifié. */
+/** Écrire la même forme plusieurs fois de suite : le modèle, sous les yeux au début, s'efface peu à peu. De l'entraînement : rien n'est vérifié. */
 @Serializable
 @SerialName("write")
 data class WriteScreen(override val id: String, val letter: String, val form: String, val times: Int) : ReadingScreen

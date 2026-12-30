@@ -73,7 +73,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "« a », « i » et « ou » sont de petits signes, au-dessus ou au-dessous de la lettre. Un trait au-dessus se dit « a »."
+       "text": "« a », « i » et « ou » sont de petits signes, au-dessus ou au-dessous de la lettre. Un trait au-dessus se dit « a » : c'est la fatha."
       },
       {
        "type": "show",
@@ -136,7 +136,7 @@
     {
      "type": "ask",
      "id": "lire.c01.l01#09",
-     "ask": "Que dit le petit trait au-dessus ?",
+     "ask": "Que dit la fatha, ce trait au-dessus ?",
      "ar": "بَ",
      "choices": [
       "« a »",
@@ -146,7 +146,7 @@
       "a",
       "i"
      ],
-     "explain": "Un trait au-dessus : « a »."
+     "explain": "Un trait au-dessus : la fatha, « a »."
     },
     {
      "type": "ask",
@@ -299,7 +299,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Le même petit trait, mais dessous."
+       "text": "Le même petit trait, mais dessous : c'est la kasra."
       },
       {
        "type": "show",
@@ -331,7 +331,7 @@
       "بِ",
       "بَ"
      ],
-     "explain": "Le trait est dessous : « i »."
+     "explain": "Le trait est dessous : la kasra, « i »."
     },
     {
      "type": "note",
@@ -340,7 +340,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Une petite boucle au-dessus. C'est toujours « ou », jamais « u »."
+       "text": "Une petite boucle au-dessus : c'est la damma. Elle se dit « ou », jamais « u »."
       },
       {
        "type": "show",
@@ -373,7 +373,7 @@
       "◌َ",
       "◌ِ"
      ],
-     "explain": "La petite boucle : « ou »."
+     "explain": "La petite boucle : la damma, « ou »."
     },
     {
      "type": "listen",
@@ -384,7 +384,7 @@
       "بَ",
       "بِ"
      ],
-     "explain": "La petite boucle : « ou »."
+     "explain": "La damma : « ou »."
     },
     {
      "type": "see",
@@ -395,7 +395,26 @@
       "نَ",
       "نِ"
      ],
-     "explain": "La petite boucle : « ou »."
+     "explain": "La damma : « ou »."
+    },
+    {
+     "type": "match",
+     "id": "lire.c01.l02#12b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌َ",
+       "right": "fatha"
+      },
+      {
+       "left": "◌ِ",
+       "right": "kasra"
+      },
+      {
+       "left": "◌ُ",
+       "right": "damma"
+      }
+     ]
     },
     {
      "type": "listen",
@@ -407,12 +426,12 @@
       "بِ",
       "نُ"
      ],
-     "explain": "Le point au-dessus : « n ». Le trait dessous : « i »."
+     "explain": "Le point au-dessus : « n ». La kasra, dessous : « i »."
     },
     {
      "type": "find",
      "id": "lire.c01.l02#14",
-     "ask": "Touche les lettres qui portent la voyelle « ou »",
+     "ask": "Touche les lettres qui portent une damma",
      "cells": [
       "بُ",
       "نَ",
@@ -623,6 +642,22 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c01.l03#11b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ب",
+     "choices": [
+      "bâ'",
+      "noûn",
+      "lâm"
+     ],
+     "ipa": [
+      "baːʔ",
+      "nuːn",
+      "laːm"
+     ]
+    },
+    {
      "type": "match",
      "id": "lire.c01.l03#12",
      "ask": "Relie chaque lettre à sa forme du début",
@@ -642,6 +677,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c01.l03#12b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ل",
+       "right": "seule"
+      },
+      {
+       "left": "لـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـلـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـل",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "ask",
      "id": "lire.c01.l03#13",
      "ask": "Quel mot commence par la lettre lâm ?",
@@ -654,6 +712,53 @@
      "explain": "On lit de droite à gauche : la première lettre est tout à droite."
     },
     {
+     "type": "write",
+     "id": "lire.c01.l03#13b",
+     "letter": "lam",
+     "form": "ل.debut",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c01.l03#13c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "lam",
+     "named": true,
+     "cells": [
+      "بِنْتٌ",
+      "قَبْلَ",
+      "نَحْنُ",
+      "بَلَدٌ",
+      "لَبَنٌ",
+      "عِنَبٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "find",
+     "id": "lire.c01.l03#13d",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "ba",
+     "named": true,
+     "cells": [
+      "أَنَا",
+      "كَلْبٌ",
+      "أُذُنٌ",
+      "نَبَأٌ",
+      "اِبْنٌ",
+      "نَزَلَ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c01.l03#14",
      "ar": "لُ",
@@ -662,6 +767,33 @@
       "لَ",
       "نُ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l03#14b",
+     "letter": "lam",
+     "form": "ل.milieu",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l03#14c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـلـ",
+     "choices": [
+      "ل",
+      "ن",
+      "ب"
+     ],
+     "arabic": true,
+     "explain": "La lettre lâm, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l03#14d",
+     "letter": "lam",
+     "form": "ل.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -730,7 +862,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Le petit trait tout seul est une voyelle courte. Avec un alif ({ar|ا}) juste après, c'est une voyelle longue : elle dure deux fois plus longtemps. En arabe, cela peut changer le mot."
+       "text": "La fatha toute seule est une voyelle courte. Avec un alif ({ar|ا}) juste après, c'est une voyelle longue, le madd : elle dure deux fois plus longtemps. En arabe, cela peut changer le mot."
       },
       {
        "type": "show",
@@ -799,6 +931,22 @@
      ]
     },
     {
+     "type": "note",
+     "id": "lire.c01.l04#08b",
+     "title": "Et la lettre d'après ?",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Après alif ({ar|ا}), la lettre suivante repart comme au début d'un mot. Si c'est la dernière du mot, elle s'écrit seule."
+      },
+      {
+       "type": "figure",
+       "name": "suite",
+       "ar": "ا بابنا باب"
+      }
+     ]
+    },
+    {
      "type": "ask",
      "id": "lire.c01.l04#09",
      "ask": "Après un alif ({ar|ا}), la lettre suivante…",
@@ -839,6 +987,26 @@
     },
     {
      "type": "find",
+     "id": "lire.c01.l04#11b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "alif",
+     "named": true,
+     "cells": [
+      "جَبَلٌ",
+      "بَابٌ",
+      "طَلَبَ",
+      "سُؤَالٌ",
+      "طَالِبٌ",
+      "لَوْنٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "find",
      "id": "lire.c01.l04#12",
      "ask": "Touche les cases où lâm et alif se croisent",
      "cells": [
@@ -860,6 +1028,24 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c01.l04#12b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ن",
+     "choices": [
+      "noûn",
+      "bâ'",
+      "lâm",
+      "alif"
+     ],
+     "ipa": [
+      "nuːn",
+      "baːʔ",
+      "laːm",
+      "ʔalif"
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c01.l04#13",
      "sound": "لَا",
@@ -870,6 +1056,13 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c01.l04#13b",
+     "letter": "lamalif",
+     "form": "لا.seule",
+     "times": 5
+    },
+    {
      "type": "see",
      "id": "lire.c01.l04#14",
      "ar": "نَا",
@@ -878,13 +1071,27 @@
       "نَ",
       "نِ"
      ],
-     "explain": "Alif fait durer le « a » : c'est une voyelle longue."
+     "explain": "Alif fait durer la fatha : c'est une voyelle longue."
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l04#14b",
+     "letter": "lamalif",
+     "form": "لا.fin",
+     "times": 5
     },
     {
      "type": "same",
      "id": "lire.c01.l04#15",
      "first": "نَ",
      "second": "نَ"
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l04#15b",
+     "letter": "alif",
+     "form": "ا.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -933,7 +1140,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Beaucoup de mots arabes finissent par « oun ». On l'écrit avec la petite boucle du « ou », prolongée par un crochet."
+       "text": "Beaucoup de mots arabes finissent par « oun ». On l'écrit avec la damma, prolongée par un crochet. Son nom : dammatayn, « deux dammas »."
       },
       {
        "type": "show",
@@ -962,7 +1169,7 @@
      "id": "lire.c01.l05#03",
      "first": "بُ",
      "second": "بٌ",
-     "explain": "La boucle seule : « bou ». Avec le crochet : « boun »."
+     "explain": "La damma seule : « bou ». Dammatayn : « boun »."
     },
     {
      "type": "listen",
@@ -972,7 +1179,7 @@
       "بٌ",
       "بُ"
      ],
-     "explain": "Avec le crochet, on entend un « n » à la fin."
+     "explain": "Dammatayn : on entend un « n » à la fin."
     },
     {
      "type": "listen",
@@ -982,6 +1189,31 @@
       "لٌ",
       "لُ",
       "لَا"
+     ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l05#05b",
+     "letter": "ba",
+     "form": "ب.debut",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l05#05c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ل",
+     "choices": [
+      "lâm",
+      "alif",
+      "noûn",
+      "bâ'"
+     ],
+     "ipa": [
+      "laːm",
+      "ʔalif",
+      "nuːn",
+      "baːʔ"
      ]
     },
     {
@@ -997,7 +1229,7 @@
     {
      "type": "find",
      "id": "lire.c01.l05#07",
-     "ask": "Touche les syllabes qui finissent par « oun »",
+     "ask": "Touche les lettres qui portent dammatayn",
      "cells": [
       "بٌ",
       "لُ",
@@ -1014,6 +1246,13 @@
       4,
       7
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l05#07b",
+     "letter": "ba",
+     "form": "ب.milieu",
+     "times": 5
     },
     {
      "type": "note",
@@ -1048,6 +1287,19 @@
      "fr": "une porte"
     },
     {
+     "type": "ask",
+     "id": "lire.c01.l05#09b",
+     "ask": "Comment s'écrit la lettre bâ' au début d'un mot ?",
+     "choices": [
+      "بـ",
+      "ب",
+      "ـبـ",
+      "ـب"
+     ],
+     "arabic": true,
+     "explain": "Un trait à gauche : elle s'attache à la lettre d'après."
+    },
+    {
      "type": "build",
      "id": "lire.c01.l05#10",
      "word": "لَبَنٌ",
@@ -1057,6 +1309,13 @@
       "نٌ"
      ],
      "fr": "du lait"
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l05#10b",
+     "letter": "ba",
+     "form": "ب.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -1077,18 +1336,14 @@
     {
      "type": "ask",
      "id": "lire.c01.l05#12",
-     "ask": "Que dit le signe posé sur cette lettre ?",
+     "ask": "Comment s'appelle le signe posé sur cette lettre ?",
      "ar": "بٌ",
      "choices": [
-      "« oun »",
-      "« ou »",
-      "« a »"
+      "dammatayn",
+      "damma",
+      "fatha"
      ],
-     "ipa": [
-      "un",
-      "u",
-      "a"
-     ]
+     "explain": "La damma et son crochet : dammatayn, « oun »."
     },
     {
      "type": "note",
@@ -1204,6 +1459,43 @@
      "fr": "une porte"
     },
     {
+     "type": "match",
+     "id": "lire.c01.l06#06b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ن",
+       "right": "seule"
+      },
+      {
+       "left": "نـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـنـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـن",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l06#06c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـبـ",
+     "choices": [
+      "ب",
+      "ن",
+      "ا",
+      "ل"
+     ],
+     "arabic": true,
+     "explain": "La lettre bâ', au milieu d'un mot."
+    },
+    {
      "type": "listen",
      "id": "lire.c01.l06#07",
      "sound": "لَبَنٌ",
@@ -1212,6 +1504,13 @@
       "نَابٌ",
       "بَابٌ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l06#07b",
+     "letter": "nun",
+     "form": "ن.debut",
+     "times": 5
     },
     {
      "type": "ask",
@@ -1224,6 +1523,26 @@
       "Quatre"
      ],
      "explain": "Bâ', alif, bâ'. Les petits signes ne sont pas des lettres."
+    },
+    {
+     "type": "find",
+     "id": "lire.c01.l06#08b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "nun",
+     "named": true,
+     "cells": [
+      "أَحَبَّ",
+      "لٰكِنْ",
+      "أَقْبَلَ",
+      "هُنَا",
+      "أَنْفٌ",
+      "لَبِسَ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
     },
     {
      "type": "build",
@@ -1239,6 +1558,13 @@
       "ا"
      ],
      "fr": "du lait"
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l06#09b",
+     "letter": "nun",
+     "form": "ن.milieu",
+     "times": 5
     },
     {
      "type": "match",
@@ -1260,6 +1586,31 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c01.l06#10b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـنـ",
+     "choices": [
+      "ن",
+      "ب",
+      "ل",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "La lettre noûn, au milieu d'un mot."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l06#10c",
+     "ask": "Où est la lettre lâm dans ce mot ?",
+     "ar": "لَبَنٌ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c01.l06#11",
      "ar": "لَا",
@@ -1268,6 +1619,13 @@
       "لَ",
       "نَا"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c01.l06#11b",
+     "letter": "nun",
+     "form": "ن.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -1305,6 +1663,22 @@
    "title": "Bilan du chapitre 1",
    "kind": "review",
    "screens": [
+    {
+     "type": "note",
+     "id": "lire.c01.l07#00",
+     "title": "C'est l'heure du bilan",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+      },
+      {
+       "type": "figure",
+       "name": "alphabet",
+       "ar": "ب ن ل ا"
+      }
+     ]
+    },
     {
      "type": "listen",
      "id": "lire.c01.l07#01",
@@ -1368,6 +1742,19 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c01.l07#05b",
+     "ask": "Comment s'écrit la lettre bâ' à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـب",
+      "ب",
+      "بـ",
+      "ـبـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
+    },
+    {
      "type": "match",
      "id": "lire.c01.l07#06",
      "ask": "Relie chaque lettre à sa forme de la fin",
@@ -1406,6 +1793,29 @@
      "fr": "une porte"
     },
     {
+     "type": "match",
+     "id": "lire.c01.l07#07b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌َ",
+       "right": "fatha"
+      },
+      {
+       "left": "◌ِ",
+       "right": "kasra"
+      },
+      {
+       "left": "◌ُ",
+       "right": "damma"
+      },
+      {
+       "left": "◌ٌ",
+       "right": "dammatayn"
+      }
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c01.l07#08",
      "ar": "لٌ",
@@ -1428,6 +1838,20 @@
      ],
      "arabic": true,
      "explain": "Alif ({ar|ا}) ne s'attache jamais à la lettre d'après."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l07#09b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـلـ",
+     "choices": [
+      "ل",
+      "ا",
+      "ن",
+      "ب"
+     ],
+     "arabic": true,
+     "explain": "La lettre lâm, au milieu d'un mot."
     },
     {
      "type": "listen",
@@ -1470,6 +1894,17 @@
       "ا"
      ],
      "fr": "du lait"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c01.l07#13b",
+     "ask": "Où est la lettre alif dans ce mot ?",
+     "ar": "بَابٌ",
+     "choices": [
+      "Au milieu",
+      "Au début",
+      "À la fin"
+     ]
     },
     {
      "type": "trace",

@@ -54,11 +54,11 @@
     {
      "type": "note",
      "id": "lire.c09.l01#03",
-     "title": "Le petit rond t'aide",
+     "title": "Le soukoûn t'aide",
      "blocks": [
       {
        "type": "text",
-       "text": "Le {ar|ل} porte le petit rond : il se dit, sans voyelle."
+       "text": "Le {ar|ل} porte un soukoûn ({ar|سُكُون}) : il se dit, sans voyelle. C'est lâm qamariyya ({ar|لَام قَمَرِيَّة}), le lâm « lunaire », celui de {ar|الْقَمَرُ}, la lune."
       },
       {
        "type": "show",
@@ -67,6 +67,11 @@
          "ar": "الْقُرْآنُ",
          "label": "« al-qour'ânou »",
          "ipa": "ʔalqurʔaːnu"
+        },
+        {
+         "ar": "الْقَمَرُ",
+         "label": "« al-qamarou »",
+         "ipa": "ʔalqamaru"
         }
        ]
       }
@@ -106,6 +111,19 @@
       "لِ"
      ],
      "fr": "la maison"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l01#06b",
+     "ask": "Comment s'écrit la lettre thâ' au milieu d'un mot, attachée des deux côtés ?",
+     "choices": [
+      "ـثـ",
+      "ث",
+      "ثـ",
+      "ـث"
+     ],
+     "arabic": true,
+     "explain": "Un trait de chaque côté : elle s'attache aux deux."
     },
     {
      "type": "listen",
@@ -151,7 +169,7 @@
       "l",
       ""
      ],
-     "explain": "Il porte le petit rond : on l'entend."
+     "explain": "Il porte un soukoûn : on l'entend."
     },
     {
      "type": "see",
@@ -161,6 +179,20 @@
       "الْهِنْدُ",
       "الْيَمَنُ"
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l01#10b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـصـ",
+     "choices": [
+      "ص",
+      "ض",
+      "س",
+      "ط"
+     ],
+     "arabic": true,
+     "explain": "La lettre sâd, au milieu d'un mot."
     },
     {
      "type": "build",
@@ -236,7 +268,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Devant certaines lettres, le {ar|ل} s'écrit mais ne se dit pas. On appuie à la place sur la lettre suivante."
+       "text": "Devant certaines lettres, le {ar|ل} s'écrit mais ne se dit pas. On appuie à la place sur la lettre suivante. C'est lâm chamsiyya ({ar|لَام شَمْسِيَّة}), le lâm « solaire », celui de {ar|الشَّمْسُ}, le soleil."
       },
       {
        "type": "show",
@@ -262,14 +294,14 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Regarde les signes. Petit rond sur le {ar|ل} : il se dit. Chadda sur la lettre d'après : il se tait."
+       "text": "Regarde les signes. Soukoûn ({ar|سُكُون}) sur le {ar|ل} : il se dit. Chadda ({ar|شَدَّة}) sur la lettre d'après : il se tait."
       },
       {
        "type": "show",
        "items": [
         {
          "ar": "الْبَيْتُ",
-         "label": "petit rond : « al-baïtou »",
+         "label": "soukoûn : « al-baïtou »",
          "ipa": "ʔalbajtu"
         },
         {
@@ -313,6 +345,17 @@
       "l"
      ],
      "explain": "La chadda est sur {ar|س} : « as-salâmou »."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l02#06b",
+     "ask": "Où est la lettre thâ' dans ce mot ?",
+     "ar": "بَحَثَ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
     },
     {
      "type": "find",
@@ -372,7 +415,20 @@
       "النَّجْمُ"
      ],
      "arabic": true,
-     "explain": "{ar|الْقَمَرُ} : petit rond sur le {ar|ل}."
+     "explain": "{ar|الْقَمَرُ} : un soukoûn sur le {ar|ل}."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l02#10b",
+     "ask": "Comment s'écrit la lettre sâd à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـص",
+      "ص",
+      "صـ",
+      "ـصـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
     },
     {
      "type": "match",
@@ -459,7 +515,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus. La voyelle d'avant rejoint directement la lettre qu'on entend ensuite."
+       "text": "Quand un mot vient juste avant, le {ar|ا} de {ar|ال} ne se dit plus : c'est hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}), la hamza de liaison. La voyelle d'avant rejoint directement la lettre qu'on entend ensuite."
       },
       {
        "type": "show",
@@ -508,13 +564,27 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c09.l03#05b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـطـ",
+     "choices": [
+      "ط",
+      "ظ",
+      "ص",
+      "ت"
+     ],
+     "arabic": true,
+     "explain": "{ar|ط}, au milieu d'un mot."
+    },
+    {
      "type": "note",
      "id": "lire.c09.l03#06",
      "title": "Même chose avec les petits mots",
      "blocks": [
       {
        "type": "text",
-       "text": "Un « a » long juste avant devient court, et l'on glisse vers la lettre qu'on entend ensuite."
+       "text": "Une voyelle longue juste avant devient courte, et l'on glisse vers la lettre qu'on entend ensuite."
       },
       {
        "type": "show",
@@ -584,6 +654,17 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c09.l03#10b",
+     "ask": "Où est la lettre dâd dans ce mot ?",
+     "ar": "ضَيْفٌ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
+     ]
+    },
+    {
      "type": "read",
      "id": "lire.c09.l03#11",
      "items": [
@@ -605,7 +686,7 @@
   },
   {
    "id": "lire.c09.l04",
-   "title": "« ane » et « ine »",
+   "title": "Fathatayn et kasratayn",
    "badge": "ـًا",
    "kind": "sign",
    "introduces": [
@@ -631,11 +712,11 @@
     {
      "type": "note",
      "id": "lire.c09.l04#02",
-     "title": "Deux petits traits",
+     "title": "Les signes doublés",
      "blocks": [
       {
        "type": "text",
-       "text": "Tu connais « oun ». Avec deux traits au-dessus, c'est « ane ». Avec deux traits dessous, c'est « ine »."
+       "text": "Tu connais dammatayn. Deux fathas : fathatayn, « ane ». Deux kasras : kasratayn, « ine »."
       },
       {
        "type": "show",
@@ -661,12 +742,46 @@
     },
     {
      "type": "note",
+     "id": "lire.c09.l04#02b",
+     "title": "Le tanwîn",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Les trois ensemble s'appellent le tanwîn ({ar|تَنْوِين}) : à la fin d'un mot, on entend un « n »."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "فَتْحَتَيْن",
+         "label": "fathatayn",
+         "ipa": "fatħatajn",
+         "sound": "nom:fathatayn"
+        },
+        {
+         "ar": "كَسْرَتَيْن",
+         "label": "kasratayn",
+         "ipa": "kasratajn",
+         "sound": "nom:kasratayn"
+        },
+        {
+         "ar": "ضَمَّتَيْن",
+         "label": "dammatayn",
+         "ipa": "dˤamːatajn",
+         "sound": "nom:dammatayn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "note",
      "id": "lire.c09.l04#03",
      "title": "Un {ar|ا} muet",
      "blocks": [
       {
        "type": "text",
-       "text": "« ane » est souvent suivi d'un {ar|ا}. On ne le dit pas : il accompagne le signe."
+       "text": "Un {ar|ا} suit souvent fathatayn. On ne le dit pas : il accompagne le signe."
       },
       {
        "type": "show",
@@ -713,23 +828,32 @@
     {
      "type": "ask",
      "id": "lire.c09.l04#07",
-     "ask": "Que dit le signe posé sur cette lettre ?",
+     "ask": "Comment s'appelle le signe posé sur cette lettre ?",
      "ar": "رًا",
      "choices": [
-      "« ane »",
-      "« ine »",
-      "« oun »"
+      "fathatayn",
+      "kasratayn",
+      "dammatayn"
      ],
-     "ipa": [
-      "an",
-      "in",
-      "un"
-     ]
+     "explain": "Deux fathas : fathatayn, « ane »."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l04#07b",
+     "ask": "Comment s'écrit {ar|ط} à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـط",
+      "ط",
+      "طـ",
+      "ـطـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
     },
     {
      "type": "find",
      "id": "lire.c09.l04#08",
-     "ask": "Touche les syllabes qui finissent par « ine »",
+     "ask": "Touche les lettres qui portent kasratayn",
      "cells": [
       "بٍ",
       "دٌ",
@@ -748,6 +872,25 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c09.l04#08b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌ً",
+       "right": "fathatayn, {ar|فَتْحَتَيْن}"
+      },
+      {
+       "left": "◌ٍ",
+       "right": "kasratayn, {ar|كَسْرَتَيْن}"
+      },
+      {
+       "left": "◌ٌ",
+       "right": "dammatayn, {ar|ضَمَّتَيْن}"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c09.l04#09",
      "sound": "لًا",
@@ -755,7 +898,7 @@
       "لًا",
       "لَا"
      ],
-     "explain": "Deux traits : on entend « n » à la fin."
+     "explain": "Fathatayn : on entend « n » à la fin."
     },
     {
      "type": "build",
@@ -793,6 +936,20 @@
        "rightIpa": "sin"
       }
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l04#11b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـضـ",
+     "choices": [
+      "ض",
+      "ص",
+      "ظ",
+      "د"
+     ],
+     "arabic": true,
+     "explain": "La lettre dâd, au milieu d'un mot."
     },
     {
      "type": "see",
@@ -862,7 +1019,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Le nom d'Allah a son écriture à lui. Le « a » est long, même si aucun {ar|ا} ne l'écrit après le {ar|ل}."
+       "text": "Le nom d'Allah a son écriture à lui. La fatha du {ar|ل} est longue, même si aucun {ar|ا} ne l'allonge."
       },
       {
        "type": "show",
@@ -883,7 +1040,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Après « a » ou « ou », son {ar|ل} se dit la bouche pleine. Après « i », il reste clair."
+       "text": "Après une fatha ou une damma, son {ar|ل} se dit la bouche pleine. Après une kasra, il reste clair."
       },
       {
        "type": "show",
@@ -923,12 +1080,23 @@
     {
      "type": "ask",
      "id": "lire.c09.l05#06",
-     "ask": "Dans {ar|اللَّهُ}, le « a » juste avant {ar|ه} est…",
+     "ask": "Dans {ar|اللَّهُ}, la voyelle juste avant {ar|ه} est…",
      "ar": "اللَّهُ",
      "sound": "اللَّهُ",
      "choices": [
-      "long",
-      "court"
+      "longue",
+      "courte"
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l05#06b",
+     "ask": "Où est la lettre dâd dans ce mot ?",
+     "ar": "مَرِيضٌ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
      ]
     },
     {
@@ -980,6 +1148,19 @@
       3,
       6
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l05#10b",
+     "ask": "Comment s'écrit {ar|ظ} au début d'un mot ?",
+     "choices": [
+      "ظـ",
+      "ظ",
+      "ـظـ",
+      "ـظ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à gauche : elle s'attache à la lettre d'après."
     },
     {
      "type": "read",
@@ -1068,6 +1249,20 @@
      "fr": "merci"
     },
     {
+     "type": "ask",
+     "id": "lire.c09.l06#05b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـظـ",
+     "choices": [
+      "ظ",
+      "ط",
+      "ض",
+      "ذ"
+     ],
+     "arabic": true,
+     "explain": "{ar|ظ}, au milieu d'un mot."
+    },
+    {
      "type": "listen",
      "id": "lire.c09.l06#06",
      "sound": "مَا هٰذَا؟",
@@ -1129,6 +1324,17 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c09.l06#09b",
+     "ask": "Où est la lettre bâ' dans ce mot ?",
+     "ar": "مَكْتَبٌ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c09.l06#10",
      "ar": "مَا هٰذَا؟",
@@ -1162,6 +1368,17 @@
    "title": "Bilan du chapitre 9",
    "kind": "review",
    "screens": [
+    {
+     "type": "note",
+     "id": "lire.c09.l07#00",
+     "title": "C'est l'heure du bilan",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+      }
+     ]
+    },
     {
      "type": "listen",
      "id": "lire.c09.l07#01",
@@ -1206,6 +1423,19 @@
       "مًا",
       "مِ"
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l07#04b",
+     "ask": "Comment s'écrit {ar|ظ} à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـظ",
+      "ظ",
+      "ظـ",
+      "ـظـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
     },
     {
      "type": "find",
@@ -1278,6 +1508,20 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c09.l07#08b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـلـ",
+     "choices": [
+      "ل",
+      "ا",
+      "ك",
+      "ن"
+     ],
+     "arabic": true,
+     "explain": "La lettre lâm, au milieu d'un mot."
+    },
+    {
      "type": "see",
      "id": "lire.c09.l07#09",
      "ar": "سٍ",
@@ -1312,6 +1556,33 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c09.l07#11b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌ً",
+       "right": "فَتْحَتَيْن"
+      },
+      {
+       "left": "◌ٍ",
+       "right": "كَسْرَتَيْن"
+      },
+      {
+       "left": "◌ٌ",
+       "right": "ضَمَّتَيْن"
+      },
+      {
+       "left": "◌ْ",
+       "right": "سُكُون"
+      },
+      {
+       "left": "◌ّ",
+       "right": "شَدَّة"
+      }
+     ]
+    },
+    {
      "type": "build",
      "id": "lire.c09.l07#12",
      "word": "الْبَيْتُ",
@@ -1326,6 +1597,17 @@
       "تٌ"
      ],
      "fr": "la maison"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c09.l07#12b",
+     "ask": "Où est la lettre alif dans ce mot ?",
+     "ar": "بَابٌ",
+     "choices": [
+      "Au milieu",
+      "Au début",
+      "À la fin"
+     ]
     },
     {
      "type": "see",

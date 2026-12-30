@@ -123,11 +123,11 @@ fun NoteContent(screen: NoteScreen, reading: Reading) = Lesson(20) {
     screen.blocks.forEach { block ->
         when (block) {
             is TextBlock -> Prose(block.text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp, lineHeight = 27.sp))
-            // De droite à gauche, comme on lit ; un exemple seul reste au milieu, quatre se mettent deux par deux.
+            // De droite à gauche, comme on lit ; un exemple seul reste au milieu ; quatre se mettent deux par deux, trois longs aussi.
             is ShowBlock -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                val columns = if (block.items.size == 4) 2 else block.items.size
+                val columns = if (block.items.size == 4 || block.items.size == 3 && block.items.any { item -> item.ar.count { it in '\u0621'..'\u064a' } > 5 }) 2 else block.items.size
                 block.items.chunked(columns).forEach { row ->
-                    EvenRow(12.dp, columns = columns, modifier = Modifier.widthIn(max = if (columns == 1) 220.dp else 420.dp)) {
+                    EvenRow(12.dp, columns = row.size, modifier = Modifier.widthIn(max = if (columns == 1) 220.dp else 420.dp).fillMaxWidth(if (row.size < columns) 0.48f else 1f)) {
                         row.forEach { item ->
                             SoundTile(reading, item.ar, label = item.label, ipa = item.ipa, sound = item.sound ?: item.ar, size = if (item.ar.length > 12) 26.sp else if (item.ar.length > 7) 32.sp else 42.sp)
                         }
@@ -148,6 +148,7 @@ private fun FigureContent(figure: FigureBlock, reading: Reading) {
             WordModel(reading.course.words.getValue(figure.ar!!), 260.dp)
         }
         "orpheline" -> OrphanFigure()
+        "suite" -> AfterOrphanFigure(figure.ar.orEmpty(), reading)
         "points" -> DotsFigure(figure.ar.orEmpty(), reading)
         "alphabet" -> AlphabetFigure(figure.ar.orEmpty(), reading)
     }
@@ -232,6 +233,27 @@ private fun OrphanFigure() {
 private fun Neighbour(text: String, modifier: Modifier, color: Color, ink: Color) {
     Surface(modifier, shape = RoundedCornerShape(14.dp), color = color, contentColor = ink, border = BorderStroke(1.5.dp, if (color == MaterialTheme.colorScheme.surface) MaterialTheme.colorScheme.outline else color)) {
         FitRichText(text, Modifier.padding(horizontal = 6.dp, vertical = 14.dp), style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp))
+    }
+}
+
+/** La lettre qui suit une orpheline, en couleur dans deux mots ([words] : l'orpheline, puis eux) : d'autres lettres viennent après elle, ou c'est la dernière. */
+@Composable
+private fun AfterOrphanFigure(words: String, reading: Reading) {
+    val scheme = MaterialTheme.colorScheme
+    val (orphan, more, last) = words.split(' ')
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        EvenRow(12.dp, columns = 2, modifier = Modifier.widthIn(max = 420.dp)) {
+            listOf(more to R.string.reading_orphan_more, last to R.string.reading_orphan_last).forEach { (word, text) ->
+                Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Column(Modifier.padding(horizontal = 12.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            WordDrawing(reading.course.words.getValue("$word>$orphan"), height = 84.dp)
+                            Prose(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -400,9 +422,9 @@ fun FormsList(letter: Letter, forms: List<LetterForm>, reading: Reading) {
 
 /**
  * Le bas de l'écran pendant qu'on écrit au doigt : le grand bouton, « Vérifier », « Comparer » ou « Continuer » ([label]) ; avec un [verdict], la correction,
- * où [mine] veut dire que l'app a compté faux un dessin que l'élève trouve bon ; avec [judge], la question à laquelle il répond lui-même.
+ * où [mine] veut dire que l'app a compté faux un dessin que l'élève trouve bon ; avec [judge], la question à laquelle il répond lui-même. Tant qu'il n'est pas [ready], le bouton attend.
  */
-class TraceStep(val label: Int, val verdict: InkVerdict? = null, val mine: (() -> Unit)? = null, val judge: ((Boolean) -> Unit)? = null, val run: () -> Unit = {})
+class TraceStep(val label: Int, val verdict: InkVerdict? = null, val mine: (() -> Unit)? = null, val judge: ((Boolean) -> Unit)? = null, val ready: Boolean = true, val run: () -> Unit = {})
 
 /**
  * Tracer une ou plusieurs formes. [onReady] : les flèches sont suivies, l'élève peut continuer. [onTraced] : tout est tracé de mémoire, avec les
@@ -538,6 +560,7 @@ fun inkText(verdict: InkVerdict): String? = when (verdict) {
     }
     is InkVerdict.Wrong -> when (verdict.fault) {
         InkFault.OTHER_LETTER -> stringResource(R.string.reading_ink_other, verdict.other!!.called)
+        InkFault.OTHER_FORM -> stringResource(R.string.reading_ink_other_form, verdict.form!!.place.substringBefore(" :"))
         InkFault.MISSING_DOT -> counted(R.array.reading_ink_missing, verdict.dots)
         InkFault.EXTRA_DOT -> counted(R.array.reading_ink_extra, verdict.dots)
         InkFault.DOTS_ABOVE -> pluralStringResource(R.plurals.reading_ink_above, verdict.dots)
@@ -579,77 +602,50 @@ private fun rememberPageHeight(): Dp {
 }
 
 /**
- * Écrire la même lettre plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai juste se range à côté des autres, de
- * droite à gauche, comme une ligne d'écriture. Un essai faux est à refaire, et compte comme une erreur. [onWritten] : tout est écrit ; vrai sans une
- * faute. [onStep] : le bas de l'écran.
+ * Écrire la même forme plusieurs fois de suite. Le modèle est sous le doigt, puis s'efface ; chaque essai se range à côté des autres, de droite à gauche, comme une ligne d'écriture.
+ * C'est de l'entraînement : rien n'est vérifié ni compté (demande de l'utilisateur, 30 décembre). [onStep] : le bas de l'écran.
  */
 @Composable
-fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, known: Set<String>, onStep: (TraceStep?) -> Unit, onWritten: (right: Boolean) -> Unit) {
+fun WriteContent(screen: WriteScreen, reading: Reading, turn: Any, onStep: (TraceStep?) -> Unit, onWritten: () -> Unit) {
     val letter = reading.course.letter(screen.letter) ?: return
     val shape = reading.course.shapes.getValue(screen.form)
     val scheme = MaterialTheme.colorScheme
     val colors = AppTheme.colors
     val written = remember(turn) { mutableStateListOf<List<List<Offset>>>() }
     var page by remember(turn) { mutableStateOf(Size.Zero) }
-    var missed by remember(turn) { mutableStateOf(false) }
     val state = remember(turn, written.size) { DrawingState() }
-    val check = rememberInkCheck(state, screen.form, reading, known)
-    val over = written.size == screen.times
-    val verdict = state.verdict
-    val height = rememberPageHeight()
-    val keep = {
-        page = state.page
-        written += state.strokes.toList()
-        reading.play(letter.nameSound)
-    }
-    AnswerFeel(verdict.isRight().takeIf { it == false })
-    LaunchedEffect(over, verdict) {
+    // La ligne d'écriture reste en vue sous la page, même sur un petit écran.
+    val height = (rememberPageHeight() - 40.dp).coerceAtLeast(196.dp)
+    val last = written.size >= screen.times - 1
+    LaunchedEffect(written.size, state.empty) {
         onStep(
-            when {
-                over -> TraceStep(R.string.continue_) { onWritten(!missed) }
-                verdict is InkVerdict.Wrong -> TraceStep(R.string.continue_, verdict, mine = keep) {
-                    missed = true
-                    state.clear()
-                }
-                else -> null
+            TraceStep(if (last) R.string.continue_ else R.string.reading_write_again, ready = !state.empty) {
+                page = state.page
+                written += state.strokes.toList()
+                if (last) onWritten() else reading.play(letter.nameSound)
             },
         )
-        if (verdict is InkVerdict.Right) keep()
     }
     Lesson(14) {
         WritingTitle(letter, stringResource(R.string.reading_write, letter.called, stringArrayResource(R.array.reading_times).let { it[(screen.times - 1).coerceIn(it.indices)] }), reading, turn)
-        val border = if (over) BorderStroke(3.dp, scheme.primary) else if (verdict is InkVerdict.Wrong) BorderStroke(3.dp, colors.wrong) else BorderStroke(1.dp, scheme.outlineVariant)
-        Surface(shape = CardShape, color = scheme.surface, border = border, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().keepVisible(verdict is InkVerdict.Wrong, LocalRoom.current)) {
-            if (over) RuledLetter(shape, Modifier.fillMaxWidth().height(height), color = scheme.primary)
-            else MemoryPad(state, shape, Modifier.fillMaxWidth().height(height), model = if (state.compared) 0f else MODEL_FADES.getOrElse(written.size + FULL_LINE - screen.times) { 0f })
+        Prose(letter.forms.firstOrNull { it.trace == screen.form }?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
+        Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+            MemoryPad(state, shape, Modifier.fillMaxWidth().height(height), model = MODEL_FADES.getOrElse(written.size) { 0f })
         }
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(screen.times) { i ->
-                    val edge = if (i < written.size) BorderStroke(2.dp, colors.correct) else if (i == written.size) BorderStroke(2.dp, colors.gold) else BorderStroke(1.dp, scheme.outlineVariant)
-                    Surface(shape = RoundedCornerShape(12.dp), color = scheme.surface, border = edge, modifier = if (screen.times < FULL_LINE) Modifier.width(76.dp) else Modifier.weight(1f)) {
+                    val edge = if (i < written.size) BorderStroke(2.dp, scheme.primary) else if (i == written.size) BorderStroke(2.dp, colors.gold) else BorderStroke(1.dp, scheme.outlineVariant)
+                    Surface(shape = RoundedCornerShape(12.dp), color = scheme.surface, border = edge, modifier = Modifier.weight(1f)) {
                         SmallPage(written.getOrNull(i), shape, page, Modifier.fillMaxWidth().height(58.dp))
                     }
                 }
             }
         }
-        // La place des boutons reste, même quand il n'y en a plus : la page ne bouge pas.
-        Row(Modifier.heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            when {
-                over || state.compared -> Unit
-                state.empty -> QuietButton(onClick = { onWritten(!missed) }) { Text(stringResource(R.string.reading_trace_skip)) }
-                else -> {
-                    QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) }
-                    QuietButton(onClick = check) { Text(stringResource(if (written.size >= screen.times - 1) R.string.reading_write_last else R.string.reading_write_again)) }
-                }
-            }
-        }
+        // La place du bouton reste, même quand il n'y a rien à effacer : la page ne bouge pas.
+        Box(Modifier.heightIn(min = 48.dp)) { if (!state.empty) QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) } }
     }
 }
-
-/** Une lettre s'écrit cinq fois ; ratée, elle revient à la fin de la leçon, à écrire deux fois sans modèle. */
-private const val FULL_LINE = 5
-const val WRITE_AGAIN = 2
 
 /**
  * Écrire au doigt un mot entier : on l'entend, on choisit la forme de chaque lettre, on l'attache ou non. Puis le modèle vient dessous, sur les mêmes

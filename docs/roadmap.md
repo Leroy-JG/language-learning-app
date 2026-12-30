@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 1001** (26 décembre, quatrième vérification du contenu, longueur des réponses).
+  d'en lancer une à la main). **Dernière version publiée : 1018** (30 décembre, « Lire l'arabe » : sons corrigés, mots écrits au doigt) ; la suivante (chaque lettre sous toutes ses formes, tracé qui accepte toutes les mains, signes par leur nom arabe) est dans `main`, à publier dès que la panne de GitHub Actions du 30 décembre est finie.
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -235,6 +235,10 @@ voyelle seule ; une lettre mal tracée de mémoire compte comme une erreur, et l
 
 **Troisième série de retours (30 décembre)** : `جَ` dit « ga » et un « a » qui sonnait « alif » (sons refaits, et le `ج` de toute l'app contrôlé, § 6) ; un dessin loin de la lettre est toujours refusé, « Écris cinq
 fois » compris (§ 9) ; « voyelle longue » dès `ا`, les deux rôles de `و` et `ي` (§ 4) ; « Réussi, avec une erreur » quand on s'est corrigé en route ; un mot entier à écrire au doigt à la fin de presque chaque leçon.
+
+**Quatrième série de retours (30 décembre, chapitres 1 et 2)** : deux bonnes lettres refusées, un `ن` et un `ل` au long trait de liaison (la vérification du tracé est réécrite, et ses dessins sont devenus des tests) ; les gestes de `م` et de
+`ج ح خ` attachés refaits d'après son image et les manuels (§ 9) ; « Écris cinq fois » n'est plus vérifié, et vaut pour **chaque forme** de chaque lettre ; 186 questions de plus sur les lettres sous leurs formes ; après chaque
+orpheline, la forme que prend la lettre suivante ; une ouverture au bilan de chaque chapitre ; les signes par leur nom arabe, avec seize noms enregistrés (§ 4, 6 et 12).
 
 Reste à faire :
 - la suite de son essai ; la vérification du tracé par de vraies mains ;

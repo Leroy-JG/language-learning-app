@@ -87,7 +87,71 @@ class ReadingCourseTest {
 
     @Test
     fun `une leçon tient en quelques minutes`() {
-        course.lessons.forEach { assertTrue(it.minutes() in 2..7, "${it.id} : ${it.minutes()} min") }
+        // Dix minutes au plus, quand on écrit cinq fois chacune des formes de la lettre.
+        course.lessons.forEach { assertTrue(it.minutes() in 2..10, "${it.id} : ${it.minutes()} min") }
+    }
+
+    /** Demande de l'utilisateur, 30 décembre : s'entraîner à écrire la lettre sous toutes ses formes, à différents moments. */
+    @Test
+    fun `chaque forme s'écrit cinq fois, dans la leçon de sa lettre ou peu après, et jamais deux lignes à la suite`() {
+        val lines = course.lessons.flatMapIndexed { n, l -> l.screens.filterIsInstance<WriteScreen>().map { Triple(it.form, n, it.times) } }
+        assertEquals(112, lines.map { it.first }.toSet().size)
+        assertEquals(112, lines.size, "une forme écrite deux fois cinq fois")
+        assertTrue(lines.all { it.third == 5 })
+        for (letter in course.letters) {
+            val first = course.lessons.indexOfFirst { letter.id in it.introduces }
+            letter.forms.forEach { f -> assertTrue(lines.first { it.first == f.trace }.second - first in 0..4, "${f.trace} s'écrit trop tard") }
+        }
+        course.lessons.forEach { l -> l.screens.zipWithNext { a, b -> assertFalse(a is WriteScreen && b is WriteScreen, "${a.id} et ${b.id}") } }
+    }
+
+    /** « Pour n'importe quelle orpheline », dire si la lettre d'après prend sa forme du début ou s'écrit seule. */
+    @Test
+    fun `chaque orpheline dit ce que devient la lettre suivante`() {
+        for (orphan in "ادذرزو") {
+            val lesson = course.lessons.first { l -> course.letters.first { it.ar == "$orphan" }.id in l.introduces }
+            val figures = lesson.screens.filterIsInstance<NoteScreen>().flatMap { it.blocks }.filterIsInstance<FigureBlock>()
+            assertTrue(figures.any { it.name == "suite" && it.ar.orEmpty().startsWith("$orphan ") }, "$orphan : ${lesson.id}")
+        }
+    }
+
+    @Test
+    fun `le bilan de chaque chapitre s'ouvre sur un petit mot`() {
+        course.chapters.forEach { c ->
+            val first = c.lessons.last().screens.first() as NoteScreen
+            assertTrue(first.blocks.filterIsInstance<TextBlock>().any { "Il est temps de vérifier" in it.text }, first.id)
+        }
+    }
+
+    /** « Il faut qu'à la fin de ce cursus il connaisse les noms arabes » : chacun se lit en lettres latines, puis en arabe, et s'entend. */
+    @Test
+    fun `chaque signe qui a un nom arabe est appelé par lui dans les leçons`() {
+        val texts = course.lessons.flatMap { it.screens }.filterIsInstance<NoteScreen>().flatMap { it.blocks }.filterIsInstance<TextBlock>().joinToString("\n") { it.text }
+        for (name in listOf("fatha", "kasra", "damma", "soukoûn", "chadda", "dammatayn", "fathatayn", "kasratayn", "tanwîn", "madd", "madda", "khandjariyya", "qamariyya", "chamsiyya", "hamzat al-wasl")) {
+            assertTrue(Regex("(?i)(?<![\\p{L}])$name(?![\\p{L}])").containsMatchIn(texts), name)
+        }
+        for (script in listOf("شَدَّة", "سُكُون", "تَنْوِين", "مَدَّة", "حَرَكَات", "هَمْزَةُ الْوَصْل", "لَام قَمَرِيَّة", "لَام شَمْسِيَّة")) assertTrue(script in texts, script)
+    }
+
+    /** « On ne questionne pas assez sur les lettres dans une forme » : chaque forme est au moins une fois à reconnaître, ou à choisir, hors de son simple tracé. */
+    @Test
+    fun `chaque forme se demande plusieurs fois`() {
+        val exercises = course.lessons.flatMap { it.screens }.filterIsInstance<ReadingExercise>()
+        for (letter in course.letters.filter { it.id !in ReadingCourse.EXTRA_LETTERS }) for (form in letter.forms) {
+            val asked = exercises.count { s ->
+                when (s) {
+                    is FindScreen -> s.hits.any { s.cells[it] == form.show }
+                    is AskScreen -> s.ar == form.show || form.show in s.choices
+                    is MatchScreen -> s.pairs.any { it.left == form.show || it.right == form.show }
+                    else -> false
+                }
+            }
+            assertTrue(asked >= 2, "${form.trace} : $asked")
+        }
+        // Et chaque lettre se cherche dans de vrais mots.
+        for (letter in course.letters.filter { it.id !in ReadingCourse.EXTRA_LETTERS }) {
+            assertTrue(exercises.any { s -> s is FindScreen && s.letter == letter.id && s.cells.all { c -> ReadingScript.needs(c).size > 2 } }, "pas de chasse dans des mots pour ${letter.ar}")
+        }
     }
 
     @Test

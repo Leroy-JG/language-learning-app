@@ -68,7 +68,7 @@
    "called": "la lettre alif",
    "ipa": "ʔalif",
    "rank": 1,
-   "sound": "Seule, elle n'a pas de son. Après un « a », elle l'allonge : c'est une voyelle longue.",
+   "sound": "Seule, elle n'a pas de son. Après une fatha, elle l'allonge : c'est une voyelle longue.",
    "forms": [
     {
      "id": "seule",
@@ -1359,7 +1359,7 @@
    "called": "la lettre sâd",
    "ipa": "sˤaːd",
    "rank": 14,
-   "sound": "Un son lourd : le « a » qui le suit devient plus sombre.",
+   "sound": "Un son lourd : la fatha qui le suit est plus sombre.",
    "gesture": "La pointe de la langue reste près des dents, comme pour un « s ». L'arrière se lève, le milieu se creuse.",
    "mouth": "ص",
    "forms": [
@@ -1624,7 +1624,7 @@
     {
      "id": "alif_bas",
      "show": "إ",
-     "place": "sous un {ar|ا} : elle porte toujours un « i »",
+     "place": "sous un {ar|ا} : elle porte toujours une kasra",
      "word": "إِلَى",
      "sound": "إِ",
      "trace": "إ.seule"
@@ -1632,7 +1632,7 @@
     {
      "id": "madda",
      "show": "آ",
-     "place": "avec un « a » long : une vague sur un {ar|ا}",
+     "place": "avec un « a » long : une madda sur un {ar|ا}",
      "word": "آخَرُ",
      "sound": "آ",
      "trace": "آ.seule"
@@ -1795,10 +1795,14 @@
  "signs": [
   {
    "id": "fatha",
-   "name": "le « a » court",
+   "name": "« a »",
    "ipa": "a",
    "arabicName": "la fatha",
    "arabicIpa": "fatħa",
+   "script": "فَتْحَة",
+   "nameSounds": [
+    "nom:fatha"
+   ],
    "says": "Un petit trait au-dessus : « a », une voyelle courte.",
    "samples": [
     {
@@ -2012,10 +2016,14 @@
   },
   {
    "id": "kasra",
-   "name": "le « i » court",
+   "name": "« i »",
    "ipa": "i",
    "arabicName": "la kasra",
    "arabicIpa": "kasra",
+   "script": "كَسْرَة",
+   "nameSounds": [
+    "nom:kasra"
+   ],
    "says": "Un petit trait dessous : « i », une voyelle courte.",
    "samples": [
     {
@@ -2229,10 +2237,14 @@
   },
   {
    "id": "damma",
-   "name": "le « ou » court",
+   "name": "« ou »",
    "ipa": "u",
    "arabicName": "la damma",
    "arabicIpa": "dˤamːa",
+   "script": "ضَمَّة",
+   "nameSounds": [
+    "nom:damma"
+   ],
    "says": "Une petite boucle au-dessus : « ou », une voyelle courte. Jamais « u ».",
    "samples": [
     {
@@ -2446,9 +2458,16 @@
   },
   {
    "id": "a_long",
-   "name": "le « a » long",
+   "name": "« a » long",
    "ipa": "aː",
-   "says": "Le trait du « a », puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.",
+   "arabicName": "le madd par alif",
+   "arabicIpa": "madː bilʔalif",
+   "script": "مَدّ بِالْأَلِف",
+   "nameSounds": [
+    "nom:madd",
+    "nom:ا"
+   ],
+   "says": "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.",
    "samples": [
     {
      "ar": "بَا",
@@ -2656,9 +2675,13 @@
    "id": "tanwin_oun",
    "name": "« oun »",
    "ipa": "un",
-   "arabicName": "le tanwin",
-   "arabicIpa": "tanwiːn",
-   "says": "La petite boucle du « ou », prolongée par un crochet, à la fin d'un mot : « oun ».",
+   "arabicName": "dammatayn",
+   "arabicIpa": "dˤamːatajn",
+   "script": "ضَمَّتَيْن",
+   "nameSounds": [
+    "nom:dammatayn"
+   ],
+   "says": "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.",
    "samples": [
     {
      "ar": "بٌ",
@@ -2881,8 +2904,12 @@
   {
    "id": "sukun",
    "name": "pas de voyelle",
-   "arabicName": "le sukoûn",
+   "arabicName": "le soukoûn",
    "arabicIpa": "sukuːn",
+   "script": "سُكُون",
+   "nameSounds": [
+    "nom:soukoun"
+   ],
    "says": "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",
    "samples": [
     {
@@ -2945,9 +2972,16 @@
   },
   {
    "id": "ou_long",
-   "name": "le « ou » long",
+   "name": "« ou » long",
    "ipa": "uː",
-   "says": "La petite boucle, puis {ar|و} sans signe : une voyelle longue.",
+   "arabicName": "le madd par wâw",
+   "arabicIpa": "madː bilwaːw",
+   "script": "مَدّ بِالْوَاو",
+   "nameSounds": [
+    "nom:madd",
+    "nom:و"
+   ],
+   "says": "Une damma, puis {ar|و} sans signe : une voyelle longue.",
    "samples": [
     {
      "ar": "بُو",
@@ -3153,9 +3187,16 @@
   },
   {
    "id": "i_long",
-   "name": "le « i » long",
+   "name": "« i » long",
    "ipa": "iː",
-   "says": "Le trait dessous, puis {ar|ي} sans signe : une voyelle longue.",
+   "arabicName": "le madd par yâ'",
+   "arabicIpa": "madː biljaːʔ",
+   "script": "مَدّ بِالْيَاء",
+   "nameSounds": [
+    "nom:madd",
+    "nom:ي"
+   ],
+   "says": "Une kasra, puis {ar|ي} sans signe : une voyelle longue.",
    "samples": [
     {
      "ar": "بِي",
@@ -3363,7 +3404,7 @@
    "id": "ay",
    "name": "« aï »",
    "ipa": "aj",
-   "says": "Un « a » court, puis {ar|ي} avec le petit rond : « aï », comme dans « ail ».",
+   "says": "Une fatha, puis {ar|ي} avec un soukoûn : « aï », comme dans « ail ».",
    "samples": [
     {
      "ar": "بَيْتٌ",
@@ -3411,7 +3452,7 @@
    "id": "aw",
    "name": "« aou »",
    "ipa": "aw",
-   "says": "Un « a » court, puis {ar|و} avec le petit rond : « aou », dit d'un trait.",
+   "says": "Une fatha, puis {ar|و} avec un soukoûn : « aou », dit d'un trait.",
    "samples": [
     {
      "ar": "يَوْمٌ",
@@ -3456,10 +3497,15 @@
   },
   {
    "id": "shadda_a",
-   "name": "la lettre appuyée, avec « a »",
-   "arabicName": "la chadda",
-   "arabicIpa": "ʃadːa",
-   "says": "Un petit « w » au-dessus : on appuie sur la lettre, puis vient le « a ».",
+   "name": "on appuie",
+   "arabicName": "chadda et fatha",
+   "arabicIpa": "ʃadːa, fatħa",
+   "script": "شَدَّة وَفَتْحَة",
+   "nameSounds": [
+    "nom:chadda",
+    "nom:fatha"
+   ],
+   "says": "Un petit « w » au-dessus : on appuie sur la lettre, puis vient la fatha.",
    "samples": [
     {
      "ar": "دَلَّ",
@@ -3505,10 +3551,15 @@
   },
   {
    "id": "shadda_i",
-   "name": "la lettre appuyée, avec « i »",
-   "arabicName": "la chadda",
-   "arabicIpa": "ʃadːa",
-   "says": "Avec la chadda, le trait du « i » se met le plus souvent juste sous elle, au-dessus de la lettre.",
+   "name": "on appuie",
+   "arabicName": "chadda et kasra",
+   "arabicIpa": "ʃadːa, kasra",
+   "script": "شَدَّة وَكَسْرَة",
+   "nameSounds": [
+    "nom:chadda",
+    "nom:kasra"
+   ],
+   "says": "Avec la chadda, la kasra se met le plus souvent juste sous elle, au-dessus de la lettre.",
    "samples": [
     {
      "ar": "سَيِّدٌ",
@@ -3544,49 +3595,54 @@
   },
   {
    "id": "shadda_ou",
-   "name": "la lettre appuyée, avec « ou »",
-   "arabicName": "la chadda",
-   "arabicIpa": "ʃadːa",
-   "says": "On appuie sur la lettre, puis vient le « ou », ou le « oun » de la fin.",
+   "name": "on appuie",
+   "arabicName": "chadda et damma",
+   "arabicIpa": "ʃadːa, dˤamːa",
+   "script": "شَدَّة وَضَمَّة",
+   "nameSounds": [
+    "nom:chadda",
+    "nom:damma"
+   ],
+   "says": "On appuie sur la lettre, puis vient la damma, ou dammatayn à la fin d'un mot.",
    "samples": [
     {
-     "ar": "رَبٌّ",
+     "ar": "يَمُرُّ",
      "others": [
-      "رَبٌ",
-      "رَبَّ",
-      "رَبِّ"
+      "يَمُرُ",
+      "يَمُرَّ",
+      "يَمُرِّ"
      ]
     },
     {
-     "ar": "كُلٌّ",
+     "ar": "يَرُدُّ",
      "others": [
-      "كُلٌ",
-      "كُلَّ",
-      "كُلِّ"
+      "يَرُدُ",
+      "يَرُدَّ",
+      "يَرُدِّ"
      ]
     },
     {
-     "ar": "جَدٌّ",
+     "ar": "يَدُلُّ",
      "others": [
-      "جَدٌ",
-      "جَدَّ",
-      "جَدِّ"
+      "يَدُلُ",
+      "يَدُلَّ",
+      "يَدُلِّ"
      ]
     },
     {
-     "ar": "سِنٌّ",
+     "ar": "يَرِنُّ",
      "others": [
-      "سِنٌ",
-      "سِنَّ",
-      "سِنِّ"
+      "يَرِنُ",
+      "يَرِنَّ",
+      "يَرِنِّ"
      ]
     },
     {
-     "ar": "سِرٌّ",
+     "ar": "نَوَدُّ",
      "others": [
-      "سِرٌ",
-      "سِرَّ",
-      "سِرِّ"
+      "نَوَدُ",
+      "نَوَدَّ",
+      "نَوَدِّ"
      ]
     }
    ]
@@ -3595,6 +3651,12 @@
    "id": "petit_alif",
    "name": "le petit alif",
    "ipa": "aː",
+   "arabicName": "l'alif khandjariyya",
+   "arabicIpa": "ʔalif xandʒarijːa",
+   "script": "أَلِف خَنْجَرِيَّة",
+   "nameSounds": [
+    "nom:khandjariyya"
+   ],
    "says": "Un petit {ar|ا} au-dessus : un « a » long, comme avec un vrai {ar|ا}.",
    "samples": [
     {
@@ -3616,6 +3678,12 @@
    "id": "article_lune",
    "name": "{ar|ال} : on entend le « l »",
    "ipa": "ʔal",
+   "arabicName": "lâm qamariyya",
+   "arabicIpa": "laːm qamarijːa",
+   "script": "لَام قَمَرِيَّة",
+   "nameSounds": [
+    "nom:qamariyya"
+   ],
    "says": "Devant cette lettre, le « l » se dit : « al- ».",
    "samples": [
     {
@@ -3642,6 +3710,12 @@
   {
    "id": "article_soleil",
    "name": "{ar|ال} : le « l » se tait",
+   "arabicName": "lâm chamsiyya",
+   "arabicIpa": "laːm ʃamsijːa",
+   "script": "لَام شَمْسِيَّة",
+   "nameSounds": [
+    "nom:chamsiyya"
+   ],
    "says": "Une chadda sur la lettre d'après : le « l » ne se dit pas, on appuie sur elle.",
    "samples": [
     {
@@ -3665,6 +3739,12 @@
   {
    "id": "liaison",
    "name": "le {ar|ا} qui disparaît",
+   "arabicName": "hamzat al-wasl",
+   "arabicIpa": "hamzatulwasˤl",
+   "script": "هَمْزَةُ الْوَصْل",
+   "nameSounds": [
+    "nom:wasl"
+   ],
    "says": "Quand un mot précède, le {ar|ا} de {ar|ال} ne se dit plus : on enchaîne.",
    "samples": [
     {
@@ -3686,9 +3766,13 @@
    "id": "tanwin_an",
    "name": "« ane »",
    "ipa": "an",
-   "arabicName": "le tanwin",
-   "arabicIpa": "tanwiːn",
-   "says": "Deux petits traits au-dessus, le plus souvent suivis d'un {ar|ا} : « ane ».",
+   "arabicName": "fathatayn",
+   "arabicIpa": "fatħatajn",
+   "script": "فَتْحَتَيْن",
+   "nameSounds": [
+    "nom:fathatayn"
+   ],
+   "says": "Deux fathas, le plus souvent suivies d'un {ar|ا} : « ane ».",
    "samples": [
     {
      "ar": "بًا",
@@ -3795,9 +3879,13 @@
    "id": "tanwin_in",
    "name": "« ine »",
    "ipa": "in",
-   "arabicName": "le tanwin",
-   "arabicIpa": "tanwiːn",
-   "says": "Deux petits traits dessous : « ine ».",
+   "arabicName": "kasratayn",
+   "arabicIpa": "kasratajn",
+   "script": "كَسْرَتَيْن",
+   "nameSounds": [
+    "nom:kasratayn"
+   ],
+   "says": "Deux kasras : « ine ».",
    "samples": [
     {
      "ar": "بٍ",

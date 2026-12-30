@@ -98,7 +98,7 @@
       "milieu",
       "fin"
      ],
-     "text": "Attachée à la suivante, elle n'est presque plus qu'une boucle."
+     "text": "Attachée à la suivante, elle n'est presque plus qu'une boucle. À la main, après une autre lettre, cette boucle se fait sous la ligne."
     },
     {
      "type": "trace",
@@ -134,6 +134,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c02.l01#09b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "م",
+       "right": "seule"
+      },
+      {
+       "left": "مـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـمـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـم",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c02.l01#10",
      "sound": "مُ",
@@ -143,6 +166,26 @@
       "نُ",
       "لُ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l01#10b",
+     "letter": "mim",
+     "form": "م.debut",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l01#10c",
+     "ask": "Comment s'écrit la lettre lâm à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـل",
+      "ل",
+      "لـ",
+      "ـلـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
     },
     {
      "type": "see",
@@ -155,11 +198,37 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c02.l01#11b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "mim",
+     "cells": [
+      "إِلَى",
+      "نَائِمٌ",
+      "أَيْنَ",
+      "إِنَّمَا",
+      "مَالٌ",
+      "أَنْتَ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "same",
      "id": "lire.c02.l01#12",
      "first": "مَ",
      "second": "مَا",
      "explain": "Le second dure : il a un alif ({ar|ا})."
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l01#12b",
+     "letter": "mim",
+     "form": "م.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -174,6 +243,27 @@
       "نُ"
      ],
      "fr": "de l'argent, des biens"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l01#13b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـمـ",
+     "choices": [
+      "م",
+      "ن",
+      "ب",
+      "ل"
+     ],
+     "arabic": true,
+     "explain": "La lettre mîm, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l01#13c",
+     "letter": "mim",
+     "form": "م.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -279,6 +369,22 @@
      ]
     },
     {
+     "type": "note",
+     "id": "lire.c02.l02#05b",
+     "title": "Et la lettre d'après ?",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "La lettre d'après repart comme au début d'un mot. Si c'est la dernière, elle s'écrit seule."
+      },
+      {
+       "type": "figure",
+       "name": "suite",
+       "ar": "د بلدنا بدل"
+      }
+     ]
+    },
+    {
      "type": "forms",
      "id": "lire.c02.l02#06",
      "letter": "dal",
@@ -337,6 +443,39 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c02.l02#10b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "dal",
+     "cells": [
+      "نَامَ",
+      "بَدَأَ",
+      "مَنَامٌ",
+      "دُكَّانٌ",
+      "أَبَدًا",
+      "إِمَامٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l02#10c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "نـ",
+     "choices": [
+      "ن",
+      "ب",
+      "م",
+      "ل"
+     ],
+     "arabic": true,
+     "explain": "La lettre noûn, au début d'un mot."
+    },
+    {
      "type": "see",
      "id": "lire.c02.l02#11",
      "ar": "دِ",
@@ -371,6 +510,13 @@
       "نَ"
      ],
      "fr": "un pays"
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l02#13b",
+     "letter": "dal",
+     "form": "د.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -551,6 +697,29 @@
     },
     {
      "type": "match",
+     "id": "lire.c02.l03#10b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ت",
+       "right": "seule"
+      },
+      {
+       "left": "تـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـتـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـت",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
+     "type": "match",
      "id": "lire.c02.l03#11",
      "ask": "Relie chaque lettre à ses points",
      "pairs": [
@@ -572,6 +741,24 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c02.l03#11b",
+     "letter": "ta",
+     "form": "ت.debut",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l03#11c",
+     "ask": "Où est la lettre noûn dans ce mot ?",
+     "ar": "مَنَامٌ",
+     "choices": [
+      "Au milieu",
+      "Au début",
+      "À la fin"
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c02.l03#12",
      "sound": "تُ",
@@ -583,6 +770,25 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c02.l03#12b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "ta",
+     "cells": [
+      "مُؤْمِنٌ",
+      "أَنْتِ",
+      "أَمَانٌ",
+      "أَنْتُمْ",
+      "تَابَ",
+      "نَجْمٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c02.l03#13",
      "ar": "تَ",
@@ -591,6 +797,13 @@
       "دَ",
       "نَ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l03#13b",
+     "letter": "ta",
+     "form": "ت.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -605,6 +818,27 @@
       "دَ"
      ],
      "fr": "il a passé la nuit"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l03#14b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـتـ",
+     "choices": [
+      "ت",
+      "ب",
+      "ن",
+      "د"
+     ],
+     "arabic": true,
+     "explain": "La lettre tâ', au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c02.l03#14c",
+     "letter": "ta",
+     "form": "ت.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -642,7 +876,7 @@
   },
   {
    "id": "lire.c02.l04",
-   "title": "Le petit rond : pas de voyelle",
+   "title": "Le soukoûn : pas de voyelle",
    "badge": "مْ",
    "kind": "sign",
    "introduces": [
@@ -669,7 +903,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Un petit rond au-dessus : la lettre n'a pas de voyelle. On la dit juste après le son d'avant, sans rien ajouter."
+       "text": "Un petit rond au-dessus : c'est le soukoûn. La lettre n'a pas de voyelle. On la dit juste après le son d'avant, sans rien ajouter."
       },
       {
        "type": "show",
@@ -696,7 +930,7 @@
       "مَنْ",
       "مَنَ"
      ],
-     "explain": "Le petit rond : pas de voyelle après noûn ({ar|ن})."
+     "explain": "Le soukoûn : pas de voyelle après noûn ({ar|ن})."
     },
     {
      "type": "listen",
@@ -706,7 +940,7 @@
       "مِنْ",
       "مَنْ"
      ],
-     "explain": "Le trait est dessous : « i »."
+     "explain": "Mîm ({ar|م}) porte une kasra : « i »."
     },
     {
      "type": "see",
@@ -718,9 +952,22 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c02.l04#05b",
+     "ask": "Comment s'écrit la lettre noûn à la fin d'un mot, attachée à la lettre d'avant ?",
+     "choices": [
+      "ـن",
+      "ن",
+      "نـ",
+      "ـنـ"
+     ],
+     "arabic": true,
+     "explain": "Un trait à droite : elle s'attache à la lettre d'avant."
+    },
+    {
      "type": "find",
      "id": "lire.c02.l04#06",
-     "ask": "Touche les lettres qui n'ont pas de voyelle",
+     "ask": "Touche les lettres qui portent un soukoûn",
      "cells": [
       "نْ",
       "بَ",
@@ -745,7 +992,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Noûn ({ar|ن}) porte le petit rond : « bine », puis « toun »."
+       "text": "Noûn ({ar|ن}) porte un soukoûn : « bine », puis « toun »."
       },
       {
        "type": "show",
@@ -774,9 +1021,49 @@
      "fr": "une fille"
     },
     {
+     "type": "note",
+     "id": "lire.c02.l04#08b",
+     "title": "Leurs noms en arabe",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Fatha, kasra, damma, soukoûn : voici comment on les écrit."
+      },
+      {
+       "type": "show",
+       "items": [
+        {
+         "ar": "فَتْحَة",
+         "label": "fatha",
+         "ipa": "fatħa",
+         "sound": "nom:fatha"
+        },
+        {
+         "ar": "كَسْرَة",
+         "label": "kasra",
+         "ipa": "kasra",
+         "sound": "nom:kasra"
+        },
+        {
+         "ar": "ضَمَّة",
+         "label": "damma",
+         "ipa": "dˤamːa",
+         "sound": "nom:damma"
+        },
+        {
+         "ar": "سُكُون",
+         "label": "soukoûn",
+         "ipa": "sukuːn",
+         "sound": "nom:soukoun"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "ask",
      "id": "lire.c02.l04#09",
-     "ask": "Que veut dire le petit rond ?",
+     "ask": "Que veut dire le soukoûn ?",
      "ar": "نْ",
      "choices": [
       "Pas de voyelle",
@@ -797,13 +1084,54 @@
       "بَلْ",
       "بَلَ"
      ],
-     "explain": "Le petit rond : pas de voyelle après lâm ({ar|ل})."
+     "explain": "Le soukoûn : pas de voyelle après lâm ({ar|ل})."
+    },
+    {
+     "type": "match",
+     "id": "lire.c02.l04#10b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌ْ",
+       "right": "soukoûn"
+      },
+      {
+       "left": "◌َ",
+       "right": "fatha"
+      },
+      {
+       "left": "◌ِ",
+       "right": "kasra"
+      },
+      {
+       "left": "◌ُ",
+       "right": "damma"
+      }
+     ]
     },
     {
      "type": "same",
      "id": "lire.c02.l04#11",
      "first": "مِنْ",
      "second": "مِنْ"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l04#11b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "م",
+     "choices": [
+      "mîm",
+      "noûn",
+      "bâ'",
+      "lâm"
+     ],
+     "ipa": [
+      "miːm",
+      "nuːn",
+      "baːʔ",
+      "laːm"
+     ]
     },
     {
      "type": "build",
@@ -913,6 +1241,17 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c02.l05#05b",
+     "ask": "Où est la lettre mîm dans ce mot ?",
+     "ar": "مَاتَ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
+     ]
+    },
+    {
      "type": "read",
      "id": "lire.c02.l05#06",
      "items": [
@@ -980,15 +1319,29 @@
     },
     {
      "type": "ask",
+     "id": "lire.c02.l05#09b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـد",
+     "choices": [
+      "د",
+      "ت",
+      "ب",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "La lettre dâl, après une lettre qui l'attache."
+    },
+    {
+     "type": "ask",
      "id": "lire.c02.l05#10",
-     "ask": "Dans quel mot le « a » est-il long ?",
+     "ask": "Dans quel mot y a-t-il une voyelle longue ?",
      "choices": [
       "مَالٌ",
       "بَلَدٌ",
       "لَبَنٌ"
      ],
      "arabic": true,
-     "explain": "{ar|مَالٌ} a un alif : « mâloun »."
+     "explain": "Dans {ar|مَالٌ}, un alif suit la fatha : « mâloun »."
     },
     {
      "type": "read",
@@ -1027,6 +1380,22 @@
    "title": "Bilan du chapitre 2",
    "kind": "review",
    "screens": [
+    {
+     "type": "note",
+     "id": "lire.c02.l06#00",
+     "title": "C'est l'heure du bilan",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+      },
+      {
+       "type": "figure",
+       "name": "alphabet",
+       "ar": "م د ت"
+      }
+     ]
+    },
     {
      "type": "listen",
      "id": "lire.c02.l06#01",
@@ -1080,6 +1449,20 @@
       "مِنْ",
       "مَا"
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l06#04b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـمـ",
+     "choices": [
+      "م",
+      "ن",
+      "ب",
+      "ل"
+     ],
+     "arabic": true,
+     "explain": "La lettre mîm, au milieu d'un mot."
     },
     {
      "type": "build",
@@ -1139,6 +1522,17 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c02.l06#08b",
+     "ask": "Où est la lettre tâ' dans ce mot ?",
+     "ar": "تَابَ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c02.l06#09",
      "sound": "بِنْتٌ",
@@ -1177,18 +1571,55 @@
     {
      "type": "ask",
      "id": "lire.c02.l06#12",
-     "ask": "Que dit le petit rond ?",
+     "ask": "Comment s'appelle ce signe ?",
      "ar": "مْ",
      "choices": [
-      "Pas de voyelle",
-      "« a »",
-      "« i »"
+      "soukoûn",
+      "damma",
+      "kasra"
      ],
-     "ipa": [
-      "",
-      "a",
-      "i"
+     "explain": "Le soukoûn : pas de voyelle."
+    },
+    {
+     "type": "match",
+     "id": "lire.c02.l06#12b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌ٌ",
+       "right": "dammatayn"
+      },
+      {
+       "left": "◌ْ",
+       "right": "soukoûn"
+      },
+      {
+       "left": "◌ِ",
+       "right": "kasra"
+      },
+      {
+       "left": "◌َ",
+       "right": "fatha"
+      },
+      {
+       "left": "◌ُ",
+       "right": "damma"
+      }
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c02.l06#12c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـد",
+     "choices": [
+      "د",
+      "ت",
+      "ب",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "La lettre dâl, après une lettre qui l'attache."
     },
     {
      "type": "trace",

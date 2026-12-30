@@ -63,12 +63,16 @@ NOMS = {"ba": "بَاءٌ", "alif": "أَلِفٌ", "lam": "لَامٌ", "nun": 
         "sin": "سِينٌ", "kaf": "كَافٌ", "fa": "فَاءٌ", "jim": "جِيمٌ", "ha": "هَاءٌ", "shin": "شِينٌ", "zay": "زَايٌ", "hha": "حَاءٌ", "ayn": "عَيْنٌ", "ghayn": "غَيْنٌ",
         "kha": "خَاءٌ", "qaf": "قَافٌ", "tha": "ثَاءٌ", "dhal": "ذَالٌ", "sad": "صَادٌ", "tta": "طَاءٌ", "dad": "ضَادٌ", "zza": "ظَاءٌ", "hamza": "هَمْزَةٌ",
         "tamarbuta": "تَاءٌ مَرْبُوطَةٌ", "maqsura": "أَلِفٌ مَقْصُورَةٌ", "lamalif": "لَامٌ أَلِفٌ",
-        "fatha": "فَتْحَةٌ", "kasra": "كَسْرَةٌ", "damma": "ضَمَّةٌ", "sukun": "سُكُونٌ", "shadda": "شَدَّةٌ", "tanwin": "تَنْوِينٌ"}
+        "fatha": "فَتْحَةٌ", "kasra": "كَسْرَةٌ", "damma": "ضَمَّةٌ", "soukoun": "سُكُونٌ", "chadda": "شَدَّةٌ", "tanwin": "تَنْوِينٌ", "fathatayn": "فَتْحَتَيْنِ", "kasratayn": "كَسْرَتَيْنِ",
+        "dammatayn": "ضَمَّتَيْنِ", "harakat": "حَرَكَاتٌ", "madd": "مَدٌّ", "madda": "مَدَّةٌ", "khandjariyya": "أَلِفٌ خَنْجَرِيَّةٌ", "qamariyya": "لَامٌ قَمَرِيَّةٌ", "chamsiyya": "لَامٌ شَمْسِيَّةٌ",
+        "wasl": "هَمْزَةُ الْوَصْلِ"}
 
 
 def nom(id: str) -> str:
-    """« baːʔ » : le nom dit seul, comme on récite l'alphabet."""
-    return " ".join(re.sub(r"(t?)un$", "", _mot(next(s for s in phones(m) if s))) for m in NOMS[id].split(" "))
+    """« baːʔ » : le nom dit seul, comme on récite l'alphabet : ni voyelle de cas, ni « t » de la tâ' marboûta."""
+    if id == "wasl":
+        return phonetique(NOMS[id])[:-1]
+    return " ".join(re.sub(r"tun$" if m.endswith("ةٌ") else r"un$|(?<=jn)i$", "", _mot(next(s for s in phones(m) if s))) for m in NOMS[id].split(" "))
 
 
 if __name__ == "__main__":

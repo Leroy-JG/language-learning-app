@@ -6,7 +6,7 @@ import kotlin.math.hypot
 
 /**
  * Le dessin d'une forme de lettre, tiré de la police de l'app (`tools/lire/traces.py`) : son contour, puis ses traits dans l'ordre et
- * dans le sens où on l'écrit. Unités de la police, vers le bas ; la ligne d'écriture est à 0.
+ * dans le sens où on l'écrit à la main. Unités de la police, vers le bas ; la ligne d'écriture est à 0.
  */
 @Serializable
 data class LetterShape(
@@ -17,10 +17,12 @@ data class LetterShape(
     @SerialName("traits") val strokes: List<List<List<Int>>>,
     /** Les points de la lettre `[x, y, taille]`, posés après les traits. */
     @SerialName("points") val dots: List<List<Int>> = emptyList(),
+    /** Le dessin de la police, quand la main fait autrement (la boucle de `ـمـ` et de `ـم`) ; les deux sont justes. */
+    @SerialName("imprime") val printed: LetterShape? = null,
 ) {
-    /** Son corps passe sous la ligne d'écriture (`ن`, `ر`, `ج`…). Une hamza posée sous un alif ne compte pas. */
+    /** Son corps passe sous la ligne d'écriture (`ن`, `ر`, `ج`…). Une hamza posée sous un alif ne compte pas, ni la boucle qu'on fait à la main sous `ـمـ`. */
     val goesBelow: Boolean
-        get() = strokes.any { s -> s.maxOf { it[1] } > Ruling.TAILS / 3 && s.maxOf { it[1] } - s.minOf { it[1] } > -Ruling.BODY * 0.6f }
+        get() = printed?.goesBelow ?: strokes.any { s -> s.maxOf { it[1] } > Ruling.TAILS / 3 && s.maxOf { it[1] } - s.minOf { it[1] } > -Ruling.BODY * 0.6f }
 }
 
 /**

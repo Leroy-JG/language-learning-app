@@ -67,20 +67,15 @@ class ReadingSessionTest {
     }
 
     @Test
-    fun `une lettre à écrire cinq fois est notée, et ratée, elle revient à écrire deux fois`() {
-        val write = WriteScreen("l#06", "ba", "ب.seule", 5)
-        val s = ReadingSession(listOf(write, first))
-        assertEquals(2, s.exerciseCount)
-        s.answered(false, again = write.copy(times = 2))
+    fun `écrire une lettre cinq fois n'est que de l'entraînement, ni noté ni à refaire`() {
+        val s = ReadingSession(listOf(WriteScreen("l#06", "ba", "ب.seule", 5), first))
+        assertEquals(1, s.exerciseCount)
+        s.answered(false)
         s.next()
-        s.answered(true)
-        s.next()
-        assertEquals(2, (s.current as WriteScreen).times)
-        assertTrue(s.isRetry)
         s.answered(true)
         s.next()
         assertTrue(s.finished)
-        assertEquals(1, s.firstTryCorrect)
+        assertEquals(1.0, s.score)
     }
 
     @Test

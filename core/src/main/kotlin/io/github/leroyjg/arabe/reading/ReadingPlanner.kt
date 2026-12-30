@@ -34,12 +34,12 @@ data class PickQuestion(
     val word: String? = null,
 ) : ReadingQuestion
 
-/** Entendre, puis tracer de mémoire ; on compare avec le modèle et on se juge. */
+/** Entendre, puis tracer la lettre de mémoire sous la forme demandée : seule, au début, au milieu ou à la fin d'un mot. */
 data class DrawQuestion(
     override val card: ReadingCard,
     override val stage: ReadingStage,
     val sound: String,
-    val shape: String,
+    val form: LetterForm,
     val word: String? = null,
 ) : ReadingQuestion
 
@@ -95,8 +95,16 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
 
     /** Ce que l'élève connaît déjà : seules ces lettres et ces signes peuvent servir de choix. */
     private inner class Known(completed: Set<String>) {
-        private val ids = course.lessons.filter { it.id in completed }.flatMap { it.introduces }.toSet()
+        private val lessons = course.lessons.filter { it.id in completed }
+        private val ids = lessons.flatMap { it.introduces }.toSet()
+        private val cards = lessons.flatMap { it.cards }.toSet()
         val letters: List<Letter> = course.letters.filter { it.id in ids }
+
+        /** Les formes déjà vues de cette lettre : sa forme seule, au moins. */
+        fun forms(letter: Letter): List<LetterForm> = letter.forms.filter { "${ReadingDeck.SEE}${letter.id}.${it.id}" in cards }.ifEmpty { letter.forms.take(1) }
+
+        /** La même place dans le mot, si l'élève a vu [letter] sous cette forme ; sinon sa forme seule. */
+        fun like(letter: Letter, form: LetterForm): String = (forms(letter).firstOrNull { it.id == form.id } ?: letter.forms.first()).show
 
         /** Peut-on montrer [ar] ? Toutes ses lettres et tous ses signes ont été vus. */
         fun canRead(ar: String): Boolean = ids.containsAll(ReadingScript.needs(ar))
@@ -131,11 +139,16 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
         // Une seule lettre vue : rien parmi quoi choisir, on la trace aussi.
         val rivals = distractors(letter, stage, known, random)
         val draw = stage == ReadingStage.LEARNING || (stage == ReadingStage.KNOWN && memory.reps % 2 == 0) || rivals.isEmpty()
-        if (draw) return DrawQuestion(card, stage, letter.soundOf(null, memory.reps), letter.forms.first().trace, word)
+        val forms = known.forms(letter)
+        if (draw) {
+            // Une autre forme à chaque passage : une lettre se connaît sous toutes ses formes.
+            val form = forms[memory.reps % forms.size]
+            return DrawQuestion(card, stage, letter.soundOf(form, memory.reps), form, word)
+        }
         val count = if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3
         val others = rivals.take(count)
-        val form = if (stage == ReadingStage.NEW && memory.reps <= 1) letter.forms.first() else letter.forms[random.nextInt(letter.forms.size)]
-        return PickQuestion(card, stage, letter.soundOf(form, memory.reps), answer = form.show, choices = listOf(form.show) + others.map { it.like(form) }, word = word)
+        val form = if (stage == ReadingStage.NEW && memory.reps <= 1) letter.forms.first() else forms[random.nextInt(forms.size)]
+        return PickQuestion(card, stage, letter.soundOf(form, memory.reps), answer = form.show, choices = listOf(form.show) + others.map { known.like(it, form) }, word = word)
     }
 
     /**
@@ -157,9 +170,6 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
 
     /** `ى` se dit comme `ا`, et `ة` comme `ت` : à l'oreille seule, on ne peut pas les opposer. */
     private fun sameSound(a: Letter, b: Letter): Boolean = SAME_SOUND.any { a.id in it && b.id in it }
-
-    /** La même place dans le mot, si la lettre l'a ; sinon sa forme seule. */
-    private fun Letter.like(form: LetterForm): String = (forms.firstOrNull { it.id == form.id } ?: forms.first()).show
 
     /** La maîtrise d'une lettre : celle de sa carte la moins sûre, parmi celles qu'elle a déjà ; nulle si elle n'en a aucune. */
     fun mastery(letterId: String, all: List<ReviewCard>, today: Long): Mastery? =

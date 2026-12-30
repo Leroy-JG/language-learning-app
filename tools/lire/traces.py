@@ -19,13 +19,15 @@ from pathlib import Path
 import networkx as nx
 import numpy as np
 import uharfbuzz as hb
-from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
-from scipy.ndimage import distance_transform_edt, gaussian_filter1d
+from scipy.ndimage import distance_transform_edt, gaussian_filter, gaussian_filter1d
 from scipy.spatial import cKDTree
 from skimage.draw import polygon2mask
+from skimage.measure import approximate_polygon, find_contours
 from skimage.morphology import skeletonize
 
 RACINE = Path(__file__).resolve().parent.parent.parent
@@ -84,14 +86,14 @@ CORPS = {
     "uni0643.init": [[(24, -398), (110, -358), (300, -190), (312, -150), (305, -118), (200, -65), (40, -38), (0, -37, R)],
                      [(385, -622, R), (355, -607), (50, -462), (26, -438), (22, -405)]],
     "uni0644.init": [[(125, -668, R), (98, -590), (130, -150), (122, -90), (75, -52), (25, -38), (0, -37, R)]],
-    "uni0645.init": [[(125, -95), (135, -145), (280, -290), (368, -120), (358, -62), (330, -42), (250, -60), (125, -95), (90, -78), (35, -48), (0, -37, R)]],
+    "uni0645.init": [[(125, -95), (250, -60), (330, -42), (358, -62), (368, -120), (280, -290), (135, -145), (125, -95), (90, -78), (35, -48), (0, -37, R)]],
     "uni0647.init": [[(165, -432, R), (200, -358), (248, -342), (305, -328), (425, -120), (415, -45), (380, -24), (220, -70), (207, -85), (152, -85), (140, -115), (72, -190),
                       (140, -330), (198, -357), (247, -340), (265, -230), (225, -115), (207, -85), (152, -85), (138, -62), (45, -44), (0, -37, R)]],
     # ---- au milieu d'un mot
     "uni066E.medi": [[(306, -37, R), (270, -44), (145, -87), (195, -205), (223, -220, R, C), (195, -205), (145, -87), (40, -45), (0, -37, R)]],
     "uni066E.medi.wide": [[(373, -37, R), (335, -44), (213, -88), (265, -208), (291, -220, R, C), (265, -208), (213, -88), (45, -42), (0, -37, R)]],
-    "uni062D.medi": [[(680, -37, R), (640, -40), (500, -65), (452, -130), (440, -150)],
-                     [(85, -235, R), (185, -296), (415, -190), (440, -168), (530, -163), (578, -160, R, C), (530, -163), (440, -168), (405, -138), (200, -55), (40, -38), (0, -37, R)]],
+    "uni062D.medi": [[(680, -37, R), (640, -40), (500, -65), (452, -130), (440, -150), (415, -190), (185, -296), (85, -235, R, C), (185, -296), (415, -190), (440, -168), (530, -163),
+                      (578, -160, R, C), (530, -163), (440, -168), (405, -138), (200, -55), (40, -38), (0, -37, R)]],
     "uni0633.medi": [[(676, -37, R), (640, -43), (525, -82), (580, -240), (599, -254, R, C), (580, -240), (525, -82), (430, -42), (348, -55), (400, -232), (421, -245, R, C),
                       (400, -232), (348, -55), (230, -40), (115, -63), (165, -172), (188, -180, R, C), (165, -172), (115, -63), (40, -44), (0, -37, R)]],
     "uni0635.medi": [[(792, -37, R), (755, -44), (648, -95), (400, -38), (230, -65), (245, -110), (535, -312), (692, -190), (650, -97), (400, -38), (230, -65), (135, -90),
@@ -105,17 +107,15 @@ CORPS = {
     "uni0643.medi": [[(472, -37, R), (435, -45), (305, -98), (312, -150), (300, -190), (120, -352), (30, -400, R, C), (120, -352), (300, -190), (312, -150), (305, -98),
                       (270, -95), (40, -39), (0, -37, R)], [(415, -622, R), (385, -606), (50, -450), (29, -432), (28, -402)]],
     "uni0644.medi": [[(257, -37, R), (220, -45), (130, -65), (103, -585), (133, -668, R, C), (103, -585), (130, -65), (35, -44), (0, -37, R)]],
-    "uni0645.medi": [[(430, -37, R), (392, -46), (340, -75), (336, -98)],
-                     [(105, -70), (88, -128), (90, -160), (160, -250), (232, -297), (268, -280), (300, -175), (340, -78), (285, -37), (200, -52), (105, -70), (93, -54),
-                      (30, -42), (0, -37, R)]],
+    "uni0645.medi": [[(430, -37, R), (392, -46), (340, -75), (336, -98), (300, -175), (268, -280), (232, -297), (160, -250), (90, -160), (88, -128), (105, -70), (200, -52),
+                      (285, -37), (335, -72, C), (285, -37), (200, -52), (105, -70), (93, -54), (30, -42), (0, -37, R)]],
     "uni0647.medi": [[(395, -37, R), (350, -38), (282, -28), (300, 20), (345, 60), (345, 115), (240, 167), (110, 70), (100, 0), (97, -60), (120, -200), (210, -340),
                       (262, -350), (285, -200), (275, -125), (230, -88), (205, -38), (90, -35), (45, -38), (0, -37, R)]],
     # ---- à la fin d'un mot
     "uni0627.fina": [[(270, -37, R), (225, -45), (140, -85), (112, -590), (142, -668, R)]],
     "uni066E.fina": [[(833, -37, R), (790, -45), (665, -100), (712, -202), (736, -208, R, C), (712, -202), (665, -100), (350, -40), (95, -180), (97, -250), (98, -279, R)]],
-    "uni062D.fina": [[(681, -37, R), (635, -42), (500, -75), (440, -175), (430, -200)],
-                     [(85, -262, R), (180, -315), (385, -252), (410, -225), (530, -228), (580, -226, R, C), (530, -228), (410, -225), (375, -195), (120, 80), (320, 245),
-                      (535, 198), (565, 190, R)]],
+    "uni062D.fina": [[(681, -37, R), (635, -42), (500, -75), (440, -175), (430, -200), (385, -252), (180, -315), (85, -262, R, C), (180, -315), (385, -252), (410, -225), (530, -228),
+                      (580, -226, R, C), (530, -228), (410, -225), (375, -195), (120, 80), (320, 245), (535, 198), (565, 190, R)]],
     "uni062F.fina": [[(489, -37, R), (450, -47), (360, -87), (350, -130), (268, -335), (286, -390, R, C), (268, -335), (350, -130), (360, -87), (345, -75), (160, -40), (60, -75),
                       (52, -112, R)]],
     "uni0631.fina": [[(420, -37, R), (380, -47), (328, -55), (240, -265), (258, -337, R, C), (240, -265), (312, -80), (328, -55), (310, -35), (120, 160), (25, 142),
@@ -135,9 +135,8 @@ CORPS = {
                       (90, 80), (100, -20), (106, -47, R)]],
     "kafDotlessar.fina": [[(752, -37, R), (710, -44), (618, -75), (597, -590), (625, -668, R, C), (597, -590), (618, -75), (350, -40), (92, -140), (97, -195), (99, -220, R)]],
     "uni0644.fina": [[(604, -37, R), (570, -44), (515, -47), (440, -560), (462, -662, R, C), (440, -560), (505, -60), (505, 60), (250, 217), (95, 60), (102, -20), (107, -47, R)]],
-    "uni0645.fina": [[(547, -37, R), (510, -48), (455, -75), (452, -100)],
-                     [(225, -222), (262, -250), (350, -297), (385, -282), (430, -150), (455, -78), (400, -37), (260, -78), (206, -115), (207, -150), (225, -222),
-                      (165, -207), (100, -145), (90, -90), (124, 220), (130, 285, R)]],
+    "uni0645.fina": [[(547, -37, R), (510, -48), (455, -75), (430, -150), (385, -282), (350, -297), (262, -250), (225, -222), (207, -150), (206, -115), (260, -78), (400, -37),
+                      (455, -78, C), (430, -150), (385, -282), (350, -297), (262, -250), (225, -222), (165, -207), (100, -145), (90, -90), (124, 220), (130, 285, R)]],
     "uni06BA.fina": [[(602, -37, R), (565, -45), (505, -47), (473, -140), (498, -225, R, C), (473, -140), (505, -47), (515, 30), (250, 217), (92, 60), (100, -20), (107, -47, R)]],
     "uni0647.fina": [[(467, -37, R), (425, -44), (340, -90), (333, -130), (318, -312), (342, -415, R, C), (315, -318), (250, -305), (100, -175), (105, -135), (245, -85), (310, -113),
                       (333, -125)]],
@@ -157,6 +156,14 @@ CORPS = {
 # La hamza de dessous est la même, plus bas.
 CORPS["uni0655"] = [[(x, y + 965, *z) for x, y, *z in s] for s in CORPS["uni0654"]]
 SIGNES = ("uni0653", "uni0654", "uni0655")
+
+# Là où la main ne fait pas comme l'imprimé : attaché à la lettre d'avant, le mîm a sa boucle sous la ligne, d'un seul geste. Des points (x, y, demi-épaisseur), dans l'ordre.
+A_LA_MAIN = {
+    "م.milieu": [(438, -37, 37), (375, -39, 37), (318, -52, 36), (262, -82, 34), (216, -98, 33), (166, -78, 33), (124, -22, 33), (118, 42, 34), (152, 98, 35), (212, 116, 35), (268, 86, 34),
+                 (290, 24, 33), (272, -44, 33), (216, -98, 33), (158, -88, 35), (92, -50, 37), (40, -38, 37), (-8, -37, 37)],
+    "م.fin": [(585, -37, 37), (520, -39, 37), (462, -52, 36), (406, -84, 34), (356, -104, 33), (306, -84, 33), (264, -28, 33), (258, 36, 34), (292, 92, 35), (352, 110, 35), (408, 80, 34),
+              (430, 18, 33), (412, -50, 33), (356, -104, 33), (272, -112, 34), (188, -78, 35), (136, -8, 34), (120, 90, 32), (126, 190, 30), (138, 285, 27)],
+}
 
 _tt = TTFont(str(POLICE))
 _glyphes = _tt.getGlyphSet()
@@ -341,6 +348,34 @@ def forme(texte: str) -> dict:
     return d
 
 
+def a_la_main(nom: str) -> dict:
+    """Une forme dessinée par nous ([A_LA_MAIN]) : la courbe qui passe par ses points, et le contour d'une plume ronde qui la suit, coupé net aux liaisons comme dans la police."""
+    p = np.array(A_LA_MAIN[nom], float)
+    q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    t = np.linspace(0, 1, 24, endpoint=False)[:, None]
+    courbe = np.concatenate([0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t**2 + (3 * b - a - 3 * c + d) * t**3) for a, b, c, d in zip(q, q[1:], q[2:], q[3:])] + [p[-1:]])
+    x0, y0, k = -60, -260, 4
+    masque = np.zeros((k * 640, k * 720), bool)
+    yy, xx = np.mgrid[: masque.shape[0], : masque.shape[1]]
+    for x, y, r in courbe:
+        u, v, w = (x - x0) * k, (y - y0) * k, r * k
+        a, b, c, d = int(v - w - 1), int(v + w + 2), int(u - w - 1), int(u + w + 2)
+        masque[max(a, 0) : b, max(c, 0) : d] |= (xx[max(a, 0) : b, max(c, 0) : d] - u) ** 2 + (yy[max(a, 0) : b, max(c, 0) : d] - v) ** 2 <= w * w
+    masque &= (xx / k + x0 >= p[-1][0] if p[-1][1] < 0 else True) & (xx / k + x0 <= p[0][0])  # une liaison finit droit
+    if p[-1][1] > 0:
+        masque &= yy / k + y0 <= p[-1][1]
+    contour = []
+    for c in find_contours(np.pad(gaussian_filter(masque.astype(float), 3), 1), 0.5):
+        c = approximate_polygon(c, 1.6)[:-1, ::-1] / k + (x0 - 1 / k, y0 - 1 / k)
+        contour.append("M" + "L".join(f"{round(float(x))} {round(float(y))}" for x, y in c) + "Z")
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(courbe[:, :2], axis=0).T))]
+    n = max(2, round(s[-1] / 22) + 1)
+    trait = [[int(round(float(np.interp(u, s, courbe[:, j])))) for j in range(3)] for u in np.linspace(0, s[-1], n)]
+    ys, xs = np.where(masque)
+    g, h, d, b = xs.min() / k + x0, ys.min() / k + y0, xs.max() / k + x0, ys.max() / k + y0
+    return {"contour": "".join(contour), "cadre": [int(round(g)), int(round(h)), int(round(d - g)), int(round(b - h))], "traits": [trait]}
+
+
 def tout() -> dict:
     formes: dict[str, dict] = {}
     for l in "ابتثجحخدذرزسشصضطظعغفقكلمنهوي":
@@ -354,6 +389,8 @@ def tout() -> dict:
     formes |= {f"{h}.seule": forme(h) for h in "ءأإآؤ"}
     formes["ئ.debut"] = forme("ئ" + Z)
     formes["لا.seule"], formes["لا.fin"] = forme("لا"), forme(Z + "لا")
+    for nom in A_LA_MAIN:
+        formes[nom] = a_la_main(nom) | {"imprime": forme(MODELES[nom.split(".")[1]].format(nom[0]))}
     return formes
 
 
@@ -375,12 +412,18 @@ def planches(formes: dict, dossier: Path) -> None:
             ox, oy = (i % cols) * w + (w - lw * k) / 2, (i // cols) * h + 50 + (h - 80 - lh * k) / 2
             pos = lambda p: (ox + (p[0] - x0) * k, oy + (p[1] - y0) * k)
             nom, dx, dy = None, 0, 0
-            texte = "\u06d5" if n == "ه.seule" else (MODELES[n.split(".")[1]].format(n.split(".")[0]))
-            for g, gx, gy in mise_en_forme(texte):
-                for c in contours(g, gx, gy):
-                    q = [pos(p) for p in polygone(c)]
-                    aire = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, q[1:] + q[:1]))
-                    d.polygon(q, fill=(214, 214, 214) if aire > 0 else "white")
+            encre = RecordingPen()
+            parse_path(f["contour"], encre)
+            cs, cours = [], []
+            for op, a in encre.value:
+                cours.append((op, a))
+                if op in ("closePath", "endPath"):
+                    cs.append(cours)
+                    cours = []
+            aires = [(q, sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, q[1:] + q[:1]))) for q in ([pos(p) for p in polygone(c)] for c in cs)]
+            dehors = max(aires, key=lambda x: abs(x[1]))[1] > 0  # le plus grand contour est plein ; ceux qui tournent dans l'autre sens sont des trous
+            for q, aire in sorted(aires, key=lambda x: -abs(x[1])):
+                d.polygon(q, fill=(214, 214, 214) if (aire > 0) == dehors else "white")
             for t, tr in enumerate(f["traits"]):
                 q = [pos(p) for p in tr]
                 for j, (a, b) in enumerate(zip(q, q[1:])):
