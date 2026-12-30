@@ -86,7 +86,7 @@ def au_doigt(chapitres: list) -> None:
             lecon = next(x for x in c.lecons if x.id.endswith(l))
             if premier:
                 lecon.note("Écrire un mot entier", "Écris de droite à gauche, sans lever le doigt tant que les lettres s'attachent. Les points viennent ensuite, puis les voyelles.",
-                           {"dessin": "mot", "ar": "لَبَنٌ"}, "Chaque lettre prend la forme de sa place : au début, au milieu ou à la fin.")
+                           {"dessin": "mot", "ar": "لَبَنٌ"}, "Chaque lettre prend la forme de sa place : au début, au milieu, à la fin, ou toute seule.")
                 premier = False
             lecon.mot(*mot.replace("_", " ").split("="))
 
