@@ -118,7 +118,7 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 
 | Sorte de leçon | Ce qu'on y fait |
 |---|---|
-| **Une lettre** | son nom et sa place dans l'alphabet, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres, **l'écrire cinq fois** |
+| **Une lettre** | son nom et sa place dans l'alphabet, écouter `بَ بِ بُ`, faire le geste, voir la lettre et ses formes, la tracer au doigt, la retrouver parmi d'autres, **l'écrire cinq fois**, puis **écrire un mot entier** |
 | **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
 | **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
 | **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
@@ -126,6 +126,9 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 
 **Chaque leçon, sauf la première et les bilans, s'ouvre sur une lettre d'avant à écrire de mémoire** (demande de l'utilisateur : « c'est la répétition qui paye »).
 `cours.py` les choisit : une lettre revient après 1, 2, 4, 8… leçons.
+
+**Presque toutes les leçons finissent par un mot à écrire en entier, au doigt** (demande de l'utilisateur, 30 décembre), dès la leçon 5 du chapitre 1 : c'est là qu'on se demande si une lettre s'attache et
+quelle forme elle prend. Une cinquantaine de mots, un par leçon (`MOTS_AU_DOIGT`, `cours.py`) ; § 9.
 
 Exercices : écouter et choisir la lettre ; voir et choisir le son ; toucher partout la lettre entendue ; relier les formes d'une même lettre ; tracer ;
 pareil ou différent ; poser la voyelle entendue ; assembler des lettres qui s'attachent ; retrouver le mot entendu parmi trois mots qui se
@@ -146,8 +149,8 @@ ressemblent ; lire puis vérifier. Une leçon vise 4 à 5 minutes, soit 5 à 6 h
 1. `م`  2. `د`, la deuxième lettre orpheline  3. `ت` : un même dessin, des points différents (`ب ت ن`)
 4. Le sukūn : `مَنْ`, `مِنْ`  5. Lecture : `مَا`, `بَلَدٌ`, `بِنْتٌ`  6. Bilan
 
-**3. Les sons longs** — `و ي ر س` (8 leçons, 24 cartes)
-1. `و`, et le « ou » long  2. `ي`, et le « i » long  3. L'oreille : court ou long ?  4. `ر`, le r roulé (schéma)  5. `س`
+**3. Les voyelles longues** — `و ي ر س` (8 leçons, 24 cartes)
+1. `و`, et le « ou » long  2. `ي`, et le « i » long  3. L'oreille : voyelle courte ou longue ?  4. `ر`, le r roulé (schéma)  5. `س`
 6. « ay » et « aw » : `بَيْتٌ`, `يَوْمٌ`  7. Lecture : `وَلَدٌ`, `سَرِيرٌ`, `دَرْسٌ`, `رَسُولٌ`  8. Bilan
 
 **4. Les lettres appuyées** — `ك ف ج`, shadda (7 leçons, 21 cartes)
@@ -181,6 +184,10 @@ On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 
 1. et 2. L'alphabet dans l'ordre, en deux fois, avec les noms  3. Toutes les formes
 4. Lire des phrases : `هٰذَا مَكْتَبٌ.`, `الْبَيْتُ هُنَا.`  5. Lire un petit dialogue  6. Le grand bilan, puis la porte du tome 1
 
+**« Voyelle courte », « voyelle longue »** (demande de l'utilisateur, 30 décembre) : on les nomme ainsi dès que `ا` arrive (chapitre 1, leçon 4). `ا` ne sert qu'à cela pour l'instant : « Seule, elle n'a pas de
+son. Après un « a », elle l'allonge ». `و` et `ي` ont **deux rôles**, et c'est dit d'emblée : une vraie lettre, « w » ou « y », qui porte les petites voyelles comme les autres (`وَ وِ وُ`) ; ou une
+voyelle longue, quand elles suivent un « ou » ou un « i » (`بُو`, `بِي`). Quatre questions « Que fait wâw ici ? » le font trouver. Le mot « bref » n'est plus employé avec l'élève.
+
 Mots du tome 1 que l'élève sait lire à la fin de chaque chapitre : 4, 12, 39, 96, 183, 282, 372, 445, 523. Tous les mots cités ci-dessus sont
 contrôlés : ils n'emploient que des lettres et des signes déjà vus.
 
@@ -205,7 +212,7 @@ Dans l'app :
 - une lettre à la fois, une idée par écran, 3 à 6 minutes par leçon ;
 - au bout de trois leçons dans la journée, l'app propose de s'arrêter : une nuit aide à retenir ;
 - jamais plus de 25 cartes par jour (5 minutes), même après une longue absence ;
-- le tracé ne compte jamais de faute : l'encre attend là où elle s'est arrêtée.
+- le tracé guidé ne compte jamais de faute : l'encre attend là où elle s'est arrêtée.
 
 **Les lettres vues** (accueil et Réviser) : chaque lettre vue prend **sa place dans l'alphabet**, de droite à gauche ; les autres places restent vides. On dit « vue »,
 jamais « apprise ». La fiche d'une lettre donne aussi sa place (« 2ᵉ lettre de l'alphabet ») ; une forme à part dit pourquoi elle n'en a pas (`Letter.aside` : « La hamza
@@ -271,8 +278,7 @@ d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à 
 Cette étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
 dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
 
-**Qui note ?** Un choix : l'app. Un tracé : l'app aussi depuis le 28 décembre au soir (§ 9, « L'app vérifie le tracé »), avec deux gardes : si elle hésite, elle montre seulement le modèle et
-l'élève se juge avec les deux mêmes boutons ; si elle se trompe, « J'avais bon » lui laisse le dernier mot.
+**Qui note ?** Un choix : l'app. Un tracé : l'app aussi (§ 9, « L'app vérifie le tracé ») ; si elle se trompe, « J'avais bon » laisse à l'élève le dernier mot. Un mot entier écrit au doigt : l'élève.
 
 **Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. Le sens 1 demande donc
 « savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
@@ -315,11 +321,18 @@ pleine pour une brève, et à peine plus pour une longue (0,10 à 0,16 s) : leur
 | `nom` : le nom de la lettre, un silence, puis la syllabe (`ضَادْ. ضِ.`) | la voix sait de quelle lettre il s'agit |
 | fermée par une hamza (`بَأْ`) | juste, mais sèche et criée : écartée |
 
-**Comment la meilleure est choisie** : le juge phonétique y entend la bonne consonne et la bonne voyelle ; la voyelle a la couleur (ses deux premiers formants) qu'elle a après cette lettre dans
+**Comment la meilleure est choisie** : le juge phonétique y entend la bonne consonne, la bonne voyelle, et rien d'autre ; la voyelle a la couleur (ses deux premiers formants) qu'elle a après cette lettre dans
 les mots que la voix dit bien, le « a » un peu plus ouvert ; après une lettre lourde, le « i » part de très bas (le deuxième formant vers 1 250 Hz, contre 1 850 après une lettre légère : c'est ce
 qui fait entendre « ṣi » et non « si ») ; elle dure 0,18 s si elle est brève, plus du double si elle est longue ; elle s'éteint doucement et sa mélodie redescend. Deux ou trois lectures différentes d'une même
 brève : l'oreille apprend le son, pas l'enregistrement. Quand aucune lecture ne convient, on en demande d'autres (`--encore`) ; les plus délicates passent devant un second auditeur, qui dit quelle
 voyelle il entend, sans savoir laquelle c'est (deux petits modèles gratuits, `REFUSEES` dans `syllabes.py`). L'app n'embarque que ce qui se fait entendre, jamais les autres réponses d'une question, qui sont seulement écrites. La recette de chacune est dans `tools/lire/voix/syllabes.json` ; toutes les lectures sont sur la branche `claude/lire-voix`.
+
+**Deux défauts trouvés par l'utilisateur (30 décembre)**, que le juge ne voyait pas : `جَ` se disait « ga », à l'égyptienne, et le `أَ` d'une leçon disait presque « alif ». Le juge ne connaît que les sons de
+l'arabe littéraire : un « g » lui semblait le `ج` le plus proche ; et il ne regardait que la voyelle principale. Depuis (`rejet`, dans `syllabes.py`), une lecture ne passe que si :
+- **rien ne suit la syllabe** : on la compare à la même avec une consonne ou une syllabe de plus, et la voyelle ne doit pas se creuser puis repartir ;
+- **le `ج` frotte** (« dj » : 50 ms de bruit vers 4 000 Hz ; un « g » s'ouvre d'un claquement, vers 2 000 Hz). Le nom de la lettre avant la syllabe (`جِيمْ. جَ.`) donne les meilleurs ;
+- **le son part tout de suite** : la voix laisse parfois jusqu'à une seconde de presque silence avant la consonne (`resserrer`).
+Les 371 lectures choisies ont ensuite été regardées une à une sur leur spectrogramme. Le `ج` de toute l'app a été contrôlé du même coup : `docs/comprehension-orale.md` § 5.
 
 **La voyelle seule** se montre sur le petit cercle en pointillé (`◌َ`), qui tient la place d'une lettre : à côté de « ba », « bi » et « bou » quand chacune arrive (chapitre 1), dans une question
 d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque voyelle brève).
@@ -435,21 +448,32 @@ Les hauteurs sont celles de la police de l'app, pas des chiffres choisis (`Rulin
 ### Écrire cinq fois
 
 Après le tracé guidé, **la même lettre cinq fois de suite** (`WriteScreen`, `WriteContent`) : le modèle est là en entier la première fois, pâlit la deuxième et la troisième, puis disparaît ; les cinq essais
-s'alignent en petit dessous. Rien n'est vérifié ni noté : c'est la main qui apprend. « Passer » reste possible.
+s'alignent en petit dessous. **Chaque essai est vérifié** (30 décembre) : bon, il prend un bord vert ; raté, le panneau rouge dit pourquoi et l'on recommence ; s'il y a eu une erreur, la lettre
+revient à la fin de la leçon, à écrire deux fois. « Passer » reste possible.
+
+### Écrire un mot entier
+
+Demande de l'utilisateur (30 décembre), en plus d'« Écris ce que tu entends », où les lettres sont données : « une manière pour l'utilisateur qu'il l'écrive au doigt », pour penser à la forme de chaque lettre
+et à ce qui s'attache. `WordScreen`, `WordContent` : la voix dit le mot (son sens est écrit dessous), une page large et lignée, le doigt ; puis « Comparer » pose le modèle dessous, à la même échelle, une
+lettre sur deux en doré pour voir où chacune commence. **L'app ne vérifie pas** : « As-tu bien écrit le mot ? » Non, Oui. « Non » compte comme une erreur, et le mot revient à la fin de la leçon.
+Les deux pages restent toujours en vue ensemble : sur un petit écran, elles rapetissent, puis le titre leur laisse sa place.
+Le mot est toujours l'un de ceux que l'élève vient de lire, jamais plus large que la page (`ReadingValidator`).
 
 ### L'app vérifie le tracé
 
 Question de l'utilisateur : « est-ce que l'app ne pourrait pas vérifier le dessin ? Si c'est trop lourd, on le fait pas ». C'est léger : `Handwriting` (Kotlin pur, sans bibliothèque ni modèle appris) compare
 en quelques millisecondes 48 points répartis sur le dessin aux formes de toutes les lettres, puis compte et place les points.
 
-- **Où** : dans les leçons, quand on trace de mémoire, et dans Réviser, quand une carte demande de tracer. Pas dans « Écris cinq fois ».
+- **Où** : dans les leçons, quand on trace de mémoire et dans « Écris cinq fois », et dans Réviser, quand une carte demande de tracer.
 - **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la
-  lettre noûn. ») ; ou rien, quand elle hésite : l'élève compare. Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
+  lettre noûn. », « Il en manque une partie. », « Compare avec le modèle, en doré. »). Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
+- **Elle tranche toujours** (30 décembre). Avant, elle se taisait quand elle hésitait ; or trois gribouillis sur quatre la faisaient hésiter, et l'utilisateur a vu un dessin à deux dents passer pour un
+  `ب` du début. Elle mesure aussi ce qui manque et ce qui est en trop, une fois le dessin posé au mieux sur la lettre (`leftover`) : son dessin est devenu un test.
 - **Une lettre mal tracée est une erreur comme une autre** (demande de l'utilisateur, 29 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules formes ratées ; dans Réviser,
-  la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe ; quand elle hésite, rien n'est compté.
+  la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
 - **Le sens du geste n'est pas jugé**, seulement le résultat.
-- **Réglages** (`GOOD`, `OTHER`) : mieux vaut laisser passer une lettre moyenne que refuser une bonne. Sur des dessins tremblés, penchés et déformés par le calcul (`HandwritingTest`) : 97 à 99 % des lettres
-  justes reconnues, moins de 0,4 % refusées à tort, moins de 0,4 % d'une autre lettre acceptée, plus de 94 % des points oubliés ou en trop signalés.
+- **Réglages** (`GOOD`, `OTHER`, `PART`) : mieux vaut laisser passer une lettre moyenne que refuser une bonne. Sur des dessins tremblés, penchés et déformés par le calcul (`HandwritingTest`) : une main normale
+  acceptée 100 fois sur 100, une main qui tremble 99, une main très maladroite 87 ; un gribouillis, un rond, un trait ou un zigzag refusés 97 à 100 fois sur 100, une autre lettre 99,8.
 - **Pas encore essayé** : de vraies mains. Si de bons dessins sont refusés, monter `GOOD`.
 
 Dans l'app (`TraceViews.kt`, `TraceFollower`) : la lettre s'écrit d'abord toute seule en doré ; puis un rond vert qui bat marque le départ, avec le sens en blanc, et des
@@ -508,7 +532,12 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
     coupée ou assemblée (§ 6).
 11. **Une syllabe est vraiment dite, jamais coupée dans un mot** (29 décembre) : on entend bien la lettre, puis sa voyelle ; et parfois la voyelle seule (« a », « i », « ou »), qui a son
     haut-parleur à elle (§ 6).
-12. **Une lettre mal tracée de mémoire compte comme une erreur**, et la question revient à la fin, comme n'importe quelle autre (29 décembre, § 9).
+12. **Une lettre mal tracée de mémoire compte comme une erreur**, et la question revient à la fin, comme n'importe quelle autre (29 décembre, § 9) ; un dessin loin de la lettre est toujours refusé (30 décembre).
+13. **Dire « voyelle longue »** dès que `ا` arrive, puis pour `و` et `ي`, qui sont aussi de vraies lettres (30 décembre, § 4).
+14. **Pas « Ce n'est pas ça » quand on a tout trouvé** : qui se corrige en route (toucher les cases, relier les paires, ranger) lit « Réussi, avec une erreur », sur un panneau ambre et non rouge ; la question
+    revient quand même à la fin (30 décembre). La règle vaut aussi pour les cours.
+15. **Écrire des mots entiers au doigt**, et se juger soi-même : l'exercice doit être présent d'un bout à l'autre (30 décembre, § 9).
+16. **Un son faux est une faute de cours** : `ج` se dit « dja », jamais « ga » ; une syllabe, et rien après elle (30 décembre, § 6).
 
 ## Sources
 

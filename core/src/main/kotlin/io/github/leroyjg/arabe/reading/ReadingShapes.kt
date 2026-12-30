@@ -42,7 +42,7 @@ object Ruling {
     val LINES = listOf(TOP, BODY, BASE, TAILS)
 }
 
-/** Un mot dessiné lettre par lettre, pour en colorer une sans casser la liaison. */
+/** Un mot dessiné lettre par lettre, pour en colorer sans casser la liaison : une seule, ou une sur deux dans un mot à écrire. */
 @Serializable
 data class WordShape(
     @SerialName("cadre") val frame: List<Int>,
@@ -50,6 +50,8 @@ data class WordShape(
     @SerialName("reste") val rest: String,
     /** Le contour de la lettre mise en avant, ses points compris. */
     @SerialName("lettre") val letter: String,
+    /** Les voyelles et les autres signes, à part dans un mot à écrire. */
+    @SerialName("signes") val signs: String = "",
 )
 
 /** La bouche en coupe (`tools/lire/bouche.py`). */

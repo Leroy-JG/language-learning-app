@@ -14,18 +14,22 @@ premières prises échouent, le texte envoyé change un peu sans changer la pron
 dialogue, chaque personnage garde sa voix) ; la prise n'est gardée que si le juge n'y trouve rien.
 """
 import argparse
+import io
 import json
 import os
 import sys
 import threading
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import requests
 
 ICI = Path(__file__).resolve().parent
 sys.path[:0] = [str(ICI), str(ICI.parent)]
 import generate_audio as g  # noqa: E402
+from couper import niveaux  # noqa: E402
 from juge import Juge, a_refaire  # noqa: E402
 from prononciation import phones  # noqa: E402
 
@@ -46,13 +50,15 @@ def sons(texte: str) -> list[str]:
     return [s for m in phones(texte) if m for s in m]
 
 
-def ruses(texte: str, fautes: list) -> list[str]:
+def ruses(texte: str, fautes: list) -> list[str | tuple[str, int, int]]:
     """D'autres écritures du mot, quand la voix s'obstine à le lire comme un mot plus courant.
 
     Pour une voyelle fausse, la même voyelle écrite longue (مِلْتُنَّ → مِيلْتُنَّ : la voix ne peut plus lire « maltunna », et le
     juge garde la prise où elle s'entend brève) ; pour une lettre qui devrait être doublée, la lettre écrite deux fois
     (فَهِّمِي → فَهْهِمِي, même prononciation) ; pour un tanwin, son nūn écrit (أَبٌ → أَبُنْ) ; pour une voyelle longue dite brève, un
-    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ).
+    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ) ; pour un ج dit « g », l'alif du début écrit autrement (اِجْلِسْ →
+    إِجْلِسْ), une autre ponctuation, la voyelle d'avant écrite longue, ou le mot dit en compagnie, entre deux silences : trois fois de suite, après « oui, »,
+    avant « , Khâlid. » (alors un triplet : le texte, combien de morceaux on doit entendre, et lequel garder).
     """
     juste, r = sons(texte), []
     longue = {"\u064e": "ا", "\u064f": "و", "\u0650": "ي"}
@@ -61,8 +67,16 @@ def ruses(texte: str, fautes: list) -> list[str]:
         if " n° " not in ou:
             continue
         rang = int(ou.rsplit(" ", 1)[1])
+        if question == "djim":
+            autres = [x for x in ("إ" + texte[1:], "ٱ" + texte[1:]) if texte.startswith("اِ") and sons(x) == juste] + [texte.rstrip(".") + fin for fin in ("!", "،")]
+            ensemble = [(f"{texte}، {texte}، {texte}.", 3, 2), (f"نَعَمْ، {texte}.", 2, 1), (f"{texte}، يَا خَالِدُ.", 2, 0)]
+            r += [x for k, y in enumerate(autres) for x in (ensemble[k % 3], y)] if " " not in texte else autres
         for k, c in enumerate(texte):
-            if question == "voyelle" and c in longue and juste[rang] in ("a", "i", "u"):
+            if question == "djim" and c in longue and rang and juste[rang - 1] in ("a", "i", "u"):
+                essai = texte[:k + 1] + longue[c] + texte[k + 1:]
+                if sons(essai) == juste[:rang - 1] + [juste[rang - 1] * 2] + juste[rang:]:
+                    r.append(essai)
+            elif question == "voyelle" and c in longue and juste[rang] in ("a", "i", "u"):
                 essai = texte[:k + 1] + longue[c] + texte[k + 1:]
                 if sons(essai) == juste[:rang] + [juste[rang] * 2] + juste[rang + 1:]:
                     r.append(essai)
@@ -82,6 +96,24 @@ def ruses(texte: str, fautes: list) -> list[str]:
                 if sons(essai) == juste and len(sons(texte[:k + 1])) == rang + 1:
                     r.append(essai)
     return r
+
+
+def morceau(wav: bytes, combien: int, rang: int) -> bytes | None:
+    """Un mot dit en entier entre deux silences (le troisième de « اِجْلِسْ، اِجْلِسْ، اِجْلِسْ. ») ; None si l'on n'entend pas [combien] morceaux."""
+    with wave.open(io.BytesIO(wav)) as w:
+        hz, x = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    e = niveaux(x.astype(np.float32), hz)
+    fort = np.where(e > np.percentile(e, 98) - 32)[0]
+    mots = np.split(fort, np.where(np.diff(fort) > 16)[0] + 1)  # une consonne qui se ferme se tait moins longtemps
+    if len(mots) != combien or combien == 3 and min(len(m) for m in mots) < 0.6 * max(len(m) for m in mots):
+        return None
+    y = x[max(0, mots[rang][0] - 6) * hz // 100:(mots[rang][-1] + 14) * hz // 100].astype(np.float32)
+    y[-hz // 33:] *= np.linspace(1, 0, len(y[-hz // 33:]))
+    sortie = io.BytesIO()
+    with wave.open(sortie, "wb") as w:
+        w.setparams((1, 2, hz, 0, "NONE", ""))
+        w.writeframes(y.astype(np.int16).tobytes())
+    return sortie.getvalue()
 
 
 def nettoye(j: dict) -> bool:
@@ -114,20 +146,29 @@ def main() -> int:
     def un(e: dict) -> None:
         cible = (g.SORTIE / e["file"].split("/", 1)[1]).with_suffix(".webm")
         juge, ancien = juges[e["voice"]], g.fichier(e)
-        meilleur = juge.juger(ancien, e["text"]) if ancien else {"note": -999.0, "fautes": [("absent", "", "", 0)], "vrai": -99.0}
+        meilleur = juge.juger(ancien, e["text"], strict=True) if ancien else {"note": -999.0, "fautes": [("absent", "", "", 0)], "vrai": -99.0}
         depart, essai, n = meilleur, cible.with_suffix(".part"), 0
         simples = [e["text"], e["text"], e["text"] + ".", e["text"]]
         while n < a.prises and not (n and nettoye(meilleur)):
             autres = ruses(e["text"], meilleur["fautes"]) if n >= len(simples) else []
             texte = (autres or simples)[(n - len(simples)) % len(autres or simples)] if n >= len(simples) else simples[n]
+            # La même demande redonne souvent la même lecture ; un pour cent de vitesse en plus ou en moins la change.
+            rythme = f"{int(e['rate'].rstrip('%')) + (n + 1) // 2 * (1 if n % 2 else -1)}%"
             n += 1
             try:
-                essai.write_bytes(g.synthese(session, cle, compteur, {**e, "text": texte}, "webm"))
+                if isinstance(texte, tuple):
+                    son = morceau(g.synthese(session, cle, compteur, {**e, "text": texte[0], "rate": rythme}, "wav"), *texte[1:])
+                    if son is None:
+                        continue
+                    son = g.en_opus(son)
+                else:
+                    son = g.synthese(session, cle, compteur, {**e, "text": texte, "rate": rythme}, "webm")
+                essai.write_bytes(son)
             except RuntimeError as erreur:
                 if "trop d'échecs" not in str(erreur):
                     raise
                 continue  # son très court que Google rend toujours vide : prise suivante
-            j = juge.juger(essai, e["text"])
+            j = juge.juger(essai, e["text"], strict=True)
             if j["note"] > meilleur["note"]:
                 meilleur = j
                 essai.replace(cible)
@@ -145,7 +186,7 @@ def main() -> int:
                     if "trop d'échecs" not in str(erreur):
                         raise
                     continue
-                j = Juge(ICI / "modele-tous.npz", voix).juger(essai, e["text"])
+                j = Juge(ICI / "modele-tous.npz", voix).juger(essai, e["text"], strict=True)
                 if nettoye(j):
                     meilleur, autre = j, voix
                     essai.replace(cible)

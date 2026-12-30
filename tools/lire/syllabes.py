@@ -18,7 +18,9 @@ Comment une lecture est choisie :
 3. elle dure ce qu'il faut : 0,18 s pour une brève, plus du double pour une longue. Coupées dans des mots, les brèves n'avaient que 0,06 à 0,11 s de voix pleine,
    et les longues à peine plus ;
 4. elle s'éteint doucement, et sa mélodie redescend : rien de sec ni de crié.
-5. après une lettre lourde (`ص ض ط ظ`), le « i » part de très bas : c'est à cela qu'on entend « ṣi » et non « si ».
+5. après une lettre lourde (`ص ض ط ظ`), le « i » part de très bas : c'est à cela qu'on entend « ṣi » et non « si » ;
+6. rien de plus que la syllabe : l'utilisateur a entendu « alif » pour « a » et « ga » pour « dja » (30 décembre), que le juge laissait passer. On compare donc la syllabe
+   à la même suivie d'autre chose, on cherche un creux dans la voyelle, et un `ج` doit frotter (« dj »), pas s'ouvrir d'un coup (« g »).
 """
 import argparse
 import base64
@@ -80,6 +82,8 @@ def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
         r = [("vite", longue, None, (-20, -15, -10, -5, 0, 5, 10, 20)), ("vite-point", longue + ".", None, (-20, -15, -10, -5, 0, 7, 15)),
              ("nom", f"{nom}. {s}.", None, (-25, -15, -5)), ("nom-vite", f"{nom}. {longue}.", None, (-20, -12, -4, 4, 12)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-22, -16, -10, -4, 5, 20)), ("vite-trio", trio, None, (-24, -18, -12, -5, 3, 10)), ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
+        if l == "ج":  # la voix le dit souvent « g » : trois façons d'écrire « dj » en alphabet phonétique
+            r += [(f"api-dj{i}", s, dj + v, (-25, -12, 0)) for i, dj in enumerate(("ʒ", "d͡ʒ", "ʤ"), 1)]
         return [(n, x or next(y for m, y, _, _ in recettes(l, son, v) if m == n), a, k) for n, x, a, k in r]
     if v in sons.LONGUES:
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
@@ -206,6 +210,101 @@ def segments(y: np.ndarray) -> list[tuple[int, int]]:
     return [(max(0, g[0] * 120 - 960), g[-1] * 120 + 1700) for g in np.split(p, np.where(np.diff(p) > 22)[0] + 1) if len(g) > 8 and n[g].max() > n.max() - 16]
 
 
+def resserrer(z: np.ndarray) -> np.ndarray:
+    """Ôte le presque silence que la voix laisse parfois avant la consonne, jusqu'à une seconde : on toucherait la syllabe sans rien entendre. Une consonne soufflée (« f », « h »)
+    est faible, mais aiguë : on la cherche sur le son éclairci."""
+    clair, plein = (n - np.percentile(n, 98) for n in map(niveau, (np.append(z[0], z[1:] - 0.95 * z[:-1]), z)))
+    voyelle = np.where(plein > -10)[0][0]
+    entendu = np.where((clair[:voyelle + 1] > -33) | (plein[:voyelle + 1] > -28))[0]
+    debut = len(entendu) - 1
+    while debut and entendu[debut] - entendu[debut - 1] <= 14:
+        debut -= 1
+    z = z[max(0, entendu[debut] * 120 - 480):].copy()
+    z[:96] *= np.linspace(0, 1, 96)
+    return z
+
+
+def en_trop(sortie: Path, base: list[str], voyelle: float) -> dict[str, list]:
+    """Ce que le modèle d'écoute entend après la syllabe, s'il a le droit d'y ajouter une consonne ou une autre syllabe : quoi, et de combien il le préfère. Seulement ce qui
+    commence une fois la voyelle partie ([voyelle], en secondes) : avant, c'est la consonne elle-même. « gorge » : les sons qui ressemblent à la fin d'une voyelle."""
+    from couper import debut, niveaux
+    from juge import CONSONNES, SILENCE, aligner, ecouter, suite, traits
+
+    j, x = sons._juge, ecouter(sortie)
+    f = traits(x)
+    ll, t0 = j.etats((f - j.voix[0]) / j.voix[1] if j.voix else f), debut(niveaux(x))
+    note = aligner(ll, *suite([base]))[0]
+    out = {"trop": ["", 0], "gorge": ["", 0]}
+    for c in CONSONNES:
+        for w in ("a", "i", "u", None):
+            etats, facultatifs = suite([base + [c] + ([w] if w else [])])
+            total, chemin = aligner(ll, etats, facultatifs)
+            ou = "gorge" if c in "3 ? H h w y".split() else "trop"
+            if total - note <= max(40, out[ou][1]):
+                continue
+            ajout = np.where(chemin >= [i for i, e in enumerate(etats) if e < SILENCE and e % 3 == 0][len(base)])[0]
+            if len(ajout) and t0 + ajout[0] * 0.01 - voyelle > 0.06:
+                out[ou] = [c + ("." + w if w else ""), round(total - note)]
+    return out
+
+
+def creux(y: np.ndarray) -> list[float]:
+    """La plus forte remontée du son après un creux, dans la voyelle, en décibels, et où (en ms) : une voyelle seule ne fait que baisser."""
+    from scipy.signal import butter, sosfiltfilt
+
+    z = sosfiltfilt(butter(4, [200, 3200], "bandpass", fs=sons.HZ, output="sos"), y.astype(float))
+    n = 20 * np.log10(np.sqrt(np.convolve(z * z, np.ones(600) / 600, "same")[::120]) + 1)
+    n -= np.percentile(n, 98)
+    fort = np.where(n > -10)[0]
+    g = max(np.split(fort, np.where(np.diff(fort) > 6)[0] + 1), key=len)
+    t = n[g[0]:np.where(n > -20)[0][-1] + 1]
+    haut, bas, remontee, ou = -99.0, 99.0, 0.0, 0
+    for i, v in enumerate(t):
+        haut = max(haut, v)
+        if haut - v > 1.5 or bas < 99:
+            bas = min(bas, v)
+        if bas < 99 and v - bas > remontee:
+            remontee, ou = v - bas, i * 5
+    return [round(float(remontee), 1), ou]
+
+
+def frottement(y: np.ndarray) -> list[float]:
+    """Avant la voyelle, l'air qui frotte : combien de temps (ms), avec quelle force (dB, face à l'aigu de la voyelle), et où est le bruit (Hz). « dj » : 50 ms et plus vers 4 000 Hz ;
+    « g » : un claquement vers 2 000 Hz."""
+    from scipy.signal import butter, sosfiltfilt
+
+    def bande(b: list[int]) -> np.ndarray:
+        z = sosfiltfilt(butter(4, b, "bandpass", fs=sons.HZ, output="sos"), y.astype(float))
+        return 10 * np.log10(np.convolve(z * z, np.ones(240) / 240, "same")[::60] + 1)
+
+    grave, aigu = bande([150, 1000]), bande([2200, 7500])
+    fort = np.where(grave > np.percentile(grave, 97) - 8)[0]
+    g = max(np.split(fort, np.where(np.diff(fort) > 8)[0] + 1), key=len)
+    de = max(0, g[0] - 80)
+    s = aigu[de:g[0] + 4] - np.percentile(aigu[g], 80)
+    k = len(s) - 1
+    while k > 0 and s[k - 1] > -22:
+        k -= 1
+    w = y[(de + k) * 60:max((de + k) * 60 + 240, (g[0] - 2) * 60)].astype(float)
+    p, hz = np.abs(np.fft.rfft(w * np.hanning(len(w)), 4096)) ** 2, np.fft.rfftfreq(4096, 1 / sons.HZ)
+    q = (hz > 500) & (hz < 9000)
+    return [round((len(s) - k) * 2.5, 1), round(float(s[k:].mean()), 1), round(float((hz[q] * p[q]).sum() / max(p[q].sum(), 1e-9)))]
+
+
+def rejet(m: dict) -> str | None:
+    """Pourquoi cette lecture n'ira jamais dans l'app, même faute de mieux ; None si elle est bonne."""
+    if m["fautes"]:
+        return "une autre consonne ou une autre voyelle"
+    remontee = m["creux"][0] if m["creux"][1] > (160 if m["lettre"] == "ر" else 100) else 0.0  # un « r » roulé fait ses creux au début
+    if m["trop"][1] >= 110 or m["gorge"][1] >= 250 and (remontee >= 2.5 or len(m["v"]) == 1 and m["gorge"][0][0] in "?hH"):
+        return "une syllabe de trop"
+    if remontee >= (4 if len(m["v"]) == 1 else 5):
+        return "un creux dans la voyelle"
+    if m["lettre"] == "ج" and not (m["frotte"][0] >= 45 and m["frotte"][1] >= 0 and m["frotte"][2] >= 3200):
+        return "« g » au lieu de « dj »"
+    return None
+
+
 def mesurer(prise: Path) -> dict | None:
     """Une lecture prête pour l'app, et ce qu'on y entend ; None si la voix n'a pas dit une syllabe."""
     import parselmouth
@@ -217,8 +316,7 @@ def mesurer(prise: Path) -> dict | None:
     dits = segments(y) if np.abs(y).max() > 300 else []
     if len(dits) != LISTES.get(recette, 1):
         return None
-    z = y[slice(*dits[-1])].copy()
-    z[:96] *= np.linspace(0, 1, 96)
+    z = resserrer(y[slice(*dits[-1])])
     z[-720:] *= np.linspace(1, 0, 720)
     n = niveau(z)
     n = n - np.percentile(n, 98)
@@ -235,7 +333,8 @@ def mesurer(prise: Path) -> dict | None:
     sons.webm(z, sortie)
     signe = sons.LONGUES[v] if v in sons.LONGUES else sons.BREVES[v[0]] + ("ن" if len(v) == 2 else "")
     q = sons._juge.juger(sortie, lettre(l, v) + signe)
-    return {"prise": prise.stem, "nom": nom, "lettre": l, "v": v, "recette": recette, "vitesse": int(vitesse), "f": str(sortie), "voyelle": b - a, "consonne": float(consonne),
+    base = [son] + ([v] if v in sons.BREVES or v in sons.LONGUES else [v[0], "n"])
+    return en_trop(sortie, base, a + 0.08) | {"creux": creux(z), "frotte": frottement(z)} | {"prise": prise.stem, "nom": nom, "lettre": l, "v": v, "recette": recette, "vitesse": int(vitesse), "f": str(sortie), "voyelle": b - a, "consonne": float(consonne),
             "extinction": float(np.where(n > -32)[0][-1] * 0.005 - b), "f1": float(np.nanmedian([x[0] for x in coeur])), "f2": float(np.nanmedian([x[1] for x in coeur])), "depart": depart,
             "melodie": [round(haut, 1), round(trois_quarts, 1), round(fin, 1)], "note": q["note"], "nette": q["nette"],
             # « longue » ne compte pas : le juge a appris sur des mots, où une voyelle seule paraît toujours longue. Sa durée est mesurée ici.
@@ -262,6 +361,8 @@ def score(m: dict) -> float:
     if m["lettre"] in LOURDES and m["v"][0] == "i":
         # Une lettre lourde s'entend au départ de la voyelle : le « i » part de très bas (deuxième formant vers 1 250 Hz ; 1 850 après une lettre légère).
         s += 5 * max(0.0, float(np.log(m["depart"] / 1400)))
+    # Le modèle hésite avec une syllabe de plus : pas assez pour la refuser, mais une autre lecture vaut mieux.
+    s += max(0.0, m["trop"][1] - 40) / 60 + max(0.0, m["gorge"][1] - 120) / 150
     return s + 0.12 * max(0.0, fin + 4) + 0.06 * max(0.0, trois_quarts) + 0.15 * max(0.0, haut - 12)
 
 
@@ -273,9 +374,9 @@ def combien(l: str, v: str) -> int:
 def choisir(lectures: list[dict], n: int) -> list[dict]:
     """Les [n] meilleures, demandées autrement l'une de l'autre ; une deuxième n'est gardée que si elle vaut presque la première."""
     gardees: list[dict] = []
-    for m in sorted(lectures, key=score):
+    for m in sorted((x for x in lectures if not rejet(x)), key=score) or sorted(lectures, key=score)[:1]:
         pareille = any(m["recette"] == g["recette"] and abs(m["vitesse"] - g["vitesse"]) < 5 for g in gardees)
-        if gardees and (pareille or m["fautes"] or score(m) > max(score(gardees[0]) + 0.8, 1.5)):
+        if gardees and (pareille or score(m) > max(score(gardees[0]) + 0.8, 1.5)):
             continue
         gardees.append(m)
         if len(gardees) == n:
@@ -299,7 +400,7 @@ def ecrire(par_nom: dict[str, list[dict]]) -> int:
     faits, manque = {}, []
     for nom, l, v in [(f"voy-{v}", "", v) for v in sons.BREVES] + [(f, l, v) for f, l, _, v in utiles()]:
         gardees = choisir(par_nom[nom], combien(l or "ا", v))
-        if not gardees or gardees[0]["fautes"]:
+        if not gardees or rejet(gardees[0]):
             manque.append(nom)
         cle = ecrit(l, v) if l else sons.SEULES[v]
         for i, m in enumerate(gardees, 1):

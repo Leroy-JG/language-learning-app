@@ -72,8 +72,11 @@ import kotlin.random.Random
 
 /* Les écrans où l'on répond. Un appui suffit pour choisir ; les jeux à plusieurs gestes se corrigent au fur et à mesure. */
 
-/** Ce qu'un exercice dit au lecteur : répondu (juste ou non), ou prêt à être vérifié (bouton « Vérifier »). */
-class Answering(val answered: Boolean, val onAnswer: (Boolean) -> Unit, val onReady: ((() -> Unit)?) -> Unit)
+/**
+ * Ce qu'un exercice dit au lecteur : répondu (juste ou non) ; fini, dans un jeu où l'on se corrige en route, avec tant d'erreurs ; ou prêt à être
+ * vérifié (bouton « Vérifier »).
+ */
+class Answering(val answered: Boolean, val onAnswer: (Boolean) -> Unit, val onFinished: (mistakes: Int) -> Unit, val onReady: ((() -> Unit)?) -> Unit)
 
 @Composable
 fun ExerciseContent(screen: ReadingExercise, reading: Reading, turn: Any, answering: Answering) {
@@ -325,7 +328,7 @@ private fun FindContent(screen: FindScreen, reading: Reading, turn: Any, answeri
                                     val right = i in screen.hits
                                     touch(right)
                                     if (right) found += i else missed += i
-                                    if (found.size == screen.hits.size) answering.onAnswer(missed.isEmpty())
+                                    if (found.size == screen.hits.size) answering.onFinished(missed.size)
                                 },
                                 padding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                             ) { Script(screen.cells[i], size) }
@@ -405,7 +408,7 @@ private fun MatchContent(screen: MatchScreen, answering: Answering) {
         }
         left = null
         right = null
-        if (solved.size == screen.pairs.size) answering.onAnswer(mistakes == 0)
+        if (solved.size == screen.pairs.size) answering.onFinished(mistakes)
     }
     val done = { r: String -> screen.pairs.first { it.right == r }.left in solved }
     Lesson(20) {
@@ -470,7 +473,7 @@ private fun OrderContent(screen: OrderScreen, answering: Answering) {
                                     mistakes++
                                     wrong = item
                                 }
-                                if (placed == screen.items.size) answering.onAnswer(mistakes == 0)
+                                if (placed == screen.items.size) answering.onFinished(mistakes)
                             },
                             state = if (wrong == item) ChoiceState.WRONG else ChoiceState.IDLE,
                             invisible = gone,

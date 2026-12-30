@@ -14,7 +14,9 @@ import io.github.leroyjg.arabe.reading.DrawQuestion
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingExercise
+import io.github.leroyjg.arabe.reading.LetterShape
 import io.github.leroyjg.arabe.reading.TraceScreen
+import io.github.leroyjg.arabe.reading.WordScreen
 import io.github.leroyjg.arabe.reading.WriteScreen
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
@@ -110,8 +112,38 @@ object Lire {
             // De mémoire : « ecrit », « ecrit-sans-point », ou « ecrit-ن » (une autre lettre), puis « Vérifier ».
             o.firstOrNull { it.startsWith("ecrit") }?.let { how ->
                 val screen = lesson.screens[index]
-                if (screen is WriteScreen) repeat(how.drop(5).toIntOrNull() ?: 5) { hand(screen.form, screen.form, true); tap(if (it == screen.times - 1) "Terminé" else "Encore une fois"); pump(400) }
-                else {
+                if (screen is WordScreen) {
+                    word(screen.word)
+                    if ("page" in o) return@let
+                    tap("Comparer"); pump(1500)
+                    // « encore » : « Non », la leçon continue, et le mot revient à la fin.
+                    if ("encore" in o) {
+                        shot("$tag-avant"); tap("Non", substring = false); pump(800)
+                        skip(id, lesson.screens.size - index - 1); pump(3500)
+                        println("  repris : ${vm(id).isRetry} ${(vm(id).screen as? WordScreen)?.word}")
+                        word(screen.word); tap("Comparer"); pump(1200); tap("Oui", substring = false); pump(2500)
+                        println("  fini : ${vm(id).result?.run { "$firstTryCorrect/$exerciseCount" }}")
+                    }
+                } else if (screen is WriteScreen) {
+                    fun line(times: Int, of: Int) = repeat(times) { hand(screen.form, screen.form, true); tap(if (it == of - 1) "Terminé" else "Encore une fois"); pump(900) }
+                    val wrong = how == "ecrit-sans-point" || how.drop(6).length == 1
+                    if (!wrong) line(how.drop(5).toIntOrNull() ?: 5, screen.times)
+                    else {
+                        hand(screen.form, how.drop(6).takeIf { it.length == 1 }?.let { it + screen.form.drop(1) } ?: screen.form, dots = how != "ecrit-sans-point"); tap("Encore une fois"); pump(1500)
+                        // « encore » : l'essai faux est refait, la leçon continue, et la lettre revient à la fin.
+                        if ("encore" in o) {
+                            shot("$tag-avant")
+                            tap("Continuer"); pump(900)
+                            line(5, 5); tap("Continuer"); pump(1500)
+                            skip(id, lesson.screens.size - index - 1); pump(4500)
+                            println("  repris : ${vm(id).isRetry} ${(vm(id).screen as? WriteScreen)?.times} fois")
+                            shot("$tag-repris")
+                            line(2, 2); shot("$tag-refait")
+                            tap("Continuer"); pump(2500)
+                            println("  fini : ${vm(id).result?.run { "$firstTryCorrect/$exerciseCount" }}")
+                        }
+                    }
+                } else {
                     val forms = (screen as TraceScreen).forms
                     fun write(form: String, other: String = form, dots: Boolean = true) { hand(form, other, dots); tap("Vérifier"); pump(1500) }
                     write(forms[0], how.drop(6).takeIf { it.length == 1 }?.let { it + forms[0].drop(1) } ?: forms[0], dots = how != "ecrit-sans-point")
@@ -130,7 +162,31 @@ object Lire {
                 }
             }
             if ("juste" in o || "faux" in o) { runOnUiThread { vm(id).answer("juste" in o) }; pump(900) }
+            // Réussi, après s'être trompé en route : « erreurs1 », « erreurs3 ».
+            o.firstOrNull { it.startsWith("erreurs") }?.let { runOnUiThread { vm(id).answer(false, slips = it.drop(7).toInt()) }; pump(900) }
             shot(tag)
+        }
+    }
+
+    /** Écrit un mot entier à main levée : chaque lettre, à la forme de sa place, de droite à gauche. */
+    private fun SkikoComposeUiTest.word(word: String) {
+        val pad = onNode(hasContentDescription("Zone où tracer", substring = true))
+        val area = pad.fetchSemanticsNode().size.let { androidx.compose.ui.geometry.Size(it.width.toFloat(), it.height.toFloat()) }
+        val shape = course.words.getValue(word)
+        val at = density.page(LetterShape("", shape.frame, emptyList()), area, null, 0f)
+        val letters = word.filter { it in '\u0621'..'\u064a' }.toList()
+        val alone = "ادذرزوأإآؤءىة"
+        var x = (shape.frame[0] + shape.frame[2]).toFloat()
+        letters.forEachIndexed { i, c ->
+            val before = i > 0 && letters[i - 1] !in alone
+            val after = i < letters.lastIndex && c !in alone
+            val key = "$c." + if (before && after) "milieu" else if (after) "debut" else if (before) "fin" else "seule"
+            val form = course.shapes.getValue(key)
+            val left = x - form.frame[2]
+            fun on(px: Float, py: Float) = at.onScreen(px - form.frame[0] + left, py) + androidx.compose.ui.geometry.Offset(3 * density.density * kotlin.math.sin(px / 70), 3 * density.density * kotlin.math.cos(px / 60))
+            form.strokes.forEach { s -> pad.performTouchInput { down(on(s[0][0].toFloat(), s[0][1].toFloat())); s.drop(1).forEach { moveTo(on(it[0].toFloat(), it[1].toFloat())) }; up() }; pump(60) }
+            form.dots.forEach { d -> pad.performTouchInput { down(on(d[0].toFloat(), d[1].toFloat())); up() }; pump(60) }
+            x = left + if (after) 10f else -40f
         }
     }
 

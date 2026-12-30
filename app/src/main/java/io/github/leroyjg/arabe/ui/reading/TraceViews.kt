@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.reading.InkPoint
@@ -56,6 +57,7 @@ import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.PenPoint
 import io.github.leroyjg.arabe.reading.Ruling
 import io.github.leroyjg.arabe.reading.TraceFollower
+import io.github.leroyjg.arabe.reading.WordShape
 import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
@@ -159,6 +161,37 @@ fun RuledLetter(shape: LetterShape, modifier: Modifier = Modifier, color: Color 
         placed(at) { drawPath(outline, color) }
     }
 }
+
+/** Un mot sur ses lignes, une lettre sur deux d'une autre couleur : on voit la forme de chacune, et où elle s'attache. */
+@Composable
+fun RuledWord(word: WordShape, modifier: Modifier = Modifier) {
+    val page = remember(word) { word.page() }
+    val even = remember(word) { parse(word.letter) }
+    val odd = remember(word) { parse(word.rest) }
+    val signs = remember(word) { parse(word.signs) }
+    val lines = AppTheme.colors.grammar
+    val scheme = MaterialTheme.colorScheme
+    Canvas(modifier) {
+        val at = ruled(page, size, 10.dp.toPx())
+        ruling(at, lines)
+        placed(at) {
+            drawPath(signs, scheme.onSurfaceVariant, alpha = 0.55f)
+            drawPath(even, scheme.primary)
+            drawPath(odd, Brand.GoldDeep)
+        }
+    }
+}
+
+/** La hauteur qu'il faut pour montrer [word] à la même échelle que sur une page de cette largeur et de cette hauteur. */
+fun wordHeight(word: WordShape, width: Dp, page: Dp): Dp {
+    val (_, top, wide, tall) = word.frame
+    val lines = maxOf(-top.toFloat(), -Ruling.TOP) + maxOf((top + tall).toFloat(), Ruling.TAILS)
+    val scale = min((width - (2 * MARGIN).dp).value / wide, (page - (2 * MARGIN).dp).value / lines)
+    return (lines * scale + 20f).dp
+}
+
+/** La page où un mot s'écrit : ses lignes, et rien d'autre. */
+fun WordShape.page() = LetterShape(outline = "", frame = frame, strokes = emptyList())
 
 private inline fun DrawScope.placed(at: Placement, crossinline draw: DrawScope.() -> Unit) = withTransform({
     translate(at.dx, at.dy)
@@ -456,7 +489,7 @@ fun rememberInkCheck(state: DrawingState, key: String, reading: Reading, known: 
  * doré, à sa place sur les lignes, au-dessus du dessin.
  */
 @Composable
-fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modifier, model: Float = 0f) {
+fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modifier, model: Float = 0f, pen: Dp = 11.dp) {
     val outline = remember(shape) { parse(shape.outline) }
     val scheme = MaterialTheme.colorScheme
     val lines = AppTheme.colors.grammar
@@ -487,7 +520,7 @@ fun MemoryPad(state: DrawingState, shape: LetterShape, modifier: Modifier = Modi
             val at = ruled(shape, size, MARGIN.dp.toPx())
             ruling(at, lines)
             if (model > 0f) placed(at) { drawPath(outline, pale, alpha = model) }
-            (state.strokes + listOf(state.current.toList())).forEach { stroke(it, scheme.primary) }
+            (state.strokes + listOf(state.current.toList())).forEach { stroke(it, scheme.primary, pen.toPx()) }
             if (state.compared) {
                 // À gauche ou à droite, peu importe : le modèle vient sur le dessin. En hauteur, ce sont les lignes qui commandent.
                 val (left, _, width, _) = shape.frame

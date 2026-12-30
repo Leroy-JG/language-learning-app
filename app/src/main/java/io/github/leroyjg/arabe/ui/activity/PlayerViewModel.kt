@@ -70,8 +70,10 @@ data class Feedback(
     val sound: Sound? = null,
     val remarks: Set<AnswerMatcher.Remark> = emptySet(),
     val explain: String? = null,
-    /** Association ou rangement terminé avec des erreurs (nombre d'erreurs). */
+    /** Association ou rangement réussi, après tant d'erreurs corrigées en route. */
     val matchMistakes: Int = 0,
+    /** Analyse terminée, avec tant d'étapes fausses. */
+    val stepMistakes: Int = 0,
     /** Vrai ou faux : la bonne réponse, à rappeler. */
     val trueFalseAnswer: Boolean? = null,
     /** Bonnes réponses d'affilée, celle-ci comprise (0 si la réponse est fausse). */
@@ -510,7 +512,7 @@ class PlayerViewModel(
             pendingOutcome = if (clean) Outcome.CORRECT else Outcome.COMPLETED_WITH_MISTAKES
             feedback = Feedback(
                 verdict = if (clean) AnswerMatcher.Verdict.CORRECT else AnswerMatcher.Verdict.CORRECT_WITH_REMARK,
-                matchMistakes = mistakes,
+                stepMistakes = mistakes,
                 explain = p.screen.explain,
                 combo = updateCombo(clean),
             )

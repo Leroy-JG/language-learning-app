@@ -61,6 +61,36 @@ def rappels(chapitres: list) -> None:
                     v["derniere"] = n
 
 
+# Le mot qu'on écrit au doigt pour finir une leçon : déjà assemblé ou lu, assez court pour tenir sous le doigt (« mot=sens » si le sens n'est pas dans les cours).
+MOTS_AU_DOIGT = {
+    "c01": "l05 بَابٌ l06 لَبَنٌ l07 نَابٌ=une_canine_(la_dent_pointue)",
+    "c02": "l01 مَالٌ=de_l'argent,_des_biens l02 بَلَدٌ l03 بَاتَ l04 بِنْتٌ l05 نَامَ l06 بِنْتٌ",
+    "c03": "l01 وَلَدٌ l02 دِينٌ l04 نَارٌ l05 سَرِيرٌ l06 بَيْتٌ l07 دَرْسٌ l08 يَوْمٌ",
+    "c04": "l01 كَلْبٌ l02 فِيلٌ l03 رَجُلٌ l04 سُكَّرٌ l06 كِتَابٌ l07 نَجْمٌ",
+    "c05": "l01 أُمٌّ l02 سُؤَالٌ l03 نَهْرٌ l04 سَمَكَةٌ l05 مَتَى=quand_? l06 أَنْتَ=toi_(à_un_homme) l07 أَيْنَ=où_?",
+    "c06": "l02 حِمَارٌ l04 عَيْنٌ l06 سَاعَةٌ l07 شَمْسٌ",
+    "c07": "l01 لُغَةٌ=une_langue_(qu'on_parle) l02 أُخْتٌ l03 قَمَرٌ l06 ثَوْبٌ l07 هٰذَا l08 غُرْفَةٌ l09 قَلَمٌ",
+    "c08": "l02 قَمِيصٌ l03 طَالِبٌ l04 ضَيْفٌ l05 ظَهْرٌ l07 بَيْضَةٌ l08 طَالِبٌ",
+    "c09": "l01 الْبَيْتُ=la_maison l02 السَّلَامُ=la_paix l04 شُكْرًا l07 الْبَيْتُ=la_maison",
+    "c10": "l03 شَهْرٌ l05 طَالِبٌ l06 قَمَرٌ",
+}
+
+
+def au_doigt(chapitres: list) -> None:
+    """Demande de l'utilisateur (30 décembre) : toucher des lettres déjà dessinées n'apprend ni leur forme dans le mot, ni si elles s'attachent. Une leçon où l'on
+    lit des mots finit donc par un mot entier à écrire soi-même. La première fois, on dit comment s'y prendre."""
+    premier = True
+    for c in chapitres:
+        t = MOTS_AU_DOIGT[f"c{c.numero:02d}"].split()
+        for l, mot in zip(t[::2], t[1::2]):
+            lecon = next(x for x in c.lecons if x.id.endswith(l))
+            if premier:
+                lecon.note("Écrire un mot entier", "Écris de droite à gauche, sans lever le doigt tant que les lettres s'attachent. Les points viennent ensuite, puis les voyelles.",
+                           {"dessin": "mot", "ar": "لَبَنٌ"}, "Chaque lettre prend la forme de sa place : au début, au milieu, à la fin, ou toute seule.")
+                premier = False
+            lecon.mot(*mot.replace("_", " ").split("="))
+
+
 def controle(chapitres: list[dict]) -> list[str]:
     fautes = []
     for c in chapitres:
@@ -90,7 +120,7 @@ def controle(chapitres: list[dict]) -> list[str]:
                         fautes.append(f"{e['id']} : une seule prise pour {e['first']}, deux fois le même enregistrement")
                 elif t == "read":
                     fautes += [f"{e['id']} : pas de son pour {x['ar']}" for x in e["items"] if not enregistre(x.get("sound") or x["ar"])]
-                elif t == "build":
+                elif t in ("build", "word"):
                     if not enregistre(e["word"]):
                         fautes.append(f"{e['id']} : pas de son pour {e['word']}")
                 elif t == "ask" and e.get("sound") and not enregistre(e["sound"]):
@@ -134,6 +164,21 @@ def mots_dessines() -> dict:
             out[f"{mot}#{l['id']}.{f['id']}"] = {"cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], "reste": svg(reste), "lettre": svg(lettre)}
             if not lettre:
                 raise SystemExit(f"{mot} : {l['ar']} introuvable")
+    for mot in dict.fromkeys(m for t in MOTS_AU_DOIGT.values() for m in [x.split("=")[0] for x in t.split()[1::2]] + ["لَبَنٌ"]):
+        b = hb.Buffer()
+        b.add_str(mot)
+        b.direction, b.script, b.language = "rtl", "Arab", "ar"
+        b.cluster_level = hb.BufferClusterLevel.CHARACTERS
+        hb.shape(_fonte, b, {})
+        rangs = {k: n for n, k in enumerate(sorted({i.cluster for i in b.glyph_infos if mot[i.cluster] not in MARQUES}))}
+        parts, x = {"lettre": [], "reste": [], "signes": []}, 0
+        for i, p in zip(b.glyph_infos, b.glyph_positions):
+            ou = "signes" if mot[i.cluster] in MARQUES else ("lettre", "reste")[rangs[i.cluster] % 2]
+            parts[ou].extend(contours(_noms[i.codepoint], x + p.x_offset, -p.y_offset))
+            x += p.x_advance
+        tout = np.concatenate([polygone(c) for q in parts.values() for c in q])
+        (x0, y0), (x1, y1) = tout.min(0), tout.max(0)
+        out[mot] = {"cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]} | {k: svg(v) for k, v in parts.items()}
     return out
 
 
@@ -191,6 +236,8 @@ def clair(chapitres: list[dict]) -> str:
                     o.append(f"{n} PAREIL ? {e['first']} {e['second']} ({net(e.get('explain'))})")
                 elif t == "build":
                     o.append(f"{n} ASSEMBLE {e['word']} = {' + '.join(e['parts'])} (+ {' '.join(e.get('extra', []))}) {e.get('fr', '')}")
+                elif t == "word":
+                    o.append(f"{n} ÉCRIS AU DOIGT {e['word']} {e.get('fr', '')}")
                 elif t == "match":
                     o.append(f"{n} RELIE « {net(e['ask'])} » " + " ; ".join(f"{p['left']} ↔ {net(p['right'])}" for p in e["pairs"]))
                 elif t == "ask":
@@ -206,6 +253,7 @@ def main() -> None:
     a = p.parse_args()
     ecrits = [f() for f in (chapitre_1, chapitre_2, chapitre_3, chapitre_4, chapitre_5, chapitre_6, chapitre_7, chapitre_8, chapitre_9, chapitre_10)]
     rappels(ecrits)
+    au_doigt(ecrits)
     chapitres = [c.json() for c in ecrits]
     ecrit = lambda nom, d: (DOSSIER / nom).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ecrit("lettres.json", {"letters": LETTRES, "signs": SIGNES})

@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
 
 /**
  * Des mains simulées : plus grandes ou plus petites, penchées, tremblantes, aux coins arrondis, aux bouts trop courts, qui posent les
- * points à côté. Ce ne sont pas de vraies écritures : les seuils gardent de la marge, et le doute revient à l'élève.
+ * points à côté. Ce ne sont pas de vraies écritures : les seuils gardent de la marge, et « J'avais bon » laisse le dernier mot à l'élève.
  */
 class HandwritingTest {
     private val course get() = readingCourse
@@ -74,14 +74,66 @@ class HandwritingTest {
     private fun rate(verdicts: List<InkVerdict>, test: (InkVerdict) -> Boolean) = verdicts.count(test).toDouble() / verdicts.size
 
     @Test
-    fun `une lettre juste est reconnue, et presque jamais refusée`() {
+    fun `une lettre juste est reconnue, même d'une main qui tremble`() {
         val r = Random(5)
-        for ((force, right) in listOf(.5 to .97, .8 to .94, 1.0 to .88)) {
+        for ((force, right) in listOf(.5 to .985, .8 to .955, 1.0 to .82)) {
             val seen = keys.flatMap { k -> List(6) { reader.check(k, write(k, r, force).strokes, all) } }
             assertTrue(rate(seen) { it is InkVerdict.Right } > right, "main $force : ${rate(seen) { it is InkVerdict.Right }}")
-            assertTrue(rate(seen) { it is InkVerdict.Wrong } < .004, "main $force, refusées : ${rate(seen) { it is InkVerdict.Wrong }}")
         }
     }
+
+    /** Dessiné au doigt par l'utilisateur le 30 décembre, pour « bâ' au début d'un mot » : deux dents, et un point trop haut. L'app hésitait. */
+    @Test
+    fun `un vrai dessin raté est refusé`() {
+        fun line(vararg v: Int) = v.toList().chunked(2).map { (x, y) -> InkPoint(x.toFloat(), y.toFloat()) }
+        val drawn = listOf(
+            line(
+                341, -353, 348, -314, 366, -247, 379, -179, 371, -133, 358, -96, 332, -100, 281, -117, 224, -135, 167, -150, 125, -150, 96, -161, 70, -174, 63, -197, 66, -236, 58, -278, 42, -304,
+                39, -340, 42, -356, 70, -382, 81, -361, 84, -309, 87, -247, 82, -200, 70, -164, 50, -131, 27, -141, -5, -159, -41, -176, -72, -187, -108, -185, -139, -187, -162, -194,
+            ),
+            line(94, -47, 104, -45, 123, -43),
+        )
+        assertEquals(InkVerdict.Wrong(InkFault.SHAPE), reader.check("ب.debut", drawn, setOf("ba", "nun", "lam")))
+    }
+
+    @Test
+    fun `un gribouillis, une partie oubliée ou une partie en trop sont des erreurs`() {
+        val r = Random(8)
+        val scrawls = keys.flatMap { k ->
+            val box = write(k, r, .3).body.flatten()
+            val cx = (box.minOf { it.x } + box.maxOf { it.x }) / 2
+            val cy = (box.minOf { it.y } + box.maxOf { it.y }) / 2
+            val wide = max(120f, (box.maxOf { it.x } - box.minOf { it.x }) / 2)
+            val tall = max(120f, (box.maxOf { it.y } - box.minOf { it.y }) / 2)
+            List(3) {
+                val a = List(4) { r.between(0.0, 2 * PI) }
+                val scrawl = List(60) { i -> (i / 10.0).let { t -> InkPoint((cx + wide * (sin(1.3 * t + a[0]) + .6 * sin(2.7 * t + a[1])) / 1.4).toFloat(), (cy + tall * (sin(1.7 * t + a[2]) + .6 * sin(3.1 * t + a[3])) / 1.4).toFloat()) } }
+                reader.check(k, listOf(scrawl) + write(k, r, .3).dots, all)
+            }
+        }
+        assertTrue(rate(scrawls) { it is InkVerdict.Right } < .02, "gribouillis acceptés : ${rate(scrawls) { it is InkVerdict.Right }}")
+        // Une dent de plus au bout du trait : c'est la faute du dessin ci-dessus.
+        val teeth = keys.map { k ->
+            val h = write(k, r, .5)
+            val points = h.body.flatten()
+            val size = max(points.maxOf { it.x } - points.minOf { it.x }, points.maxOf { it.y } - points.minOf { it.y })
+            val main = h.body.maxBy { it.size }
+            val end = main.last()
+            val tooth = List(5) { InkPoint(end.x - size * .05f * (it + 1), end.y) } + List(5) { InkPoint(end.x - size * .25f, end.y - size * .08f * (it + 1)) }
+            reader.check(k, h.body.map { if (it === main) it + tooth else it } + h.dots, all)
+        }
+        assertTrue(rate(teeth) { it is InkVerdict.Right } < .16, "dent en trop acceptée : ${rate(teeth) { it is InkVerdict.Right }}")
+        // Un tiers du trait oublié, quand il compte pour plus d'un quart de la lettre.
+        val cut = keys.mapNotNull { k ->
+            val h = write(k, r, .5)
+            val main = h.body.maxBy(::length)
+            val kept = main.take(main.size * 6 / 10)
+            if (length(main) - length(kept) < .28 * h.body.sumOf(::length) || k.startsWith("ا")) null else reader.check(k, h.body.map { if (it === main) kept else it } + h.dots, all)
+        }
+        assertTrue(cut.size > 60 && rate(cut) { it is InkVerdict.Right } < .1, "partie oubliée acceptée : ${rate(cut) { it is InkVerdict.Right }} sur ${cut.size}")
+    }
+
+    private fun length(s: List<InkPoint>) = s.zipWithNext { a, b -> kotlin.math.hypot(b.x - a.x, b.y - a.y).toDouble() }.sum()
 
     @Test
     fun `une autre lettre n'est jamais acceptée, et le plus souvent nommée`() {

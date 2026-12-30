@@ -16,7 +16,7 @@ Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène
 - ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` ou `:juste` pour voir sa correction ;
 - « Lire l'arabe » : `lire-choix` (la question du départ), `lire:n3` (l'accueil après trois leçons), `lire-reviser:n12`, `lire-fiche:ayn` (la fiche d'une lettre), `lire-reglages`,
   `lire-cartes:n30` (une séance ; `:cours` ou `:bien` pour des cartes mieux connues, `:ecrit` pour voir la correction des tracés), `lire:n0:bulle` (Réviser encore fermé), `lire:n1:jour` (la fenêtre du jour),
-  `lire-reviser:n1:intro` (la première visite de Réviser), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, `:ecrit` : une main l'écrit de mémoire puis vérifie, `:ecrit-sans-point`, `:ecrit-ن` : une autre lettre, ou `:doigt0.6` : un doigt
+  `lire-reviser:n1:intro` (la première visite de Réviser), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, `:ecrit` : une main l'écrit de mémoire puis vérifie, `:ecrit-sans-point`, `:ecrit-ن` : une autre lettre, `:ecrit3` : trois fois de suite, `:encore` : jusqu'au retour de la question à la fin, `:page` : un mot écrit, avant « Comparer », `:erreurs1` : un exercice fini avec une erreur en route, ou `:doigt0.6` : un doigt
   qui trace 60 % de la lettre), `'lire.c01.l07#fin'` (la fin d'une leçon), `lire-planche:lire.c01.l01` (toute une leçon) ;
 - options : `w360`, `h740` (taille de l'écran), `f1.3` (texte agrandi), `a1.3` (arabe agrandi), `nuit` (thème sombre), `sv` (voyelles masquées), `d1` (image
   deux fois plus petite).
@@ -31,7 +31,7 @@ affiche les 29 784 écrans des cours un à un (quatre à cinq minutes ; `1` avan
 `out/controle-*.tsv` ce qui ne va pas : `mot-coupe`, `coupe-en-bas`, `abrege`, `hors-ecran`, `tableau-defile` (un tableau trop
 large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire est une fausse alerte (cartes qui se retournent).
 
-`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 919 écrans et les 179 cartes de « Lire l'arabe » (une demi-minute).
+`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 1 065 écrans et les 179 cartes de « Lire l'arabe » (une demi-minute).
 
 Pièges : ne jamais laisser l'horloge d'un test avancer seule (`mainClock.autoAdvance = false`, certaines animations ne finissent
 pas) ; une classe d'Android nouvelle dans l'interface se déclare dans `remplacants/`. Ce que cet outil ne montre pas : un vrai
