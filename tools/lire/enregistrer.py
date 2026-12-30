@@ -9,6 +9,7 @@ force pour tous.
     python3 tools/lire/enregistrer.py --demander   neuf lectures de chaque nom, plus ou moins lentes, dans tools/lire/voix/essais/ (il faut la clé de la voix)
     python3 tools/lire/enregistrer.py --demander --encore "ب ظ لا"     d'autres lectures de ces lettres, quand aucune des neuf ne convient
     python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/ et dans l'app
+    python3 tools/lire/enregistrer.py --signes --demander (puis --signes --garder)     la même chose pour les noms des signes (fatha, soukoûn…) et les mots de cette liste
 
 Les syllabes, elles, viennent de syllabes.py.
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
@@ -60,6 +61,23 @@ ENCORE, FINS_CALMES = [v for v in range(22, 51) if v not in LENTEURS], ("", ".")
 ESSAIS = sons.PRISES / "essais"
 
 
+# Les noms des signes, dits seuls comme ceux des lettres, et les quelques mots de « Lire l'arabe » qui ne sont dans aucun autre cours. À gauche, le nom du fichier ; au milieu, ce que lit
+# la voix ; à droite, ce que le juge doit entendre (une tâ' marboûta à l'arrêt ne se dit pas), et sous quelle clé l'app le joue.
+SIGNES = {
+    "nom-fatha": ("فَتْحَةْ", "فَتْحَ", "nom:fatha"), "nom-kasra": ("كَسْرَةْ", "كَسْرَ", "nom:kasra"), "nom-damma": ("ضَمَّةْ", "ضَمَّ", "nom:damma"),
+    "nom-soukoun": ("سُكُونْ", "سُكُون", "nom:soukoun"), "nom-chadda": ("شَدَّةْ", "شَدَّ", "nom:chadda"), "nom-tanwin": ("تَنْوِينْ", "تَنْوِين", "nom:tanwin"),
+    "nom-fathatayn": ("فَتْحَتَيْنْ", "فَتْحَتَيْن", "nom:fathatayn"), "nom-kasratayn": ("كَسْرَتَيْنْ", "كَسْرَتَيْن", "nom:kasratayn"),
+    "nom-dammatayn": ("ضَمَّتَيْنْ", "ضَمَّتَيْن", "nom:dammatayn"), "nom-harakat": ("حَرَكَاتْ", "حَرَكَات", "nom:harakat"), "nom-madd": ("مَدّْ", "مَدّ", "nom:madd"),
+    "nom-madda": ("مَدَّةْ", "مَدَّ", "nom:madda"), "nom-khandjariyya": ("أَلِفْ خَنْجَرِيَّةْ", "أَلِف خَنْجَرِيَّ", "nom:khandjariyya"),
+    "nom-qamariyya": ("لَامْ قَمَرِيَّةْ", "لَام قَمَرِيَّ", "nom:qamariyya"), "nom-chamsiyya": ("لَامْ شَمْسِيَّةْ", "لَام شَمْسِيَّ", "nom:chamsiyya"),
+    "nom-wasl": ("هَمْزَةُ الْوَصْلْ", "هَمْزَةُ الْوَصْل", "nom:wasl"),
+    "mot-fatha": ("فَتْحَةٌ", "فَتْحَةٌ", "فَتْحَةٌ"), "mot-kasra": ("كَسْرَةٌ", "كَسْرَةٌ", "كَسْرَةٌ"), "mot-soukoun": ("سُكُونٌ", "سُكُونٌ", "سُكُونٌ"), "mot-chadda": ("شَدَّةٌ", "شَدَّةٌ", "شَدَّةٌ"),
+    "mot-madda": ("مَدَّةٌ", "مَدَّةٌ", "مَدَّةٌ"), "mot-qamar": ("الْقَمَرُ", "الْقَمَرُ", "الْقَمَرُ"),
+}
+# Des mots, pas des lettres à réciter : la lenteur des mots de l'app, puis de plus en plus posé.
+LENTEURS_SIGNES = (10, 16, 22, 30)
+
+
 def entree(texte: str, lenteur: str | None = None) -> dict:
     fournisseur, voix, vitesse, _ = sons.VOIX.split("|")
     return {"provider": fournisseur, "voice": voix, "rate": lenteur or vitesse, "text": texte}
@@ -77,8 +95,16 @@ def travaux(encore: str = "") -> list[tuple[Path, str, str | None]]:
     return [x for x in out if not x[0].exists()]
 
 
-def demander(sec: bool, encore: str = "") -> int:
-    a_faire = travaux(encore)
+def travaux_signes(encore: str = "") -> list[tuple[Path, str, str | None]]:
+    """Huit lectures de chaque nom de signe ; [encore] : d'autres lenteurs pour ceux-là."""
+    lenteurs = [v for v in range(8, 40) if v not in LENTEURS_SIGNES][::3] if encore else LENTEURS_SIGNES
+    noms = encore.split() or list(SIGNES)
+    out = [(ESSAIS / f"{f}.{v}.{i}.webm", SIGNES[f][0] + fin, f"-{v}%") for f in noms for v in lenteurs for i, fin in enumerate(FINS_CALMES, 4)]
+    return [x for x in out if not x[0].exists()]
+
+
+def demander(sec: bool, encore: str = "", signes: bool = False) -> int:
+    a_faire = travaux_signes(encore) if signes else travaux(encore)
     print(len(a_faire), "enregistrements à demander,", sum(len(x[1]) for x in a_faire), "caractères")
     if sec:
         return 0
@@ -276,17 +302,53 @@ def garder() -> int:
     return 1 if manque else 0
 
 
+def noter_signe(nom: str, brut: Path, sortie: Path) -> dict:
+    """Une lecture d'un nom de signe : ce que le juge y entend, sa mélodie, l'attente avant le premier son."""
+    y = sans_silence(sons.pcm(brut))
+    sons.webm(sons.finir(y), sortie)
+    q = sons._juge.juger(sortie, SIGNES[nom][1])
+    haut, trois_quarts, fin = melodie(y)
+    n = niveau(y)
+    attente = next(i for i in range(len(n)) if n[i] > n.max() - 25) * 0.005
+    score = 10 * len(q["fautes"]) - q["note"] + 0.25 * max(0.0, fin + 4) + 0.12 * max(0.0, trois_quarts + 2) + 0.2 * max(0.0, haut - 13) + 4 * max(0.0, attente - 0.15)
+    return {"prise": brut.stem, "f": sortie, "fautes": q["fautes"], "note": q["note"], "nette": q["nette"], "melodie": (round(haut), round(fin)), "duree": len(y) / sons.HZ, "score": score}
+
+
+def garder_signes() -> int:
+    """La meilleure lecture de chaque nom de signe, dans tools/lire/voix/ et dans l'app, et sa clé dans sons.json."""
+    tmp, manque = Path(tempfile.mkdtemp()), 0
+    travaux_ = [(f, p) for f in SIGNES for p in sorted(ESSAIS.glob(f + ".*.*.webm"))]
+    with ProcessPoolExecutor(4, initializer=sons._pret) as ex:
+        notes = list(ex.map(noter_signe, *zip(*travaux_), [tmp / p.name for _, p in travaux_], chunksize=4))
+    index = json.loads(sons.INDEX.read_text(encoding="utf-8"))
+    for f, (texte, _, cle) in SIGNES.items():
+        r = sorted((x for (k, _), x in zip(travaux_, notes) if k == f), key=lambda x: x["score"])
+        if not r:
+            print("rien pour", f)
+            manque += 1
+            continue
+        m = next((x for x in r if not x["fautes"] and x["nette"] >= NETTE), next((x for x in r if not x["fautes"]), r[0]))
+        print(texte, m["prise"], f"note {m['note']:.2f}, consonnes {m['nette']:.2f}, {m['duree']:.2f} s, mélodie {m['melodie']}", [x[:3] for x in m["fautes"]] or "", f"({sum(not x['fautes'] for x in r)}/{len(r)} sans faute)")
+        manque += bool(m["fautes"])
+        for dossier in (sons.PRISES, sons.DOSSIER):
+            shutil.copyfile(m["f"], dossier / f"{f}.webm")
+        index[cle] = [f]
+    sons.INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    return 1 if manque else 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
     p.add_argument("--encore", default="", metavar="LETTRES", help="avec --demander ou --sec : d'autres lectures de ces lettres")
     p.add_argument("--garder", action="store_true")
+    p.add_argument("--signes", action="store_true", help="les noms des signes, au lieu de ceux des lettres")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(a.sec, a.encore)
+        return demander(a.sec, a.encore, a.signes)
     if a.garder:
-        return garder()
+        return garder_signes() if a.signes else garder()
     p.print_help()
     return 0
 
