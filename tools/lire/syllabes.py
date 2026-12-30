@@ -80,6 +80,8 @@ def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v]) + "."
         r = [("vite", longue, None, (-20, -15, -10, -5, 0, 5, 10, 20)), ("vite-point", longue + ".", None, (-20, -15, -10, -5, 0, 7, 15)),
              ("nom", f"{nom}. {s}.", None, (-25, -15, -5)), ("nom-vite", f"{nom}. {longue}.", None, (-20, -12, -4, 4, 12)), ("vite-trois", f"{longue}، {longue}، {longue}.", None, (-22, -16, -10, -4, 5, 20)), ("vite-trio", trio, None, (-24, -18, -12, -5, 3, 10)), ("vite-api", longue, API[son] + v + "ː", (0, 20)), ("point", s + ".", None, (-28, -14, 0)), ("nue", s, None, (-20, -10)), ("trois", f"{s}، {s}، {s}.", None, (-20, -10, 0)), ("trio", None, None, (-25, -14))]
+        if l == "ج":  # la voix le dit souvent « g » : trois façons d'écrire « dj » en alphabet phonétique
+            r += [(f"api-dj{i}", s, dj + v, (-25, -12, 0)) for i, dj in enumerate(("ʒ", "d͡ʒ", "ʤ"), 1)]
         return [(n, x or next(y for m, y, _, _ in recettes(l, son, v) if m == n), a, k) for n, x, a, k in r]
     if v in sons.LONGUES:
         trio = "، ".join(ecrit(l, w + w) for w in {"a": "iua", "i": "uai", "u": "aiu"}[v[0]]) + "."
