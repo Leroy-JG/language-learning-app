@@ -213,7 +213,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
                     is FormsScreen -> FormsContent(screen, reading)
                     is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onTraced = { missed -> vm.drawn(screen, missed.isEmpty(), screen.copy(forms = missed)) }, onStep = { step = it })
                     is WriteScreen -> WriteContent(screen, reading, vm.turn, known, onStep = { step = it }) { right -> vm.drawn(screen, right, screen.copy(times = WRITE_AGAIN)) }
-                    is WordScreen -> WordContent(screen, reading, vm.turn, onStep = { step = it }) { right -> vm.drawn(screen, right, screen) }
+                    is WordScreen -> WordContent(screen, reading, vm.turn, above = if (vm.isRetry) 26.dp else 0.dp, onStep = { step = it }) { right -> vm.drawn(screen, right, screen) }
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, { vm.answer(it) }, { vm.answer(it == 0, slips = it) }) { check = it })
                 }

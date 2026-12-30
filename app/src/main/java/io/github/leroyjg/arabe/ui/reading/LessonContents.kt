@@ -54,7 +54,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
@@ -102,6 +105,7 @@ import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.text.FitRichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 /* Les écrans qui montrent : une explication, une lettre, la bouche, les formes, le tracé, la lecture. */
@@ -649,10 +653,10 @@ const val WRITE_AGAIN = 2
 
 /**
  * Écrire au doigt un mot entier : on l'entend, on choisit la forme de chaque lettre, on l'attache ou non. Puis le modèle vient dessous, sur les mêmes
- * lignes, et l'élève dit s'il a bien écrit le mot.
+ * lignes, et l'élève dit s'il a bien écrit le mot. [above] : ce qui est déjà au-dessus, dans la place qui reste à l'écran.
  */
 @Composable
-fun WordContent(screen: WordScreen, reading: Reading, turn: Any, onStep: (TraceStep?) -> Unit, onJudged: (right: Boolean) -> Unit) {
+fun WordContent(screen: WordScreen, reading: Reading, turn: Any, above: Dp, onStep: (TraceStep?) -> Unit, onJudged: (right: Boolean) -> Unit) {
     val word = reading.course.words.getValue(screen.word)
     val page = remember(word) { word.page() }
     val scheme = MaterialTheme.colorScheme
@@ -671,21 +675,46 @@ fun WordContent(screen: WordScreen, reading: Reading, turn: Any, onStep: (TraceS
         )
     }
     val height = rememberPageHeight()
-    Lesson(14) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            MiniSpeaker { reading.play(screen.word) }
-            Column(Modifier.weight(1f, fill = false)) {
-                ScreenTitle(stringResource(R.string.reading_word), align = TextAlign.Start)
-                screen.fr?.let { Prose(it, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start) }
+    val density = LocalDensity.current
+    var title by remember { mutableStateOf(0.dp) }
+    BoxWithConstraints(Modifier.fillMaxWidth().keepVisible(state.compared, LocalRoom.current), contentAlignment = Alignment.Center) {
+        val model = wordHeight(word, minOf(maxWidth, 420.dp), height)
+        // Comparer, c'est voir les deux pages à la fois : s'il le faut, elles rapetissent ensemble, puis le titre leur laisse sa place.
+        val room = LocalRoom.current - above - 34.dp
+        val beside = (room - title - 14.dp) / (height + model)
+        val alone = state.compared && beside < 0.7f
+        val scale = if (state.compared) (if (alone) room / (height + model) else beside).coerceIn(0.5f, 1f) else 1f
+        Lesson(14) {
+            if (!alone) {
+                Row(Modifier.onSizeChanged { title = with(density) { it.height.toDp() } }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    MiniSpeaker { reading.play(screen.word) }
+                    Column(Modifier.weight(1f, fill = false)) {
+                        ScreenTitle(stringResource(R.string.reading_word), align = TextAlign.Start)
+                        screen.fr?.let { Prose(it, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant, align = TextAlign.Start) }
+                    }
+                }
+            }
+            val card = Modifier.shrunk(scale).widthIn(max = 420.dp).fillMaxWidth()
+            Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = card) {
+                MemoryPad(state, page, Modifier.fillMaxWidth().height(height), pen = 7.dp)
+            }
+            if (state.compared) {
+                Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), modifier = card) { RuledWord(word, Modifier.fillMaxWidth().height(model)) }
+            } else {
+                Box(Modifier.heightIn(min = 48.dp)) { if (!state.empty) QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) } }
             }
         }
-        Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().keepVisible(state.compared, LocalRoom.current)) {
-            MemoryPad(state, page, Modifier.fillMaxWidth().height(height), pen = 7.dp)
-        }
-        if (state.compared) {
-            Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) { WordModel(word, height) }
-        } else {
-            Box(Modifier.heightIn(min = 48.dp)) { if (!state.empty) QuietButton(onClick = { state.clear() }) { Text(stringResource(R.string.reading_trace_erase)) } }
+    }
+}
+
+/** Montré plus petit, sans rien recomposer : ce qui a été dessiné garde ses proportions. */
+private fun Modifier.shrunk(scale: Float) = if (scale == 1f) this else layout { measurable, constraints ->
+    val whole = measurable.measure(constraints)
+    layout((whole.width * scale).roundToInt(), (whole.height * scale).roundToInt()) {
+        whole.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
         }
     }
 }

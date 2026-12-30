@@ -456,6 +456,7 @@ revient à la fin de la leçon, à écrire deux fois. « Passer » reste possibl
 Demande de l'utilisateur (30 décembre), en plus d'« Écris ce que tu entends », où les lettres sont données : « une manière pour l'utilisateur qu'il l'écrive au doigt », pour penser à la forme de chaque lettre
 et à ce qui s'attache. `WordScreen`, `WordContent` : la voix dit le mot (son sens est écrit dessous), une page large et lignée, le doigt ; puis « Comparer » pose le modèle dessous, à la même échelle, une
 lettre sur deux en doré pour voir où chacune commence. **L'app ne vérifie pas** : « As-tu bien écrit le mot ? » Non, Oui. « Non » compte comme une erreur, et le mot revient à la fin de la leçon.
+Les deux pages restent toujours en vue ensemble : sur un petit écran, elles rapetissent, puis le titre leur laisse sa place.
 Le mot est toujours l'un de ceux que l'élève vient de lire, jamais plus large que la page (`ReadingValidator`).
 
 ### L'app vérifie le tracé
