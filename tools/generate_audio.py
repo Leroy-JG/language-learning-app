@@ -155,7 +155,7 @@ def synthese(session: requests.Session, cle: str, compteur: Compteur, entree: di
             continue
         if r.status_code == 200:
             wav = base64.b64decode(r.json()["audioContent"])
-            son = en_opus(wav) if format_ == "webm" else en_mp3(wav)
+            son = wav if format_ == "wav" else en_opus(wav) if format_ == "webm" else en_mp3(wav)
             # Pour un mot très court (« هَا », « آهِ »), Google rend parfois un son de 0,19 s, presque muet : une fois
             # le silence coupé, il ne reste rien ou presque (fichier d'environ 500 octets). On redemande.
             brut = (len(wav) - 44) / (24000 * 2)  # secondes de son brut (WAV 16 bits, 24 kHz, mono)

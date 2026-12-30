@@ -101,6 +101,12 @@ def decouper(travail: tuple[str, list[tuple[np.ndarray, str]]]) -> list:
     return r
 
 
+def djim(travail: tuple[str, list[dict]]) -> list[tuple]:
+    """Les `ج` dits « g » : le modèle ne les entend pas, le frottement de l'air se mesure (`juge.frottement`)."""
+    fichier, morceaux = travail
+    return J.durs(J.ecouter(fichier), morceaux)
+
+
 def reapprendre(nom: Path, f: np.ndarray, etats: np.ndarray, plancher: np.ndarray) -> None:
     """Un tour de plus pour les moyennes et les écarts du modèle, à partir du nouveau découpage."""
     z = dict(np.load(nom))
@@ -177,6 +183,11 @@ def noter(nom: str, sons: list[dict], dossier: Path, pool: ProcessPoolExecutor, 
             e["note"] += max(np.log(max(pa, 1e-6)), -7.0) * J.POIDS[question]
             if p[k].argmax() != bon:
                 e["fautes"].append([question, f"{a['son']} n° {a['rang']}", classes[int(p[k].argmax())], round(pa, 3)])
+    avec = [k for k, x in enumerate(r) if x and any(a["son"] == "j" for a in x[0][0])]
+    for k, fautes in zip(avec, pool.map(djim, [(sons[k]["fichier"], r[k][0][0]) for k in avec], chunksize=20)):
+        e = notes[sons[k]["nom"]]
+        e["note"] -= sum(5 * (1 - 100 * f[3] / J.FROTTE) for f in fautes)
+        e["fautes"] += [list(f) for f in fautes]
     np.savez_compressed(J.ICI / f"modele-{nom}.npz", **z)
     modele.unlink()
     return notes

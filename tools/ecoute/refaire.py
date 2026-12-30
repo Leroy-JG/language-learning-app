@@ -14,18 +14,22 @@ premières prises échouent, le texte envoyé change un peu sans changer la pron
 dialogue, chaque personnage garde sa voix) ; la prise n'est gardée que si le juge n'y trouve rien.
 """
 import argparse
+import io
 import json
 import os
 import sys
 import threading
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import requests
 
 ICI = Path(__file__).resolve().parent
 sys.path[:0] = [str(ICI), str(ICI.parent)]
 import generate_audio as g  # noqa: E402
+from couper import niveaux  # noqa: E402
 from juge import Juge, a_refaire  # noqa: E402
 from prononciation import phones  # noqa: E402
 
@@ -52,8 +56,8 @@ def ruses(texte: str, fautes: list) -> list[str]:
     Pour une voyelle fausse, la même voyelle écrite longue (مِلْتُنَّ → مِيلْتُنَّ : la voix ne peut plus lire « maltunna », et le
     juge garde la prise où elle s'entend brève) ; pour une lettre qui devrait être doublée, la lettre écrite deux fois
     (فَهِّمِي → فَهْهِمِي, même prononciation) ; pour un tanwin, son nūn écrit (أَبٌ → أَبُنْ) ; pour une voyelle longue dite brève, un
-    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ) ; pour un ج dit « g », l'alif du début écrit autrement (اِجْلِسْ → إِجْلِسْ), une autre ponctuation, ou la
-    voyelle d'avant écrite longue.
+    trait qui l'étire (تَكَاسَلَ → تَكَاـسَلَ) ; pour un ج dit « g », le mot dit trois fois de suite (`dernier` garde
+    le troisième), l'alif du début écrit autrement (اِجْلِسْ → إِجْلِسْ), une autre ponctuation, ou la voyelle d'avant écrite longue.
     """
     juste, r = sons(texte), []
     longue = {"\u064e": "ا", "\u064f": "و", "\u0650": "ي"}
@@ -63,8 +67,8 @@ def ruses(texte: str, fautes: list) -> list[str]:
             continue
         rang = int(ou.rsplit(" ", 1)[1])
         if question == "djim":
-            r += [x for x in ("إ" + texte[1:], "ٱ" + texte[1:]) if texte.startswith("اِ") and sons(x) == juste]
-            r += [texte.rstrip(".") + fin for fin in ("!", "،")]
+            autres = [x for x in ("إ" + texte[1:], "ٱ" + texte[1:]) if texte.startswith("اِ") and sons(x) == juste] + [texte.rstrip(".") + fin for fin in ("!", "،")]
+            r += [x for y in autres for x in (f"{texte}، {texte}، {texte}.", y)] if " " not in texte else autres
         for k, c in enumerate(texte):
             if question == "djim" and c in longue and rang and juste[rang - 1] in ("a", "i", "u"):
                 essai = texte[:k + 1] + longue[c] + texte[k + 1:]
@@ -90,6 +94,24 @@ def ruses(texte: str, fautes: list) -> list[str]:
                 if sons(essai) == juste and len(sons(texte[:k + 1])) == rang + 1:
                     r.append(essai)
     return r
+
+
+def dernier(wav: bytes) -> bytes | None:
+    """Le troisième mot de « اِجْلِسْ، اِجْلِسْ، اِجْلِسْ. », dit en entier entre deux silences ; None si l'on n'entend pas trois mots."""
+    with wave.open(io.BytesIO(wav)) as w:
+        hz, x = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    e = niveaux(x.astype(np.float32), hz)
+    fort = np.where(e > np.percentile(e, 98) - 32)[0]
+    mots = np.split(fort, np.where(np.diff(fort) > 16)[0] + 1)  # une consonne qui se ferme se tait moins longtemps
+    if len(mots) != 3 or min(len(m) for m in mots) < 0.6 * max(len(m) for m in mots):
+        return None
+    y = x[max(0, mots[2][0] - 6) * hz // 100:(mots[2][-1] + 14) * hz // 100].astype(np.float32)
+    y[-hz // 33:] *= np.linspace(1, 0, len(y[-hz // 33:]))
+    sortie = io.BytesIO()
+    with wave.open(sortie, "wb") as w:
+        w.setparams((1, 2, hz, 0, "NONE", ""))
+        w.writeframes(y.astype(np.int16).tobytes())
+    return sortie.getvalue()
 
 
 def nettoye(j: dict) -> bool:
@@ -132,7 +154,11 @@ def main() -> int:
             rythme = f"{int(e['rate'].rstrip('%')) + (n + 1) // 2 * (1 if n % 2 else -1)}%"
             n += 1
             try:
-                essai.write_bytes(g.synthese(session, cle, compteur, {**e, "text": texte, "rate": rythme}, "webm"))
+                liste = texte.startswith(f"{e['text']}، ")
+                son = g.synthese(session, cle, compteur, {**e, "text": texte, "rate": rythme}, "wav" if liste else "webm")
+                if liste and (son := dernier(son)) is None:
+                    continue
+                essai.write_bytes(g.en_opus(son) if liste else son)
             except RuntimeError as erreur:
                 if "trop d'échecs" not in str(erreur):
                     raise
