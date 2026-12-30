@@ -148,6 +148,8 @@ Après un ajout d'audios, sur l'environnement « language-learning-app » :
 **Le `ج` dit « g »** (30 décembre) : l'utilisateur a entendu « ga » pour `جَ` dans « Lire l'arabe ». La voix de Google le fait parfois, à l'égyptienne, et le modèle, qui ne connaît que les sons de l'arabe
 littéraire, prenait ce « g » pour un `ج`. `juge.py` mesure depuis combien de temps l'air frotte (`frottement` : l'aigu domine les formants) : 60 ms en moyenne pour un « dj », presque rien pour un « g ». Sur les
 3 643 `ج` de l'app, une trentaine étaient des « g », presque tous des formes de conjugaison dites seules (`اِجْلِسْ`, `نَجْرِي`, `هَاجَرْتَ`) ; ils sont signalés sous le nom `djim`, et `refaire.py` les fait redire.
+Soixante enregistrements ont été refaits ce jour-là ; il ne reste aucun « g ». Un mot qui s'obstine se demande en compagnie, entre deux silences (« نَعَمْ، اِجْلِسْ. ») : il est alors dit comme dans une phrase.
+Les 4 859 `ق` ont été contrôlés aussi (la voix se tait-elle pendant la consonne ?) : aucun n'est dit « g ».
 
 Un second avis vient de `python3 tools/second_lecteur.py sons` : un modèle Gemini gratuit écrit ce qu'il entend sans connaître le texte. Il
 est bon pour les phrases et les consonnes, mais il « corrige » de lui-même vers le mot du dictionnaire (il écrit `خِرِّيجٌ` quand la voix dit
