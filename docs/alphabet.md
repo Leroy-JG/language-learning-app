@@ -267,7 +267,7 @@ La difficulté monte avec la carte (« en cours » : la mémoire tient au moins 
 | La carte est… | L'élève a | Il répond en |
 |---|---|---|
 | nouvelle | le nom et la voix | choisissant parmi 2, puis 4 lettres, sous n'importe laquelle des formes déjà vues |
-| en cours | le nom et la voix | traçant la lettre seule |
+| en cours | le nom et la voix | traçant la lettre, à chaque passage sous une autre de ses formes déjà vues (« au milieu d'un mot ») |
 | bien sue | **la voix seule, qui ne dit que le son** | choisissant parmi les sons proches (`ه` / `ح`, `س` / `ص`), ou traçant |
 
 **Le schéma de la bouche** (demande de l'utilisateur), pour les 14 lettres qui en ont un :
@@ -504,6 +504,7 @@ millisecondes, hors du fil de l'affichage.
 - **Elle tranche toujours**, et **une lettre mal tracée est une erreur comme une autre** (demandes de l'utilisateur, 29 et 30 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules
   formes ratées ; dans Réviser, la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
 - **Le sens du geste n'est pas jugé**, seulement le résultat.
+- **Ses modèles se préparent dès que la page s'ouvre** (`rememberInkCheck`) : la première vérification ne fait pas attendre.
 - **Mesures** (`HandwritingTest`, mains simulées : tremblement, penché, proportions inégales, trait de liaison deux fois plus court à cinq fois plus long) : une main régulière et une main variée acceptées 100 fois sur 100, une main
   extrême 94 (avant : 99, 92 et 80) ; un gribouillis, jamais ; une dent de trop, 5 fois sur 100 (avant : 69) ; une autre forme de la même lettre, 3. **Les trois dessins envoyés par l'utilisateur sont devenus des tests** : le `ن` et le
   `ل` justes acceptés, le `ب` à deux dents refusé.

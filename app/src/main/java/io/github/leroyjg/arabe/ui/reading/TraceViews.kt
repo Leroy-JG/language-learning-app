@@ -482,6 +482,8 @@ fun rememberInkCheck(state: DrawingState, key: String, reading: Reading, known: 
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val shape = reading.course.shapes.getValue(key)
+    // Ses modèles se préparent pendant qu'on écrit : la toute première vérification ne fait pas attendre.
+    LaunchedEffect(reading) { withContext(Dispatchers.Default) { reading.handwriting } }
     return {
         if (!state.empty && !state.compared && !state.busy) {
             state.busy = true

@@ -111,6 +111,27 @@ class ReadingPlannerTest {
         }
     }
 
+    /** « C'est crucial de connaître les lettres sous toutes leurs formes » : Réviser les fait toutes tracer, l'une après l'autre. */
+    @Test
+    fun `une lettre se trace sous toutes ses formes, et seulement celles qu'on a vues`() {
+        for (letter in course.letters) {
+            val asked = (1..12).map { (question(card("lire:ouir:${letter.id}", 5.0, reps = it)) as DrawQuestion).form }
+            assertEquals(letter.forms.toSet(), asked.toSet(), letter.name)
+            assertTrue(asked.all { it.trace in course.shapes }, letter.name)
+        }
+        for (count in listOf(1, 2, 3, 4, 5, 8, 20, 45)) {
+            val lessons = course.lessons.take(count)
+            val seen = lessons.flatMap { it.cards }.toSet()
+            val shown = course.letters.flatMap { l -> l.forms.filterIndexed { i, f -> i == 0 || "lire:voir:${l.id}.${f.id}" in seen }.map { it.show } }.toSet()
+            for (key in seen.filter { it.startsWith(ReadingDeck.HEAR) }) for (stability in listOf(1.0, 5.0, 15.0)) for (reps in 1..8) {
+                val q = question(card(key, stability, reps), lessons.map { it.id }.toSet(), Random(reps))
+                if (q!!.card.letter == null) continue
+                val asks = if (q is DrawQuestion) listOf(q.form.show) else (q as PickQuestion).choices
+                asks.forEach { assertTrue(it in shown, "$key après $count leçons : $it") }
+            }
+        }
+    }
+
     @Test
     fun `le son d'une hamza est celui de sa place`() {
         val hamza = course.letter("hamza")!!

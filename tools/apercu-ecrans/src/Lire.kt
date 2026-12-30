@@ -284,8 +284,8 @@ object Lire {
                     (session.question as? DrawQuestion)?.let { q ->
                         val sure = drawn++ % 2 == 0
                         // Faux : les points oubliés, ou une autre lettre quand celle-ci n'en a pas.
-                        val dotted = course.shapes.getValue(q.shape).dots.isNotEmpty()
-                        hand(q.shape, if (sure || dotted) q.shape else "ب.seule", dots = sure || !dotted)
+                        val dotted = course.shapes.getValue(q.form.trace).dots.isNotEmpty()
+                        hand(q.form.trace, if (sure || dotted) q.form.trace else "ب.seule", dots = sure || !dotted)
                         tap("Vérifier"); pump(1600)
                         shot("$tag-$i-${if (sure) "juste" else "faux"}")
                     }

@@ -322,7 +322,8 @@ private fun ColumnScope.PickCard(question: PickQuestion, session: LettersSession
 @Composable
 private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession, reading: Reading, met: Set<String>) {
     val state = remember { DrawingState() }
-    val check = rememberInkCheck(state, question.shape, reading, met)
+    val form = question.form
+    val check = rememberInkCheck(state, form.trace, reading, met)
     val done = { known: Boolean ->
         session.answer(known)
         session.next()
@@ -345,7 +346,9 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
     ) {
         Ask(stringResource(R.string.reading_draw_letter))
         Heard(question, question.sound, question.word, reading, answered = state.compared, showMouth = false)
-        MemoryCard(state, reading.course.shapes.getValue(question.shape))
+        // Sous quelle forme l'écrire : une lettre n'en a jamais une seule.
+        Prose(form.place, style = MaterialTheme.typography.titleMedium)
+        MemoryCard(state, reading.course.shapes.getValue(form.trace))
     }
 }
 
