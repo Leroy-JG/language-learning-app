@@ -133,7 +133,7 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 - **dans la leçon de la lettre** : « Relie chaque forme à sa place », « Comment s'écrit la lettre bâ' à la fin d'un mot, attachée à la lettre d'avant ? », « Quelle est cette lettre ? », et une chasse dans de vrais mots, « Touche les
   mots où tu vois cette lettre », au milieu de lettres qui lui ressemblent (les mots sont ceux des tomes 1 et 2 : on ne demande que de reconnaître la lettre, le mot ne se lit pas toujours en entier) ;
 - **ensuite, dans toutes les leçons**, une à trois questions sur les formes déjà vues, de plus en plus espacées, et « Où est la lettre thâ' dans ce mot ? ».
-Au total, près de 200 questions sur les formes. On précise « attachée à la lettre d'avant » : à la fin d'un mot, après une orpheline, la lettre s'écrit seule.
+Au total, 186 questions de plus sur les formes. On précise « attachée à la lettre d'avant » : à la fin d'un mot, après une orpheline, la lettre s'écrit seule.
 
 **Après une orpheline** (demande de l'utilisateur, 30 décembre), à chacune des six : la lettre suivante repart comme au début d'un mot s'il reste des lettres (`بابنا`), et s'écrit seule si c'est la dernière (`باب`). Les deux mots sont
 dessinés, cette lettre-là en couleur (figure `suite`).
