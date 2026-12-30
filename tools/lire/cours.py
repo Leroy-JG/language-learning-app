@@ -18,6 +18,7 @@ from atelier import CONTENU, LETTRES, PAR_ID, SIGNES, T, nfc  # noqa: E402
 from chapitres_1_3 import chapitre_1, chapitre_2, chapitre_3  # noqa: E402
 from chapitres_4_6 import chapitre_4, chapitre_5, chapitre_6  # noqa: E402
 from chapitres_7_10 import chapitre_7, chapitre_8, chapitre_9, chapitre_10  # noqa: E402
+from formes import formes_a_fond, rappels_de_formes  # noqa: E402
 from prononciation import phones  # noqa: E402
 from sons import SEULES, fichier  # noqa: E402
 
@@ -91,6 +92,20 @@ def au_doigt(chapitres: list) -> None:
             lecon.mot(*mot.replace("_", " ").split("="))
 
 
+def ouvre_bilans(chapitres: list) -> None:
+    """La leçon qui ferme un chapitre s'ouvre sur un mot : on va vérifier (demande de l'utilisateur, 30 décembre). Dessous, les lettres du chapitre, à toucher."""
+    for c in chapitres:
+        l = c.lecons[-1]
+        lettres = [PAR_ID[x]["ar"] for k in c.lecons for x in k.nouveau if x in PAR_ID and x != "lamalif"]
+        texte = "Il est temps de vérifier tout ce que tu as appris depuis la première lettre." if c is chapitres[-1] else "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+        l.insere(0, lambda l=l: l.note("C'est l'heure du bilan", texte, *([{"dessin": "alphabet", "ar": " ".join(lettres)}] if lettres else [])))
+
+
+def suites(chapitres: list[dict]) -> list[tuple[str, str]]:
+    """Les mots qui montrent la lettre d'après une orpheline : (orpheline, mot)."""
+    return [(o, m) for c in chapitres for l in c["lessons"] for e in l["screens"] if e["type"] == "note" for b in e["blocks"] if b.get("name") == "suite" for o, *mots in [b["ar"].split()] for m in mots]
+
+
 def controle(chapitres: list[dict]) -> list[str]:
     fautes = []
     for c in chapitres:
@@ -135,7 +150,7 @@ def controle(chapitres: list[dict]) -> list[str]:
     return fautes
 
 
-def mots_dessines() -> dict:
+def mots_dessines(chapitres: list[dict]) -> dict:
     """Chaque mot des formes, dessiné par HarfBuzz comme sur le téléphone, la lettre à montrer à part."""
     import numpy as np
     import uharfbuzz as hb
@@ -164,6 +179,20 @@ def mots_dessines() -> dict:
             out[f"{mot}#{l['id']}.{f['id']}"] = {"cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], "reste": svg(reste), "lettre": svg(lettre)}
             if not lettre:
                 raise SystemExit(f"{mot} : {l['ar']} introuvable")
+    for orpheline, mot in suites(chapitres):
+        # La lettre d'après la première orpheline de cette sorte, à part : c'est sa forme qu'on regarde.
+        lettre, reste, x, suivante = [], [], 0, mot.index(orpheline) + 1
+        b = hb.Buffer()
+        b.add_str(mot)
+        b.direction, b.script, b.language = "rtl", "Arab", "ar"
+        b.cluster_level = hb.BufferClusterLevel.CHARACTERS
+        hb.shape(_fonte, b, {})
+        for i, p in zip(b.glyph_infos, b.glyph_positions):
+            (lettre if i.cluster == suivante else reste).extend(contours(_noms[i.codepoint], x + p.x_offset, -p.y_offset))
+            x += p.x_advance
+        tout = np.concatenate([polygone(c) for c in lettre + reste])
+        (x0, y0), (x1, y1) = tout.min(0), tout.max(0)
+        out[f"{mot}>{orpheline}"] = {"cadre": [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], "reste": svg(reste), "lettre": svg(lettre)}
     for mot in dict.fromkeys(m for t in MOTS_AU_DOIGT.values() for m in [x.split("=")[0] for x in t.split()[1::2]] + ["لَبَنٌ"]):
         b = hb.Buffer()
         b.add_str(mot)
@@ -252,14 +281,17 @@ def main() -> None:
     p.add_argument("--texte", type=Path)
     a = p.parse_args()
     ecrits = [f() for f in (chapitre_1, chapitre_2, chapitre_3, chapitre_4, chapitre_5, chapitre_6, chapitre_7, chapitre_8, chapitre_9, chapitre_10)]
+    formes_a_fond(ecrits)
+    rappels_de_formes(ecrits)
     rappels(ecrits)
     au_doigt(ecrits)
+    ouvre_bilans(ecrits)
     chapitres = [c.json() for c in ecrits]
     ecrit = lambda nom, d: (DOSSIER / nom).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ecrit("lettres.json", {"letters": LETTRES, "signs": SIGNES})
     for c in chapitres:
         ecrit(f"c{c['number']:02d}.json", c)
-    mots = mots_dessines()
+    mots = mots_dessines(chapitres)
     (DOSSIER / "mots.json").write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in mots.items()) + "\n}\n", encoding="utf-8")
     fautes = controle(chapitres)
     print("\n".join(fautes))

@@ -4,8 +4,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-from lettres import LETTRES, PAR_ID, SIGNES
-from phonetique import phonetique
+from lettres import LETTRES, NOMS_DES_SIGNES, PAR_ID, SEULS, SIGNES
+from phonetique import nom as nom_api, phonetique
 
 T = "\u0640"
 RACINE = Path(__file__).resolve().parent.parent.parent
@@ -36,6 +36,11 @@ def sens(mot: str) -> tuple[str, str | None]:
     return fr.split(",")[0].split(";")[0].strip(), image
 
 
+# Où est une forme, dit court ; et ce qui la fait reconnaître : par où elle s'attache.
+DANS_LE_MOT = {"seule": "seule", "debut": "au début", "milieu": "au milieu", "fin": "à la fin"}
+OU = {"seule": "quand rien ne l'attache", "debut": "au début d'un mot", "milieu": "au milieu d'un mot, attachée des deux côtés", "fin": "à la fin d'un mot, attachée à la lettre d'avant"}
+ATTACHE = {"seule": "Aucun trait ne l'attache.", "debut": "Un trait à gauche : elle s'attache à la lettre d'après.", "milieu": "Un trait de chaque côté : elle s'attache aux deux.",
+           "fin": "Un trait à droite : elle s'attache à la lettre d'avant."}
 SIGNES_POSES = re.compile("[\u064b-\u0652\u0670]")
 HAMZAS = "ءأإؤئآ"
 
@@ -84,8 +89,18 @@ class Lecon:
         self.ecrans.append({"type": d.pop("type"), "id": ""} | {k: v for k, v in d.items() if v not in (None, [], False)})
 
     def glisse(self) -> None:
-        """L'écran qu'on vient d'écrire est arrivé après coup : son id finit par « b » (#10b), les écrans d'après gardent le leur."""
+        """L'écran qu'on vient d'écrire est arrivé après coup : son id finit par une lettre (#10b, #10c…), les écrans d'après gardent le leur."""
         self.ecrans[-1]["glisse"] = True
+
+    def insere(self, place: int, ecrit) -> None:
+        """Glisse les écrans qu'[ecrit] ajoute avant l'écran de rang [place]."""
+        n = len(self.ecrans)
+        ecrit()
+        nouveaux = self.ecrans[n:]
+        del self.ecrans[n:]
+        for e in nouveaux:
+            e["glisse"] = True
+        self.ecrans[place:place] = nouveaux
 
     # ---- montrer
     def note(self, titre: str, *blocs) -> None:
@@ -104,7 +119,7 @@ class Lecon:
                     if nom:
                         items.append({"ar": ar, "label": nom["name"], "ipa": nom["ipa"], "sound": son[0] if son else "nom:" + nom["ar"]})
                         continue
-                    ipa = _lecture(ar, legende)
+                    ipa = nom_api(son[0][4:]) if son and son[0][4:] in NOMS_DES_SIGNES else _lecture(ar, legende)
                     items.append({"ar": ar} | ({"label": legende} if legende else {}) | ({"ipa": ipa} if ipa else {}) | ({"sound": son[0]} if son and son[0] else {}))
                 out.append({"type": "show", "items": items})
         self._ecran(type="note", title=titre, blocks=out)
@@ -126,6 +141,47 @@ class Lecon:
         """La même lettre, plusieurs fois de suite : le modèle s'efface peu à peu."""
         cle = next(f["trace"] for f in PAR_ID[id]["forms"] if f["id"] == forme)
         self._ecran(type="write", letter=id, form=cle, times=fois)
+
+    # ---- les formes d'une lettre (demande de l'utilisateur, 30 décembre : les connaître toutes est crucial pour lire et pour écrire)
+    def apres_orpheline(self, id: str, suivie: str, derniere: str, texte: str, titre: str = "Et la lettre d'après ?") -> None:
+        """Ce que devient la lettre qui suit une orpheline (demande de l'utilisateur, 30 décembre) : la forme du début s'il reste des lettres ([suivie]), la forme seule si c'est la
+        dernière ([derniere])."""
+        self.note(titre, texte, {"dessin": "suite", "ar": f"{PAR_ID[id]['ar']} {suivie} {derniere}"})
+
+    def places(self, id: str) -> None:
+        """Relier chaque forme à sa place ; pour une orpheline, qui n'en a que deux, chaque orpheline déjà vue à sa forme attachée."""
+        self.relie("Relie chaque forme à sa place", *(f"{f['show']}|{DANS_LE_MOT[f['id']]}" for f in PAR_ID[id]["forms"]))
+
+    def attachees(self, ids: list[str]) -> None:
+        self.relie("Relie chaque lettre à sa forme attachée", *(f"{PAR_ID[i]['ar']}|{T}{PAR_ID[i]['ar']}" for i in ids))
+
+    def quelle(self, id: str, forme: str, autres: list[str]) -> None:
+        """Une forme : quelle est cette lettre ? Parmi les lettres seules ; si c'est la forme seule qu'on montre, parmi les noms, sinon la réponse se verrait."""
+        f = next(f for f in PAR_ID[id]["forms"] if f["id"] == forme)
+        nom = self._appel(id)
+        if forme == "seule":
+            self.question("Quelle est cette lettre ?", id, *autres, ar=f["show"])
+        else:
+            self.question("Quelle est cette lettre ?", *(PAR_ID[i]["ar"] for i in [id] + autres), ar=f["show"], arabe=True, pourquoi=f"{nom[0].upper()}{nom[1:]}, {f['place']}.")
+
+    def _appel(self, id: str) -> str:
+        """« la lettre mîm » ; mais ه et ح se nomment toutes deux « hâ' », ت et ط « tâ' » : on montre alors la lettre."""
+        return f"{{ar|{PAR_ID[id]['ar']}}}" if id in ("ha", "hha", "tta", "zza") or (id == "ta" and self.id >= "lire.c08") else PAR_ID[id]["called"]
+
+    def forme(self, id: str, forme: str) -> None:
+        """Une place : comment s'écrit la lettre ? On dit aussi par où elle s'attache : après une orpheline, une lettre au milieu d'un mot prend la forme du début, une dernière lettre
+        la forme seule."""
+        formes = PAR_ID[id]["forms"]
+        juste = next(f for f in formes if f["id"] == forme)
+        self.question(f"Comment s'écrit {self._appel(id)} {OU[forme]} ?", juste["show"], *(f["show"] for f in formes if f is not juste), arabe=True, pourquoi=ATTACHE[forme])
+
+    def ou(self, id: str, mot: str, place: str) -> None:
+        """Un mot : où est la lettre ?"""
+        self.question(f"Où est {self._appel(id)} dans ce mot ?", *sorted(["Au début", "Au milieu", "À la fin"], key=lambda c: c != place), ar=mot)
+
+    def dans_des_mots(self, id: str, mots: list[str]) -> None:
+        """Entendre une lettre et toucher les mots où elle est, sous n'importe quelle forme."""
+        self._ecran(type="find", ask="Touche les mots où tu vois cette lettre", letter=id, named=self._nomme(id), cells=mots, hits=[i for i, m in enumerate(mots) if contient(m, id)])
 
     def rappel(self, id: str, forme: str) -> None:
         """Pour commencer, une lettre d'une leçon passée, à écrire de mémoire (choisie par `cours.py`)."""
@@ -152,9 +208,11 @@ class Lecon:
         """Entendre une lettre et la toucher partout. La question ne la montre jamais : elle donnerait la réponse. Son nom reste écrit
         au chapitre 1, puis la première fois seulement au chapitre 2, puis plus du tout."""
         c = cases.split()
+        self._ecran(type="find", ask="Touche cette lettre partout où tu la vois", letter=id, named=self._nomme(id), cells=c, hits=[i for i, x in enumerate(c) if contient(x, id)])
+
+    def _nomme(self, id: str) -> bool:
         chapitre = int(self.id[len("lire.c"):][:2])
-        ecrit = chapitre == 1 or (chapitre == 2 and id in self.nouveau and all(e["type"] != "find" for e in self.ecrans))
-        self._ecran(type="find", ask="Touche cette lettre partout où tu la vois", letter=id, named=ecrit, cells=c, hits=[i for i, x in enumerate(c) if contient(x, id)])
+        return chapitre == 1 or (chapitre == 2 and id in self.nouveau and all(e["type"] != "find" for e in self.ecrans))
 
     def ecoute(self, choix: str, pourquoi: str | None = None, son: str | None = None) -> None:
         c = _choix(choix)
@@ -198,17 +256,27 @@ class Lecon:
         ipa = [n["ipa"] for n in noms] if all(noms) else api.split("|") if api else None
         self._ecran(type="ask", ask=demande, ar=ar, sound=son, letter=lettre, choices=[n["name"] if n else c for n, c in zip(noms, choix)], ipa=ipa, arabic=arabe, explain=pourquoi)
 
+    def noms(self, noms: str, comment: str = "latin") -> None:
+        """Relier chaque signe à son nom : en lettres latines (« fatha »), avec son écriture à côté (« deux »), ou en arabe seulement, quand l'élève sait le lire."""
+        choix = {"latin": lambda l, a: l, "deux": lambda l, a: f"{l}, {{ar|{a}}}", "arabe": lambda l, a: a}[comment]
+        self._ecran(type="match", ask="Relie chaque signe à son nom", pairs=[{"left": f"\u25cc{SEULS[n]}", "right": choix(*NOMS_DES_SIGNES[n])} for n in noms.split()])
+
     def range(self, demande: str, choses: str) -> None:
         self._ecran(type="order", ask=demande, items=choses.split())
 
     def json(self) -> dict:
-        n = 0
+        n = suite = 0
         for e in self.ecrans:
             glisse = e.pop("glisse", False)
-            n += not glisse
-            e["id"] = f"{self.id}#{n:02d}" + ("b" if glisse else "")
+            n, suite = (n, suite + 1) if glisse else (n + 1, 0)
+            e["id"] = f"{self.id}#{n:02d}" + ("bcdefghijk"[suite - 1] if suite and n else "")
         d = {"id": self.id, "title": self.titre, "badge": self.signe, "kind": self.sorte, "introduces": self.nouveau, "cards": self.cartes, "screens": self.ecrans}
         return {k: v for k, v in d.items() if v is not None and not (k in ("introduces", "cards") and not v)}
+
+
+def tuiles(noms: str) -> list[tuple[str, str, str]]:
+    """Les noms des signes, à toucher pour les entendre, dans une note : écrits en arabe, et en lettres latines dessous."""
+    return [(NOMS_DES_SIGNES[n][1], NOMS_DES_SIGNES[n][0], f"nom:{n}") for n in noms.split()]
 
 
 class Chapitre:
@@ -226,4 +294,4 @@ class Chapitre:
         return {"id": self.id, "number": self.numero, "title": self.titre, "goal": self.but, "lessons": [l.json() for l in self.lecons]}
 
 
-__all__ = ["contient", "Chapitre", "Lecon", "LETTRES", "SIGNES", "PAR_ID", "T", "CONTENU", "ELEMENTS", "nfc", "sens"]
+__all__ = ["tuiles", "contient", "Chapitre", "Lecon", "LETTRES", "SIGNES", "PAR_ID", "T", "CONTENU", "ELEMENTS", "nfc", "sens"]

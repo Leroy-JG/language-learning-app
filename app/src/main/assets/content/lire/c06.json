@@ -92,6 +92,22 @@
      ]
     },
     {
+     "type": "note",
+     "id": "lire.c06.l01#07b",
+     "title": "La cinquième orpheline",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Après {ar|ز}, la lettre suivante repart comme au début d'un mot, ou s'écrit seule si c'est la dernière."
+      },
+      {
+       "type": "figure",
+       "name": "suite",
+       "ar": "ز زهرة وزن"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c06.l01#08",
      "sound": "زَ",
@@ -125,11 +141,57 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c06.l01#09b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ش",
+       "right": "seule"
+      },
+      {
+       "left": "شـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـشـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـش",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "write",
      "id": "lire.c06.l01#10",
      "letter": "shin",
      "form": "ش.seule",
      "times": 5
+    },
+    {
+     "type": "match",
+     "id": "lire.c06.l01#10b",
+     "ask": "Relie chaque lettre à sa forme attachée",
+     "pairs": [
+      {
+       "left": "ز",
+       "right": "ـز"
+      },
+      {
+       "left": "ا",
+       "right": "ـا"
+      },
+      {
+       "left": "د",
+       "right": "ـد"
+      },
+      {
+       "left": "ر",
+       "right": "ـر"
+      }
+     ]
     },
     {
      "type": "find",
@@ -162,6 +224,17 @@
      "times": 5
     },
     {
+     "type": "ask",
+     "id": "lire.c06.l01#12b",
+     "ask": "Où est la lettre bâ' dans ce mot ?",
+     "ar": "لَبَنٌ",
+     "choices": [
+      "Au milieu",
+      "Au début",
+      "À la fin"
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c06.l01#13",
      "ar": "شُ",
@@ -169,6 +242,32 @@
       "شُ",
       "سُ",
       "زُ"
+     ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l01#13b",
+     "letter": "shin",
+     "form": "ش.debut",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l01#13c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "shin",
+     "cells": [
+      "كُرْسِيٌّ",
+      "دَهِشَ",
+      "سُكَّرٌ",
+      "مَشَى",
+      "شَمْسٌ",
+      "جَالِسٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
      ]
     },
     {
@@ -186,6 +285,32 @@
      "fr": "un soleil"
     },
     {
+     "type": "write",
+     "id": "lire.c06.l01#14b",
+     "letter": "shin",
+     "form": "ش.milieu",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l01#14c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "zay",
+     "cells": [
+      "تَاجِرٌ",
+      "جُزْءٌ",
+      "رِجْلٌ",
+      "زَهْرَةٌ",
+      "جَزَى",
+      "كُرَةٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "build",
      "id": "lire.c06.l01#15",
      "word": "زَهْرَةٌ",
@@ -199,6 +324,13 @@
       "رِ"
      ],
      "fr": "une fleur"
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l01#15b",
+     "letter": "shin",
+     "form": "ش.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -355,6 +487,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c06.l02#08b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ح",
+       "right": "seule"
+      },
+      {
+       "left": "حـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـحـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـح",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "write",
      "id": "lire.c06.l02#09",
      "letter": "hha",
@@ -372,6 +527,45 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c06.l02#10b",
+     "letter": "hha",
+     "form": "ح.debut",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l02#10c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "hha",
+     "cells": [
+      "جَدِيدٌ",
+      "نَجَحَ",
+      "جَنَّةٌ",
+      "لَحْمٌ",
+      "حِمَارٌ",
+      "زَوْجٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l02#10d",
+     "ask": "Comment s'écrit la lettre lâm au début d'un mot ?",
+     "choices": [
+      "لـ",
+      "ل",
+      "ـلـ",
+      "ـل"
+     ],
+     "arabic": true,
+     "explain": "Un trait à gauche : elle s'attache à la lettre d'après."
+    },
+    {
      "type": "see",
      "id": "lire.c06.l02#11",
      "ar": "حَ",
@@ -379,6 +573,13 @@
       "حَ",
       "هَ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l02#11b",
+     "letter": "hha",
+     "form": "ح.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -394,6 +595,27 @@
       "هِ"
      ],
      "fr": "un âne"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l02#12b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـحـ",
+     "choices": [
+      "ح",
+      "ج",
+      "ه",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "{ar|ح}, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l02#12c",
+     "letter": "hha",
+     "form": "ح.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -532,6 +754,31 @@
      "sounds": [
       "حَا",
       "هَا"
+     ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l03#09b",
+     "letter": "zay",
+     "form": "ز.fin",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l03#09c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ش",
+     "choices": [
+      "chîn",
+      "sîn",
+      "djîm",
+      "alif"
+     ],
+     "ipa": [
+      "ʃiːn",
+      "siːn",
+      "dʒiːm",
+      "ʔalif"
      ]
     },
     {
@@ -715,6 +962,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c06.l04#08b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ع",
+       "right": "seule"
+      },
+      {
+       "left": "عـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـعـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـع",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "write",
      "id": "lire.c06.l04#09",
      "letter": "ayn",
@@ -732,6 +1002,43 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c06.l04#10b",
+     "letter": "ayn",
+     "form": "ع.debut",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c06.l04#10c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "ayn",
+     "cells": [
+      "حَجَرٌ",
+      "سَرِيعٌ",
+      "حَمَّامٌ",
+      "فِعْلٌ",
+      "عَيْنٌ",
+      "سَمَاءٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l04#10d",
+     "ask": "Où est la lettre chîn dans ce mot ?",
+     "ar": "شَمْسٌ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c06.l04#11",
      "ar": "عِي",
@@ -740,6 +1047,13 @@
       "عِ",
       "حِي"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l04#11b",
+     "letter": "ayn",
+     "form": "ع.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -754,6 +1068,27 @@
       "عِ"
      ],
      "fr": "un œil"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l04#12b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـعـ",
+     "choices": [
+      "ع",
+      "ح",
+      "ا",
+      "ب"
+     ],
+     "arabic": true,
+     "explain": "La lettre ayn, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c06.l04#12c",
+     "letter": "ayn",
+     "form": "ع.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -894,6 +1229,19 @@
       "أُمٌّ",
       "حَمَّامٌ"
      ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l05#09b",
+     "ask": "Comment s'écrit la lettre chîn au milieu d'un mot, attachée des deux côtés ?",
+     "choices": [
+      "ـشـ",
+      "ش",
+      "شـ",
+      "ـش"
+     ],
+     "arabic": true,
+     "explain": "Un trait de chaque côté : elle s'attache aux deux."
     },
     {
      "type": "same",
@@ -1058,6 +1406,20 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c06.l06#06b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـش",
+     "choices": [
+      "ش",
+      "س",
+      "ج",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "La lettre chîn, à la fin d'un mot."
+    },
+    {
      "type": "see",
      "id": "lire.c06.l06#07",
      "ar": "عَلَى",
@@ -1118,6 +1480,17 @@
      "explain": "{ar|لَحْمٌ} a un {ar|ح}."
     },
     {
+     "type": "ask",
+     "id": "lire.c06.l06#10b",
+     "ask": "Où est la lettre zây dans ce mot ?",
+     "ar": "نَزَلَ",
+     "choices": [
+      "Au milieu",
+      "Au début",
+      "À la fin"
+     ]
+    },
+    {
      "type": "build",
      "id": "lire.c06.l06#11",
      "word": "مِفْتَاحٌ",
@@ -1132,6 +1505,20 @@
       "هٌ"
      ],
      "fr": "une clé"
+    },
+    {
+     "type": "read",
+     "id": "lire.c06.l06#11b",
+     "items": [
+      {
+       "ar": "فَتْحَةٌ",
+       "fr": "une fatha"
+      },
+      {
+       "ar": "شَدَّةٌ",
+       "fr": "une chadda"
+      }
+     ]
     },
     {
      "type": "read",
@@ -1169,6 +1556,22 @@
    "title": "Bilan du chapitre 6",
    "kind": "review",
    "screens": [
+    {
+     "type": "note",
+     "id": "lire.c06.l07#00",
+     "title": "C'est l'heure du bilan",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+      },
+      {
+       "type": "figure",
+       "name": "alphabet",
+       "ar": "ش ز ح ع"
+      }
+     ]
+    },
     {
      "type": "listen",
      "id": "lire.c06.l07#01",
@@ -1235,6 +1638,19 @@
      "fr": "un soleil"
     },
     {
+     "type": "ask",
+     "id": "lire.c06.l07#05b",
+     "ask": "Comment s'écrit {ar|ح} au début d'un mot ?",
+     "choices": [
+      "حـ",
+      "ح",
+      "ـحـ",
+      "ـح"
+     ],
+     "arabic": true,
+     "explain": "Un trait à gauche : elle s'attache à la lettre d'après."
+    },
+    {
      "type": "listen",
      "id": "lire.c06.l07#06",
      "sound": "عَيْنٌ",
@@ -1286,6 +1702,24 @@
      "explain": "{ar|ز} a le corps de {ar|ر} : elle ne s'attache pas à la suivante."
     },
     {
+     "type": "ask",
+     "id": "lire.c06.l07#09b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ع",
+     "choices": [
+      "ayn",
+      "hâ'",
+      "alif",
+      "bâ'"
+     ],
+     "ipa": [
+      "ʕajn",
+      "ħaːʔ",
+      "ʔalif",
+      "baːʔ"
+     ]
+    },
+    {
      "type": "build",
      "id": "lire.c06.l07#10",
      "word": "حِمَارٌ",
@@ -1313,6 +1747,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c06.l07#11b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌َ",
+       "right": "fatha, {ar|فَتْحَة}"
+      },
+      {
+       "left": "◌ِ",
+       "right": "kasra, {ar|كَسْرَة}"
+      },
+      {
+       "left": "◌ّ",
+       "right": "chadda, {ar|شَدَّة}"
+      },
+      {
+       "left": "◌ْ",
+       "right": "soukoûn, {ar|سُكُون}"
+      }
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c06.l07#12",
      "ar": "سَاعَةٌ",
@@ -1331,6 +1788,17 @@
       "ع.debut"
      ],
      "memory": true
+    },
+    {
+     "type": "ask",
+     "id": "lire.c06.l07#13b",
+     "ask": "Où est la lettre chîn dans ce mot ?",
+     "ar": "عَاشَ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
     },
     {
      "type": "trace",

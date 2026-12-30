@@ -147,8 +147,8 @@ sealed interface ReadingScreen {
 /** Un écran où l'on répond ; raté, il revient à la fin de la leçon. */
 sealed interface ReadingExercise : ReadingScreen
 
-/** Vrai si cet écran est noté : une question, une lettre tracée de mémoire ou écrite plusieurs fois, un mot écrit au doigt. */
-val ReadingScreen.graded: Boolean get() = this is ReadingExercise || this is WriteScreen || this is WordScreen || (this is TraceScreen && memory)
+/** Vrai si cet écran est noté : une question, une lettre tracée de mémoire, un mot écrit au doigt. Écrire cinq fois n'est que de l'entraînement. */
+val ReadingScreen.graded: Boolean get() = this is ReadingExercise || this is WordScreen || (this is TraceScreen && memory)
 
 /** Une explication, une idée à la fois. */
 @Serializable
@@ -214,7 +214,7 @@ data class FormsScreen(override val id: String, val letter: String, val forms: L
 @SerialName("trace")
 data class TraceScreen(override val id: String, val letter: String, val forms: List<String>, val memory: Boolean = false) : ReadingScreen
 
-/** Écrire la même forme plusieurs fois de suite : le modèle, sous les yeux au début, s'efface peu à peu. Chaque essai est vérifié. */
+/** Écrire la même forme plusieurs fois de suite : le modèle, sous les yeux au début, s'efface peu à peu. De l'entraînement : rien n'est vérifié. */
 @Serializable
 @SerialName("write")
 data class WriteScreen(override val id: String, val letter: String, val form: String, val times: Int) : ReadingScreen

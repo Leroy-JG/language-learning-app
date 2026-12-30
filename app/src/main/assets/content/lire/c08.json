@@ -134,7 +134,7 @@
      "id": "lire.c08.l01#07",
      "first": "سَ",
      "second": "صَ",
-     "explain": "Le « a » du second est plus sombre."
+     "explain": "La fatha du second est plus sombre."
     },
     {
      "type": "listen",
@@ -144,7 +144,7 @@
       "صَ",
       "سَ"
      ],
-     "explain": "Le « a » est sombre : {ar|ص}."
+     "explain": "La fatha est sombre : {ar|ص}."
     },
     {
      "type": "same",
@@ -170,6 +170,20 @@
       "سَارَ"
      ],
      "explain": "{ar|ص} : « il est devenu ». Avec {ar|س} : « il a avancé »."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l01#11b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـخ",
+     "choices": [
+      "خ",
+      "ح",
+      "ج",
+      "غ"
+     ],
+     "arabic": true,
+     "explain": "La lettre khâ', à la fin d'un mot."
     },
     {
      "type": "ask",
@@ -287,6 +301,29 @@
      "times": 5
     },
     {
+     "type": "match",
+     "id": "lire.c08.l02#07b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ص",
+       "right": "seule"
+      },
+      {
+       "left": "صـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـصـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـص",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c08.l02#08",
      "sound": "صُ",
@@ -295,6 +332,13 @@
       "سُ",
       "شُ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l02#08b",
+     "letter": "sad",
+     "form": "ص.debut",
+     "times": 5
     },
     {
      "type": "listen",
@@ -307,12 +351,42 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c08.l02#09b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "sad",
+     "cells": [
+      "سَمَكَةٌ",
+      "قَمِيصٌ",
+      "سُوقٌ",
+      "حِصَانٌ",
+      "صَدْرٌ",
+      "جَلَسَ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c08.l02#10",
      "ar": "صَ",
      "sounds": [
       "صَ",
       "سَ"
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l02#10b",
+     "ask": "Où est la lettre qâf dans ce mot ?",
+     "ar": "قَلَمٌ",
+     "choices": [
+      "Au début",
+      "Au milieu",
+      "À la fin"
      ]
     },
     {
@@ -331,6 +405,13 @@
      "fr": "une chemise"
     },
     {
+     "type": "write",
+     "id": "lire.c08.l02#11b",
+     "letter": "sad",
+     "form": "ص.milieu",
+     "times": 5
+    },
+    {
      "type": "build",
      "id": "lire.c08.l02#12",
      "word": "حِصَانٌ",
@@ -346,6 +427,20 @@
      "fr": "un cheval"
     },
     {
+     "type": "ask",
+     "id": "lire.c08.l02#12b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـصـ",
+     "choices": [
+      "ص",
+      "س",
+      "ث",
+      "ا"
+     ],
+     "arabic": true,
+     "explain": "La lettre sâd, au milieu d'un mot."
+    },
+    {
      "type": "listen",
      "id": "lire.c08.l02#13",
      "sound": "نَصَبَ",
@@ -354,6 +449,13 @@
       "نَسَبَ"
      ],
      "explain": "{ar|ص}, au son lourd."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l02#13b",
+     "letter": "sad",
+     "form": "ص.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -466,7 +568,7 @@
       "طَ",
       "تَ"
      ],
-     "explain": "Le « a » est sombre : {ar|ط}."
+     "explain": "La fatha est sombre : {ar|ط}."
     },
     {
      "type": "forms",
@@ -521,6 +623,29 @@
      "times": 5
     },
     {
+     "type": "match",
+     "id": "lire.c08.l03#09b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ط",
+       "right": "seule"
+      },
+      {
+       "left": "طـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـطـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـط",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c08.l03#10",
      "sound": "تِينٌ",
@@ -529,6 +654,26 @@
       "طِينٌ"
      ],
      "explain": "{ar|ت}, légère : « des figues »."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l03#10b",
+     "letter": "tta",
+     "form": "ط.debut",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l03#10c",
+     "ask": "Comment s'écrit la lettre qâf au milieu d'un mot, attachée des deux côtés ?",
+     "choices": [
+      "ـقـ",
+      "ق",
+      "قـ",
+      "ـق"
+     ],
+     "arabic": true,
+     "explain": "Un trait de chaque côté : elle s'attache aux deux."
     },
     {
      "type": "listen",
@@ -541,6 +686,25 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c08.l03#11b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "tta",
+     "cells": [
+      "فَصْلٌ",
+      "فَقَطْ",
+      "قَصِيرٌ",
+      "مَطْبَخٌ",
+      "طَبِيبٌ",
+      "صَغِيرٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c08.l03#12",
      "ar": "طَ",
@@ -548,6 +712,13 @@
       "طَ",
       "تَ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l03#12b",
+     "letter": "tta",
+     "form": "ط.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -563,6 +734,27 @@
       "تَ"
      ],
      "fr": "un étudiant"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l03#13b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـطـ",
+     "choices": [
+      "ط",
+      "ص",
+      "ت",
+      "د"
+     ],
+     "arabic": true,
+     "explain": "{ar|ط}, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l03#13c",
+     "letter": "tta",
+     "form": "ط.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -688,7 +880,7 @@
       "ضَ",
       "دَ"
      ],
-     "explain": "Le « a » est sombre : {ar|ض}."
+     "explain": "La fatha est sombre : {ar|ض}."
     },
     {
      "type": "forms",
@@ -742,6 +934,29 @@
      "times": 5
     },
     {
+     "type": "match",
+     "id": "lire.c08.l04#10b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ض",
+       "right": "seule"
+      },
+      {
+       "left": "ضـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـضـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـض",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "listen",
      "id": "lire.c08.l04#11",
      "sound": "عَضَّ",
@@ -750,6 +965,27 @@
       "عَدَّ"
      ],
      "explain": "{ar|ض} : « il a mordu »."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l04#11b",
+     "letter": "dad",
+     "form": "ض.debut",
+     "times": 5
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l04#11c",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـق",
+     "choices": [
+      "ق",
+      "ف",
+      "و",
+      "ك"
+     ],
+     "arabic": true,
+     "explain": "La lettre qâf, à la fin d'un mot."
     },
     {
      "type": "listen",
@@ -762,6 +998,25 @@
      ]
     },
     {
+     "type": "find",
+     "id": "lire.c08.l04#12b",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "dad",
+     "cells": [
+      "صَعْبٌ",
+      "مَرِيضٌ",
+      "صَادِقٌ",
+      "بَيْضَةٌ",
+      "ضَيْفٌ",
+      "مُخْلِصٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c08.l04#13",
      "ar": "ضَ",
@@ -769,6 +1024,13 @@
       "ضَ",
       "دَ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l04#13b",
+     "letter": "dad",
+     "form": "ض.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -783,6 +1045,27 @@
       "دَ"
      ],
      "fr": "un invité"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l04#14b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـضـ",
+     "choices": [
+      "ض",
+      "ص",
+      "د",
+      "ط"
+     ],
+     "arabic": true,
+     "explain": "La lettre dâd, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l04#14c",
+     "letter": "dad",
+     "form": "ض.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -894,7 +1177,7 @@
       "ظَ",
       "ذَ"
      ],
-     "explain": "Le « a » est sombre : {ar|ظ}."
+     "explain": "La fatha est sombre : {ar|ظ}."
     },
     {
      "type": "forms",
@@ -940,6 +1223,29 @@
      ]
     },
     {
+     "type": "match",
+     "id": "lire.c08.l05#08b",
+     "ask": "Relie chaque forme à sa place",
+     "pairs": [
+      {
+       "left": "ظ",
+       "right": "seule"
+      },
+      {
+       "left": "ظـ",
+       "right": "au début"
+      },
+      {
+       "left": "ـظـ",
+       "right": "au milieu"
+      },
+      {
+       "left": "ـظ",
+       "right": "à la fin"
+      }
+     ]
+    },
+    {
      "type": "write",
      "id": "lire.c08.l05#09",
      "letter": "zza",
@@ -957,6 +1263,43 @@
      ]
     },
     {
+     "type": "write",
+     "id": "lire.c08.l05#10b",
+     "letter": "zza",
+     "form": "ظ.debut",
+     "times": 5
+    },
+    {
+     "type": "find",
+     "id": "lire.c08.l05#10c",
+     "ask": "Touche les mots où tu vois cette lettre",
+     "letter": "zza",
+     "cells": [
+      "طَوِيلٌ",
+      "حَافِظٌ",
+      "بَطَّةٌ",
+      "نَظَّفَ",
+      "ظَهْرٌ",
+      "طَائِرٌ"
+     ],
+     "hits": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l05#10d",
+     "ask": "Où est la lettre thâ' dans ce mot ?",
+     "ar": "حَادِثٌ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
+    },
+    {
      "type": "see",
      "id": "lire.c08.l05#11",
      "ar": "ظَ",
@@ -964,6 +1307,13 @@
       "ظَ",
       "ذَ"
      ]
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l05#11b",
+     "letter": "zza",
+     "form": "ظ.milieu",
+     "times": 5
     },
     {
      "type": "build",
@@ -978,6 +1328,27 @@
       "ذَ"
      ],
      "fr": "un dos"
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l05#12b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـظـ",
+     "choices": [
+      "ظ",
+      "ط",
+      "ض",
+      "ذ"
+     ],
+     "arabic": true,
+     "explain": "{ar|ظ}, au milieu d'un mot."
+    },
+    {
+     "type": "write",
+     "id": "lire.c08.l05#12c",
+     "letter": "zza",
+     "form": "ظ.fin",
+     "times": 5
     },
     {
      "type": "read",
@@ -1078,7 +1449,7 @@
      "id": "lire.c08.l06#03",
      "first": "تَ",
      "second": "طَ",
-     "explain": "Le « a » du second est plus sombre."
+     "explain": "La fatha du second est plus sombre."
     },
     {
      "type": "listen",
@@ -1152,6 +1523,20 @@
       "تِينٌ"
      ],
      "explain": "{ar|ط} : « de l'argile »."
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l06#10b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ـذ",
+     "choices": [
+      "ذ",
+      "د",
+      "ز",
+      "ظ"
+     ],
+     "arabic": true,
+     "explain": "La lettre dhâl, après une lettre qui l'attache."
     },
     {
      "type": "listen",
@@ -1325,6 +1710,20 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c08.l07#06b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "ثـ",
+     "choices": [
+      "ث",
+      "ت",
+      "ش",
+      "ب"
+     ],
+     "arabic": true,
+     "explain": "La lettre thâ', au début d'un mot."
+    },
+    {
      "type": "build",
      "id": "lire.c08.l07#07",
      "word": "طَائِرَةٌ",
@@ -1386,6 +1785,17 @@
      "explain": "{ar|طَرِيقٌ} commence par {ar|ط}."
     },
     {
+     "type": "ask",
+     "id": "lire.c08.l07#10b",
+     "ask": "Où est la lettre sâd dans ce mot ?",
+     "ar": "قُرْصٌ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
+    },
+    {
      "type": "build",
      "id": "lire.c08.l07#11",
      "word": "بَيْضَةٌ",
@@ -1399,6 +1809,24 @@
       "دَ"
      ],
      "fr": "un œuf"
+    },
+    {
+     "type": "read",
+     "id": "lire.c08.l07#11b",
+     "items": [
+      {
+       "ar": "ضَمَّةٌ",
+       "fr": "une damma"
+      },
+      {
+       "ar": "فَتْحَةٌ",
+       "fr": "une fatha"
+      },
+      {
+       "ar": "كَسْرَةٌ",
+       "fr": "une kasra"
+      }
+     ]
     },
     {
      "type": "read",
@@ -1438,6 +1866,22 @@
    "title": "Bilan du chapitre 8",
    "kind": "review",
    "screens": [
+    {
+     "type": "note",
+     "id": "lire.c08.l08#00",
+     "title": "C'est l'heure du bilan",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Il est temps de vérifier ce que tu as appris dans ce chapitre."
+      },
+      {
+       "type": "figure",
+       "name": "alphabet",
+       "ar": "ص ط ض ظ"
+      }
+     ]
+    },
     {
      "type": "listen",
      "id": "lire.c08.l08#01",
@@ -1505,6 +1949,19 @@
     },
     {
      "type": "ask",
+     "id": "lire.c08.l08#05b",
+     "ask": "Comment s'écrit la lettre sâd au début d'un mot ?",
+     "choices": [
+      "صـ",
+      "ص",
+      "ـصـ",
+      "ـص"
+     ],
+     "arabic": true,
+     "explain": "Un trait à gauche : elle s'attache à la lettre d'après."
+    },
+    {
+     "type": "ask",
      "id": "lire.c08.l08#06",
      "ask": "{ar|د} et {ar|ض}, c'est…",
      "choices": [
@@ -1556,6 +2013,20 @@
      ]
     },
     {
+     "type": "ask",
+     "id": "lire.c08.l08#09b",
+     "ask": "Quelle est cette lettre ?",
+     "ar": "طـ",
+     "choices": [
+      "ط",
+      "ظ",
+      "ص",
+      "ت"
+     ],
+     "arabic": true,
+     "explain": "{ar|ط}, au début d'un mot."
+    },
+    {
      "type": "listen",
      "id": "lire.c08.l08#10",
      "sound": "طُ",
@@ -1564,6 +2035,33 @@
       "تُ",
       "ضُ",
       "دُ"
+     ]
+    },
+    {
+     "type": "match",
+     "id": "lire.c08.l08#10b",
+     "ask": "Relie chaque signe à son nom",
+     "pairs": [
+      {
+       "left": "◌َ",
+       "right": "فَتْحَة"
+      },
+      {
+       "left": "◌ِ",
+       "right": "كَسْرَة"
+      },
+      {
+       "left": "◌ُ",
+       "right": "ضَمَّة"
+      },
+      {
+       "left": "◌ْ",
+       "right": "سُكُون"
+      },
+      {
+       "left": "◌ّ",
+       "right": "شَدَّة"
+      }
      ]
     },
     {
@@ -1605,6 +2103,17 @@
       "ص.seule"
      ],
      "memory": true
+    },
+    {
+     "type": "ask",
+     "id": "lire.c08.l08#14b",
+     "ask": "Où est la lettre dâd dans ce mot ?",
+     "ar": "أَرْضٌ",
+     "choices": [
+      "À la fin",
+      "Au début",
+      "Au milieu"
+     ]
     },
     {
      "type": "trace",

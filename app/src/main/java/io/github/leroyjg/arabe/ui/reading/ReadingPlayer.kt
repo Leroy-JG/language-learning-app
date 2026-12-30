@@ -212,7 +212,7 @@ private fun LessonPlayer(vm: ReadingLessonViewModel, reading: Reading, known: Se
                     is MouthScreen -> MouthContent(screen, reading, vm.turn)
                     is FormsScreen -> FormsContent(screen, reading)
                     is TraceScreen -> TraceContent(screen, reading, vm.turn, known, onReady = { ready = true }, onTraced = { missed -> vm.drawn(screen, missed.isEmpty(), screen.copy(forms = missed)) }, onStep = { step = it })
-                    is WriteScreen -> WriteContent(screen, reading, vm.turn, known, onStep = { step = it }) { right -> vm.drawn(screen, right, screen.copy(times = WRITE_AGAIN)) }
+                    is WriteScreen -> WriteContent(screen, reading, vm.turn, onStep = { step = it }, onWritten = vm::next)
                     is WordScreen -> WordContent(screen, reading, vm.turn, above = if (vm.isRetry) 26.dp else 0.dp, onStep = { step = it }) { right -> vm.drawn(screen, right, screen) }
                     is ReadScreen -> ReadContent(screen, reading, onReady = { ready = true })
                     is ReadingExercise -> ExerciseContent(screen, reading, vm.turn, Answering(vm.correct != null, { vm.answer(it) }, { vm.answer(it == 0, slips = it) }) { check = it })
@@ -255,7 +255,7 @@ private fun LessonBottom(vm: ReadingLessonViewModel, screen: ReadingScreen, read
         return
     }
     val label = step?.label ?: if (exercise || (screen is TraceScreen && screen.memory)) R.string.check else if (screen is WordScreen) R.string.reading_compare else R.string.continue_
-    val act = if (exercise) check else step?.run ?: vm::next.takeIf { ready }
+    val act = if (exercise) check else if (step != null) step.run.takeIf { step.ready } else vm::next.takeIf { ready }
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
         LouraButton(stringResource(label), onClick = { act?.invoke() }, modifier = Modifier.fillMaxWidth(), enabled = act != null)
     }
