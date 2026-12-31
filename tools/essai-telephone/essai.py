@@ -8,7 +8,7 @@
     python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
     python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
     python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « Lire l'arabe »
-    python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 50, une seule fois après 3 h
+    python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 30, une seule fois après 3 h
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -29,7 +29,7 @@ n'y est pas tout à fait à la même hauteur (le 30 décembre, une kasra sortait
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
 
-« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 50 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
+« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
 
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
 pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
@@ -695,7 +695,7 @@ class Essai:
         self.voir("Continuer", toucher=True)
 
     def heure(self, jour: int, heure: str) -> None:
-        """Règle le téléphone au [jour] mars 2027, à cette heure (« 0250 »)."""
+        """Règle le téléphone au [jour] mars 2027, à cette heure (« 0230 »)."""
         self.t.sh(f"date 03{jour:02}{heure}2027.00; am broadcast -a android.intent.action.TIME_SET > /dev/null")
 
     def jour(self, cours: str, lettre: str) -> None:
@@ -710,14 +710,17 @@ class Essai:
         self.dire("cartes à revoir : " + self.t.sh(f'sqlite3 {dossier}/databases/revision.db "INSERT INTO review_card (card_key, kind, stability, difficulty, last_review_day, due_day, reps, lapses, last_grade) '
                                                    f'VALUES {valeurs}; SELECT count(*) FROM review_card;"').strip())
         for monde, le, accueil in (("COURSES", 10, "Chapitre 1"), ("READING", 11, "Ta première lettre")):
-            self.t.sh(f"am force-stop {APP}; sed -i 's/\\(name=\"monde\">\\)[A-Z]*/\\1{monde}/' {dossier}/shared_prefs/reglages.xml")
-            self.heure(le, "0250")
+            # Sans remplacer le fichier : il doit rester à l'app, sinon elle ne peut plus le lire.
+            reglages = f"{dossier}/shared_prefs/reglages.xml"
+            autre = "READING" if monde == "COURSES" else "COURSES"
+            self.t.sh(f"am force-stop {APP}; sed 's/>{autre}</>{monde}</' {reglages} > /data/local/tmp/r.xml; cat /data/local/tmp/r.xml > {reglages}")
+            self.heure(le, "0230")
             self.t.sh(OUVRIR)
             self.voir(accueil)
             time.sleep(45)
             if any(texte in fenetre for texte, _, _ in self.t.ecran()):
                 self.echec("la fenêtre du jour s'ouvre avant 3 h")
-            self.dire(f"{monde}, 2 h 50 : c'est encore la veille, pas de fenêtre")
+            self.dire(f"{monde}, 2 h 30 : c'est encore la veille, pas de fenêtre")
             # L'app reste ouverte, on y revient après 3 h.
             self.t.sh("input keyevent KEYCODE_HOME")
             self.heure(le, "0301")
