@@ -203,6 +203,8 @@ ayn-i.nom.-15 ayn-i.vite.+10 ayn-u.nom-vite.-20 dad-i.vite-trio.+10 dal-i.point.
 ha-i.vite-trio.-18 hamza-a.point.-20 hha-i.trois.-25 kha-a.nue.-5 qaf-i.nue.-25 qaf-i.trio.-20 sad-a.trois.-15 voy-a.point.+0 voy-a.point.-14
 voy-a.vite-trio.-24 waw-i.api-point.-20 zza-a.trois.-15
 """.split())
+# Une brève presque longue, ou une longue presque brève : dans une manche de 60 secondes, c'est parfois à la longueur seule qu'on répond (« ka » ou « kâ »).
+REFUSEES |= set("sad-ii.trio.-35 zza-ii.nom.-38 kaf-uu.api.-40 kha-uu.point.-40 nun-u.vite-trois.-16 ya-u.trois.-15 zay-u.api-point.-20 kaf-i.nue.-15".split())
 # La voix dit plusieurs choses, séparées par un silence : on garde la dernière syllabe, dont la mélodie redescend.
 LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2, "nom-etiree": 2}
 DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle

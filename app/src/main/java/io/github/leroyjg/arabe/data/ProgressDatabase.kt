@@ -63,6 +63,10 @@ abstract class ProgressDao {
     )
     abstract suspend fun completions(): List<CompletionRow>
 
+    /** Le plus de bonnes réponses qu'on ait eues à cette activité ; null si elle n'a jamais été finie. */
+    @Query("SELECT MAX(first_try_correct) FROM activity_result WHERE activity_id = :id")
+    abstract suspend fun best(id: String): Int?
+
     /** Les jours des leçons et des défis terminés (une ligne par séance). */
     @Query("SELECT local_date FROM activity_result WHERE activity_id NOT LIKE 'revision:%'")
     abstract fun lessonDays(): Flow<List<String>>
@@ -129,6 +133,9 @@ class ProgressRepository(val dao: ProgressDao) {
 
     /** Ce qui a été terminé le jour [epochDay] (voir [ProgressDao.activitiesOn]). */
     suspend fun activitiesOn(epochDay: Long): List<String> = dao.activitiesOn(LocalDate.ofEpochDay(epochDay).toString())
+
+    /** Le record d'une manche de 60 secondes, en bonnes réponses (voir [ProgressDao.best]). */
+    suspend fun best(activityId: String): Int? = dao.best(activityId)
 
     /** Les séries de leçons et de révisions telles qu'elles sont maintenant (rappel quotidien). */
     suspend fun statsNow(): Pair<ActivityStats, ActivityStats> {

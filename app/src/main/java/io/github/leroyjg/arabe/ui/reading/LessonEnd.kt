@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.leroyjg.arabe.AppContainer
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
@@ -53,7 +54,11 @@ import io.github.leroyjg.arabe.ui.activity.Confetti
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /** Au bout de combien de leçons dans la journée on propose de s'arrêter : la mémoire a besoin d'une nuit. */
-private const val ENOUGH_FOR_TODAY = 3
+internal const val ENOUGH_FOR_TODAY = 3
+
+/** Les leçons faites aujourd'hui ; les manches n'y comptent pas : une minute de jeu ne fatigue pas. */
+internal suspend fun lessonsToday(container: AppContainer, course: ReadingCourse): Int =
+    container.progress.activitiesOn(learnerToday().toEpochDay()).distinct().count { id -> course.lesson(id)?.let { it.round == null } == true }
 
 /**
  * La fin d'une leçon : ce qu'on a vu de plus, où l'on en est, et le pas suivant. Après trois leçons dans la journée, le grand bouton est
@@ -75,13 +80,13 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     var today by remember { mutableStateOf(1) }
     LaunchedEffect(Unit) {
         container.progress.idle()
-        today = container.progress.activitiesOn(learnerToday().toEpochDay()).filter { it.startsWith(ReadingCourse.LESSON_PREFIX) }.distinct().size
+        today = lessonsToday(container, course)
         // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
         container.badges.evaluate()
     }
     val next = course.next(completed)
     val chapter = course.chapterOf(lesson.id)!!
-    val chapterDone = lesson.kind == LessonKind.REVIEW && chapter.lessons.all { it.id in completed }
+    val chapterDone = lesson.kind == LessonKind.REVIEW && course.finished(chapter, completed)
     val learned = lesson.introduces.filter { course.letter(it) != null || course.sign(it) != null }
     val known = course.knownLetters(completed).size
 

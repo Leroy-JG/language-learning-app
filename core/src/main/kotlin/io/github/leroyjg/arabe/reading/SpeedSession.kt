@@ -35,6 +35,9 @@ class SpeedSession(round: SpeedRound, random: Random) {
     /** Combien de bonnes réponses d'affilée, jusqu'à la dernière. */
     val streak: Int get() = marks.takeLastWhile { it }.size
 
+    /** La plus longue suite de bonnes réponses de la manche. */
+    val bestStreak: Int get() = marks.runningFold(0) { run, right -> if (right) run + 1 else 0 }.max()
+
     /** Les questions manquées, dans l'ordre : à réentendre à la fin. */
     val missed: List<SpeedQuestion> get() = marks.indices.filter { !marks[it] }.map { turns[it].question }
 

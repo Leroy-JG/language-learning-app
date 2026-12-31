@@ -19,6 +19,7 @@ class FakeProgressDao : ProgressDao() {
     private fun rev(r: ActivityResultEntity) = r.activityId.startsWith("revision:")
     override suspend fun insert(result: ActivityResultEntity) { rows.update { it + result.copy(id = it.size + 1L) } }
     override fun completedActivityIds(): Flow<List<String>> = rows.map { l -> l.filter { it.passed }.map { it.activityId }.distinct() }
+    override suspend fun best(id: String) = rows.value.filter { it.activityId == id }.maxOfOrNull { it.firstTryCorrect }
     override suspend fun completions() = rows.value.filter { it.passed }.groupBy { it.activityId }.map { (k, v) -> CompletionRow(k, v.minOf { it.localDate }, v.maxOf { it.score }) }
     override fun lessonDays(): Flow<List<String>> = rows.map { l -> l.filterNot(::rev).map { it.localDate } }
     override fun reviewDays(): Flow<List<String>> = rows.map { l -> l.filter(::rev).map { it.localDate } }

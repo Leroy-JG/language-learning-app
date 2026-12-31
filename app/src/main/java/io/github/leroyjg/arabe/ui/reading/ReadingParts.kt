@@ -86,8 +86,10 @@ class Reading(val course: ReadingCourse, private val words: Course, val audio: A
     /** Plusieurs sons de suite, avec une courte pause entre deux ; deux fois le même : deux prises différentes, si elles existent. */
     fun playAll(keys: List<String>) = audio.playSequence(words, keys.mapIndexed { i, key -> sound(key, if (keys.count { it == key } > 1) i else null) }) { }
 
-    /** Le nom d'une lettre, puis son son. */
-    fun playName(letter: Letter) = playAll(listOf(letter.nameSound, letter.syllables.first()))
+    /** Le nom d'une lettre, puis ce qu'elle fait entendre : « alif », « aaa » ; « wâw », « wa », « ouou ». */
+    fun nameAndSounds(letter: Letter): List<String> = listOf(letter.nameSound) + letter.soundsOf()
+
+    fun playName(letter: Letter) = playAll(nameAndSounds(letter))
 
     fun stop() = audio.stop()
 
@@ -142,13 +144,13 @@ private val PhoneticFont = FontFamily(Font(R.font.phonetique))
 
 /** « [baːʔ] » : comment ça se lit en phonétique, petit et gris, sous toute lecture écrite en lettres latines. */
 @Composable
-fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp, align: TextAlign = TextAlign.Center) {
+fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp, align: TextAlign = TextAlign.Center, color: Color? = null) {
     if (ipa.isNullOrEmpty()) return
     Text(
         remember(ipa) { ipa.split(", ").joinToString(", ") { "[$it]" } },
         modifier.shrinkToFit(),
         style = TextStyle(fontFamily = PhoneticFont, fontSize = size, lineHeight = size * 1.35f, textAlign = align, textDirection = TextDirection.Ltr),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = color ?: MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -169,12 +171,15 @@ fun LetterName(letter: Letter) {
 
 /** Joue [key] à l'arrivée de l'écran (réglage « lecture automatique »). */
 @Composable
-fun PlayOnArrival(turn: Any, reading: Reading, vararg keys: String) {
+fun PlayOnArrival(turn: Any, reading: Reading, vararg keys: String) = PlayOnArrival(turn, reading, keys.toList())
+
+@Composable
+fun PlayOnArrival(turn: Any, reading: Reading, keys: List<String>) {
     val auto = LocalReadingPrefs.current.autoPlay
     LaunchedEffect(turn) {
         if (!auto || keys.isEmpty()) return@LaunchedEffect
         delay(350)
-        if (keys.size == 1) reading.play(keys[0]) else reading.playAll(keys.toList())
+        if (keys.size == 1) reading.play(keys[0]) else reading.playAll(keys)
     }
 }
 

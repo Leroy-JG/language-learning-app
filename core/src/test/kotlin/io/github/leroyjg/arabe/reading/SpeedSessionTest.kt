@@ -65,6 +65,7 @@ class SpeedSessionTest {
         assertNull(s.current)
         assertNull(s.answer(s.turns.first().right), "trop tard")
         assertEquals(0, s.score)
+        assertEquals(0, s.bestStreak)
     }
 
     @Test
@@ -78,6 +79,7 @@ class SpeedSessionTest {
         val lost = s.current!!.question
         assertEquals(false, wrong())
         assertEquals(0, s.streak)
+        assertEquals(2, s.bestStreak)
         assertEquals(listOf(true, true, false), s.answers)
         assertEquals(listOf(lost), s.missed)
         repeat(17) { right() }
@@ -85,6 +87,7 @@ class SpeedSessionTest {
         assertFalse(s.timeUp)
         assertEquals(19, s.score)
         assertEquals(17, s.streak)
+        assertEquals(17, s.bestStreak)
         val end = s.elapsed
         s.tick(50)
         assertEquals(end, s.elapsed, "une manche finie n'use plus de temps")

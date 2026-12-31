@@ -216,7 +216,9 @@ fun LetterSheet(letter: Letter, reading: Reading, met: Boolean, onDismiss: () ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 18.dp).padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             LetterHero(letter, reading)
             Prose(letter.sound, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { letter.syllables.take(3).forEach { SoundTile(reading, it, Modifier.widthIn(min = 84.dp), size = if (it.length > 5) 28.sp else 36.sp) } }
+            // `و` et `ي` : la lettre, puis la voyelle longue qu'elle est aussi.
+            val sounds = letter.syllables.take(if (letter.vowel == null) 3 else 2) + listOfNotNull(letter.vowel)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { sounds.forEach { SoundTile(reading, it, Modifier.widthIn(min = 84.dp), size = 36.sp) } }
             val mouth = letter.mouth
             if (mouth != null) {
                 MouthCard(reading, listOf(mouth))

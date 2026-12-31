@@ -122,6 +122,22 @@ def main(dossier):
     pose(s, bois(784, 0.6, 2.2, 0.1), 0.985, 0.5)
     pose(s, bois(1175, 0.7, 2.4, 0.05), 0.99, 0.42)
     ecrire(out / "sfx_complete.wav", s, 0.62, 0.08)
+    # Une manche de 60 secondes. Le départ : le sablier se retourne (le bois du socle), et le sable se met à couler.
+    s = silence(0.60)
+    pose(s, bois(330, 0.3, 0.9, 0.45), 0, 0.85)
+    pose(s, bois(523, 0.35, 1.0, 0.30), 0.12, 1)
+    pose(s, plume(0.42, 1500, 5200), 0.10, 0.20)
+    ecrire(out / "sfx_start.wav", s, 0.60)
+    # Les dernières secondes : un tout petit coup, à peine posé.
+    s = silence(0.10)
+    pose(s, bois(1568, 0.10, 0.35, 0.10), 0, 1)
+    ecrire(out / "sfx_tick.wav", s, 0.22, 0.02)
+    # Le temps est écoulé : deux coups graves, comme le socle qu'on repose.
+    s = silence(0.75)
+    pose(s, bois(392, 0.35, 1.0, 0.35), 0, 0.8)
+    pose(s, bois(196, 0.6, 1.7, 0.45), 0.17, 1)
+    pose(s, plume(0.30, 3600, 1500), 0.02, 0.10)
+    ecrire(out / "sfx_time.wav", s, 0.60, 0.06)
 
 
 if __name__ == "__main__":

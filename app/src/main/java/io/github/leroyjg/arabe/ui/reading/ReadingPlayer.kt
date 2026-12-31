@@ -162,6 +162,10 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(R.string.activity_not_found)) }
                 return@WithReading
             }
+            lesson.round?.let { round ->
+                SpeedRoundScreen(lesson, round, reading, onClose, onNextLesson)
+                return@WithReading
+            }
             val vm: ReadingLessonViewModel = viewModel(key = "lire-$lessonId") {
                 ReadingLessonViewModel(lesson) { r ->
                     container.progress.record(

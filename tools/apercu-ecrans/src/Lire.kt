@@ -28,6 +28,7 @@ import io.github.leroyjg.arabe.ui.reading.LettersReviewScreen
 import io.github.leroyjg.arabe.ui.reading.LettersSession
 import io.github.leroyjg.arabe.ui.reading.ReadingLessonScreen
 import io.github.leroyjg.arabe.ui.reading.ReadingLessonViewModel
+import io.github.leroyjg.arabe.ui.reading.SpeedViewModel
 import io.github.leroyjg.arabe.ui.reading.isMark
 import io.github.leroyjg.arabe.ui.reading.page
 import java.time.LocalDate
@@ -80,11 +81,12 @@ object Lire {
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") } } }
+            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("60 secondes", index = onAllNodes(hasContentDescription("60 secondes", substring = true) or hasText("60 secondes", substring = true)).fetchSemanticsNodes().lastIndex); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
             name == "lire-fiche" -> { seed(72); phone(w, h, d, f, dark, content = app) { reviewTab(); tap(o.firstNotNullOf { course.letter(it) }.name, substring = false); pump(1800); shot(tag) } }
+            name == "lire-manche" -> round(o, w, h, d, f, dark, tag)
             name == "lire-planche" -> plank(o.first { it.startsWith("lire.") }, w, h, d, f, dark)
             name == "lire-cartes" -> cards(n, o, w, h, d, f, dark, tag)
             else -> println("scène inconnue : $name")
@@ -161,6 +163,41 @@ object Lire {
             // Réussi, après s'être trompé en route : « erreurs1 », « erreurs3 ».
             o.firstOrNull { it.startsWith("erreurs") }?.let { runOnUiThread { vm(id).answer(false, slips = it.drop(7).toInt()) }; pump(900) }
             shot(tag)
+        }
+    }
+
+    /**
+     * Une manche de 60 secondes : `lire-manche:lire.c04.m01:jeu`. Où l'on s'arrête : `intro`, `depart` (les cases montent), `jeu`, `juste`, `faux`, `presse` (les dernières
+     * secondes), `temps` (le temps est écoulé), `fin` (les vingt questions) ; `record` : on avait déjà joué, moins bien ; `parfait` : tout juste ; `serie` : tout, image par image.
+     */
+    private fun round(o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
+        val lesson = course.lesson(o.first { it.startsWith("lire.") })!!
+        seed(course.lessons.indexOf(lesson))
+        if ("record" in o) runBlocking { Fakes.progress.insert(ActivityResultEntity(activityId = lesson.id, finishedAt = 5L, localDate = learnerToday().minusDays(1).toString(), score = 0.55, firstTryCorrect = 11, exerciseCount = 20, xp = 0, passed = true)) }
+        phone(w, h, d, f, dark, content = { ReadingLessonScreen(lesson.id, {}, {}) }) {
+            pump(if ("intro2" in o) 1500 else 900)
+            if ("intro" in o || "intro2" in o) { shot(tag); return@phone }
+            val vm = labViewModels["manche-${lesson.id}"] as SpeedViewModel
+            fun answer(right: Boolean) = runOnUiThread { vm.answer(if (right) vm.turn.right else vm.turn.choices.first { it != vm.turn.right }) }
+            fun play(marks: String) = marks.forEach { answer(it == '+'); pump(if (it == '+') 700 else 1600) }
+            if ("serie" in o) {
+                // Le départ, une bonne réponse, une erreur : une image toutes les 80 ms, à regarder de gauche à droite.
+                var n = 0
+                fun film(ms: Int) { repeat(ms / 80) { save(captureToImage(), "$tag-%02d".format(n++)); mainClock.advanceTimeBy(80) } }
+                onNodeWithText("Commencer").performClick(); film(720); pump(600)
+                answer(true); film(640); pump(300)
+                answer(false); film(480)
+                return@phone
+            }
+            tap("Commencer")
+            pump(600)
+            play(if ("parfait" in o) "+++++" else "+++-++++")
+            if ("jeu" in o) shot(tag)
+            if ("juste" in o) { answer(true); pump(300); save(captureToImage(), tag) }
+            if ("faux" in o) { answer(false); pump(500); save(captureToImage(), tag) }
+            if ("presse" in o) { while (vm.remaining > 7_900) pump(500); save(captureToImage(), tag) }
+            if ("temps" in o) { while (vm.remaining > 0) pump(500); pump(2600); shot(tag) }
+            if ("fin" in o || "parfait" in o) { play(if ("parfait" in o) "+++++++++++++++" else "+-+++++-+++-"); pump(1900); shot(tag) }
         }
     }
 

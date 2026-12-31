@@ -307,7 +307,7 @@ private fun AlphabetFigure(letters: String, reading: Reading) {
 @Composable
 fun LetterContent(screen: LetterScreen, reading: Reading, turn: Any) {
     val letter = reading.course.letter(screen.letter) ?: return
-    PlayOnArrival(turn, reading, letter.nameSound, screen.syllables.first())
+    PlayOnArrival(turn, reading, reading.nameAndSounds(letter))
     Lesson {
         LetterHero(letter, reading)
         Prose(letter.sound, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp))
@@ -439,7 +439,7 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
     val at = index
     val key = screen.forms[at]
     val form = letter.forms.firstOrNull { it.trace == key }
-    val sound = letter.soundOf(form)
+    val sounds = letter.soundsOf(form)
     Lesson(14) {
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
         WritingTitle(letter, stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, letter.called), reading, turn)
@@ -452,7 +452,7 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
                 if (last) onTraced(missed.toList()) else index = at + 1
             }
         } else {
-            GuidedTrace(key, reading, sound, last) { if (last) onReady() else index = at + 1 }
+            GuidedTrace(key, reading, sounds, last) { if (last) onReady() else index = at + 1 }
         }
     }
 }
@@ -482,7 +482,7 @@ private fun Steps(index: Int, count: Int) {
 }
 
 @Composable
-private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boolean, onNext: () -> Unit) {
+private fun GuidedTrace(key: String, reading: Reading, sounds: List<String>, last: Boolean, onNext: () -> Unit) {
     val shape = reading.course.shapes.getValue(key)
     val scheme = MaterialTheme.colorScheme
     var round by remember(key) { mutableIntStateOf(0) }
@@ -496,7 +496,7 @@ private fun GuidedTrace(key: String, reading: Reading, sound: String?, last: Boo
         effects.play(SoundEffects.Effect.PAIR)
         haptics.success()
         delay(250)
-        sound?.let { reading.play(it) }
+        reading.playAll(sounds)
         delay(if (last) 0 else 1000)
         onNext()
     }

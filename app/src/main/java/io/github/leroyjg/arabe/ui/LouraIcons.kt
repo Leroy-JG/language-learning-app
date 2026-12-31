@@ -61,6 +61,14 @@ enum class LouraIcon(internal vararg val traces: Trace) {
         Trace(Ink.GOLD, "M12 6.6V12.4L15.8 14.8", 2.5f),
     ),
 
+    /** Un sablier : une manche de 60 secondes. */
+    SANDGLASS(
+        Trace(Ink.GREEN, "M6.4 4.4C6.4 9 10.9 9.6 10.9 12C10.9 14.4 6.4 15 6.4 19.6H17.6C17.6 15 13.1 14.4 13.1 12C13.1 9.6 17.6 9 17.6 4.4Z", 2.2f),
+        Trace(Ink.GOLD, "M8.9 6.9H15.1C14.4 8.7 12.5 9.4 12 10.8C11.5 9.4 9.6 8.7 8.9 6.9Z"),
+        Trace(Ink.GOLD, "M8 18.6C8.4 16.4 10.6 15.5 12 14.4C13.4 15.5 15.6 16.4 16 18.6Z"),
+        Trace(Ink.GREEN, "M4.8 2.9H19.2M4.8 21.1H19.2", 3f),
+    ),
+
     /** Une ampoule : une astuce. */
     BULB(
         Trace(Ink.GOLD, "M12 2C7.9 2 4.7 5.1 4.7 9.1C4.7 11.6 6 13.3 7.3 14.8C8.1 15.7 8.5 16.5 8.6 17.3H15.4" +
