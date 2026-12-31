@@ -8,6 +8,7 @@
     python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
     python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
     python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « Lire l'arabe »
+    python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 50, une seule fois après 3 h
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -28,6 +29,8 @@ n'y est pas tout à fait à la même hauteur (le 30 décembre, une kasra sortait
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
 
+« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 50 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
+
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
 pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
 """
@@ -41,6 +44,7 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent.parent
@@ -690,6 +694,49 @@ class Essai:
         self.dire("la révision du lendemain est finie")
         self.voir("Continuer", toucher=True)
 
+    def heure(self, jour: int, heure: str) -> None:
+        """Règle le téléphone au [jour] mars 2027, à cette heure (« 0250 »)."""
+        self.t.sh(f"date 03{jour:02}{heure}2027.00; am broadcast -a android.intent.action.TIME_SET > /dev/null")
+
+    def jour(self, cours: str, lettre: str) -> None:
+        """La journée va de 3 h à 3 h : la fenêtre du jour, dans les cours puis dans « Lire l'arabe »."""
+        fenetre = ("Révisons ce qu'on a vu la dernière fois", "Révisons ce qu'on a vu les dernières fois")
+        dossier = f"/data/data/{APP}"
+        self.t.adb("root")
+        time.sleep(3)
+        self.t.sh(f"settings put global auto_time 0; am force-stop {APP}")
+        appris = (date(2027, 3, 9) - date(1970, 1, 1)).days
+        valeurs = ", ".join(f"('{cle}', {sorte}, 1.0, 5.0, {appris}, {appris + 1}, 1, 0, 3)" for cle, sorte in ((cours, 0), (lettre, 3)))
+        self.dire("cartes à revoir : " + self.t.sh(f'sqlite3 {dossier}/databases/revision.db "INSERT INTO review_card (card_key, kind, stability, difficulty, last_review_day, due_day, reps, lapses, last_grade) '
+                                                   f'VALUES {valeurs}; SELECT count(*) FROM review_card;"').strip())
+        for monde, le, accueil in (("COURSES", 10, "Chapitre 1"), ("READING", 11, "Ta première lettre")):
+            self.t.sh(f"am force-stop {APP}; sed -i 's/\\(name=\"monde\">\\)[A-Z]*/\\1{monde}/' {dossier}/shared_prefs/reglages.xml")
+            self.heure(le, "0250")
+            self.t.sh(OUVRIR)
+            self.voir(accueil)
+            time.sleep(45)
+            if any(texte in fenetre for texte, _, _ in self.t.ecran()):
+                self.echec("la fenêtre du jour s'ouvre avant 3 h")
+            self.dire(f"{monde}, 2 h 50 : c'est encore la veille, pas de fenêtre")
+            # L'app reste ouverte, on y revient après 3 h.
+            self.t.sh("input keyevent KEYCODE_HOME")
+            self.heure(le, "0301")
+            self.t.sh(OUVRIR)
+            self.voir(*fenetre)
+            time.sleep(3)
+            Path(f"jour-{monde.lower()}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+            self.voir("Plus tard", toucher=True)
+            self.t.sh(f"am force-stop {APP}")
+            self.heure(le, "2359")
+            self.t.sh(OUVRIR)
+            self.voir(accueil)
+            time.sleep(45)
+            if any(texte in fenetre for texte, _, _ in self.t.ecran()):
+                self.echec("la fenêtre du jour revient dans la même journée")
+            self.dire(f"{monde}, 3 h 01 : la fenêtre du jour, puis plus rien jusqu'au soir")
+        self.sans_plantage()
+        print("TOUT VA BIEN")
+
     def pile(self, *textes: str, secondes: int = 25) -> None:
         self.t.adb("root")
         time.sleep(3)
@@ -745,6 +792,13 @@ def main() -> None:
         essai.voir("Pas encore", toucher=True)
         essai.voir("Ta première lettre")
         essai.photographier(*[r for r in reste if r.startswith("lire.")])
+    elif ordre == "jour":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Oui", toucher=True)
+        essai.voir("C'est parti !", toucher=True)
+        essai.voir("Chapitre 1")
+        essai.jour("w:bayt", "lire:voir:ba.seule")
     elif ordre == "pile":
         Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])
     elif ordre == "eteindre":

@@ -53,3 +53,20 @@ data class CivilMonth(val year: Int, val month: Int) : Comparable<CivilMonth> {
         fun of(epochDay: Long): CivilMonth = CivilDate.of(epochDay).let { CivilMonth(it.year, it.month) }
     }
 }
+
+/**
+ * La journée de l'élève : de 3 h du matin à 3 h du matin (demande de l'utilisateur, 31 décembre). Qui étudie à minuit et demi finit sa
+ * journée, il n'en commence pas une autre. La même pour tout : les cartes à revoir, les séries, le temps d'étude, les badges, la fenêtre du jour.
+ */
+object LearnerDay {
+    /** L'heure où une nouvelle journée commence. */
+    const val START_HOUR = 3
+
+    /** La journée à laquelle appartient le jour civil [civilDay] à [hour] heures (0 à 23). */
+    fun of(civilDay: Long, hour: Int): Long = if (hour < START_HOUR) civilDay - 1 else civilDay
+
+    /** Les minutes écoulées depuis le début de la journée, à [minute] minutes après minuit. */
+    fun minutesSinceStart(minute: Int): Int = (minute - START_HOUR * 60 + MINUTES) % MINUTES
+
+    private const val MINUTES = 24 * 60
+}

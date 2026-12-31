@@ -55,6 +55,7 @@ import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.StudyRecord
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.toStudyDays
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CivilMonth
@@ -108,7 +109,7 @@ fun RegularityScreen(onBack: () -> Unit) {
     val facts by produceState<Facts?>(null, lessons, reviews, records) {
         val l = lessons ?: return@produceState
         val r = reviews ?: return@produceState
-        value = withContext(Dispatchers.Default) { Facts(l, r, records, LocalDate.now()) }
+        value = withContext(Dispatchers.Default) { Facts(l, r, records, learnerToday()) }
     }
     // Le mois montré, compté en arrière depuis aujourd'hui, et le jour dont la fiche est ouverte.
     var monthsBack by rememberSaveable { mutableIntStateOf(0) }

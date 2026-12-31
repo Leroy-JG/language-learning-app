@@ -13,16 +13,17 @@ import io.github.leroyjg.arabe.review.*
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.ui.main.MainScreen
 import androidx.lifecycle.viewmodel.compose.labViewModels
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.regularity.RegularityScreen
 import io.github.leroyjg.arabe.ui.review.FullReviewScreen
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
 
-fun welcome() = container.settings.update { it.copy(welcomeSeen = true) }
+fun welcome() = container.settings.update { it.copy(welcomeSeen = true, greetedDay = container.review.today()) }
 
 /** Marque comme réussies toutes les leçons des [n] premiers chapitres du cours [level]. */
-fun seedLessons(level: Level, n: Int, day: LocalDate = LocalDate.now().minusDays(1)) {
+fun seedLessons(level: Level, n: Int, day: LocalDate = learnerToday().minusDays(1)) {
     val rows = level.chapters.take(n).flatMap { it.activities }.mapIndexed { i, a ->
         ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L + i, localDate = day.toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true)
     }
@@ -74,7 +75,7 @@ fun seedCards(n: Int = 8, levelId: String = "medine-t1") {
 }
 
 fun seedReviewDays(vararg ago: Long) {
-    val rows = ago.map { d -> ActivityResultEntity(activityId = "revision:vocabulaire", finishedAt = 0, localDate = LocalDate.now().minusDays(d).toString(), score = 1.0, firstTryCorrect = 9, exerciseCount = 10, xp = 0, passed = true) }
+    val rows = ago.map { d -> ActivityResultEntity(activityId = "revision:vocabulaire", finishedAt = 0, localDate = learnerToday().minusDays(d).toString(), score = 1.0, firstTryCorrect = 9, exerciseCount = 10, xp = 0, passed = true) }
     runBlocking { Fakes.progress.insertAll(rows) }
 }
 
@@ -96,7 +97,7 @@ val main: @androidx.compose.runtime.Composable () -> Unit = {
  */
 fun seedRegularity(days: Int = 70) {
     val lessons = level("medine-t1").chapters.flatMap { it.activities }.iterator()
-    val today = LocalDate.now()
+    val today = learnerToday()
     val rows = mutableListOf<ActivityResultEntity>()
     val times = mutableListOf<StudyRecord>()
     fun done(id: String, day: LocalDate) { rows += ActivityResultEntity(activityId = id, finishedAt = 0, localDate = day.toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
@@ -160,7 +161,7 @@ object Scenes {
             "accueil" -> phone(w, h, d, f, dark, content = main) { shot(tag) }
             // Trois leçons faites dans le premier chapitre : leçon faite, leçon proposée, leçons à venir.
             "chemin" -> {
-                val rows = level("medine-t1").chapters.first().activities.take(3).mapIndexed { i, a -> ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L + i, localDate = LocalDate.now().toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
+                val rows = level("medine-t1").chapters.first().activities.take(3).mapIndexed { i, a -> ActivityResultEntity(activityId = a.id, finishedAt = System.currentTimeMillis() - 86_400_000L + i, localDate = learnerToday().toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 10, passed = true) }
                 runBlocking { Fakes.progress.insertAll(rows) }
                 phone(w, h, d, f, dark, content = main) { shot(tag) }
             }
@@ -184,6 +185,42 @@ object Scenes {
             // La fiche d'un verbe : son tableau de conjugaison.
             "verbe" -> { seedCards(); phone(w, h, d, f, dark, content = main) { tap("Réviser"); tap("Conjugaison"); pump(1500); tap("il est sorti"); pump(1500); shot(tag) } }
             // « Tout réviser » : la fiche, deux questions, puis la fin (une réponse sur sept est fausse).
+            // Quelque chose a déjà été appris aujourd'hui : pas de fenêtre.
+            "jour-fait" -> {
+                seedAll()
+                runBlocking {
+                    val card = container.review.dao.allCards().first()
+                    Fakes.review.upsertCards(listOf(card.copy(lastReviewDay = container.review.today(), dueDay = container.review.today() + 3)))
+                }
+                container.settings.update { it.copy(greetedDay = -1L) }
+                phone(w, h, d, f, dark, content = main) {
+                    pump(1500); Thread.sleep(2500); pump(1500)
+                    check(onAllNodes(hasText("Révisons ce qu", substring = true)).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()) { "la fenêtre s'ouvre alors que la journée a déjà commencé" }
+                    println("déjà travaillé aujourd'hui : pas de fenêtre")
+                }
+            }
+            // La première ouverture de la journée : la fenêtre du jour (« jour:n6 » : les six premiers chapitres du tome 1 seulement).
+            "jour" -> {
+                val n = o.firstOrNull { it.startsWith("n") && it.drop(1).toIntOrNull() != null }?.drop(1)?.toInt()
+                if (n == null) seedAll() else seedAll(t1 = n, t2 = 0)
+                container.settings.update { it.copy(greetedDay = -1L) }
+                phone(w, h, d, f, dark, content = main) {
+                    pump(1500); Thread.sleep(2500); pump(1500); shot("$tag-1")
+                    fun window() = onAllNodes(hasText("Révisons ce qu", substring = true)).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+                    check(window() == 1) { "la fenêtre du jour ne s'ouvre pas" }
+                    if ("lancer" in o) {
+                        onAllNodes(hasText("Réviser")).onLast().performClick(); pump(600); Thread.sleep(2500); pump(1500); shot("$tag-2-seance")
+                        check(labViewModels["revision-tout"] != null) { "« Réviser » ne lance pas la séance" }
+                    } else {
+                        // Sur un tout petit écran aux gros caractères, les boutons sont plus bas dans la fenêtre.
+                        onAllNodes(hasText("Plus tard"))[0].performScrollTo(); pump(500); shot("$tag-bas")
+                        tap("Plus tard"); pump(900); Thread.sleep(500); pump(900)
+                        check(window() == 0) { "la fenêtre ne se ferme pas, ou revient" }
+                        tap("Réviser"); pump(1500); tap("Tout réviser"); pump(1500); shot("$tag-2-fiche")
+                    }
+                    println("fenêtre du jour : ouverte une fois, tout va bien")
+                }
+            }
             "tout" -> { seedAll(); toutReviser(w, h, d, f, dark, tag) }
             // La même séance pour plusieurs élèves, sans image : chaque réponse est-elle notée au bon endroit ?
             "tout-controle" -> toutControle()
@@ -280,7 +317,7 @@ object Scenes {
                 seedRegularity()
                 phone(w, h, d, f, dark, content = main) {
                     tap("Ta série"); tap("Voir plus"); pump(1500); shot("$tag-1-mois")
-                    val day = LocalDate.now().minusDays(1).dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.FRENCH) + " " + LocalDate.now().minusDays(1).dayOfMonth
+                    val day = learnerToday().minusDays(1).dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.FRENCH) + " " + learnerToday().minusDays(1).dayOfMonth
                     tap(day); pump(1200); shot("$tag-2-jour")
                     onAllNodes(isRoot()).onLast().performTouchInput { click(androidx.compose.ui.geometry.Offset(5f, 5f)) }; pump(1200)
                     onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(1200); shot("$tag-3-bas")

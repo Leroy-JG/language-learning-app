@@ -168,7 +168,7 @@ class ReviewRepository(val dao: ReviewDao, val scheduler: ReviewScheduler = Revi
     val cards: Flow<List<ReviewCard>> = dao.cards().map { list -> list.mapNotNull { it.toCard() } }
     val saved: Flow<Set<String>> = dao.savedIds().map { it.toSet() }
 
-    fun today(): Long = LocalDate.now().toEpochDay()
+    fun today(): Long = learnerToday().toEpochDay()
 
     /** Écritures en cours (les badges attendent qu'elles soient faites avant de compter). */
     private val pending = mutableListOf<Job>()

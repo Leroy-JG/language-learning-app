@@ -38,7 +38,7 @@ data class Settings(
     val world: World? = null,
     /** « Lire l'arabe » : la fenêtre qui explique Réviser a été lue. */
     val lettersIntroSeen: Boolean = false,
-    /** « Lire l'arabe » : le jour où l'on a proposé, à l'ouverture, de revoir les lettres des fois d'avant (une fois par jour). */
+    /** Le jour où l'on a proposé, à l'ouverture, ce qu'il y a à revoir (une fois par journée, dans l'un ou l'autre monde). */
     val greetedDay: Long = NEVER,
 ) {
     companion object {

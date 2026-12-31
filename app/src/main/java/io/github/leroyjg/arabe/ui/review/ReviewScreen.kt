@@ -105,7 +105,6 @@ import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import io.github.leroyjg.arabe.ui.home.StatsKind
-import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.conjugation.ConjugationIndex
 import io.github.leroyjg.arabe.content.Activity
@@ -113,6 +112,7 @@ import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.TipScreen
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewPlanner
@@ -136,6 +136,7 @@ import io.github.leroyjg.arabe.ui.conjugation.rememberConjugationProgress
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
+import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -186,22 +187,12 @@ fun ReviewScreen(
             val course = ready.course
             val scheduler = container.review.scheduler
             val planner = remember(course) { ReviewPlanner(course, scheduler) }
-            val today = container.review.today()
+            val today = rememberLearnerDay()
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val typing = settings.typingInReview
             // Le bloc du jour : choisi une fois par jour, puis ce qu'il en reste à mesure des révisions.
-            val vocabularyDaily = remember(all, today, typing) {
-                val block = DailyReview.vocabularyBlock(container.dailyReview, planner, all, today, typing).toSet()
-                val due = planner.itemCards(all).filter { scheduler.isDue(it, today) }
-                val left = due.filter { it.key in block }
-                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.vocabularyCost(it, today, typing) })
-            }
-            val grammarDaily = remember(all, today) {
-                val block = DailyReview.grammarBlock(container.dailyReview, planner, all, today).toSet()
-                val due = planner.grammarCards(all).filter { scheduler.isDue(it, today) }
-                val left = due.filter { it.key in block }
-                DailyProgress(block.size, left.size, due.size - left.size, left.sumOf { planner.grammarCost(it, today) })
-            }
+            val vocabularyDaily = remember(all, today, typing) { DailyReview.vocabulary(container.dailyReview, planner, scheduler, all, today, typing) }
+            val grammarDaily = remember(all, today) { DailyReview.grammar(container.dailyReview, planner, scheduler, all, today) }
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
@@ -216,7 +207,7 @@ fun ReviewScreen(
             var openVerb by rememberSaveable { mutableStateOf<String?>(null) }
             // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
             val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
-            val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
+            val reviewStats = remember(reviewEntries, today) { reviewEntries?.let { ActivityStats(it, learnerToday()) } }
             var showStats by rememberSaveable { mutableStateOf(false) }
             // Badges : « Curieux » (une recherche), « Mon premier favori » et « Coup de cœur » (les favoris).
             LaunchedEffect(query.isNotBlank()) {

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reading.Letter
@@ -63,8 +64,8 @@ import io.github.leroyjg.arabe.ui.home.StatsDialog
 import io.github.leroyjg.arabe.ui.home.StatsKind
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.home.durationText
+import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import java.time.LocalDate
 
 /** L'onglet « Réviser » de « Lire l'arabe » : les cartes du jour, puis les lettres vues et leur maîtrise, dans l'ordre de l'alphabet. */
 @Composable
@@ -82,7 +83,7 @@ fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularit
                 return@WithReading
             }
             val planner = remember(course) { ReadingPlanner(course, container.review.scheduler) }
-            val today = container.review.today()
+            val today = rememberLearnerDay()
             val due = remember(memory) { planner.forToday(memory, today).size }
             // Il en reste, mais la journée est faite : une séance de plus est permise, jamais réclamée.
             val more = remember(memory) { due == 0 && planner.due(memory, today).isNotEmpty() }
@@ -129,7 +130,7 @@ fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularit
 private fun ReviewHeader(onOpenRegularity: () -> Unit) {
     val container = LocalAppContainer.current
     val entries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
-    val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+    val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.tab_review), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))

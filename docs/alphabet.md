@@ -241,8 +241,8 @@ n'a pas de place à elle dans l'alphabet », `lettres.py`).
 - l'onglet est **fermé jusqu'à la fin de la première leçon** (petit cadenas) ; si on le touche, une bulle dit « Finis ta première leçon pour ouvrir cet écran. » ;
 - à la toute première visite, une fenêtre explique une fois pour toutes ce qu'on y fait, comment, et pourquoi c'est ce qui garde les lettres en tête. Les quatre
   retours dessinés (demain, 3, 9, 25 jours) sont les vrais écarts de FSRS pour une carte nouvelle toujours sue ;
-- à la première ouverture de chaque **nouveau jour** (date du téléphone), une petite fenêtre « Révisons ce qu'on a vu la dernière fois », une seule fois, s'il y a des
-  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`). Elle vient une fois l'accueil affiché, jamais par-dessus l'écran d'ouverture.
+- à la première ouverture de chaque **nouvelle journée** (de 3 h à 3 h du matin), une petite fenêtre « Révisons ce qu'on a vu la dernière fois », une seule fois, s'il y a des
+  cartes à revoir (`Settings.greetedDay`, `ReadingWindows.kt`, `ui/DayWindow.kt`) ; les cours ont la leur (`docs/charge-revisions.md`, dernière partie). Elle vient une fois l'accueil affiché, jamais par-dessus l'écran d'ouverture.
 
 ### Réviser les lettres : un Anki à part, dans les deux sens
 

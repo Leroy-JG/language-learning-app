@@ -26,7 +26,7 @@ import java.time.LocalDate
 
 /**
  * Une activité terminée (une ligne par fin d'activité, jamais modifiée ni effacée).
- * La date locale sert à la série de jours ; l'heure exacte à l'historique.
+ * La date locale (celle de la journée de l'élève, de 3 h à 3 h) sert à la série de jours ; l'heure exacte à l'historique.
  * Les séances de révision sont enregistrées aussi, avec un id qui commence par « revision: ».
  */
 @Entity(tableName = "activity_result", indices = [Index("activity_id")])
@@ -132,7 +132,7 @@ class ProgressRepository(val dao: ProgressDao) {
 
     /** Les séries de leçons et de révisions telles qu'elles sont maintenant (rappel quotidien). */
     suspend fun statsNow(): Pair<ActivityStats, ActivityStats> {
-        val today = LocalDate.now()
+        val today = learnerToday()
         return ActivityStats(dao.lessonDaysNow().map { DayEntry(it) }, today) to
             ActivityStats(dao.reviewDaysNow().map { DayEntry(it) }, today)
     }
@@ -157,7 +157,7 @@ class ProgressRepository(val dao: ProgressDao) {
         val entity = ActivityResultEntity(
             activityId = activityId,
             finishedAt = System.currentTimeMillis(),
-            localDate = LocalDate.now().toString(),
+            localDate = learnerToday().toString(),
             score = score,
             firstTryCorrect = firstTryCorrect,
             exerciseCount = exerciseCount,

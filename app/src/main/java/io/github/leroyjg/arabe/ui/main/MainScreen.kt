@@ -53,6 +53,7 @@ import io.github.leroyjg.arabe.ui.reading.LettersReviewTab
 import io.github.leroyjg.arabe.ui.reading.LockedBubble
 import io.github.leroyjg.arabe.ui.reading.ReadingHome
 import io.github.leroyjg.arabe.ui.reading.WorldChoiceScreen
+import io.github.leroyjg.arabe.ui.review.DayReviewWindow
 import io.github.leroyjg.arabe.ui.review.ReviewScreen
 import io.github.leroyjg.arabe.ui.settings.SettingsScreen
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -113,6 +114,7 @@ fun MainScreen(
     var bubble by remember { mutableStateOf(false) }
     LaunchedEffect(locked) { if (locked && tab == Tab.REVIEW.ordinal) tab = Tab.LEARN.ordinal else if (!locked) bubble = false }
     if (reading) DailyReview(onStart = { if (settings.lettersIntroSeen) onStartLetters() else tab = Tab.REVIEW.ordinal })
+    else if (settings.welcomeSeen) DayReviewWindow(onStart = onStartAll)
     if (!reading && !settings.welcomeSeen) {
         WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
     }

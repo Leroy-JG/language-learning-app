@@ -166,3 +166,15 @@ qu'il reste la grammaire et la conjugaison.
   courte, 40 secondes. Le bloc de 8 minutes contient donc un ou deux points fragiles, ou une douzaine de points sûrs.
 - Code : `ui/review/FullReview.kt` (fiche, composition, séance), `SessionKind.FullReview`. Contrôle : `tools/apercu-ecrans/run.sh
   tout-controle` joue des séances entières et vérifie chaque note, ce qui reste et l'historique.
+
+## La journée va de 3 h à 3 h, et la fenêtre du jour (demandes de l'utilisateur, 31 décembre)
+
+- **Le jour suivant commence à 3 h du matin**, dans les deux mondes : qui étudie à minuit et demi finit sa journée. Une seule règle pour tout,
+  sinon l'app se contredirait : les cartes à revoir, le bloc du jour, les séries, « Ma régularité », le temps d'étude, les badges et les rappels.
+  Code : `LearnerDay` (`core/.../engine/Calendar.kt`) et `learnerToday()` (`data/Today.kt`) ; ne jamais écrire `LocalDate.now()` pour le jour de l'élève.
+  Les jours déjà enregistrés ne changent pas. Le badge « Oiseau de nuit » (minuit à 4 h) regarde toujours l'heure réelle.
+- **La fenêtre du jour, aussi dans les cours** (`ui/review/DayReview.kt`) : à la première ouverture de la journée, quelques mots du jour écrits sur la ligne,
+  ce qu'il y a à revoir et la durée (les mêmes nombres que la fiche de « Tout réviser ») ; « Réviser » lance « Tout réviser ».
+- **Une seule fois par journée**, les deux mondes confondus (`Settings.greetedDay`, `rememberDayWindow`) ; jamais si rien n'est à revoir, ni si l'élève a déjà appris ou
+  révisé quelque chose aujourd'hui, ni sur l'écran d'accueil de la toute première fois. Elle regarde ce que serait le bloc du jour sans le choisir : il l'est au moment de réviser.
+- Contrôles : `tools/apercu-ecrans/run.sh jour jour-fait` (jamais avec les scènes `lire…`, qui gardent leurs cartes), `tools/essai-telephone/essai.py jour`.

@@ -2,6 +2,7 @@ package lab
 
 import androidx.compose.ui.test.*
 import androidx.lifecycle.viewmodel.compose.labViewModels
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
 import io.github.leroyjg.arabe.review.ReviewCard
@@ -32,7 +33,7 @@ fun seedAll(t1: Int = 23, t2: Int = 12, share: Double = 0.35, solid: Boolean = f
     val today = container.review.today()
     val cards = mutableListOf<ReviewCard>()
     for ((id, n) in listOf("medine-t1" to t1, "medine-t2" to t2)) {
-        seedLessons(level(id), n, LocalDate.now().minusDays(2))
+        seedLessons(level(id), n, learnerToday().minusDays(2))
         level(id).chapters.take(n).forEach { ch ->
             fun card(key: String, kind: CardKind): ReviewCard {
                 var c = sch.create(key, kind, listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD, Grade.GOOD).random(random), today - random.nextLong(20, 60))

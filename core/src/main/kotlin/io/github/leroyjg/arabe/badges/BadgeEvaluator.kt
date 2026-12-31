@@ -20,6 +20,7 @@ import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import io.github.leroyjg.arabe.engine.CivilDate
+import io.github.leroyjg.arabe.engine.LearnerDay
 
 /**
  * Dit quels badges sont gagnés, et depuis quel jour. Les badges de l'historique (séries, parcours, examens, moments)
@@ -270,7 +271,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         fun add(s: SessionRecord) {
             if (s.trusted) {
                 dayTrusted = true
-                if (dayFirstMinute == null) dayFirstMinute = s.minute
+                if (dayFirstMinute == null) dayFirstMinute = LearnerDay.minutesSinceStart(s.minute)
                 if (s.isReview) dayReview = true else dayLesson = true
                 if (s.minute in EARLY) earlyBird = true
                 if (s.minute in NIGHT) nightOwl = true

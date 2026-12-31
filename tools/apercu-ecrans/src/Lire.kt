@@ -9,6 +9,7 @@ import androidx.compose.ui.test.*
 import androidx.lifecycle.viewmodel.compose.labViewModels
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.World
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.reading.DrawQuestion
 import io.github.leroyjg.arabe.reading.PenPath
@@ -42,7 +43,7 @@ object Lire {
     fun seed(n: Int, days: Long = 1, stability: Double? = null) {
         val lessons = course.lessons.take(n)
         runBlocking {
-            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = LocalDate.now().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true) })
+            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = learnerToday().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true) })
             val sch = container.review.scheduler
             val today = container.review.today()
             val cards = lessons.flatMap { it.cards }.mapIndexed { i, key ->

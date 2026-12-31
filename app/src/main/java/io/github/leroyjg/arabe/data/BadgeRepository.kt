@@ -122,7 +122,7 @@ class BadgeRepository(
                 review.idle()
                 val automatic = runCatching { Global.getInt(context.contentResolver, Global.AUTO_TIME, 1) == 1 }.getOrDefault(true)
                 val trusted = store.clockTrusted(System.currentTimeMillis(), SystemClock.elapsedRealtime(), automatic)
-                val today = LocalDate.now().toEpochDay()
+                val today = learnerToday().toEpochDay()
                 val missions = if (trusted && (facts.kind == SessionFacts.Kind.VOCABULARY || facts.kind == SessionFacts.Kind.GRAMMAR)) missionsOf(facts.kind, today) else Missions()
                 store.updateCounters { c ->
                     c.copy(
@@ -182,7 +182,7 @@ class BadgeRepository(
                 passed = row.passed,
             )
         }
-        val today = LocalDate.now().toEpochDay()
+        val today = learnerToday().toEpochDay()
         val cards = review.dao.allCards().mapNotNull { it.toCard() }
         val logs = review.dao.allLogs().map { CardFacts.Companion.Log(it.cardKey, it.day, it.grade, it.source) }
         val s = settings.current

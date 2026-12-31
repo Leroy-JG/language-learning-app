@@ -97,6 +97,13 @@ class BadgeTest {
     }
 
     @Test
+    fun `rituel, étudier juste avant ou juste après minuit est la même heure`() {
+        val minutes = listOf(23 * 60 + 40, 10, 23 * 60 + 55, 5, 23 * 60 + 45, 20, 0)
+        assertTrue("rituel" in evaluate(minutes.mapIndexed { i, m -> lesson(firstLesson.id, 19_700L + i, minute = m) }))
+        assertFalse("rituel" in evaluate(minutes.mapIndexed { i, m -> lesson(firstLesson.id, 19_700L + i, minute = if (i == 3) 600 else m) }))
+    }
+
+    @Test
     fun `compteurs et cartes datés du jour du calcul, collection en dernier`() {
         val counters = BadgeCounters(missionDays = setOf(5, 6), grammarMissionDays = setOf(6), bestCombo = 25, typingCorrect = 30, searched = true)
         val facts = CardFacts(strongWords = 120, saved = 1, reminder = true)

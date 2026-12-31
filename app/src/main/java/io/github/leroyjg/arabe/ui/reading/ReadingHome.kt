@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reading.LessonKind
@@ -83,8 +84,8 @@ import io.github.leroyjg.arabe.ui.home.StatsKind
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.lamLogo
+import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import java.time.LocalDate
 
 /**
  * L'accueil de « Lire l'arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
@@ -107,7 +108,8 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
             }
             val next = remember(done) { course.next(done) }
             val planner = remember(course) { ReadingPlanner(course, container.review.scheduler) }
-            val due = remember(memory) { planner.forToday(memory, container.review.today()).size }
+            val today = rememberLearnerDay()
+            val due = remember(memory, today) { planner.forToday(memory, today).size }
             var sheet by rememberSaveable { mutableStateOf<String?>(null) }
             var everything by rememberSaveable { mutableStateOf(false) }
             val chapter = next?.let { course.chapterOf(it.id) } ?: course.chapters.last()
@@ -197,7 +199,7 @@ private fun Medal(size: Dp, content: @Composable () -> Unit) =
 private fun HomeHeader(onOpenRegularity: () -> Unit, modifier: Modifier = Modifier) {
     val container = LocalAppContainer.current
     val entries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
-    val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+    val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))

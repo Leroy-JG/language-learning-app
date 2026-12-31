@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.reading.LessonKind
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingLesson
@@ -50,7 +51,6 @@ import io.github.leroyjg.arabe.ui.LouraTrophy
 import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.activity.Confetti
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import java.time.LocalDate
 
 /** Au bout de combien de leçons dans la journée on propose de s'arrêter : la mémoire a besoin d'une nuit. */
 private const val ENOUGH_FOR_TODAY = 3
@@ -75,7 +75,7 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     var today by remember { mutableStateOf(1) }
     LaunchedEffect(Unit) {
         container.progress.idle()
-        today = container.progress.activitiesOn(LocalDate.now().toEpochDay()).filter { it.startsWith(ReadingCourse.LESSON_PREFIX) }.distinct().size
+        today = container.progress.activitiesOn(learnerToday().toEpochDay()).filter { it.startsWith(ReadingCourse.LESSON_PREFIX) }.distinct().size
         // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
         container.badges.evaluate()
     }

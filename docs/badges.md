@@ -579,6 +579,7 @@ _Les badges des badges._
 
 Le seul moyen simple de tricher sur les badges de jours et d'heures est de changer la date ou l'heure du
 téléphone. Trois garde-fous, sans Internet ni permission :
+0. **La journée va de 3 h à 3 h du matin** (`LearnerDay`, 31 décembre) : une séance de minuit à 3 h compte pour la veille.
 1. **Heure automatique** : une séance ne compte pour les badges de date et d'heure (séries, jours d'étude,
    « Lève-tôt », « Oiseau de nuit », « Jour rare », « Content de te revoir », « Un an avec Loura »…) que si le
    réglage « Date et heure automatiques » d'Android est activé à ce moment (lecture de
