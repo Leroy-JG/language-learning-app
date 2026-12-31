@@ -673,13 +673,14 @@ class Essai:
         photo(1)
         self.voir("Commencer", toucher=True)
         lettre, justes = None, 0
-        for juste in (True, True, True, False, True):
+        # Trois réponses seulement : lire l'écran prend ici près de dix secondes, et la manche n'en dure que soixante.
+        for juste in (True, True, False):
             lettre = repondre(juste, lettre)
             justes += juste
-            if justes == 3 and juste:
+            if justes == 2 and juste:
                 photo(2)
         self.dire(f"{justes} bonnes réponses et une erreur ; le temps s'écoule")
-        ecran = self.voir("Temps écoulé")
+        self.voir("Temps écoulé")
         time.sleep(8)
         ecran = [texte for texte, _, _ in self.t.ecran()]
         photo(3)

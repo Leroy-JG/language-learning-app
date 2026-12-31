@@ -282,14 +282,15 @@ private fun Intro(round: SpeedRound, reading: Reading, best: Int?, onStart: () -
     Column(Modifier.fillMaxSize()) {
         CentredScroll(Modifier.weight(1f)) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Demo(round, (LocalRoom.current * 0.42f).coerceIn(150.dp, 252.dp))
+                // Plus petite quand il y a aussi des lettres latines à expliquer.
+                Demo(round, (LocalRoom.current * if (round.legend == null) 0.42f else 0.32f).coerceIn(150.dp, 252.dp))
                 Text(stringResource(title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-                Text(stringResource(goal), Modifier.widthIn(max = 380.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                round.legend?.let { Legend(it, reading) }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     LouraIcon(LouraIcon.SANDGLASS, size = 28.dp)
                     MetaLine(stringResource(R.string.speed_seconds, (SpeedSession.LIMIT_MS / 1000).toInt()), stringResource(R.string.speed_questions, round.questions.size), style = MaterialTheme.typography.titleMedium)
                 }
+                Text(stringResource(goal), Modifier.widthIn(max = 380.dp).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                round.legend?.let { Legend(it, reading) }
                 if (best != null) Text(stringResource(R.string.speed_best, best, round.questions.size), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             }
         }
