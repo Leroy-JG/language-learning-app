@@ -104,6 +104,21 @@ def seules() -> list[tuple[str, str, str | None, int]]:
     return out
 
 
+def longues_seules() -> list[tuple[str, str, str | None, int]]:
+    """La voyelle longue seule (« aaa », « ouou », « iii ») : le son de `ا`, et le second rôle de `و` et de `ي` (demande de l'utilisateur, 31 décembre : on entendait « na » pour alif).
+    Demandée de beaucoup de façons : il la faut tenue, douce au départ, et qui chante."""
+    out = []
+    for v, s, appel in (("a", "آ", "أَلِفْ"), ("i", "إِي", "يَاءْ"), ("u", "أُو", "وَاوْ")):
+        longue, l = v + "ː", s[-1] if v != "a" else "ا"
+        for nom, texte, api, vitesses in (
+            ("api", s, longue, (-20, -30, -40, -50)), ("api-point", s + ".", longue, (-25, -35, -45, -55)), ("api-longue", s, longue + "ː", (-25, -35, -45)), ("api-point-longue", s + ".", longue + "ː", (-20, -30, -40)),
+            ("api-double", s, longue + v, (-25, -35, -45)), ("api-point-double", s + ".", longue + longue, (-15, -25, -35)), ("api-hamza", s, "ʔ" + longue + "ː", (-25, -35, -45)), ("nue", s, None, (-20, -25, -30)),
+            ("point", s + ".", None, (-20, -25, -30, -35)), ("etiree", s + l, None, (-20, -25, -30)), ("etiree-point", s + l + ".", None, (-20, -30, -45)), ("tres-etiree", s + l + l + ".", None, (-15, -25, -35)),
+            ("trois", f"{s}، {s}، {s}.", None, (-20, -25)), ("nom", f"{appel}. {s}.", None, (-20, -25, -35, -45)), ("nom-etiree", f"{appel}. {s}{l}.", None, (-20, -30, -40))):
+            out += [(f"voy-{v}{v}.{nom}.{t:+d}", texte, api, t) for t in vitesses]
+    return out
+
+
 # Ce qui se lit à l'écran sans jamais se faire entendre : les autres réponses, les cases d'une chasse, les morceaux d'un mot.
 MUETS = {"others", "choices", "cells", "parts", "extra", "pairs"}
 
@@ -184,7 +199,7 @@ ha-i.vite-trio.-18 hamza-a.point.-20 hha-i.trois.-25 kha-a.nue.-5 qaf-i.nue.-25 
 voy-a.vite-trio.-24 waw-i.api-point.-20 zza-a.trois.-15
 """.split())
 # La voix dit plusieurs choses, séparées par un silence : on garde la dernière syllabe, dont la mélodie redescend.
-LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2}
+LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2, "nom-etiree": 2}
 DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
 LOURDES, GORGE = "صضطظ", "حع"
 
@@ -423,10 +438,11 @@ def main() -> int:
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
     p.add_argument("--encore", default="", metavar="SYLLABES", help="avec --demander ou --sec : d'autres lectures de ces syllabes")
+    p.add_argument("--longues", action="store_true", help="avec --demander ou --sec : seulement les trois voyelles longues dites seules")
     p.add_argument("--garder", action="store_true")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(encore(a.encore) if a.encore else toutes(), a.sec)
+        return demander(longues_seules() if a.longues else encore(a.encore) if a.encore else toutes(), a.sec)
     if a.garder:
         return garder()
     p.print_help()
