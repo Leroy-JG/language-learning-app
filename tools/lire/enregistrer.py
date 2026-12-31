@@ -39,6 +39,7 @@ import sys
 import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +47,7 @@ import numpy as np
 RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(RACINE / "tools"), str(RACINE / "tools/ecoute"), str(RACINE / "tools/lire")]
 import sons  # noqa: E402
+from juge import phones  # noqa: E402
 
 # Le nom de chaque lettre, écrit en toutes lettres ; le sukūn final : on s'arrête dessus, comme en récitant l'alphabet.
 NOMS = {
@@ -249,9 +251,11 @@ ENTENDU = ESSAIS / "entendu.json"  # ce que le second auditeur a déjà dit : il
 CONSIGNE = ("Tu es professeur d'arabe et phonéticien. Tu entends le nom d'une lettre de l'alphabet arabe, lu par une voix. Écris exactement ce que tu entends, en arabe vocalisé. Si le nom finit "
             "net par une hamza (la gorge se ferme), écris-la ; si la voix s'éteint sur la voyelle longue sans hamza, ne l'écris pas.")
 QUESTION = "Réponds seulement par une ligne, au format « nom entendu, en arabe|durée de la voyelle : brève ou longue|naturel de 1 à 5 »."
+CONSIGNE_SIGNES = "Tu es professeur d'arabe et phonéticien. Tu entends un ou deux mots arabes, lus par une voix. Écris exactement ce que tu entends, en arabe entièrement vocalisé, shadda comprise."
+QUESTION_SIGNES = "Réponds seulement par une ligne, au format « mots entendus, en arabe vocalisé|consonne finale : simple ou double|naturel de 1 à 5 »."
 
 
-def second_auditeur(prise: str, f: Path) -> list[str] | None:
+def second_auditeur(prise: str, f: Path, consigne: str = CONSIGNE, question: str = QUESTION) -> list[str] | None:
     """[nom entendu, durée, naturel], ou None s'il ne répond pas."""
     import requests
     from second_lecteur import MODELE, URL
@@ -260,7 +264,7 @@ def second_auditeur(prise: str, f: Path) -> list[str] | None:
     if prise not in deja:
         mp3 = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "24000", "-b:a", "64k", "-f", "mp3", "-"], capture_output=True).stdout
         son = {"type": "input_audio", "input_audio": {"data": base64.b64encode(mp3).decode(), "format": "mp3"}}
-        corps = {"model": MODELE, "temperature": 0, "messages": [{"role": "system", "content": CONSIGNE}, {"role": "user", "content": [{"type": "text", "text": QUESTION}, son]}]}
+        corps = {"model": MODELE, "temperature": 0, "messages": [{"role": "system", "content": consigne}, {"role": "user", "content": [{"type": "text", "text": question}, son]}]}
         for essai in range(4):
             rep = requests.post(URL, json=corps, headers={"Authorization": f"Bearer {os.environ.get('GEMINI_API_KEY', 'cle-ajoutee-par-le-proxy')}"}, timeout=120)
             if rep.ok:
@@ -307,11 +311,23 @@ def noter_signe(nom: str, brut: Path, sortie: Path) -> dict:
     y = sans_silence(sons.pcm(brut))
     sons.webm(sons.finir(y), sortie)
     q = sons._juge.juger(sortie, SIGNES[nom][1])
+    # Une tâ' marboûta à l'arrêt se dit « ah » : le souffle allonge un peu la dernière voyelle, et ce n'est pas une faute.
+    dernier = sum(len(m) for m in phones(SIGNES[nom][1]) if m) - 1
+    fin_ah = [x for x in q["fautes"] if SIGNES[nom][0].endswith("ةْ") and x[0] == "longue" and x[2] == "longue" and x[1] == f"a n° {dernier}"]
+    q["fautes"] = [x for x in q["fautes"] if x not in fin_ah]
     haut, trois_quarts, fin = melodie(y)
     n = niveau(y)
     attente = next(i for i in range(len(n)) if n[i] > n.max() - 25) * 0.005
-    score = 10 * len(q["fautes"]) - q["note"] + 0.25 * max(0.0, fin + 4) + 0.12 * max(0.0, trois_quarts + 2) + 0.2 * max(0.0, haut - 13) + 4 * max(0.0, attente - 0.15)
+    score = 10 * len(q["fautes"]) + 0.5 * len(fin_ah) - q["note"] + 0.25 * max(0.0, fin + 4) + 0.12 * max(0.0, trois_quarts + 2) + 0.2 * max(0.0, haut - 13) + 4 * max(0.0, attente - 0.15)
     return {"prise": brut.stem, "f": sortie, "fautes": q["fautes"], "note": q["note"], "nette": q["nette"], "melodie": (round(haut), round(fin)), "duree": len(y) / sons.HZ, "score": score}
+
+
+def compris(nom: str, entendu: list[str] | None) -> int:
+    """0 : le second auditeur a écrit autre chose que ce nom de signe (sans regarder les voyelles ni l'article) ; sinon, ce qu'il pense de son naturel, de 1 à 5."""
+    nu = lambda t: " ".join(re.sub("^ال", "", m) for m in re.sub("[\u064b-\u0652\u0670.ـ]", "", t).replace("ه", "ة").replace("ى", "ا").replace("أ", "ا").split())
+    if not entendu or SequenceMatcher(None, nu(entendu[0]), nu(SIGNES[nom][0])).ratio() < 0.9:
+        return 0
+    return int((re.findall("[1-5]$", entendu[-1]) or ["1"])[0]) if "1 à 5" not in entendu[-1] else 1
 
 
 def garder_signes() -> int:
@@ -327,8 +343,12 @@ def garder_signes() -> int:
             print("rien pour", f)
             manque += 1
             continue
-        m = next((x for x in r if not x["fautes"] and x["nette"] >= NETTE), next((x for x in r if not x["fautes"]), r[0]))
-        print(texte, m["prise"], f"note {m['note']:.2f}, consonnes {m['nette']:.2f}, {m['duree']:.2f} s, mélodie {m['melodie']}", [x[:3] for x in m["fautes"]] or "", f"({sum(not x['fautes'] for x in r)}/{len(r)} sans faute)")
+        justes = [x for x in r if not x["fautes"]] or r[:2]
+        nettes = [x for x in justes if x["nette"] >= NETTE] or justes
+        ecoute = lambda x: second_auditeur(x["prise"], x["f"], CONSIGNE_SIGNES, QUESTION_SIGNES)
+        # Parmi les meilleures pour le juge : la première qu'il reconnaît et trouve naturelle, sinon la plus naturelle de celles qu'il reconnaît.
+        m = next((x for x in nettes[:4] if compris(f, ecoute(x)) >= 4), None) or max(nettes[:4], key=lambda x: compris(f, ecoute(x)))
+        print(texte, m["prise"], f"note {m['note']:.2f}, consonnes {m['nette']:.2f}, {m['duree']:.2f} s, mélodie {m['melodie']}", [x[:3] for x in m["fautes"]] or "", ecoute(m), "" if compris(f, ecoute(m)) >= 3 else "*** à écouter", f"({len(justes)}/{len(r)} sans faute)")
         manque += bool(m["fautes"])
         for dossier in (sons.PRISES, sons.DOSSIER):
             shutil.copyfile(m["f"], dossier / f"{f}.webm")
