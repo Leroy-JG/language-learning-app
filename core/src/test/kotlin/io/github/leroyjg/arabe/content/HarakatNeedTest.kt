@@ -16,7 +16,7 @@ class HarakatNeedTest {
 
     @Test
     fun `des choix qui nomment une voyelle suffisent`() {
-        assertTrue(question("Que porte le {ar|ع} ?", "une fatha", "un sukūn").needsHarakat())
+        assertTrue(question("Que porte le {ar|ع} ?", "une fatha", "un soukoûn").needsHarakat())
     }
 
     @Test

@@ -37,6 +37,9 @@ large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire es
 hauteur fixe. Le 30 décembre, une kasra affichée ici était coupée sur Android 8. Un écran nouveau se photographie sur le téléphone virtuel :
 `tools/essai-telephone/essai.py ecran loura.apk 'lire.c02.l04#10b'`.
 
+**Une taille en « em » au milieu d'un texte est appliquée deux fois ici** (pas sur un téléphone) si le même `SpanStyle` donne aussi la police : poser la police, puis la
+taille dans un second `withStyle`, comme `richText`. Jusqu'au 31 décembre, les aperçus montraient ainsi l'arabe des phrases un cinquième trop grand.
+
 Pièges : ne jamais laisser l'horloge d'un test avancer seule (`mainClock.autoAdvance = false`, certaines animations ne finissent
 pas) ; une classe d'Android nouvelle dans l'interface se déclare dans `remplacants/`. Ce que cet outil ne montre pas : un vrai
 téléphone, le son, les notifications, et la compilation d'Android elle-même (la CI).

@@ -78,13 +78,13 @@ fun ArabicCell(
 ) {
     val prefs = LocalReadingPrefs.current
     val shown = AnnotatedString(displayArabic(text, prefs.hideHarakat))
-    CellText(shown, arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
+    CellText(shown, arabicStyle(prefs.arabicSize(size)).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
 }
 
 /** Comme [ArabicCell], pour une traduction. */
 @Composable
 fun FrenchCell(text: String, width: Int, style: TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
-    val shown = rememberRichText(text)
+    val shown = rememberRichText(text, style.fontSize)
     CellText(shown, richTextStyle(shown, style, TextAlign.Center), width, modifier, color)
 }
 
@@ -107,7 +107,7 @@ fun FitArabicText(
 ) {
     val prefs = LocalReadingPrefs.current
     val shown = displayArabic(text, prefs.hideHarakat && !keepHarakat)
-    val style = arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight)
+    val style = arabicStyle(prefs.arabicSize(size)).copy(textAlign = TextAlign.Center, fontWeight = fontWeight)
     FitText(remember(shown) { AnnotatedString(shown) }, style, modifier, color)
 }
 
@@ -120,7 +120,7 @@ fun FitRichText(
     color: Color = Color.Unspecified,
     keepHarakat: Boolean = false,
 ) {
-    val annotated = rememberRichText(text, keepHarakat)
+    val annotated = rememberRichText(text, style.fontSize, keepHarakat)
     FitText(annotated, richTextStyle(annotated, style, TextAlign.Center), modifier, color)
 }
 

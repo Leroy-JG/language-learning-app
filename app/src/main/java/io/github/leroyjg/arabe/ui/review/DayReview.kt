@@ -141,8 +141,8 @@ private fun WordsOnLine(words: List<String>) {
         }
         // Toujours de la même taille, quels que soient les réglages : la ligne ne grandit pas avec le texte.
         val density = LocalDensity.current
-        val size = with(density) { 36.dp.toSp() } / LocalReadingPrefs.current.arabicScale
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        val size = with(density) { 38.dp.toSp() }
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) {
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 words.forEach { ArabicText(it, Modifier.firstBaselineAt(with(density) { BASELINE.dp.toSp() }), size = size, color = AppTheme.colors.accent) }
             }

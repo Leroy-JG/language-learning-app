@@ -80,7 +80,7 @@ private fun typedWithCaret(typed: String, caret: Color): AnnotatedString = build
 @Composable
 fun AnswerField(typed: String, active: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    val size = 30.sp * LocalReadingPrefs.current.arabicScale
+    val size = LocalReadingPrefs.current.arabicSize(30.sp)
     val caret = AppTheme.colors.accent.copy(alpha = caretAlpha(active))
     Box(
         modifier.fillMaxWidth()
@@ -162,7 +162,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
     val gold = MaterialTheme.colorScheme.secondary
     val fill = MaterialTheme.colorScheme.secondaryContainer
     val caret = AppTheme.colors.accent.copy(alpha = caretAlpha(active))
-    val scaled = size * LocalReadingPrefs.current.arabicScale
+    val scaled = LocalReadingPrefs.current.arabicSize(size)
     Box(
         Modifier
             .keepVisible(active, typed)

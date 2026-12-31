@@ -91,6 +91,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.arabic.FrenchReading
 import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
@@ -753,7 +754,7 @@ private fun WordRow(
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             if (prefs.showTranslit && item.translit != null) {
-                                Text(item.translit.orEmpty(), fontStyle = FontStyle.Italic, color = scheme.onSurfaceVariant)
+                                Text(FrenchReading.of(item.translit.orEmpty()), fontStyle = FontStyle.Italic, color = scheme.onSurfaceVariant)
                             }
                             Text(nextReviewText(entry.card, today), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         }
@@ -827,7 +828,7 @@ private fun WordThumb(item: Item) {
             Text(
                 ArabicScript.lettersOnly(item.ar).take(1),
                 fontFamily = NotoNaskh,
-                fontSize = 24.sp,
+                fontSize = 26.sp,
                 color = AppTheme.colors.accent,
             )
         }

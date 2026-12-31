@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.TableBlock
 import io.github.leroyjg.arabe.engine.TableColumns
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
+import io.github.leroyjg.arabe.ui.text.ReadingPrefs
 import io.github.leroyjg.arabe.ui.text.isArabicOnly
 import io.github.leroyjg.arabe.ui.text.rememberRichText
 import io.github.leroyjg.arabe.ui.text.richTextStyle
@@ -40,33 +42,46 @@ private class CellText(val text: AnnotatedString, val style: TextStyle, val rtl:
     fun styled(scale: Float): TextStyle = richTextStyle(text, style.copy(fontSize = style.fontSize * scale), rtl = rtl)
 }
 
+private typealias Cells = List<List<CellText>>
+
+/** Ce qui change la mesure d'un tableau. */
+private fun Cells.contents() = map { row -> row.map { it.text to it.style } }
+
 /** Marge de chaque côté d'une case ; plus étroite au-delà de quatre colonnes, et en dernier recours. */
 private val CELL_MARGIN = 8.dp
 private val NARROW_MARGIN = 6.dp
 private val LAST_MARGIN = 4.dp
 
+/** Les cases d'un tableau, l'en-tête d'abord, avec l'arabe à la taille que donnent [prefs]. */
+@Composable
+private fun rememberCells(block: TableBlock, prefs: ReadingPrefs): Cells {
+    val headerStyle = MaterialTheme.typography.labelLarge
+    val cellStyle = MaterialTheme.typography.bodyMedium
+    return (listOf(block.header) + block.rows).mapIndexed { r, row ->
+        val style = if (r == 0) headerStyle else cellStyle
+        row.map { cell -> CellText(rememberRichText(cell, style.fontSize, keepHarakat = true, prefs), style, isArabicOnly(cell)) }
+    }
+}
+
 /**
  * Tableau d'une astuce. Les colonnes prennent la largeur que demande leur contenu, pour qu'aucun mot ne soit coupé en deux
- * (un mot arabe coupé ne se lit plus) : voir [TableColumns].
+ * (un mot arabe coupé ne se lit plus) : voir [TableColumns]. Trop étroit pour l'arabe à sa taille, il le montre un peu plus petit, plutôt que
+ * de rapetisser aussi le français ou de défiler.
  */
 @Composable
 internal fun TipTable(block: TableBlock) {
     val scheme = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(12.dp)
-    val headerStyle = MaterialTheme.typography.labelLarge
-    val cellStyle = MaterialTheme.typography.bodyMedium
-    val rows = (listOf(block.header) + block.rows).mapIndexed { r, row ->
-        row.map { cell -> CellText(rememberRichText(cell, keepHarakat = true), if (r == 0) headerStyle else cellStyle, isArabicOnly(cell)) }
-    }
+    val roomy = rememberCells(block, LocalReadingPrefs.current)
+    val compact = rememberCells(block, LocalReadingPrefs.current.compact())
     val density = LocalDensity.current
     val resolver = LocalFontFamilyResolver.current
     val margin = if (block.header.size > 4) NARROW_MARGIN else CELL_MARGIN
-    val texts = rows.map { row -> row.map { it.text } }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val available = constraints.maxWidth.toFloat()
-        val plan = remember(texts, density, resolver, available, headerStyle, cellStyle) {
-            TableColumns.plan(with(density) { listOf((margin * 2).toPx(), (LAST_MARGIN * 2).toPx()) }, available) { scale ->
-                val sizes = rows.map { row -> row.map { MultiParagraphIntrinsics(it.text, it.styled(scale), emptyList(), density, resolver) } }
+        val (rows, plan) = remember(roomy.contents(), compact.contents(), density, resolver, available) {
+            fun planned(cells: Cells) = TableColumns.plan(with(density) { listOf((margin * 2).toPx(), (LAST_MARGIN * 2).toPx()) }, available) { scale ->
+                val sizes = cells.map { row -> row.map { MultiParagraphIntrinsics(it.text, it.styled(scale), emptyList(), density, resolver) } }
                 // Arrondi au-dessus, avec un pixel de plus : un mot ne doit pas se couper pour une fraction de pixel.
                 fun widest(c: Int, size: (MultiParagraphIntrinsics) -> Float) = ceil(sizes.maxOf { size(it[c]) }) + 1f
                 TableColumns.Needs(
@@ -74,6 +89,9 @@ internal fun TipTable(block: TableBlock) {
                     lines = block.header.indices.map { c -> widest(c) { it.maxIntrinsicWidth } },
                 )
             }
+            val wished = planned(roomy)
+            val spare = if (wished.scale < 1f) planned(compact) else wished
+            if (wished.asReadableAs(spare)) roomy to wished else compact to spare
         }
         val side = with(density) { (plan.margin / 2).toDp() }
         val scroll = rememberScrollState()

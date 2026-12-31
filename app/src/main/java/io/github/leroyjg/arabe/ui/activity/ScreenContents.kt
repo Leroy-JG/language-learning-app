@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.AnswerMatcher
+import io.github.leroyjg.arabe.arabic.FrenchReading
 import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.audio.SoundEffects
@@ -186,7 +187,7 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
         }
         SpokenArabic(item.ar, playback, Sound.OfItem(item), size = 42)
         if (prefs.showTranslit && item.translit != null) {
-            Text(item.translit!!, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(FrenchReading.of(item.translit!!), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         // Palier 6 (« les mots en arabe ») : l'arabe d'abord (synonymes, contraires, pluriel), puis la traduction.
         val wordsInArabic = LocalWordsInArabic.current

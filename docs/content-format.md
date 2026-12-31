@@ -102,6 +102,23 @@ exercice est toujours possible : seul l'id reste figé.
 
 ---
 
+## 3 bis. Un mot arabe en lettres latines : écrit pour un Français
+
+Règle de l'utilisateur (31 décembre) : « se prononce « -un » » se lit comme le chiffre 1. Partout où un texte montré à l'élève écrit un son, un mot ou un
+terme arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « Lire l'arabe » (`docs/alphabet.md` § 2) :
+
+- la damma est « ou » ; une voyelle longue porte un accent circonflexe (« kâna », « noûn », « soukoûn ») ; `ش` est « ch », `ج` est « dj » ;
+- un « n » qui ferme une syllabe s'entend : « kitâboune », « -oune », « -ine », « -ane », « bine-toune », « lane » ; un « t » au bout d'un mot aussi : « -âte » ;
+- « ay » et « aw » devant une consonne ou à la fin : « baïtoune », « saïyâratoune », « laïsa », « aou ». Le « ou » d'une damma n'est pas un `و` : quand un texte
+  parle d'un `و` muet, dire que ce « ou », bref, est celui de la damma (`عَمْرٌو`, `أُولَئِكَ`) ;
+- ʿ, ʾ et les points dessous (ḥ, ṣ, ḍ, ṭ, ẓ) restent.
+
+Un terme de grammaire ou le nom d'une lettre s'écrit comme on le dit seul : « noûn », « soukoûn », « wâw », « yâʾ », « lâm », « chadda », « iʿrâb », « djâmid »,
+« manqoûṣ ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. **Les noms propres gardent leur orthographe** (« Yūsuf », « Khālid », « al-Bukhārī »).
+
+Le champ `translit` garde l'écriture savante (`kitābun`), que la CI compare à l'arabe : l'app la récrit elle-même (`FrenchReading`, dans `core`). Les textes, eux, s'écrivent
+directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). 5 441 textes récrits le 31 décembre.
+
 ## 4. `course.json`
 
 ```json
@@ -207,7 +224,7 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
 | `kind` | oui | `word` ou `phrase` |
 | `ar` | oui | texte arabe vocalisé |
 | `fr` | oui | traduction affichée ; unique parmi les éléments d'un même chapitre (sinon un QCM pourrait avoir deux bonnes réponses) |
-| `translit` | non | translittération écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py` |
+| `translit` | non | translittération **savante**, écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py`. L'app l'affiche à la française (« kitâboune ») : § 3 bis |
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
 | `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
 | `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |

@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -52,6 +54,8 @@ import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.rememberDayWindow
 import io.github.leroyjg.arabe.ui.rememberLearnerDay
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
+import io.github.leroyjg.arabe.ui.text.firstBaselineAt
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
@@ -125,22 +129,30 @@ fun ReviewIntro(ar: String, due: Boolean, onDone: (start: Boolean) -> Unit) {
 @Composable
 private fun ReturningLetter(ar: String) {
     val lines = AppTheme.colors.grammar
-    val label = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp * (1.2f / LocalDensity.current.fontScale).coerceAtMost(1f))
+    val density = LocalDensity.current
+    val label = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp * (1.2f / density.fontScale).coerceAtMost(1f))
     Box(
         Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 14.dp).drawBehind {
-            val y = 64.dp.toPx()
+            val y = RETURN_LINE.toPx()
             drawLine(lines, Offset(0f, y), Offset(size.width, y), 2.dp.toPx(), alpha = 0.75f)
         }.padding(horizontal = 22.dp),
     ) {
         RETURNS.forEachIndexed { i, days ->
             Column(Modifier.align(BiasAlignment(RETURN_PLACES[i], -1f)), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.height(64.dp), contentAlignment = Alignment.BottomCenter) { Script(ar, 38.sp, Modifier.offset(y = 21.dp), color = AppTheme.colors.accent) }
+                // Un dessin : la lettre est écrite sur la ligne, toujours de la même taille.
+                CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) {
+                    val onLine = Modifier.height(RETURN_LINE).wrapContentHeight(Alignment.Top, unbounded = true).firstBaselineAt(with(density) { RETURN_LINE.toSp() })
+                    Script(ar, with(density) { 40.dp.toSp() }, onLine, color = AppTheme.colors.accent)
+                }
                 CalamDot(AppTheme.colors.gold, Modifier.padding(top = 20.dp, bottom = 4.dp), size = 9.dp)
                 Text(if (days == 1) stringResource(R.string.reading_intro_tomorrow) else pluralStringResource(R.plurals.reading_intro_days, days, days), style = label, maxLines = 1)
             }
         }
     }
 }
+
+/** La ligne où s'écrit la lettre, depuis le haut du dessin. */
+private val RETURN_LINE = 64.dp
 
 /** Où se posent les retours sur la ligne, de gauche (-1) à droite (1) : l'écart grandit. */
 private val RETURN_PLACES = listOf(-1f, -0.52f, 0.12f, 1f)

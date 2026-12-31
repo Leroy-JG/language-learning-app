@@ -82,8 +82,8 @@ nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes 
 | **À part** (1) | `ا` | pas de son à elle : elle allonge le « a » ou porte la hamza |
 
 La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la damma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
-peuvent durer ; une consonne peut s'appuyer (« il courait » / « il courrait ») ; et un « n » en fin de syllabe s'entend toujours : on écrit donc « mane », « ane », « ine »,
-jamais « man », « an », « in », qu'un Français lirait avec le nez.
+peuvent durer ; une consonne peut s'appuyer (« il courait » / « il courrait ») ; et un « n » en fin de syllabe s'entend toujours : on écrit donc « mane », « ane », « ine », « oune »,
+jamais « man », « an », « in », qu'un Français lirait avec le nez. Depuis le 31 décembre, les cours suivent la même écriture (`docs/content-format.md` § 3 bis).
 
 Point à faire confirmer par le professeur : `ض`. Les anciens la décrivent avec le bord de la langue contre les molaires ; aujourd'hui on l'entend surtout
 comme un « d » lourd, et c'est ce que dit la voix de Google. La leçon le dit honnêtement (chapitre 8, leçon 4, « Et dans le Coran ? »).
@@ -153,7 +153,7 @@ ressemblent ; lire puis vérifier. La leçon d'une lettre dure 8 minutes environ
 2. `ن`, puis « i » et « ou » (`بِ بُ`, `نِ نُ`)
 3. `ل`, et comment les lettres s'attachent : `ل` + `ب` + `ن`
 4. `ا` : « a » court ou long (`بَ` / `بَا`), et `لَا`
-5. Le « oun » de la fin : `◌ٌ`
+5. Le « oune » de la fin : `◌ٌ`
 6. Lecture : `لَا`, `بَابٌ`, `لَبَنٌ`
 7. Bilan
 
@@ -425,7 +425,6 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 - L'écoute de tous les sons par une oreille compétente (§ 6).
 - La vérification du tracé par de vraies mains : trois dessins de l'utilisateur seulement pour l'instant (§ 9).
 - Badges propres à ce monde : pas commencés.
-- `آهِ`, l'exemple de `ه` seule : la voix principale le dit mal, même après douze essais (le juge et le second auditeur y entendent un « m », 31 décembre).
 
 ## 9. Le tracé : par où commencer, dans quel sens
 

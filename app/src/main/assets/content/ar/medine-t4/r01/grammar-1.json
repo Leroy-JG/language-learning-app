@@ -1,7 +1,7 @@
 {
   "id": "medine-t4.r01.grammar-1",
   "type": "grammar",
-  "title": "Le passé : fatha, sukūn ou damma",
+  "title": "Le passé : fatha, soukoûn ou damma",
   "icon": "puzzle",
   "screens": [
     {
@@ -16,7 +16,7 @@
         {
           "type": "resume",
           "ar": "يَكُونُ الْفِعْلُ الْمَاضِي مَبْنِيًّا عَلَى الْفَتْحِ إِذَا لَمْ يَتَّصِلْ بِهِ ضَمِيرُ رَفْعٍ مُتَحَرِّكٌ وَلَا وَاوُ الْجَمَاعَةِ.",
-          "fr": "Le verbe au passé est invariable sur la fatha quand aucun pronom sujet à voyelle ni aucun wāw du pluriel ne s'attache à lui."
+          "fr": "Le verbe au passé est invariable sur la fatha quand aucun pronom sujet à voyelle ni aucun wâw du pluriel ne s'attache à lui."
         },
         {
           "type": "table",
@@ -29,10 +29,10 @@
             ],
             [
               "un pronom sujet qui porte une voyelle : {ar|تَ}, {ar|تِ}, {ar|تُ}, {ar|نَا}, le {ar|نَ} des femmes…",
-              "le sukūn",
+              "le soukoûn",
               "{ar|كَتَبْتَ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ}"
             ],
-            ["le wāw du pluriel", "la damma", "{ar|كَتَبُوا}"]
+            ["le wâw du pluriel", "la damma", "{ar|كَتَبُوا}"]
           ]
         }
       ]
@@ -61,7 +61,7 @@
     {
       "id": "medine-t4.r01.grammar-1#3",
       "type": "sort",
-      "categories": [ { "fr": "la fatha" }, { "fr": "le sukūn" }, { "fr": "la damma" } ],
+      "categories": [ { "fr": "la fatha" }, { "fr": "le soukoûn" }, { "fr": "la damma" } ],
       "cards": [
         { "ar": "كَتَبَ", "category": 0 },
         { "ar": "كَتَبَا", "category": 0 },
@@ -71,7 +71,7 @@
         { "ar": "كَتَبُوا", "category": 2 }
       ],
       "instruction": "Sur quelle marque ce verbe est-il invariable ?",
-      "explain": "Fatha : {ar|كَتَبَ} et {ar|كَتَبَا} (l'alif du duel n'est pas un pronom à voyelle). Sukūn : {ar|كَتَبْتَ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ} (le pronom commence par une lettre à voyelle). Damma : {ar|كَتَبُوا} (le wāw du pluriel)."
+      "explain": "Fatha : {ar|كَتَبَ} et {ar|كَتَبَا} (l'alif du duel n'est pas un pronom à voyelle). Soukoûn : {ar|كَتَبْتَ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ} (le pronom commence par une lettre à voyelle). Damma : {ar|كَتَبُوا} (le wâw du pluriel)."
     },
     {
       "id": "medine-t4.r01.grammar-1#4",
@@ -80,39 +80,39 @@
       "fr": "Tu as écrit (à un homme) : le pronom {ar|تَ} porte une voyelle.",
       "gaps": [ { "answers": ["السُّكُونِ"] } ],
       "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
-      "explain": "Un pronom sujet à voyelle s'est attaché au verbe : le verbe reçoit le sukūn."
+      "explain": "Un pronom sujet à voyelle s'est attaché au verbe : le verbe reçoit le soukoûn."
     },
     {
       "id": "medine-t4.r01.grammar-1#5",
       "type": "question",
       "prompt": { "fr": "Pourquoi {ar|كَتَبُوا} est-il invariable sur la damma ?" },
       "choices": [
-        { "fr": "Le wāw du pluriel s'est attaché au verbe" },
+        { "fr": "Le wâw du pluriel s'est attaché au verbe" },
         { "fr": "Un pronom sujet à voyelle s'est attaché au verbe" },
         { "fr": "Le verbe est au présent" }
       ],
       "answer": 0,
-      "explain": "Avec le wāw du pluriel ({ar|وَاوُ الْجَمَاعَةِ}), le passé est invariable sur la damma : {ar|كَتَبُوا}."
+      "explain": "Avec le wâw du pluriel ({ar|وَاوُ الْجَمَاعَةِ}), le passé est invariable sur la damma : {ar|كَتَبُوا}."
     },
     {
       "id": "medine-t4.r01.grammar-1#6",
       "type": "question",
       "prompt": { "fr": "Sur quelle marque {ar|كَتَبَتْ} (« elle a écrit ») est-il invariable ?" },
-      "choices": [ { "fr": "la fatha" }, { "fr": "le sukūn" }, { "fr": "la damma" } ],
+      "choices": [ { "fr": "la fatha" }, { "fr": "le soukoûn" }, { "fr": "la damma" } ],
       "answer": 0,
       "explain": "Le {ar|تْ} est seulement la lettre du féminin : ce n'est pas un pronom sujet à voyelle. Le verbe reste sur la fatha."
     },
     {
       "id": "medine-t4.r01.grammar-1#7",
       "type": "true_false",
-      "statement": { "fr": "{ar|كَتَبَا} (« eux deux ont écrit ») est invariable sur le sukūn." },
+      "statement": { "fr": "{ar|كَتَبَا} (« eux deux ont écrit ») est invariable sur le soukoûn." },
       "answer": false,
       "explain": "Faux : l'alif du duel n'est pas un pronom à voyelle ; le verbe reste sur la fatha."
     },
     {
       "id": "medine-t4.r01.grammar-1#8",
       "type": "order",
-      "fr": "« Tu as écrit » est un verbe au passé, invariable sur le sukūn.",
+      "fr": "« Tu as écrit » est un verbe au passé, invariable sur le soukoûn.",
       "answers": [["كَتَبْتَ", "فِعْلٌ", "مَاضٍ", "مَبْنِيٌّ", "عَلَى", "السُّكُونِ"]],
       "punctuation": ".",
       "explain": "L'analyse suit toujours le même ordre : le mot, sa sorte, puis {ar|مَبْنِيٌّ عَلَى} + la marque."
@@ -124,7 +124,7 @@
       "words": ["كَتَبْتُ", "الدَّرْسَ", "وَكَتَبُوا", "الْوَاجِبَ."],
       "answers": [2],
       "fr": "J'ai écrit la leçon et ils ont écrit le devoir.",
-      "explain": "{ar|كَتَبُوا} se termine par le wāw du pluriel et une damma sur la lettre avant lui. {ar|كَتَبْتُ} est invariable sur le sukūn."
+      "explain": "{ar|كَتَبُوا} se termine par le wâw du pluriel et une damma sur la lettre avant lui. {ar|كَتَبْتُ} est invariable sur le soukoûn."
     },
     {
       "id": "medine-t4.r01.grammar-1#10",
@@ -132,7 +132,7 @@
       "ask": "fr",
       "fr": "Nous avons écrit la leçon.",
       "answers": ["كَتَبْنَا الدَّرْسَ.", "نَحْنُ كَتَبْنَا الدَّرْسَ."],
-      "explain": "Le pronom {ar|نَا} porte une voyelle : {ar|كَتَبْنَا} est invariable sur le sukūn."
+      "explain": "Le pronom {ar|نَا} porte une voyelle : {ar|كَتَبْنَا} est invariable sur le soukoûn."
     },
     {
       "id": "medine-t4.r01.grammar-1#11",
@@ -140,7 +140,7 @@
       "ask": "fr",
       "fr": "Ils ont écrit la leçon (plusieurs hommes).",
       "answers": ["كَتَبُوا الدَّرْسَ.", "هُمْ كَتَبُوا الدَّرْسَ."],
-      "explain": "Le wāw du pluriel s'attache au passé : {ar|كَتَبُوا}, invariable sur la damma."
+      "explain": "Le wâw du pluriel s'attache au passé : {ar|كَتَبُوا}, invariable sur la damma."
     },
     {
       "id": "medine-t4.r01.grammar-1#ecrire-1",

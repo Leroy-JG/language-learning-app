@@ -262,7 +262,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
             when (phase) {
                 SpeedPhase.INTRO -> Intro(round, reading, best, onStart = vm::start)
                 // L'arabe y remplit déjà sa case : plus grand, il en sortirait.
-                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.copy(arabicScale = 1f)) { Play(vm, round, reading) }
+                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Play(vm, round, reading) }
                 SpeedPhase.END -> End(vm, lesson, round, reading, best, onClose, onNextLesson)
             }
         }
@@ -337,7 +337,7 @@ private fun Demo(round: SpeedRound, height: Dp) {
     val touched by remember { derivedStateOf { at.value > 0.56f } }
     val unit = height / 252
     // Les tailles suivent celle du dessin, pas les réglages de texte.
-    CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.copy(arabicScale = 1f)) { Surface(shape = RoundedCornerShape(26.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), shadowElevation = 2.dp, modifier = Modifier.clearAndSetSemantics {}) {
+    CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Surface(shape = RoundedCornerShape(26.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), shadowElevation = 2.dp, modifier = Modifier.clearAndSetSemantics {}) {
         Column(Modifier.padding(unit * 12), verticalArrangement = Arrangement.spacedBy(unit * 8)) {
             Box(Modifier.size(unit * 212, unit * 104).clip(RoundedCornerShape(unit * 20)).background(boardBrush()), contentAlignment = Alignment.Center) {
                 if (round.game == SpeedGame.SOUND) Script(question.right.ar!!, exactly(unit * 46), color = Color.White)
