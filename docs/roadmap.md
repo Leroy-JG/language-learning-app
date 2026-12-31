@@ -9,15 +9,16 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 1027** (31 décembre, « Lire l'arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
+  d'en lancer une à la main). **Dernière version publiée : 1029** (31 décembre : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « Lire l'arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
   1025 : la journée de 3 h à 3 h, la fenêtre du jour des cours ; 1024 : « Lire l'arabe » : chaque lettre sous toutes ses formes).
 - **31 décembre :** la journée va de 3 h à 3 h du matin dans toute l'app, et les cours ont leur fenêtre du jour, comme « Lire l'arabe »
   (`docs/charge-revisions.md`, dernière partie).
 - **31 décembre, le soir :** 27 manches de 60 secondes dans « Lire l'arabe » (trois jeux, vingt questions, un sablier, un record ; `docs/alphabet.md` § 13) ;
   alif dit « aaa » et non « na », wâw et yâ' leur consonne puis leur voyelle longue (§ 6) ; dix mots mieux prononcés (`آهِ` par la voix Algenib : celle de Charon y met un « m », et 86 autres lectures ne valent pas mieux).
 - **31 décembre, tard :** tout l'arabe s'affiche 2 points plus grand (`docs/design.md`, « Comment écrire un écran »), et les mots arabes en lettres latines s'écrivent pour un
-  Français dans toute l'app, « kitâboune », « -oune », « soukoûn », au lieu de « kitābun », « -un », « sukūn » (`docs/content-format.md` § 3 bis ; 5 441 textes récrits, contrôlés en CI).
-  Les noms propres gardent leur orthographe : à lui de dire s'il veut les passer aussi (« Yoûsouf »).
+  Français dans toute l'app, « kitâboune », « -oune », « soukoûn », au lieu de « kitābun », « -un », « sukūn » (`docs/content-format.md` § 3 bis ; plus de 5 400 textes récrits, contrôlés en CI).
+  Les noms propres gardent leur orthographe : à lui de dire s'il veut les passer aussi (« Yoûsouf »). La lettre de la première
+  carte de « Lire l'arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
