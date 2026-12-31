@@ -213,7 +213,7 @@ object Scenes {
                         check(labViewModels["revision-tout"] != null) { "« Réviser » ne lance pas la séance" }
                     } else {
                         // Sur un tout petit écran aux gros caractères, les boutons sont plus bas dans la fenêtre.
-                        onAllNodes(hasText("Plus tard"))[0].performScrollTo(); pump(500); shot("$tag-bas")
+                        onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(900); shot("$tag-bas")
                         tap("Plus tard"); pump(900); Thread.sleep(500); pump(900)
                         check(window() == 0) { "la fenêtre ne se ferme pas, ou revient" }
                         tap("Réviser"); pump(1500); tap("Tout réviser"); pump(1500); shot("$tag-2-fiche")
