@@ -223,7 +223,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 
 L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
 de l'utilisateur). Un monde à part, choisi au premier lancement (« Sais-tu lire l'arabe ? ») ou dans Paramètres, avec son Apprendre et son
-Réviser : dix chapitres, 72 leçons, 179 cartes, tracé au doigt avec départ et flèches, bouche en coupe. Tout est dans `docs/alphabet.md`.
+Réviser : dix chapitres, 72 leçons, 27 manches de 60 secondes, 179 cartes, tracé au doigt avec départ et flèches, bouche en coupe. Tout est dans `docs/alphabet.md`.
 
 Les 112 formes se tracent, vérifiées une à une sur la planche fléchée du calligraphe Mamoun Sakkal (§ 9).
 

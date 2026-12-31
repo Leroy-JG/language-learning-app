@@ -9,6 +9,7 @@
     python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
     python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « Lire l'arabe »
     python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 30, une seule fois après 3 h
+    python3 tools/essai-telephone/essai.py manche    loura.apk [26|30]    une manche de 60 secondes : jouée, chronomètre au bout, rejouée, quittée en route
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -28,6 +29,9 @@ n'y est pas tout à fait à la même hauteur (le 30 décembre, une kasra sortait
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
+
+« manche » joue « le bon son » du chapitre 3 : il lit la lettre au tableau et touche son son (et se trompe une fois), attend la fin des 60 secondes, compare le score, rejoue, et quitte en
+route : une manche quittée ne compte pas (photos : manche-*.png).
 
 « jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
 
@@ -633,6 +637,71 @@ class Essai:
             self.voir("Continuer", toucher=True)
         self.echec(f"écrans introuvables : {', '.join(restent)}")
 
+    def manche(self, id_: str = "lire.c03.m02") -> None:
+        contenu = RACINE / "app/src/main/assets/content/lire"
+        lecons = [l for n in range(1, 11) for l in json.loads((contenu / f"c{n:02d}.json").read_text(encoding="utf-8"))["lessons"]]
+        ids = [l["id"] for l in lecons]
+        questions = {q["right"]["ar"]: q for q in lecons[ids.index(id_)]["round"]["questions"]}
+
+        def photo(n: int) -> None:
+            Path(f"manche-{n}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+            self.sans_plantage()
+
+        def repondre(juste: bool, avant: str | None, limite: float = 240) -> str:
+            """Lit la lettre au tableau, puis touche la bonne case, ou une autre ; rend cette lettre."""
+            fin = time.time() + limite
+            while time.time() < fin:
+                ecran = self.t.ecran()
+                cases = [texte for texte, _, _ in ecran]
+                lettre = next((c for c in cases if c in questions and c != avant), None)
+                if lettre:
+                    bonne = questions[lettre]["right"]["latin"]
+                    autres = [a["latin"] for a in questions[lettre]["others"] if a["latin"] in cases]
+                    if bonne not in cases or len(autres) != 3:
+                        self.echec(f"{lettre} : {bonne} et trois autres attendus, cases : {cases}")
+                    self.toucher(ecran, bonne if juste else autres[0])
+                    return lettre
+                self.sans_plantage()
+            self.echec("aucune lettre au tableau")
+
+        self.inscrire(*ids[: ids.index(id_)])
+        if "60 secondes : le bon son" not in self.voir("60 secondes : le bon son"):
+            self.echec("la manche n'est pas la prochaine étape")
+        self.voir("Commencer", toucher=True)
+        self.voir("Le bon son")
+        time.sleep(3)
+        photo(1)
+        self.voir("Commencer", toucher=True)
+        lettre, justes = None, 0
+        for juste in (True, True, True, False, True):
+            lettre = repondre(juste, lettre)
+            justes += juste
+            if justes == 3 and juste:
+                photo(2)
+        self.dire(f"{justes} bonnes réponses et une erreur ; le temps s'écoule")
+        ecran = self.voir("Temps écoulé")
+        time.sleep(8)
+        ecran = [texte for texte, _, _ in self.t.ecran()]
+        photo(3)
+        if str(justes) not in ecran or "sur 20" not in ecran or "À réentendre" not in ecran:
+            self.echec(f"score attendu : {justes} sur 20 ; écran : {ecran}")
+        self.dire(f"temps écoulé : {justes} sur 20")
+        self.voir("Rejouer", toucher=True)
+        premiere = repondre(True, None)
+        self.voir("Fermer", toucher=True)
+        self.voir("Cette manche ne comptera pas.")
+        self.voir("Continuer", "Rester", toucher=True)
+        repondre(True, premiere)
+        self.voir("Fermer", toucher=True)
+        self.voir("Quitter", toucher=True)
+        self.voir("Ta prochaine étape")
+        base = f"/data/data/{APP}/databases/progression.db"
+        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count FROM activity_result WHERE activity_id = '{id_}';\"").split()
+        if faites != [f"{justes}|20"]:
+            self.echec(f"une seule manche doit compter, {justes} sur 20 : {faites}")
+        self.sans_plantage()
+        print("TOUT VA BIEN")
+
     def tracer(self, forme: dict, rang: int | None = None) -> None:
         """Suit les traits de [forme] au doigt (ou le seul trait [rang]), par petits glissés : l'encre attend là où le précédent s'est arrêté."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
@@ -795,6 +864,12 @@ def main() -> None:
         essai.voir("Pas encore", toucher=True)
         essai.voir("Ta première lettre")
         essai.photographier(*[r for r in reste if r.startswith("lire.")])
+    elif ordre == "manche":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Pas encore", toucher=True)
+        essai.voir("Ta première lettre")
+        essai.manche()
     elif ordre == "jour":
         essai = Essai(Telephone(version))
         essai.installer(next(r for r in reste if r not in IMAGES))

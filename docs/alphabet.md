@@ -94,7 +94,7 @@ lourd » (§ 4, chapitre 8).
 Quatorze lettres ont leur schéma de la bouche (§ 10) : `ث ذ ر خ غ ق ح ع ه ء ص ض ط ظ`. Les autres se disent comme en français : la comparaison suffit.
 Chaque schéma va avec un geste à faire (« la main sur le cou, rien ne vibre »), car regarder ne suffit pas (§ 1).
 
-## 4. Le contenu : dix chapitres, 72 leçons
+## 4. Le contenu : dix chapitres, 72 leçons, 27 manches de 60 secondes
 
 **Ni grammaire, ni vocabulaire** (décision de l'utilisateur) : on apprend des lettres, des signes et des sons. Les vrais mots ne servent qu'à lire.
 Une fois le mot lu, son image et son sens apparaissent, comme une récompense : jamais demandés, jamais mis en révision. Tous viennent du tome 1, leur son
@@ -122,6 +122,7 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 | **Un signe** | la même chose pour une voyelle, le sukūn, la shadda… posés sur des lettres déjà connues |
 | **L'oreille** | deux sons proches : pareil ou différent ? lequel as-tu entendu ? |
 | **La lecture** | des syllabes, puis de vrais mots : lire seul à voix haute, toucher pour vérifier |
+| **60 secondes** | dès le chapitre 3 : une manche de vingt questions contre la montre, qu'on rejoue autant qu'on veut (§ 13) |
 | **Le bilan** | il s'ouvre sur « Il est temps de vérifier ce que tu as appris dans ce chapitre », avec les lettres du chapitre à réentendre ; puis une vingtaine de questions sur le chapitre et les précédents |
 
 **Chaque leçon, sauf la première et les bilans, s'ouvre sur une lettre d'avant à écrire de mémoire** (demande de l'utilisateur : « c'est la répétition qui paye »).
@@ -356,6 +357,15 @@ Les 371 lectures choisies ont ensuite été regardées une à une sur leur spect
 **La voyelle seule** se montre sur le petit cercle en pointillé (`◌َ`), qui tient la place d'une lettre : à côté de « ba », « bi » et « bou » quand chacune arrive (chapitre 1), dans une question
 d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque voyelle brève).
 
+**La voyelle longue seule (31 décembre).** Dans Réviser, alif disait « alif », puis « na » (la syllabe `نَا`) : « je comprends pas trop ce que veut dire ce *na*… j'ai peur que les utilisateurs pensent que le son de
+la consonne fasse partie de la lettre ». **Une lettre ne fait donc entendre qu'elle-même** (`Letter.soundsOf`) :
+- `ا` (et `ى`) : « aaa », tout seul, écrit `◌َا` ;
+- `و` et `ي` : d'abord la lettre, puis la voyelle longue qu'elle est aussi : « wa », « ouou » ; « ya », « iii » (champ `vowel` de `lettres.json`) ;
+- `ة` : `ةٌ`, dit comme `تٌ`.
+Partout où une lettre se nomme : sa fiche, le tracé, les questions, Réviser. `validateContent` refuse une syllabe d'une autre lettre. Dans une leçon, `بَا` reste un exemple : la consonne y est écrite, on voit ce qu'on entend.
+Les trois voyelles ont été demandées de 117 façons (`syllabes.py --longues`), puis choisies une par une (`CHOISIES`) : la même mélodie, qui monte puis redescend, une demi-seconde pleine ; un second auditeur y entend une
+voyelle longue et aucune consonne. Neuf prises de syllabes à la longueur ambiguë ont été retirées le même jour (`REFUSEES`) : dans une manche, on répond parfois à la longueur seule.
+
 ### Les noms des lettres : un mot, lu en entier (29 décembre)
 
 **Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bâ', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la
@@ -534,11 +544,12 @@ Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« 
 |---|---|
 | Le contenu (écrit par les outils, jamais à la main) | `app/src/main/assets/content/lire/` : `lettres.json`, `c01.json` à `c10.json`, `traces.json`, `mots.json`, `bouche.json`, `sons.json` ; sons dans `assets/audio/lire/` |
 | Écrire ou corriger une leçon | `tools/lire/chapitres_1_3.py`, `chapitres_4_6.py`, `chapitres_7_10.py` (le vocabulaire des écrans : `atelier.py`), les fiches : `lettres.py` ; puis `python3 tools/lire/cours.py --texte cours.txt` (écrit tout, contrôle les sons, et donne le cours en texte simple pour la relecture) |
+| Les manches de 60 secondes | `manches.py`, appelé par `cours.py` : le plan (`PLAN`), les mots choisis (`MOTS`), le reste composé et contrôlé (§ 13) |
 | Les questions sur les formes et les lignes « cinq fois » | `formes.py`, appelé par `cours.py` : on ne les écrit pas à la main dans les chapitres |
 | Refaire les dessins ou les sons | `traces.py`, `bouche.py` ; `enregistrer.py` (les noms des lettres, et ceux des signes avec `--signes`), `syllabes.py` (les syllabes, `sons.json`), `sons.py` (ce qu'ils partagent) |
 | L'écriture phonétique | `phonetique.py` (depuis l'arabe), `police_phonetique.py` (la police) |
-| Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `TraceFollower` (l'encre qui suit le doigt), `Handwriting` (le dessin libre), `Ruling` (les lignes) |
-| L'interface | `app/.../ui/reading/` ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
+| Le cœur (Kotlin pur, testé) | `core/.../reading/` : modèle, chargeur, `ReadingValidator` (rien à lire qui n'ait été appris), `ReadingScript` (ce qu'un mot demande de savoir), `ReadingPlanner` (Réviser), `SpeedSession` (une manche : le tirage, le temps, le score), `TraceFollower` (l'encre qui suit le doigt), `Handwriting` (le dessin libre), `Ruling` (les lignes) |
+| L'interface | `app/.../ui/reading/` (les manches : `SpeedScreen.kt`, `Hourglass.kt`) ; le choix du départ : `MainScreen.kt` et `WorldChoice.kt` ; `Settings.world` |
 | Voir les écrans | `tools/apercu-ecrans/run.sh lire-choix lire:n3 'lire.c08.l01#05'` (`tools/apercu-ecrans/README.md`) |
 
 Règles à garder :
@@ -585,6 +596,53 @@ Et après ses essais du 30 décembre, chapitres 1 et 2 :
 21. **Après chaque orpheline, dire ce que devient la lettre suivante** : forme du début s'il reste des lettres, forme seule si c'est la dernière (§ 4).
 22. **La dernière leçon de chaque chapitre s'ouvre sur un petit mot** : « Il est temps de vérifier ce que tu as appris dans ce chapitre. » On dit « bilan », pas « test ».
 23. **Les signes portent leur nom arabe**, de plus en plus, jusqu'à ne plus être décrits en français (§ 4).
+
+Le 31 décembre :
+
+24. **Une lettre ne fait entendre qu'elle-même** : pas de consonne étrangère à côté de `ا` ; `و` et `ي` se disent en lettre, puis en voyelle longue (§ 6).
+25. **Des manches de 60 secondes**, pour revoir toutes les lettres et tous les signes, plusieurs fois, avec plaisir (§ 13).
+
+## 13. Les manches de 60 secondes (31 décembre)
+
+Demande de l'utilisateur : « c'est quelque chose qui manque un peu dans l'application pour vraiment s'entraîner à lire, à connaître les lettres et connaître leurs sons… il faut vraiment qu'il y ait de la répétition,
+sinon on n'apprend pas ». Et : « anime un peu le truc, que ça donne envie… sans que ça donne envie de gerber ».
+
+**Le format, fixé par lui** : une page qui explique le but du jeu ; « Commencer », et le chronomètre part aussitôt ; **60 secondes, 20 questions**, quatre réponses ; le temps toujours visible dans un coin ; à la fin, le
+score, et rejouer si l'on veut. **À chaque partie, l'ordre des questions, les réponses proposées et leur place changent** : on apprend les lettres, pas la manche.
+
+| Jeu | Ce qu'on fait | Dès |
+|---|---|---|
+| **La bonne lettre** (`letter`) | on entend une lettre ou une syllabe, on touche ce qui l'écrit | chapitre 3 |
+| **Le bon son** (`sound`) | on voit la lettre, on touche son son ; chaque case a son haut-parleur et, dessous, comment un Français l'écrirait (« ḥa »), pour aller vite sans tout écouter | chapitre 3 |
+| **Le bon mot** (`word`) | on entend une syllabe ou un mot court, on touche son écriture parmi des voisins **qui n'en diffèrent que d'une ou deux lettres**, ou d'un signe | chapitre 4 |
+
+**Où** : 27 manches (`PLAN`, `manches.py`) : deux au chapitre 3, trois aux chapitres 4 à 7, quatre aux chapitres 8 et 9, cinq au chapitre 10 ; jamais deux de suite, jamais à la place du bilan. Au chapitre 10, les
+deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre revient de 10 à 77 fois, chacune des 112 formes au moins une fois, chaque voyelle et chaque tanwîn au moins 16 fois (test `ReadingCourseTest`).
+
+**Le contenu** (`tools/lire/manches.py`) :
+- « La bonne lettre » et « Le bon son » se composent seuls : environ 14 lettres et 6 syllabes (davantage au chapitre 9, pour `◌ً ◌ٍ`). Les lettres du moment deux fois, puis celles qu'on a le moins demandées dans ce jeu, chacune
+  sous la forme la moins vue ; le signe le moins demandé, sur la lettre qui l'a le moins porté ;
+- les autres réponses vont de la plus trompeuse à la moins trompeuse (son proche, dessin proche) : l'app en tire toujours une parmi les deux premières ;
+- **jamais opposées**, parce qu'on pourrait répondre l'une pour l'autre (`JAMAIS_AVEC`) : `ا` et `ى`, `ة` et `ت`, `لا` et `ل` ou `ا`, `أ` et `ا`… ; et `و` ne montre jamais « wa » à côté de « oû » ;
+- les mots du troisième jeu sont choisis un par un (`MOTS`), tous enregistrés, tous lisibles à ce point du cours. Un second auditeur, à qui l'on fait entendre l'enregistrement sans dire lequel c'est, retrouve la bonne écriture ; quand
+  il se trompe, on regarde pourquoi (`زَهْرَةٌ`, dit presque « sahra », n'est plus opposé à `سَهْرَةٌ`) ;
+- les lettres latines à point (« ḥa », « ṣa ») s'expliquent une fois, sur la page qui ouvre la manche où elles arrivent (`LEGENDES`) ; « bane », « bine » : jamais « ban », « bin ».
+
+**À l'écran** (`SpeedScreen.kt`) :
+- la page d'ouverture montre le jeu en miniature, qui se joue tout seul : la question arrive, un doigt touche la bonne case ;
+- un tableau vert (la question), quatre grandes cases dessous, à portée de pouce ; seul leur contenu change d'une question à l'autre, rien ne saute ;
+- dans le coin, un sablier qu'on retourne au départ et qui se vide vraiment ; dans les dix dernières secondes, le sable rougit et le nombre bat ; un petit coup de bois pour les cinq dernières ;
+- au bas du tableau, la manche s'écrit de droite à gauche : un point de calame doré par bonne réponse, reliés quand elles se suivent, une croix pour une erreur. À partir de trois d'affilée, une flamme ; le coup de bois monte
+  un peu à chaque fois ;
+- juste : 0,34 s et l'on file ; faux : 1,2 s, le temps de voir la bonne réponse en vert et de la réentendre. Le sablier ne s'arrête pas ;
+- le temps se compte sur les images de l'écran, 0,1 s au plus à la fois : quand l'app n'est plus à l'écran, ou que la fenêtre « Quitter ? » est ouverte, il s'arrête ;
+- à la fin : le score monte pendant que la manche se réécrit, le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a manqué. Au-dessous de 15, le grand bouton est « Rejouer » ; à partir de 15, « Leçon suivante ».
+
+**Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape. Une manche sautée ne ramène jamais en arrière, ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
+Elle compte pour la série de jours et le temps d'étude. Son résultat est enregistré comme celui d'une leçon (`lire.c03.m01`) ; le record est le plus grand nombre de bonnes réponses. Une manche quittée ne compte pas.
+
+**Contrôles** : `cours.py` (rien de non vu, jamais deux réponses de même son, tout est enregistré, un mot à deux lettres près), `validateContent`, `SpeedSessionTest` et `ReadingCourseTest` ; les écrans : `run.sh 'lire-manche:lire.c04.m01:jeu'`
+et `controle-lire.sh` ; sur le téléphone virtuel : `essai.py manche`.
 
 ## Sources
 
