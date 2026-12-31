@@ -75,7 +75,7 @@ MOIS = {"al-ākhir", "al-ūlā", "al-ākhira"}   # Rabīʿ al-ākhir, Jumādā a
 COMMUNS = set("kāna lā mā lākin lākinna immā ḥattā sukūn nūn wāw yāʾ tāʾ lām mīm fāʾ manqūṣ maqṣūr jāmid iʿrāb bināʾ mithāl lafīf ʿumra siwāk jilbāb zakāt tajwīd".split())
 A_LA_FRANCAISE = [
     (r"(?<![\w*])-(?:un|in|an)\b", "« -oune », « -ine », « -ane »"),
-    (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"), (r"\blaysa\b", "« laïsa »"), (r"\blayta\b", "« laïta »"), (r"\b[Tt]humma\b", "« thoumma »"),
+    (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"), (r"\blaysa\b", "« laïsa »"), (r"\blayta\b", "« laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][âa]kin\b", "« sâkine »"),
 ]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
@@ -118,6 +118,16 @@ def mal_ecrits(t):
         if (not nu[:1].isupper() or m[0].lower() in COMMUNS) and m[0] not in MOIS: yield m, "« â », « î », « oû »"
     for motif, bien in A_LA_FRANCAISE:
         for m in re.finditer(motif, t): yield m, bien
+
+def cases_lues(o, ou):
+    """Les cases des colonnes « Lecture » et « Se prononce » : rien n'y rappelle l'écriture savante, « zaydun » par exemple."""
+    if isinstance(o, dict):
+        ou = o.get("id") if isinstance(o.get("id"), str) else ou
+        for i in [i for i, h in enumerate(o.get("header") or []) if re.fullmatch(r"Lecture|(?:Se|On) prononce|Se lit", h)] if o.get("type") == "table" else ():
+            for r in o["rows"]: yield ou, re.sub(r"\{ar\|[^}]*\}|\*\*", "", r[i])
+        for v in o.values(): yield from cases_lues(v, ou)
+    elif isinstance(o, list):
+        for v in o: yield from cases_lues(v, ou)
 
 def montre(t):
     """Le numéro qu'un texte affiche : « (5) … », « 5. … », une case « 5 », « Phrase 5 : … »."""
@@ -209,6 +219,9 @@ for niveau, ici, f in fichiers:
     for ou, t in dits(contenu, f.stem):
         for m, bien in mal_ecrits(t):
             erreurs.append(f"{f.relative_to(RACINE)} {ou.split('.')[-1]} : prononciation à écrire pour un Français ({bien}) : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
+    for ou, t in cases_lues(contenu, f.stem):
+        if m := re.search(r"(?<!o)u\b|(?:[ai]|(?<!o)u|ou)n\b|sh|(?<!d)j|a[yw]", t):
+            erreurs.append(f"{f.relative_to(RACINE)} {ou.split('.')[-1]} : lecture à écrire pour un Français (« zaïdoune », « makkatou ») : « {t} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):

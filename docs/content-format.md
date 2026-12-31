@@ -114,7 +114,7 @@ terme arabe en lettres latines, un Français doit le lire juste, avec les mêmes
 - ʿ, ʾ et les points dessous (ḥ, ṣ, ḍ, ṭ, ẓ) restent.
 
 Un terme de grammaire ou le nom d'une lettre s'écrit comme on le dit seul : « noûn », « soukoûn », « wâw », « yâʾ », « lâm », « chadda », « iʿrâb », « djâmid »,
-« manqoûṣ ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. **Les noms propres gardent leur orthographe** (« Yūsuf », « Khālid », « al-Bukhārī »).
+« manqoûṣ », « sâkine ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. **Les noms propres gardent leur orthographe** (« Yūsuf », « Khālid », « al-Bukhārī »).
 
 Le champ `translit` garde l'écriture savante (`kitābun`), que la CI compare à l'arabe : l'app la récrit elle-même (`FrenchReading`, dans `core`). Les textes, eux, s'écrivent
 directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). 5 441 textes récrits le 31 décembre.
