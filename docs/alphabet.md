@@ -364,8 +364,8 @@ la consonne fasse partie de la lettre ». **Une lettre ne fait donc entendre qu'
 - `ة` : `ةٌ`, dit comme `تٌ` ;
 - un signe, dans la liste de Réviser : son nom, puis sa voyelle seule (« fatha », « a » ; `Sign.sound`).
 Partout où une lettre se nomme : sa fiche, le tracé, les questions, Réviser. `validateContent` refuse une syllabe d'une autre lettre. Dans une leçon, `بَا` reste un exemple : la consonne y est écrite, on voit ce qu'on entend.
-Les trois voyelles ont été demandées de 117 façons (`syllabes.py --longues`), puis choisies une par une (`CHOISIES`) : la même mélodie, qui monte puis redescend, une demi-seconde pleine ; un second auditeur y entend une
-voyelle longue et aucune consonne. Neuf prises de syllabes à la longueur ambiguë ont été retirées le même jour (`REFUSEES`) : dans une manche, on répond parfois à la longueur seule.
+Les trois voyelles ont été choisies parmi 117 lectures (`syllabes.py --longues`), une par une (`CHOISIES`) : la même mélodie, qui monte puis redescend, une demi-seconde pleine ; un second auditeur y entend une
+voyelle longue et aucune consonne. Huit prises de syllabes à la longueur ambiguë ont été retirées le même jour (`REFUSEES`) : dans une manche, on répond parfois à la longueur seule.
 
 ### Les noms des lettres : un mot, lu en entier (29 décembre)
 
@@ -425,6 +425,7 @@ Ce qu'aucun relecteur ne peut faire à notre place : écouter les sons (§ 6), e
 - L'écoute de tous les sons par une oreille compétente (§ 6).
 - La vérification du tracé par de vraies mains : trois dessins de l'utilisateur seulement pour l'instant (§ 9).
 - Badges propres à ce monde : pas commencés.
+- `آهِ`, l'exemple de `ه` seule : la voix principale le dit mal, même après douze essais (le juge et le second auditeur y entendent un « m », 31 décembre).
 
 ## 9. Le tracé : par où commencer, dans quel sens
 
