@@ -37,7 +37,7 @@ SYLLABES = {"c09.l04": 11, "c09.l05": 9, "c10.l03": 3}
 # Un point ou un petit signe dans les lettres latines : expliqué une fois, sur la page qui ouvre la manche où il arrive.
 LEGENDES = {
     "c06.l05": (None, [("حَ", "la gorge serrée"), ("عَ", "serrée, avec la voix")]),
-    "c08.l05": ("Un point dessous : la lettre est lourde.", [("صَ", None), ("طَ", None), ("ضَ", None), ("ظَ", None)]),
+    "c08.l05": ("Les quatre lettres lourdes portent un point dessous.", [("صَ", None), ("طَ", None), ("ضَ", None), ("ظَ", None)]),
 }
 
 # ---------------------------------------------------------------- les mots
@@ -70,7 +70,7 @@ MOTS = {
         آ : أَ إِ هَا لَا
         هُو : هُ هِي هَا نُو
         هِ : هَ هُ هِي إِ
-        أَبٌ : آبٌ أَدَبٌ أَبَى أُمٌّ
+        أَبٌ : أَبَدٌ أَدَبٌ أَبَى أُمٌّ
         أُمٌّ : أُمَّةٌ أَمْ أَمَلٌ هَمٌّ
         مَاءٌ : مَا مَالٌ سَمَاءٌ مَاتَ
         هُوَ : هِيَ هُمْ هَوَى هُنَا
