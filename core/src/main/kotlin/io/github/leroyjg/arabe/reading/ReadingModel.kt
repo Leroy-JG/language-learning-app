@@ -1,5 +1,6 @@
 package io.github.leroyjg.arabe.reading
 
+import io.github.leroyjg.arabe.arabic.ArabicScript
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -98,7 +99,10 @@ data class Sign(
     val samples: List<SignSample>,
     /** Vrai si on peut l'interroger à l'oreille. */
     val ear: Boolean = true,
-)
+) {
+    /** Ce qu'il fait dire, sans aucune lettre, quand la voix sait le dire seul (« a », « aaa ») ; sinon son premier exemple (« boun »). */
+    val sound: String get() = (samples.firstOrNull { it.ar.startsWith(ArabicScript.CIRCLE) } ?: samples.first()).ar
+}
 
 /** Un signe posé sur une lettre ou dans un mot court. */
 @Serializable

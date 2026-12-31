@@ -162,6 +162,8 @@ class ReadingPlannerTest {
             assertTrue(sounds("ya").let { it.size == 2 && it[0] in listOf("يَ", "يُ") && it[1] == "◌ِي" })
             assertEquals(1, sounds("ba").size)
         }
+        // Une voyelle non plus : « a », pas « ba ».
+        assertEquals(listOf("◌َ", "◌ِ", "◌ُ", "◌َا", "◌ِي", "◌ُو"), listOf("fatha", "kasra", "damma", "a_long", "i_long", "ou_long").map { course.sign(it)!!.sound })
         for (letter in course.letters.filter { it.id != "lamalif" }) for (form in letter.forms) for (sound in letter.soundsOf(form)) {
             assertEquals(setOf(letter.id), ReadingScript.needs(sound).filter { course.letter(it) != null }.toSet(), "${letter.name} : $sound")
         }

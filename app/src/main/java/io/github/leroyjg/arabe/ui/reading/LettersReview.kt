@@ -196,7 +196,8 @@ private fun LetterTile(letter: Letter, met: Boolean, mastery: Mastery?, onClick:
 private fun SignTile(sign: Sign, reading: Reading) {
     val scheme = MaterialTheme.colorScheme
     val ar = sign.samples.first().ar
-    Surface(onClick = { reading.play(ar) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
+    // Son nom, puis ce qu'il fait dire : « fatha », « a », sans la lettre qui le porte ici.
+    Surface(onClick = { reading.playAll(sign.nameSounds + sign.sound) }, shape = TileShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
         Column(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Script(ar, if (ar.length > 12) 18.sp else if (ar.length > 6) 22.sp else 30.sp)
             Prose(sign.arabicName ?: sign.name, style = MaterialTheme.typography.bodyMedium)
