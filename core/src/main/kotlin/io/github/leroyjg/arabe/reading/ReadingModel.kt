@@ -35,6 +35,8 @@ data class Letter(
     val forms: List<LetterForm>,
     /** Les syllabes qui font entendre son son. */
     val syllables: List<String>,
+    /** La voyelle longue qu'elle est aussi, dite seule (« ouou » pour `و`, « iii » pour `ي`). */
+    val vowel: String? = null,
     /** Mots courts qui commencent par elle (bouton « Dans un mot »). */
     val words: List<String> = emptyList(),
     /** Lettres au son proche, de la plus proche à la plus lointaine. */
@@ -50,8 +52,11 @@ data class Letter(
     /** Le son de son nom (« djîm ») dans [ReadingCourse.sounds]. */
     val nameSound: String get() = NAME + ar
 
-    /** Ce qu'on fait entendre pour [form] : son propre son si elle en a un (`إ` se dit toujours « i »), sinon une syllabe de la lettre. */
-    fun soundOf(form: LetterForm?, turn: Int = 0): String = form?.sound ?: syllables[turn.mod(syllables.size)]
+    /**
+     * Ce qu'on fait entendre pour [form], à la suite : son propre son si elle en a un (`إ` se dit toujours « i »), sinon une syllabe de la lettre ; puis la voyelle longue
+     * qu'elle est aussi. Jamais la consonne d'à côté : l'élève la prendrait pour le son de la lettre (« na » pour `ا`).
+     */
+    fun soundsOf(form: LetterForm? = null, turn: Int = 0): List<String> = listOfNotNull(form?.sound ?: syllables[turn.mod(syllables.size)], vowel)
 
     companion object {
         const val NAME = "nom:"
@@ -128,7 +133,9 @@ data class ReadingLesson(
     val introduces: List<String> = emptyList(),
     /** Cartes qui entrent dans Réviser à la fin de la leçon ([ReadingDeck]). */
     val cards: List<String> = emptyList(),
-    val screens: List<ReadingScreen>,
+    val screens: List<ReadingScreen> = emptyList(),
+    /** Une manche de 60 secondes ([LessonKind.SPEED]) : ses questions, à la place des écrans. */
+    val round: SpeedRound? = null,
 )
 
 @Serializable
@@ -138,7 +145,41 @@ enum class LessonKind {
     @SerialName("ear") EAR,
     @SerialName("read") READ,
     @SerialName("review") REVIEW,
+
+    /** Une manche de 60 secondes. */
+    @SerialName("speed") SPEED,
 }
+
+/** Une manche : soixante secondes, vingt questions d'un seul jeu. À chaque partie, l'app en change l'ordre et les réponses ([SpeedSession]). */
+@Serializable
+data class SpeedRound(val game: SpeedGame, val questions: List<SpeedQuestion>, val legend: SpeedLegend? = null)
+
+@Serializable
+enum class SpeedGame {
+    /** On entend une lettre, on touche celle qui l'écrit. */
+    @SerialName("letter") LETTER,
+
+    /** On voit une lettre, on touche son son. */
+    @SerialName("sound") SOUND,
+
+    /** On entend une syllabe ou un mot court, on touche son écriture parmi des voisines. */
+    @SerialName("word") WORD,
+}
+
+/** Une question : la bonne réponse, et au moins trois autres, de la plus trompeuse à la moins trompeuse. */
+@Serializable
+data class SpeedQuestion(val id: String, val right: SpeedAnswer, val others: List<SpeedAnswer>)
+
+/** Ce qui s'écrit ([ar]), se fait entendre ([sound]), et comment un Français écrirait ce son ([latin], et sa phonétique [ipa]). */
+@Serializable
+data class SpeedAnswer(val ar: String? = null, val sound: String? = null, val latin: String? = null, val ipa: String? = null)
+
+/** Des signes nouveaux dans les lettres latines (le point dessous), expliqués une fois, avant de jouer. */
+@Serializable
+data class SpeedLegend(val text: String? = null, val tiles: List<SpeedTile>)
+
+@Serializable
+data class SpeedTile(val sound: String, val latin: String, val ipa: String, val caption: String? = null)
 
 /** Un écran d'une leçon. [Exercise] : on y répond ; les autres montrent. */
 @Serializable

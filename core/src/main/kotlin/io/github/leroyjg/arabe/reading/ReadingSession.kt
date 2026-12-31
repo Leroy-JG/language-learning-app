@@ -34,7 +34,7 @@ class ReadingSession(private val screens: List<ReadingScreen>) {
     }
 }
 
-/** Durée prévue d'une leçon, en minutes : ce qu'un débutant met sur chaque sorte d'écran. */
+/** Durée prévue d'une leçon, en minutes : ce qu'un débutant met sur chaque sorte d'écran ; une manche dure une minute. */
 fun ReadingLesson.minutes(): Int = ((screens.sumOf(::seconds) + 59) / 60).coerceAtLeast(1)
 
 private fun seconds(screen: ReadingScreen): Int = when (screen) {

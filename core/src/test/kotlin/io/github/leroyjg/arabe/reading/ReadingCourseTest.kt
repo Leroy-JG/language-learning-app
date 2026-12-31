@@ -40,7 +40,10 @@ class ReadingCourseTest {
 
     @Test
     fun `chaque son découpé existe et chaque fichier sert`() {
-        val used = course.sounds.values.flatten()
+        // `ى` se dit comme `ا`, et `ة` comme `ت` : le même enregistrement.
+        val twins = mapOf("◌َى" to "◌َا", "ةٌ" to "تٌ")
+        twins.forEach { (one, other) -> assertEquals(course.sounds[other], course.sounds[one], one) }
+        val used = (course.sounds - twins.keys).values.flatten()
         assertEquals(used.size, used.toSet().size, "un fichier sert deux fois")
         val files = File(sounds, ReadingCourse.DIR).listFiles()!!.map { it.nameWithoutExtension }.toSet()
         assertEquals(files, used.toSet())
@@ -88,7 +91,92 @@ class ReadingCourseTest {
     @Test
     fun `une leçon tient en quelques minutes`() {
         // Dix minutes au plus, quand on écrit cinq fois chacune des formes de la lettre.
-        course.lessons.forEach { assertTrue(it.minutes() in 2..10, "${it.id} : ${it.minutes()} min") }
+        course.lessons.filter { it.round == null }.forEach { assertTrue(it.minutes() in 2..10, "${it.id} : ${it.minutes()} min") }
+        course.lessons.filter { it.round != null }.forEach { assertEquals(1, it.minutes(), it.id) }
+    }
+
+    // ------------------------------------------------------------ les manches de 60 secondes (demande de l'utilisateur, 31 décembre)
+
+    private val rounds get() = course.chapters.flatMap { c -> c.lessons.filter { it.round != null }.map { c.number to it } }
+
+    @Test
+    fun `des manches dès le chapitre 3, des mots dès le 4, et de plus en plus à la fin`() {
+        assertEquals(3, rounds.minOf { it.first })
+        assertEquals(4, rounds.filter { it.second.round!!.game == SpeedGame.WORD }.minOf { it.first })
+        val count = rounds.groupBy { it.first }.mapValues { it.value.size }
+        assertTrue((8..10).all { late -> (3..7).all { count.getValue(late) > count.getValue(it) } }, "$count")
+        for (chapter in 4..10) assertEquals(SpeedGame.entries.toSet(), rounds.filter { it.first == chapter }.map { it.second.round!!.game }.toSet(), "chapitre $chapter")
+        // Jamais la dernière leçon d'un chapitre : le bilan le reste, et une manche ne vient qu'après de quoi jouer.
+        course.chapters.forEach { c ->
+            assertEquals(LessonKind.REVIEW, c.lessons.last().kind, c.id)
+            c.lessons.zipWithNext { a, b -> assertFalse(a.round != null && b.round != null, "${a.id} et ${b.id}") }
+        }
+    }
+
+    /** « Il faut vraiment que la personne soit testée sur tous les caractères à la fin, plusieurs fois. » */
+    @Test
+    fun `les manches reviennent plusieurs fois sur chaque lettre, chaque forme et chaque signe`() {
+        val asked = rounds.flatMap { (_, l) -> l.round!!.questions.map { l.round!!.game to it.right } }
+        val needs = asked.map { (_, a) -> ReadingScript.needs(a.ar!!) }
+        for (letter in course.letters) {
+            // À l'oreille et à l'œil : jamais seulement dans un mot.
+            val alone = asked.filter { (game, a) -> game != SpeedGame.WORD && letter.forms.any { it.show == a.ar } }
+            if (letter.id != "lamalif") assertTrue(needs.count { letter.id in it } >= 10, "${letter.ar} : ${needs.count { letter.id in it }}")
+            assertTrue(alone.count { it.first == SpeedGame.LETTER } >= 3 && alone.count { it.first == SpeedGame.SOUND } >= 3, "${letter.ar} : ${alone.map { it.first }}")
+            for (form in letter.forms) assertTrue(asked.any { (_, a) -> a.ar == form.show }, "${letter.ar} ${form.id} n'est jamais demandée")
+        }
+        for (sign in listOf("fatha", "kasra", "damma", "a_long", "i_long", "ou_long", "tanwin_oun", "tanwin_an", "tanwin_in", "sukun")) {
+            assertTrue(needs.count { sign in it } >= 10, "$sign : ${needs.count { sign in it }}")
+        }
+    }
+
+    @Test
+    fun `dans une manche, une seule réponse est juste`() {
+        // Ce qui se dit pareil ne s'oppose jamais : ni `ا` et `ى`, ni `ة` et `ت` ; et `لا` montre un lâm et un alif.
+        val pairs = listOf(setOf("alif", "maqsura"), setOf("ta", "tamarbuta"), setOf("alif", "lamalif"), setOf("lam", "lamalif"))
+        fun letterOf(ar: String) = course.letters.firstOrNull { l -> l.forms.any { it.show == ar } || l.ar == ar }?.id
+        for ((_, lesson) in rounds) for (q in lesson.round!!.questions) {
+            val right = q.right
+            assertTrue(right !in q.others, q.id)
+            if (lesson.round!!.game == SpeedGame.SOUND) {
+                assertTrue(q.others.none { it.sound == right.sound || it.latin == right.latin || it.ipa == right.ipa }, q.id)
+                // Ni un autre son que cette lettre fait aussi : `و` est « wa » et « ouou ».
+                val letter = letterOf(right.ar!!)?.let { course.letter(it) } ?: continue
+                assertTrue(q.others.none { it.sound == letter.vowel || it.sound in letter.syllables && letter.id != "hamza" }, q.id)
+            } else {
+                val mine = letterOf(right.ar!!) ?: continue
+                q.others.forEach { o -> assertTrue(pairs.none { mine in it && letterOf(o.ar!!) in it }, "${q.id} : ${o.ar}") }
+            }
+        }
+    }
+
+    /** « La différence se joue à deux lettres, voire une. » */
+    @Test
+    fun `les mots d'une manche se ressemblent`() {
+        fun letters(ar: String) = ArabicScript.lettersOnly(ar)
+        fun distance(a: String, b: String): Int {
+            var row = IntArray(b.length + 1) { it }
+            a.forEachIndexed { i, x -> row = IntArray(b.length + 1).also { n -> n[0] = i + 1; b.forEachIndexed { j, y -> n[j + 1] = minOf(row[j + 1] + 1, n[j] + 1, row[j] + if (x == y) 0 else 1) } } }
+            return row.last()
+        }
+        for ((_, lesson) in rounds) if (lesson.round!!.game == SpeedGame.WORD) for (q in lesson.round!!.questions) {
+            q.others.forEach { assertTrue(distance(letters(q.right.ar!!), letters(it.ar!!)) <= 2, "${q.id} : ${q.right.ar} et ${it.ar}") }
+        }
+    }
+
+    @Test
+    fun `une manche laissée derrière soi ne ramène pas en arrière`() {
+        val lessons = course.lessons
+        val at = lessons.indexOfFirst { it.round != null }
+        val before = lessons.take(at).map { it.id }.toSet()
+        assertEquals(lessons[at], course.next(before), "juste après la leçon, la manche est la prochaine étape")
+        assertEquals(lessons[at + 1], course.next(before + lessons[at].id))
+        assertEquals(lessons[at + 2], course.next(before + lessons[at + 1].id), "sautée, elle ne revient pas")
+        assertEquals(at + 1, course.lessonsDone(before + lessons[at + 1].id))
+        val real = lessons.filter { it.round == null }.map { it.id }.toSet()
+        assertEquals(null, course.next(real))
+        assertTrue(course.chapters.all { course.finished(it, real) })
+        assertFalse(course.finished(course.chapters.first { c -> lessons[at] in c.lessons }, before + lessons[at].id))
     }
 
     /** Demande de l'utilisateur, 30 décembre : s'entraîner à écrire la lettre sous toutes ses formes, à différents moments. */

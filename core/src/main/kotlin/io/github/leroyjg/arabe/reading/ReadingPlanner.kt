@@ -23,11 +23,11 @@ data class SayQuestion(override val card: ReadingCard, override val stage: Readi
     val hint: Boolean get() = stage == ReadingStage.NEW && card.letter?.mouth != null
 }
 
-/** Entendre [sound], puis choisir ce qui l'écrit. La bonne réponse est [answer]. */
+/** Entendre [sounds] à la suite (« wa », puis « ouou »), puis choisir ce qui l'écrit. La bonne réponse est [answer]. */
 data class PickQuestion(
     override val card: ReadingCard,
     override val stage: ReadingStage,
-    val sound: String,
+    val sounds: List<String>,
     val answer: String,
     val choices: List<String>,
     /** « Dans un mot » : un mot court qui commence par la lettre, joué seulement si on le demande, écrit seulement après. */
@@ -38,7 +38,7 @@ data class PickQuestion(
 data class DrawQuestion(
     override val card: ReadingCard,
     override val stage: ReadingStage,
-    val sound: String,
+    val sounds: List<String>,
     val form: LetterForm,
     val word: String? = null,
 ) : ReadingQuestion
@@ -130,7 +130,7 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
         val others = sample.others.filter { known.canRead(it) }.take(if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3)
         // Après la toute première leçon, aucun autre signe à lui opposer : on le montre, à l'élève de le dire.
         if (others.isEmpty()) return SayQuestion(card, stage, sample.ar)
-        return PickQuestion(card, stage, sound = sample.ar, answer = sample.ar, choices = listOf(sample.ar) + others)
+        return PickQuestion(card, stage, sounds = listOf(sample.ar), answer = sample.ar, choices = listOf(sample.ar) + others)
     }
 
     private fun hearLetter(card: ReadingCard, letter: Letter, memory: ReviewCard, stage: ReadingStage, known: Known, random: Random): ReadingQuestion {
@@ -143,12 +143,12 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
         if (draw) {
             // Une autre forme à chaque passage : une lettre se connaît sous toutes ses formes.
             val form = forms[memory.reps % forms.size]
-            return DrawQuestion(card, stage, letter.soundOf(form, memory.reps), form, word)
+            return DrawQuestion(card, stage, letter.soundsOf(form, memory.reps), form, word)
         }
         val count = if (stage == ReadingStage.NEW && memory.reps <= 1) 1 else 3
         val others = rivals.take(count)
         val form = if (stage == ReadingStage.NEW && memory.reps <= 1) letter.forms.first() else forms[random.nextInt(forms.size)]
-        return PickQuestion(card, stage, letter.soundOf(form, memory.reps), answer = form.show, choices = listOf(form.show) + others.map { known.like(it, form) }, word = word)
+        return PickQuestion(card, stage, letter.soundsOf(form, memory.reps), answer = form.show, choices = listOf(form.show) + others.map { known.like(it, form) }, word = word)
     }
 
     /**

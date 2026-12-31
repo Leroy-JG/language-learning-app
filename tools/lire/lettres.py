@@ -14,9 +14,9 @@ ORPHELINES = "ادذرزو"
 ALPHABET = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split()
 
 
-def L(id, ar, nom, son, mots_formes, syllabes, mots="", pres="", dessin="", geste=None, repere=None, formes=None, garde_nom=False, a_part=None, nomme=None):
+def L(id, ar, nom, son, mots_formes, syllabes, mots="", pres="", dessin="", geste=None, repere=None, formes=None, garde_nom=False, a_part=None, nomme=None, voyelle=None):
     """[mots_formes] : un vrai mot par forme (seule début milieu fin ; seule fin pour une orpheline). [a_part] : ce qu'elle est, si elle
-    n'est pas une des 28 lettres. [nomme] : comment la phrase la nomme (« la hamza »)."""
+    n'est pas une des 28 lettres. [nomme] : comment la phrase la nomme (« la hamza »). [voyelle] : la voyelle longue qu'elle est aussi, dite seule (`و` et `ي`)."""
     if formes is None:
         noms = ("seule", "fin") if ar in ORPHELINES else ("seule", "debut", "milieu", "fin")
         montre = {"seule": ar, "debut": ar + T, "milieu": T + ar + T, "fin": T + ar}
@@ -25,20 +25,20 @@ def L(id, ar, nom, son, mots_formes, syllabes, mots="", pres="", dessin="", gest
             place = "seule, ou au début d'un mot" if ar in ORPHELINES and n == "seule" else "après une lettre qui l'attache" if ar in ORPHELINES else PLACES[n]
             formes.append(dict(id=n, show=montre[n], place=place, word=None if m == "-" else m, trace=f"{ar}.{n}"))
     d = dict(id=id, ar=ar, name=nom, called=nomme or f"la lettre {nom}", ipa=nom_api(id), rank=ALPHABET.index(ar) + 1 if ar in ALPHABET else None, aside=a_part, hint=repere, sound=son, gesture=geste, mouth=ar if geste else None, forms=formes,
-             syllables=syllabes.split(), words=mots.split(), near=pres.split(), look=dessin.split(), keepsName=garde_nom)
+             syllables=syllabes.split(), vowel=voyelle, words=mots.split(), near=pres.split(), look=dessin.split(), keepsName=garde_nom)
     return {k: v for k, v in d.items() if v not in (None, False) or k in ("id",)}
 
 
 LETTRES = [
     L("ba", "ب", "bâ'", "Le « b » de « bateau ».", "كِتَابٌ بَيْتٌ لَبَنٌ كَلْبٌ", "بَ بِ بُ", "بَيْنَ بَرْدٌ بَحْرٌ بَيْتٌ", "mim dal fa", "ta tha nun ya"),
-    L("alif", "ا", "alif", "Seule, elle n'a pas de son. Après une fatha, elle l'allonge : c'est une voyelle longue.", "دَارٌ بَابٌ", "بَا نَا لَا", "", "waw ya lam", "lam", garde_nom=True),
+    L("alif", "ا", "alif", "Seule, elle n'a pas de son. Après une fatha, elle l'allonge : c'est une voyelle longue.", "دَارٌ بَابٌ", "◌َا", "", "waw ya lam", "lam", garde_nom=True),
     L("lam", "ل", "lâm", "Le « l » de « lune ».", "رَسُولٌ لَبَنٌ قَلَمٌ جَمَلٌ", "لَ لِ لُ", "لَا لَبَنٌ لَقَبٌ", "nun ra dal", "alif kaf"),
     L("nun", "ن", "noûn", "Le « n » de « nuage ».", "لَوْنٌ نَارٌ بِنْتٌ عَيْنٌ", "نَ نِ نُ", "نَارٌ نَفَرٌ نَسَبٌ", "mim lam dal", "ba ta tha ya"),
     L("mim", "م", "mîm", "Le « m » de « maman ».", "يَوْمٌ مَسْجِدٌ شَمْسٌ قَلَمٌ", "مَ مِ مُ", "مَاءٌ مَنْ مَالٌ", "nun ba lam", "waw ha fa"),
     L("dal", "د", "dâl", "Le « d » de « dune ».", "دِيكٌ يَدٌ", "دَ دِ دُ", "دَرْسٌ دَلَّ دَفَعَ", "dad ta dhal ba", "dhal ra waw"),
     L("ta", "ت", "tâ'", "Le « t » de « tapis ».", "صَوْتٌ تَاجِرٌ كِتَابٌ بِنْتٌ", "تَ تِ تُ", "تَبِعَ تَعَبٌ تَمْرٌ تَلَا تِينٌ", "tta dal tha", "tha ba nun ya"),
-    L("waw", "و", "wâw", "Le « ou » de « oui ». Elle peut aussi être une voyelle longue.", "وَلَدٌ ثَوْبٌ", "وَ وِ وُ", "وَقْتٌ وَرَقٌ وَادٍ", "fa ba mim", "ra zay qaf fa"),
-    L("ya", "ي", "yâ'", "Le « y » de « yaourt ». Elle peut aussi être une voyelle longue.", "شَايٌ يَدٌ بَيْتٌ كُرْسِيٌّ", "يَ يُ يَا", "يَدٌ يَوْمٌ", "lam nun jim", "maqsura ba ta"),
+    L("waw", "و", "wâw", "Le « ou » de « oui ». Elle peut aussi être une voyelle longue.", "وَلَدٌ ثَوْبٌ", "وَ وِ وُ", "وَقْتٌ وَرَقٌ وَادٍ", "fa ba mim", "ra zay qaf fa", voyelle="◌ُو"),
+    L("ya", "ي", "yâ'", "Le « y » de « yaourt ». Elle peut aussi être une voyelle longue.", "شَايٌ يَدٌ بَيْتٌ كُرْسِيٌّ", "يَ يُ", "يَدٌ يَوْمٌ", "lam nun jim", "maqsura ba ta", voyelle="◌ِي"),
     L("ra", "ر", "râ'", "Un « r » roulé, comme en espagnol ou en italien.", "رَجُلٌ قَمَرٌ", "رَ رِ رُ", "رَأْسٌ رَقْمٌ رَجَعَ", "ghayn lam dal", "zay waw dal",
       geste="La pointe de la langue tape une fois, très vite, juste derrière les dents du haut."),
     L("sin", "س", "sîn", "Le « s » de « soleil ».", "دَرْسٌ سَرِيرٌ مَسْجِدٌ شَمْسٌ", "سَ سِ سُ", "سَيْفٌ سَنَةٌ سَهْلٌ", "sad tha shin zay", "shin sad"),
@@ -79,11 +79,11 @@ LETTRES = [
               dict(id="madda", show="آ", place="avec un « a » long : une madda sur un {ar|ا}", word="آخَرُ", sound="آ", trace="آ.seule"),
               dict(id="waw", show="ؤ", place="posée sur un {ar|و}", word="سُؤَالٌ", sound="أَ", trace="ؤ.seule"),
               dict(id="ya", show="ئ" + T, place="posée sur le corps d'un {ar|ي}, sans ses points", word="طَائِرَةٌ", sound="إِ", trace="ئ.debut")]),
-    L("tamarbuta", "ة", "tâ' marboûta", "Elle se dit « t », comme {ar|ت}. Si l'on s'arrête sur le mot, il ne reste qu'un léger souffle.", "", "سَمَكَةٌ بَقَرَةٌ شَجَرَةٌ", "", "ha maqsura", "ha ta",
+    L("tamarbuta", "ة", "tâ' marboûta", "Elle se dit « t », comme {ar|ت}. Si l'on s'arrête sur le mot, il ne reste qu'un léger souffle.", "", "ةٌ", "", "ha maqsura", "ha ta",
       garde_nom=True, nomme="la tâ' marboûta", a_part="Ce n'est pas une lettre de plus : c'est un {ar|ت} de fin de mot.",
       formes=[dict(id="seule", show="ة", place="à la fin d'un mot, après une orpheline", word="بَقَرَةٌ", trace="ة.seule"),
               dict(id="fin", show=T + "ة", place="à la fin d'un mot, attachée", word="سَمَكَةٌ", trace="ة.fin")]),
-    L("maqsura", "ى", "alif maqsoûra", "Un « a » long, à la fin d'un mot. Elle ressemble à {ar|ي}, sans les points.", "", "عَلَى إِلَى هَدَى", "", "ya tamarbuta", "ya", garde_nom=True, nomme="l'alif maqsoûra", a_part="Ce n'est pas une lettre de plus : c'est un alif de fin de mot.",
+    L("maqsura", "ى", "alif maqsoûra", "Un « a » long, à la fin d'un mot. Elle ressemble à {ar|ي}, sans les points.", "", "◌َى", "", "ya tamarbuta", "ya", garde_nom=True, nomme="l'alif maqsoûra", a_part="Ce n'est pas une lettre de plus : c'est un alif de fin de mot.",
       formes=[dict(id="seule", show="ى", place="à la fin d'un mot, après une orpheline", word="هَدَى", trace="ى.seule"),
               dict(id="fin", show=T + "ى", place="à la fin d'un mot, attachée", word="عَلَى", trace="ى.fin")]),
     L("lamalif", "لا", "lâm-alif", "{ar|ل} et {ar|ا} écrits ensemble : « l » avec un « a » long.", "", "لَا", "", "lam alif kaf", "kaf alif", garde_nom=True, nomme="lâm-alif", a_part="Ce n'est pas une lettre de plus : ce sont lâm et alif, écrits ensemble.",
@@ -135,6 +135,12 @@ def breve(voyelle, autres, longue, lettres=CONS):
     return [une, dict(ar=CERCLE + voyelle, others=[CERCLE + a for a in autres])] + suite
 
 
+def tenue(voyelle, autres):
+    """Une voyelle longue : sur une lettre, puis seule de temps en temps, comme les brèves."""
+    une, *suite = syll(voyelle, autres)
+    return [une, dict(ar=CERCLE + voyelle, others=[CERCLE + a for a in autres])] + suite
+
+
 def mots(texte):
     """« mot autre autre | mot autre autre »"""
     out = []
@@ -148,12 +154,12 @@ SIGNES = [
     S("fatha", "« a »", "la fatha", "Un petit trait au-dessus : « a », une voyelle courte.", breve(A, [U, I], A + "ا"), api="a"),
     S("kasra", "« i »", "la kasra", "Un petit trait dessous : « i », une voyelle courte.", breve(I, [A, U], I + "ي", CONS.replace("ي", "")), api="i"),
     S("damma", "« ou »", "la damma", "Une petite boucle au-dessus : « ou », une voyelle courte. Jamais « u ».", breve(U, [A, I], U + "و"), api="u"),
-    S("a_long", "« a » long", "le madd par alif", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", syll(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
+    S("a_long", "« a » long", "le madd par alif", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", tenue(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
     S("tanwin_oun", "« oun »", "dammatayn", "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
     S("sukun", "pas de voyelle", "le soukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",
       mots("مَنْ/مَنَ/مَنُ | مِنْ/مِنَ/مِنُ | بِنْتٌ/بِنَتٌ/بِنُتٌ | بَلْ/بَلَ/بَلُ | لَمْ/لَمَ/لَمُ | كَمْ/كَمَ/كَمُ | عَنْ/عَنَ/عَنُ | قَدْ/قَدَ/قَدُ")),
-    S("ou_long", "« ou » long", "le madd par wâw", "Une damma, puis {ar|و} sans signe : une voyelle longue.", syll(U + "و", [U, A + "ا", I + "ي"]), api="uː"),
-    S("i_long", "« i » long", "le madd par yâ'", "Une kasra, puis {ar|ي} sans signe : une voyelle longue.", syll(I + "ي", [I, A + "ا", U + "و"]), api="iː"),
+    S("ou_long", "« ou » long", "le madd par wâw", "Une damma, puis {ar|و} sans signe : une voyelle longue.", tenue(U + "و", [U, A + "ا", I + "ي"]), api="uː"),
+    S("i_long", "« i » long", "le madd par yâ'", "Une kasra, puis {ar|ي} sans signe : une voyelle longue.", tenue(I + "ي", [I, A + "ا", U + "و"]), api="iː"),
     S("ay", "« aï »", None, "Une fatha, puis {ar|ي} avec un soukoûn : « aï », comme dans « ail ».",
       mots("بَيْتٌ/بِيتٌ/بَاتٌ/بُوتٌ | لَيْسَ/لِيسَ/لَاسَ/لُوسَ | سَيْفٌ/سِيفٌ/سَافٌ/سُوفٌ | عَيْنٌ/عِينٌ/عَانٌ/عُونٌ | ضَيْفٌ/ضِيفٌ/ضَافٌ/ضُوفٌ"), api="aj"),
     S("aw", "« aou »", None, "Une fatha, puis {ar|و} avec un soukoûn : « aou », dit d'un trait.",

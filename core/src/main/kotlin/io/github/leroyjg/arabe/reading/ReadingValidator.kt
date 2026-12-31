@@ -27,7 +27,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
             names.filterNot { hasAudio(ReadingSounds.path(it)) }.forEach { issue("sons.json", "$key : le son $it manque") }
         }
         unique("chapitres", course.chapters.map { it.id } + course.lessons.map { it.id })
-        unique("écrans", course.lessons.flatMap { l -> l.screens.map { it.id } })
+        unique("écrans", course.lessons.flatMap { l -> l.screens.map { it.id } + l.round?.questions.orEmpty().map { it.id } })
         course.chapters.forEachIndexed { i, c -> if (c.number != i + 1) issue(c.id, "numéro ${c.number}, attendu ${i + 1}") }
         val taught = course.lessons.flatMap { it.introduces }
         unique("introduces", taught)
@@ -61,7 +61,11 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
             }
         }
         sound(where, l.nameSound)
-        l.syllables.forEach { sound(where, it) }
+        (l.syllables + listOfNotNull(l.vowel)).forEach {
+            sound(where, it)
+            // « na » pour `ا` : l'élève prendrait le « n » pour le son de la lettre.
+            if ((ReadingScript.needs(it).filter { id -> course.letter(id) != null } - l.id - if (l.id == "lamalif") setOf("lam", "alif") else emptySet()).isNotEmpty()) issue(where, "$it fait entendre une autre lettre")
+        }
         l.words.forEach { w ->
             if (!wordAudio(w)) issue(where, "mot sans son : $w")
             if (firstSound(w) != l.id) issue(where, "$w ne commence pas par ${l.ar}")
@@ -102,11 +106,49 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
                 card.family !in known -> issue(lesson.id, "carte trop tôt : $key")
             }
         }
+        if ((lesson.kind == LessonKind.SPEED) != (lesson.round != null)) issue(lesson.id, "une manche a ses questions, et elle seule")
+        if (lesson.round != null) {
+            if (lesson.screens.isNotEmpty() || lesson.introduces.isNotEmpty() || lesson.cards.isNotEmpty()) issue(lesson.id, "une manche ne montre rien de nouveau")
+            round(lesson.id, lesson.round)
+            return
+        }
         if (lesson.screens.size !in LESSON_SIZE) issue(lesson.id, "${lesson.screens.size} écrans")
         if (lesson.screens.none { it is ReadingExercise }) issue(lesson.id, "aucune question")
         lesson.screens.forEach { screen ->
             if (!screen.id.startsWith("${lesson.id}#")) issue(screen.id, "l'id doit commencer par ${lesson.id}#")
             screen(screen)
+        }
+    }
+
+    /** Une manche : vingt questions, rien de nouveau à lire, et jamais deux réponses qu'on pourrait prendre l'une pour l'autre. */
+    private fun round(where: String, round: SpeedRound) {
+        if (round.questions.size != SpeedSession.QUESTIONS) issue(where, "${round.questions.size} questions")
+        unique(where, round.questions.map { "${it.right.ar} ${it.right.sound}" })
+        round.legend?.let { legend ->
+            legend.text?.let { text(where, it) }
+            legend.tiles.forEach {
+                sound(where, it.sound)
+                phonetic(where, it.ipa)
+            }
+        }
+        round.questions.forEach { q ->
+            if (!q.id.startsWith("$where#")) issue(q.id, "l'id doit commencer par $where#")
+            val answers = listOf(q.right) + q.others
+            if (answers.size < SpeedSession.CHOICES) issue(q.id, "${answers.size} réponses")
+            if (q.right.sound == null || q.right.ar == null) issue(q.id, "la bonne réponse s'écrit et s'entend")
+            q.right.sound?.let { sound(q.id, it) }
+            answers.mapNotNull { it.ar }.forEach { readable(q.id, it) }
+            if (round.game == SpeedGame.SOUND) {
+                // Chaque case se lit, se fait entendre, et ne ressemble à aucune autre.
+                answers.forEach { a ->
+                    a.sound?.let { sound(q.id, it) } ?: issue(q.id, "une réponse sans son")
+                    if (a.latin.isNullOrBlank() || a.ipa == null) issue(q.id, "une réponse sans lecture") else phonetic(q.id, a.ipa)
+                }
+                unique(q.id, answers.mapNotNull { it.latin })
+                unique(q.id, answers.mapNotNull { it.ipa })
+            } else {
+                unique(q.id, answers.map { it.ar.orEmpty() })
+            }
         }
     }
 

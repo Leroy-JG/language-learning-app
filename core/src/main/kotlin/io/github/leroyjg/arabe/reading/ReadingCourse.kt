@@ -36,8 +36,16 @@ class ReadingCourse(
     fun lesson(id: String): ReadingLesson? = lessonsById[id]
     fun chapterOf(lessonId: String): ReadingChapter? = chapterOf[lessonId]
 
-    /** La prochaine leçon : la première pas encore faite, ou null quand tout est fait. */
-    fun next(completed: Set<String>): ReadingLesson? = lessons.firstOrNull { it.id !in completed }
+    /**
+     * La prochaine leçon : la première pas encore faite, ou null quand tout est fait. Une manche laissée derrière soi ne ramène jamais en arrière : elle reste à jouer sur le chemin.
+     */
+    fun next(completed: Set<String>): ReadingLesson? {
+        val reached = lessons.indexOfLast { it.id in completed && it.round == null }
+        return lessons.withIndex().firstOrNull { (i, l) -> l.id !in completed && (l.round == null || i > reached) }?.value
+    }
+
+    /** Toutes les leçons de [chapter] sont-elles faites ? Les manches n'y comptent pas : on joue si l'on veut. */
+    fun finished(chapter: ReadingChapter, completed: Set<String>): Boolean = chapter.lessons.all { it.round != null || it.id in completed }
 
     /** Les 28 lettres, dans l'ordre de l'alphabet. */
     val alphabet: List<Letter> = letters.filter { it.rank != null }.sortedBy { it.rank }
@@ -51,8 +59,8 @@ class ReadingCourse(
     /** Les lettres (et formes à part) vues jusqu'à la leçon [lessonId], elle comprise. */
     fun metUpTo(lessonId: String): Set<String> = lessons.take(lessons.indexOfFirst { it.id == lessonId } + 1).flatMap { it.introduces }.filter { it in lettersById }.toSet()
 
-    /** Combien de leçons de ce cours sont faites : l'accueil et Réviser s'ouvrent peu à peu. */
-    fun lessonsDone(completed: Set<String>): Int = lessons.count { it.id in completed }
+    /** Combien de leçons de ce cours sont faites, sans compter les manches : l'accueil et Réviser s'ouvrent peu à peu. */
+    fun lessonsDone(completed: Set<String>): Int = lessons.count { it.round == null && it.id in completed }
 
     companion object {
         /** Dossier du cours dans le contenu. */

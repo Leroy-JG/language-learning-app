@@ -59,7 +59,7 @@ def chapitre_1() -> Chapitre:
     l.lis("لَ", "بِ", "لُ", "نِ")
 
     l = c.lecon("La lettre alif, le « a » qui dure", "letter", "ا", "alif a_long lamalif")
-    l.lettre("alif", "بَا نَا", "Un simple trait debout.")
+    l.lettre("alif", "◌َا بَا نَا", "Un simple trait debout.")
     l.note("Voyelle courte, voyelle longue", "La fatha toute seule est une voyelle courte. Avec un alif ({ar|ا}) juste après, c'est une voyelle longue, le madd : elle dure deux fois plus longtemps. En arabe, cela peut changer le mot.",
            [("بَ", "« ba », voyelle courte"), ("بَا", "« bâ », voyelle longue")])
     l.pareil("بَ", "بَا", "Le second a une voyelle longue : il a un alif ({ar|ا}).")
@@ -235,7 +235,7 @@ def chapitre_3() -> Chapitre:
     c = Chapitre(3, "Les voyelles longues", "Lire {ar|وَلَدٌ}, « un garçon », et {ar|بَيْتٌ}, « une maison ».")
 
     l = c.lecon("La lettre wâw, le « ou » qui dure", "letter", "و", "waw ou_long")
-    l.lettre("waw", "وَ وِ وُ", "Une petite boucle et une queue sous la ligne.")
+    l.lettre("waw", "وَ وِ وُ ◌ُو", "Une petite boucle et une queue sous la ligne.")
     l.trace("waw")
     l.formes("waw", "Elle ne s'attache qu'à la lettre d'avant.")
     l.trace("waw", "fin")
@@ -259,7 +259,7 @@ def chapitre_3() -> Chapitre:
     l.trace("waw", memoire=True)
 
     l = c.lecon("La lettre yâ', le « i » qui dure", "letter", "ي", "ya i_long")
-    l.lettre("ya", "يَ يُ", "Un serpent qui passe sous la ligne, avec deux points dessous.")
+    l.lettre("ya", "يَ يُ ◌ِي", "Un serpent qui passe sous la ligne, avec deux points dessous.")
     l.trace("ya")
     l.formes("ya", "Attachée à la suivante, elle devient une petite dent : seuls ses deux points, dessous, la font reconnaître.")
     l.trace("ya", "debut milieu fin")

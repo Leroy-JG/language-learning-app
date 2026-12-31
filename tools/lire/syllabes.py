@@ -132,6 +132,7 @@ def utiles() -> list[tuple[str, str, str, str]]:
             yield from valeurs(y)
 
     dites = {v for f in (sons.ASSETS / "content/lire").glob("*.json") if f.name != "sons.json" for v in valeurs(json.loads(f.read_text(encoding="utf-8")))}
+    dites |= {sons.COMME[d] for d in dites & sons.COMME.keys()}
     return [(f"{nom}-{v}", l, son, v) for nom, l, son in sons.LETTRES for v in (*sons.BREVES, *sons.LONGUES, *sons.TANWIN) if ecrit(l, v) in dites]
 
 
@@ -190,6 +191,10 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
 
 # ---------------------------------------------------------------- le choix
 
+# Les voyelles longues seules, choisies une par une parmi 117 lectures (31 décembre) : trois « chants » pareils, qui montent puis redescendent, d'une demi-seconde pleine. Le second
+# auditeur y entend une voyelle longue et aucune consonne ; `voy-uu.nue`, la mieux notée par le calcul, tirait vers « ô ». Le creux que `creux` relève dans « iii » n'en est pas un :
+# le son grave de la voix y passe sous le filtre.
+CHOISIES = {"voy-aa": "voy-aa.api-double.-45", "voy-ii": "voy-ii.api-double.-45", "voy-uu": "voy-uu.tres-etiree.-35"}
 # Écartées : la syllabe fermée par une hamza (« بَأْ », sèche et criée) ou par un « h » (« بَهْ », qu'on entend).
 ECARTEES = {"fermee", "api-fermee", "souffle", "cri"}
 # Les seconds auditeurs (deux petits modèles gratuits, qui ne savent pas quelle syllabe ils entendent) y entendent une autre voyelle que la bonne.
@@ -413,16 +418,17 @@ def garder() -> int:
 def ecrire(par_nom: dict[str, list[dict]]) -> int:
     index = {"nom:" + l: [f] for l, f in sons.noms().items()}
     faits, manque = {}, []
-    for nom, l, v in [(f"voy-{v}", "", v) for v in sons.BREVES] + [(f, l, v) for f, l, _, v in utiles()]:
-        gardees = choisir(par_nom[nom], combien(l or "ا", v))
-        if not gardees or rejet(gardees[0]):
+    for nom, l, v in [(f"voy-{v}", "", v) for v in (*sons.BREVES, *sons.LONGUES)] + [(f, l, v) for f, l, _, v in utiles()]:
+        gardees = [m for m in par_nom[nom] if m["prise"] == CHOISIES[nom]] if nom in CHOISIES else choisir(par_nom[nom], combien(l or "ا", v))
+        if not gardees or nom not in CHOISIES and rejet(gardees[0]):
             manque.append(nom)
-        cle = ecrit(l, v) if l else sons.SEULES[v]
+        cle = ecrit(l, v) if l else (sons.SEULES | sons.LONGUES_SEULES)[v]
         for i, m in enumerate(gardees, 1):
             f = f"{nom}{i if len(gardees) > 1 else ''}"
             shutil.copyfile(m["f"], sons.DOSSIER / f"{f}.webm")
             index.setdefault(cle, []).append(f)
             faits[f] = {"lecture": m["prise"], "voyelle_ms": round(m["voyelle"] * 1000), "score": round(score(m), 2)}
+    index |= {autre: index[son] for autre, son in sons.COMME.items()}
     gardes = {f for fichiers in index.values() for f in fichiers}
     for f in sons.DOSSIER.glob("*.webm"):
         if f.stem not in gardes:

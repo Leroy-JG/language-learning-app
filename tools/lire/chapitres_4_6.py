@@ -176,7 +176,7 @@ def chapitre_5() -> Chapitre:
     l.trace("ha", memoire=True)
 
     l = c.lecon("La tâ' marboûta, à la fin des mots", "letter", "ة", "tamarbuta")
-    l.lettre("tamarbuta", "سَمَكَةٌ", "Le corps de hâ' ({ar|ه}), avec les deux points de tâ' ({ar|ت}).")
+    l.lettre("tamarbuta", "ةٌ سَمَكَةٌ", "Le corps de hâ' ({ar|ه}), avec les deux points de tâ' ({ar|ت}).")
     l.note("Seulement à la fin", "On ne la trouve qu'au bout d'un mot, après une fatha ou un alif. Elle se dit « t ». Si l'on s'arrête dessus, il ne reste qu'un léger souffle.", [("سَنَةٌ", "« sanatoun »"), ("سَمَكَةٌ", "« samakatoun »")])
     l.formes("tamarbuta")
     l.trace("tamarbuta", "seule fin")
@@ -191,7 +191,7 @@ def chapitre_5() -> Chapitre:
     l.lis("سَمَكَةٌ", "سَيَّارَةٌ", "مَدْرَسَةٌ")
 
     l = c.lecon("L'alif maqsoûra, un « a » sans points", "letter", "ى", "maqsura")
-    l.lettre("maqsura", "إِلَى", "Le corps de yâ' ({ar|ي}), sans ses points.")
+    l.lettre("maqsura", "◌َى إِلَى", "Le corps de yâ' ({ar|ي}), sans ses points.")
     l.note("Encore une voyelle longue", "À la fin de certains mots, ce n'est pas un alif ({ar|ا}) qui allonge la fatha, mais {ar|ى}. Le son est le même.", [("إِلَى", "« ilâ »"), ("مَتَى", "« matâ »")])
     l.formes("maqsura")
     l.trace("maqsura", "seule fin")
