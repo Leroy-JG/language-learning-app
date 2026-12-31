@@ -42,6 +42,8 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
   (manches, mots de la fenêtre du jour), garde exactement sa taille : `ReadingPrefs.drawn()`, avec `firstBaselineAt` pour la poser sur une ligne. Les lettres du clavier
   suivent la largeur de leurs touches, qu'elles remplissent déjà. Un tableau trop étroit (19 sur 2 214, à 360 points de large) garde l'arabe sans ces 2 points, plutôt que de
   rapetisser aussi le français ou de défiler (`TipTable`). Un mot arabe ne se coupe jamais en deux : trop large, il rapetisse (`shrinkToFit`, `FitArabicText`).
+  Une lettre seule dans un rond se place par sa ligne d'écriture (`centeredByLine`, `ReadingHome.kt`) : Android laisse au-dessus d'un texte arabe une marge que l'aperçu sur
+  ordinateur n'a pas, et la première lettre de « Lire l'arabe » tombait de 36 points sous le milieu de son rond.
 - **Écouter** : `ListenButtons`, partout pareil : le haut-parleur, un rond du vert de Loura et, à côté d'un **mot ou d'un groupe de mots**,
   une **tortue** qui le répète au ralenti (0,62 fois la vitesse normale, `AudioPlayer.SLOW_RATE` ; 5 % plus long qu'au départ, à sa demande). **Jamais de tortue à côté d'une
   phrase** (exemples, dialogues, énoncés) **ni dans un exercice d'écoute** (« Écris ce que tu entends », « Écoute et choisis », un

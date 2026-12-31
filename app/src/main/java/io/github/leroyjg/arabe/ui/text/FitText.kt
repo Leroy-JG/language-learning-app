@@ -10,6 +10,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
@@ -153,12 +155,13 @@ fun OneLineText(text: String, style: TextStyle, modifier: Modifier = Modifier, c
     }
 }
 
-/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. */
+/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. Sa ligne d'écriture reste connue de qui le place. */
 fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
     val word = text.minIntrinsicWidth(Constraints.Infinity)
     val scale = if (constraints.hasBoundedWidth && word > constraints.maxWidth) constraints.maxWidth / word.toFloat() else 1f
     val placed = text.measure(if (scale == 1f) constraints else Constraints(maxWidth = word))
-    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt()) {
+    val line = if (scale == 1f) emptyMap() else mapOf<AlignmentLine, Int>(FirstBaseline to (placed[FirstBaseline] * scale).roundToInt())
+    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt(), line) {
         if (scale == 1f) placed.place(0, 0) else placed.placeWithLayer(0, 0) {
             scaleX = scale
             scaleY = scale

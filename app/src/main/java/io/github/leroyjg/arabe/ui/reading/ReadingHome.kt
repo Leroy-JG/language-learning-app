@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,6 +51,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -57,8 +61,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -87,6 +93,7 @@ import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.rememberLearnerDay
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
@@ -184,7 +191,7 @@ private fun FirstCard(lesson: ReadingLesson, modifier: Modifier = Modifier, onSt
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), shadowElevation = 3.dp, modifier = modifier.widthIn(max = 420.dp).fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 24.dp, vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Medal(172.dp) { LessonGlyph(lesson, 92) }
+            Medal(172.dp) { LessonGlyph(lesson, 92, middle = 0.1f) }
             Text(stringResource(R.string.reading_step_first), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
             MetaLine(durationText(lesson.minutes()), style = MaterialTheme.typography.bodyLarge)
             LouraButton(stringResource(R.string.reading_start), onClick = onStart, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
@@ -258,6 +265,13 @@ private fun FinishedCard(due: Int, onStartReview: () -> Unit, onOpenCourses: () 
     }
 }
 
+/** La largeur de la place d'une lettre dans l'alphabet : à places égales, les plus larges se toucheraient. */
+private fun placeOf(letter: String): Float = when (letter) {
+    "س", "ش", "ص", "ض" -> 1.35f
+    "ا", "د", "ذ", "ر", "ز", "و" -> 0.85f
+    else -> 1f
+}
+
 /** Les 28 places de l'alphabet : une lettre déjà vue est à la sienne, les autres sont encore des points. */
 @Composable
 private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
@@ -268,14 +282,19 @@ private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
             pluralStringResource(R.plurals.reading_letters_seen, known.size, known.size),
             style = MaterialTheme.typography.titleMedium,
         )
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        // Un dessin : la taille des lettres suit la largeur, pas les réglages.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) {
             Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
-                Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    course.alphabet.chunked(ReadingCourse.LETTERS_IN_ALPHABET / 2).forEach { row ->
-                        Row(Modifier.fillMaxWidth()) {
-                            row.forEach { letter ->
-                                Box(Modifier.weight(1f).height(42.dp), contentAlignment = Alignment.Center) {
-                                    if (letter in known) Script(letter.ar, 21.sp, color = AppTheme.colors.accent) else CalamDot(scheme.outlineVariant, size = 8.dp)
+                BoxWithConstraints(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+                    val half = ReadingCourse.LETTERS_IN_ALPHABET / 2
+                    val size = with(LocalDensity.current) { minOf(23.dp, maxWidth / half).toSp() }
+                    Column {
+                        course.alphabet.chunked(half).forEach { row ->
+                            Row(Modifier.fillMaxWidth()) {
+                                row.forEach { letter ->
+                                    Box(Modifier.weight(placeOf(letter.ar)).height(42.dp), contentAlignment = Alignment.Center) {
+                                        if (letter in known) Script(letter.ar, size, Modifier.centeredByLine(size * 0.2f), color = AppTheme.colors.accent) else CalamDot(scheme.outlineVariant, size = 8.dp)
+                                    }
                                 }
                             }
                         }
@@ -345,16 +364,32 @@ private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, si
     }
 }
 
-/** Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre, le sablier d'une manche ou le drapeau du bilan. */
+/**
+ * Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre, le sablier d'une manche ou le drapeau du bilan. Le milieu d'une
+ * lettre est à [middle] au-dessus de sa ligne d'écriture, en part de sa taille : 0,2 en moyenne, 0,1 pour `ب`.
+ */
 @Composable
-fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false) {
+fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false, middle: Float = 0.2f) {
     val badge = lesson.badge
     val alpha = if (faded) 0.55f else 1f
     when {
-        badge != null -> Script(badge, (if (badge.length > 3) size * 0.62f else size.toFloat()).sp, color = (if (faded) MaterialTheme.colorScheme.onSurface else AppTheme.colors.accent).copy(alpha = alpha))
+        badge != null -> {
+            val letter = (if (badge.length > 3) size * 0.62f else size.toFloat()).sp
+            val color = if (faded) MaterialTheme.colorScheme.onSurface else AppTheme.colors.accent
+            Script(badge, letter, Modifier.centeredByLine(LocalReadingPrefs.current.arabicSize(letter) * middle), color = color.copy(alpha = alpha))
+        }
         lesson.kind == LessonKind.REVIEW -> LouraFlag(size = (size * 1.25f).dp)
         else -> LouraIcon(if (lesson.kind == LessonKind.EAR) LouraIcon.HEADPHONES else if (lesson.kind == LessonKind.SPEED) LouraIcon.SANDGLASS else LouraIcon.BOOK, size = (size * 1.15f).dp, tint = if (faded) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha) else Color.Unspecified)
     }
+}
+
+/**
+ * Centre une lettre par sa ligne d'écriture, posée [below] sous le milieu : Android laisse au-dessus d'un texte une marge qui le ferait tomber trop bas
+ * dans son rond.
+ */
+private fun Modifier.centeredByLine(below: TextUnit): Modifier = layout { text, constraints ->
+    val placed = text.measure(Constraints(maxWidth = constraints.maxWidth))
+    layout(placed.width, 0) { placed.place(0, below.roundToPx() - placed[FirstBaseline]) }
 }
 
 /** La petite fenêtre d'une leçon touchée sur le chemin. */
