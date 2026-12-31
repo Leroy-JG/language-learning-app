@@ -5,30 +5,22 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -44,8 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ContentState
@@ -57,8 +47,11 @@ import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.MetaLine
+import io.github.leroyjg.arabe.ui.PageWindow
 import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.home.durationText
+import io.github.leroyjg.arabe.ui.rememberDayWindow
+import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
@@ -67,60 +60,29 @@ import kotlinx.coroutines.delay
  * nouveau jour, les lettres des fois d'avant à revoir.
  */
 
-/** Une petite fenêtre : une page de cahier en haut, puis le texte et les boutons. */
-@Composable
-private fun PageWindow(onDismiss: () -> Unit, page: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(28.dp), color = scheme.surface, modifier = Modifier.widthIn(max = 420.dp)) {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Box(Modifier.fillMaxWidth().background(scheme.background)) { page() }
-                Column(
-                    Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    content = content,
-                )
-            }
-        }
-    }
-}
-
 // ---------------------------------------------------------------- chaque nouveau jour
 
 /** Combien de lettres au plus tiennent sur la ligne d'écriture de la fenêtre. */
 private const val LETTERS_SHOWN = 5
 
 /**
- * À la première ouverture de chaque nouveau jour, à l'horloge du téléphone : les lettres des fois d'avant, à revoir. Une seule fois par
- * jour ; rien le jour de la première leçon, ni s'il n'y a rien à revoir.
+ * À la première ouverture de chaque nouvelle journée ([rememberDayWindow]) : les lettres des fois d'avant, à revoir. Rien le jour de la
+ * première leçon, ni s'il n'y a rien à revoir.
  */
 @Composable
 fun DailyReview(onStart: () -> Unit) {
     val container = LocalAppContainer.current
-    val settings by container.settings.state.collectAsStateWithLifecycle()
     val course by container.content.reading.collectAsStateWithLifecycle()
     val content by container.content.state.collectAsStateWithLifecycle()
     val cards by container.review.cards.collectAsStateWithLifecycle(initialValue = null)
-    // L'app peut rester ouverte d'un jour à l'autre : on regarde la date à chaque retour.
-    var today by remember { mutableLongStateOf(container.review.today()) }
-    LifecycleResumeEffect(Unit) {
-        today = container.review.today()
-        onPauseOrDispose { }
-    }
-    var open by rememberSaveable { mutableStateOf(false) }
+    val today = rememberLearnerDay()
     // Pas avant que l'écran d'ouverture ait laissé la place à l'accueil.
     if (content == ContentState.Loading) return
     val loaded = course ?: return
     val memory = cards ?: return
     val planner = remember(loaded) { ReadingPlanner(loaded, container.review.scheduler) }
     val due = remember(memory, today) { planner.forToday(memory, today) }
-    LaunchedEffect(today, due.isEmpty()) {
-        if (due.isEmpty() || settings.greetedDay == today) return@LaunchedEffect
-        delay(600)
-        open = true
-        container.settings.update { it.copy(greetedDay = today) }
-    }
+    var open by rememberDayWindow(memory, today, due.isNotEmpty())
     if (!open || due.isEmpty()) return
     val shapes = remember(due) { lettersOf(loaded, due).take(LETTERS_SHOWN).map { loaded.shapes.getValue(it.forms.first().trace) } }
     // Vues un seul jour : « la dernière fois ». Sur plusieurs : « les dernières fois ».

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
 /**
- * Temps d'étude, jour par jour (fichier de réglages « temps_etude » : une clé par date locale, « 2026-12-12 »,
+ * Temps d'étude, jour par jour (fichier de réglages « temps_etude » : une clé par date locale (de 3 h à 3 h), « 2026-12-12 »,
  * et pour valeur les millisecondes des leçons, de la révision du vocabulaire, de celle de la grammaire, de la conjugaison
  * et des lettres, séparées par des virgules ; trois ou quatre valeurs les jours où il n'y avait pas la suite). Il fait partie de la
  * sauvegarde de la progression.
@@ -25,7 +25,7 @@ class StudyTimeStore(context: Context) {
     @Synchronized
     fun add(kind: StudyKind, millis: Long) {
         if (millis <= 0) return
-        val date = LocalDate.now().toString()
+        val date = learnerToday().toString()
         val old = decode(date, prefs.getString(date, null)) ?: StudyRecord(date, 0, 0, 0)
         val new = old.plus(kind, millis)
         prefs.edit().putString(date, new.encode()).apply()
@@ -84,4 +84,4 @@ fun List<StudyRecord>.toStudyDays(): List<StudyDay> = mapNotNull { r ->
 
 /** Les totaux (en tout, aujourd'hui, cette semaine, ce mois) à la date du jour ; [kinds] : ce qu'on additionne. */
 fun studyTotals(records: List<StudyRecord>, kinds: Collection<StudyKind> = StudyKind.entries): StudyTotals =
-    StudyTotals(records.toStudyDays(), LocalDate.now().toEpochDay(), kinds)
+    StudyTotals(records.toStudyDays(), learnerToday().toEpochDay(), kinds)

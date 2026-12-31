@@ -8,6 +8,8 @@
     python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
     python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
     python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « Lire l'arabe »
+    python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 30, une seule fois après 3 h
+    python3 tools/essai-telephone/essai.py manche    loura.apk [26|30]    une manche de 60 secondes : jouée, chronomètre au bout, rejouée, quittée en route
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
@@ -28,6 +30,11 @@ n'y est pas tout à fait à la même hauteur (le 30 décembre, une kasra sortait
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
 pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativePollOnce » = il attend, tout va bien.
 
+« manche » joue « le bon son » du chapitre 3 : il lit la lettre au tableau et touche son son (et se trompe une fois), attend la fin des 60 secondes, compare le score, rejoue, et quitte en
+route : une manche quittée ne compte pas (photos : manche-*.png).
+
+« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
+
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
 pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
 """
@@ -41,6 +48,7 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent.parent
@@ -629,6 +637,71 @@ class Essai:
             self.voir("Continuer", toucher=True)
         self.echec(f"écrans introuvables : {', '.join(restent)}")
 
+    def manche(self, id_: str = "lire.c03.m02") -> None:
+        contenu = RACINE / "app/src/main/assets/content/lire"
+        lecons = [l for n in range(1, 11) for l in json.loads((contenu / f"c{n:02d}.json").read_text(encoding="utf-8"))["lessons"]]
+        ids = [l["id"] for l in lecons]
+        questions = {q["right"]["ar"]: q for q in lecons[ids.index(id_)]["round"]["questions"]}
+
+        def photo(n: int) -> None:
+            Path(f"manche-{n}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+            self.sans_plantage()
+
+        def repondre(juste: bool, avant: str | None, limite: float = 240) -> str:
+            """Lit la lettre au tableau, puis touche la bonne case, ou une autre ; rend cette lettre."""
+            fin = time.time() + limite
+            while time.time() < fin:
+                ecran = self.t.ecran()
+                cases = [texte for texte, _, _ in ecran]
+                lettre = next((c for c in cases if c in questions and c != avant), None)
+                if lettre:
+                    bonne = questions[lettre]["right"]["latin"]
+                    autres = [a["latin"] for a in questions[lettre]["others"] if a["latin"] in cases]
+                    if bonne not in cases or len(autres) != 3:
+                        self.echec(f"{lettre} : {bonne} et trois autres attendus, cases : {cases}")
+                    self.toucher(ecran, bonne if juste else autres[0])
+                    return lettre
+                self.sans_plantage()
+            self.echec("aucune lettre au tableau")
+
+        self.inscrire(*ids[: ids.index(id_)])
+        self.voir(lecons[ids.index(id_)]["title"])  # la prochaine étape
+        self.voir("Commencer", toucher=True)
+        self.voir("Le bon son")
+        time.sleep(3)
+        photo(1)
+        self.voir("Commencer", toucher=True)
+        lettre, justes = None, 0
+        # Trois réponses seulement : lire l'écran prend ici près de dix secondes, et la manche n'en dure que soixante.
+        for juste in (True, True, False):
+            lettre = repondre(juste, lettre)
+            justes += juste
+            if justes == 2 and juste:
+                photo(2)
+        self.dire(f"{justes} bonnes réponses et une erreur ; le temps s'écoule")
+        self.voir("Temps écoulé")
+        time.sleep(8)
+        ecran = [texte for texte, _, _ in self.t.ecran()]
+        photo(3)
+        if str(justes) not in ecran or "sur 20" not in ecran or "À réentendre" not in ecran:
+            self.echec(f"score attendu : {justes} sur 20 ; écran : {ecran}")
+        self.dire(f"temps écoulé : {justes} sur 20")
+        self.voir("Rejouer", toucher=True)
+        premiere = repondre(True, None)
+        self.voir("Fermer", toucher=True)
+        self.voir("Cette manche ne comptera pas.")
+        self.voir("Continuer", "Rester", toucher=True)
+        repondre(True, premiere)
+        self.voir("Fermer", toucher=True)
+        self.voir("Quitter", toucher=True)
+        self.voir("Ta prochaine étape")
+        base = f"/data/data/{APP}/databases/progression.db"
+        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count FROM activity_result WHERE activity_id = '{id_}';\"").split()
+        if faites != [f"{justes}|20"]:
+            self.echec(f"une seule manche doit compter, {justes} sur 20 : {faites}")
+        self.sans_plantage()
+        print("TOUT VA BIEN")
+
     def tracer(self, forme: dict, rang: int | None = None) -> None:
         """Suit les traits de [forme] au doigt (ou le seul trait [rang]), par petits glissés : l'encre attend là où le précédent s'est arrêté."""
         g, h, d, b = self.t.zones["Zone où tracer au doigt"]
@@ -690,6 +763,52 @@ class Essai:
         self.dire("la révision du lendemain est finie")
         self.voir("Continuer", toucher=True)
 
+    def heure(self, jour: int, heure: str) -> None:
+        """Règle le téléphone au [jour] mars 2027, à cette heure (« 0230 »)."""
+        self.t.sh(f"date 03{jour:02}{heure}2027.00; am broadcast -a android.intent.action.TIME_SET > /dev/null")
+
+    def jour(self, cours: str, lettre: str) -> None:
+        """La journée va de 3 h à 3 h : la fenêtre du jour, dans les cours puis dans « Lire l'arabe »."""
+        fenetre = ("Révisons ce qu'on a vu la dernière fois", "Révisons ce qu'on a vu les dernières fois")
+        dossier = f"/data/data/{APP}"
+        self.t.adb("root")
+        time.sleep(3)
+        self.t.sh(f"settings put global auto_time 0; am force-stop {APP}")
+        appris = (date(2027, 3, 9) - date(1970, 1, 1)).days
+        valeurs = ", ".join(f"('{cle}', {sorte}, 1.0, 5.0, {appris}, {appris + 1}, 1, 0, 3)" for cle, sorte in ((cours, 0), (lettre, 3)))
+        self.dire("cartes à revoir : " + self.t.sh(f'sqlite3 {dossier}/databases/revision.db "INSERT INTO review_card (card_key, kind, stability, difficulty, last_review_day, due_day, reps, lapses, last_grade) '
+                                                   f'VALUES {valeurs}; SELECT count(*) FROM review_card;"').strip())
+        for monde, le, accueil in (("COURSES", 10, "Chapitre 1"), ("READING", 11, "Ta première lettre")):
+            # Sans remplacer le fichier : il doit rester à l'app, sinon elle ne peut plus le lire.
+            reglages = f"{dossier}/shared_prefs/reglages.xml"
+            autre = "READING" if monde == "COURSES" else "COURSES"
+            self.t.sh(f"am force-stop {APP}; sed 's/>{autre}</>{monde}</' {reglages} > /data/local/tmp/r.xml; cat /data/local/tmp/r.xml > {reglages}")
+            self.heure(le, "0230")
+            self.t.sh(OUVRIR)
+            self.voir(accueil)
+            time.sleep(45)
+            if any(texte in fenetre for texte, _, _ in self.t.ecran()):
+                self.echec("la fenêtre du jour s'ouvre avant 3 h")
+            self.dire(f"{monde}, 2 h 30 : c'est encore la veille, pas de fenêtre")
+            # L'app reste ouverte, on y revient après 3 h.
+            self.t.sh("input keyevent KEYCODE_HOME")
+            self.heure(le, "0301")
+            self.t.sh(OUVRIR)
+            self.voir(*fenetre)
+            time.sleep(3)
+            Path(f"jour-{monde.lower()}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+            self.voir("Plus tard", toucher=True)
+            self.t.sh(f"am force-stop {APP}")
+            self.heure(le, "2359")
+            self.t.sh(OUVRIR)
+            self.voir(accueil)
+            time.sleep(45)
+            if any(texte in fenetre for texte, _, _ in self.t.ecran()):
+                self.echec("la fenêtre du jour revient dans la même journée")
+            self.dire(f"{monde}, 3 h 01 : la fenêtre du jour, puis plus rien jusqu'au soir")
+        self.sans_plantage()
+        print("TOUT VA BIEN")
+
     def pile(self, *textes: str, secondes: int = 25) -> None:
         self.t.adb("root")
         time.sleep(3)
@@ -745,6 +864,19 @@ def main() -> None:
         essai.voir("Pas encore", toucher=True)
         essai.voir("Ta première lettre")
         essai.photographier(*[r for r in reste if r.startswith("lire.")])
+    elif ordre == "manche":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Pas encore", toucher=True)
+        essai.voir("Ta première lettre")
+        essai.manche()
+    elif ordre == "jour":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Oui", toucher=True)
+        essai.voir("C'est parti !", toucher=True)
+        essai.voir("Chapitre 1")
+        essai.jour("w:bayt", "lire:voir:ba.seule")
     elif ordre == "pile":
         Essai(Telephone(version)).pile(*[r for r in reste if r not in IMAGES])
     elif ordre == "eteindre":

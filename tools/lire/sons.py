@@ -32,6 +32,10 @@ LONGUES = {"aa": "\u064eا", "ii": "\u0650ي", "uu": "\u064fو"}
 TANWIN = {"un": "\u064c", "an": "\u064b", "in": "\u064d"}
 # La voyelle seule, sur le petit cercle en pointillé qui tient la place d'une lettre.
 SEULES = {v: "\u25cc" + signe for v, signe in BREVES.items()}
+# La voyelle longue seule : le son de `ا`, et le second rôle de `و` et de `ي`.
+LONGUES_SEULES = {v: "\u25cc" + signe for v, signe in LONGUES.items()}
+# Une autre écriture du même son : `ى` se dit comme `ا`, `ة` comme `ت`.
+COMME = {"\u25cc\u064eى": LONGUES_SEULES["aa"], "ة\u064c": "ت\u064c"}
 # Les lettres dont le son a un proche : trois prises, pour qu'une oreille n'apprenne pas l'enregistrement au lieu du son.
 PROCHES = "سصتطدضذظكقهحأعثخغز"
 

@@ -97,13 +97,7 @@ fun rememberConjugationProgress(course: Course, index: ConjugationIndex?, cards:
             val unlock = ConjugationUnlock(course, done)
             val deck = ConjugationDeck(index, unlock, learnedItems(cards))
             val planner = ConjugationPlanner(deck, cards, today, typing, listening = false, scheduler = container.review.scheduler)
-            val daily = if (deck.endings.isEmpty() && deck.presents.isEmpty()) {
-                null
-            } else {
-                val block = DailyReview.conjugationBlock(container.dailyReview, planner, today)
-                val left = planner.remaining(block)
-                DailyProgress(block.size, left.size, planner.others(block).size, left.sumOf(planner::cost))
-            }
+            val daily = DailyReview.conjugation(container.dailyReview, deck, planner, today)
             ConjugationProgress(unlock, daily, deck.verbs.mapNotNull { v -> planner.mastery(v)?.let { v.item to it } }.toMap())
         }
     }

@@ -70,6 +70,7 @@ python3 tools/essai-telephone/essai.py demarrer 26
 python3 tools/essai-telephone/essai.py essayer app/build/outputs/apk/release/app-release.apk 26
 python3 tools/essai-telephone/essai.py lire app/build/outputs/apk/release/app-release.apk 26      # « Lire l'arabe » : la première leçon, la révision du lendemain
 python3 tools/essai-telephone/essai.py mot app/build/outputs/apk/release/app-release.apk 26       # « Lire l'arabe » : une leçon qui finit par un mot écrit au doigt
+python3 tools/essai-telephone/essai.py jour app/build/outputs/apk/release/app-release.apk 26      # la fenêtre du jour, qui change à 3 h du matin
 ```
 
 **Quand GitHub refuse de compiler** (quota épuisé, dépôt privé) : `ANDROID_HOME=/opt/android-sdk python3 tools/version_essai.py loura-essai.apk` fabrique

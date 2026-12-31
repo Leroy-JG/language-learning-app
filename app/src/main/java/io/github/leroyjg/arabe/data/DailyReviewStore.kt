@@ -11,16 +11,17 @@ import android.content.Context
 class DailyReviewStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    /** Le bloc [kind] du jour [day] ; [compute] le choisit s'il ne l'est pas encore. Avec [keepEmpty] faux, un bloc vide n'est pas gardé. */
+    /** Le bloc [kind] du jour [day] ; [compute] le choisit s'il ne l'est pas encore. Avec [keepEmpty] faux, un bloc vide n'est pas
+     *  gardé ; avec [keep] faux, rien n'est gardé : on regarde seulement ce que serait le bloc. */
     @Synchronized
-    fun block(kind: String, day: Long, keepEmpty: Boolean = true, compute: () -> List<String>): List<String> {
+    fun block(kind: String, day: Long, keepEmpty: Boolean = true, keep: Boolean = true, compute: () -> List<String>): List<String> {
         val dayKey = "$kind.jour"
         val keysKey = "$kind.cartes"
         if (prefs.getLong(dayKey, -1L) == day) {
             return prefs.getString(keysKey, "").orEmpty().split('\n').filter { it.isNotEmpty() }
         }
         val keys = compute()
-        if (keys.isEmpty() && !keepEmpty) return keys
+        if (!keep || (keys.isEmpty() && !keepEmpty)) return keys
         prefs.edit().putLong(dayKey, day).putString(keysKey, keys.joinToString("\n")).apply()
         return keys
     }

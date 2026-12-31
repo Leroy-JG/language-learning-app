@@ -135,15 +135,37 @@ class ReadingPlannerTest {
     @Test
     fun `le son d'une hamza est celui de sa place`() {
         val hamza = course.letter("hamza")!!
-        assertEquals("إِ", hamza.soundOf(hamza.forms.first { it.id == "alif_bas" }))
-        assertEquals("آ", hamza.soundOf(hamza.forms.first { it.id == "madda" }))
+        assertEquals(listOf("إِ"), hamza.soundsOf(hamza.forms.first { it.id == "alif_bas" }))
+        assertEquals(listOf("آ"), hamza.soundsOf(hamza.forms.first { it.id == "madda" }))
         for (reps in 2..40) {
             val q = question(card("lire:ouir:hamza", 2.0, reps), random = Random(reps)) as PickQuestion
             when (q.answer) {
-                "إ" -> assertEquals("إِ", q.sound)
-                "أ" -> assertEquals("أَ", q.sound)
-                "آ" -> assertEquals("آ", q.sound)
+                "إ" -> assertEquals(listOf("إِ"), q.sounds)
+                "أ" -> assertEquals(listOf("أَ"), q.sounds)
+                "آ" -> assertEquals(listOf("آ"), q.sounds)
             }
+        }
+    }
+
+    /** L'utilisateur, 31 décembre : « ça prononce alif, et ensuite ça fait na ». Une lettre ne fait entendre qu'elle-même. */
+    @Test
+    fun `alif dit « aaa » tout seul, wâw et yâ' leur consonne puis leur voyelle longue`() {
+        for (reps in 1..6) for (stability in listOf(2.0, 5.0, 15.0)) {
+            fun sounds(id: String) = when (val q = question(card("lire:ouir:$id", stability, reps), random = Random(reps))) {
+                is PickQuestion -> q.sounds
+                is DrawQuestion -> q.sounds
+                else -> error("$id : $q")
+            }
+            assertEquals(listOf("◌َا"), sounds("alif"))
+            assertEquals(listOf("◌َى"), sounds("maqsura"))
+            assertTrue(sounds("waw").let { it.size == 2 && it[0] in listOf("وَ", "وِ", "وُ") && it[1] == "◌ُو" })
+            assertTrue(sounds("ya").let { it.size == 2 && it[0] in listOf("يَ", "يُ") && it[1] == "◌ِي" })
+            assertEquals(1, sounds("ba").size)
+        }
+        // Une voyelle non plus : « a », pas « ba ».
+        assertEquals(listOf("◌َ", "◌ِ", "◌ُ", "◌َا", "◌ِي", "◌ُو"), listOf("fatha", "kasra", "damma", "a_long", "i_long", "ou_long").map { course.sign(it)!!.sound })
+        for (letter in course.letters.filter { it.id != "lamalif" }) for (form in letter.forms) for (sound in letter.soundsOf(form)) {
+            assertEquals(setOf(letter.id), ReadingScript.needs(sound).filter { course.letter(it) != null }.toSet(), "${letter.name} : $sound")
         }
     }
 

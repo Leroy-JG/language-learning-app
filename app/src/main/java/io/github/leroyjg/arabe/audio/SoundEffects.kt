@@ -14,11 +14,11 @@ import io.github.leroyjg.arabe.data.SettingsRepository
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 
 /**
- * Bruitages de l'app (bonne réponse, erreur, paire trouvée, fin de leçon), selon le réglage. Comme les voix ([AudioPlayer]),
+ * Bruitages de l'app (bonne réponse, erreur, paire trouvée, fin de leçon, manche de 60 secondes), selon le réglage. Comme les voix ([AudioPlayer]),
  * ils ont leur propre fil : l'écran n'attend jamais le service audio d'Android.
  */
 class SoundEffects(context: Context, private val settings: SettingsRepository) {
-    enum class Effect { CORRECT, WRONG, PAIR, COMPLETE }
+    enum class Effect { CORRECT, WRONG, PAIR, COMPLETE, START, TICK, TIME }
 
     private val work = backgroundHandler("bruitages")
 
@@ -30,7 +30,7 @@ class SoundEffects(context: Context, private val settings: SettingsRepository) {
         val app = context.applicationContext
         work.post {
             pool = SoundPool.Builder()
-                .setMaxStreams(3)
+                .setMaxStreams(4)
                 .setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
@@ -43,14 +43,18 @@ class SoundEffects(context: Context, private val settings: SettingsRepository) {
                 Effect.WRONG to pool.load(app, R.raw.sfx_wrong, 1),
                 Effect.PAIR to pool.load(app, R.raw.sfx_pair, 1),
                 Effect.COMPLETE to pool.load(app, R.raw.sfx_complete, 1),
+                Effect.START to pool.load(app, R.raw.sfx_start, 1),
+                Effect.TICK to pool.load(app, R.raw.sfx_tick, 1),
+                Effect.TIME to pool.load(app, R.raw.sfx_time, 1),
             )
         }
     }
 
-    fun play(effect: Effect) {
+    /** [pitch] : plus haut que 1, le même coup de bois sonne plus clair (les bonnes réponses d'affilée). */
+    fun play(effect: Effect, pitch: Float = 1f) {
         if (!settings.current.soundEffects) return
         // Un bruitage pas encore chargé ne se joue pas (Android l'ignore).
-        work.post { ids[effect]?.let { pool.play(it, VOLUME, VOLUME, 1, 0, 1f) } }
+        work.post { ids[effect]?.let { pool.play(it, VOLUME, VOLUME, 1, 0, pitch) } }
     }
 
     private companion object {

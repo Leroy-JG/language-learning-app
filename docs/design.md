@@ -161,6 +161,9 @@ Demande de l'utilisateur : attrayant, et surtout « qu'on ne sente pas une tonne
 - **Les petites fenêtres** (`ReadingWindows.kt`) : une page lignée en haut, où la lettre elle-même sert d'image ; un titre, une ligne, le bouton au bec doré, « Plus tard ». Pas d'icône d'ampoule, pas de liste
   à puces, pas de dégradé violet : rien qui ait l'air fabriqué par une IA.
 - **Un onglet fermé** : la même icône, grise, avec un petit cadenas ; touché, une bulle dit pourquoi, puis s'en va.
+- **Les manches de 60 secondes** (31 décembre, `SpeedScreen.kt`, `docs/alphabet.md` § 13) : un tableau vert et quatre grandes cases ; les cases ne bougent pas, seul leur contenu change ; la couleur de la réponse tombe d'un coup
+  sous le doigt et s'en va en fondu. Les seules choses qui bougent toutes seules : le sable du sablier (`Hourglass.kt`), et l'onde du haut-parleur quand il parle. Ni compte à rebours en plein écran, ni « Bravo ! »
+  qui saute : un trait d'or qui s'allonge de droite à gauche, une flamme, un coup de bois qui monte. Sur le tableau, l'or et le blanc ; pas de filigrane.
 - **La bouche** : les mêmes couleurs de jour et de nuit (peau, os, chair, langue), pas d'œil ; le doré montre l'endroit, le vert la voix, le bleu l'air.
 - **Une lettre dans un mot** est en garance ; le reste du mot garde la couleur du texte.
 - **De l'arabe trop large rapetisse** (`Script`, `ReadingParts.kt`) : jamais un mot coupé en deux, même avec les plus gros caractères du téléphone.

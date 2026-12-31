@@ -77,17 +77,45 @@ import kotlinx.coroutines.withTimeoutOrNull
  * exactement comme dans les séances séparées.
  */
 
+/** Un module du jour : son nom, où il en est, et comment on compte ce qui reste. */
+internal class DayPart(val name: Int, val daily: DailyProgress, val count: Int)
+
+/** Les modules où il reste quelque chose aujourd'hui, dans l'ordre des onglets. */
+internal fun dayParts(vocabulary: DailyProgress, grammar: DailyProgress, conjugation: DailyProgress?): List<DayPart> = listOfNotNull(
+    DayPart(R.string.review_vocabulary, vocabulary, R.plurals.review_all_words),
+    DayPart(R.string.review_grammar, grammar, R.plurals.review_all_points),
+    conjugation?.let { DayPart(R.string.review_conjugation, it, R.plurals.review_all_forms) },
+).filter { it.daily.remaining > 0 }
+
+/** Le temps que prennent ces modules, en minutes. */
+internal fun dayMinutes(parts: List<DayPart>): Int = DailyProgress.minutesOf(parts.sumOf { it.daily.seconds })
+
+/** Ce qui reste aujourd'hui, une ligne par module. */
+@Composable
+internal fun DayTable(parts: List<DayPart>) {
+    val scheme = MaterialTheme.colorScheme
+    Column {
+        parts.forEachIndexed { i, part ->
+            if (i > 0) HorizontalDivider(color = scheme.outlineVariant)
+            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(part.name), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).alignByBaseline())
+                Text(
+                    pluralStringResource(part.count, part.daily.remaining, part.daily.remaining),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.alignByBaseline(),
+                )
+            }
+        }
+    }
+}
+
 /** La fiche qui monte du bas avant la séance : ce qu'on va réviser et le temps que cela prend. */
 @Composable
 internal fun FullReviewSheet(vocabulary: DailyProgress, grammar: DailyProgress, conjugation: DailyProgress?, onDismiss: () -> Unit, onStart: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val parts = listOfNotNull(
-        Triple(R.string.review_vocabulary, vocabulary, R.plurals.review_all_words),
-        Triple(R.string.review_grammar, grammar, R.plurals.review_all_points),
-        conjugation?.let { Triple(R.string.review_conjugation, it, R.plurals.review_all_forms) },
-    ).filter { (_, daily, _) -> daily.remaining > 0 }
-    val minutes = DailyProgress.minutesOf(parts.sumOf { (_, daily, _) -> daily.seconds })
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = scheme.surface) {
+    val parts = dayParts(vocabulary, grammar, conjugation)
+    val minutes = dayMinutes(parts)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = MaterialTheme.colorScheme.surface) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -97,23 +125,10 @@ internal fun FullReviewSheet(vocabulary: DailyProgress, grammar: DailyProgress, 
                 Text(
                     pluralStringResource(if (parts.size > 1) R.plurals.review_all_mixed else R.plurals.review_daily_minutes, minutes, minutes),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = scheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Column {
-                parts.forEachIndexed { i, (name, daily, count) ->
-                    if (i > 0) HorizontalDivider(color = scheme.outlineVariant)
-                    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(stringResource(name), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).alignByBaseline())
-                        Text(
-                            pluralStringResource(count, daily.remaining, daily.remaining),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = scheme.onSurfaceVariant,
-                            modifier = Modifier.alignByBaseline(),
-                        )
-                    }
-                }
-            }
+            DayTable(parts)
             LouraButton(stringResource(R.string.review_all_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
         }
     }

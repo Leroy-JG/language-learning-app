@@ -96,6 +96,7 @@ import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.LessonArt
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
@@ -121,7 +122,6 @@ import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import java.time.LocalDate
 
 private fun levelOf(course: Course, activity: Activity?): Level? =
     activity?.let { a -> course.chapter(a.chapterId)?.let { course.levelOf(it) } }
@@ -145,7 +145,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit, onOp
             val progress = remember(course, done) { CourseProgress(course, done) }
             // Régularité : série de jours, objectif du jour (calculés à partir de l'historique daté).
             val lessonEntries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
-            val lessonStats = remember(lessonEntries) { lessonEntries?.let { ActivityStats(it, LocalDate.now()) } }
+            val lessonStats = remember(lessonEntries) { lessonEntries?.let { ActivityStats(it, learnerToday()) } }
             var showStats by rememberSaveable { mutableStateOf(false) }
             // Leçon dont la fenêtre de présentation est ouverte (null = aucune).
             var sheetId by rememberSaveable { mutableStateOf<String?>(null) }

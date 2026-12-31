@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.badges.BadgeDef
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
@@ -329,7 +330,7 @@ fun NewBadgeHost(onSeeAll: () -> Unit) {
     LaunchedEffect(id) { container.sounds.play(SoundEffects.Effect.COMPLETE) }
     BadgeDialog(
         badge,
-        earnedDay = earned[id] ?: LocalDate.now().toEpochDay(),
+        earnedDay = earned[id] ?: learnerToday().toEpochDay(),
         isNew = true,
         onDismiss = { badges.store.dismiss(id) },
         onSeeAll = {

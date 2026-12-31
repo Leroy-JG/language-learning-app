@@ -104,6 +104,21 @@ def seules() -> list[tuple[str, str, str | None, int]]:
     return out
 
 
+def longues_seules() -> list[tuple[str, str, str | None, int]]:
+    """La voyelle longue seule (« aaa », « ouou », « iii ») : le son de `ا`, et le second rôle de `و` et de `ي` (demande de l'utilisateur, 31 décembre : on entendait « na » pour alif).
+    Demandée de beaucoup de façons : il la faut tenue, douce au départ, et qui chante."""
+    out = []
+    for v, s, appel in (("a", "آ", "أَلِفْ"), ("i", "إِي", "يَاءْ"), ("u", "أُو", "وَاوْ")):
+        longue, l = v + "ː", s[-1] if v != "a" else "ا"
+        for nom, texte, api, vitesses in (
+            ("api", s, longue, (-20, -30, -40, -50)), ("api-point", s + ".", longue, (-25, -35, -45, -55)), ("api-longue", s, longue + "ː", (-25, -35, -45)), ("api-point-longue", s + ".", longue + "ː", (-20, -30, -40)),
+            ("api-double", s, longue + v, (-25, -35, -45)), ("api-point-double", s + ".", longue + longue, (-15, -25, -35)), ("api-hamza", s, "ʔ" + longue + "ː", (-25, -35, -45)), ("nue", s, None, (-20, -25, -30)),
+            ("point", s + ".", None, (-20, -25, -30, -35)), ("etiree", s + l, None, (-20, -25, -30)), ("etiree-point", s + l + ".", None, (-20, -30, -45)), ("tres-etiree", s + l + l + ".", None, (-15, -25, -35)),
+            ("trois", f"{s}، {s}، {s}.", None, (-20, -25)), ("nom", f"{appel}. {s}.", None, (-20, -25, -35, -45)), ("nom-etiree", f"{appel}. {s}{l}.", None, (-20, -30, -40))):
+            out += [(f"voy-{v}{v}.{nom}.{t:+d}", texte, api, t) for t in vitesses]
+    return out
+
+
 # Ce qui se lit à l'écran sans jamais se faire entendre : les autres réponses, les cases d'une chasse, les morceaux d'un mot.
 MUETS = {"others", "choices", "cells", "parts", "extra", "pairs"}
 
@@ -117,6 +132,7 @@ def utiles() -> list[tuple[str, str, str, str]]:
             yield from valeurs(y)
 
     dites = {v for f in (sons.ASSETS / "content/lire").glob("*.json") if f.name != "sons.json" for v in valeurs(json.loads(f.read_text(encoding="utf-8")))}
+    dites |= {sons.COMME[d] for d in dites & sons.COMME.keys()}
     return [(f"{nom}-{v}", l, son, v) for nom, l, son in sons.LETTRES for v in (*sons.BREVES, *sons.LONGUES, *sons.TANWIN) if ecrit(l, v) in dites]
 
 
@@ -175,6 +191,10 @@ def demander(liste: list[tuple[str, str, str | None, int]], sec: bool) -> int:
 
 # ---------------------------------------------------------------- le choix
 
+# Les voyelles longues seules, choisies une par une parmi 117 lectures (31 décembre) : trois « chants » pareils, qui montent puis redescendent, d'une demi-seconde pleine. Le second
+# auditeur y entend une voyelle longue et aucune consonne ; `voy-uu.nue`, la mieux notée par le calcul, tirait vers « ô ». Le creux que `creux` relève dans « iii » n'en est pas un :
+# le son grave de la voix y passe sous le filtre.
+CHOISIES = {"voy-aa": "voy-aa.api-double.-45", "voy-ii": "voy-ii.api-double.-45", "voy-uu": "voy-uu.tres-etiree.-35"}
 # Écartées : la syllabe fermée par une hamza (« بَأْ », sèche et criée) ou par un « h » (« بَهْ », qu'on entend).
 ECARTEES = {"fermee", "api-fermee", "souffle", "cri"}
 # Les seconds auditeurs (deux petits modèles gratuits, qui ne savent pas quelle syllabe ils entendent) y entendent une autre voyelle que la bonne.
@@ -183,8 +203,10 @@ ayn-i.nom.-15 ayn-i.vite.+10 ayn-u.nom-vite.-20 dad-i.vite-trio.+10 dal-i.point.
 ha-i.vite-trio.-18 hamza-a.point.-20 hha-i.trois.-25 kha-a.nue.-5 qaf-i.nue.-25 qaf-i.trio.-20 sad-a.trois.-15 voy-a.point.+0 voy-a.point.-14
 voy-a.vite-trio.-24 waw-i.api-point.-20 zza-a.trois.-15
 """.split())
+# Une brève presque longue, ou une longue presque brève : dans une manche de 60 secondes, c'est parfois à la longueur seule qu'on répond (« ka » ou « kâ »).
+REFUSEES |= set("sad-ii.trio.-35 zza-ii.nom.-38 kaf-uu.api.-40 kha-uu.point.-40 nun-u.vite-trois.-16 ya-u.trois.-15 zay-u.api-point.-20 kaf-i.nue.-15".split())
 # La voix dit plusieurs choses, séparées par un silence : on garde la dernière syllabe, dont la mélodie redescend.
-LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2}
+LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2, "nom-etiree": 2}
 DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
 LOURDES, GORGE = "صضطظ", "حع"
 
@@ -398,16 +420,17 @@ def garder() -> int:
 def ecrire(par_nom: dict[str, list[dict]]) -> int:
     index = {"nom:" + l: [f] for l, f in sons.noms().items()}
     faits, manque = {}, []
-    for nom, l, v in [(f"voy-{v}", "", v) for v in sons.BREVES] + [(f, l, v) for f, l, _, v in utiles()]:
-        gardees = choisir(par_nom[nom], combien(l or "ا", v))
-        if not gardees or rejet(gardees[0]):
+    for nom, l, v in [(f"voy-{v}", "", v) for v in (*sons.BREVES, *sons.LONGUES)] + [(f, l, v) for f, l, _, v in utiles()]:
+        gardees = [m for m in par_nom[nom] if m["prise"] == CHOISIES[nom]] if nom in CHOISIES else choisir(par_nom[nom], combien(l or "ا", v))
+        if not gardees or nom not in CHOISIES and rejet(gardees[0]):
             manque.append(nom)
-        cle = ecrit(l, v) if l else sons.SEULES[v]
+        cle = ecrit(l, v) if l else (sons.SEULES | sons.LONGUES_SEULES)[v]
         for i, m in enumerate(gardees, 1):
             f = f"{nom}{i if len(gardees) > 1 else ''}"
             shutil.copyfile(m["f"], sons.DOSSIER / f"{f}.webm")
             index.setdefault(cle, []).append(f)
             faits[f] = {"lecture": m["prise"], "voyelle_ms": round(m["voyelle"] * 1000), "score": round(score(m), 2)}
+    index |= {autre: index[son] for autre, son in sons.COMME.items()}
     gardes = {f for fichiers in index.values() for f in fichiers}
     for f in sons.DOSSIER.glob("*.webm"):
         if f.stem not in gardes:
@@ -423,10 +446,11 @@ def main() -> int:
     p.add_argument("--demander", action="store_true")
     p.add_argument("--sec", action="store_true", help="dire ce qui serait demandé, sans rien envoyer")
     p.add_argument("--encore", default="", metavar="SYLLABES", help="avec --demander ou --sec : d'autres lectures de ces syllabes")
+    p.add_argument("--longues", action="store_true", help="avec --demander ou --sec : seulement les trois voyelles longues dites seules")
     p.add_argument("--garder", action="store_true")
     a = p.parse_args()
     if a.demander or a.sec:
-        return demander(encore(a.encore) if a.encore else toutes(), a.sec)
+        return demander(longues_seules() if a.longues else encore(a.encore) if a.encore else toutes(), a.sec)
     if a.garder:
         return garder()
     p.print_help()

@@ -185,9 +185,9 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
     var open by remember { mutableStateOf(false) }
     var hinted by remember { mutableStateOf(false) }
     val letter = question.card.letter
-    val sound = letter?.soundOf(question.card.form) ?: question.ar
+    val sounds = letter?.soundsOf(question.card.form) ?: listOf(question.ar)
     // Un signe se lit, puis son nom se dit.
-    val say = { if (letter?.askedByName == true) reading.playAll(listOf(letter.nameSound, sound)) else reading.playAll(listOf(sound) + question.card.sign?.nameSounds.orEmpty()) }
+    val say = { reading.playAll(if (letter?.askedByName == true) listOf(letter.nameSound) + sounds else sounds + question.card.sign?.nameSounds.orEmpty()) }
     val done = { known: Boolean ->
         session.answer(known, hinted)
         session.next()
@@ -258,13 +258,13 @@ private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
 
 /** Ce qu'on entend, et ce qui aide encore : le nom, puis plus rien ; le schéma pour une carte nouvelle ; « Dans un mot » à la fin. */
 @Composable
-private fun Heard(question: ReadingQuestion, sound: String, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean) {
+private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean) {
     val letter = question.card.letter
     val named = question.showsName()
-    val name = letter?.takeIf { named }?.nameSound
-    PlayOnArrival(question, reading, *listOfNotNull(name, sound).toTypedArray())
+    val heard = listOfNotNull(letter?.takeIf { named }?.nameSound) + sounds
+    PlayOnArrival(question, reading, heard)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-        BigSpeaker { if (name != null) reading.playAll(listOf(name, sound)) else reading.play(sound) }
+        BigSpeaker { if (heard.size > 1) reading.playAll(heard) else reading.play(heard.single()) }
         if (named || answered) {
             if (letter != null) LetterName(letter) else SignName(question.card.sign!!, script = answered, does = answered || question.stage == ReadingStage.NEW)
         }
@@ -296,7 +296,7 @@ private fun ColumnScope.PickCard(question: PickQuestion, session: LettersSession
         },
     ) {
         Ask(stringResource(if (question.card.letter != null) R.string.reading_find_letter else R.string.reading_find_sign))
-        Heard(question, question.sound, question.word, reading, answered = right != null, showMouth = question.stage == ReadingStage.NEW)
+        Heard(question, question.sounds, question.word, reading, answered = right != null, showMouth = question.stage == ReadingStage.NEW)
         val size = if (options.any { it.length > 6 }) 32.sp else 48.sp
         Column(Modifier.widthIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             options.chunked(2).forEach { row ->
@@ -345,7 +345,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
         },
     ) {
         Ask(stringResource(R.string.reading_draw_letter))
-        Heard(question, question.sound, question.word, reading, answered = state.compared, showMouth = false)
+        Heard(question, question.sounds, question.word, reading, answered = state.compared, showMouth = false)
         // Sous quelle forme l'écrire : une lettre n'en a jamais une seule.
         Prose(form.place, style = MaterialTheme.typography.titleMedium)
         MemoryCard(state, reading.course.shapes.getValue(form.trace))

@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reading.LessonKind
@@ -70,6 +72,7 @@ import io.github.leroyjg.arabe.reading.ReadingChapter
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.ReadingPlanner
+import io.github.leroyjg.arabe.reading.SpeedSession
 import io.github.leroyjg.arabe.reading.minutes
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -83,8 +86,8 @@ import io.github.leroyjg.arabe.ui.home.StatsKind
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.lamLogo
+import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import java.time.LocalDate
 
 /**
  * L'accueil de « Lire l'arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
@@ -107,7 +110,8 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
             }
             val next = remember(done) { course.next(done) }
             val planner = remember(course) { ReadingPlanner(course, container.review.scheduler) }
-            val due = remember(memory) { planner.forToday(memory, container.review.today()).size }
+            val today = rememberLearnerDay()
+            val due = remember(memory, today) { planner.forToday(memory, today).size }
             var sheet by rememberSaveable { mutableStateOf<String?>(null) }
             var everything by rememberSaveable { mutableStateOf(false) }
             val chapter = next?.let { course.chapterOf(it.id) } ?: course.chapters.last()
@@ -128,7 +132,7 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
                     due >= REVIEW_FIRST -> StepCard(
                         label = stringResource(R.string.reading_step_review_label),
                         title = pluralStringResource(R.plurals.reading_step_review, due, due),
-                        minutes = planner.minutes(due),
+                        meta = durationText(planner.minutes(due)),
                         action = stringResource(R.string.reading_review_start),
                         onStart = onStartReview,
                         medal = { LouraIcon(LouraIcon.LOOP, size = 46.dp) },
@@ -138,7 +142,7 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
                     else -> StepCard(
                         label = stringResource(R.string.reading_step_next),
                         title = next.title,
-                        minutes = next.minutes(),
+                        meta = lessonMeta(next),
                         action = stringResource(R.string.reading_start),
                         onStart = { onOpenLesson(next.id) },
                         medal = { LessonGlyph(next, 40) },
@@ -197,7 +201,7 @@ private fun Medal(size: Dp, content: @Composable () -> Unit) =
 private fun HomeHeader(onOpenRegularity: () -> Unit, modifier: Modifier = Modifier) {
     val container = LocalAppContainer.current
     val entries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
-    val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+    val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
@@ -214,7 +218,7 @@ private fun HomeHeader(onOpenRegularity: () -> Unit, modifier: Modifier = Modifi
 
 /** La prochaine étape : ce qu'on va faire, combien de temps, et un seul bouton. */
 @Composable
-private fun StepCard(label: String, title: String, minutes: Int, action: String, onStart: () -> Unit, medal: @Composable () -> Unit, more: @Composable () -> Unit = {}) {
+private fun StepCard(label: String, title: String, meta: String, action: String, onStart: () -> Unit, medal: @Composable () -> Unit, more: @Composable () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), shadowElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -227,7 +231,7 @@ private fun StepCard(label: String, title: String, minutes: Int, action: String,
                 Column(Modifier.weight(1f)) {
                     Text(label, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
                     Prose(title, style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 28.sp), align = TextAlign.Start)
-                    MetaLine(durationText(minutes))
+                    MetaLine(meta)
                 }
             }
             LouraButton(action, onClick = onStart, modifier = Modifier.fillMaxWidth())
@@ -235,6 +239,10 @@ private fun StepCard(label: String, title: String, minutes: Int, action: String,
         }
     }
 }
+
+/** Ce qu'on dit d'une leçon sous son titre : sa durée ; d'une manche, ses questions (son titre dit déjà les 60 secondes). */
+@Composable
+private fun lessonMeta(lesson: ReadingLesson): String = lesson.round?.let { stringResource(R.string.speed_questions, it.questions.size) } ?: durationText(lesson.minutes())
 
 /** Le chemin est fini : on sait lire. */
 @Composable
@@ -282,7 +290,7 @@ private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
 @Composable
 private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Set<String>, next: ReadingLesson?, onOpen: (String) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val finished = chapter.lessons.all { it.id in done }
+    val finished = course.finished(chapter, done)
     Surface(shape = CardShape, color = scheme.surface, border = if (finished) BorderStroke(3.dp, scheme.primary) else BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.reading_chapter, chapter.number, course.chapters.size), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
@@ -337,7 +345,7 @@ private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, si
     }
 }
 
-/** Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre ou le drapeau du bilan. */
+/** Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre, le sablier d'une manche ou le drapeau du bilan. */
 @Composable
 fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false) {
     val badge = lesson.badge
@@ -345,7 +353,7 @@ fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false) {
     when {
         badge != null -> Script(badge, (if (badge.length > 3) size * 0.62f else size.toFloat()).sp, color = (if (faded) MaterialTheme.colorScheme.onSurface else AppTheme.colors.accent).copy(alpha = alpha))
         lesson.kind == LessonKind.REVIEW -> LouraFlag(size = (size * 1.25f).dp)
-        else -> LouraIcon(if (lesson.kind == LessonKind.EAR) LouraIcon.HEADPHONES else LouraIcon.BOOK, size = (size * 1.15f).dp, tint = if (faded) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha) else Color.Unspecified)
+        else -> LouraIcon(if (lesson.kind == LessonKind.EAR) LouraIcon.HEADPHONES else if (lesson.kind == LessonKind.SPEED) LouraIcon.SANDGLASS else LouraIcon.BOOK, size = (size * 1.15f).dp, tint = if (faded) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha) else Color.Unspecified)
     }
 }
 
@@ -356,8 +364,11 @@ private fun LessonSheet(lesson: ReadingLesson, done: Boolean, onStart: () -> Uni
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) { LessonGlyph(lesson, 44) }
             Prose(lesson.title, Modifier.widthIn(max = 360.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-            val time = durationText(lesson.minutes())
-            if (done) MetaLine(time, stringResource(R.string.lesson_done_tag)) else MetaLine(time)
+            val container = LocalAppContainer.current
+            val best by produceState<Int?>(null, lesson.id) { if (lesson.round != null) value = container.progress.best(lesson.id) }
+            // Une manche faite n'est pas « faite » : on y revient battre son record.
+            val more = best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) } ?: stringResource(R.string.lesson_done_tag).takeIf { done && lesson.round == null }
+            if (more != null) MetaLine(lessonMeta(lesson), more) else MetaLine(lessonMeta(lesson))
             Spacer(Modifier.height(4.dp))
             LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
             QuietButton(onClick = onDismiss) { Text(stringResource(R.string.lesson_close)) }

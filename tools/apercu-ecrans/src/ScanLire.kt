@@ -27,6 +27,10 @@ object ScanLire {
             guarded(lesson.id, out) {
                 labViewModels.clear()
                 phone(w, h, 1f, fs, dark, content = { ReadingLessonScreen(lesson.id, {}, {}) }) {
+                    if (lesson.round != null) {
+                        count += round(lesson, out)
+                        return@phone
+                    }
                     val vm = labViewModels["lire-${lesson.id}"] as ReadingLessonViewModel
                     for (screen in lesson.screens) {
                         pump(300)
@@ -71,6 +75,27 @@ object ScanLire {
         }
         File(outDir, file).writeText(out.joinToString("\n") { f -> listOf(f.kind, f.id, f.phase, f.text.replace('\n', ' ').replace('\t', ' '), f.detail).joinToString("\t") })
         println("lire $shard/$shards : $count écrans en ${(System.nanoTime() - t0) / 1_000_000_000} s, ${out.groupingBy { it.kind }.eachCount()}")
+    }
+
+    /** Une manche : sa page d'ouverture, ses vingt questions avant et après une erreur, et le score avec tout à réentendre. */
+    private fun SkikoComposeUiTest.round(lesson: ReadingLesson, out: MutableList<Finding>): Int {
+        val vm = labViewModels["manche-${lesson.id}"] as SpeedViewModel
+        pump(900)
+        inspect(lesson.id, "but du jeu", out)
+        runOnUiThread { vm.start() }
+        pump(900)
+        while (vm.phase == SpeedPhase.PLAY) {
+            val id = vm.turn.question.id
+            pump(300)
+            inspect(id, "question", out)
+            runOnUiThread { vm.answer(vm.turn.choices.first { it != vm.turn.right }) }
+            pump(300)
+            inspect(id, "correction", out)
+            runOnUiThread { vm.next() }
+        }
+        pump(1800)
+        inspect(lesson.id, "score", out)
+        return vm.marks.size + 2
     }
 
     private fun SkikoComposeUiTest.visible(id: String, h: Int, out: MutableList<Finding>) {

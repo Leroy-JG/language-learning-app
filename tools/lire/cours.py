@@ -19,8 +19,9 @@ from chapitres_1_3 import chapitre_1, chapitre_2, chapitre_3  # noqa: E402
 from chapitres_4_6 import chapitre_4, chapitre_5, chapitre_6  # noqa: E402
 from chapitres_7_10 import chapitre_7, chapitre_8, chapitre_9, chapitre_10  # noqa: E402
 from formes import formes_a_fond, rappels_de_formes  # noqa: E402
+from manches import bilan, controle_manches, manches  # noqa: E402
 from prononciation import phones  # noqa: E402
-from sons import SEULES, fichier  # noqa: E402
+from sons import COMME, LONGUES_SEULES, SEULES, fichier  # noqa: E402
 
 DOSSIER = CONTENU / "lire"
 SONS = json.loads((DOSSIER / "sons.json").read_text(encoding="utf-8"))
@@ -29,11 +30,13 @@ MARQUES = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670"
 
 def dit(ar: str) -> str:
     """Comment on le prononce : deux écritures de même son ne peuvent pas s'opposer dans une question d'écoute."""
-    seule = next((v for v, signe in SEULES.items() if signe == ar), None)
+    ar = COMME.get(ar, ar)
+    seule = next((v for v, signe in (SEULES | LONGUES_SEULES).items() if signe == ar), None)
     return seule or " ".join(s for m in phones(ar) if m for s in m)
 
 
 def enregistre(ar: str) -> bool:
+    ar = COMME.get(ar, ar)
     return nfc(ar) in SONS or ar in SONS or fichier(ar).exists()
 
 
@@ -106,19 +109,19 @@ def ouvre_bilans(chapitres: list) -> None:
 
 def suites(chapitres: list[dict]) -> list[tuple[str, str]]:
     """Les mots qui montrent la lettre d'après une orpheline : (orpheline, mot)."""
-    return [(o, m) for c in chapitres for l in c["lessons"] for e in l["screens"] if e["type"] == "note" for b in e["blocks"] if b.get("name") == "suite" for o, *mots in [b["ar"].split()] for m in mots]
+    return [(o, m) for c in chapitres for l in c["lessons"] for e in l.get("screens", []) if e["type"] == "note" for b in e["blocks"] if b.get("name") == "suite" for o, *mots in [b["ar"].split()] for m in mots]
 
 
 def signes_seuls(chapitres: list[dict]) -> list[str]:
     """Les signes à relier à leur nom, chacun sur son petit cercle (« ◌َ »)."""
-    return list(dict.fromkeys(p["left"] for c in chapitres for l in c["lessons"] for e in l["screens"] if e["type"] == "match" for p in e["pairs"] if p["left"].startswith("\u25cc")))
+    return list(dict.fromkeys(p["left"] for c in chapitres for l in c["lessons"] for e in l.get("screens", []) if e["type"] == "match" for p in e["pairs"] if p["left"].startswith("\u25cc")))
 
 
 def controle(chapitres: list[dict]) -> list[str]:
     fautes = []
     for c in chapitres:
         for l in c["lessons"]:
-            for e in l["screens"]:
+            for e in l.get("screens", []):
                 t = e["type"]
                 if t == "listen":
                     if not enregistre(e["sound"]):
@@ -253,6 +256,13 @@ def clair(chapitres: list[dict]) -> str:
         o.append(f"\n# {c['number']}. {net(c['title'])} — {net(c['goal'])}")
         for l in c["lessons"]:
             o.append(f"\n## {l['id']} {net(l['title'])} ({l['kind']}) nouveau : {' '.join(l.get('introduces', []))} | cartes : {len(l.get('cards', []))}")
+            if "round" in l:
+                lit = lambda x: f"{x['ar'] + ' ' if 'ar' in x else ''}{'« ' + x['latin'] + ' » [' + x['ipa'] + ']' if 'latin' in x else ''}".strip()
+                if "legend" in l["round"]:
+                    o.append(f"LÉGENDE {l['round']['legend'].get('text', '')} {' ; '.join(lit(x) + ' ' + x.get('caption', '') for x in l['round']['legend']['tiles'])}")
+                for q in l["round"]["questions"]:
+                    o.append(f"{q['id'].split('#')[1]} {'VOIS' if l['round']['game'] == 'sound' else 'ÉCOUTE ' + q['right']['sound'] + ' →'} {lit(q['right'])} / {' / '.join(map(lit, q['others']))}")
+                continue
             for e in l["screens"]:
                 n, t = e["id"].split("#")[1], e["type"]
                 if t == "note":
@@ -302,15 +312,18 @@ def main() -> None:
     au_doigt(ecrits)
     ouvre_bilans(ecrits)
     chapitres = [c.json() for c in ecrits]
+    manches(ecrits, chapitres, enregistre)
     ecrit = lambda nom, d: (DOSSIER / nom).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ecrit("lettres.json", {"letters": LETTRES, "signs": SIGNES})
     for c in chapitres:
         ecrit(f"c{c['number']:02d}.json", c)
     mots = mots_dessines(chapitres)
     (DOSSIER / "mots.json").write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in mots.items()) + "\n}\n", encoding="utf-8")
-    fautes = controle(chapitres)
+    fautes = controle(chapitres) + controle_manches(chapitres, dit, enregistre)
     print("\n".join(fautes))
-    print(sum(len(c["lessons"]) for c in chapitres), "leçons,", sum(len(l["screens"]) for c in chapitres for l in c["lessons"]), "écrans,",
+    print(bilan(chapitres))
+    lecons = [l for c in chapitres for l in c["lessons"]]
+    print(sum(l["kind"] != "speed" for l in lecons), "leçons,", sum(l["kind"] == "speed" for l in lecons), "manches,", sum(len(l.get("screens", [])) for l in lecons), "écrans,",
           [sum(len(l.get("cards", [])) for l in c["lessons"]) for c in chapitres], "cartes,", len(mots), "mots dessinés,", len(fautes), "à revoir")
     if a.texte:
         a.texte.write_text(clair(chapitres), encoding="utf-8")

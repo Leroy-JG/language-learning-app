@@ -21,7 +21,13 @@ VOYELLES = {"a", "i", "u", "aa", "ii", "uu"}
 SIGNES = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670"
 # Une consonne seule, sans signe : le son qu'elle fait.
 SEULES = {"ب": "b", "ن": "n", "ت": "t", "س": "s", "ل": "l", "م": "m", "د": "d", "و": "w", "ي": "j", "ر": "r",
-         "\u25cc\u064e": "a", "\u25cc\u0650": "i", "\u25cc\u064f": "u"}  # la voyelle seule, sur le cercle en pointillé
+         "\u25cc\u064e": "a", "\u25cc\u0650": "i", "\u25cc\u064f": "u",  # la voyelle seule, sur le cercle en pointillé
+         "\u25cc\u064eا": "aː", "\u25cc\u064eى": "aː", "\u25cc\u0650ي": "iː", "\u25cc\u064fو": "uː"}
+
+# Une syllabe en lettres latines, comme un Français l'écrirait. Un point dessous : une lettre que le français n'a pas, lourde ou de gorge (les mêmes signes que dans les cours).
+LATIN = {"?": "", "b": "b", "t": "t", "th": "th", "j": "dj", "H": "ḥ", "x": "kh", "d": "d", "dh": "dh", "r": "r", "z": "z", "s": "s", "sh": "ch", "S": "ṣ", "D": "ḍ", "T": "ṭ", "Z": "ẓ", "3": "ʿ",
+         "gh": "gh", "f": "f", "q": "q", "k": "k", "l": "l", "m": "m", "n": "n", "h": "h", "w": "w", "y": "y", "a": "a", "i": "i", "u": "ou", "aa": "â", "ii": "î", "uu": "oû"}
+LATIN_SEULES = {"a": "a", "i": "i", "u": "ou", "aː": "â", "iː": "î", "uː": "oû"}
 
 
 def _mot(sons: list[str]) -> str:
@@ -56,6 +62,14 @@ def phonetique(ar: str) -> str:
                 dit = dit.replace("lː", "lˤː")
         texte += dit if colle or not texte else " " + dit
     return texte
+
+
+def latin(ar: str) -> str:
+    """« kha », « ṣoû », « boun » ; « bane » et « bine », jamais « ban » ni « bin », qu'un Français lirait avec le nez. Pour une syllabe seulement."""
+    if ar in SEULES and SEULES[ar] in LATIN_SEULES:
+        return LATIN_SEULES[SEULES[ar]]
+    (sons,) = [m for m in phones(ar) if m]
+    return "".join(LATIN[s] for s in sons) + ("e" if len(sons) == 3 and sons[1] in "ai" and sons[2] == "n" else "")
 
 
 # Le nom des lettres et des signes, tel qu'on le dit seul : sans sa voyelle de cas.

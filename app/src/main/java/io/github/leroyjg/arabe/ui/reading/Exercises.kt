@@ -166,7 +166,7 @@ fun BigSpeaker(modifier: Modifier = Modifier, glyph: Dp = 50.dp, onClick: () -> 
 /** La lettre dont parle la question : on l'entend. Son dessin donnerait la réponse, il n'arrive qu'après ; son nom aussi, sauf si [named]. */
 @Composable
 private fun AskedLetter(letter: Letter, reading: Reading, turn: Any, named: Boolean, answered: Boolean, drawn: Boolean) {
-    PlayOnArrival(turn, reading, letter.nameSound, letter.syllables.first())
+    PlayOnArrival(turn, reading, reading.nameAndSounds(letter))
     Row(verticalAlignment = Alignment.CenterVertically) {
         BigSpeaker(glyph = 38.dp) { reading.playName(letter) }
         AnimatedVisibility(answered && drawn) { Row { Spacer(Modifier.width(22.dp)); Script(letter.ar, 62.sp) } }

@@ -16,6 +16,16 @@ class CalendarTest {
     }
 
     @Test
+    fun `la journée de l'élève va de 3 h à 3 h du matin`() {
+        val day = CivilDate(2026, 12, 31).toEpochDay()
+        for (hour in 0..2) assertEquals(day - 1, LearnerDay.of(day, hour), "$hour h")
+        for (hour in 3..23) assertEquals(day, LearnerDay.of(day, hour), "$hour h")
+        assertEquals(0, LearnerDay.minutesSinceStart(3 * 60))
+        assertEquals(21 * 60, LearnerDay.minutesSinceStart(0))
+        assertEquals(24 * 60 - 1, LearnerDay.minutesSinceStart(3 * 60 - 1))
+    }
+
+    @Test
     fun `chaque date redonne son jour, années bissextiles comprises`() {
         for (day in -40_000L..60_000L) assertEquals(day, CivilDate.of(day).toEpochDay())
     }

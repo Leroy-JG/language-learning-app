@@ -32,8 +32,8 @@ class AudioPlayer(context: Context) {
 class PhoneSpeech(context: Context) { enum class Status { STARTING, READY, NO_ARABIC_VOICE, UNAVAILABLE } }
 
 class SoundEffects(context: Context, private val settings: SettingsRepository) {
-    enum class Effect { CORRECT, WRONG, PAIR, COMPLETE }
-    fun play(effect: Effect) {}
+    enum class Effect { CORRECT, WRONG, PAIR, COMPLETE, START, TICK, TIME }
+    fun play(effect: Effect, pitch: Float = 1f) {}
 }
 
 class Haptics { fun success() {}; fun error() {}; fun tick() {} }
