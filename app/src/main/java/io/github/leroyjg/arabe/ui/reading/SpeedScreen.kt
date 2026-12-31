@@ -141,6 +141,7 @@ import kotlin.random.Random
 /** Combien de temps on voit la réponse : juste, on file ; faux, le temps de lire et d'entendre la bonne. Le sablier, lui, ne s'arrête pas. */
 private const val RIGHT_MS = 340L
 private const val WRONG_MS = 1200L
+private const val START_MS = 420L
 
 /** Les dernières secondes, où le sable rougit, et celles qu'on entend passer. */
 private const val LAST_SECONDS = 10
@@ -172,6 +173,9 @@ class SpeedViewModel(private val round: SpeedRound, private val onFinished: (Spe
     var remaining by mutableLongStateOf(SpeedSession.LIMIT_MS)
         private set
     val turn: SpeedTurn get() = session.turns[index]
+
+    /** Vrai si le sablier vient d'être retourné (et non l'écran, au milieu de la manche). */
+    val fresh: Boolean get() = remaining == SpeedSession.LIMIT_MS
 
     fun start() {
         if (played > 0) session = SpeedSession(round, Random(System.nanoTime()))
@@ -388,8 +392,13 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
         reading.play(vm.turn.right.sound!!)
         heard++
     }
-    LaunchedEffect(vm.played) { sounds.play(SoundEffects.Effect.START) }
-    LaunchedEffect(vm.played, vm.index) { if (round.game != SpeedGame.SOUND) hear() }
+    LaunchedEffect(vm.played) { if (vm.fresh) sounds.play(SoundEffects.Effect.START) }
+    LaunchedEffect(vm.played, vm.index) {
+        if (round.game == SpeedGame.SOUND) return@LaunchedEffect
+        // La toute première laisse d'abord le sablier se retourner : son bruit couvrirait la lettre.
+        if (vm.index == 0) delay(START_MS)
+        hear()
+    }
     LaunchedEffect(vm.played, vm.index, vm.chosen) {
         val chosen = vm.chosen ?: return@LaunchedEffect
         val right = chosen == vm.turn.right
@@ -627,7 +636,7 @@ private fun Countdown(vm: SpeedViewModel) {
     val scheme = MaterialTheme.colorScheme
     val seconds by remember(vm) { derivedStateOf { ((vm.remaining + 999) / 1000).toInt() } }
     val late = seconds <= LAST_SECONDS
-    val flip = remember(vm.played) { Animatable(0f) }
+    val flip = remember(vm.played) { Animatable(if (vm.fresh) 0f else 1f) }
     LaunchedEffect(vm.played) { flip.animateTo(1f, tween(620, easing = FastOutSlowInEasing)) }
     val beat = remember { Animatable(1f) }
     LaunchedEffect(seconds) {
