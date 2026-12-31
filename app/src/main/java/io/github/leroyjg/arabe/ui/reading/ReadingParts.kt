@@ -29,17 +29,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -62,11 +59,11 @@ import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import kotlinx.coroutines.delay
 import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /** Ce dont tous les écrans du monde « Lire l'arabe » ont besoin : le cours, et de quoi faire entendre un son. */
@@ -117,20 +114,6 @@ fun WithReading(content: @Composable (Reading) -> Unit) {
 @Composable
 fun Script(ar: String, size: TextUnit, modifier: Modifier = Modifier, color: Color = Color.Unspecified) =
     ArabicText(ReadingScript.display(ar), modifier.shrinkToFit(), size = size, color = color, keepHarakat = true)
-
-/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. */
-private fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
-    val word = text.minIntrinsicWidth(Constraints.Infinity)
-    val scale = if (constraints.hasBoundedWidth && word > constraints.maxWidth) constraints.maxWidth / word.toFloat() else 1f
-    val placed = text.measure(if (scale == 1f) constraints else Constraints(maxWidth = word))
-    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt()) {
-        if (scale == 1f) placed.place(0, 0) else placed.placeWithLayer(0, 0) {
-            scaleX = scale
-            scaleY = scale
-            transformOrigin = TransformOrigin(0f, 0f)
-        }
-    }
-}
 
 private val ARABIC_PART = Regex("\\{ar\\|([^}]*)\\}")
 

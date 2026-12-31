@@ -114,9 +114,11 @@ import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.highlighted
 import io.github.leroyjg.arabe.ui.text.ArabicCell
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.FitArabicText
 import io.github.leroyjg.arabe.ui.text.FrenchCell
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.appSwitchColors
 import kotlinx.coroutines.Dispatchers
@@ -160,7 +162,7 @@ private fun SpokenArabic(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         ListenButtons(playback, sound, words = words)
-        ArabicText(text, size = size.sp, modifier = Modifier.weight(1f, fill = false), keepHarakat = keepHarakat)
+        ArabicText(text, size = size.sp, modifier = Modifier.weight(1f, fill = false).shrinkToFit(), keepHarakat = keepHarakat)
     }
 }
 
@@ -226,7 +228,7 @@ private fun WordRelations(item: Item, playback: Playback, arabicLabels: Boolean)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.plural_label), style = MaterialTheme.typography.labelLarge)
                     // Le pluriel prend toute la place qui reste : c'est lui qui va à la ligne, jamais le mot « Pluriel ».
-                    ArabicText(plural, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                    ArabicText(plural, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 12.dp).shrinkToFit())
                     Spacer(Modifier.width(8.dp))
                     ListenButtons(playback, Sound.OfText(plural, item.voice), size = 36.dp, words = true)
                 }
@@ -268,7 +270,7 @@ private fun RelationCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ListenButtons(playback, Sound.OfText(word, item.voice), size = 36.dp, words = true)
                 Spacer(Modifier.width(8.dp))
-                ArabicText(word, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false))
+                ArabicText(word, size = 24.sp, textAlign = TextAlign.Start, modifier = Modifier.weight(1f, fill = false).shrinkToFit())
             }
         }
     }
@@ -436,7 +438,7 @@ private fun CompareSide(text: BiText, playback: Playback, background: Color, mod
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ArabicText(text.ar, size = 26.sp, keepHarakat = true)
+        FitArabicText(text.ar, size = 26.sp, keepHarakat = true)
         RichText(text.fr, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
     }
 }

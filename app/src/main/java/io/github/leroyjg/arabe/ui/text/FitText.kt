@@ -9,6 +9,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -20,6 +22,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Tailles essayées pour faire tenir un texte : de la sienne à 60 %, par petits pas. */
 private val FIT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f)
@@ -147,5 +150,19 @@ fun OneLineText(text: String, style: TextStyle, modifier: Modifier = Modifier, c
             softWrap = false,
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. */
+fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
+    val word = text.minIntrinsicWidth(Constraints.Infinity)
+    val scale = if (constraints.hasBoundedWidth && word > constraints.maxWidth) constraints.maxWidth / word.toFloat() else 1f
+    val placed = text.measure(if (scale == 1f) constraints else Constraints(maxWidth = word))
+    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt()) {
+        if (scale == 1f) placed.place(0, 0) else placed.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
     }
 }

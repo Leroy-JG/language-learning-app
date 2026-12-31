@@ -40,8 +40,8 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
   (demande de l'utilisateur, 31 décembre), puis applique le réglage « Taille de l'arabe » : c'est le seul endroit à changer. Dans une phrase en français, l'arabe la dépasse
   d'un cinquième, plus ces 2 points, et l'interligne suit pour laisser leur place aux voyelles (`richTextStyle`). Une lettre posée dans un dessin, à la mesure de sa case
   (manches, mots de la fenêtre du jour), garde exactement sa taille : `ReadingPrefs.drawn()`, avec `firstBaselineAt` pour la poser sur une ligne. Les lettres du clavier
-  suivent la largeur de leurs touches, qu'elles remplissent déjà. Un tableau trop étroit (137 sur 2 214, à 360 points de large) garde l'arabe sans ces 2 points, plutôt que de
-  rapetisser aussi le français ou de défiler (`TipTable`).
+  suivent la largeur de leurs touches, qu'elles remplissent déjà. Un tableau trop étroit (19 sur 2 214, à 360 points de large) garde l'arabe sans ces 2 points, plutôt que de
+  rapetisser aussi le français ou de défiler (`TipTable`). Un mot arabe ne se coupe jamais en deux : trop large, il rapetisse (`shrinkToFit`, `FitArabicText`).
 - **Écouter** : `ListenButtons`, partout pareil : le haut-parleur, un rond du vert de Loura et, à côté d'un **mot ou d'un groupe de mots**,
   une **tortue** qui le répète au ralenti (0,62 fois la vitesse normale, `AudioPlayer.SLOW_RATE` ; 5 % plus long qu'au départ, à sa demande). **Jamais de tortue à côté d'une
   phrase** (exemples, dialogues, énoncés) **ni dans un exercice d'écoute** (« Écris ce que tu entends », « Écoute et choisis », un
