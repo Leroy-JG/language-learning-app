@@ -29,7 +29,8 @@ PLAN = [
     ("c10.l01", "lettre"), ("c10.l02", "lettre"), ("c10.l03", "son"), ("c10.l04", "mot"), ("c10.l05", "son"),
 ]
 JEUX = {"lettre": "letter", "son": "sound", "mot": "word"}  # leur nom dans le contenu
-TITRES = {"lettre": "60 secondes : la bonne lettre", "son": "60 secondes : le bon son", "mot": "60 secondes : le bon mot"}
+# Des espaces insécables : trop long pour sa ligne, le titre se coupe après « 60 secondes : ».
+TITRES = {jeu: "60 secondes :".replace(" ", "\u00a0") + " " + nom.replace(" ", "\u00a0") for jeu, nom in (("lettre", "la bonne lettre"), ("son", "le bon son"), ("mot", "le bon mot"))}
 
 # Combien de syllabes (voyelles, voyelles longues, tanwîn) parmi les vingt questions ; les autres portent sur les lettres. Au chapitre 9, qui en apprend deux, davantage.
 SYLLABES = {"c09.l04": 11, "c09.l05": 9, "c10.l03": 3}

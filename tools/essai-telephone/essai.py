@@ -665,8 +665,7 @@ class Essai:
             self.echec("aucune lettre au tableau")
 
         self.inscrire(*ids[: ids.index(id_)])
-        if "60 secondes : le bon son" not in self.voir("60 secondes : le bon son"):
-            self.echec("la manche n'est pas la prochaine étape")
+        self.voir(lecons[ids.index(id_)]["title"])  # la prochaine étape
         self.voir("Commencer", toucher=True)
         self.voir("Le bon son")
         time.sleep(3)
