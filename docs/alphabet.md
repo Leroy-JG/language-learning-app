@@ -361,7 +361,8 @@ d'écoute, et de temps en temps dans Réviser (le deuxième exemple de chaque vo
 la consonne fasse partie de la lettre ». **Une lettre ne fait donc entendre qu'elle-même** (`Letter.soundsOf`) :
 - `ا` (et `ى`) : « aaa », tout seul, écrit `◌َا` ;
 - `و` et `ي` : d'abord la lettre, puis la voyelle longue qu'elle est aussi : « wa », « ouou » ; « ya », « iii » (champ `vowel` de `lettres.json`) ;
-- `ة` : `ةٌ`, dit comme `تٌ`.
+- `ة` : `ةٌ`, dit comme `تٌ` ;
+- un signe, dans la liste de Réviser : son nom, puis sa voyelle seule (« fatha », « a » ; `Sign.sound`).
 Partout où une lettre se nomme : sa fiche, le tracé, les questions, Réviser. `validateContent` refuse une syllabe d'une autre lettre. Dans une leçon, `بَا` reste un exemple : la consonne y est écrite, on voit ce qu'on entend.
 Les trois voyelles ont été demandées de 117 façons (`syllabes.py --longues`), puis choisies une par une (`CHOISIES`) : la même mélodie, qui monte puis redescend, une demi-seconde pleine ; un second auditeur y entend une
 voyelle longue et aucune consonne. Neuf prises de syllabes à la longueur ambiguë ont été retirées le même jour (`REFUSEES`) : dans une manche, on répond parfois à la longueur seule.
