@@ -39,7 +39,7 @@ LETTRES = [
     L("ta", "ت", "tâ'", "Le « t » de « tapis ».", "صَوْتٌ تَاجِرٌ كِتَابٌ بِنْتٌ", "تَ تِ تُ", "تَبِعَ تَعَبٌ تَمْرٌ تَلَا تِينٌ", "tta dal tha", "tha ba nun ya"),
     L("waw", "و", "wâw", "Le « ou » de « oui ». Elle peut aussi être une voyelle longue.", "وَلَدٌ ثَوْبٌ", "وَ وِ وُ", "وَقْتٌ وَرَقٌ وَادٍ", "fa ba mim", "ra zay qaf fa", voyelle="◌ُو"),
     L("ya", "ي", "yâ'", "Le « y » de « yaourt ». Elle peut aussi être une voyelle longue.", "شَايٌ يَدٌ بَيْتٌ كُرْسِيٌّ", "يَ يُ", "يَدٌ يَوْمٌ", "lam nun jim", "maqsura ba ta", voyelle="◌ِي"),
-    L("ra", "ر", "râ'", "Un « r » roulé, comme en espagnol ou en italien.", "رَجُلٌ قَمَرٌ", "رَ رِ رُ", "رَأْسٌ رَقْمٌ رَجَعَ", "ghayn lam dal", "zay waw dal",
+    L("ra", "ر", "râ'", "Un « r » roulé, comme en espagnol.", "رَجُلٌ قَمَرٌ", "رَ رِ رُ", "رَأْسٌ رَقْمٌ رَجَعَ", "ghayn lam dal", "zay waw dal",
       geste="La pointe de la langue tape une fois, très vite, juste derrière les dents du haut."),
     L("sin", "س", "sîn", "Le « s » de « soleil ».", "دَرْسٌ سَرِيرٌ مَسْجِدٌ شَمْسٌ", "سَ سِ سُ", "سَيْفٌ سَنَةٌ سَهْلٌ", "sad tha shin zay", "shin sad"),
     L("kaf", "ك", "kâf", "Le « k » de « kilo ».", "هُنَاكَ كَلْبٌ سَمَكَةٌ دِيكٌ", "كَ كِ كُ", "كَمْ كَلْبٌ كَانَ", "qaf kha ta", "lam alif"),
