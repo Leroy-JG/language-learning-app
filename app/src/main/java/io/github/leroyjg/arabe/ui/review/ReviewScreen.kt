@@ -548,7 +548,8 @@ private fun VocabularyTab(
     }
 }
 
-private val COMBINING_MARKS = Regex("\\p{Mn}+")
+/** Les accents, et les signes de `ʿ` et `ʾ` : « aicha » trouve « ʿÂʾicha ». */
+private val COMBINING_MARKS = Regex("[\\p{Mn}ʿʾ]+")
 
 internal fun normalize(s: String): String =
     Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
