@@ -75,7 +75,8 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
 - **Une intention se vit, elle ne s'écrit pas (28 décembre, « pour tout le temps »)** : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas, ne pas écraser) doit se sentir dans l'app ; aucun texte ne le dit à
   l'élève (« une par une », « prends ton temps »), et **aucune ligne n'annonce la suite** (« Ensuite : … »), nulle part. Contrôlé en CI pour « Lire l'arabe » (`tools/controle_textes.py`, point 11).
 - **Un mot arabe en lettres latines s'écrit pour un Français (31 décembre, « pour qu'un lecteur français comprenne bien comment prononcer »)** : « -oune », jamais « -un », qu'il lirait « 1 » ;
-  « kitâboune », « kâna », « noûn », « soukoûn », « chadda », dans les cours comme dans « Lire l'arabe ». Seuls les noms propres gardent leur orthographe. Le champ `translit` reste en écriture
+  « kitâboune », « kâna », « noûn », « soukoûn », « chadda », dans les cours comme dans « Lire l'arabe ». **Les prénoms et les noms propres aussi** (1er janvier : « Yoûssouf », « Khâlid », « ʿOumar »), et un « s » seul entre deux
+  voyelles s'écrit « ss » (« madrassatoune ») : un Français le lirait « z ». Seuls les noms d'un verset recopié d'un site restent tels quels. Le champ `translit` reste en écriture
   savante, que l'app récrit (`FrenchReading`). Règles : `docs/content-format.md` § 3 bis ; contrôlé en CI (`tools/controle_textes.py`, point 12).
 - **« Réussi, avec une erreur » (30 décembre)** : quand l'élève se corrige en route et trouve tout (toucher les cases, relier les paires, ranger), jamais « Ce n'est pas ça » : un panneau ambre, et la question revient
   quand même à la fin (`Tone.SLIPPED`, `feedback_match_mistakes`). Dans « Lire l'arabe » comme dans les cours.

@@ -104,20 +104,28 @@ exercice est toujours possible : seul l'id reste figé.
 
 ## 3 bis. Un mot arabe en lettres latines : écrit pour un Français
 
-Règle de l'utilisateur (31 décembre) : « se prononce « -un » » se lit comme le chiffre 1. Partout où un texte montré à l'élève écrit un son, un mot ou un
-terme arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « Lire l'arabe » (`docs/alphabet.md` § 2) :
+Règle de l'utilisateur (31 décembre) : « se prononce « -un » » se lit comme le chiffre 1. Partout où un texte montré à l'élève écrit un son, un mot, un
+terme ou un nom arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « Lire l'arabe » (`docs/alphabet.md` § 2) :
 
 - la damma est « ou » ; une voyelle longue porte un accent circonflexe (« kâna », « noûn », « soukoûn ») ; `ش` est « ch », `ج` est « dj » ;
 - un « n » qui ferme une syllabe s'entend : « kitâboune », « -oune », « -ine », « -ane », « bine-toune », « lane » ; un « t » au bout d'un mot aussi : « -âte » ;
-- « ay » et « aw » devant une consonne ou à la fin : « baïtoune », « saïyâratoune », « laïsa », « aou ». Le « ou » d'une damma n'est pas un `و` : quand un texte
+- « ay » et « aw » devant une consonne ou à la fin : « baïtoune », « saïyâratoune », « laïssa », « aou ». Le « ou » d'une damma n'est pas un `و` : quand un texte
   parle d'un `و` muet, dire que ce « ou », bref, est celui de la damma (`عَمْرٌو`, `أُولَئِكَ`) ;
+- un « s » seul entre deux voyelles se lirait « z » (règle de l'utilisateur, 1er janvier) : il s'écrit « ss », comme ṣ « ṣṣ » : « madrassatoune », « moudarrissoune »,
+  « qamîṣṣoune » ; au bout d'un mot aussi, où il serait muet : « Idrîss », « tanfîss ». Un « s » doublé en arabe s'entend des deux côtés : « kas-sara » (`كَسَّرَ`), à côté de
+  « kassara » (`كَسَرَ`). En morphologie, un verbe seul dont le « s » se double (« naṣṣara » pour `نَصَرَ`) ressemblerait au verbe à chadda : l'écrire en arabe, ou donner son
+  sens (« il a secouru ») ;
 - ʿ, ʾ et les points dessous (ḥ, ṣ, ḍ, ṭ, ẓ) restent.
 
 Un terme de grammaire ou le nom d'une lettre s'écrit comme on le dit seul : « noûn », « soukoûn », « wâw », « yâʾ », « lâm », « chadda », « iʿrâb », « djâmid »,
-« manqoûṣ », « sâkine ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. **Les noms propres gardent leur orthographe** (« Yūsuf », « Khālid », « al-Bukhārī »).
+« manqoûṣ », « sâkine ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. 
+
+**Les prénoms et les noms propres** suivent les mêmes règles (décision de l'utilisateur, 1er janvier), sans trait d'union au milieu : « Yoûssouf », « Khâlid », « Zaïd », « ʿOumar »,
+« ʿOuthmâne », « Khadîdja », « Âmina », « al-Boukhârî », « al-Andalouss » ; « Hind » et « Manṣoûr » gardent leur « n ». Ne changent pas : les noms français établis (Médine, Moïse,
+Kuala Lumpur), et ceux d'une traduction de verset recopiée (« Musa », « Yusuf », « Iblis »).
 
 Le champ `translit` garde l'écriture savante (`kitābun`), que la CI compare à l'arabe : l'app la récrit elle-même (`FrenchReading`, dans `core`). Les textes, eux, s'écrivent
-directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). Plus de 5 400 textes récrits le 31 décembre.
+directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). Plus de 5 400 textes récrits le 31 décembre, puis 7 033 le 1er janvier (les noms).
 
 ## 4. `course.json`
 

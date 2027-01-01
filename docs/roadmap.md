@@ -17,7 +17,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   alif dit « aaa » et non « na », wâw et yâ' leur consonne puis leur voyelle longue (§ 6) ; dix mots mieux prononcés (`آهِ` par la voix Algenib : celle de Charon y met un « m », et 86 autres lectures ne valent pas mieux).
 - **31 décembre, tard :** tout l'arabe s'affiche 2 points plus grand (`docs/design.md`, « Comment écrire un écran »), et les mots arabes en lettres latines s'écrivent pour un
   Français dans toute l'app, « kitâboune », « -oune », « soukoûn », au lieu de « kitābun », « -un », « sukūn » (`docs/content-format.md` § 3 bis ; plus de 5 400 textes récrits, contrôlés en CI).
-  Les noms propres gardent leur orthographe : à lui de dire s'il veut les passer aussi (« Yoûsouf »). La lettre de la première
+  Le 1er janvier, les prénoms et les noms propres aussi (« Yoûssouf », « Khâlid » : 7 033 textes), et « ss » entre deux voyelles. La lettre de la première
   carte de « Lire l'arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).

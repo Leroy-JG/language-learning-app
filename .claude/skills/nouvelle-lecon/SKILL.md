@@ -59,7 +59,7 @@ Copier la structure des leçons existantes (`l01` à `l03`), qui marche bien :
   une matière). `translit` saisie à la main, selon la convention écrite en tête de `tools/controle_translit.py`
   (terminaisons écrites, hamza du début non notée, liaisons, `as·halu`), que la CI vérifie. **Dans les textes** (`fr`, `text`, `explain`, `note`…), un son, un mot
   ou un terme arabe en lettres latines s'écrit pour un Français : « -oune », « kâna », « noûn », « soukoûn », « chadda », jamais « -un » ni « kāna »
-  (`docs/content-format.md` § 3 bis ; contrôlé en CI). Les noms propres gardent leur orthographe.
+  (`docs/content-format.md` § 3 bis ; contrôlé en CI). Les prénoms et les noms propres aussi : « Yoûssouf », « Khâlid », « ʿOumar », et « ss » entre deux voyelles.
 - `gender` (`m`/`f`) pour **chaque nom** ; jamais pour adjectifs, particules, phrases.
 - `plural` si le PDF le donne (vérifié dans un dictionnaire de référence), `icon` si une icône
   existe (`core/.../content/Icons.kt`), `note` pour ce qu'il faut savoir, `example` court.

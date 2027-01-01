@@ -5,7 +5,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/AnswerMatcher.kt` (176 l.) — AnswerMatcher:19
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/ArabicScript.kt` (100 l.) — ArabicScript:6
-- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/FrenchReading.kt` (50 l.) — FrenchReading:12
+- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/FrenchReading.kt` (57 l.) — FrenchReading:13
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/KeyboardEditing.kt` (52 l.) — KeyboardEditing:13
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/Markup.kt` (74 l.) — Markup:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeCatalog.kt` (56 l.) — BadgeDef:12, BadgeCatalogFile:36, BadgeCatalog:39
