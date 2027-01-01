@@ -9,18 +9,19 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 1031** (1er janvier : les prénoms à la française, les manches validées ou non, « Mes badges » dans « Lire l'arabe » ; 1029 : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « Lire l'arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
-  1025 : la journée de 3 h à 3 h, la fenêtre du jour des cours ; 1024 : « Lire l'arabe » : chaque lettre sous toutes ses formes).
-- **31 décembre :** la journée va de 3 h à 3 h du matin dans toute l'app, et les cours ont leur fenêtre du jour, comme « Lire l'arabe »
+  d'en lancer une à la main). **Dernière version publiée : 1032** (1er janvier : « L'alphabet arabe », nouveau nom de « Lire l'arabe », ses huit badges, des manches sans compteur ; 1031 : les prénoms à la française, les manches validées ou non, « Mes badges » dans ce cursus ; 1029 : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « L'alphabet arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
+  1025 : la journée de 3 h à 3 h, la fenêtre du jour des cours ; 1024 : « L'alphabet arabe » : chaque lettre sous toutes ses formes).
+- **31 décembre :** la journée va de 3 h à 3 h du matin dans toute l'app, et les cours ont leur fenêtre du jour, comme « L'alphabet arabe »
   (`docs/charge-revisions.md`, dernière partie).
-- **31 décembre, le soir :** 27 manches de 60 secondes dans « Lire l'arabe » (trois jeux, vingt questions, un sablier, un record ; `docs/alphabet.md` § 13) ;
+- **31 décembre, le soir :** 27 manches de 60 secondes dans « L'alphabet arabe » (trois jeux, vingt questions, un sablier, un record ; `docs/alphabet.md` § 13) ;
   alif dit « aaa » et non « na », wâw et yâ' leur consonne puis leur voyelle longue (§ 6) ; dix mots mieux prononcés (`آهِ` par la voix Algenib : celle de Charon y met un « m », et 86 autres lectures ne valent pas mieux).
 - **31 décembre, tard :** tout l'arabe s'affiche 2 points plus grand (`docs/design.md`, « Comment écrire un écran »), et les mots arabes en lettres latines s'écrivent pour un
   Français dans toute l'app, « kitâboune », « -oune », « soukoûn », au lieu de « kitābun », « -un », « sukūn » (`docs/content-format.md` § 3 bis ; plus de 5 400 textes récrits, contrôlés en CI).
   Le 1er janvier, les prénoms et les noms propres aussi (« Yoûssouf », « Khâlid » : 7 033 textes), et « ss » entre deux voyelles. La lettre de la première
-  carte de « Lire l'arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
-- **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « Lire l'arabe ».
-  **En attente du nom du cursus (six proposés, `docs/badges.md` § 11), puis à coder :** les huit badges de « Lire l'arabe » et les badges existants qui y comptent (validés) ; la manche ne montre plus le nombre de réponses pendant qu'on joue, seulement à la fin.
+  carte de « L'alphabet arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
+- **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « L'alphabet arabe ».
+- **1er janvier, l'après-midi :** le cursus « Lire l'arabe » s'appelle **« L'alphabet arabe »** (choix de l'utilisateur) ; huit badges à lui, et ses leçons comptent dans les badges existants (`docs/badges.md` § 11) ; pendant une
+  manche, plus rien ne compte les réponses. À regarder avec ses retours : si l'annonce de plusieurs badges d'affilée, le jour où l'on finit le chapitre 1, ne fait pas trop.
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
@@ -29,7 +30,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   (type, titre, durée, étiquette « Fait » si terminée, « Chapitre N », titre du chapitre, une phrase `summary`,
   bouton « Commencer »). Les 190 phrases sont dans les `chapter.json` ; tout nouveau chapitre doit en avoir une
   (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
-- **Badges et bloc de révision du jour : codés (15 décembre).** 178 badges, décisions et état dans `docs/badges.md`
+- **Badges et bloc de révision du jour : codés (15 décembre).** 186 badges (178 alors), décisions et état dans `docs/badges.md`
   (§ 10 : ce qui est codé) ; bloc de révision du jour dans `docs/charge-revisions.md` ; maquettes dans `docs/maquettes/`.
 - **Dialogues (15 décembre, en cours) :** répliques enchaînées, traduction décochée, une voix par personnage (Google Chirp 3 HD depuis le 16 décembre)
   (jamais deux fois la même dans un dialogue), intonation des questions, audios en Opus ; à venir : mots cliquables
@@ -227,7 +228,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **« Une page d'histoire » (29 décembre)** : trois cartes à image sur l'histoire de l'arabe, au début de la deuxième leçon du tome 1 et de la première leçon des tomes 2 et 3
   (`docs/sources.md`, `docs/design.md`). Texte et places : l'utilisateur.
 
-## Module « Lire l'arabe » (28 décembre : écrit en entier, essayé une première fois par l'utilisateur)
+## Module « L'alphabet arabe » (28 décembre : écrit en entier, essayé une première fois par l'utilisateur)
 
 L'alphabet, les voyelles et les signes, pour quelqu'un qui ne sait pas lire l'arabe ; contenu entièrement à nous, repris d'aucun site (décision
 de l'utilisateur). Un monde à part, choisi au premier lancement (« Sais-tu lire l'arabe ? ») ou dans Paramètres, avec son Apprendre et son

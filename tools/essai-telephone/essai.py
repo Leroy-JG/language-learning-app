@@ -166,6 +166,8 @@ class Essai:
 
     def voir(self, *cherches: str, limite: float = 600, toucher: bool = False) -> list[str]:
         """Attend l'un des textes [cherches] (fermant au passage les fenêtres d'attente et de voix absente), et le touche."""
+        # Comme l'écran lu, sans espaces insécables : un titre pris dans le contenu en a, et ne se trouverait jamais.
+        cherches = tuple(c.replace("\u00a0", " ") for c in cherches)
         fin = time.time() + limite
         while time.time() < fin:
             self.sans_plantage()
