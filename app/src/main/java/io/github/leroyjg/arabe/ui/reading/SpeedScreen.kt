@@ -342,8 +342,7 @@ private fun Demo(round: SpeedRound, height: Dp) {
     val at = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         while (true) {
-            at.snapTo(0f)
-            at.animateTo(1f, tween(2800, easing = LinearEasing))
+            at.play(2800)
             example++
         }
     }

@@ -1,12 +1,15 @@
 package io.github.leroyjg.arabe.ui.reading
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -62,9 +65,11 @@ import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
-import kotlinx.coroutines.delay
 import kotlin.math.min
 import kotlin.random.Random
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Ce dont tous les écrans du monde « L'alphabet arabe » ont besoin : le cours, et de quoi faire entendre un son. */
 class Reading(val course: ReadingCourse, private val words: Course, val audio: AudioPlayer) {
@@ -165,6 +170,16 @@ fun PlayOnArrival(turn: Any, reading: Reading, keys: List<String>, ready: Boolea
         delay(350)
         if (keys.size == 1) reading.play(keys[0]) else reading.playAll(keys)
     }
+}
+
+/**
+ * Va de 0 à 1 en [millis], et dure vraiment ce temps-là : quand le téléphone a coupé les animations (économie de batterie, réglage d'accessibilité), elles finissent aussitôt, et une scène qui
+ * se rejoue en boucle clignoterait.
+ */
+internal suspend fun Animatable<Float, AnimationVector1D>.play(millis: Int) = coroutineScope {
+    snapTo(0f)
+    launch { delay(millis.toLong()) }
+    animateTo(1f, tween(millis, easing = LinearEasing))
 }
 
 /** Une case d'arabe : on la touche pour l'entendre, si elle a un son. */

@@ -2,10 +2,7 @@ package io.github.leroyjg.arabe.ui.reading
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,7 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -216,8 +212,18 @@ private fun MineIntro(onDone: () -> Unit) {
 @Composable
 private fun MineDemo() {
     val colors = AppTheme.colors
-    val at by rememberInfiniteTransition(label = "j'avais bon").animateFloat(0f, 1f, infiniteRepeatable(tween(4600, easing = LinearEasing)), label = "doigt")
-    val right by remember { derivedStateOf { at > 0.56f } }
+    val touch = remember { Animatable(0f) }
+    var right by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            right = false
+            touch.snapTo(0f)
+            delay(1500)
+            touch.play(1300)
+            right = true
+            delay(1900)
+        }
+    }
     val accent by animateColorAsState(if (right) colors.correct else colors.wrong, tween(260), label = "encre")
     val container by animateColorAsState(if (right) colors.correctContainer else colors.wrongContainer, tween(260), label = "panneau")
     val praise = stringArrayResource(R.array.praise)[0]
@@ -233,7 +239,7 @@ private fun MineDemo() {
             Text(if (right) praise else stringResource(R.string.feedback_wrong), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = colors.text(accent))
         }
         // Le doigt touche le bouton ; une fois la réponse comptée juste, il n'y a plus rien à dire.
-        Box(Modifier.drawBehind { finger((at - 0.34f) / 0.28f) }.padding(vertical = 10.dp)) {
+        Box(Modifier.drawBehind { if (!right && touch.value > 0f) finger(touch.value) }.padding(vertical = 10.dp)) {
             Text(stringResource(R.string.reading_ink_mine), Modifier.graphicsLayer { alpha = if (right) 0f else 1f }, style = MaterialTheme.typography.labelLarge, color = colors.accent)
         }
     }

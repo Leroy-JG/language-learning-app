@@ -572,7 +572,9 @@ Règles à garder :
 - un signe montré seul dans une petite case (« ◌َ », « Relie chaque signe à son nom ») est **dessiné** lui aussi (`signes_seuls`, `cours.py`), pas écrit : écrit, il n'est pas à la même hauteur sur tous les
   téléphones, et la kasra sortait de sa case ;
 - `ه` seul s'affiche avec le rond U+06D5 (`ReadingScript.display`) : la police dessine sinon la forme nouée des abréviations ;
-- ne rien demander avant de l'avoir montré : `validateContent` le contrôle.
+- ne rien demander avant de l'avoir montré : `validateContent` le contrôle ;
+- une petite scène qui se rejoue en boucle (le jeu en miniature, « J'avais bon ») attend son temps avec `delay` ou `play` : un téléphone en économie de batterie coupe les animations, elles finissent alors aussitôt, et la
+  scène resterait figée sur sa dernière image, ou clignoterait. Le téléphone virtuel les coupe aussi : c'est là que ça se voit.
 
 ## 12. Les règles de l'utilisateur, après son premier essai (28 décembre au soir)
 
