@@ -127,7 +127,7 @@ def chapitre_5() -> Chapitre:
 
     l = c.lecon("La hamza : un arrêt net", "letter", "ء", "hamza", "hamza.seule hamza.alif_haut hamza.alif_bas hamza!")
     l.lettre("hamza", "أَ إِ أُ")
-    l.bouche("Tout en bas de la gorge", "ء", "La gorge se ferme un instant.", "Puis elle s'ouvre d'un coup, et le son part.",
+    l.bouche("Tout en bas de la gorge", "ء", "La gorge se ferme un instant, puis s'ouvre d'un coup, et le son part.",
              essaie="Dis « oh-oh ! » : entre les deux « o », ta gorge se ferme. C'est la hamza.", sons="أَ أُ")
     l.note("Elle se fait porter", "La hamza est toute petite. Souvent, un alif ({ar|ا}) la porte : il n'allonge alors rien, c'est juste un support.",
            [("أَ", "au-dessus, avec une fatha"), ("أُ", "au-dessus, avec une damma"), ("إِ", "dessous, avec une kasra")])
@@ -160,7 +160,7 @@ def chapitre_5() -> Chapitre:
 
     l = c.lecon("La lettre hâ', un simple souffle", "letter", "ه", "ha")
     l.lettre("ha", "هَ هِ هُ", "Une petite goutte ronde.")
-    l.bouche("La gorge ouverte", "ه", "La gorge reste ouverte : rien ne se touche.", "L'air sort doucement, sans la voix.", essaie="Pousse un soupir devant ta main : tu sens l'air chaud, mais pas de vibration.", sons="هَ هُ")
+    l.bouche("La gorge ouverte", "ه", "La gorge reste ouverte : l'air sort doucement, sans la voix.", essaie="Pousse un soupir devant ta main : tu sens l'air chaud, mais pas de vibration.", sons="هَ هُ")
     l.trace("ha")
     l.ecoute("هَ أَ", "{ar|ه} : on entend l'air passer. La hamza, elle, coupe net.")
     l.formes("ha", "C'est la lettre qui change le plus. Elle garde toujours au moins une boucle.")
@@ -265,7 +265,7 @@ def chapitre_6() -> Chapitre:
 
     l = c.lecon("{ar|ح} : la gorge serrée", "letter", "ح", "hha")
     l.lettre("hha", "حَ حِ حُ", "Le corps de {ar|ج}, sans point.")
-    l.bouche("On serre le milieu de la gorge", "ه ح", "Avec {ar|ه}, la gorge est ouverte.", "Avec {ar|ح}, elle se serre : l'air frotte.",
+    l.bouche("On serre le milieu de la gorge", "ه ح", "La gorge reste ouverte : l'air sort librement.", "Le milieu de la gorge se serre : l'air frotte.",
              essaie="Souffle sur des lunettes pour les embuer, en serrant la gorge. La main sur le cou, rien ne vibre.", sons="هَ حَ")
     l.trace("hha")
     l.ecoute("حَ هَ", "{ar|ح} : l'air frotte dans la gorge serrée.")
@@ -296,7 +296,7 @@ def chapitre_6() -> Chapitre:
 
     l = c.lecon("{ar|ع} : la gorge et la voix", "letter", "ع", "ayn")
     l.lettre("ayn", "عَ عِ عُ", "Une petite bouche ouverte, puis un grand ventre sous la ligne.")
-    l.bouche("Serrer, avec la voix", "ح ع", "La gorge se serre au même endroit que pour {ar|ح}.", "Cette fois, la voix vibre.",
+    l.bouche("Serrer, avec la voix", "ح ع", "Le milieu de la gorge se serre : l'air frotte.", "La gorge se serre au même endroit, et la voix vibre.",
              essaie="Dis un long « a », puis serre la gorge sans t'arrêter : le son se coince.", sons="حَ عَ")
     l.trace("ayn")
     l.ecoute("عَ حَ", "{ar|ع} : la voix vibre.")

@@ -41,12 +41,10 @@ class ReadingCourse(
         completed.filterTo(mutableSetOf()) { id -> lesson(id)?.round?.let { (best[id] ?: 0) >= it.game.toPass } ?: true }
 
     /**
-     * La prochaine leçon : la première pas encore faite, ou null quand tout est fait. Une manche laissée derrière soi ne ramène jamais en arrière : elle reste à jouer sur le chemin.
+     * La prochaine leçon : celle qui suit l'étape faite la plus avancée du cursus, ou null si c'est la dernière (demande de l'utilisateur, 1er janvier ; comme dans les cours,
+     * [io.github.leroyjg.arabe.engine.CourseProgress.resume]). Ce qu'on a sauté ne ramène jamais en arrière : cela reste à faire sur le chemin, si l'on veut.
      */
-    fun next(completed: Set<String>): ReadingLesson? {
-        val reached = lessons.indexOfLast { it.id in completed && it.round == null }
-        return lessons.withIndex().firstOrNull { (i, l) -> l.id !in completed && (l.round == null || i > reached) }?.value
-    }
+    fun next(completed: Set<String>): ReadingLesson? = lessons.getOrNull(lessons.indexOfLast { it.id in completed } + 1)
 
     /** Toutes les leçons de [chapter] sont-elles faites ? Les manches n'y comptent pas : on joue si l'on veut. */
     fun finished(chapter: ReadingChapter, completed: Set<String>): Boolean = chapter.lessons.all { it.round != null || it.id in completed }

@@ -52,7 +52,7 @@ LETTRES = [
     L("hha", "ح", "hâ'", "Un souffle aussi, mais la gorge serrée.", "مِفْتَاحٌ حِمَارٌ بَحْرٌ صَالِحٌ", "حَ حِ حُ", "حَسَنٌ حَرْفٌ حَرْبٌ", "ha kha ayn", "jim kha ayn",
       geste="Serre le milieu de la gorge et souffle, comme pour embuer des lunettes. La voix ne vibre pas.", repere="la gorge serrée"),
     L("ayn", "ع", "ayn", "La gorge serrée comme pour {ar|ح}, mais avec la voix.", "شَارِعٌ عَيْنٌ بَعْدَ مَعَ", "عَ عِ عُ", "عَنْ عَمَلٌ عَلَمٌ", "hamza hha ghayn",
-      "ghayn hamza hha", geste="Serre le milieu de la gorge et fais vibrer la voix. Le français n'a pas ce son."),
+      "ghayn hamza hha", geste="Serre le milieu de la gorge et fais vibrer la voix."),
     L("ghayn", "غ", "ghayn", "Le « r » de « rouge », presque un gargarisme.", "فَرَاغٌ غُرْفَةٌ صَغِيرٌ مَبْلَغٌ", "غَ غِ غُ", "غَيْمٌ غَسْلٌ غَدًا", "kha ra ayn", "ayn kha",
       geste="L'arrière de la langue se lève vers le fond du palais, et la voix vibre."),
     L("kha", "خ", "khâ'", "Le « r » de « train », plus raclé.", "أَخٌ خُبْزٌ نَخْلٌ مَطْبَخٌ", "خَ خِ خُ", "خَمْرٌ خَالٌ خَوْفٌ خَبَرٌ", "hha ghayn qaf", "hha jim ghayn",
@@ -153,7 +153,7 @@ def mots(texte):
 SIGNES = [
     S("fatha", "« a »", "la fatha", "Un petit trait au-dessus : « a », une voyelle courte.", breve(A, [U, I], A + "ا"), api="a"),
     S("kasra", "« i »", "la kasra", "Un petit trait dessous : « i », une voyelle courte.", breve(I, [A, U], I + "ي", CONS.replace("ي", "")), api="i"),
-    S("damma", "« ou »", "la damma", "Une petite boucle au-dessus : « ou », une voyelle courte. Jamais « u ».", breve(U, [A, I], U + "و"), api="u"),
+    S("damma", "« ou »", "la damma", "Une petite boucle au-dessus : « ou », une voyelle courte.", breve(U, [A, I], U + "و"), api="u"),
     S("a_long", "« a » long", "le madd par alif", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", tenue(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
     S("tanwin_oun", "« oune »", "dammatayn", "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
     S("sukun", "pas de voyelle", "le soukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",

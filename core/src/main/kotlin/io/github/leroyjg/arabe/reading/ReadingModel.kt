@@ -246,6 +246,7 @@ data class MouthScreen(
     override val id: String,
     val title: String,
     val letters: List<String>,
+    /** Ce que fait la bouche pour chacune de ces lettres, dans le même ordre. */
     val steps: List<String>,
     /** À faire soi-même, sur son propre corps. */
     val tryIt: String? = null,

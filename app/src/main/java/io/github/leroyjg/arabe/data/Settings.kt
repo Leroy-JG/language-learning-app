@@ -38,6 +38,8 @@ data class Settings(
     val world: World? = null,
     /** « L'alphabet arabe » : la fenêtre qui explique Réviser a été lue. */
     val lettersIntroSeen: Boolean = false,
+    /** « L'alphabet arabe » : la fenêtre qui explique « J'avais bon » a été lue, à la première lettre écrite de mémoire. */
+    val mineIntroSeen: Boolean = false,
     /** Le jour où l'on a proposé, à l'ouverture, ce qu'il y a à revoir (une fois par journée, dans l'un ou l'autre monde). */
     val greetedDay: Long = NEVER,
 ) {
@@ -85,6 +87,7 @@ class SettingsRepository(context: Context) {
             // Qui utilisait déjà l'app sait lire : on ne lui pose pas la question.
             world = World.entries.firstOrNull { it.name == prefs.getString(WORLD, null) } ?: World.COURSES.takeIf { prefs.getBoolean(WELCOME_SEEN, false) },
             lettersIntroSeen = prefs.getBoolean(LETTERS_INTRO, d.lettersIntroSeen),
+            mineIntroSeen = prefs.getBoolean(MINE_INTRO, d.mineIntroSeen),
             greetedDay = prefs.getLong(GREETED_DAY, d.greetedDay),
         )
     }
@@ -109,6 +112,7 @@ class SettingsRepository(context: Context) {
             .putBoolean(WELCOME_SEEN, s.welcomeSeen)
             .putString(WORLD, s.world?.name)
             .putBoolean(LETTERS_INTRO, s.lettersIntroSeen)
+            .putBoolean(MINE_INTRO, s.mineIntroSeen)
             .putLong(GREETED_DAY, s.greetedDay)
             .apply()
     }
@@ -132,6 +136,7 @@ class SettingsRepository(context: Context) {
         const val WELCOME_SEEN = "accueil_vu"
         const val WORLD = "monde"
         const val LETTERS_INTRO = "lettres_reviser_vu"
+        const val MINE_INTRO = "lettres_javais_bon_vu"
         const val GREETED_DAY = "lettres_jour"
     }
 }

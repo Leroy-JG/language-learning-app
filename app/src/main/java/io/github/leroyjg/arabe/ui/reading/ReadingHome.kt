@@ -80,7 +80,6 @@ import io.github.leroyjg.arabe.reading.ReadingChapter
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.ReadingPlanner
-import io.github.leroyjg.arabe.reading.SpeedSession
 import io.github.leroyjg.arabe.reading.minutes
 import io.github.leroyjg.arabe.ui.CalamDot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -153,7 +152,7 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
                     else -> StepCard(
                         label = stringResource(R.string.reading_step_next),
                         title = next.title,
-                        meta = lessonMeta(next),
+                        meta = lessonMeta(next, progress.best[next.id]),
                         action = stringResource(R.string.reading_start),
                         onStart = { onOpenLesson(next.id) },
                         medal = { LessonGlyph(next, 40) },
@@ -233,7 +232,7 @@ private fun HomeHeader(onOpenRegularity: () -> Unit, onOpenBadges: () -> Unit, f
 
 /** La prochaine étape : ce qu'on va faire, combien de temps, et un seul bouton. */
 @Composable
-private fun StepCard(label: String, title: String, meta: String, action: String, onStart: () -> Unit, medal: @Composable () -> Unit, more: @Composable () -> Unit = {}) {
+private fun StepCard(label: String, title: String, meta: String?, action: String, onStart: () -> Unit, medal: @Composable () -> Unit, more: @Composable () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), shadowElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -246,7 +245,7 @@ private fun StepCard(label: String, title: String, meta: String, action: String,
                 Column(Modifier.weight(1f)) {
                     Text(label, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
                     Prose(title, style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 28.sp), align = TextAlign.Start)
-                    MetaLine(meta)
+                    if (meta != null) MetaLine(meta)
                 }
             }
             LouraButton(action, onClick = onStart, modifier = Modifier.fillMaxWidth())
@@ -255,9 +254,12 @@ private fun StepCard(label: String, title: String, meta: String, action: String,
     }
 }
 
-/** Ce qu'on dit d'une leçon sous son titre : sa durée ; d'une manche, ses questions (son titre dit déjà les 60 secondes). */
+/**
+ * Ce qu'on dit d'une leçon sous son titre : sa durée ; d'une manche, son record (son titre dit déjà les 60 secondes). Jamais combien de questions elle a : l'élève ne l'apprend qu'en répondant
+ * à toutes (demande de l'utilisateur, 1er janvier).
+ */
 @Composable
-private fun lessonMeta(lesson: ReadingLesson): String = lesson.round?.let { stringResource(R.string.speed_questions, it.questions.size) } ?: durationText(lesson.minutes())
+private fun lessonMeta(lesson: ReadingLesson, best: Int?): String? = if (lesson.round == null) durationText(lesson.minutes()) else best?.let { pluralStringResource(R.plurals.speed_best, it, it) }
 
 /** Le chemin est fini : on sait lire. */
 @Composable
@@ -409,7 +411,7 @@ fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false, middle
  * Centre une lettre par sa ligne d'écriture, posée [below] sous le milieu : Android laisse au-dessus d'un texte une marge qui le ferait tomber trop bas
  * dans son rond.
  */
-private fun Modifier.centeredByLine(below: TextUnit): Modifier = layout { text, constraints ->
+internal fun Modifier.centeredByLine(below: TextUnit): Modifier = layout { text, constraints ->
     val placed = text.measure(Constraints(maxWidth = constraints.maxWidth))
     layout(placed.width, 0) { placed.place(0, below.roundToPx() - placed[FirstBaseline]) }
 }
@@ -422,8 +424,8 @@ private fun LessonSheet(lesson: ReadingLesson, done: Boolean, best: Int?, onStar
             Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) { LessonGlyph(lesson, 44) }
             Prose(lesson.title, Modifier.widthIn(max = 360.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
             val round = lesson.round
-            val more = if (round == null) stringResource(R.string.lesson_done_tag).takeIf { done } else best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) }
-            if (more != null) MetaLine(lessonMeta(lesson), more) else MetaLine(lessonMeta(lesson))
+            val meta = listOfNotNull(lessonMeta(lesson, best), stringResource(R.string.lesson_done_tag).takeIf { done && round == null })
+            if (meta.isNotEmpty()) MetaLine(*meta.toTypedArray())
             if (round != null) RoundStatus(round, best)
             Spacer(Modifier.height(4.dp))
             LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())

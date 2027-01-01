@@ -144,6 +144,27 @@ class HandwritingTest {
         assertTrue(shift in 10f..60f, "décalage $shift")
     }
 
+    /** Dessiné au doigt par l'utilisateur le 1er janvier : un khâ' dont la pointe droite redescend avant le ventre, que l'app refusait (« Il y a une partie en trop »). */
+    @Test
+    fun `un khâ' à la pointe arrondie est juste`() {
+        val head = line(
+            141, -147, 145, -170, 159, -191, 177, -206, 198, -220, 219, -232, 242, -241, 266, -244, 290, -247, 314, -248, 338, -251, 362, -250, 386, -247, 410, -241, 433, -234, 452, -218, 466, -199,
+            470, -175, 482, -153, 499, -135, 504, -121,
+        )
+        val bowl = line(
+            504, -121, 494, -142, 475, -158, 451, -158, 427, -155, 404, -148, 382, -136, 362, -122, 344, -106, 325, -90, 306, -75, 288, -59, 271, -42, 254, -23, 239, -3, 226, 18, 213, 39, 201, 60,
+            190, 82, 180, 103, 172, 126, 167, 150, 164, 175, 168, 199, 178, 221, 189, 242, 209, 257, 232, 264, 256, 268, 280, 265, 304, 261, 325, 247, 343, 230, 360, 212, 375, 192, 393, 180,
+        )
+        val dot = line(317, -365)
+        // D'un seul trait ou de deux : la capture ne le dit pas.
+        for (body in listOf(listOf(head + bowl), listOf(head, bowl))) {
+            assertIs<InkVerdict.Right>(reader.check("خ.seule", body + listOf(dot), all))
+            assertIs<InkVerdict.Right>(reader.check("ح.seule", body, all))
+            assertEquals(InkVerdict.Wrong(InkFault.MISSING_DOT, dots = 1), reader.check("خ.seule", body, setOf("kha")))
+            for (other in listOf("ج.seule", "ع.seule", "غ.seule", "خ.fin", "خ.debut")) assertIs<InkVerdict.Wrong>(reader.check(other, body + listOf(dot), all), other)
+        }
+    }
+
     /** Un `و` commencé en haut, comme un 9 ; un rond fermé à part ; la tête de `ـحـ` faite après le trait qui y monte : le dessin est le même. */
     @Test
     fun `un autre geste pour le même dessin est juste`() {

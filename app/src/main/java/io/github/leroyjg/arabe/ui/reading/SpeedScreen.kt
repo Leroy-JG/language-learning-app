@@ -85,6 +85,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -127,8 +128,9 @@ import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
-import kotlinx.coroutines.delay
+import kotlin.math.min
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 
 /*
  * Les manches de 60 secondes (demande de l'utilisateur, 31 décembre ; docs/alphabet.md § 13). Un tableau vert où l'on entend, ou voit, la question ; dessous, quatre grandes cases à portée
@@ -288,12 +290,12 @@ private fun Intro(round: SpeedRound, reading: Reading, best: Int?, onStart: () -
                 Text(stringResource(title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     LouraIcon(LouraIcon.SANDGLASS, size = 28.dp)
-                    MetaLine(stringResource(R.string.speed_seconds, (SpeedSession.LIMIT_MS / 1000).toInt()), stringResource(R.string.speed_questions, round.questions.size), style = MaterialTheme.typography.titleMedium)
+                    MetaLine(stringResource(R.string.speed_seconds, (SpeedSession.LIMIT_MS / 1000).toInt()), style = MaterialTheme.typography.titleMedium)
                 }
                 Text(stringResource(goal), Modifier.widthIn(max = 380.dp).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                 RoundStatus(round, best)
                 round.legend?.let { Legend(it, reading) }
-                if (best != null) Text(stringResource(R.string.speed_best, best, round.questions.size), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
+                if (best != null) Text(pluralStringResource(R.plurals.speed_best, best, best), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
         }
         Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) { LouraButton(stringResource(R.string.reading_start), onClick = onStart, modifier = Modifier.fillMaxWidth()) }
@@ -382,7 +384,7 @@ private fun Demo(round: SpeedRound, height: Dp) {
 }
 
 /** Le doigt qui touche une case : un rond d'or qui se referme sur elle. */
-private fun DrawScope.finger(t: Float) {
+internal fun DrawScope.finger(t: Float) {
     if (t !in 0f..1f) return
     val center = Offset(size.width * 0.72f, size.height * 0.74f)
     val r = size.height * (0.52f - 0.24f * t.coerceAtMost(0.7f) / 0.7f)
@@ -490,23 +492,19 @@ private fun Speaker(size: Dp, description: String? = null, wave: () -> Float) {
 private val IVORY = Color(0xFFFBF7EC)
 
 /**
- * La manche, écrite de droite à gauche sous le score : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur, un point pâle pour ce qui n'a pas
- * de réponse. [until] : jusqu'où elle est écrite.
+ * La manche, écrite de droite à gauche sous le score : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur. Rien pour ce qui n'a pas de réponse :
+ * l'élève ne doit pas savoir combien de questions il restait. [until] : jusqu'où elle est écrite.
  */
 @Composable
-private fun RoundLine(marks: List<Boolean>, count: Int, modifier: Modifier = Modifier, until: () -> Float) {
+private fun RoundLine(marks: List<Boolean>, modifier: Modifier = Modifier, until: () -> Float) {
     Canvas(modifier) {
         val radius = 5.6.dp.toPx()
-        val step = (size.width - 2 * radius) / (count - 1)
-        fun at(i: Int) = Offset(size.width - radius - i * step, center.y)
-        for (i in 0 until count) {
-            val right = marks.getOrNull(i)?.takeIf { until() - i > 0f }
-            if (right == true && marks.getOrNull(i - 1) == true) drawLine(Brand.Gold, at(i - 1), at(i), 3.4.dp.toPx())
-            if (right == null) calamDot(at(i), 2.7.dp.toPx(), Color.White.copy(alpha = 0.34f))
-        }
-        for (i in 0 until count) {
-            val right = marks.getOrNull(i)?.takeIf { until() - i > 0f } ?: continue
-            if (right) calamDot(at(i), radius, Brand.Gold) else {
+        val step = min((size.width - 2 * radius) / (marks.size - 1).coerceAtLeast(1), 18.dp.toPx())
+        fun at(i: Int) = Offset(center.x + step * ((marks.size - 1) / 2f - i), center.y)
+        val written = marks.indices.takeWhile { until() > it }
+        for (i in written.drop(1)) if (marks[i] && marks[i - 1]) drawLine(Brand.Gold, at(i - 1), at(i), 3.4.dp.toPx())
+        for (i in written) {
+            if (marks[i]) calamDot(at(i), radius, Brand.Gold) else {
                 val r = 3.5.dp.toPx()
                 val c = at(i)
                 drawLine(Color.White, Offset(c.x - r, c.y - r), Offset(c.x + r, c.y + r), 2.4.dp.toPx(), StrokeCap.Round)
@@ -680,7 +678,7 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
         container.sounds.play(if (session.timeUp) SoundEffects.Effect.TIME else SoundEffects.Effect.COMPLETE)
         haptics.success()
         delay(260)
-        written.animateTo(count.toFloat(), tween(900, easing = FastOutSlowInEasing))
+        written.animateTo(session.answers.size.toFloat(), tween(900, easing = FastOutSlowInEasing))
         if (session.timeUp && feast) container.sounds.play(SoundEffects.Effect.COMPLETE)
     }
     val progress = rememberProgress(reading.course)
@@ -698,11 +696,12 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                         Modifier.widthIn(max = 520.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(boardBrush()).padding(horizontal = 20.dp, vertical = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
+                        // Arrêtée avant la fin du sablier, la manche dit pourquoi : il n'y a plus de questions.
                         Text(
-                            if (session.timeUp) stringResource(R.string.speed_time_up) else stringResource(R.string.speed_done_in, ((session.elapsed + 500) / 1000).toInt()),
-                            style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center,
+                            if (session.timeUp) stringResource(R.string.speed_time_up) else stringResource(R.string.speed_all_done, ((session.elapsed + 500) / 1000).toInt()),
+                            Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center,
                         )
-                        Score(session, count, written = { written.value })
+                        Score(session, written = { written.value })
                         if (session.passed) Passed { session.answers.take(written.value.toInt()).count { it } >= toPass }
                         else if (!before) Text(stringResource(R.string.speed_to_pass, toPass), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center)
                         if (record) {
@@ -712,9 +711,9 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                                 style = MaterialTheme.typography.titleLarge, color = Brand.EmeraldDeep,
                             )
                         } else if (best != null) {
-                            Text(stringResource(R.string.speed_best, best, count), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.86f))
+                            Text(pluralStringResource(R.plurals.speed_best, best, best), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center)
                         }
-                        RoundLine(session.answers, count, Modifier.fillMaxWidth().height(16.dp), until = { written.value })
+                        if (session.answers.isNotEmpty()) RoundLine(session.answers, Modifier.fillMaxWidth().height(16.dp), until = { written.value })
                         if (session.bestStreak >= STREAK_FROM) Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             LouraIcon(LouraIcon.FLAME, size = 24.dp)
                             Text(stringResource(R.string.speed_streak, session.bestStreak), style = MaterialTheme.typography.titleMedium, color = Color.White)
@@ -751,11 +750,11 @@ private fun Passed(reached: () -> Boolean) {
 
 /** Le nombre de bonnes réponses, qui monte pendant que la manche se réécrit. */
 @Composable
-private fun Score(session: SpeedSession, count: Int, written: () -> Float) {
+private fun Score(session: SpeedSession, written: () -> Float) {
     val shown by remember { derivedStateOf { session.answers.take(written().toInt()).count { it } } }
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("$shown", Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.ExtraBold, fontSize = 84.sp, lineHeight = 96.sp), color = Brand.GoldPale)
-        Text(stringResource(R.string.speed_out_of, count), Modifier.alignByBaseline(), style = MaterialTheme.typography.headlineSmall, color = Color.White)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("$shown", style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.ExtraBold, fontSize = 84.sp, lineHeight = 96.sp), color = Brand.GoldPale)
+        Text(pluralStringResource(R.plurals.speed_right, session.score), style = MaterialTheme.typography.headlineSmall, color = Color.White)
     }
 }
 

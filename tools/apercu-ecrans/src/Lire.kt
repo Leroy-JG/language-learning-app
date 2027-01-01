@@ -76,12 +76,13 @@ object Lire {
 
     fun run(name: String, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
         labViewModels.clear()
-        // Les petites fenêtres ne s'ouvrent que si on les demande : « jour » (chaque nouveau jour), « intro » (Réviser, la première fois).
+        // Les petites fenêtres ne s'ouvrent que si on les demande : « jour » (chaque nouveau jour), « intro » (Réviser, ou une lettre écrite de mémoire, la première fois).
         container.settings.update {
             it.copy(
                 world = if (name == "lire-choix") null else World.READING,
                 welcomeSeen = name != "lire-choix",
                 lettersIntroSeen = "intro" !in o,
+                mineIntroSeen = "intro" !in o,
                 greetedDay = if ("jour" in o) -1L else container.review.today(),
             )
         }
@@ -152,6 +153,8 @@ object Lire {
         phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}) }) {
             skip(id, index)
             pump(if ("demo" in o) 1500 else 4500)
+            // « film » : une animation, image par image, toutes les 400 ms.
+            if ("film" in o) { repeat(12) { shot("$tag-%02d".format(it)); pump(400) }; return@phone }
             val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
             repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
             o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }

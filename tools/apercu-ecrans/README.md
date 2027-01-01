@@ -16,7 +16,7 @@ Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène
 - ou l'identifiant d'un écran de leçon : `'medine-t1.l04.grammar-3#10'`, avec `:faux` ou `:juste` pour voir sa correction ;
 - « L'alphabet arabe » : `lire-choix` (la question du départ), `lire:n3` (l'accueil après trois leçons), `lire-reviser:n12`, `lire-fiche:ayn` (la fiche d'une lettre), `lire-reglages`,
   `lire-cartes:n30` (une séance ; `:cours` ou `:bien` pour des cartes mieux connues, `:ecrit` pour voir la correction des tracés), `lire:n0:bulle` (Réviser encore fermé), `lire:n1:jour` (la fenêtre du jour), `lire:n16:feuille` (la fiche d'une manche ; `:premiere`, avec un grand écran : la première, déjà jouée),
-  `lire-reviser:n1:intro` (la première visite de Réviser), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, `:ecrit` : une main l'écrit de mémoire puis vérifie, `:ecrit-sans-point`, `:ecrit-ن` : une autre lettre, `:ecrit3` : trois fois de suite, `:encore` : jusqu'au retour de la question à la fin, `:page` : un mot écrit, avant « Comparer », `:erreurs1` : un exercice fini avec une erreur en route, ou `:doigt0.6` : un doigt
+  `lire-reviser:n1:intro` (la première visite de Réviser), `'lire.c01.l02#01:intro'` (la fenêtre « J'avais bon », à la première lettre écrite de mémoire ; `:film` : douze images, une toutes les 400 ms), `'lire.c08.l02#02'` (un écran, avec `:faux`, `:juste`, `:demo`, `:ecrit` : une main l'écrit de mémoire puis vérifie, `:ecrit-sans-point`, `:ecrit-ن` : une autre lettre, `:ecrit3` : trois fois de suite, `:encore` : jusqu'au retour de la question à la fin, `:page` : un mot écrit, avant « Comparer », `:erreurs1` : un exercice fini avec une erreur en route, ou `:doigt0.6` : un doigt
   qui trace 60 % de la lettre), `'lire.c01.l07#fin'` (la fin d'une leçon), `lire-planche:lire.c01.l01` (toute une leçon), `lire-manche:lire.c04.m01:jeu` (une manche de 60 secondes ; `:intro`, `:juste`, `:faux`, `:presse`, `:temps`, `:fin`, `:parfait`, avec `:record`, ou `:serie`, une image toutes les 80 ms),
   `lire-badges:n40` (« Mes badges » ; `:cours`, ouvert depuis les cours, `:bas`, `:fin`, `:id=lire-manches-1`, la fenêtre d'un badge, `:neuf`, « Nouveau badge ! » à la fin de la première leçon), `lire-regularite:n6` ;
 - options : `w360`, `h740` (taille de l'écran), `f1.3` (texte agrandi), `a1.3` (arabe agrandi), `nuit` (thème sombre), `sv` (voyelles masquées), `d1` (image
@@ -34,7 +34,7 @@ affiche les 29 784 écrans des cours un à un (quatre à cinq minutes ; `1` avan
 `out/controle-*.tsv` ce qui ne va pas : `mot-coupe`, `coupe-en-bas`, `abrege`, `hors-ecran`, `tableau-defile` (un tableau trop
 large), `continuer-dehors`, `PLANTAGE`. `deborde-cote` sur le jeu de mémoire est une fausse alerte (cartes qui se retournent).
 
-`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 1 369 écrans et les 179 cartes de « L'alphabet arabe » (une demi-minute).
+`tools/apercu-ecrans/controle-lire.sh 360 640 1 1 0` fait de même pour les 1 367 écrans et les 179 cartes de « L'alphabet arabe » (une demi-minute).
 
 **Le texte arabe n'est pas tout à fait à la même hauteur que sur un téléphone** (les marges de la police y comptent autrement) : ne jamais l'enfermer dans une case de
 hauteur fixe. Le 30 décembre, une kasra affichée ici était coupée sur Android 8. Un écran nouveau se photographie sur le téléphone virtuel :

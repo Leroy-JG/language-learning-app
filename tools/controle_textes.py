@@ -31,6 +31,9 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
     « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « L'alphabet arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
     (règle de l'utilisateur, 31 décembre et 1er janvier). Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
     garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
+13. Prononciation : on dit comment une lettre se prononce, jamais comment elle ne se prononce pas (« Elle se dit « ou », jamais « u » » : « dire que ça se prononce « ou »
+    suffit largement », règle de l'utilisateur, 1er janvier). Une lettre muette, un soukoûn ou un geste « sans la voix » se disent, eux.
+14. Manches de 60 secondes : aucun texte ne dit combien il y a de questions (demande de l'utilisateur, 1er janvier) ; l'élève ne l'apprend qu'en répondant à toutes.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -70,6 +73,10 @@ INTENTIONS = [
     (r"^Ensuite\b|\bprochaine leçon\b|\btu (?:le |la |les )?(?:verras|apprendras|découvriras)\b|\bbientôt\b|(?<!de plus en )\bplus tard\b(?!$)|\bt'attend(?:ent)?\b|"
      r"\b[Ii]l (?:te )?reste\b(?! ouvert| près| clair)", "annonce la suite"),
 ]
+PAS_COMME_CA = re.compile(
+    r"(?:\b[Jj]amais|\bet non(?: pas)?|, (?:non|pas)|\b[Cc]e n'est pas(?: le| la| un| une)?) «|\b[Ll]e français n'a pas\b|\bn'existe pas en français\b")
+SE_PRONONCE = re.compile(r"\b(?:se (?:dit|lit|prononce)|prononc\w+|son de|au son)\b")
+NOMBRE_DE_QUESTIONS = re.compile(r"\b(?:20|[Vv]ingt)\b|%\d?\$?d questions?\b|\bsur %")
 # Un mot arabe se reconnaît à l'un de ces signes ; ceux qui n'en ont pas sont nommés un par un.
 MOT_ARABE = re.compile(r"[\w'·-]*[āīūĀĪŪʿʾḥṣḍṭẓḤṢḌṬẒ][\w'·-]*")
 A_LA_FRANCAISE = [
@@ -236,6 +243,8 @@ for niveau, ici, f in fichiers:
             extrait = t[max(0, m.start() - 60):m.end() + 40].replace("\u00a0", " ")
             erreurs.append(f"{f.relative_to(RACINE)} {ou.split('.')[-1]} : {quoi}\n    …{extrait}…")
         t2 = t.replace("\u00a0", " ")
+        if SE_PRONONCE.search(t2):
+            for m in PAS_COMME_CA.finditer(t2): signaler(m, "dit comment ça ne se prononce pas : dire comment ça se prononce suffit")
         for motif, quoi in NOTES:
             for m in re.finditer(motif, t2): signaler(m, quoi)
         for m in PHRASE.finditer(t2) if not re.match(r"Exercice \d", t2) else ():
@@ -257,10 +266,15 @@ LIRE = RACINE.parent / "lire"
 interface = (RACINE.parent.parent.parent / "res/values/strings.xml").read_text(encoding="utf-8")
 textes_lire = [(f.name, ou, t) for f in sorted(LIRE.glob("c[0-9][0-9].json")) + [LIRE / "lettres.json"] for ou, t in textes(lire(f), f.stem)]
 textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'")) for nom, t in
-                re.findall(r'<string name="((?:reading|world|settings_world)_\w+)"[^>]*>([^<]*)</string>', interface)]
+                re.findall(r'<string name="((?:reading|speed|world|settings_world)_\w+)"[^>]*>([^<]*)</string>', interface)]
+# Les nombres (« %d bonnes réponses ») : chaque forme d'un pluriel se contrôle sous le nom du texte.
+textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'")) for nom, formes in
+                re.findall(r'<plurals name="((?:reading|speed)_\w+)">(.*?)</plurals>', interface, re.S) for t in re.findall(r"<item[^>]*>([^<]*)</item>", formes)]
 for fichier, ou, t in textes_lire:
     for motif, quoi in INTENTIONS:
         for m in re.finditer(motif, t): erreurs.append(f"{fichier} {ou} : {quoi} : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
+    for m in PAS_COMME_CA.finditer(t.replace("\u00a0", " ")): erreurs.append(f"{fichier} {ou} : dit comment ça ne se prononce pas, dire comment ça se prononce suffit : « {t[:90]} »")
+    if ou.startswith("speed_") and NOMBRE_DE_QUESTIONS.search(t): erreurs.append(f"{fichier} {ou} : dit combien de questions a une manche : « {t} »")
     for m in re.finditer(r"«[^»]*oun\b[^»]*»", t): erreurs.append(f"{fichier} {ou} : « oune », pas « oun » : {m[0]}")
 plus_longue, hasard = (round(100 * sum(x) / len(x)) for x in zip(*astuce))
 if plus_longue > 50: erreurs.append(f"Choisir toujours la plus longue réponse gagne {plus_longue} % des questions : c'est trop.")

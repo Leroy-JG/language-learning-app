@@ -222,7 +222,7 @@ fun LetterSheet(letter: Letter, reading: Reading, met: Boolean, onDismiss: () ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { sounds.forEach { SoundTile(reading, it, Modifier.widthIn(min = 84.dp), size = 36.sp) } }
             val mouth = letter.mouth
             if (mouth != null) {
-                MouthCard(reading, listOf(mouth))
+                MouthCard(reading, mouth)
                 letter.gesture?.let { Prose(it, Modifier.widthIn(max = 420.dp), style = MaterialTheme.typography.bodyLarge) }
             }
             if (!met) Text(stringResource(R.string.reading_not_met), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)

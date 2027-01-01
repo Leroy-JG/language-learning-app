@@ -102,26 +102,26 @@ AIR = {
 
 # ---- Ce que montre chaque lettre.
 #   voix : la gorge vibre ; geste : « souffle » (l'air passe), « arret » (il est bloqué puis lâché), « tape » (la pointe bat) ;
-#   zones : où ça se passe [x, y, rayon] ; mot : ce que l'on écrit à côté de la zone.
+#   zones : où ça se passe [x, y, rayon] ; mot : où ça se passe, dit sous le dessin quand il est seul (l'indice d'une carte).
 LETTRES = {
     "ث": dict(langue="entre_dents", air="entre_dents", geste="souffle", voix=False, zones=[(232, 474, 46)], mot="entre les dents"),
     "ذ": dict(langue="entre_dents", air="entre_dents", geste="souffle", voix=True, zones=[(232, 474, 46)], mot="entre les dents"),
     "ر": dict(langue="pointe_levee", air="repos", geste="tape", voix=True, zones=[(296, 396, 46)], mot="derrière les dents"),
-    "خ": dict(langue="arriere_haut", air="arriere_haut", geste="souffle", voix=False, zones=[(712, 398, 52)], mot="le fond du palais"),
-    "غ": dict(langue="arriere_haut", air="arriere_haut", geste="souffle", voix=True, zones=[(712, 398, 52)], mot="le fond du palais"),
+    "خ": dict(langue="arriere_haut", air="arriere_haut", geste="souffle", voix=False, zones=[(712, 398, 52)], mot="au fond du palais"),
+    "غ": dict(langue="arriere_haut", air="arriere_haut", geste="souffle", voix=True, zones=[(712, 398, 52)], mot="au fond du palais"),
     "ق": dict(langue="luette", air="arriere_haut", geste="arret", voix=None, zones=[(738, 436, 50)], mot="contre la luette"),
-    "ح": dict(langue="gorge_serree", air="gorge_serree", geste="souffle", voix=False, zones=[(784, 622, 52)], mot="le milieu de la gorge"),
-    "ع": dict(langue="gorge_serree", air="gorge_serree", geste="souffle", voix=True, zones=[(784, 622, 52)], mot="le milieu de la gorge"),
-    "ه": dict(langue="repos", air="repos", geste="souffle", voix=False, zones=[(720, 776, 56)], mot="le bas de la gorge"),
-    "ء": dict(langue="repos", air="repos", geste="arret", voix=None, zones=[(720, 776, 56)], mot="le bas de la gorge"),
+    "ح": dict(langue="gorge_serree", air="gorge_serree", geste="souffle", voix=False, zones=[(784, 622, 52)], mot="au milieu de la gorge"),
+    "ع": dict(langue="gorge_serree", air="gorge_serree", geste="souffle", voix=True, zones=[(784, 622, 52)], mot="au milieu de la gorge"),
+    "ه": dict(langue="repos", air="repos", geste="souffle", voix=False, zones=[(720, 776, 56)], mot="en bas de la gorge"),
+    "ء": dict(langue="repos", air="repos", geste="arret", voix=None, zones=[(720, 776, 56)], mot="en bas de la gorge"),
     "س": dict(langue="plate_s", air="plate", geste="souffle", voix=False, zones=[(278, 440, 44)], mot="la langue à plat"),
     "ت": dict(langue="plate_t", air="plate", geste="arret", voix=False, zones=[(276, 402, 44)], mot="la langue à plat"),
     "د": dict(langue="plate_t", air="plate", geste="arret", voix=True, zones=[(276, 402, 44)], mot="la langue à plat"),
     "ك": dict(langue="palais", air="arriere_haut", geste="arret", voix=False, zones=[(652, 332, 50)], mot="contre le palais"),
-    "ص": dict(langue="creuse_s", air="creuse", geste="souffle", voix=False, zones=[(278, 440, 44), (690, 440, 52)], mot="l'arrière se lève"),
-    "ض": dict(langue="creuse_t", air="creuse", geste="arret", voix=True, zones=[(276, 402, 44), (690, 440, 52)], mot="l'arrière se lève"),
-    "ط": dict(langue="creuse_t", air="creuse", geste="arret", voix=None, zones=[(276, 402, 44), (690, 440, 52)], mot="l'arrière se lève"),
-    "ظ": dict(langue="creuse_dents", air="creuse", geste="souffle", voix=True, zones=[(232, 474, 44), (690, 440, 52)], mot="l'arrière se lève"),
+    "ص": dict(langue="creuse_s", air="creuse", geste="souffle", voix=False, zones=[(278, 440, 44), (690, 440, 52)], mot="l'arrière de la langue se lève"),
+    "ض": dict(langue="creuse_t", air="creuse", geste="arret", voix=True, zones=[(276, 402, 44), (690, 440, 52)], mot="l'arrière de la langue se lève"),
+    "ط": dict(langue="creuse_t", air="creuse", geste="arret", voix=None, zones=[(276, 402, 44), (690, 440, 52)], mot="l'arrière de la langue se lève"),
+    "ظ": dict(langue="creuse_dents", air="creuse", geste="souffle", voix=True, zones=[(232, 474, 44), (690, 440, 52)], mot="l'arrière de la langue se lève"),
 }
 
 

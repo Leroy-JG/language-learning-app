@@ -542,9 +542,10 @@ class Handwriting(course: ReadingCourse) {
         out += reversals(strokes)
         // Un petit retour à plat, à la pointe droite de ج ح خ : on s'en passe souvent. Une dent, elle, s'ajoute parfois après coup.
         val returns = returns(main)
-        val flat = returns.filter { (a, c) -> abs(main[c].x - main[a].x) > 2 * abs(main[c].y - main[a].y) && abs(main[c].x - main[a].x) < 0.32 * size }
+        val flat = returns.filter { (a, c) -> abs(main[c].x - main[a].x) > 3 * abs(main[c].y - main[a].y) && abs(main[c].x - main[a].x) < 0.36 * size }
         val teeth = returns - flat.toSet()
         if (flat.isNotEmpty()) out += with(without(flat))
+        flat.singleOrNull()?.let { out += with(rounded(main, it, 0.18 * size)) }
         if (teeth.size in 1..2 && strokes.size + teeth.size <= 3) {
             for (gaps in listOf(teeth, returns).distinct()) out += with(without(gaps), teeth.map { main.subList(it.first, it.second + 1) })
             // Le doigt se lève, et l'aller ou le retour manque : la tête de ـحـ, faite après le trait qui y monte.
@@ -558,6 +559,17 @@ class Handwriting(course: ReadingCourse) {
         // Deux traits faits d'un seul geste, dans l'autre ordre ou dans l'autre sens.
         if (strokes.size == 2) out += orders(strokes).filter { it != strokes }
         return out
+    }
+
+    /** La pointe droite de ج ح خ, arrondie : la tête y redescend, et le ventre part plus bas ([drop]). Bien des mains l'écrivent ainsi (dessin de l'utilisateur, 1er janvier). */
+    private fun rounded(s: List<InkPoint>, tip: Triple<Int, Int, Int>, drop: Double): List<InkPoint> {
+        val (from, turn) = tip
+        val left = (turn until s.size).minBy { s[it].x }
+        fun share(i: Int, start: Int): Double = ((s[i].x - s[start].x) / (s[turn].x - s[start].x).toDouble()).coerceIn(0.0, 1.0)
+        return s.mapIndexed { i, p ->
+            val part = if (i < from || i > left) 0.0 else if (i <= turn) share(i, from).let { it * it } else share(i, left)
+            InkPoint(p.x, (p.y + drop * part).toFloat())
+        }
     }
 
     /** Une boucle peut commencer n'importe où, et tourner dans les deux sens : un `و` se commence souvent en haut, comme un 9. */

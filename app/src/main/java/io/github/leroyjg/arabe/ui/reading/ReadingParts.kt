@@ -156,11 +156,12 @@ fun LetterName(letter: Letter) {
 @Composable
 fun PlayOnArrival(turn: Any, reading: Reading, vararg keys: String) = PlayOnArrival(turn, reading, keys.toList())
 
+/** [ready] : une fenêtre cache encore l'écran, le son attend qu'on l'ait fermée. */
 @Composable
-fun PlayOnArrival(turn: Any, reading: Reading, keys: List<String>) {
+fun PlayOnArrival(turn: Any, reading: Reading, keys: List<String>, ready: Boolean = true) {
     val auto = LocalReadingPrefs.current.autoPlay
-    LaunchedEffect(turn) {
-        if (!auto || keys.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(turn, ready) {
+        if (!ready || !auto || keys.isEmpty()) return@LaunchedEffect
         delay(350)
         if (keys.size == 1) reading.play(keys[0]) else reading.playAll(keys)
     }

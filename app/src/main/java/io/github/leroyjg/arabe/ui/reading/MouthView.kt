@@ -14,14 +14,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -32,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,20 +47,18 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.reading.Mouth
 import io.github.leroyjg.arabe.reading.MouthGesture
 import io.github.leroyjg.arabe.reading.MouthPosition
-import io.github.leroyjg.arabe.ui.CalamDot
-import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
-import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
-import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 /*
  * La bouche en coupe : un profil, la langue qui bouge, l'air qui passe ou qui s'arrête, la gorge qui vibre. Tout le dessin vient de
@@ -253,71 +246,24 @@ private fun vocalCords(open: Float): Path = Path().apply {
     }
 }
 
-/**
- * Le dessin et sa légende : où ça se passe, et si la gorge vibre. Deux lettres : le dessin passe tout seul de la première à la seconde,
- * une fois, pour qu'on voie bouger la langue ; ensuite, on touche celle qu'on veut revoir.
- */
+/** Le dessin, dans son cadre. */
 @Composable
-fun MouthCard(reading: Reading, letters: List<String>, modifier: Modifier = Modifier, sounds: List<String> = emptyList()) {
-    val mouth = reading.course.mouth
+fun MouthFrame(reading: Reading, letter: String, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    var chosen by rememberSaveable(letters) { mutableIntStateOf(0) }
-    val letter = letters[chosen.coerceIn(letters.indices)]
-    val position = mouth.letters.getValue(letter)
-    var touched by rememberSaveable(letters) { mutableStateOf(false) }
-    val auto = LocalReadingPrefs.current.autoPlay
-    LaunchedEffect(letters) {
-        if (letters.size < 2 || touched) return@LaunchedEffect
-        delay(COMPARE_AFTER_MILLIS)
-        if (touched) return@LaunchedEffect
-        touched = true
-        chosen = 1
-        if (auto) sounds.getOrNull(1)?.let { reading.play(it) }
-    }
+    Surface(modifier, shape = CardShape, border = BorderStroke(1.dp, scheme.outlineVariant), color = scheme.surface) { MouthDrawing(reading.course.mouth, letter, Modifier.fillMaxWidth()) }
+}
+
+/** Le dessin d'une lettre, hors des leçons ; [said] : rien d'autre à l'écran ne l'explique, on dit dessous où ça se passe, et si la voix vibre. */
+@Composable
+fun MouthCard(reading: Reading, letter: String, modifier: Modifier = Modifier, said: Boolean = false) {
+    val position = reading.course.mouth.letters.getValue(letter)
     Column(modifier.widthIn(max = 340.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (letters.size > 1) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                letters.forEachIndexed { i, l ->
-                    val on = i == chosen
-                    Surface(
-                        onClick = {
-                            touched = true
-                            chosen = i
-                            sounds.getOrNull(i)?.let { reading.play(it) }
-                        },
-                        modifier = Modifier.weight(1f),
-                        shape = TileShape,
-                        color = if (on) scheme.primary else scheme.surface,
-                        contentColor = if (on) scheme.onPrimary else scheme.onSurface,
-                        border = BorderStroke(1.dp, if (on) scheme.primary else scheme.outline),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) { Script(l, 30.sp, Modifier.padding(vertical = 2.dp)) }
-                    }
-                }
-            }
-        }
-        Surface(shape = CardShape, border = BorderStroke(1.dp, scheme.outlineVariant), color = scheme.surface) { MouthDrawing(mouth, letter, Modifier.fillMaxWidth()) }
-        MouthLegend(position, onListen = sounds.getOrNull(chosen)?.let { { reading.play(it) } })
-    }
-}
-
-/** Le temps de regarder la première lettre avant de passer à la seconde. */
-private const val COMPARE_AFTER_MILLIS = 3_600L
-
-@Composable
-private fun MouthLegend(position: MouthPosition, onListen: (() -> Unit)?) {
-    FlowRow(verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally)) {
-        val middle = Modifier.align(Alignment.CenterVertically)
-        if (onListen != null) Box(middle) { MiniSpeaker(onListen) }
-        LegendItem(AppTheme.colors.gold, position.place, middle)
-        position.voiced?.let { LegendItem(if (it) Brand.Emerald else MaterialTheme.colorScheme.outline, stringResource(if (it) R.string.reading_voice_on else R.string.reading_voice_off), middle) }
-    }
-}
-
-@Composable
-private fun LegendItem(color: Color, text: String, modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        CalamDot(color, size = 11.dp)
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        MouthFrame(reading, letter, Modifier.fillMaxWidth())
+        if (!said) return@Column
+        val place = position.place.replaceFirstChar { it.uppercase() }
+        Text(
+            position.voiced?.let { stringResource(if (it) R.string.reading_mouth_voiced else R.string.reading_mouth_breath, place) } ?: place,
+            style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+        )
     }
 }

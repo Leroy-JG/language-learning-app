@@ -149,6 +149,7 @@ class Essai:
         self.t = telephone
         self.debut = time.time()
         self.badges: list[str] = []  # ceux qui se sont annoncés pendant l'essai
+        self.prevenu = False  # la fenêtre « J'avais bon », à la première lettre écrite de mémoire
 
     def dire(self, message: str) -> None:
         print(f"[{time.time() - self.debut:4.0f} s] {message}", flush=True)
@@ -172,7 +173,7 @@ class Essai:
         while time.time() < fin:
             self.sans_plantage()
             ecran = self.t.ecran()
-            passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge"}
+            passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge", "D'accord": "L'app peut se tromper"}
             for bouton, raison in passer.items():
                 if any(raison in texte for texte, _, _ in ecran):
                     if raison == "Nouveau badge":
@@ -181,6 +182,12 @@ class Essai:
                         self.badges += [next((n for n in noms[i + 1:] if n), "?") for i, n in enumerate(noms) if raison in n][:1]
                         Path(f"badge-{len(self.badges)}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                         self.dire(f"nouveau badge : {self.badges[-1]}")
+                    if bouton == "D'accord":
+                        if self.prevenu:
+                            self.echec("la fenêtre « J'avais bon » revient une seconde fois")
+                        self.prevenu = True
+                        Path(f"javais-bon-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                        self.dire("la fenêtre explique « J'avais bon »")
                     self.toucher(ecran, bouton)
                     ecran = []
             for cherche in cherches:
@@ -191,6 +198,15 @@ class Essai:
             time.sleep(1)
         self.echec(f"« {' » ou « '.join(cherches)} » n'apparaît pas")
         return []
+
+    def page_blanche(self, consigne: str) -> None:
+        """L'exercice où l'on écrit une lettre de mémoire ; la toute première fois, une fenêtre explique d'abord « J'avais bon » ([voir] la ferme)."""
+        self.voir(consigne)
+        if not self.prevenu:
+            time.sleep(5)
+            self.voir(consigne)
+            if not self.prevenu:
+                self.echec("la fenêtre « J'avais bon » n'est pas venue")
 
     def bulle(self, bouton: str, texte: str) -> None:
         """Touche [bouton] jusqu'à lire sa bulle : elle ne reste que quelques secondes, parfois moins que le téléphone virtuel n'en met à lire son écran."""
@@ -488,14 +504,14 @@ class Essai:
                 self.dire("la lettre est tracée au doigt")
             elif sorte == "trace":
                 forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]]
-                self.voir("Trace de mémoire la lettre bâ'")
+                self.page_blanche("Trace de mémoire la lettre bâ'")
                 self.gribouiller(forme)
                 self.voir("Vérifier", toucher=True)
                 self.voir("Ce n'est pas ça")
                 Path(f"gribouillis-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.dire("un gribouillis est refusé")
                 self.voir("Continuer", toucher=True)
-                self.voir("Trace de mémoire la lettre bâ'")
+                self.page_blanche("Trace de mémoire la lettre bâ'")
                 self.voir("Exercice repris")
                 self.dire("la lettre gribouillée est une erreur : elle revient à la fin")
                 self.ecrire(forme)
@@ -537,7 +553,7 @@ class Essai:
                 self.voir(net(e["title"]))
             elif sorte == "trace":
                 for f in e["forms"]:
-                    self.voir("Trace de mémoire")
+                    self.page_blanche("Trace de mémoire")
                     self.ecrire(formes[f])
                     self.voir("Vérifier", toucher=True)
             elif sorte == "write":
@@ -627,7 +643,7 @@ class Essai:
                 self.voir(net(e["title"]))
             elif sorte == "trace" and e.get("memory"):
                 for f in e["forms"]:
-                    self.voir("Trace de mémoire")
+                    self.page_blanche("Trace de mémoire")
                     self.ecrire(formes[f])
                     self.voir("Vérifier", toucher=True)
                     if f != e["forms"][-1]:
@@ -717,9 +733,19 @@ class Essai:
 
         self.inscrire(*ids[: ids.index(id_)])
         self.voir(lecons[ids.index(id_)]["title"])  # la prochaine étape
+        def sans_nombre(ou: str) -> list[str]:
+            """Nulle part on ne lit combien de questions a une manche."""
+            textes = [" ".join(texte.split()) for texte, _, _ in self.t.ecran()]
+            trahi = [x for x in textes if re.search(r"\b(?:20|vingt)\b|questions", x, re.I)]
+            if trahi:
+                self.echec(f"{ou} dit combien de questions a la manche : {trahi}")
+            return textes
+
+        sans_nombre("l'accueil")
         self.voir("Commencer", toucher=True)
         self.voir("Le bon son")
         time.sleep(3)
+        sans_nombre("la page d'ouverture")
         photo(1)
         self.voir("Commencer", toucher=True)
         lettre, justes = None, 0
@@ -732,15 +758,15 @@ class Essai:
         self.dire(f"{justes} bonnes réponses et une erreur ; le temps s'écoule")
         self.voir("Temps écoulé")
         time.sleep(8)
-        ecran = [texte for texte, _, _ in self.t.ecran()]
+        ecran = sans_nombre("le score")
         photo(3)
-        if str(justes) not in ecran or "sur 20" not in ecran or "À réentendre" not in ecran:
-            self.echec(f"score attendu : {justes} sur 20 ; écran : {ecran}")
+        if str(justes) not in ecran or "bonnes réponses" not in ecran or "À réentendre" not in ecran:
+            self.echec(f"score attendu : {justes} bonnes réponses ; écran : {ecran}")
         # Validée à 12 bonnes réponses quand la lettre s'affiche, à 8 quand il faut écouter.
         seuil = 12 if lecons[ids.index(id_)]["round"]["game"] == "sound" else 8
         if f"Il faut {seuil} bonnes réponses pour valider la manche." not in ecran or "Manche validée" in ecran:
             self.echec(f"la manche n'est pas validée, et l'écran doit le dire : {ecran}")
-        self.dire(f"temps écoulé : {justes} sur 20, pas encore validée")
+        self.dire(f"temps écoulé : {justes} bonnes réponses, pas encore validée")
         self.voir("Rejouer", toucher=True)
         premiere = repondre(True, None)
         self.voir("Fermer", toucher=True)
@@ -753,7 +779,7 @@ class Essai:
         base = f"/data/data/{APP}/databases/progression.db"
         faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count, passed FROM activity_result WHERE activity_id = '{id_}';\"").split()
         if faites != [f"{justes}|20|0"]:
-            self.echec(f"une seule manche doit compter, {justes} sur 20, pas validée : {faites}")
+            self.echec(f"une seule manche doit compter, {justes} bonnes réponses, pas validée : {faites}")
         self.voir(lecons[ids.index(id_)]["title"])  # pas validée, elle reste la prochaine étape
         self.sans_plantage()
         print("TOUT VA BIEN")
@@ -804,6 +830,7 @@ class Essai:
             elif "Voir" in vu:
                 self.voir("Voir", toucher=True)
             elif "Trace la lettre que tu entends" in vu:
+                self.page_blanche("Trace la lettre que tu entends")
                 self.ecrire(json.loads((RACINE / "app/src/main/assets/content/lire/traces.json").read_text(encoding="utf-8"))["ب.seule"])
                 self.voir("Vérifier", toucher=True)
                 self.voir("Continuer")
