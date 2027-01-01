@@ -418,7 +418,7 @@ private fun DrawingFirst(title: @Composable () -> Unit, drawing: @Composable () 
         val widest = min(380.dp.roundToPx(), constraints.maxWidth)
         // Les marges de la page comptent aussi : 12 en haut, et 16 des 40 du bas.
         val left = (room - 28.dp).roundToPx() - head.height - rest.sumOf { it.height + gap } - gap
-        val picture = drawings.single().measure(Constraints.fixedWidth((left / MOUTH_RATIO).toInt().coerceIn(min(248.dp.roundToPx(), widest), widest)))
+        val picture = drawings.single().measure(Constraints.fixedWidth((left / MOUTH_RATIO).toInt().coerceIn(min(212.dp.roundToPx(), widest), widest)))
         val all = listOf(head, picture) + rest
         layout(constraints.maxWidth, all.sumOf { it.height } + gap * (all.size - 1)) {
             var y = 0
