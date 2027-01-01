@@ -703,9 +703,14 @@ reflet, icône à peine visible.
 - **Premier lancement** : tous les badges déjà mérités sont attribués en silence ; ensuite chaque nouveau badge est
   annoncé, sauf un badge ajouté au catalogue dans une version future (attribué en silence la première fois).
 
-## 11. « Lire l'arabe » (proposition du 1er janvier, en attente de son choix)
+## 11. « Lire l'arabe » (validé par l'utilisateur le 1er janvier ; à coder dès que le nom du cursus est choisi)
 
 Demande de l'utilisateur : des badges pour encourager dans « Lire l'arabe », mais pertinents, « parce qu'on a déjà beaucoup de badges ». **Rien n'est codé, sauf le bouton « Mes badges »** en haut à droite.
+
+**Sa réponse** : « Oui, fais ces huit badges et compte aussi les existants », avec trois précisions : la description de « Vingt sur vingt » doit être plus précise (« répondre juste aux 20 questions d'une manche de 60 secondes ») ;
+les descriptions disent que cela se passe dans ce cursus, quand c'est pertinent ; et « avant tout ça », il veut choisir un autre nom que « Lire l'arabe » pour le cursus. Noms proposés : « De l'alif au yâ » (conseillé : la première et la
+dernière lettre, comme « de A à Z »), « Alif, bâ, tâ », « Les 28 lettres », « Premières lettres », « Lire et écrire », « L'alphabet ». « Le calame » est écarté (« Calame » est déjà un badge). La question du premier lancement et le choix dans
+Paramètres garderaient « lire l'arabe » : là, il faut être compris tout de suite.
 
 **Ce qui se gagne déjà** : seulement la régularité (séries, jours d'étude, cartes révisées, moments). Simulation d'un débutant qui fait trois leçons et sa révision chaque jour (toutes les leçons en 24 jours) :
 dix-huit badges au 24ᵉ jour, aucun le premier jour, aucun pour ce qu'il a appris. Une leçon de « Lire l'arabe » est inconnue de `BadgeEvaluator.type` : elle compte comme un jour, pas comme une leçon.

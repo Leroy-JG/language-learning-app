@@ -23,6 +23,8 @@ Les images arrivent dans `tools/apercu-ecrans/out/` (non versionné). Une scène
 
 `python3 planche.py planche.png 1800 out/a.png out/b.png` met des images côte à côte.
 
+Pour essayer un autre texte sans toucher à `strings.xml` : `LAB_TEXTES="reading_title=De l'alif au yâ" tools/apercu-ecrans/run.sh lire:n12` (plusieurs textes séparés par « | »).
+
 ```bash
 tools/apercu-ecrans/controle.sh 360 740 1 1 1 0
 ```

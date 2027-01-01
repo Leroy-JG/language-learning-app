@@ -20,7 +20,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   Le 1er janvier, les prénoms et les noms propres aussi (« Yoûssouf », « Khâlid » : 7 033 textes), et « ss » entre deux voyelles. La lettre de la première
   carte de « Lire l'arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
 - **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « Lire l'arabe ».
-  **En attente de son choix :** les badges de « Lire l'arabe » (`docs/badges.md` § 11 : huit nouveaux, et des badges existants qui y compteraient).
+  **En attente du nom du cursus (six proposés, `docs/badges.md` § 11), puis à coder :** les huit badges de « Lire l'arabe » et les badges existants qui y comptent (validés) ; la manche ne montre plus le nombre de réponses pendant qu'on joue, seulement à la fin.
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
