@@ -702,3 +702,28 @@ reflet, icône à peine visible.
   drapeau dans Apprendre.
 - **Premier lancement** : tous les badges déjà mérités sont attribués en silence ; ensuite chaque nouveau badge est
   annoncé, sauf un badge ajouté au catalogue dans une version future (attribué en silence la première fois).
+
+## 11. « Lire l'arabe » (proposition du 1er janvier, en attente de son choix)
+
+Demande de l'utilisateur : des badges pour encourager dans « Lire l'arabe », mais pertinents, « parce qu'on a déjà beaucoup de badges ». **Rien n'est codé, sauf le bouton « Mes badges »** en haut à droite.
+
+**Ce qui se gagne déjà** : seulement la régularité (séries, jours d'étude, cartes révisées, moments). Simulation d'un débutant qui fait trois leçons et sa révision chaque jour (toutes les leçons en 24 jours) :
+seize badges au 24ᵉ jour, aucun le premier jour, aucun pour ce qu'il a appris. Une leçon de « Lire l'arabe » est inconnue de `BadgeEvaluator.type` : elle compte comme un jour, pas comme une leçon.
+
+**1. Faire compter « Lire l'arabe » dans des badges qui existent** (aucun badge de plus) : « Le début de l'aventure » (la première leçon), « Crayon » et « Plume » (10 et 100 leçons), « Dans le mille » et « Main sûre »
+(leçons sans faute), « On se relève » (une manche ratée, puis validée), « Encore une fois » (refaire une leçon), « Mission accomplie » et sa famille (finir la révision du jour).
+
+**2. Huit badges nouveaux** (pièces : `docs/maquettes/badges-lire/planche.png`, tracés dans `icones.json`) :
+
+| Badge | Niveau | Comment | Quand (trois leçons par jour) |
+|---|---|---|---|
+| Premiers mots lus | Bronze | finir le chapitre 1 (`بَابٌ`, `لَبَنٌ`) | jour 3 |
+| Premier sablier | Bronze | valider une manche | jour 6 |
+| La moitié de l'alphabet | Argent | 14 lettres vues | jour 10 |
+| L'alphabet entier | Or | les 28 lettres vues | jour 20 |
+| Vingt sur vingt | Or | une manche sans une erreur | |
+| Je sais lire ! | Platine | les 72 leçons | jour 24 |
+| Tous les sabliers | Platine | les 27 manches validées | |
+| L'alphabet par cœur | Diamant | les 28 lettres « solides » dans Réviser | |
+
+**3.** « Mes badges », ouvert depuis « Lire l'arabe », montrerait d'abord ceux qu'on y gagne.

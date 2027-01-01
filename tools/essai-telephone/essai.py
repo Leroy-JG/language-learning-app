@@ -685,7 +685,11 @@ class Essai:
         photo(3)
         if str(justes) not in ecran or "sur 20" not in ecran or "À réentendre" not in ecran:
             self.echec(f"score attendu : {justes} sur 20 ; écran : {ecran}")
-        self.dire(f"temps écoulé : {justes} sur 20")
+        # Validée à 12 bonnes réponses quand la lettre s'affiche, à 8 quand il faut écouter.
+        seuil = 12 if lecons[ids.index(id_)]["round"]["game"] == "sound" else 8
+        if f"Il faut {seuil} bonnes réponses pour valider la manche." not in ecran or "Manche validée" in ecran:
+            self.echec(f"la manche n'est pas validée, et l'écran doit le dire : {ecran}")
+        self.dire(f"temps écoulé : {justes} sur 20, pas encore validée")
         self.voir("Rejouer", toucher=True)
         premiere = repondre(True, None)
         self.voir("Fermer", toucher=True)
@@ -696,9 +700,10 @@ class Essai:
         self.voir("Quitter", toucher=True)
         self.voir("Ta prochaine étape")
         base = f"/data/data/{APP}/databases/progression.db"
-        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count FROM activity_result WHERE activity_id = '{id_}';\"").split()
-        if faites != [f"{justes}|20"]:
-            self.echec(f"une seule manche doit compter, {justes} sur 20 : {faites}")
+        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count, passed FROM activity_result WHERE activity_id = '{id_}';\"").split()
+        if faites != [f"{justes}|20|0"]:
+            self.echec(f"une seule manche doit compter, {justes} sur 20, pas validée : {faites}")
+        self.voir(lecons[ids.index(id_)]["title"])  # pas validée, elle reste la prochaine étape
         self.sans_plantage()
         print("TOUT VA BIEN")
 
