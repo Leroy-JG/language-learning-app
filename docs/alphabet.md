@@ -637,9 +637,14 @@ deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre 
   un peu à chaque fois ;
 - juste : 0,34 s et l'on file ; faux : 1,2 s, le temps de voir la bonne réponse en vert et de la réentendre. Le sablier ne s'arrête pas ;
 - le temps se compte sur les images de l'écran, 0,1 s au plus à la fois : quand l'app n'est plus à l'écran, ou que la fenêtre « Quitter ? » est ouverte, il s'arrête ;
-- à la fin : le score monte pendant que la manche se réécrit, le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a manqué. Au-dessous de 15, le grand bouton est « Rejouer » ; à partir de 15, « Leçon suivante ».
+- à la fin : le score monte pendant que la manche se réécrit, la coche « Manche validée » arrive quand il atteint ce qu'il faut, puis le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a
+  manqué. Pas encore validée : ce qu'il faut pour l'être, et le grand bouton est « Rejouer » ; validée : « Leçon suivante ».
 
-**Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape. Une manche sautée ne ramène jamais en arrière, ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
+**Validée, ou non** (demande de l'utilisateur, 1er janvier) : **8 bonnes réponses** sur 20 quand il faut écouter (« La bonne lettre », « Le bon mot »), **12** quand la question s'affiche (« Le bon son ») :
+`SpeedGame.toPass`. C'est le record qui compte (`ReadingCourse.done`) : une manche validée le reste. Sur le chemin : anneau vert et coche ; jouée mais pas encore validée, l'anneau n'est vert que pour la part qu'on
+en a (5 sur 8). Ce qu'il faut est dit sur la page d'ouverture et sur la fiche de la manche.
+
+**Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape tant qu'il n'est pas validé. Une manche sautée, ou pas encore validée, ne ramène jamais en arrière, ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
 Elle compte pour la série de jours et le temps d'étude. Son résultat est enregistré comme celui d'une leçon (`lire.c03.m01`) ; le record est le plus grand nombre de bonnes réponses. Une manche quittée ne compte pas.
 
 **Contrôles** : `cours.py` (rien de non vu, jamais deux réponses de même son, tout est enregistré, un mot à deux lettres près), `validateContent`, `SpeedSessionTest` et `ReadingCourseTest` ; les écrans : `run.sh 'lire-manche:lire.c04.m01:jeu'`

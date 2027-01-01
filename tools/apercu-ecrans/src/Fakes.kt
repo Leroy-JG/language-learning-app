@@ -1,6 +1,7 @@
 package lab
 
 import io.github.leroyjg.arabe.data.ActivityResultEntity
+import io.github.leroyjg.arabe.data.BestRow
 import io.github.leroyjg.arabe.data.CompletionRow
 import io.github.leroyjg.arabe.data.ProgressDao
 import io.github.leroyjg.arabe.data.ProgressDatabase
@@ -20,6 +21,7 @@ class FakeProgressDao : ProgressDao() {
     override suspend fun insert(result: ActivityResultEntity) { rows.update { it + result.copy(id = it.size + 1L) } }
     override fun completedActivityIds(): Flow<List<String>> = rows.map { l -> l.filter { it.passed }.map { it.activityId }.distinct() }
     override suspend fun best(id: String) = rows.value.filter { it.activityId == id }.maxOfOrNull { it.firstTryCorrect }
+    override fun bests() = rows.map { l -> l.filter { it.activityId.startsWith("lire.") }.groupBy { it.activityId }.map { (k, v) -> BestRow(k, v.maxOf { it.firstTryCorrect }) } }
     override suspend fun completions() = rows.value.filter { it.passed }.groupBy { it.activityId }.map { (k, v) -> CompletionRow(k, v.minOf { it.localDate }, v.maxOf { it.score }) }
     override fun lessonDays(): Flow<List<String>> = rows.map { l -> l.filterNot(::rev).map { it.localDate } }
     override fun reviewDays(): Flow<List<String>> = rows.map { l -> l.filter(::rev).map { it.localDate } }

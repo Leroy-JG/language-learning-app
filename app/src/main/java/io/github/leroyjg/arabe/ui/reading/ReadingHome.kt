@@ -40,7 +40,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -48,9 +47,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -107,14 +109,14 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
         WithReading { reading ->
             val container = LocalAppContainer.current
             val course = reading.course
-            val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+            val progress = rememberProgress(course)
             val cards by container.review.cards.collectAsStateWithLifecycle(initialValue = null)
-            val done = completed
             val memory = cards
-            if (done == null || memory == null) {
+            if (progress == null || memory == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 return@WithReading
             }
+            val done = progress.done
             val next = remember(done) { course.next(done) }
             val planner = remember(course) { ReadingPlanner(course, container.review.scheduler) }
             val today = rememberLearnerDay()
@@ -156,20 +158,20 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
                     )
                 }
                 LettersStrip(course, done)
-                if (next != null) ChapterCard(course, chapter, done, next, onOpen = { sheet = it })
+                if (next != null) ChapterCard(course, chapter, progress, next, onOpen = { sheet = it })
                 if (lessons >= WHOLE_PATH_FROM) QuietButton(onClick = { everything = !everything }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                     Text(stringResource(if (everything) R.string.reading_path_hide else R.string.reading_path_show))
                 }
                 AnimatedVisibility(everything) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        course.chapters.filter { it != chapter || next == null }.forEach { ChapterCard(course, it, done, next, onOpen = { id -> sheet = id }) }
+                        course.chapters.filter { it != chapter || next == null }.forEach { ChapterCard(course, it, progress, next, onOpen = { id -> sheet = id }) }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
             }
             sheet?.let { id ->
                 course.lesson(id)?.let { lesson ->
-                    LessonSheet(lesson, lesson.id in done, onStart = {
+                    LessonSheet(lesson, lesson.id in done, progress.best[lesson.id], onStart = {
                         sheet = null
                         onOpenLesson(id)
                     }, onDismiss = { sheet = null })
@@ -307,8 +309,9 @@ private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
 
 /** Un chapitre : son titre, ce qu'on saura faire, et ses leçons enfilées de droite à gauche comme une ligne d'écriture. */
 @Composable
-private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Set<String>, next: ReadingLesson?, onOpen: (String) -> Unit) {
+private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, progress: ReadingProgress, next: ReadingLesson?, onOpen: (String) -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    val done = progress.done
     val finished = course.finished(chapter, done)
     Surface(shape = CardShape, color = scheme.surface, border = if (finished) BorderStroke(3.dp, scheme.primary) else BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -332,7 +335,7 @@ private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Se
                     ) {
                         for (i in 0 until PER_LINE) {
                             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                line.getOrNull(i)?.let { lesson -> LessonNode(lesson, lesson.id in done, lesson == next, NodeSize) { onOpen(lesson.id) } }
+                                line.getOrNull(i)?.let { lesson -> LessonNode(lesson, lesson.id in done, lesson == next, progress.best[lesson.id], NodeSize) { onOpen(lesson.id) } }
                             }
                         }
                     }
@@ -345,22 +348,35 @@ private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Se
 private const val PER_LINE = 5
 private val NodeSize = 54.dp
 
-/** Une leçon sur le chemin : ce qu'on y apprend ; un anneau vert si elle est faite, doré si c'est la prochaine. */
+/**
+ * Une leçon sur le chemin : ce qu'on y apprend ; un anneau vert si elle est faite, doré si c'est la prochaine. Celui d'une manche jouée, mais pas encore
+ * validée, n'est vert qu'en partie : la part qu'on en a ([best], le record).
+ */
 @Composable
-private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, size: Dp, onClick: () -> Unit) {
+private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, best: Int?, size: Dp, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val title = remember(lesson) { Markup.parse(lesson.title).segments.joinToString("") { it.text } }
+    val share = if (done || best == null) null else lesson.round?.let { best / it.game.toPass.toFloat() }
     Box(Modifier.size(size + 8.dp).semantics { contentDescription = title }, contentAlignment = Alignment.Center) {
         Box(
             Modifier.size(size).clip(CircleShape).background(scheme.surface).clickable(onClick = onClick)
-                .border(if (done || isNext) 4.dp else 2.dp, if (done) scheme.primary else if (isNext) AppTheme.colors.gold else scheme.outlineVariant, CircleShape),
+                .drawWithContent {
+                    drawContent()
+                    val stroke = 4.dp.toPx()
+                    if (share != null) drawArc(scheme.primary, -90f, -360f * share, false, Offset(stroke / 2, stroke / 2), Size(this.size.width - stroke, this.size.height - stroke), style = Stroke(stroke, cap = StrokeCap.Round))
+                }
+                .border(if (done || isNext || share != null) 4.dp else 2.dp, if (done) scheme.primary else if (isNext) AppTheme.colors.gold else scheme.outlineVariant, CircleShape),
             contentAlignment = Alignment.Center,
-        ) { LessonGlyph(lesson, 21, faded = !done && !isNext) }
-        if (done) {
-            Box(Modifier.align(Alignment.BottomCenter).offset(y = 3.dp).size(20.dp).background(scheme.primary, CircleShape).border(2.dp, scheme.surface, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(12.dp))
-            }
-        }
+        ) { LessonGlyph(lesson, 21, faded = !done && !isNext && share == null) }
+        if (done) CheckMark(20.dp, scheme.primary, scheme.onPrimary, Modifier.align(Alignment.BottomCenter).offset(y = 3.dp), ring = scheme.surface)
+    }
+}
+
+/** La coche d'une leçon faite ou d'une manche validée. */
+@Composable
+internal fun CheckMark(size: Dp, ground: Color, mark: Color, modifier: Modifier = Modifier, ring: Color = ground) {
+    Box(modifier.size(size).background(ground, CircleShape).border(2.dp, ring, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(Icons.Filled.Check, contentDescription = null, tint = mark, modifier = Modifier.size(size * 0.6f))
     }
 }
 
@@ -394,16 +410,15 @@ private fun Modifier.centeredByLine(below: TextUnit): Modifier = layout { text, 
 
 /** La petite fenêtre d'une leçon touchée sur le chemin. */
 @Composable
-private fun LessonSheet(lesson: ReadingLesson, done: Boolean, onStart: () -> Unit, onDismiss: () -> Unit) {
+private fun LessonSheet(lesson: ReadingLesson, done: Boolean, best: Int?, onStart: () -> Unit, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) { LessonGlyph(lesson, 44) }
             Prose(lesson.title, Modifier.widthIn(max = 360.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-            val container = LocalAppContainer.current
-            val best by produceState<Int?>(null, lesson.id) { if (lesson.round != null) value = container.progress.best(lesson.id) }
-            // Une manche faite n'est pas « faite » : on y revient battre son record.
-            val more = best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) } ?: stringResource(R.string.lesson_done_tag).takeIf { done && lesson.round == null }
+            val round = lesson.round
+            val more = if (round == null) stringResource(R.string.lesson_done_tag).takeIf { done } else best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) }
             if (more != null) MetaLine(lessonMeta(lesson), more) else MetaLine(lessonMeta(lesson))
+            if (round != null) RoundStatus(round, best)
             Spacer(Modifier.height(4.dp))
             LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
             QuietButton(onClick = onDismiss) { Text(stringResource(R.string.lesson_close)) }

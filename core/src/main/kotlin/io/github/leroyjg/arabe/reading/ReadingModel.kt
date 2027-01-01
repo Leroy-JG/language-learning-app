@@ -158,16 +158,17 @@ enum class LessonKind {
 @Serializable
 data class SpeedRound(val game: SpeedGame, val questions: List<SpeedQuestion>, val legend: SpeedLegend? = null)
 
+/** Un jeu, et combien de bonnes réponses sur vingt valident sa manche (choix de l'utilisateur, 1er janvier) : écouter prend plus de temps que lire. */
 @Serializable
-enum class SpeedGame {
+enum class SpeedGame(val toPass: Int) {
     /** On entend une lettre, on touche celle qui l'écrit. */
-    @SerialName("letter") LETTER,
+    @SerialName("letter") LETTER(8),
 
     /** On voit une lettre, on touche son son. */
-    @SerialName("sound") SOUND,
+    @SerialName("sound") SOUND(12),
 
     /** On entend une syllabe ou un mot court, on touche son écriture parmi des voisines. */
-    @SerialName("word") WORD,
+    @SerialName("word") WORD(8),
 }
 
 /** Une question : la bonne réponse, et au moins trois autres, de la plus trompeuse à la moins trompeuse. */

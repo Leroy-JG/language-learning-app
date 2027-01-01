@@ -11,7 +11,7 @@ class SpeedTurn(val question: SpeedQuestion, val choices: List<SpeedAnswer>) {
  * Une manche en cours : vingt questions, soixante secondes. L'ordre des questions, les trois autres réponses et leur place changent à chaque partie : on apprend
  * les lettres, pas la manche. L'app fait avancer le temps ([tick]) ; une fois parti, il ne s'arrête plus, sauf quand l'app n'est plus à l'écran.
  */
-class SpeedSession(round: SpeedRound, random: Random) {
+class SpeedSession(private val round: SpeedRound, random: Random) {
     val turns: List<SpeedTurn> = apart(round.questions.shuffled(random)).map { SpeedTurn(it, choices(it, random)) }
 
     private val marks = mutableListOf<Boolean>()
@@ -31,6 +31,9 @@ class SpeedSession(round: SpeedRound, random: Random) {
     val current: SpeedTurn? get() = if (finished) null else turns[marks.size]
 
     val score: Int get() = marks.count { it }
+
+    /** La manche est-elle validée ([SpeedGame.toPass]) ? */
+    val passed: Boolean get() = score >= round.game.toPass
 
     /** Combien de bonnes réponses d'affilée, jusqu'à la dernière. */
     val streak: Int get() = marks.takeLastWhile { it }.size

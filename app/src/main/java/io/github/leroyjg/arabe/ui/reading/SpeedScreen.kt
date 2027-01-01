@@ -12,6 +12,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
@@ -29,7 +30,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -90,7 +90,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -99,7 +98,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
@@ -221,7 +219,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
     val container = LocalAppContainer.current
     val vm: SpeedViewModel = viewModel(key = "manche-${lesson.id}") {
         SpeedViewModel(round) { s ->
-            container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = true)
+            container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = s.passed)
         }
     }
     DisposableEffect(Unit) { onDispose { reading.stop() } }
@@ -290,12 +288,23 @@ private fun Intro(round: SpeedRound, reading: Reading, best: Int?, onStart: () -
                     MetaLine(stringResource(R.string.speed_seconds, (SpeedSession.LIMIT_MS / 1000).toInt()), stringResource(R.string.speed_questions, round.questions.size), style = MaterialTheme.typography.titleMedium)
                 }
                 Text(stringResource(goal), Modifier.widthIn(max = 380.dp).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                RoundStatus(round, best)
                 round.legend?.let { Legend(it, reading) }
                 if (best != null) Text(stringResource(R.string.speed_best, best, round.questions.size), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             }
         }
         Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) { LouraButton(stringResource(R.string.reading_start), onClick = onStart, modifier = Modifier.fillMaxWidth()) }
     }
+}
+
+/** Validée, ou ce qu'il faut pour la valider. */
+@Composable
+internal fun RoundStatus(round: SpeedRound, best: Int?) {
+    val scheme = MaterialTheme.colorScheme
+    if (best != null && best >= round.game.toPass) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        CheckMark(22.dp, scheme.primary, scheme.onPrimary)
+        Text(stringResource(R.string.speed_passed), style = MaterialTheme.typography.titleMedium)
+    } else Text(stringResource(R.string.speed_to_pass, round.game.toPass), Modifier.widthIn(max = 380.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
 }
 
 /** Les points sous les lettres latines, à toucher pour les entendre. */
@@ -693,7 +702,11 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
     val session = remember { vm.session }
     val count = session.turns.size
     val record = best != null && session.score > best
-    val feast = session.score == count || record
+    val toPass = round.game.toPass
+    // Une manche validée le reste, même si l'on fait moins bien ensuite.
+    val before = best != null && best >= toPass
+    // La manche parfaite, le record battu, et la première fois qu'on la valide.
+    val feast = session.score == count || record || (session.passed && !before)
     val written = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         container.sounds.play(if (session.timeUp) SoundEffects.Effect.TIME else SoundEffects.Effect.COMPLETE)
@@ -702,14 +715,14 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
         written.animateTo(count.toFloat(), tween(900, easing = FastOutSlowInEasing))
         if (session.timeUp && feast) container.sounds.play(SoundEffects.Effect.COMPLETE)
     }
-    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+    val progress = rememberProgress(reading.course)
     var today by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = lessonsToday(container, reading.course)
         container.badges.evaluate()
     }
-    val next = completed?.let { reading.course.next(it + lesson.id) }
+    val next = progress?.let { reading.course.next(it.done + lesson.id) }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             CentredScroll(Modifier.weight(1f)) {
@@ -723,6 +736,8 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                             style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center,
                         )
                         Score(session, count, written = { written.value })
+                        if (session.passed) Passed { session.answers.take(written.value.toInt()).count { it } >= toPass }
+                        else if (!before) Text(stringResource(R.string.speed_to_pass, toPass), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center)
                         if (record) {
                             Text(
                                 stringResource(R.string.speed_new_best),
@@ -741,15 +756,29 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                     if (session.missed.isNotEmpty()) Missed(session, round, reading)
                 }
             }
-            // Rejouer d'abord, tant qu'il y a de quoi faire mieux ; ensuite, la suite.
+            // Rejouer d'abord, tant que la manche n'est pas validée ; ensuite, la suite.
             val onward: Pair<Int, () -> Unit> = if (next != null && today < ENOUGH_FOR_TODAY) R.string.reading_end_next to { onNextLesson(next.id) } else R.string.speed_finish to onClose
-            val again = session.score < count * 3 / 4
+            val again = !session.passed && !before
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 LouraButton(stringResource(if (again) R.string.speed_again else onward.first), onClick = if (again) vm::start else onward.second, modifier = Modifier.fillMaxWidth())
                 QuietButton(onClick = if (again) onward.second else vm::start) { Text(stringResource(if (again) onward.first else R.string.speed_again)) }
             }
         }
         if (feast) Confetti(listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary), Modifier.fillMaxSize(), count = if (session.score == count) 150 else 70)
+    }
+}
+
+/** « Manche validée » : la coche arrive quand le score, qui monte, atteint ce qu'il faut ; sa place est gardée. */
+@Composable
+private fun Passed(reached: () -> Boolean) {
+    val there by remember { derivedStateOf(reached) }
+    val pop by animateFloatAsState(if (there) 1f else 0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium), label = "validée")
+    Row(
+        Modifier.padding(bottom = 14.dp).graphicsLayer { scaleX = 0.6f + 0.4f * pop; scaleY = 0.6f + 0.4f * pop; alpha = pop.coerceIn(0f, 1f) },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        CheckMark(28.dp, Color.White, Brand.Emerald)
+        Text(stringResource(R.string.speed_passed), style = MaterialTheme.typography.titleLarge, color = Color.White)
     }
 }
 

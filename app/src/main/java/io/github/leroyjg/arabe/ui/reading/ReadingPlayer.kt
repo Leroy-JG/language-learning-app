@@ -68,7 +68,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
@@ -181,8 +180,7 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
             }
             DisposableEffect(vm.turn) { onDispose { reading.stop() } }
             if (vm.result != null) {
-                val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
-                LessonEnd(reading, lesson, completed.orEmpty() + lesson.id, onClose, onNextLesson)
+                LessonEnd(reading, lesson, rememberProgress(reading.course)?.done.orEmpty() + lesson.id, onClose, onNextLesson)
                 return@WithReading
             }
             LessonPlayer(vm, reading, remember(lessonId) { reading.course.metUpTo(lessonId) }, onClose)

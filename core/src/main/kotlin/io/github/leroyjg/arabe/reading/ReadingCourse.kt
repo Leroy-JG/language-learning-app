@@ -36,6 +36,10 @@ class ReadingCourse(
     fun lesson(id: String): ReadingLesson? = lessonsById[id]
     fun chapterOf(lessonId: String): ReadingChapter? = chapterOf[lessonId]
 
+    /** Ce qui est fait : les leçons finies ([completed]), et les manches validées, d'après le plus de bonnes réponses qu'on y ait eues ([best]). */
+    fun done(completed: Set<String>, best: Map<String, Int>): Set<String> =
+        completed.filterTo(mutableSetOf()) { id -> lesson(id)?.round?.let { (best[id] ?: 0) >= it.game.toPass } ?: true }
+
     /**
      * La prochaine leçon : la première pas encore faite, ou null quand tout est fait. Une manche laissée derrière soi ne ramène jamais en arrière : elle reste à jouer sur le chemin.
      */

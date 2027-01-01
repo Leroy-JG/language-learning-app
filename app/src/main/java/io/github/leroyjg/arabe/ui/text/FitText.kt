@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
-/** Tailles essayées pour faire tenir un texte : de la sienne à 60 %, par petits pas. */
-private val FIT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f)
+/** Tailles essayées pour faire tenir un texte : de la sienne à 50 %, par petits pas. Les deux dernières ne servent qu'avec un très gros texte. */
+private val FIT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f, 0.55f, 0.5f)
 
 /** Sous cette échelle, un texte qui a une forme courte prend plutôt sa forme courte. */
 private const val SHORT_FROM = 0.8f

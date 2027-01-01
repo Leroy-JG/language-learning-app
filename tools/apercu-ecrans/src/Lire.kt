@@ -12,10 +12,11 @@ import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.reading.DrawQuestion
+import io.github.leroyjg.arabe.reading.LetterShape
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingExercise
-import io.github.leroyjg.arabe.reading.LetterShape
+import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.TraceScreen
 import io.github.leroyjg.arabe.reading.WordScreen
 import io.github.leroyjg.arabe.reading.WriteScreen
@@ -41,10 +42,13 @@ object Lire {
     val course: ReadingCourse by lazy { ready; runBlocking { container.content.reading.first { it != null }!! } }
 
     /** Les [n] premières leçons faites, hier ; [days] : l'âge des cartes, [stability] : leur solidité. */
-    fun seed(n: Int, days: Long = 1, stability: Double? = null) {
+    fun seed(n: Int, days: Long = 1, stability: Double? = null, weak: Boolean = false) {
         val lessons = course.lessons.take(n)
+        // Une manche se valide d'après ses bonnes réponses ; [weak] : la dernière ne l'est pas encore.
+        val missed = lessons.lastOrNull { it.round != null }?.takeIf { weak }
+        fun right(l: ReadingLesson) = if (l == missed) 5 else if (l.round != null) 15 else 5
         runBlocking {
-            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = learnerToday().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true) })
+            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = learnerToday().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = right(l), exerciseCount = if (l.round == null) 5 else 20, xp = 0, passed = l != missed) })
             val sch = container.review.scheduler
             val today = container.review.today()
             val cards = lessons.flatMap { it.cards }.mapIndexed { i, key ->
@@ -81,7 +85,7 @@ object Lire {
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
+            name == "lire" -> { seed(n, weak = "faible" in o); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
@@ -168,7 +172,7 @@ object Lire {
 
     /**
      * Une manche de 60 secondes : `lire-manche:lire.c04.m01:jeu`. Où l'on s'arrête : `intro`, `depart` (les cases montent), `jeu`, `juste`, `faux`, `presse` (les dernières
-     * secondes), `temps` (le temps est écoulé), `fin` (les vingt questions) ; `record` : on avait déjà joué, moins bien ; `parfait` : tout juste ; `serie` : tout, image par image.
+     * secondes), `temps` (le temps est écoulé), `fin` (les vingt questions) ; `rate` : pas encore validée ; `record` : on avait déjà joué, moins bien ; `parfait` : tout juste ; `serie` : tout, image par image.
      */
     private fun round(o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
         val lesson = course.lesson(o.first { it.startsWith("lire.") })!!
@@ -191,12 +195,13 @@ object Lire {
             }
             tap("Commencer")
             pump(600)
-            play(if ("parfait" in o) "+++++" else "+++-++++")
+            play(if ("parfait" in o) "+++++" else if ("rate" in o) "-+--+--+" else "+++-++++")
             if ("jeu" in o) shot(tag)
             if ("juste" in o) { answer(true); pump(300); save(captureToImage(), tag) }
             if ("faux" in o) { answer(false); pump(500); save(captureToImage(), tag) }
             if ("presse" in o) { while (vm.remaining > 7_900) pump(500); save(captureToImage(), tag) }
             if ("temps" in o) { while (vm.remaining > 0) pump(500); pump(2600); shot(tag) }
+            if ("rate" in o) { play("-+---+---+-+"); pump(1900); shot(tag) }
             if ("fin" in o || "parfait" in o) { play(if ("parfait" in o) "+++++++++++++++" else "+-+++++-+++-"); pump(1900); shot(tag) }
         }
     }

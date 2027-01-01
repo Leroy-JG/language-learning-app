@@ -179,6 +179,23 @@ class ReadingCourseTest {
         assertFalse(course.finished(course.chapters.first { c -> lessons[at] in c.lessons }, before + lessons[at].id))
     }
 
+    /** Choix de l'utilisateur, 1er janvier : une manche est validée, ou non. */
+    @Test
+    fun `une manche n'est faite qu'une fois validée, et ne retient personne`() {
+        val lessons = course.lessons
+        val at = lessons.indexOfFirst { it.round != null }
+        val round = lessons[at]
+        val toPass = round.round!!.game.toPass
+        val before = lessons.take(at).map { it.id }.toSet()
+        fun done(best: Int?, vararg more: String) = course.done(before + round.id + more, before.associateWith { 1 } + listOfNotNull(best?.let { round.id to it }))
+        assertEquals(before, done(toPass - 1))
+        assertEquals(before, done(null))
+        assertEquals(round, course.next(done(toPass - 1)), "jouée, pas encore validée : elle reste la prochaine étape")
+        assertEquals(before + round.id, done(toPass))
+        assertEquals(lessons[at + 1], course.next(done(toPass)))
+        assertEquals(lessons[at + 2], course.next(done(toPass - 1, lessons[at + 1].id)), "la leçon d'après faite, on continue")
+    }
+
     /** Demande de l'utilisateur, 30 décembre : s'entraîner à écrire la lettre sous toutes ses formes, à différents moments. */
     @Test
     fun `chaque forme s'écrit cinq fois, dans la leçon de sa lettre ou peu après, et jamais deux lignes à la suite`() {

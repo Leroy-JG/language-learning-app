@@ -43,6 +43,7 @@ import io.github.leroyjg.arabe.ui.QuietButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
@@ -273,6 +274,7 @@ private fun ChipLabel(chip: AnalysisChip, size: TextUnit, color: Color = Color.U
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         ArabicText(
             chip.ar,
+            modifier = Modifier.shrinkToFit(),
             size = size,
             color = color,
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
@@ -281,6 +283,7 @@ private fun ChipLabel(chip: AnalysisChip, size: TextUnit, color: Color = Color.U
         chip.fr?.let {
             RichText(
                 it,
+                modifier = Modifier.shrinkToFit(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

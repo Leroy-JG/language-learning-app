@@ -27,6 +27,21 @@ class SpeedSessionTest {
         }
     }
 
+    /** Choix de l'utilisateur, 1er janvier : huit bonnes réponses quand il faut écouter, douze quand la question s'affiche. */
+    @Test
+    fun `une manche se valide à huit bonnes réponses à l'écoute, à douze quand la lettre s'affiche`() {
+        assertEquals(mapOf(SpeedGame.LETTER to 8, SpeedGame.SOUND to 12, SpeedGame.WORD to 8), SpeedGame.entries.associateWith { it.toPass })
+        for (game in SpeedGame.entries) {
+            val s = SpeedSession(rounds.first { it.game == game }, Random(3))
+            fun answer(right: Boolean) = s.current!!.let { turn -> s.answer(if (right) turn.right else turn.choices.first { it != turn.right }) }
+            repeat(game.toPass - 1) { answer(true) }
+            answer(false)
+            assertFalse(s.passed, "$game : ${s.score} bonnes réponses")
+            answer(true)
+            assertTrue(s.passed, "$game : ${s.score} bonnes réponses")
+        }
+    }
+
     /** « Quand je relance le même speed round, il ne faut pas que ce soit le même ordre qu'avant » ; pareil pour les réponses. */
     @Test
     fun `rejouer change l'ordre des questions, les réponses et leur place`() {
