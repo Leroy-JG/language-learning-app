@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,7 +40,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -47,9 +47,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -57,8 +63,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -81,33 +89,36 @@ import io.github.leroyjg.arabe.ui.LouraFlag
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.MetaLine
 import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.badges.BadgesButton
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import io.github.leroyjg.arabe.ui.home.StatsKind
 import io.github.leroyjg.arabe.ui.home.StreakCount
 import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.rememberLearnerDay
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
+import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
- * L'accueil de « Lire l'arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
+ * L'accueil de « L'alphabet arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
  * carte, sa première lettre ; après une leçon, la suivante, les lettres vues et le chapitre en cours ; après deux, le bouton qui ouvre
  * tout le parcours. Rien n'annonce ce qui vient ensuite.
  */
 @Composable
-fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpenRegularity: () -> Unit, onOpenCourses: () -> Unit) {
+fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpenBadges: () -> Unit, onOpenRegularity: () -> Unit, onOpenCourses: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithReading { reading ->
             val container = LocalAppContainer.current
             val course = reading.course
-            val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+            val progress = rememberProgress(course)
             val cards by container.review.cards.collectAsStateWithLifecycle(initialValue = null)
-            val done = completed
             val memory = cards
-            if (done == null || memory == null) {
+            if (progress == null || memory == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 return@WithReading
             }
+            val done = progress.done
             val next = remember(done) { course.next(done) }
             val planner = remember(course) { ReadingPlanner(course, container.review.scheduler) }
             val today = rememberLearnerDay()
@@ -118,14 +129,14 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
             val lessons = course.lessonsDone(done)
             if (lessons == 0 && next != null) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 10.dp)) {
-                    HomeHeader(onOpenRegularity, Modifier.padding(horizontal = 16.dp))
+                    HomeHeader(onOpenRegularity, onOpenBadges, first = true, Modifier.padding(horizontal = 16.dp))
                     CentredScroll(Modifier.weight(1f)) { FirstCard(next, Modifier.align(Alignment.CenterHorizontally)) { onOpenLesson(next.id) } }
                 }
                 return@WithReading
             }
 
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                HomeHeader(onOpenRegularity)
+                HomeHeader(onOpenRegularity, onOpenBadges, first = false)
                 when {
                     next == null -> FinishedCard(due, onStartReview, onOpenCourses)
                     // Revoir d'abord : quelques minutes, tant que les lettres sont fraîches.
@@ -149,20 +160,20 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
                     )
                 }
                 LettersStrip(course, done)
-                if (next != null) ChapterCard(course, chapter, done, next, onOpen = { sheet = it })
+                if (next != null) ChapterCard(course, chapter, progress, next, onOpen = { sheet = it })
                 if (lessons >= WHOLE_PATH_FROM) QuietButton(onClick = { everything = !everything }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                     Text(stringResource(if (everything) R.string.reading_path_hide else R.string.reading_path_show))
                 }
                 AnimatedVisibility(everything) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        course.chapters.filter { it != chapter || next == null }.forEach { ChapterCard(course, it, done, next, onOpen = { id -> sheet = id }) }
+                        course.chapters.filter { it != chapter || next == null }.forEach { ChapterCard(course, it, progress, next, onOpen = { id -> sheet = id }) }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
             }
             sheet?.let { id ->
                 course.lesson(id)?.let { lesson ->
-                    LessonSheet(lesson, lesson.id in done, onStart = {
+                    LessonSheet(lesson, lesson.id in done, progress.best[lesson.id], onStart = {
                         sheet = null
                         onOpenLesson(id)
                     }, onDismiss = { sheet = null })
@@ -184,7 +195,7 @@ private fun FirstCard(lesson: ReadingLesson, modifier: Modifier = Modifier, onSt
     val scheme = MaterialTheme.colorScheme
     Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(2.dp, AppTheme.colors.gold), shadowElevation = 3.dp, modifier = modifier.widthIn(max = 420.dp).fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 24.dp, vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Medal(172.dp) { LessonGlyph(lesson, 92) }
+            Medal(172.dp) { LessonGlyph(lesson, 92, middle = 0.1f) }
             Text(stringResource(R.string.reading_step_first), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
             MetaLine(durationText(lesson.minutes()), style = MaterialTheme.typography.bodyLarge)
             LouraButton(stringResource(R.string.reading_start), onClick = onStart, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
@@ -197,15 +208,19 @@ private fun FirstCard(lesson: ReadingLesson, modifier: Modifier = Modifier, onSt
 private fun Medal(size: Dp, content: @Composable () -> Unit) =
     Box(Modifier.size(size).background(MaterialTheme.colorScheme.primary.copy(alpha = if (AppTheme.colors.dark) 0.34f else 0.13f), CircleShape), contentAlignment = Alignment.Center) { content() }
 
+/** Le titre, la série de jours et les badges, comme dans les cours. [first] : la toute première ouverture, où les badges attendent d'en avoir un. */
 @Composable
-private fun HomeHeader(onOpenRegularity: () -> Unit, modifier: Modifier = Modifier) {
+private fun HomeHeader(onOpenRegularity: () -> Unit, onOpenBadges: () -> Unit, first: Boolean, modifier: Modifier = Modifier) {
     val container = LocalAppContainer.current
+    val earned by container.badges.store.earned.collectAsStateWithLifecycle()
     val entries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
     val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+        // Toujours sur une ligne : sur un petit écran, le nom rapetisse un peu.
+        OneLineText(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f).padding(end = 6.dp))
         if (stats != null) StreakCount(LouraIcon.FLAME, stats, R.string.stats_chip_lessons, onClick = { open = true })
+        if (!first || earned.isNotEmpty()) BadgesButton(onClick = onOpenBadges)
     }
     if (open && stats != null) {
         val days by container.studyTime.days.collectAsStateWithLifecycle()
@@ -258,6 +273,13 @@ private fun FinishedCard(due: Int, onStartReview: () -> Unit, onOpenCourses: () 
     }
 }
 
+/** La largeur de la place d'une lettre dans l'alphabet : à places égales, les plus larges se toucheraient. */
+private fun placeOf(letter: String): Float = when (letter) {
+    "س", "ش", "ص", "ض" -> 1.35f
+    "ا", "د", "ذ", "ر", "ز", "و" -> 0.85f
+    else -> 1f
+}
+
 /** Les 28 places de l'alphabet : une lettre déjà vue est à la sienne, les autres sont encore des points. */
 @Composable
 private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
@@ -268,14 +290,19 @@ private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
             pluralStringResource(R.plurals.reading_letters_seen, known.size, known.size),
             style = MaterialTheme.typography.titleMedium,
         )
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        // Un dessin : la taille des lettres suit la largeur, pas les réglages.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) {
             Surface(shape = CardShape, color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
-                Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    course.alphabet.chunked(ReadingCourse.LETTERS_IN_ALPHABET / 2).forEach { row ->
-                        Row(Modifier.fillMaxWidth()) {
-                            row.forEach { letter ->
-                                Box(Modifier.weight(1f).height(42.dp), contentAlignment = Alignment.Center) {
-                                    if (letter in known) Script(letter.ar, 21.sp, color = AppTheme.colors.accent) else CalamDot(scheme.outlineVariant, size = 8.dp)
+                BoxWithConstraints(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+                    val half = ReadingCourse.LETTERS_IN_ALPHABET / 2
+                    val size = with(LocalDensity.current) { minOf(23.dp, maxWidth / half).toSp() }
+                    Column {
+                        course.alphabet.chunked(half).forEach { row ->
+                            Row(Modifier.fillMaxWidth()) {
+                                row.forEach { letter ->
+                                    Box(Modifier.weight(placeOf(letter.ar)).height(42.dp), contentAlignment = Alignment.Center) {
+                                        if (letter in known) Script(letter.ar, size, Modifier.centeredByLine(size * 0.2f), color = AppTheme.colors.accent) else CalamDot(scheme.outlineVariant, size = 8.dp)
+                                    }
                                 }
                             }
                         }
@@ -288,8 +315,9 @@ private fun LettersStrip(course: ReadingCourse, done: Set<String>) {
 
 /** Un chapitre : son titre, ce qu'on saura faire, et ses leçons enfilées de droite à gauche comme une ligne d'écriture. */
 @Composable
-private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Set<String>, next: ReadingLesson?, onOpen: (String) -> Unit) {
+private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, progress: ReadingProgress, next: ReadingLesson?, onOpen: (String) -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    val done = progress.done
     val finished = course.finished(chapter, done)
     Surface(shape = CardShape, color = scheme.surface, border = if (finished) BorderStroke(3.dp, scheme.primary) else BorderStroke(1.dp, scheme.outlineVariant), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -313,7 +341,7 @@ private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Se
                     ) {
                         for (i in 0 until PER_LINE) {
                             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                line.getOrNull(i)?.let { lesson -> LessonNode(lesson, lesson.id in done, lesson == next, NodeSize) { onOpen(lesson.id) } }
+                                line.getOrNull(i)?.let { lesson -> LessonNode(lesson, lesson.id in done, lesson == next, progress.best[lesson.id], NodeSize) { onOpen(lesson.id) } }
                             }
                         }
                     }
@@ -326,49 +354,77 @@ private fun ChapterCard(course: ReadingCourse, chapter: ReadingChapter, done: Se
 private const val PER_LINE = 5
 private val NodeSize = 54.dp
 
-/** Une leçon sur le chemin : ce qu'on y apprend ; un anneau vert si elle est faite, doré si c'est la prochaine. */
+/**
+ * Une leçon sur le chemin : ce qu'on y apprend ; un anneau vert si elle est faite, doré si c'est la prochaine. Celui d'une manche jouée, mais pas encore
+ * validée, n'est vert qu'en partie : la part qu'on en a ([best], le record).
+ */
 @Composable
-private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, size: Dp, onClick: () -> Unit) {
+private fun LessonNode(lesson: ReadingLesson, done: Boolean, isNext: Boolean, best: Int?, size: Dp, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val title = remember(lesson) { Markup.parse(lesson.title).segments.joinToString("") { it.text } }
+    val share = if (done || best == null) null else lesson.round?.let { best / it.game.toPass.toFloat() }
     Box(Modifier.size(size + 8.dp).semantics { contentDescription = title }, contentAlignment = Alignment.Center) {
         Box(
             Modifier.size(size).clip(CircleShape).background(scheme.surface).clickable(onClick = onClick)
-                .border(if (done || isNext) 4.dp else 2.dp, if (done) scheme.primary else if (isNext) AppTheme.colors.gold else scheme.outlineVariant, CircleShape),
+                .drawWithContent {
+                    drawContent()
+                    val stroke = 4.dp.toPx()
+                    if (share != null) drawArc(scheme.primary, -90f, -360f * share, false, Offset(stroke / 2, stroke / 2), Size(this.size.width - stroke, this.size.height - stroke), style = Stroke(stroke, cap = StrokeCap.Round))
+                }
+                .border(if (done || isNext || share != null) 4.dp else 2.dp, if (done) scheme.primary else if (isNext) AppTheme.colors.gold else scheme.outlineVariant, CircleShape),
             contentAlignment = Alignment.Center,
-        ) { LessonGlyph(lesson, 21, faded = !done && !isNext) }
-        if (done) {
-            Box(Modifier.align(Alignment.BottomCenter).offset(y = 3.dp).size(20.dp).background(scheme.primary, CircleShape).border(2.dp, scheme.surface, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(12.dp))
-            }
-        }
+        ) { LessonGlyph(lesson, 21, faded = !done && !isNext && share == null) }
+        if (done) CheckMark(20.dp, scheme.primary, scheme.onPrimary, Modifier.align(Alignment.BottomCenter).offset(y = 3.dp), ring = scheme.surface)
     }
 }
 
-/** Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre, le sablier d'une manche ou le drapeau du bilan. */
+/** La coche d'une leçon faite ou d'une manche validée. */
 @Composable
-fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false) {
+internal fun CheckMark(size: Dp, ground: Color, mark: Color, modifier: Modifier = Modifier, ring: Color = ground) {
+    Box(modifier.size(size).background(ground, CircleShape).border(2.dp, ring, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(Icons.Filled.Check, contentDescription = null, tint = mark, modifier = Modifier.size(size * 0.6f))
+    }
+}
+
+/**
+ * Ce qui représente une leçon : sa lettre ou son signe ; sinon, une oreille, un livre, le sablier d'une manche ou le drapeau du bilan. Le milieu d'une
+ * lettre est à [middle] au-dessus de sa ligne d'écriture, en part de sa taille : 0,2 en moyenne, 0,1 pour `ب`.
+ */
+@Composable
+fun LessonGlyph(lesson: ReadingLesson, size: Int, faded: Boolean = false, middle: Float = 0.2f) {
     val badge = lesson.badge
     val alpha = if (faded) 0.55f else 1f
     when {
-        badge != null -> Script(badge, (if (badge.length > 3) size * 0.62f else size.toFloat()).sp, color = (if (faded) MaterialTheme.colorScheme.onSurface else AppTheme.colors.accent).copy(alpha = alpha))
+        badge != null -> {
+            val letter = (if (badge.length > 3) size * 0.62f else size.toFloat()).sp
+            val color = if (faded) MaterialTheme.colorScheme.onSurface else AppTheme.colors.accent
+            Script(badge, letter, Modifier.centeredByLine(LocalReadingPrefs.current.arabicSize(letter) * middle), color = color.copy(alpha = alpha))
+        }
         lesson.kind == LessonKind.REVIEW -> LouraFlag(size = (size * 1.25f).dp)
         else -> LouraIcon(if (lesson.kind == LessonKind.EAR) LouraIcon.HEADPHONES else if (lesson.kind == LessonKind.SPEED) LouraIcon.SANDGLASS else LouraIcon.BOOK, size = (size * 1.15f).dp, tint = if (faded) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha) else Color.Unspecified)
     }
 }
 
+/**
+ * Centre une lettre par sa ligne d'écriture, posée [below] sous le milieu : Android laisse au-dessus d'un texte une marge qui le ferait tomber trop bas
+ * dans son rond.
+ */
+private fun Modifier.centeredByLine(below: TextUnit): Modifier = layout { text, constraints ->
+    val placed = text.measure(Constraints(maxWidth = constraints.maxWidth))
+    layout(placed.width, 0) { placed.place(0, below.roundToPx() - placed[FirstBaseline]) }
+}
+
 /** La petite fenêtre d'une leçon touchée sur le chemin. */
 @Composable
-private fun LessonSheet(lesson: ReadingLesson, done: Boolean, onStart: () -> Unit, onDismiss: () -> Unit) {
+private fun LessonSheet(lesson: ReadingLesson, done: Boolean, best: Int?, onStart: () -> Unit, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) { LessonGlyph(lesson, 44) }
             Prose(lesson.title, Modifier.widthIn(max = 360.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-            val container = LocalAppContainer.current
-            val best by produceState<Int?>(null, lesson.id) { if (lesson.round != null) value = container.progress.best(lesson.id) }
-            // Une manche faite n'est pas « faite » : on y revient battre son record.
-            val more = best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) } ?: stringResource(R.string.lesson_done_tag).takeIf { done && lesson.round == null }
+            val round = lesson.round
+            val more = if (round == null) stringResource(R.string.lesson_done_tag).takeIf { done } else best?.let { stringResource(R.string.speed_best, it, SpeedSession.QUESTIONS) }
             if (more != null) MetaLine(lessonMeta(lesson), more) else MetaLine(lessonMeta(lesson))
+            if (round != null) RoundStatus(round, best)
             Spacer(Modifier.height(4.dp))
             LouraButton(stringResource(R.string.lesson_start), onClick = onStart, modifier = Modifier.fillMaxWidth())
             QuietButton(onClick = onDismiss) { Text(stringResource(R.string.lesson_close)) }

@@ -14,11 +14,11 @@
           "type": "table",
           "header": ["La sorte", "Exemple", "Traduction"],
           "rows": [
-            ["un nom ({ar|اِسْمٌ})", "{ar|جَاءَ زَيْدٌ فَرِحًا.}", "Zayd est venu content."],
+            ["un nom ({ar|اِسْمٌ})", "{ar|جَاءَ زَيْدٌ فَرِحًا.}", "Zaïd est venu content."],
             [
               "une phrase ({ar|جُمْلَةٌ})",
               "{ar|جَاءَ زَيْدٌ وَهُوَ فَرِحٌ.}",
-              "Zayd est venu alors qu'il était content."
+              "Zaïd est venu alors qu'il était content."
             ]
           ]
         }
@@ -51,13 +51,13 @@
           "type": "compare",
           "rows": [
             {
-              "from": { "ar": "جَاءَ زَيْدٌ مَسْرُورًا", "fr": "Zayd est venu content" },
-              "to": { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ", "fr": "Zayd est venu alors qu'il était content" },
+              "from": { "ar": "جَاءَ زَيْدٌ مَسْرُورًا", "fr": "Zaïd est venu content" },
+              "to": { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ", "fr": "Zaïd est venu alors qu'il était content" },
               "label": "un mot → une phrase"
             },
             {
-              "from": { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا", "fr": "Zayd lit debout" },
-              "to": { "ar": "زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ", "fr": "Zayd lit alors qu'il est debout" },
+              "from": { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا", "fr": "Zaïd lit debout" },
+              "to": { "ar": "زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ", "fr": "Zaïd lit alors qu'il est debout" },
               "label": "un mot → une phrase"
             }
           ]
@@ -68,7 +68,7 @@
           "fr": "alors qu'il est content",
           "parts": [
             { "ar": "وَ", "fr": "le {ar|و} de l'état (« alors que »)" },
-            { "ar": "هُوَ", "fr": "il : c'est Zayd, le nom décrit" },
+            { "ar": "هُوَ", "fr": "il : c'est Zaïd, le nom décrit" },
             { "ar": "مَسْرُورٌ", "fr": "content" }
           ]
         },
@@ -84,7 +84,7 @@
       "instruction": "Touche les mots de la phrase qui sert d'état.",
       "words": ["جَاءَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ."],
       "answers": [2, 3],
-      "fr": "Zayd est venu alors qu'il était content.",
+      "fr": "Zaïd est venu alors qu'il était content.",
       "explain": "{ar|جَاءَ زَيْدٌ} est la phrase complète ; {ar|وَهُوَ مَسْرُورٌ} dit dans quel état il est venu."
     },
     {
@@ -117,7 +117,7 @@
     {
       "id": "medine-t3.l02.grammar-4#7",
       "type": "order",
-      "fr": "Zayd est venu alors qu'il était content.",
+      "fr": "Zaïd est venu alors qu'il était content.",
       "answers": [["جَاءَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ"], ["زَيْدٌ", "جَاءَ", "وَهُوَ", "مَسْرُورٌ"]],
       "punctuation": ".",
       "explain": "La phrase complète d'abord, puis l'état : {ar|وَهُوَ مَسْرُورٌ}."
@@ -126,7 +126,7 @@
       "id": "medine-t3.l02.grammar-4#8",
       "type": "typing",
       "ask": "fr",
-      "fr": "Zayd lit alors qu'il est debout.",
+      "fr": "Zaïd lit alors qu'il est debout.",
       "answers": ["زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ.", "زَيْدٌ يَقْرَأُ وَهُوَ وَاقِفٌ.", "يَقْرَأُ زَيْدٌ وَهُوَ قَائِمٌ.", "يَقْرَأُ زَيْدٌ وَهُوَ وَاقِفٌ."],
       "explain": "L'état-phrase est {ar|وَهُوَ قَائِمٌ} : {ar|وَ} + {ar|هُوَ} + le prédicat."
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fait dire à la voix de l'app chaque syllabe du cours « Lire l'arabe » (« ba », « bâ », « boun »…), seule et en entier.
+"""Fait dire à la voix de l'app chaque syllabe du cours « L'alphabet arabe » (« ba », « bâ », « boune »…), seule et en entier.
 
 Règle de l'utilisateur (29 décembre) : une syllabe est vraiment dite par la voix, jamais un morceau coupé dans un mot, où la voyelle est trop courte pour qu'on
 l'entende ; et parfois la voyelle seule (« a », « i », « ou »).
@@ -69,7 +69,7 @@ def recettes(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple
         longue = api + v[0] + "ː"
         return [("api", s, longue, (-45, -55)), ("api-longue", s, longue + "ː", (-35, -45, -55)), ("api-double", s, longue + v[0], (-45,)), ("nue", s, None, (-45, -55)),
                 ("etiree", s + s[-1], None, (-40, -50)), ("point", s + ".", None, (-50,)), ("trois", f"{s}، {s}، {s}.", None, (-40, -50))]
-    n = lettre(l, v) + sons.BREVES[v[0]] + "نْ"  # le tanwin ne se dit pas toujours en fin de phrase ; « boun » écrit avec un noûn, si
+    n = lettre(l, v) + sons.BREVES[v[0]] + "نْ"  # le tanwin ne se dit pas toujours en fin de phrase ; « boune » écrit avec un noûn, si
     return [("api", n, api + v[0] + "n", (-25, -12)), ("noun", n, None, (-25, -12)), ("noun-point", n + ".", None, (-25, -12)), ("trois", f"{n}، {n}، {n}.", None, (-25, -12))]
 
 

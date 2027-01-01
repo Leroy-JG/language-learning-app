@@ -17,9 +17,9 @@
           "type": "table",
           "header": ["Phrase", "Sens", "Le sujet", "Le prédicat"],
           "rows": [
-            ["{ar|زَيْدٌ طَالِبٌ}", "Zayd est étudiant", "nominatif", "nominatif"],
-            ["{ar|كَانَ زَيْدٌ طَالِبًا}", "Zayd était étudiant", "nominatif", "accusatif"],
-            ["{ar|لَيْسَ زَيْدٌ طَالِبًا}", "Zayd n'est pas étudiant", "nominatif", "accusatif"]
+            ["{ar|زَيْدٌ طَالِبٌ}", "Zaïd est étudiant", "nominatif", "nominatif"],
+            ["{ar|كَانَ زَيْدٌ طَالِبًا}", "Zaïd était étudiant", "nominatif", "accusatif"],
+            ["{ar|لَيْسَ زَيْدٌ طَالِبًا}", "Zaïd n'est pas étudiant", "nominatif", "accusatif"]
           ]
         },
         { "type": "note", "text": "{ar|كَانَ} met la phrase au passé ; {ar|لَيْسَ} la nie." }
@@ -76,7 +76,7 @@
       "instruction": "Touche le prédicat de {ar|لَيْسَ} (à l'accusatif).",
       "words": ["لَيْسَ", "زَيْدٌ", "جَالِسًا"],
       "answers": [2],
-      "fr": "Zayd n'est pas assis.",
+      "fr": "Zaïd n'est pas assis.",
       "explain": "{ar|جَالِسًا} est le prédicat : il prend la fatha avec son tanwin. {ar|زَيْدٌ} est le sujet, au nominatif."
     },
     {
@@ -92,8 +92,8 @@
           "type": "compare",
           "rows": [
             {
-              "from": { "ar": "لَيْسَ زَيْدٌ جَالِسًا", "fr": "Zayd n'est pas assis" },
-              "to": { "ar": "لَيْسَ زَيْدٌ بِجَالِسٍ", "fr": "Zayd n'est pas assis (avec {ar|بِ})" },
+              "from": { "ar": "لَيْسَ زَيْدٌ جَالِسًا", "fr": "Zaïd n'est pas assis" },
+              "to": { "ar": "لَيْسَ زَيْدٌ بِجَالِسٍ", "fr": "Zaïd n'est pas assis (avec {ar|بِ})" },
               "label": "le prédicat : accusatif → génitif après {ar|بِ}"
             }
           ]
@@ -116,7 +116,7 @@
       "id": "medine-t2.r01.revue-7#7",
       "type": "fill_gap",
       "sentence": "لَيْسَ زَيْدٌ {0}.",
-      "fr": "Zayd n'est pas étudiant.",
+      "fr": "Zaïd n'est pas étudiant.",
       "gaps": [ { "answers": ["طَالِبًا", "بِطَالِبٍ"] } ],
       "options": ["طَالِبًا", "بِطَالِبٍ", "طَالِبٌ"],
       "explain": "Deux réponses sont justes : {ar|طَالِبًا} (accusatif) ou {ar|بِطَالِبٍ} (avec {ar|بِ}, au génitif). {ar|طَالِبٌ} resterait au nominatif : faux."
@@ -124,7 +124,7 @@
     {
       "id": "medine-t2.r01.revue-7#8",
       "type": "order",
-      "fr": "Zayd était étudiant.",
+      "fr": "Zaïd était étudiant.",
       "answers": [["كَانَ", "زَيْدٌ", "طَالِبًا"], ["زَيْدٌ", "كَانَ", "طَالِبًا"], ["كَانَ", "طَالِبًا", "زَيْدٌ"]],
       "punctuation": ".",
       "distractors": ["لَيْسَ"],
@@ -154,7 +154,7 @@
       "id": "medine-t2.r01.revue-7#11",
       "type": "typing",
       "ask": "fr",
-      "fr": "Zayd n'est pas assis. (avec {ar|لَيْسَ})",
+      "fr": "Zaïd n'est pas assis. (avec {ar|لَيْسَ})",
       "answers": ["لَيْسَ زَيْدٌ جَالِسًا.", "لَيْسَ زَيْدٌ بِجَالِسٍ.", "زَيْدٌ لَيْسَ جَالِسًا.", "لَيْسَ جَالِسًا زَيْدٌ.", "لَيْسَ زَيْدٌ قَاعِدًا.", "لَيْسَ زَيْدٌ بِقَاعِدٍ.", "زَيْدٌ لَيْسَ قَاعِدًا.", "لَيْسَ قَاعِدًا زَيْدٌ."],
       "explain": "Deux formes justes : {ar|جَالِسًا} (accusatif) ou {ar|بِجَالِسٍ} (avec {ar|بِ})."
     },

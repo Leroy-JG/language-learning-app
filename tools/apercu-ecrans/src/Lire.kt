@@ -12,10 +12,11 @@ import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.data.toEntity
 import io.github.leroyjg.arabe.reading.DrawQuestion
+import io.github.leroyjg.arabe.reading.LetterShape
 import io.github.leroyjg.arabe.reading.PenPath
 import io.github.leroyjg.arabe.reading.ReadingCourse
 import io.github.leroyjg.arabe.reading.ReadingExercise
-import io.github.leroyjg.arabe.reading.LetterShape
+import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.TraceScreen
 import io.github.leroyjg.arabe.reading.WordScreen
 import io.github.leroyjg.arabe.reading.WriteScreen
@@ -23,6 +24,9 @@ import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
 import io.github.leroyjg.arabe.review.Memory
 import io.github.leroyjg.arabe.review.ReviewCard
+import io.github.leroyjg.arabe.ui.badges.BadgeDialog
+import io.github.leroyjg.arabe.ui.badges.BadgesScreen
+import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
 import io.github.leroyjg.arabe.ui.reading.LettersReviewScreen
 import io.github.leroyjg.arabe.ui.reading.LettersSession
@@ -31,20 +35,24 @@ import io.github.leroyjg.arabe.ui.reading.ReadingLessonViewModel
 import io.github.leroyjg.arabe.ui.reading.SpeedViewModel
 import io.github.leroyjg.arabe.ui.reading.isMark
 import io.github.leroyjg.arabe.ui.reading.page
+import io.github.leroyjg.arabe.ui.regularity.RegularityScreen
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
-/** Le monde « Lire l'arabe ». */
+/** Le monde « L'alphabet arabe ». */
 @OptIn(ExperimentalTestApi::class)
 object Lire {
     val course: ReadingCourse by lazy { ready; runBlocking { container.content.reading.first { it != null }!! } }
 
     /** Les [n] premières leçons faites, hier ; [days] : l'âge des cartes, [stability] : leur solidité. */
-    fun seed(n: Int, days: Long = 1, stability: Double? = null) {
+    fun seed(n: Int, days: Long = 1, stability: Double? = null, weak: Boolean = false) {
         val lessons = course.lessons.take(n)
+        // Une manche se valide d'après ses bonnes réponses ; [weak] : la dernière ne l'est pas encore.
+        val missed = lessons.lastOrNull { it.round != null }?.takeIf { weak }
+        fun right(l: ReadingLesson) = if (l == missed) 5 else if (l.round != null) 15 else 5
         runBlocking {
-            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = learnerToday().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true) })
+            Fakes.progress.insertAll(lessons.mapIndexed { i, l -> ActivityResultEntity(activityId = l.id, finishedAt = 1L + i, localDate = learnerToday().minusDays(1L + (n - 1 - i) / 3).toString(), score = 1.0, firstTryCorrect = right(l), exerciseCount = if (l.round == null) 5 else 20, xp = 0, passed = l != missed) })
             val sch = container.review.scheduler
             val today = container.review.today()
             val cards = lessons.flatMap { it.cards }.mapIndexed { i, key ->
@@ -81,7 +89,7 @@ object Lire {
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
+            name == "lire" -> { seed(n, weak = "faible" in o); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
@@ -89,7 +97,42 @@ object Lire {
             name == "lire-manche" -> round(o, w, h, d, f, dark, tag)
             name == "lire-planche" -> plank(o.first { it.startsWith("lire.") }, w, h, d, f, dark)
             name == "lire-cartes" -> cards(n, o, w, h, d, f, dark, tag)
+            name == "lire-badges" -> badges(n, o, w, h, d, f, dark, tag)
+            name == "lire-regularite" -> { seed(n); phone(w, h, d, f, dark, content = { RegularityScreen(onBack = {}) }) { shot(tag); repeat(2) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 300) }; pump(700) }; shot("$tag-bas") } }
             else -> println("scène inconnue : $name")
+        }
+    }
+
+    /**
+     * « Mes badges » après [n] leçons : `:cours` (ouvert depuis les cours), `:bas` (jusqu'au second titre), `:fin` (tout en bas) ; `:id=lire-manches-1` : la fenêtre de ce badge, à gagner
+     * ou gagné ; `:neuf` : « Nouveau badge ! », par-dessus la fin de la première leçon.
+     */
+    private fun badges(n: Int, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
+        if ("neuf" in o) {
+            container.badges.attach(ready.course); Thread.sleep(1500)
+            val id = course.lessons.first().id
+            phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}); NewBadgeHost(onSeeAll = {}) }) {
+                skip(id, course.lessons.first().screens.size); pump(1500); Thread.sleep(1500); pump(3000); shot(tag)
+            }
+            return
+        }
+        seed(n)
+        container.badges.attach(ready.course); Thread.sleep(2500)
+        if ("cours" in o) container.settings.update { it.copy(world = World.COURSES) }
+        val id = o.firstOrNull { it.startsWith("id=") }?.drop(3)
+        phone(w, h, d, f, dark, content = {
+            BadgesScreen(onBack = {})
+            id?.let { BadgeDialog(container.badges.badge(it)!!, container.badges.store.earned.value[it], isNew = false, onDismiss = {}, onSeeAll = null) }
+        }) {
+            val title = if ("cours" in o) "À gagner dans" else "À gagner dans les cours"
+            if ("bas" in o) {
+                var turns = 0
+                while (onAllNodes(hasText(title, substring = true)).fetchSemanticsNodes().isEmpty() && turns++ < 40) {
+                    onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.45f, durationMillis = 1400) }; pump(400)
+                }
+            }
+            if ("fin" in o) repeat(12) { onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(durationMillis = 90) }; pump(500) }
+            shot(tag)
         }
     }
 
@@ -168,13 +211,15 @@ object Lire {
 
     /**
      * Une manche de 60 secondes : `lire-manche:lire.c04.m01:jeu`. Où l'on s'arrête : `intro`, `depart` (les cases montent), `jeu`, `juste`, `faux`, `presse` (les dernières
-     * secondes), `temps` (le temps est écoulé), `fin` (les vingt questions) ; `record` : on avait déjà joué, moins bien ; `parfait` : tout juste ; `serie` : tout, image par image.
+     * secondes), `temps` (le temps est écoulé), `fin` (les vingt questions) ; `rate` : pas encore validée ; `record` : on avait déjà joué, moins bien ; `parfait` : tout juste ; `serie` : tout, image par image.
      */
     private fun round(o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
         val lesson = course.lesson(o.first { it.startsWith("lire.") })!!
         seed(course.lessons.indexOf(lesson))
         if ("record" in o) runBlocking { Fakes.progress.insert(ActivityResultEntity(activityId = lesson.id, finishedAt = 5L, localDate = learnerToday().minusDays(1).toString(), score = 0.55, firstTryCorrect = 11, exerciseCount = 20, xp = 0, passed = true)) }
-        phone(w, h, d, f, dark, content = { ReadingLessonScreen(lesson.id, {}, {}) }) {
+        // « badge » : le premier badge des manches s'annonce par-dessus le score, une fois celui-ci écrit.
+        if ("badge" in o) { container.badges.attach(ready.course); Thread.sleep(2500) }
+        phone(w, h, d, f, dark, content = { ReadingLessonScreen(lesson.id, {}, {}); if ("badge" in o) NewBadgeHost(onSeeAll = {}) }) {
             pump(if ("intro2" in o) 1500 else 900)
             if ("intro" in o || "intro2" in o) { shot(tag); return@phone }
             val vm = labViewModels["manche-${lesson.id}"] as SpeedViewModel
@@ -191,13 +236,15 @@ object Lire {
             }
             tap("Commencer")
             pump(600)
-            play(if ("parfait" in o) "+++++" else "+++-++++")
+            play(if ("parfait" in o) "+++++" else if ("rate" in o) "-+--+--+" else "+++-++++")
             if ("jeu" in o) shot(tag)
             if ("juste" in o) { answer(true); pump(300); save(captureToImage(), tag) }
             if ("faux" in o) { answer(false); pump(500); save(captureToImage(), tag) }
             if ("presse" in o) { while (vm.remaining > 7_900) pump(500); save(captureToImage(), tag) }
             if ("temps" in o) { while (vm.remaining > 0) pump(500); pump(2600); shot(tag) }
+            if ("rate" in o) { play("-+---+---+-+"); pump(1900); shot(tag) }
             if ("fin" in o || "parfait" in o) { play(if ("parfait" in o) "+++++++++++++++" else "+-+++++-+++-"); pump(1900); shot(tag) }
+            if ("badge" in o) { Thread.sleep(3500); pump(900); shot("$tag-badge") }
         }
     }
 

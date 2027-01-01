@@ -24,6 +24,8 @@ object Lab {
                 "string-array" -> arrays[e.getAttribute("name")] = items(e).map { unescape(it.textContent) }
             }
         }
+        // LAB_TEXTES="reading_title=Un autre nom|ok=D'accord" : essayer un texte sans toucher à strings.xml.
+        System.getenv("LAB_TEXTES")?.split('|')?.forEach { strings[it.substringBefore('=')] = it.substringAfter('=') }
     }
 
     private fun items(e: Element): List<Element> = (0 until e.childNodes.length).mapNotNull { e.childNodes.item(it) as? Element }

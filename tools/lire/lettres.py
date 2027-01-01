@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Les lettres et les signes du cours « Lire l'arabe » : leur nom, leur son dit pour un Français, leur geste, leurs formes, leurs voisins.
+"""Les lettres et les signes du cours « L'alphabet arabe » : leur nom, leur son dit pour un Français, leur geste, leurs formes, leurs voisins.
 
 Écrit par `python3 tools/lire/cours.py` dans content/lire/lettres.json (docs/alphabet.md § 3 et 5).
 """
@@ -155,7 +155,7 @@ SIGNES = [
     S("kasra", "« i »", "la kasra", "Un petit trait dessous : « i », une voyelle courte.", breve(I, [A, U], I + "ي", CONS.replace("ي", "")), api="i"),
     S("damma", "« ou »", "la damma", "Une petite boucle au-dessus : « ou », une voyelle courte. Jamais « u ».", breve(U, [A, I], U + "و"), api="u"),
     S("a_long", "« a » long", "le madd par alif", "Une fatha, puis {ar|ا} : une voyelle longue, qui dure deux fois plus longtemps.", tenue(A + "ا", [A, I + "ي", U + "و"]), api="aː"),
-    S("tanwin_oun", "« oun »", "dammatayn", "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
+    S("tanwin_oun", "« oune »", "dammatayn", "Deux dammas en une, à la fin d'un mot : la boucle, prolongée par un crochet.", syll(UN, [U, A, U + "و", IN], "بنلمدترسكفجهشزحعخقثذصطضظ"), api="un"),
     S("sukun", "pas de voyelle", "le soukoûn", "Un petit rond : pas de voyelle. La lettre se dit juste après le son d'avant.",
       mots("مَنْ/مَنَ/مَنُ | مِنْ/مِنَ/مِنُ | بِنْتٌ/بِنَتٌ/بِنُتٌ | بَلْ/بَلَ/بَلُ | لَمْ/لَمَ/لَمُ | كَمْ/كَمَ/كَمُ | عَنْ/عَنَ/عَنُ | قَدْ/قَدَ/قَدُ")),
     S("ou_long", "« ou » long", "le madd par wâw", "Une damma, puis {ar|و} sans signe : une voyelle longue.", tenue(U + "و", [U, A + "ا", I + "ي"]), api="uː"),

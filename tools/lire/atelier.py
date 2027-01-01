@@ -1,4 +1,4 @@
-"""De quoi écrire une leçon du cours « Lire l'arabe » en peu de lignes : chaque fonction ajoute un écran (voir cours.py)."""
+"""De quoi écrire une leçon du cours « L'alphabet arabe » en peu de lignes : chaque fonction ajoute un écran (voir cours.py)."""
 import json
 import re
 import unicodedata

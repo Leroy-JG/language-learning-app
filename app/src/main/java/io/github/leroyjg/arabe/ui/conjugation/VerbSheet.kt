@@ -255,7 +255,7 @@ private fun FormText(form: String, tense: Tense, person: Person) {
             withStyle(accent) { append(parts.suffix) }
         }
     }
-    Text(text, style = arabicStyle(23.sp * LocalReadingPrefs.current.arabicScale), color = MaterialTheme.colorScheme.onSurface)
+    Text(text, style = arabicStyle(LocalReadingPrefs.current.arabicSize(23.sp)), color = MaterialTheme.colorScheme.onSurface)
 }
 
 @Composable

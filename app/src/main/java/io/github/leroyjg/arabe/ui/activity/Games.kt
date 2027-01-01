@@ -139,7 +139,7 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
             val measurer = rememberTextMeasurer()
             val inner = with(LocalDensity.current) { (width - CARD_PADDING * 2).roundToPx() }
             // Deux lignes d'arabe au plus, quand c'est possible : une phrase plus longue s'écrit un peu plus petit.
-            val tallest = with(LocalDensity.current) { (CARD_SIZE * LocalReadingPrefs.current.arabicScale * 3.7f).roundToPx() }
+            val tallest = with(LocalDensity.current) { (LocalReadingPrefs.current.arabicSize(CARD_SIZE) * 3.7f).roundToPx() }
             val fits = remember(texts, inner, tallest, measurer) { texts.map { (text, style) -> measurer.fit(text, style, inner, tallest) } }
             val height = with(LocalDensity.current) { fits.maxOf { it.height }.toDp() + CARD_PADDING * 2 }.coerceAtLeast(108.dp)
             AnimatedContent(
@@ -218,11 +218,12 @@ private fun sortCardText(card: SortCard, item: Item?, size: TextUnit): Pair<Anno
     val prefs = LocalReadingPrefs.current
     val arabic = item?.ar ?: card.ar
     if (arabic != null) {
-        val style = arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, color = LocalContentColor.current)
+        val style = arabicStyle(prefs.arabicSize(size)).copy(textAlign = TextAlign.Center, color = LocalContentColor.current)
         return AnnotatedString(displayArabic(arabic, prefs.hideHarakat)) to style
     }
-    val text = rememberRichText(card.fr.orEmpty())
-    return text to richTextStyle(text, MaterialTheme.typography.titleMedium.copy(color = LocalContentColor.current), TextAlign.Center)
+    val style = MaterialTheme.typography.titleMedium.copy(color = LocalContentColor.current)
+    val text = rememberRichText(card.fr.orEmpty(), style.fontSize)
+    return text to richTextStyle(text, style, TextAlign.Center)
 }
 
 /** Une carte déjà rangée, en petit sous sa catégorie. */
@@ -458,7 +459,7 @@ private const val MEMORY_SMALL = 0.9f
 private fun memoryRatio(p: PreparedMemory, width: Dp): Float {
     val style = MaterialTheme.typography.bodyMedium
     val measurer = rememberTextMeasurer()
-    val texts = p.cards.filter { it.face == MemoryFace.FRENCH }.map { rememberRichText(it.item.fr) }
+    val texts = p.cards.filter { it.face == MemoryFace.FRENCH }.map { rememberRichText(it.item.fr, style.fontSize) }
     val inner = with(LocalDensity.current) {
         IntSize((width - MEMORY_PADDING_SIDE * 2).roundToPx(), (width / MEMORY_RATIO - MEMORY_PADDING_TOP * 2).roundToPx())
     }

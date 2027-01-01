@@ -57,7 +57,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /*
- * La fenêtre du jour des cours (demande de l'utilisateur, 31 décembre) : comme dans « Lire l'arabe », à la première ouverture de la journée,
+ * La fenêtre du jour des cours (demande de l'utilisateur, 31 décembre) : comme dans « L'alphabet arabe », à la première ouverture de la journée,
  * ce qu'il y a à revoir ; « Réviser » lance « Tout réviser ».
  */
 
@@ -141,8 +141,8 @@ private fun WordsOnLine(words: List<String>) {
         }
         // Toujours de la même taille, quels que soient les réglages : la ligne ne grandit pas avec le texte.
         val density = LocalDensity.current
-        val size = with(density) { 36.dp.toSp() } / LocalReadingPrefs.current.arabicScale
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        val size = with(density) { 38.dp.toSp() }
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) {
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 words.forEach { ArabicText(it, Modifier.firstBaselineAt(with(density) { BASELINE.dp.toSp() }), size = size, color = AppTheme.colors.accent) }
             }

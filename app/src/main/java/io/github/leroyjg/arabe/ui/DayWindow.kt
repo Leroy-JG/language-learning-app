@@ -31,7 +31,7 @@ import io.github.leroyjg.arabe.review.ReviewCard
 import kotlinx.coroutines.delay
 
 /*
- * La fenêtre du jour, dans les deux mondes (« Lire l'arabe » : `ReadingWindows.kt` ; les cours : `ui/review/DayReview.kt`) : à la première
+ * La fenêtre du jour, dans les deux mondes (« L'alphabet arabe » : `ReadingWindows.kt` ; les cours : `ui/review/DayReview.kt`) : à la première
  * ouverture de chaque journée, ce qu'il y a à revoir.
  */
 

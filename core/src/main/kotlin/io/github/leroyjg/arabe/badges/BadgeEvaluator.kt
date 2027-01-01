@@ -21,14 +21,20 @@ import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import io.github.leroyjg.arabe.engine.CivilDate
 import io.github.leroyjg.arabe.engine.LearnerDay
+import io.github.leroyjg.arabe.reading.LessonKind
+import io.github.leroyjg.arabe.reading.ReadingChapter
+import io.github.leroyjg.arabe.reading.ReadingCourse
 
 /**
  * Dit quels badges sont gagnés, et depuis quel jour. Les badges de l'historique (séries, parcours, examens, moments)
  * sont retrouvés en rejouant les séances dans l'ordre, jour après jour : leur date est celle du jour où la condition a
  * été remplie. Les autres (cartes de révision, compteurs tenus par l'app) sont datés du jour du calcul.
  * Un badge déjà gagné n'est jamais réévalué ni retiré.
+ *
+ * [reading] : « L'alphabet arabe ». Ses leçons comptent partout où un badge parle de leçons ou de chapitres, sauf dans « tous les… », figés sur les sept
+ * cours ([BadgeCatalog.perimetre]). Ses manches de 60 secondes ne sont pas des leçons : elles ont leurs propres badges.
  */
-class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Course) {
+class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Course, private val reading: ReadingCourse? = null) {
     private val levels = course.levels.filter { it.id in catalog.perimetre }
     private val scopeChapters: List<Chapter> = levels.flatMap { it.chapters }
     private val scopeActivities: List<Activity> = scopeChapters.flatMap { it.activities }
@@ -62,7 +68,8 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         for ((day, ofDay) in sessions.groupBy { it.day }.toSortedMap()) {
             ofDay.forEach { state.add(it) }
             state.endOfDay(day)
-            val met = remaining.filter { historyMet(it, state) }
+            // Gagnés ensemble, ils s'annoncent dans cet ordre : « Le début de l'aventure », ceux de l'alphabet, au plus près de ce qu'on vient de faire, puis les autres.
+            val met = remaining.filter { historyMet(it, state) }.sortedBy { if (it.code == "debut") 0 else if (it.lieu == BadgeDef.ALPHABET) 1 else 2 }
             met.forEach { fresh[it.id] = day; won[it.id] = day }
             remaining = remaining - met.toSet()
         }
@@ -99,11 +106,11 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         "serie-revisions" -> s.reviews.best >= def.seuil
         "deux-ailes" -> s.both.best >= def.seuil
         "jours-etude" -> s.studyDays >= def.seuil
-        "chapitres" -> if (def.seuil < 0) reached(def, s.chaptersDone(scopeChapters), scopeChapters.size) else s.chaptersDone(course.chapters) >= def.seuil
-        "lecons" -> s.passedFirstDay.size >= def.seuil
+        "chapitres" -> if (def.seuil < 0) reached(def, s.chaptersDone(scopeChapters), scopeChapters.size) else s.chaptersDone(course.chapters) + s.letterChapters().size >= def.seuil
+        "lecons" -> s.lessonsPassed >= def.seuil
         "dialogues" -> if (def.seuil < 0) reached(def, s.passedCount(scopeDialogues), scopeDialogues.size) else s.passedOfType(ActivityType.DIALOGUE) >= def.seuil
         "defis" -> if (def.seuil < 0) reached(def, s.passedCount(scopeTests), scopeTests.size) else s.passedOfType(ActivityType.TEST) >= def.seuil
-        "sans-faute" -> s.perfect.size >= def.seuil
+        "sans-faute" -> s.perfectLessons >= def.seuil
         "explorateur" -> levels.isNotEmpty() && s.startedLevels.containsAll(levels.map { it.id })
         "cours-termine" -> levels.firstOrNull { it.id == def.param }?.let { l ->
             val all = l.chapters.flatMap { it.activities }.filter { it.file.type != ActivityType.EXAM }
@@ -122,7 +129,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         "en-progres" -> s.progressed
         "consignes-arabe" -> s.arabicInstructions
         "tout-en-arabe" -> scopeChapters.any { it.file.immersion >= ARABIC_ONLY && s.isDone(it) }
-        "debut" -> s.passedFirstDay.isNotEmpty()
+        "debut" -> s.lessonsPassed > 0
         "premiere-revision" -> s.reviewDone
         "premiere-ecoute" -> s.passedOfType(ActivityType.LISTENING) > 0
         "on-se-releve" -> s.recovered
@@ -131,7 +138,8 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         "journee-remplie" -> s.chapterInOneDay
         "ecoute-parfaite" -> s.perfectListening
         "oreille-attentive" -> scopeListenings.isNotEmpty() && s.passedCount(scopeListenings) == scopeListenings.size
-        "chapitre-parfait" -> course.chapters.any { c -> c.activities.isNotEmpty() && c.activities.all { it.id in s.perfect } }
+        "chapitre-parfait" -> course.chapters.any { c -> c.activities.isNotEmpty() && c.activities.all { it.id in s.perfect } } ||
+            reading?.chapters.orEmpty().any { c -> c.lessons.all { it.id in s.perfect } }
         "bilan-parfait" -> s.perfectQuiz
         "dix-a-la-suite" -> s.perfectRunBest >= PERFECT_RUN
         "leve-tot" -> s.earlyBird
@@ -145,6 +153,11 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         "rituel" -> s.ritual
         "fidele-week-ends" -> s.fullWeekendsBest >= FULL_WEEKENDS
         "douze-mois" -> s.monthRunBest >= MONTHS
+        "lire-chapitre" -> s.letterChapters().any { it.number == def.count }
+        "lire-lettres" -> (reading?.knownLetters(s.passedFirstDay.keys)?.size ?: 0) >= def.count
+        "lire-lecons" -> (reading?.lessonsDone(s.passedFirstDay.keys) ?: 0) >= def.count
+        "lire-manches" -> reading?.lessons.orEmpty().count { it.round != null && it.id in s.passedFirstDay } >= def.count
+        "lire-manche-parfaite" -> s.perfectRound
         else -> false
     }
 
@@ -154,7 +167,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         val c = input.counters
         val f = input.facts
         return when (def.code) {
-            "missions" -> c.missionDays.size >= def.seuil
+            "missions" -> (c.missionDays + c.lettersMissionDays).size >= def.seuil
             "double-mission" -> c.missionDays.any { it in c.grammarMissionDays }
             "revision-parfaite" -> c.perfectMissionDays.isNotEmpty()
             "combo" -> c.bestCombo >= (def.param?.toInt() ?: Int.MAX_VALUE)
@@ -176,6 +189,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
             "premier-favori" -> f.saved >= 1
             "coup-de-coeur" -> f.saved >= FAVORITES
             "rendez-vous" -> f.reminder
+            "lire-acquises" -> c.strongLetters.size >= def.count
             else -> false
         }
     }
@@ -186,8 +200,8 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
             if (def.seuil >= 0) {
                 counted >= def.seuil
             } else {
-                // « Tous les autres » : tous les badges visibles, hors collection.
-                catalog.badges.filter { !it.secret && it.code !in META }.all { it.id in won }
+                // « Tous les autres » : tous les badges visibles, hors collection, et hors de « L'alphabet arabe », arrivé après (docs/badges.md, § 6 quater).
+                catalog.badges.filter { !it.secret && it.code !in META && it.lieu != BadgeDef.ALPHABET }.all { it.id in won }
             }
         }
         "famille-complete" -> catalog.badges.filter { it.famille != null && it.code !in META }.groupBy { it.famille }.values.any { family ->
@@ -233,6 +247,11 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
         val examBest = mutableMapOf<String, Double>()
         val perfect = mutableSetOf<String>()
         val startedLevels = mutableSetOf<String>()
+
+        /** Les leçons différentes terminées, et celles sans aucune faute ; une manche de 60 secondes n'en est pas une. */
+        var lessonsPassed = 0
+        var perfectLessons = 0
+        var perfectRound = false
 
         var reviewDone = false
         var examAttempted = false
@@ -281,11 +300,16 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
                 return
             }
             val id = s.activityId
-            val type = type(id) ?: return
+            val type = type(id)
+            val letters = reading?.lesson(id)
+            if (type == null && letters == null) return
+            val round = letters?.round
+            // Une manche est validée par son score : jusqu'au 1er janvier, l'app enregistrait comme réussie toute manche jouée.
+            val passed = if (round == null) s.passed else s.firstTryCorrect >= round.game.toPass
             chapterOfActivity[id]?.let { startedLevels += it.levelId }
             val previous = attempts.getOrPut(id) { mutableListOf() }
-            if (previous.any { it }) redone = true
-            if (s.passed && previous.any { !it }) recovered = true
+            if (round == null && previous.any { it }) redone = true
+            if (passed && previous.any { !it }) recovered = true
             val mark = s.score * 20
             if (type == ActivityType.TEST || type == ActivityType.EXAM) {
                 bestMark[id]?.let { if (mark >= it + PROGRESS_POINTS - EPSILON) progressed = true }
@@ -302,14 +326,18 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
                     bestExamMark = maxOf(bestExamMark, mark)
                 }
             }
-            previous += s.passed
-            if (s.passed) {
+            previous += passed
+            if (passed) {
                 if (id !in passedFirstDay) {
                     passedFirstDay[id] = s.day
                     passedTrusted[id] = s.trusted
+                    if (round == null) lessonsPassed++
                 }
                 if (s.perfect) {
-                    perfect += id
+                    if (perfect.add(id) && round == null) perfectLessons++
+                    if (round != null) perfectRound = true
+                    // « Bilan du chapitre N » : la dernière leçon de chaque chapitre de l'alphabet.
+                    if (letters?.kind == LessonKind.REVIEW) perfectQuiz = true
                     when (type) {
                         ActivityType.TEST -> perfectTest = true
                         ActivityType.QUIZ -> perfectQuiz = true
@@ -317,18 +345,16 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
                         else -> Unit
                     }
                 }
-                if (s.exerciseCount - s.firstTryCorrect >= HELD_ON_ERRORS) heldOn = true
+                if (round == null && s.exerciseCount - s.firstTryCorrect >= HELD_ON_ERRORS) heldOn = true
                 if ((chapterOfActivity[id]?.file?.immersion ?: 0) >= 1) arabicInstructions = true
             }
-            if (s.exerciseCount > 0) {
+            if (round == null && s.exerciseCount > 0) {
                 perfectRun = if (s.perfect && s.passed) perfectRun + 1 else 0
                 perfectRunBest = maxOf(perfectRunBest, perfectRun)
             }
-            chapterOfActivity[id]?.let { c ->
-                if (!chapterInOneDay && isDone(c)) {
-                    val days = c.activities.map { passedFirstDay[it.id] }
-                    if (days.toSet().size == 1 && c.activities.all { passedTrusted[it.id] == true }) chapterInOneDay = true
-                }
+            if (!chapterInOneDay) {
+                val whole = chapterOfActivity[id]?.activities?.map { it.id } ?: reading?.chapterOf(id)?.lessons?.map { it.id }.orEmpty()
+                chapterInOneDay = whole.isNotEmpty() && whole.all { passedTrusted[it] == true } && whole.map { passedFirstDay[it] }.toSet().size == 1
             }
         }
 
@@ -391,6 +417,9 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
 
         fun chaptersDone(chapters: List<Chapter>): Int = chapters.count { isDone(it) }
 
+        /** Les chapitres finis de « L'alphabet arabe » ; les manches n'y comptent pas, comme sur son écran. */
+        fun letterChapters(): List<ReadingChapter> = reading?.let { r -> r.chapters.filter { r.finished(it, passedFirstDay.keys) } }.orEmpty()
+
         fun passedCount(ids: Set<String>): Int = ids.count { it in passedFirstDay }
 
         fun passedOfType(type: ActivityType): Int = passedFirstDay.keys.count { type(it) == type }
@@ -406,6 +435,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
             "journee-remplie", "ecoute-parfaite", "oreille-attentive", "chapitre-parfait", "bilan-parfait", "dix-a-la-suite",
             "leve-tot", "oiseau-de-nuit", "content-de-te-revoir", "jour-rare", "anciennete", "accroche-toi",
             "retour-en-force", "quatre-saisons", "rituel", "fidele-week-ends", "douze-mois",
+            "lire-chapitre", "lire-lettres", "lire-lecons", "lire-manches", "lire-manche-parfaite",
         )
 
         /** Les mesures lues dans les cartes, les favoris, les réglages et les compteurs (datées du jour du calcul). */
@@ -413,6 +443,7 @@ class BadgeEvaluator(private val catalog: BadgeCatalog, private val course: Cour
             "missions", "double-mission", "revision-parfaite", "combo", "ecriture", "analyse", "touche-a-tout",
             "bout-des-doigts", "curieux", "fier", "merci", "bon-reflexe", "mots-solides", "grammaire-solide",
             "mots-decouverts", "reconquete", "cartes", "ca-revient", "matn", "premier-favori", "coup-de-coeur", "rendez-vous",
+            "lire-acquises",
         )
 
         /** Les badges qui comptent les autres badges. */

@@ -8,6 +8,9 @@ package io.github.leroyjg.arabe.engine
 class TableColumns private constructor(val widths: List<Float>, val margin: Float, val scale: Float, val scrolls: Boolean) {
     val total: Float get() = widths.sum()
 
+    /** Vrai si ce tableau ne perd rien sur [other] : ni des textes plus petits, ni des marges plus étroites, ni un défilement. */
+    fun asReadableAs(other: TableColumns): Boolean = !scrolls && scale >= other.scale && margin >= other.margin
+
     /**
      * Ce que demandent les textes à une taille donnée : pour chaque colonne, la largeur de son mot le plus long ([words])
      * et celle de son texte le plus long écrit sur une seule ligne ([lines]).

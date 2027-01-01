@@ -36,7 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.AppContainer
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
@@ -55,6 +55,22 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /** Au bout de combien de leçons dans la journée on propose de s'arrêter : la mémoire a besoin d'une nuit. */
 internal const val ENOUGH_FOR_TODAY = 3
+
+/** Où en est l'élève : ses leçons finies et ses manches validées ([ReadingCourse.done]), et le plus de bonnes réponses qu'il ait eues à chacune. */
+internal class ReadingProgress(val done: Set<String>, val best: Map<String, Int>)
+
+/** Null tant que la base n'a pas répondu. */
+@Composable
+internal fun rememberProgress(course: ReadingCourse): ReadingProgress? {
+    val progress = LocalAppContainer.current.progress
+    val completed by progress.completed.collectAsStateWithLifecycle(initialValue = null)
+    val bests by progress.bests.collectAsStateWithLifecycle(initialValue = null)
+    return remember(course, completed, bests) {
+        val finished = completed
+        val best = bests
+        if (finished == null || best == null) null else ReadingProgress(course.done(finished, best), best)
+    }
+}
 
 /** Les leçons faites aujourd'hui ; les manches n'y comptent pas : une minute de jeu ne fatigue pas. */
 internal suspend fun lessonsToday(container: AppContainer, course: ReadingCourse): Int =
@@ -81,8 +97,6 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = lessonsToday(container, course)
-        // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
-        container.badges.evaluate()
     }
     val next = course.next(completed)
     val chapter = course.chapterOf(lesson.id)!!

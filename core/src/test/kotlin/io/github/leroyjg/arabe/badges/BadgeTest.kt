@@ -2,6 +2,11 @@ package io.github.leroyjg.arabe.badges
 
 import io.github.leroyjg.arabe.TestContent
 import io.github.leroyjg.arabe.content.ActivityType
+import io.github.leroyjg.arabe.reading.LessonKind
+import io.github.leroyjg.arabe.reading.ReadingLesson
+import io.github.leroyjg.arabe.reading.SpeedGame
+import io.github.leroyjg.arabe.reading.SpeedSession
+import io.github.leroyjg.arabe.reading.readingCourse
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
 import io.github.leroyjg.arabe.review.ReviewScheduler
@@ -14,7 +19,8 @@ import kotlin.test.assertTrue
 class BadgeTest {
     private val catalog = BadgeCatalog.parse(File(TestContent.dir.parentFile, "badges/catalogue.json").readText())
     private val course = TestContent.course
-    private val evaluator = BadgeEvaluator(catalog, course)
+    private val letters = readingCourse
+    private val evaluator = BadgeEvaluator(catalog, course, letters)
     private val firstLesson = course.activities.first { it.file.type == ActivityType.VOCABULARY }
 
     private fun lesson(id: String, day: Long, minute: Int = 600, score: Double = 1.0, exercises: Int = 10, passed: Boolean = true) =
@@ -24,8 +30,8 @@ class BadgeTest {
         evaluator.evaluate(BadgeInput(sessions, counters, facts, today), emptyMap())
 
     @Test
-    fun `catalogue, 178 badges aux identifiants uniques, chaque mesure connue de l'évaluateur`() {
-        assertEquals(178, catalog.badges.size)
+    fun `catalogue, 186 badges aux identifiants uniques, chaque mesure connue de l'évaluateur`() {
+        assertEquals(186, catalog.badges.size)
         assertEquals(catalog.badges.size, catalog.badges.map { it.id }.toSet().size)
         val known = BadgeEvaluator.HISTORY + BadgeEvaluator.NOW + BadgeEvaluator.META
         assertTrue(catalog.badges.all { it.code in known }, catalog.badges.filter { it.code !in known }.map { it.id }.toString())
@@ -33,6 +39,114 @@ class BadgeTest {
         assertTrue(catalog.perimetre.all { id -> course.levels.any { it.id == id } })
         val icons = File(TestContent.dir.parentFile, "badges/icones.json").readText()
         assertTrue(catalog.badges.all { "\"${it.icone}\"" in icons }, "icône manquante")
+        assertTrue(catalog.badges.all { it.lieu in setOf(BadgeDef.COURS, BadgeDef.ALPHABET, BadgeDef.PARTOUT) })
+        // Deux badges du même métal ne portent le même dessin que dans une même famille, où le métal change.
+        assertEquals(emptyList(), catalog.badges.groupBy { it.icone to it.niveau }.values.filter { it.size > 1 }.map { same -> same.map { it.nom } })
+    }
+
+    // ---------------------------------------------------------------- « L'alphabet arabe »
+
+    private val letterLessons = letters.lessons.filter { it.round == null }
+    private val rounds = letters.lessons.filter { it.round != null }
+
+    private fun round(r: ReadingLesson, day: Long, right: Int, minute: Int = 600) =
+        SessionRecord(r.id, day * 86_400_000L + minute * 60_000L, day, minute, right / 20.0, right, SpeedSession.QUESTIONS, passed = right >= r.round!!.game.toPass)
+
+    @Test
+    fun `l'alphabet a ses huit badges, et leurs nombres sont ceux d'aujourd'hui`() {
+        assertEquals(8, catalog.badges.count { it.lieu == BadgeDef.ALPHABET })
+        assertTrue(catalog.badges.filter { it.lieu == BadgeDef.ALPHABET }.all { "L'alphabet arabe" in it.condition && !it.secret })
+        // Un contenu ajouté plus tard ne change pas ces badges : il en apporterait d'autres (docs/badges.md, § 6 quater).
+        assertEquals(72, letterLessons.size)
+        assertEquals(27, rounds.size)
+        assertEquals(28, letters.alphabet.size)
+    }
+
+    @Test
+    fun `l'alphabet, ses leçons et ses chapitres comptent comme ceux des cours`() {
+        val first = letters.chapters.first().lessons
+        assertEquals(setOf("debut"), evaluate(listOf(lesson(first[0].id, 100, score = 0.8))).keys)
+        // Une première leçon sans faute : « Le début de l'aventure » s'annonce d'abord, puis « Dans le mille ».
+        assertEquals(listOf("debut", "sans-faute-1"), evaluate(listOf(lesson(first[0].id, 100))).keys.toList())
+        val won = evaluate(first.mapIndexed { i, l -> lesson(l.id, 100L + i / 3, score = 0.8) })
+        assertEquals(102L, won["lire-chapitre-1"])
+        assertEquals(102L, won["chapitres-1"])
+        // Gagnés ensemble, celui de l'alphabet s'annonce d'abord.
+        assertTrue(won.keys.indexOf("lire-chapitre-1") < won.keys.indexOf("chapitres-1"))
+        assertFalse("lire-chapitre-1" in evaluate(first.dropLast(1).map { lesson(it.id, 100, score = 0.8) }))
+        assertEquals(103L, evaluate(letterLessons.take(10).mapIndexed { i, l -> lesson(l.id, 100L + i / 3, score = 0.8) })["lecons-1"])
+        // Sans faute, refaite, tout un chapitre le même jour, un bilan parfait, et dix leçons sans faute à la suite.
+        val perfect = evaluate(letterLessons.take(13).mapIndexed { i, l -> lesson(l.id, 100L + i / 7) })
+        assertEquals(100L, perfect["sans-faute-1"])
+        assertEquals(101L, perfect["sans-faute-2"])
+        assertEquals(100L, perfect["journee-remplie"])
+        assertEquals(100L, perfect["chapitre-parfait"])
+        assertEquals(100L, perfect["bilan-parfait"])
+        assertEquals(101L, perfect["dix-a-la-suite"])
+        assertFalse("encore-une-fois" in perfect)
+        assertEquals(101L, evaluate(listOf(lesson(first[0].id, 100), lesson(first[0].id, 101)))["encore-une-fois"])
+    }
+
+    @Test
+    fun `les manches ont leurs badges et ne comptent pas comme des leçons`() {
+        val heard = rounds.first { it.round!!.game == SpeedGame.LETTER }
+        val seen = rounds.first { it.round!!.game == SpeedGame.SOUND }
+        // Ratée, puis validée ; jouée deux fois, ce n'est pas une leçon refaite.
+        val won = evaluate(listOf(round(heard, 103, 7), round(heard, 104, 8), round(heard, 105, 9)))
+        assertEquals(mapOf("on-se-releve" to 104L, "lire-manches-1" to 104L, "serie-lecons-1" to 105L), won)
+        assertFalse("lire-manches-1" in evaluate(listOf(round(seen, 100, 11))))
+        assertTrue("lire-manches-1" in evaluate(listOf(round(seen, 100, 12))))
+        // Jusqu'au 1er janvier, toute manche jouée était enregistrée comme réussie : seul son score compte.
+        assertEquals(emptySet(), evaluate(listOf(round(seen, 100, 3).copy(passed = true))).keys)
+        assertEquals(setOf("lire-manches-1", "lire-manche-parfaite"), evaluate(listOf(round(seen, 100, 20))).keys)
+        // Dix-neuf réponses, toutes justes, mais le temps s'est arrêté avant la vingtième.
+        assertFalse("lire-manche-parfaite" in evaluate(listOf(round(seen, 100, 19))))
+        val all = rounds.mapIndexed { i, r -> round(r, 100L + i / 5, 15) }
+        assertEquals(105L, evaluate(all)["lire-manches-27"])
+        assertFalse("lire-manches-27" in evaluate(all.dropLast(1)))
+        assertFalse("lecons-1" in evaluate(all))
+        assertFalse("debut" in evaluate(all))
+    }
+
+    @Test
+    fun `les lettres vues, puis toutes les leçons`() {
+        val days = letterLessons.mapIndexed { i, l -> lesson(l.id, 100L + i, score = 0.8) }
+        val won = evaluate(days)
+        fun dayOf(count: Int) = 100L + letterLessons.indices.first { i -> letters.knownLetters(letterLessons.take(i + 1).map { it.id }.toSet()).size >= count }
+        assertEquals(dayOf(14), won["lire-lettres-14"])
+        assertEquals(dayOf(28), won["lire-lettres-28"])
+        assertTrue(won.getValue("lire-lettres-14") < won.getValue("lire-lettres-28"))
+        assertEquals(171L, won["lire-lecons-72"])
+        assertFalse("lire-lecons-72" in evaluate(days.dropLast(1)))
+        assertTrue("chapitres-2" in won)
+        assertFalse("chapitres-3" in won)
+        assertTrue(letterLessons.last().kind == LessonKind.REVIEW)
+    }
+
+    @Test
+    fun `l'alphabet, la révision du jour et les jauges pleines`() {
+        val ids = letters.alphabet.map { it.id }
+        assertFalse("lire-acquises-28" in evaluate(emptyList(), BadgeCounters(strongLetters = ids.drop(1).toSet())))
+        assertTrue("lire-acquises-28" in evaluate(emptyList(), BadgeCounters(strongLetters = ids.toSet())))
+        // Les lettres et le vocabulaire le même jour ne font qu'une mission ; les lettres ne remplacent pas le vocabulaire d'une « Double mission ».
+        val six = evaluate(emptyList(), BadgeCounters(missionDays = setOf(1, 2, 3), lettersMissionDays = setOf(3, 4, 5, 6)))
+        assertTrue("missions-1" in six)
+        assertFalse("missions-2" in six)
+        assertTrue("missions-2" in evaluate(emptyList(), BadgeCounters(missionDays = setOf(1, 2, 3), lettersMissionDays = setOf(4, 5, 6, 7))))
+        assertFalse("double-mission" in evaluate(emptyList(), BadgeCounters(lettersMissionDays = setOf(4), grammarMissionDays = setOf(4))))
+    }
+
+    @Test
+    fun `l'alphabet ne rend aucun badge des cours plus difficile`() {
+        // Tous les badges visibles d'avant, sans un seul de l'alphabet : « Cabinet des merveilles » est gagné, comme avant son arrivée.
+        val earned = catalog.badges.filter { !it.secret && it.code !in BadgeEvaluator.META && it.lieu != BadgeDef.ALPHABET }.associate { it.id to 1L }
+        assertTrue("collection-6" in evaluator.evaluate(BadgeInput(emptyList(), BadgeCounters(), CardFacts(), 20_000), earned))
+        assertFalse("collection-6" in evaluator.evaluate(BadgeInput(emptyList(), BadgeCounters(), CardFacts(), 20_000), earned - "debut"))
+        // Ses dix chapitres ne remplacent pas un chapitre des sept cours : « Académie » les demande tous les 144.
+        assertFalse("chapitres-6" in evaluate(letterLessons.map { lesson(it.id, 100) }))
+        // Sans le cours des lettres (illisible), ses séances comptent comme des jours, rien de plus.
+        val blind = BadgeEvaluator(catalog, course).evaluate(BadgeInput(listOf(lesson(letterLessons[0].id, 100)), BadgeCounters(), CardFacts(), 100), emptyMap())
+        assertEquals(emptyMap(), blind)
     }
 
     @Test

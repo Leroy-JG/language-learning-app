@@ -1,19 +1,19 @@
 {
   "id": "medine-t1.r02.dialogue-5",
   "type": "dialogue",
-  "title": "Une journée dans la vie de Zayd",
+  "title": "Une journée dans la vie de Zaïd",
   "icon": "sun",
   "screens": [
     {
       "id": "medine-t1.r02.dialogue-5#1",
       "type": "dialogue",
-      "title": "Une journée dans la vie de Zayd",
+      "title": "Une journée dans la vie de Zaïd",
       "translation": false,
-      "intro": "Un texte qui décrit ce que Zayd fait chaque jour, de la nuit jusqu'à l'école.",
+      "intro": "Un texte qui décrit ce que Zaïd fait chaque jour, de la nuit jusqu'à l'école.",
       "speakers": { "A": { "name": "Le narrateur", "voice": "m7" } },
       "lines": [
-        { "speaker": "A", "ar": "زَيْدٌ يَنَامُ كُلَّ لَيْلَةٍ مُبَكِّرًا.", "fr": "Zayd se couche tôt chaque nuit.", "glosses": [
-          { "w": 0, "fr": "Zayd (un prénom)", "tags": "npr nom" },
+        { "speaker": "A", "ar": "زَيْدٌ يَنَامُ كُلَّ لَيْلَةٍ مُبَكِّرًا.", "fr": "Zaïd se couche tôt chaque nuit.", "glosses": [
+          { "w": 0, "fr": "Zaïd (un prénom)", "tags": "npr nom" },
           { "w": 1, "fr": "il dort", "tags": "v present 3 m sg" },
           { "w": 2, "fr": "chaque", "tags": "n m acc", "note": "{ar|كُلَّ لَيْلَةٍ} « chaque nuit » : à l'accusatif, il dit quand" },
           { "w": 3, "fr": "nuit", "tags": "n f gen" },
@@ -77,7 +77,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le texte décrit ce que Zayd fait **chaque jour** : les verbes sont au présent. Le {ar|ي} au début veut dire « il »."
+          "text": "Le texte décrit ce que Zaïd fait **chaque jour** : les verbes sont au présent. Le {ar|ي} au début veut dire « il »."
         },
         {
           "type": "table",
@@ -135,7 +135,7 @@
     {
       "id": "medine-t1.r02.dialogue-5#4",
       "type": "question",
-      "prompt": { "fr": "Quand Zayd se couche-t-il ?" },
+      "prompt": { "fr": "Quand Zaïd se couche-t-il ?" },
       "choices": [ { "fr": "Tôt, chaque nuit" }, { "fr": "Tard, chaque nuit" }, { "fr": "Après la prière de l'aube" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" }
@@ -143,7 +143,7 @@
     {
       "id": "medine-t1.r02.dialogue-5#5",
       "type": "question",
-      "prompt": { "fr": "Que fait Zayd avant d'aller à la mosquée ?" },
+      "prompt": { "fr": "Que fait Zaïd avant d'aller à la mosquée ?" },
       "choices": [ { "fr": "Il fait ses ablutions" }, { "fr": "Il prend son repas" }, { "fr": "Il nettoie sa chambre" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" }
@@ -151,7 +151,7 @@
     {
       "id": "medine-t1.r02.dialogue-5#6",
       "type": "true_false",
-      "statement": { "fr": "Zayd prie la prière de l'aube seul, à la maison." },
+      "statement": { "fr": "Zaïd prie la prière de l'aube seul, à la maison." },
       "answer": false,
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" },
       "explain": "Il va à la mosquée et prie {ar|مَعَ الْجَمَاعَةِ}, en groupe."
@@ -159,7 +159,7 @@
     {
       "id": "medine-t1.r02.dialogue-5#7",
       "type": "question",
-      "prompt": { "fr": "Que fait Zayd entre la prière de l'aube et la prière de la matinée ?" },
+      "prompt": { "fr": "Que fait Zaïd entre la prière de l'aube et la prière de la matinée ?" },
       "choices": [ { "fr": "Il récite le Coran" }, { "fr": "Il dort" }, { "fr": "Il va à l'école" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" }
@@ -181,7 +181,7 @@
     {
       "id": "medine-t1.r02.dialogue-5#9",
       "type": "true_false",
-      "statement": { "fr": "Zayd nettoie sa chambre avant de prendre son repas." },
+      "statement": { "fr": "Zaïd nettoie sa chambre avant de prendre son repas." },
       "answer": false,
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" },
       "explain": "Il rentre d'abord prendre son repas ; ensuite seulement il nettoie sa chambre."
@@ -190,7 +190,7 @@
       "id": "medine-t1.r02.dialogue-5#10",
       "type": "fill_gap",
       "sentence": "يَنَامُ زَيْدٌ كُلَّ {0} مُبَكِّرًا.",
-      "fr": "Zayd se couche tôt chaque nuit.",
+      "fr": "Zaïd se couche tôt chaque nuit.",
       "gaps": [ { "answers": ["لَيْلَةٍ"] } ],
       "options": ["لَيْلَةٍ", "حَيَاةٍ", "صَلَاةٍ"],
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" }
@@ -203,7 +203,7 @@
       "gaps": [ { "answers": ["قَبْلَ"] } ],
       "options": ["قَبْلَ", "بَعْدَ", "أَمَامَ"],
       "context": { "dialogue": "medine-t1.r02.dialogue-5#1" },
-      "explain": "Zayd se réveille avant l'appel : {ar|قَبْلَ}, premier terme d'une annexion."
+      "explain": "Zaïd se réveille avant l'appel : {ar|قَبْلَ}, premier terme d'une annexion."
     },
     {
       "id": "medine-t1.r02.dialogue-5#12",

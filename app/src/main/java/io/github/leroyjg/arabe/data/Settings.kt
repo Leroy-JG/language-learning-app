@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** Les deux mondes de Loura : les cours, pour qui sait lire l'arabe, et « Lire l'arabe », pour apprendre les lettres. */
+/** Les deux mondes de Loura : les cours, pour qui sait lire l'arabe, et « L'alphabet arabe », pour apprendre les lettres. */
 enum class World { COURSES, READING }
 
 /** Réglages de l'app (écran Paramètres). */
@@ -36,7 +36,7 @@ data class Settings(
     val welcomeSeen: Boolean = false,
     /** Le monde ouvert ; nul tant qu'on n'a pas répondu à la question du premier lancement. */
     val world: World? = null,
-    /** « Lire l'arabe » : la fenêtre qui explique Réviser a été lue. */
+    /** « L'alphabet arabe » : la fenêtre qui explique Réviser a été lue. */
     val lettersIntroSeen: Boolean = false,
     /** Le jour où l'on a proposé, à l'ouverture, ce qu'il y a à revoir (une fois par journée, dans l'un ou l'autre monde). */
     val greetedDay: Long = NEVER,

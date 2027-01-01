@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""La police de l'écriture phonétique : `app/src/main/res/font/phonetique.ttf`, les seuls symboles dont « Lire l'arabe » a besoin.
+"""La police de l'écriture phonétique : `app/src/main/res/font/phonetique.ttf`, les seuls symboles dont « L'alphabet arabe » a besoin.
 
     npm pack @expo-google-fonts/andika            (Andika, de SIL International, licence OFL)
     python3 tools/lire/police_phonetique.py chemin/vers/Andika_400Regular.ttf

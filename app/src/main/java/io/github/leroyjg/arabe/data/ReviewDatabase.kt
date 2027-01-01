@@ -196,7 +196,7 @@ class ReviewRepository(val dao: ReviewDao, val scheduler: ReviewScheduler = Revi
         })
     }
 
-    /** Fin d'une leçon de « Lire l'arabe » : ses cartes de lettres reviendront dès demain. */
+    /** Fin d'une leçon de « L'alphabet arabe » : ses cartes de lettres reviendront dès demain. */
     fun afterReadingLesson(course: ReadingCourse, lesson: ReadingLesson) {
         track(writes.launch {
             lock.withLock {

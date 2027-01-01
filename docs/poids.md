@@ -68,13 +68,13 @@ bout, Réviser, Paramètres. **À faire avant de publier un changement de biblio
 python3 tools/essai-telephone/essai.py preparer 26     # une fois : Android 8, le plus ancien accepté (30 : Android 11)
 python3 tools/essai-telephone/essai.py demarrer 26
 python3 tools/essai-telephone/essai.py essayer app/build/outputs/apk/release/app-release.apk 26
-python3 tools/essai-telephone/essai.py lire app/build/outputs/apk/release/app-release.apk 26      # « Lire l'arabe » : la première leçon, la révision du lendemain
-python3 tools/essai-telephone/essai.py mot app/build/outputs/apk/release/app-release.apk 26       # « Lire l'arabe » : une leçon qui finit par un mot écrit au doigt
+python3 tools/essai-telephone/essai.py lire app/build/outputs/apk/release/app-release.apk 26      # « L'alphabet arabe » : la première leçon, la révision du lendemain
+python3 tools/essai-telephone/essai.py mot app/build/outputs/apk/release/app-release.apk 26       # « L'alphabet arabe » : une leçon qui finit par un mot écrit au doigt
 python3 tools/essai-telephone/essai.py jour app/build/outputs/apk/release/app-release.apk 26      # la fenêtre du jour, qui change à 3 h du matin
 ```
 
 **Quand GitHub refuse de compiler** (quota épuisé, dépôt privé) : `ANDROID_HOME=/opt/android-sdk python3 tools/version_essai.py loura-essai.apk` fabrique
-« Loura essai », une dizaine de Mo, qui s'installe **à côté** de la vraie app sans toucher à sa progression. Elle n'a que les sons de « Lire l'arabe » (ailleurs, la voix
+« Loura essai », une dizaine de Mo, qui s'installe **à côté** de la vraie app sans toucher à sa progression. Elle n'a que les sons de « L'alphabet arabe » (ailleurs, la voix
 du téléphone les remplace). À donner à l'utilisateur pour qu'il voie une nouveauté sans attendre ; ce n'est jamais une version à garder.
 
 Avec le même accès, l'app entière se compile ici sans GitHub : `ANDROID_HOME=/opt/android-sdk ./gradlew :app:assembleRelease` (SDK :

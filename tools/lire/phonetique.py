@@ -3,7 +3,7 @@
 
     python3 tools/lire/phonetique.py بَابٌ "يَوْمُ السَّبْتِ"
 
-Elle s'affiche sous chaque lecture en lettres latines du cours « Lire l'arabe » (docs/alphabet.md § 5) et ne s'écrit jamais à la main : elle
+Elle s'affiche sous chaque lecture en lettres latines du cours « L'alphabet arabe » (docs/alphabet.md § 5) et ne s'écrit jamais à la main : elle
 vient de `tools/ecoute/prononciation.py`, qui sait déjà ce que la voix doit dire (alif de liaison, lettres solaires, tanwin…).
 """
 import re
@@ -65,11 +65,11 @@ def phonetique(ar: str) -> str:
 
 
 def latin(ar: str) -> str:
-    """« kha », « ṣoû », « boun » ; « bane » et « bine », jamais « ban » ni « bin », qu'un Français lirait avec le nez. Pour une syllabe seulement."""
+    """« kha », « ṣoû » ; « bane », « bine » et « boune », jamais « ban » ni « bin », qu'un Français lirait avec le nez. Pour une syllabe seulement."""
     if ar in SEULES and SEULES[ar] in LATIN_SEULES:
         return LATIN_SEULES[SEULES[ar]]
     (sons,) = [m for m in phones(ar) if m]
-    return "".join(LATIN[s] for s in sons) + ("e" if len(sons) == 3 and sons[1] in "ai" and sons[2] == "n" else "")
+    return "".join(LATIN[s] for s in sons) + ("e" if len(sons) == 3 and sons[1] in "aiu" and sons[2] == "n" else "")
 
 
 # Le nom des lettres et des signes, tel qu'on le dit seul : sans sa voyelle de cas.

@@ -1,4 +1,4 @@
-"""Les lettres sous toutes leurs formes, dans les leçons de « Lire l'arabe » (demandes de l'utilisateur, 30 décembre ; docs/alphabet.md § 4 et 9).
+"""Les lettres sous toutes leurs formes, dans les leçons de « L'alphabet arabe » (demandes de l'utilisateur, 30 décembre ; docs/alphabet.md § 4 et 9).
 
 « C'est crucial dans l'écriture et la lecture de l'arabe de connaître les lettres sous toutes leurs formes. » Trois choses s'ajoutent donc à ce que disent les chapitres :
 1. chaque forme s'écrit cinq fois, à différents moments de la leçon où on la trace ;

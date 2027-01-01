@@ -29,7 +29,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -50,6 +49,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.reading.DrawQuestion
 import io.github.leroyjg.arabe.reading.PickQuestion
 import io.github.leroyjg.arabe.reading.ReadingCard
@@ -76,11 +76,13 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
 
 /** Une séance de Réviser les lettres. Une carte ratée revient une fois, à la fin, sans être notée de nouveau. */
-class LettersSession(questions: List<ReadingQuestion>, private val review: ReviewRepository, private val onFinished: (right: Int, total: Int) -> Unit) : ViewModel() {
+class LettersSession(questions: List<ReadingQuestion>, private val review: ReviewRepository, private val onFinished: (right: Int, total: Int, bestStreak: Int) -> Unit) : ViewModel() {
     private val queue = questions.toMutableList()
     private val total = questions.size
     private val graded = mutableSetOf<String>()
     private var right = 0
+    private var streak = 0
+    private var bestStreak = 0
 
     var turn by mutableIntStateOf(0)
         private set
@@ -94,12 +96,14 @@ class LettersSession(questions: List<ReadingQuestion>, private val review: Revie
         if (q.card.key in graded) return
         graded += q.card.key
         if (known) right++ else queue += q
+        streak = if (known) streak + 1 else 0
+        bestStreak = maxOf(bestStreak, streak)
         review.afterReview(listOf(GradedKey(q.card.key, CardKind.READING, if (!known) Grade.AGAIN else if (hinted) Grade.HARD else Grade.GOOD)))
     }
 
     fun next() {
         turn++
-        if (turn == queue.size) onFinished(right, total)
+        if (turn == queue.size) onFinished(right, total, bestStreak)
     }
 }
 
@@ -119,8 +123,9 @@ fun LettersReviewScreen(onClose: () -> Unit) {
             // Composée une fois, à l'ouverture : les cartes notées en route ne la changent pas.
             val session: LettersSession = viewModel(key = "lire-revision") {
                 val planner = ReadingPlanner(reading.course, container.review.scheduler)
-                LettersSession(planner.session(memory, done, container.review.today(), Random(System.nanoTime())), container.review) { right, total ->
-                    container.progress.record(ProgressRepository.REVIEW_PREFIX + "lire", if (total == 0) 1.0 else right.toDouble() / total, right, total, xp = 0, passed = true)
+                LettersSession(planner.session(memory, done, container.review.today(), Random(System.nanoTime())), container.review) { right, total, bestStreak ->
+                    val finishedAt = container.progress.record(ProgressRepository.REVIEW_PREFIX + "lire", if (total == 0) 1.0 else right.toDouble() / total, right, total, xp = 0, passed = true)
+                    container.badges.afterSession(SessionFacts(SessionFacts.Kind.LETTERS, finishedAt, bestStreak))
                 }
             }
             DisposableEffect(session.turn) { onDispose { reading.stop() } }
@@ -357,11 +362,6 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
 @Composable
 private fun SessionEnd(session: LettersSession, onClose: () -> Unit) {
     val (right, total) = session.score
-    val container = LocalAppContainer.current
-    LaunchedEffect(Unit) {
-        container.progress.idle()
-        container.badges.evaluate()
-    }
     Column(
         Modifier.fillMaxSize().fullScreen().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

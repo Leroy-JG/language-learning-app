@@ -175,6 +175,12 @@ class ReadingPlanner(private val course: ReadingCourse, private val scheduler: R
     fun mastery(letterId: String, all: List<ReviewCard>, today: Long): Mastery? =
         cards(all).filter { deck.card(it.key)?.letter?.id == letterId }.minOfOrNull { scheduler.mastery(it, today) }
 
+    /** Les lettres de l'alphabet dont la jauge est pleine ([mastery]), parmi les 28. */
+    fun strongLetters(all: List<ReviewCard>, today: Long): Set<String> {
+        val mine = cards(all)
+        return course.alphabet.filter { mastery(it.id, mine, today) == Mastery.STRONG }.map { it.id }.toSet()
+    }
+
     companion object {
         /** Stabilité (en jours) à partir de laquelle on trace au lieu de choisir, puis à partir de laquelle le nom disparaît. */
         const val LEARNING_FROM = 3.0

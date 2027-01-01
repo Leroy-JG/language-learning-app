@@ -64,7 +64,7 @@ private enum class Tab(val label: Int, val icon: LouraIcon) {
     SETTINGS(R.string.tab_settings, LouraIcon.SLIDERS),
 }
 
-/** Écran principal : trois onglets en bas (Apprendre, Réviser, Paramètres), pour les cours ou pour « Lire l'arabe » ([World]). */
+/** Écran principal : trois onglets en bas (Apprendre, Réviser, Paramètres), pour les cours ou pour « L'alphabet arabe » ([World]). */
 @Composable
 fun MainScreen(
     onOpenActivity: (String) -> Unit,
@@ -109,7 +109,7 @@ fun MainScreen(
         return
     }
     val reading = world == World.READING
-    // « Lire l'arabe » : rien à réviser avant la première leçon, l'onglet reste fermé ; touché, il dit pourquoi.
+    // « L'alphabet arabe » : rien à réviser avant la première leçon, l'onglet reste fermé ; touché, il dit pourquoi.
     val locked = reading && completed?.none { it.startsWith(ReadingCourse.LESSON_PREFIX) } == true
     var bubble by remember { mutableStateOf(false) }
     LaunchedEffect(locked) { if (locked && tab == Tab.REVIEW.ordinal) tab = Tab.LEARN.ordinal else if (!locked) bubble = false }
@@ -141,6 +141,7 @@ fun MainScreen(
                     Tab.LEARN -> if (reading) ReadingHome(
                         onOpenLesson = onOpenReadingLesson,
                         onStartReview = onStartLetters,
+                        onOpenBadges = onOpenBadges,
                         onOpenRegularity = onOpenRegularity,
                         onOpenCourses = { container.settings.update { it.copy(world = World.COURSES) } },
                     ) else LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges, onOpenRegularity = onOpenRegularity)

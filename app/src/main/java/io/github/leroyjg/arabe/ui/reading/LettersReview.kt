@@ -67,7 +67,7 @@ import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
-/** L'onglet « Réviser » de « Lire l'arabe » : les cartes du jour, puis les lettres vues et leur maîtrise, dans l'ordre de l'alphabet. */
+/** L'onglet « Réviser » de « L'alphabet arabe » : les cartes du jour, puis les lettres vues et leur maîtrise, dans l'ordre de l'alphabet. */
 @Composable
 fun LettersReviewTab(onStart: () -> Unit, onGoLearn: () -> Unit, onOpenRegularity: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

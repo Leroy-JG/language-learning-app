@@ -332,7 +332,7 @@ def chapitre_9() -> Chapitre:
     l.lis("يَوْمُ السَّبْتِ=samedi", "يَوْمُ الْأَحَدِ=dimanche", "إِلَى اللِّقَاءِ=au revoir")
 
     l = c.lecon("Fathatayn et kasratayn", "sign", "ـًا", "tanwin_an tanwin_in")
-    l.note("Les signes doublés", "Tu connais dammatayn. Deux fathas : fathatayn, « ane ». Deux kasras : kasratayn, « ine ».", [("بٌ", "« boun »"), ("بًا", "« bane »"), ("بٍ", "« bine »")])
+    l.note("Les signes doublés", "Tu connais dammatayn. Deux fathas : fathatayn, « ane ». Deux kasras : kasratayn, « ine ».", [("بٌ", "« boune »"), ("بًا", "« bane »"), ("بٍ", "« bine »")])
     l.note("Le tanwîn", "Les trois ensemble s'appellent le tanwîn ({ar|تَنْوِين}) : à la fin d'un mot, on entend un « n ».", tuiles("fathatayn kasratayn dammatayn"))
     l.glisse()
     l.note("Un {ar|ا} muet", "Un {ar|ا} suit souvent fathatayn. On ne le dit pas : il accompagne le signe.", [("شُكْرًا", "« choukrane » : merci")])
@@ -345,7 +345,7 @@ def chapitre_9() -> Chapitre:
     l.glisse()
     l.ecoute("لًا لَا", "Fathatayn : on entend « n » à la fin.")
     l.assemble("شُ كْ رً ا", "رٌ", fr="merci")
-    l.relie("Relie chaque signe à son son", "سٌ|« soun »", "سًا|« sane »", "سٍ|« sine »")
+    l.relie("Relie chaque signe à son son", "سٌ|« soune »", "سًا|« sane »", "سٍ|« sine »")
     l.vois("سًا سٌ سٍ")
     l.lis("شُكْرًا=merci", "غَدًا", "أَيْضًا=aussi", "ثَانٍ=deuxième")
 
@@ -380,7 +380,7 @@ def chapitre_9() -> Chapitre:
     l.ecoute("مٍ مٌ مًا مِ")
     l.trouve("Touche les mots où le « l » s'entend", "الْقَمَرُ الشَّمْسُ الْبَابُ النَّجْمُ الْكَلْبُ الدَّرْسُ", "الْقَمَرُ الْبَابُ الْكَلْبُ")
     l.assemble("شُ كْ رً ا", "رٌ كَ")
-    l.relie("Relie chaque signe à son son", "دٌ|« doun »", "دًا|« dane »", "دٍ|« dine »", "دْ|« d », sans voyelle")
+    l.relie("Relie chaque signe à son son", "دٌ|« doune »", "دًا|« dane »", "دٍ|« dine »", "دْ|« d », sans voyelle")
     l.ecoute("يَوْمُ|السَّبْتِ يَوْمُ|الْأَحَدِ")
     l.vois("سٍ سٌ سِي")
     l.question("Que lis-tu ici ?", "« yaoumoul-ahadi »", "« yaoumou al-ahadi »", ar="يَوْمُ الْأَحَدِ", api="jawmulʔaħadi|jawmu ʔalʔaħadi", pourquoi="Le {ar|ا} de {ar|ال} ne se dit plus : on enchaîne.")
@@ -444,7 +444,7 @@ def chapitre_10() -> Chapitre:
     l.ecoute("هٰذَا|مَكْتَبٌ. هٰذِهِ|غُرْفَةٌ.")
     l.lis("الْبَيْتُ هُنَا.=La maison est ici.", "الْوَلَدُ جَالِسٌ.=Le garçon est assis.")
     l.vois("الْبَابُ|مُغْلَقٌ. الْبَيْتُ|هُنَا.")
-    l.note("Deux petits mots à part", "Dans {ar|أَنَا}, « je », le dernier {ar|ا} ne s'entend pas quand la phrase continue.", [("أَنَا طَالِبٌ.", "« ana tâliboun »")],
+    l.note("Deux petits mots à part", "Dans {ar|أَنَا}, « je », le dernier {ar|ا} ne s'entend pas quand la phrase continue.", [("أَنَا طَالِبٌ.", "« ana tâliboune »")],
            "Le premier {ar|ا} de {ar|اسْمُكَ}, « ton nom », disparaît après un autre mot, comme celui de {ar|ال}.", [("مَا اسْمُكَ؟", "« masmouka »")])
     l.lis("أَنَا طَالِبٌ.=Je suis étudiant.", "مَا اسْمُكَ؟=Quel est ton nom ?")
     l.ecoute("أَنَا|طَالِبٌ. أَنَا|جَوْعَانُ.")
@@ -454,7 +454,7 @@ def chapitre_10() -> Chapitre:
     l.lis("رَنَّ الْجَرَسُ.=La sonnette a sonné.", "أَنَا جَوْعَانُ.=J'ai faim.")
 
     l = c.lecon("Lis un petit dialogue", "read", "أَنَا")
-    l.note("Un alif qui se dit « i »", "L'alif de {ar|اِسْمٌ}, « un nom », est aussi une hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}). Quand on commence par ce mot, elle porte une kasra : on la dit « i ».", [("اِسْمٌ", "« ismoun »")])
+    l.note("Un alif qui se dit « i »", "L'alif de {ar|اِسْمٌ}, « un nom », est aussi une hamzat al-wasl ({ar|هَمْزَةُ الْوَصْل}). Quand on commence par ce mot, elle porte une kasra : on la dit « i ».", [("اِسْمٌ", "« ismoune »")])
     l.lis("مَنْ بِالْبَابِ؟=Qui est à la porte ?")
     l.lis("أَهْلًا وَسَهْلًا.=Bienvenue.", "كَيْفَ حَالُكَ؟=Comment vas-tu ?")
     l.lis("الْحَمْدُ لِلَّهِ.=La louange est à Allah.", "مَا اسْمُكَ؟=Quel est ton nom ?")

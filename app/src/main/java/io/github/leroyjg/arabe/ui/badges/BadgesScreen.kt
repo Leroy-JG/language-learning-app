@@ -64,12 +64,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.badges.BadgeDef
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.data.learnerToday
 import io.github.leroyjg.arabe.ui.HeaderCount
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.LouraButton
 import io.github.leroyjg.arabe.ui.OutlineButton
 import io.github.leroyjg.arabe.ui.SectionTitle
+import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import java.io.File
@@ -131,25 +133,32 @@ private fun MedalIcon(modifier: Modifier = Modifier) {
     }
 }
 
-/** L'écran « Mes badges » : les badges gagnés (du plus rare au moins rare), puis ceux à gagner (sans les secrets). */
+/**
+ * L'écran « Mes badges » : les badges gagnés (du plus rare au moins rare), puis ceux à gagner (sans les secrets), d'abord dans le cursus ouvert, les cours ou
+ * « L'alphabet arabe ».
+ */
 @Composable
 fun BadgesScreen(onBack: () -> Unit) {
-    val badges = LocalAppContainer.current.badges
+    val container = LocalAppContainer.current
+    val badges = container.badges
+    val settings by container.settings.state.collectAsStateWithLifecycle()
+    val alphabet = settings.world == World.READING
     val earned by badges.store.earned.collectAsStateWithLifecycle()
     val collator = remember { Collator.getInstance(Locale.FRENCH) }
     val catalog = badges.catalog.badges
     val won = remember(earned) {
         catalog.filter { it.id in earned }.sortedWith(compareByDescending<BadgeDef> { it.niveau }.thenComparator { a, b -> collator.compare(a.nom, b.nom) })
     }
-    val toWin = remember(earned) {
+    val (here, elsewhere) = remember(earned, alphabet) {
         catalog.filter { it.id !in earned && !it.secret }.sortedWith(compareBy<BadgeDef> { it.niveau }.thenComparator { a, b -> collator.compare(a.nom, b.nom) })
+            .partition { it.lieu != if (alphabet) BadgeDef.COURS else BadgeDef.ALPHABET }
     }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxSize()) {
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) }
-                Text(stringResource(R.string.badges_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                OneLineText(stringResource(R.string.badges_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).padding(end = 10.dp))
                 Text(
                     pluralStringResource(R.plurals.badges_count, won.size, won.size),
                     style = MaterialTheme.typography.titleSmall,
@@ -167,9 +176,11 @@ fun BadgesScreen(onBack: () -> Unit) {
                     item(span = { GridItemSpan(maxLineSpan) }, key = "gagnes") { GridTitle(R.string.badges_earned) }
                     items(won, key = { it.id }) { BadgeCell(it, locked = false, onClick = { open = it.id }) }
                 }
-                if (toWin.isNotEmpty()) {
-                    item(span = { GridItemSpan(maxLineSpan) }, key = "a-gagner") { GridTitle(R.string.badges_to_win) }
-                    items(toWin, key = { it.id }) { BadgeCell(it, locked = true, onClick = { open = it.id }) }
+                listOf(R.string.badges_to_win to here, (if (alphabet) R.string.badges_to_win_courses else R.string.badges_to_win_alphabet) to elsewhere).forEach { (title, toWin) ->
+                    if (toWin.isNotEmpty()) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = title) { GridTitle(title) }
+                        items(toWin, key = { it.id }) { BadgeCell(it, locked = true, onClick = { open = it.id }) }
+                    }
                 }
             }
         }

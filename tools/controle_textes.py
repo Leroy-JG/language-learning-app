@@ -24,9 +24,13 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 10. Longueur : une bonne réponse une fois et demie plus longue que toutes les autres se devine sans réfléchir. Le détail va dans
    l'explication, ou une mauvaise réponse est étoffée (en restant clairement fausse). Un millier de questions corrigées le 26 décembre. La
    dernière ligne mesure l'astuce « cliquer sur la plus longue » : elle gagnait 60 % des questions, elle ne doit plus dépasser la moitié.
-11. Intentions (« Lire l'arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
+11. Intentions (« L'alphabet arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
    vit, il ne s'écrit pas. Ni « une par une », ni « prends ton temps », ni annonce de la suite (« Ensuite : … », « tu la verras plus tard »).
    Règle de l'utilisateur, 28 décembre, « pour tout le temps ».
+12. Mots arabes en lettres latines, prénoms et noms propres compris : écrits pour qu'un Français les lise juste, « kitâboune », « -oune », « soukoûn »,
+    « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « L'alphabet arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
+    (règle de l'utilisateur, 31 décembre et 1er janvier). Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
+    garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -66,6 +70,18 @@ INTENTIONS = [
     (r"^Ensuite\b|\bprochaine leçon\b|\btu (?:le |la |les )?(?:verras|apprendras|découvriras)\b|\bbientôt\b|(?<!de plus en )\bplus tard\b(?!$)|\bt'attend(?:ent)?\b|"
      r"\b[Ii]l (?:te )?reste\b(?! ouvert| près| clair)", "annonce la suite"),
 ]
+# Un mot arabe se reconnaît à l'un de ces signes ; ceux qui n'en ont pas sont nommés un par un.
+MOT_ARABE = re.compile(r"[\w'·-]*[āīūĀĪŪʿʾḥṣḍṭẓḤṢḌṬẒ][\w'·-]*")
+A_LA_FRANCAISE = [
+    (r"[āīūĀĪŪ]", "« â », « î », « oû »"), (r"(?<![oO])[uU]", "« ou »"), (r"[sS]h", "« ch »"), (r"(?<![dD])[jJ]", "« dj »"),
+    (r"(?<!ʿ)a[yw](?![aâiîoeé])", "« aï », « aou »"), (r"[aâiîïoûe][sṣ](?=[aâiîïoû])", "« ss » entre deux voyelles"),
+]
+SANS_SIGNE = [
+    (r"(?<![\w*])-(?:un|in|an)\b", "« -oune », « -ine », « -ane »"), (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"),
+    (r"\blay(?:sa|ta)\b|\blaïsa\b", "« laïssa », « laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][âa]kin\b", "« sâkine »"), (r"\b[Mm]adrasa", "« madrassa »"),
+    (r"\b[Mm]oudarris(?!s)", "« moudarrissoune »"), (r"\b[Ss]unna\b", "« Sounna »"), (r"(?!Ḥidjâzîs)\b\w*[âîû]s\b", "« ss » au bout d'un mot : « Idrîss »"),
+    (r"\b(?:Zayd|Zaynab|Umm|Muslim|Zuhayr|Zubayr|Anas|Najd|Rajab|Quraysh|Hurayra|Ruqayya|Hubal|Jahannam|Bayram|Burda|Kulthoum|Yoûsouf|Oûsâma|Ousâma|Moûsâ)\b", "un prénom à la française"),
+]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
 PHRASE = re.compile(r"\b[Pp]hrases? (\d+)((?:(?:, | et | à )\d+)*)(?! ?:)")
@@ -90,6 +106,36 @@ def textes(o, ou):
     elif isinstance(o, list):
         for v in o: yield from textes(v, ou)
     elif isinstance(o, str): yield ou, o
+
+def dits(o, ou, cle=""):
+    """Chaque texte français affiché, sans l'arabe ni l'écriture savante de `translit`."""
+    if isinstance(o, dict):
+        ou = o.get("id") if isinstance(o.get("id"), str) else ou
+        for k, v in o.items(): yield from dits(v, ou, k)
+    elif isinstance(o, list):
+        for v in o: yield from dits(v, ou, cle)
+    elif isinstance(o, str) and cle not in ("source", "translit", "ar", "id") and not re.match(r"[a-z]{1,8}:\S+$", o): yield ou, re.sub(r"\{ar\|[^}]*\}", "◆", o)
+
+def mal_ecrits(t):
+    """Les mots arabes qu'un Français lirait de travers : (le passage, comment l'écrire)."""
+    for m in MOT_ARABE.finditer(t):
+        mot = re.sub(r"^(?:[Qq]u'|quasi-)", "", m[0])
+        for motif, bien in A_LA_FRANCAISE:
+            if re.search(motif, mot):
+                yield m, bien
+                break
+    for motif, bien in SANS_SIGNE:
+        for m in re.finditer(motif, t): yield m, bien
+
+def cases_lues(o, ou):
+    """Les cases des colonnes « Lecture » et « Se prononce » : rien n'y rappelle l'écriture savante, « zaydun » par exemple."""
+    if isinstance(o, dict):
+        ou = o.get("id") if isinstance(o.get("id"), str) else ou
+        for i in [i for i, h in enumerate(o.get("header") or []) if re.fullmatch(r"Lecture|(?:Se|On) prononce|Se lit", h)] if o.get("type") == "table" else ():
+            for r in o["rows"]: yield ou, re.sub(r"\{ar\|[^}]*\}|\*\*", "", r[i])
+        for v in o.values(): yield from cases_lues(v, ou)
+    elif isinstance(o, list):
+        for v in o: yield from cases_lues(v, ou)
 
 def montre(t):
     """Le numéro qu'un texte affiche : « (5) … », « 5. … », une case « 5 », « Phrase 5 : … »."""
@@ -178,6 +224,12 @@ for niveau, ici, f in fichiers:
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : la bonne réponse se devine à sa longueur : « {choix(e['choices'][e['answer']])} »")
         if m := montre_une_place(e):
             erreurs.append(f"{f.relative_to(RACINE)} {e['id'].split('.')[-1]} : l'ordre est mélangé, citer les mots plutôt que « {m[0]} »")
+    for ou, t in dits(contenu, f.stem):
+        for m, bien in mal_ecrits(t):
+            erreurs.append(f"{f.relative_to(RACINE)} {ou.split('.')[-1]} : prononciation à écrire pour un Français ({bien}) : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
+    for ou, t in cases_lues(contenu, f.stem):
+        if m := re.search(r"(?<!o)u\b|(?:[ai]|(?<!o)u|ou)n\b|sh|(?<!d)j|a[yw]", t):
+            erreurs.append(f"{f.relative_to(RACINE)} {ou.split('.')[-1]} : lecture à écrire pour un Français (« zaïdoune », « makkatou ») : « {t} »")
     affiches = {montre(t.replace("\u00a0", " ")) for _, t in textes(lire(f), f.stem)}
     for ou, t in textes(lire(f), f.stem):
         def signaler(m, quoi):
@@ -209,6 +261,7 @@ textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'
 for fichier, ou, t in textes_lire:
     for motif, quoi in INTENTIONS:
         for m in re.finditer(motif, t): erreurs.append(f"{fichier} {ou} : {quoi} : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
+    for m in re.finditer(r"«[^»]*oun\b[^»]*»", t): erreurs.append(f"{fichier} {ou} : « oune », pas « oun » : {m[0]}")
 plus_longue, hasard = (round(100 * sum(x) / len(x)) for x in zip(*astuce))
 if plus_longue > 50: erreurs.append(f"Choisir toujours la plus longue réponse gagne {plus_longue} % des questions : c'est trop.")
 erreurs = list(dict.fromkeys(erreurs))

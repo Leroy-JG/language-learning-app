@@ -5,7 +5,7 @@
 
 - Un autre nom et un autre identifiant (`….essai`) : la vraie app et sa progression ne sont jamais touchées. À désinstaller après l'essai.
 - Une clé d'essai, propre à ce conteneur : une nouvelle version d'essai peut demander de désinstaller la précédente.
-- Seulement les sons de « Lire l'arabe » (2 Mo au lieu de 135) : dans les cours, la voix du téléphone remplace les sons enregistrés.
+- Seulement les sons de « L'alphabet arabe » (2 Mo au lieu de 135) : dans les cours, la voix du téléphone remplace les sons enregistrés.
 
 Installer d'abord les outils d'Android : docs/poids.md § 5.
 """

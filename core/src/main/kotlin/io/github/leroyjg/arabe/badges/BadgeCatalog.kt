@@ -24,12 +24,23 @@ data class BadgeDef(
     val mesure: String,
     val seuil: Int = 0,
     val ordre: Int = 0,
+    /** Où il se gagne : dans les cours ([COURS]), dans « L'alphabet arabe » seulement ([ALPHABET]), ou dans l'un comme dans l'autre ([PARTOUT]). */
+    val lieu: String = COURS,
 ) {
     /** Nom de la mesure, sans son paramètre (« cours-valide » pour « cours-valide:medine-t1 »). */
     val code: String get() = mesure.substringBefore(':')
 
     /** Paramètre de la mesure (« medine-t1 », « 16 »…), ou null. */
     val param: String? get() = mesure.substringAfter(':', "").ifEmpty { null }
+
+    /** Le nombre à atteindre, quand la mesure le porte (« lire-lettres:14 »). */
+    val count: Int get() = param?.toIntOrNull() ?: Int.MAX_VALUE
+
+    companion object {
+        const val COURS = "cours"
+        const val ALPHABET = "alphabet"
+        const val PARTOUT = "partout"
+    }
 }
 
 @Serializable

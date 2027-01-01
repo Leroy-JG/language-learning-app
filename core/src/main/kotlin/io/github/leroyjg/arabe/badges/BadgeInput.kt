@@ -49,6 +49,10 @@ data class BadgeCounters(
     val grammarMissionDays: Set<Long> = emptySet(),
     /** Jours où le bloc de vocabulaire a été fini sans aucune erreur, au moins 20 mots. */
     val perfectMissionDays: Set<Long> = emptySet(),
+    /** Jours où la révision du jour de « L'alphabet arabe » a été finie (heure fiable). */
+    val lettersMissionDays: Set<Long> = emptySet(),
+    /** Lettres dont la jauge a déjà été pleine dans Réviser : chacune compte une fois pour toutes, même si on l'oublie ensuite un peu. */
+    val strongLetters: Set<String> = emptySet(),
     /** Meilleur enchaînement de bonnes réponses dans une séance. */
     val bestCombo: Int = 0,
     /** Mots ou phrases écrits en arabe sans faute du premier coup. */

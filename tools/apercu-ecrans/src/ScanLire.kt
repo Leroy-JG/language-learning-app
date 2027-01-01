@@ -14,7 +14,7 @@ import io.github.leroyjg.arabe.ui.reading.*
 import java.io.File
 import kotlin.random.Random
 
-/** Contrôle automatique de « Lire l'arabe » : chaque écran de chaque leçon, puis chaque carte de Réviser aux trois étapes. */
+/** Contrôle automatique de « L'alphabet arabe » : chaque écran de chaque leçon, puis chaque carte de Réviser aux trois étapes. */
 @OptIn(ExperimentalTestApi::class)
 object ScanLire {
     fun run(w: Int, h: Int, fs: Float, arScale: Float, shard: Int, shards: Int, dark: Boolean, file: String) {
@@ -59,7 +59,7 @@ object ScanLire {
                     if (question == null) out += Finding("sans-question", key, name, "", "")
                     else {
                         labViewModels.clear()
-                        labViewModels["lire-revision"] = LettersSession(listOf(question), container.review) { _, _ -> }
+                        labViewModels["lire-revision"] = LettersSession(listOf(question), container.review) { _, _, _ -> }
                         phone(w, h, 1f, fs, dark, content = { LettersReviewScreen({}) }) {
                             pump(300)
                             inspect(key, "carte $name", out)

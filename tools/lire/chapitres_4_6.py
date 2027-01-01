@@ -55,7 +55,7 @@ def chapitre_4() -> Chapitre:
 
     l = c.lecon("La chadda : on appuie", "sign", "بّ", "shadda_a shadda_i shadda_ou")
     l.note("Une lettre dite deux fois", "Ce petit « w » s'appelle la chadda ({ar|شَدَّة}). On appuie sur la lettre, comme dans « il courrait » à côté de « il courait ».",
-           [("دَلَّ", "« dal-la »"), ("سُكَّرٌ", "« souk-karoun »")])
+           [("دَلَّ", "« dal-la »"), ("سُكَّرٌ", "« souk-karoune »")])
     l.ecoute("سُكَّرٌ سُكَرٌ", "La chadda : on appuie sur kâf ({ar|ك}).")
     l.ecoute("دَلَّ دَلَ")
     l.note("Où va la voyelle ?", "La fatha et la damma se posent au-dessus de la chadda. La kasra se glisse juste dessous, entre elle et la lettre ; certains livres la laissent sous la lettre.",
@@ -177,7 +177,7 @@ def chapitre_5() -> Chapitre:
 
     l = c.lecon("La tâ' marboûta, à la fin des mots", "letter", "ة", "tamarbuta")
     l.lettre("tamarbuta", "ةٌ سَمَكَةٌ", "Le corps de hâ' ({ar|ه}), avec les deux points de tâ' ({ar|ت}).")
-    l.note("Seulement à la fin", "On ne la trouve qu'au bout d'un mot, après une fatha ou un alif. Elle se dit « t ». Si l'on s'arrête dessus, il ne reste qu'un léger souffle.", [("سَنَةٌ", "« sanatoun »"), ("سَمَكَةٌ", "« samakatoun »")])
+    l.note("Seulement à la fin", "On ne la trouve qu'au bout d'un mot, après une fatha ou un alif. Elle se dit « t ». Si l'on s'arrête dessus, il ne reste qu'un léger souffle.", [("سَنَةٌ", "« sanatoune »"), ("سَمَكَةٌ", "« samakatoune »")])
     l.formes("tamarbuta")
     l.trace("tamarbuta", "seule fin")
     l.cherche("tamarbuta", f"ة ه {T}ة ت {T}ه ة {T}ت م {T}ة")

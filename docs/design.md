@@ -13,7 +13,7 @@ Décisions de l'utilisateur des 22 et 23 décembre, et ce qui en a été fait. �
 - Restent comme ils sont : la palette (ivoire, émeraude, or), les cartes blanches arrondies, le bandeau vert au filigrane, les
   séries, badges et confettis, les écrans calés en haut.
 - **Une intention se vit, elle ne s'écrit pas** (28 décembre, « pour tout le temps ») : rassurer, avancer pas à pas, ne pas écraser, cela se sent dans l'écran. Aucune
-  phrase ne le dit à l'élève, et **aucune ligne n'annonce la suite** (« Ensuite : … »). Contrôlé en CI pour « Lire l'arabe » (`tools/controle_textes.py`, point 11).
+  phrase ne le dit à l'élève, et **aucune ligne n'annonce la suite** (« Ensuite : … »). Contrôlé en CI pour « L'alphabet arabe » (`tools/controle_textes.py`, point 11).
 
 ## Les marques de Loura
 
@@ -36,6 +36,14 @@ Elles viennent de la calligraphie arabe et du logo (un lām au bec coupé en bia
 - **Un chiffre** (score, série) : `Figure`, le chiffre puis ce qu'il compte dessous, séparés par un filet (`FigureRow`) ; pas de case
   colorée.
 - **La maîtrise** : le petit trait en trois parts (`MasteryGauge`), partout pareil, sans mot à côté.
+- **La taille de l'arabe** : un écran demande une taille (`ArabicText(…, size = 26.sp)`), et `ReadingPrefs.arabicSize` (`ui/text/ArabicText.kt`) l'affiche **2 points plus grande**
+  (demande de l'utilisateur, 31 décembre), puis applique le réglage « Taille de l'arabe » : c'est le seul endroit à changer. Dans une phrase en français, l'arabe la dépasse
+  d'un cinquième, plus ces 2 points, et l'interligne suit pour laisser leur place aux voyelles (`richTextStyle`). Une lettre posée dans un dessin, à la mesure de sa case
+  (manches, mots de la fenêtre du jour), garde exactement sa taille : `ReadingPrefs.drawn()`, avec `firstBaselineAt` pour la poser sur une ligne. Les lettres du clavier
+  suivent la largeur de leurs touches, qu'elles remplissent déjà. Un tableau trop étroit (19 sur 2 214, à 360 points de large) garde l'arabe sans ces 2 points, plutôt que de
+  rapetisser aussi le français ou de défiler (`TipTable`). Un mot arabe ne se coupe jamais en deux : trop large, il rapetisse (`shrinkToFit`, `FitArabicText`).
+  Une lettre seule dans un rond se place par sa ligne d'écriture (`centeredByLine`, `ReadingHome.kt`) : Android laisse au-dessus d'un texte arabe une marge que l'aperçu sur
+  ordinateur n'a pas, et la première lettre de « L'alphabet arabe » tombait de 36 points sous le milieu de son rond.
 - **Écouter** : `ListenButtons`, partout pareil : le haut-parleur, un rond du vert de Loura et, à côté d'un **mot ou d'un groupe de mots**,
   une **tortue** qui le répète au ralenti (0,62 fois la vitesse normale, `AudioPlayer.SLOW_RATE` ; 5 % plus long qu'au départ, à sa demande). **Jamais de tortue à côté d'une
   phrase** (exemples, dialogues, énoncés) **ni dans un exercice d'écoute** (« Écris ce que tu entends », « Écoute et choisis », un
@@ -147,7 +155,7 @@ qui est vraiment une couleur (vert, rouge, or, encres…) est le même de jour e
 - **Le médaillon d'une leçon** : la nuit, le mot en blanc sur l'encre pleine ; derrière une image, la même encre en plus appuyé.
 - À vérifier après tout changement : `tools/apercu-ecrans/run.sh chemin:nuit reviser:nuit verbe:nuit 'medine-t1.l01.vocab-1#4:faux:nuit'`.
 
-## Le monde « Lire l'arabe » (28 décembre)
+## Le monde « L'alphabet arabe » (28 décembre)
 
 Demande de l'utilisateur : attrayant, et surtout « qu'on ne sente pas une tonne de travail dès le début ». Pédagogie et choix : `docs/alphabet.md` ; ici, le dessin.
 

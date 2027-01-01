@@ -220,7 +220,11 @@ const ICONES = {
   matn_coeur: [...T(ajroumiya(), -4, 10, .8), coeur(82, 72, .38)],
 };
 
-module.exports = { ICONES, iconeSvg: (...a) => iconeSvg(...a) };
+// Celles de « L'alphabet arabe » portent de vraies lettres : tools/icones_badges_alphabet.py.
+Object.assign(ICONES, JSON.parse(fs.readFileSync(__dirname + '/icones_badges_alphabet.json', 'utf8')));
+// Dessinées autour du centre de la pièce (un anneau) : les recentrer sur leurs bords les décalerait.
+const DEJA_CENTREES = new Set(['demi_alphabet', 'alphabet', 'sabliers']);
+module.exports = { ICONES, DEJA_CENTREES, iconeSvg: (...a) => iconeSvg(...a) };
 
 // ---------- Rendu SVG (pièce gravée, style A) ----------
 const NIV = {

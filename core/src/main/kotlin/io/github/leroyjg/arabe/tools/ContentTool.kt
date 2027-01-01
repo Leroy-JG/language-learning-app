@@ -104,7 +104,7 @@ private fun validateConjugations(content: File, dir: String, audioExists: ((Stri
     return issues.isNotEmpty()
 }
 
-/** Le cours « Lire l'arabe », qui emprunte ses mots au cours [dir] : renvoie true en cas d'erreur. */
+/** Le cours « L'alphabet arabe », qui emprunte ses mots au cours [dir] : renvoie true en cas d'erreur. */
 private fun validateReading(content: File, dir: String, audioExists: ((String) -> Boolean)?): Boolean {
     if (!File(content, ReadingCourse.DIR).isDirectory) return false
     val loader = ReadingLoader(FileContentSource(content))
@@ -113,7 +113,7 @@ private fun validateReading(content: File, dir: String, audioExists: ((String) -
     val exists = audioExists ?: { true }
     val wordAudio: (String) -> Boolean = { text -> Audio.variants(Audio.path(words, AudioNeed(text, words.file.defaultVoice))).any(exists) }
     val issues = loader.issues + reading?.let { ReadingValidator(it, exists, wordAudio).validate() }.orEmpty()
-    println("Cours « Lire l'arabe » : ${reading?.lessons?.size ?: 0} leçons, ${reading?.lessons?.sumOf { it.screens.size } ?: 0} écrans, ${reading?.deck?.cards?.size ?: 0} cartes")
+    println("Cours « L'alphabet arabe » : ${reading?.lessons?.size ?: 0} leçons, ${reading?.lessons?.sumOf { it.screens.size } ?: 0} écrans, ${reading?.deck?.cards?.size ?: 0} cartes")
     issues.forEach { println("  ERREUR $it") }
     println(if (issues.isEmpty() && reading != null) "  OK" else "  ${issues.size} erreur(s)")
     return issues.isNotEmpty() || reading == null

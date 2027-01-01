@@ -830,7 +830,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
                     color = colors.text(MaterialTheme.colorScheme.secondary),
                 )
             }
-            feedback.remarks.forEach { Text(stringResource(it.label()), color = ink, style = MaterialTheme.typography.bodyMedium) }
+            feedback.remarks.forEach { RichText(stringResource(it.label()), color = ink, style = MaterialTheme.typography.bodyMedium) }
             feedback.trueFalseAnswer?.let {
                 Text(stringResource(if (it) R.string.feedback_it_was_true else R.string.feedback_it_was_false), style = MaterialTheme.typography.bodyMedium)
             }

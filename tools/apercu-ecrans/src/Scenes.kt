@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
+import io.github.leroyjg.arabe.data.World
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.StudyRecord
@@ -152,6 +153,8 @@ object Scenes {
             }
             return
         }
+        // Les cours, sans la question du premier lancement (« lire-choix » la montre).
+        if (name != "bienvenue") container.settings.update { it.copy(world = World.COURSES) }
         when (name) {
             "tout-juste" -> toutJuste()
             "fin-quiz-0" -> finLecon("medine-t1.l01.quiz", true, tag, dark = dark)

@@ -4,7 +4,6 @@ package io.github.leroyjg.arabe.ui.reading
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -12,6 +11,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
@@ -20,7 +20,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -29,7 +28,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -90,7 +88,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -99,11 +96,11 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.SpeedAnswer
 import io.github.leroyjg.arabe.reading.SpeedGame
@@ -135,7 +132,7 @@ import kotlin.random.Random
 
 /*
  * Les manches de 60 secondes (demande de l'utilisateur, 31 décembre ; docs/alphabet.md § 13). Un tableau vert où l'on entend, ou voit, la question ; dessous, quatre grandes cases à portée
- * de pouce ; dans le coin, le sablier. Au bas du tableau, la manche s'écrit de droite à gauche : un point d'or par bonne réponse, reliés d'un trait quand elles se suivent.
+ * de pouce ; dans le coin, le sablier. Pendant qu'on joue, rien ne compte les réponses (sa demande du 1er janvier) : la manche s'écrit à la fin, avec le score.
  */
 
 /** Combien de temps on voit la réponse : juste, on file ; faux, le temps de lire et d'entendre la bonne. Le sablier, lui, ne s'arrête pas. */
@@ -143,11 +140,14 @@ private const val RIGHT_MS = 340L
 private const val WRONG_MS = 1200L
 private const val START_MS = 420L
 
+/** À la fin, le score monte et la coche arrive : un badge gagné ne s'annonce qu'ensuite. */
+private const val SCORE_MS = 2000L
+
 /** Les dernières secondes, où le sable rougit, et celles qu'on entend passer. */
 private const val LAST_SECONDS = 10
 private const val HEARD_SECONDS = 5
 
-/** À partir de combien de bonnes réponses d'affilée la flamme s'allume. */
+/** À partir de combien de bonnes réponses d'affilée le score le dit. */
 private const val STREAK_FROM = 3
 
 enum class SpeedPhase { INTRO, PLAY, END }
@@ -221,7 +221,8 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
     val container = LocalAppContainer.current
     val vm: SpeedViewModel = viewModel(key = "manche-${lesson.id}") {
         SpeedViewModel(round) { s ->
-            container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = true)
+            val finishedAt = container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = s.passed)
+            container.badges.afterSession(SessionFacts(SessionFacts.Kind.LESSON, finishedAt, s.bestStreak), wait = SCORE_MS)
         }
     }
     DisposableEffect(Unit) { onDispose { reading.stop() } }
@@ -250,7 +251,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
     Column(Modifier.fillMaxSize().then(rememberReadingTimer()).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { if (playing) confirmQuit = true else onClose() }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close)) }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { if (playing) Streak(vm.marks.takeLastWhile { it }.size) }
+            Spacer(Modifier.weight(1f))
             if (playing) Countdown(vm) else IconButton(onClick = { report = true }) { Icon(AppIcons.Flag, contentDescription = stringResource(R.string.report_title), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         AnimatedContent(
@@ -262,7 +263,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
             when (phase) {
                 SpeedPhase.INTRO -> Intro(round, reading, best, onStart = vm::start)
                 // L'arabe y remplit déjà sa case : plus grand, il en sortirait.
-                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.copy(arabicScale = 1f)) { Play(vm, round, reading) }
+                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Play(vm, round.game, reading) }
                 SpeedPhase.END -> End(vm, lesson, round, reading, best, onClose, onNextLesson)
             }
         }
@@ -290,12 +291,23 @@ private fun Intro(round: SpeedRound, reading: Reading, best: Int?, onStart: () -
                     MetaLine(stringResource(R.string.speed_seconds, (SpeedSession.LIMIT_MS / 1000).toInt()), stringResource(R.string.speed_questions, round.questions.size), style = MaterialTheme.typography.titleMedium)
                 }
                 Text(stringResource(goal), Modifier.widthIn(max = 380.dp).padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                RoundStatus(round, best)
                 round.legend?.let { Legend(it, reading) }
                 if (best != null) Text(stringResource(R.string.speed_best, best, round.questions.size), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
             }
         }
         Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) { LouraButton(stringResource(R.string.reading_start), onClick = onStart, modifier = Modifier.fillMaxWidth()) }
     }
+}
+
+/** Validée, ou ce qu'il faut pour la valider. */
+@Composable
+internal fun RoundStatus(round: SpeedRound, best: Int?) {
+    val scheme = MaterialTheme.colorScheme
+    if (best != null && best >= round.game.toPass) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        CheckMark(22.dp, scheme.primary, scheme.onPrimary)
+        Text(stringResource(R.string.speed_passed), style = MaterialTheme.typography.titleMedium)
+    } else Text(stringResource(R.string.speed_to_pass, round.game.toPass), Modifier.widthIn(max = 380.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
 }
 
 /** Les points sous les lettres latines, à toucher pour les entendre. */
@@ -337,7 +349,7 @@ private fun Demo(round: SpeedRound, height: Dp) {
     val touched by remember { derivedStateOf { at.value > 0.56f } }
     val unit = height / 252
     // Les tailles suivent celle du dessin, pas les réglages de texte.
-    CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.copy(arabicScale = 1f)) { Surface(shape = RoundedCornerShape(26.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), shadowElevation = 2.dp, modifier = Modifier.clearAndSetSemantics {}) {
+    CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Surface(shape = RoundedCornerShape(26.dp), color = scheme.surface, border = BorderStroke(1.dp, scheme.outlineVariant), shadowElevation = 2.dp, modifier = Modifier.clearAndSetSemantics {}) {
         Column(Modifier.padding(unit * 12), verticalArrangement = Arrangement.spacedBy(unit * 8)) {
             Box(Modifier.size(unit * 212, unit * 104).clip(RoundedCornerShape(unit * 20)).background(boardBrush()), contentAlignment = Alignment.Center) {
                 if (round.game == SpeedGame.SOUND) Script(question.right.ar!!, exactly(unit * 46), color = Color.White)
@@ -384,7 +396,7 @@ private fun DrawScope.finger(t: Float) {
 private fun boardBrush(): Brush = Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep))
 
 @Composable
-private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
+private fun Play(vm: SpeedViewModel, game: SpeedGame, reading: Reading) {
     val sounds = LocalAppContainer.current.sounds
     val haptics = rememberHaptics()
     // Change chaque fois que la question se fait entendre : le haut-parleur envoie une onde.
@@ -395,7 +407,7 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     }
     LaunchedEffect(vm.played) { if (vm.fresh) sounds.play(SoundEffects.Effect.START) }
     LaunchedEffect(vm.played, vm.index) {
-        if (round.game == SpeedGame.SOUND) return@LaunchedEffect
+        if (game == SpeedGame.SOUND) return@LaunchedEffect
         // La toute première laisse d'abord le sablier se retourner : son bruit couvrirait la lettre.
         if (vm.index == 0) delay(START_MS)
         hear()
@@ -403,11 +415,11 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     LaunchedEffect(vm.played, vm.index, vm.chosen) {
         val chosen = vm.chosen ?: return@LaunchedEffect
         val right = chosen == vm.turn.right
-        if (round.game == SpeedGame.SOUND) reading.play(vm.turn.right.sound!!) else if (!right) {
+        if (game == SpeedGame.SOUND) reading.play(vm.turn.right.sound!!) else if (!right) {
             delay(320)
             hear()
         }
-        delay(if (right) RIGHT_MS else WRONG_MS - if (round.game == SpeedGame.SOUND) 0 else 320)
+        delay(if (right) RIGHT_MS else WRONG_MS - if (game == SpeedGame.SOUND) 0 else 320)
         vm.next()
     }
     val choose = { answer: SpeedAnswer ->
@@ -427,39 +439,36 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     BoxWithConstraints(Modifier.fillMaxSize().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
         val card = ((maxHeight - 150.dp - 26.dp) / 2).coerceIn(76.dp, 166.dp)
         Column(Modifier.widthIn(max = 520.dp)) {
-            Board(vm, round, heard, onHear = hear.takeIf { round.game != SpeedGame.SOUND }, Modifier.weight(1f).fillMaxWidth())
+            Board(vm, heard, onHear = hear.takeIf { game != SpeedGame.SOUND }, Modifier.weight(1f).fillMaxWidth())
             Spacer(Modifier.height(14.dp))
-            Answers(vm, round.game, card, reading, choose)
+            Answers(vm, game, card, reading, choose)
         }
     }
 }
 
-/** Le tableau : ce qu'on entend, ou ce qu'on voit, et la manche qui s'écrit. */
+/** Le tableau : ce qu'on entend, ou ce qu'on voit. */
 @Composable
-private fun Board(vm: SpeedViewModel, round: SpeedRound, heard: Int, onHear: (() -> Unit)?, modifier: Modifier) {
+private fun Board(vm: SpeedViewModel, heard: Int, onHear: (() -> Unit)?, modifier: Modifier) {
     val wave = remember { Animatable(1f) }
     LaunchedEffect(heard) {
         if (heard == 0) return@LaunchedEffect
         wave.snapTo(0f)
         wave.animateTo(1f, tween(1000, easing = LinearEasing))
     }
-    Column(
+    BoxWithConstraints(
         modifier.clip(RoundedCornerShape(28.dp)).background(boardBrush()).then(if (onHear != null) Modifier.clickable(onClick = onHear) else Modifier),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        contentAlignment = Alignment.Center,
     ) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            val room = maxHeight
-            if (onHear != null) Speaker((room * 0.42f).coerceIn(56.dp, 124.dp), description = stringResource(R.string.listen)) { wave.value }
-            else AnimatedContent(
-                vm.index,
-                // La page avance dans le sens de l'écriture : la lettre suivante vient de la gauche.
-                transitionSpec = { (slideInHorizontally(tween(200, easing = FastOutSlowInEasing)) { -it / 5 } + fadeIn(tween(150))) togetherWith (slideOutHorizontally(tween(160)) { it / 5 } + fadeOut(tween(110))) },
-                label = "lettre",
-            ) { index ->
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Script(vm.session.turns[index].right.ar!!, exactly((room * 0.46f).coerceIn(52.dp, 168.dp)), color = Color.White) }
-            }
+        val room = maxHeight
+        if (onHear != null) Speaker((room * 0.42f).coerceIn(56.dp, 124.dp), description = stringResource(R.string.listen)) { wave.value }
+        else AnimatedContent(
+            vm.index,
+            // La page avance dans le sens de l'écriture : la lettre suivante vient de la gauche.
+            transitionSpec = { (slideInHorizontally(tween(200, easing = FastOutSlowInEasing)) { -it / 5 } + fadeIn(tween(150))) togetherWith (slideOutHorizontally(tween(160)) { it / 5 } + fadeOut(tween(110))) },
+            label = "lettre",
+        ) { index ->
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Script(vm.session.turns[index].right.ar!!, exactly((room * 0.46f).coerceIn(52.dp, 168.dp)), color = Color.White) }
         }
-        RoundLine(vm.marks, round.questions.size, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp).fillMaxWidth().height(16.dp))
     }
 }
 
@@ -481,37 +490,24 @@ private fun Speaker(size: Dp, description: String? = null, wave: () -> Float) {
 private val IVORY = Color(0xFFFBF7EC)
 
 /**
- * La manche, écrite de droite à gauche : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur, un point pâle pour ce qui n'a pas de réponse.
- * [until] : jusqu'où elle est écrite (l'écran du score la réécrit).
+ * La manche, écrite de droite à gauche sous le score : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur, un point pâle pour ce qui n'a pas
+ * de réponse. [until] : jusqu'où elle est écrite.
  */
 @Composable
-private fun RoundLine(marks: List<Boolean>, count: Int, modifier: Modifier = Modifier, until: () -> Float = { count.toFloat() }) {
-    // La dernière réponse s'écrit sous les yeux : le trait avance, puis le point se pose.
-    val last = remember { Animatable(1f) }
-    LaunchedEffect(marks.size) {
-        if (marks.isEmpty()) return@LaunchedEffect
-        last.snapTo(0f)
-        last.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium))
-    }
+private fun RoundLine(marks: List<Boolean>, count: Int, modifier: Modifier = Modifier, until: () -> Float) {
     Canvas(modifier) {
         val radius = 5.6.dp.toPx()
         val step = (size.width - 2 * radius) / (count - 1)
         fun at(i: Int) = Offset(size.width - radius - i * step, center.y)
         for (i in 0 until count) {
-            val drawn = until() - i
-            val right = marks.getOrNull(i)?.takeIf { drawn > 0f }
-            val grown = if (i == marks.lastIndex) last.value else 1f
-            if (right == true && marks.getOrNull(i - 1) == true) {
-                val from = at(i - 1)
-                drawLine(Brand.Gold, from, Offset(from.x - step * grown.coerceAtMost(1f), from.y), 3.4.dp.toPx())
-            }
+            val right = marks.getOrNull(i)?.takeIf { until() - i > 0f }
+            if (right == true && marks.getOrNull(i - 1) == true) drawLine(Brand.Gold, at(i - 1), at(i), 3.4.dp.toPx())
             if (right == null) calamDot(at(i), 2.7.dp.toPx(), Color.White.copy(alpha = 0.34f))
         }
         for (i in 0 until count) {
             val right = marks.getOrNull(i)?.takeIf { until() - i > 0f } ?: continue
-            val grown = if (i == marks.lastIndex) last.value else 1f
-            if (right) calamDot(at(i), radius * grown, Brand.Gold) else {
-                val r = 3.5.dp.toPx() * grown
+            if (right) calamDot(at(i), radius, Brand.Gold) else {
+                val r = 3.5.dp.toPx()
                 val c = at(i)
                 drawLine(Color.White, Offset(c.x - r, c.y - r), Offset(c.x + r, c.y + r), 2.4.dp.toPx(), StrokeCap.Round)
                 drawLine(Color.White, Offset(c.x - r, c.y + r), Offset(c.x + r, c.y - r), 2.4.dp.toPx(), StrokeCap.Round)
@@ -627,7 +623,7 @@ private fun SoundAnswer(answer: SpeedAnswer, state: ChoiceState, onListen: () ->
     }
 }
 
-// ---------------------------------------------------------------- le coin : le temps et la série
+// ---------------------------------------------------------------- le coin : le temps
 
 /** Le sablier et les secondes qui restent. On le retourne au départ ; dans les dernières secondes, le sable rougit et le nombre bat. */
 @Composable
@@ -662,25 +658,6 @@ private fun Countdown(vm: SpeedViewModel) {
     }
 }
 
-/** La flamme et le nombre de bonnes réponses d'affilée. */
-@Composable
-private fun Streak(count: Int) {
-    AnimatedVisibility(count >= STREAK_FROM, enter = scaleIn(spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium)) + fadeIn(), exit = scaleOut(tween(120)) + fadeOut(tween(120))) {
-        val pop = remember { Animatable(1f) }
-        LaunchedEffect(count) {
-            pop.snapTo(1.25f)
-            pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium))
-        }
-        val shown = remember { mutableIntStateOf(count) }
-        // En s'éteignant, elle garde son dernier nombre.
-        if (count >= STREAK_FROM) shown.intValue = count
-        Row(Modifier.scale(pop.value), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            LouraIcon(LouraIcon.FLAME, size = 28.dp)
-            Text("${shown.intValue}", style = MaterialTheme.typography.titleLarge)
-        }
-    }
-}
-
 // ---------------------------------------------------------------- le score
 
 /** La manche est finie : le score, ce qu'il faut réentendre, et rejouer si l'on veut. */
@@ -693,7 +670,11 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
     val session = remember { vm.session }
     val count = session.turns.size
     val record = best != null && session.score > best
-    val feast = session.score == count || record
+    val toPass = round.game.toPass
+    // Une manche validée le reste, même si l'on fait moins bien ensuite.
+    val before = best != null && best >= toPass
+    // La manche parfaite, le record battu, et la première fois qu'on la valide.
+    val feast = session.score == count || record || (session.passed && !before)
     val written = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         container.sounds.play(if (session.timeUp) SoundEffects.Effect.TIME else SoundEffects.Effect.COMPLETE)
@@ -702,14 +683,13 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
         written.animateTo(count.toFloat(), tween(900, easing = FastOutSlowInEasing))
         if (session.timeUp && feast) container.sounds.play(SoundEffects.Effect.COMPLETE)
     }
-    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
+    val progress = rememberProgress(reading.course)
     var today by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = lessonsToday(container, reading.course)
-        container.badges.evaluate()
     }
-    val next = completed?.let { reading.course.next(it + lesson.id) }
+    val next = progress?.let { reading.course.next(it.done + lesson.id) }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             CentredScroll(Modifier.weight(1f)) {
@@ -723,6 +703,8 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                             style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center,
                         )
                         Score(session, count, written = { written.value })
+                        if (session.passed) Passed { session.answers.take(written.value.toInt()).count { it } >= toPass }
+                        else if (!before) Text(stringResource(R.string.speed_to_pass, toPass), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center)
                         if (record) {
                             Text(
                                 stringResource(R.string.speed_new_best),
@@ -741,15 +723,29 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
                     if (session.missed.isNotEmpty()) Missed(session, round, reading)
                 }
             }
-            // Rejouer d'abord, tant qu'il y a de quoi faire mieux ; ensuite, la suite.
+            // Rejouer d'abord, tant que la manche n'est pas validée ; ensuite, la suite.
             val onward: Pair<Int, () -> Unit> = if (next != null && today < ENOUGH_FOR_TODAY) R.string.reading_end_next to { onNextLesson(next.id) } else R.string.speed_finish to onClose
-            val again = session.score < count * 3 / 4
+            val again = !session.passed && !before
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 LouraButton(stringResource(if (again) R.string.speed_again else onward.first), onClick = if (again) vm::start else onward.second, modifier = Modifier.fillMaxWidth())
                 QuietButton(onClick = if (again) onward.second else vm::start) { Text(stringResource(if (again) onward.first else R.string.speed_again)) }
             }
         }
         if (feast) Confetti(listOf(scheme.primary, colors.gold, colors.dialogue, colors.grammar, colors.correct, scheme.secondary), Modifier.fillMaxSize(), count = if (session.score == count) 150 else 70)
+    }
+}
+
+/** « Manche validée » : la coche arrive quand le score, qui monte, atteint ce qu'il faut ; sa place est gardée. */
+@Composable
+private fun Passed(reached: () -> Boolean) {
+    val there by remember { derivedStateOf(reached) }
+    val pop by animateFloatAsState(if (there) 1f else 0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium), label = "validée")
+    Row(
+        Modifier.padding(bottom = 14.dp).graphicsLayer { scaleX = 0.6f + 0.4f * pop; scaleY = 0.6f + 0.4f * pop; alpha = pop.coerceIn(0f, 1f) },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        CheckMark(28.dp, Color.White, Brand.Emerald)
+        Text(stringResource(R.string.speed_passed), style = MaterialTheme.typography.titleLarge, color = Color.White)
     }
 }
 

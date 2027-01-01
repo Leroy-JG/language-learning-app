@@ -43,7 +43,7 @@ private fun SessionKind.studyKind(screen: Screen?): StudyKind = when (this) {
 @Composable
 fun rememberStudyTimer(kind: SessionKind, screen: Screen?): Modifier = rememberStudyTimer(kind.studyKind(screen))
 
-/** Le temps passé dans « Lire l'arabe » : ses leçons comptent avec les leçons, ses cartes avec les révisions de vocabulaire. */
+/** Le temps passé dans « L'alphabet arabe » : ses leçons comptent avec les leçons, ses cartes avec les révisions de vocabulaire. */
 @Composable
 fun rememberReadingTimer(review: Boolean = false): Modifier = rememberStudyTimer(if (review) StudyKind.LETTERS else StudyKind.LESSONS)
 

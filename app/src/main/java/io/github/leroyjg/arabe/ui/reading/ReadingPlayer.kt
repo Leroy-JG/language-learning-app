@@ -68,11 +68,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.reading.AskScreen
 import io.github.leroyjg.arabe.reading.BuildScreen
 import io.github.leroyjg.arabe.reading.FormsScreen
@@ -102,9 +102,9 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 
 /** Ce qui reste d'une leçon terminée. */
-class LessonResult(val score: Double, val firstTryCorrect: Int, val exerciseCount: Int)
+class LessonResult(val score: Double, val firstTryCorrect: Int, val exerciseCount: Int, val bestStreak: Int)
 
-/** Une leçon du cours « Lire l'arabe » en cours ; elle survit à la rotation de l'écran. */
+/** Une leçon de « L'alphabet arabe » en cours ; elle survit à la rotation de l'écran. */
 class ReadingLessonViewModel(lesson: ReadingLesson, private val onFinished: (LessonResult) -> Unit) : ViewModel() {
     private val session = ReadingSession(lesson.screens)
 
@@ -146,7 +146,7 @@ class ReadingLessonViewModel(lesson: ReadingLesson, private val onFinished: (Les
         turn++
         screen = session.current
         if (session.finished && result == null) {
-            result = LessonResult(session.score, session.firstTryCorrect, session.exerciseCount).also(onFinished)
+            result = LessonResult(session.score, session.firstTryCorrect, session.exerciseCount, session.bestStreak).also(onFinished)
         }
     }
 }
@@ -168,7 +168,7 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
             }
             val vm: ReadingLessonViewModel = viewModel(key = "lire-$lessonId") {
                 ReadingLessonViewModel(lesson) { r ->
-                    container.progress.record(
+                    val finishedAt = container.progress.record(
                         activityId = lesson.id,
                         score = r.score,
                         firstTryCorrect = r.firstTryCorrect,
@@ -177,12 +177,12 @@ fun ReadingLessonScreen(lessonId: String, onClose: () -> Unit, onNextLesson: (St
                         passed = true,
                     )
                     container.review.afterReadingLesson(reading.course, lesson)
+                    container.badges.afterSession(SessionFacts(SessionFacts.Kind.LESSON, finishedAt, r.bestStreak))
                 }
             }
             DisposableEffect(vm.turn) { onDispose { reading.stop() } }
             if (vm.result != null) {
-                val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
-                LessonEnd(reading, lesson, completed.orEmpty() + lesson.id, onClose, onNextLesson)
+                LessonEnd(reading, lesson, rememberProgress(reading.course)?.done.orEmpty() + lesson.id, onClose, onNextLesson)
                 return@WithReading
             }
             LessonPlayer(vm, reading, remember(lessonId) { reading.course.metUpTo(lessonId) }, onClose)

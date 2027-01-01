@@ -7,16 +7,17 @@
     python3 tools/essai-telephone/essai.py lire      loura.apk [26|30]
     python3 tools/essai-telephone/essai.py hamza     loura.apk [26|30]    seulement la fin de « lire » : une fiche de lettre et son tracé
     python3 tools/essai-telephone/essai.py mot       loura.apk [26|30]    une leçon qui finit par un mot à écrire au doigt
-    python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « Lire l'arabe »
+    python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « L'alphabet arabe »
     python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 30, une seule fois après 3 h
     python3 tools/essai-telephone/essai.py manche    loura.apk [26|30]    une manche de 60 secondes : jouée, chronomètre au bout, rejouée, quittée en route
+    python3 tools/essai-telephone/essai.py maj       ancienne.apk nouvelle.apk [26|30]    une mise à jour par-dessus vingt leçons de l'alphabet
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
 
 26 = Android 8 (le plus ancien accepté), 30 = Android 11. « essayer » installe l'APK à neuf, ouvre la première leçon, écoute un mot
 jusqu'au bout, puis visite Réviser et Paramètres. Il s'arrête à la première erreur, avec une photo de l'écran dans essai-*.png.
 
-« lire » répond « Pas encore » à la question du départ, touche l'onglet Réviser encore fermé, joue toute la première leçon de « Lire l'arabe » (en traçant
+« lire » répond « Pas encore » à la question du départ, touche l'onglet Réviser encore fermé, joue toute la première leçon de « L'alphabet arabe » (en traçant
 vraiment la lettre, en l'écrivant cinq fois puis de mémoire : l'app doit la reconnaître, et refuser un gribouillis), revient le lendemain par la petite fenêtre du jour réviser ses cartes,
 passe aux cours par les Paramètres, revient, ouvre un schéma de la bouche (photo : bouche-*.png), puis trace la hamza d'un alif dans sa fiche (photos :
 hamza-*.png). Le parcours entier ne s'ouvre qu'après deux leçons : la seconde est inscrite d'office dans la base. Pour « Loura essai » (tools/version_essai.py) : LOURA_APP=io.github.leroyjg.arabe.essai.
@@ -24,7 +25,7 @@ hamza-*.png). Le parcours entier ne s'ouvre qu'après deux leçons : la seconde 
 « mot » joue la leçon 5 du premier chapitre : une erreur en route dans « Touche les syllabes… » (« Réussi, avec une erreur »), puis un mot entier écrit au doigt,
 jugé « Non » : les deux reviennent à la fin (photos : erreur-*.png, mot-*.png).
 
-« ecran » joue une leçon de « Lire l'arabe » jusqu'aux écrans demandés, et les photographie (ecran-*.png) : pour voir un écran nouveau en vrai. L'aperçu sur ordinateur ne suffit pas : le texte arabe
+« ecran » joue une leçon de « L'alphabet arabe » jusqu'aux écrans demandés, et les photographie (ecran-*.png) : pour voir un écran nouveau en vrai. L'aperçu sur ordinateur ne suffit pas : le texte arabe
 n'y est pas tout à fait à la même hauteur (le 30 décembre, une kasra sortait de sa case sur le téléphone, et pas dans l'aperçu).
 
 « pile » (Android 8, app déjà ouverte) touche ces textes l'un après l'autre et relève, après le dernier, ce que fait le fil de l'affichage
@@ -33,7 +34,10 @@ pendant 25 secondes : une fonction qui revient souvent fige l'écran. « nativeP
 « manche » joue « le bon son » du chapitre 3 : il lit la lettre au tableau et touche son son (et se trompe une fois), attend la fin des 60 secondes, compare le score, rejoue, et quitte en
 route : une manche quittée ne compte pas (photos : manche-*.png).
 
-« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « Lire l'arabe » (photos : jour-*.png).
+« maj » installe l'ancienne version, y inscrit vingt leçons, puis la nouvelle par-dessus : la progression et les badges sont là, et ceux que l'élève méritait déjà arrivent sans fenêtre (photos :
+maj-*.png). Dans tous les essais, un badge gagné en route est photographié (badge-*.png) et nommé.
+
+« jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « L'alphabet arabe » (photos : jour-*.png).
 
 Dans l'environnement du cloud, rien n'accélère le téléphone virtuel : il est dix à vingt fois plus lent qu'un vrai (démarrage en 2 minutes
 pour Android 8, huit pour Android 11 ; plus récent, c'est trop lourd). Une fenêtre « ne répond pas » y est donc normale ; un plantage, jamais.
@@ -144,6 +148,7 @@ class Essai:
     def __init__(self, telephone: Telephone):
         self.t = telephone
         self.debut = time.time()
+        self.badges: list[str] = []  # ceux qui se sont annoncés pendant l'essai
 
     def dire(self, message: str) -> None:
         print(f"[{time.time() - self.debut:4.0f} s] {message}", flush=True)
@@ -161,6 +166,8 @@ class Essai:
 
     def voir(self, *cherches: str, limite: float = 600, toucher: bool = False) -> list[str]:
         """Attend l'un des textes [cherches] (fermant au passage les fenêtres d'attente et de voix absente), et le touche."""
+        # Comme l'écran lu, sans espaces insécables : un titre pris dans le contenu en a, et ne se trouverait jamais.
+        cherches = tuple(c.replace("\u00a0", " ") for c in cherches)
         fin = time.time() + limite
         while time.time() < fin:
             self.sans_plantage()
@@ -168,6 +175,12 @@ class Essai:
             passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge"}
             for bouton, raison in passer.items():
                 if any(raison in texte for texte, _, _ in ecran):
+                    if raison == "Nouveau badge":
+                        # Une photo de chaque badge gagné en route, et son nom : le texte qui suit « Nouveau badge ! ».
+                        noms = [texte for texte, _, _ in ecran]
+                        self.badges += [next((n for n in noms[i + 1:] if n), "?") for i, n in enumerate(noms) if raison in n][:1]
+                        Path(f"badge-{len(self.badges)}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+                        self.dire(f"nouveau badge : {self.badges[-1]}")
                     self.toucher(ecran, bouton)
                     ecran = []
             for cherche in cherches:
@@ -227,6 +240,44 @@ class Essai:
         self.voir("Fermer", toucher=True)
         self.voir("Quitter", toucher=True)
         self.onglets()
+
+    def maj(self, ancien: str, nouveau: str) -> None:
+        """Une nouvelle version par-dessus l'ancienne : rien n'est perdu, et ce que l'élève a déjà mérité arrive dans « Mes badges » sans fenêtre (photos : maj-*.png)."""
+        def gagnes() -> tuple[dict, list]:
+            fichier = self.t.adb("exec-out", f"cat /data/data/{APP}/shared_prefs/badges.xml").decode("utf-8")
+            texte = next((e.text for e in ET.fromstring(fichier) if e.get("name") == "badges"), "{}")
+            lu = json.loads(texte or "{}")
+            return lu.get("earned", {}), lu.get("pending", [])
+
+        self.installer(ancien)
+        self.voir("Pas encore", toucher=True)
+        self.voir("Ta première lettre")
+        lecons = [l["id"] for n in range(1, 11) for l in json.loads((RACINE / f"app/src/main/assets/content/lire/c{n:02d}.json").read_text(encoding="utf-8"))["lessons"]]
+        self.inscrire(*lecons[:20])
+        time.sleep(10)
+        avant, _ = gagnes()
+        self.dire(f"avant : {len(avant)} badge(s) {sorted(avant)}")
+        self.t.adb("push", nouveau, "/data/local/tmp/loura.apk", attente=900)
+        if "Success" not in self.t.sh("pm install -r /data/local/tmp/loura.apk; rm /data/local/tmp/loura.apk", attente=900):
+            self.echec("la nouvelle version ne s'installe pas par-dessus l'ancienne")
+        self.t.sh(OUVRIR)
+        self.voir("Ta prochaine étape", "La révision du jour")
+        self.dire("la nouvelle version s'ouvre, la progression est là")
+        time.sleep(20)
+        apres, annonces = gagnes()
+        self.dire(f"après : {len(apres)} badge(s) {sorted(apres)}")
+        if not set(avant) <= set(apres):
+            self.echec(f"badges perdus : {set(avant) - set(apres)}")
+        ecran = [texte for texte, _, _ in self.t.ecran()]
+        if annonces or self.badges or any("Nouveau badge" in texte for texte in ecran):
+            self.echec(f"le rattrapage devait se faire sans fenêtre : {annonces} {self.badges}")
+        Path(f"maj-accueil-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+        self.voir("Mes badges", toucher=True)
+        self.voir("Gagnés" if apres else "À gagner")
+        time.sleep(3)
+        Path(f"maj-badges-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+        self.sans_plantage()
+        print("TOUT VA BIEN")
 
     def onglets(self) -> None:
         self.voir("Ta série de jours de leçons", toucher=True)
@@ -685,7 +736,11 @@ class Essai:
         photo(3)
         if str(justes) not in ecran or "sur 20" not in ecran or "À réentendre" not in ecran:
             self.echec(f"score attendu : {justes} sur 20 ; écran : {ecran}")
-        self.dire(f"temps écoulé : {justes} sur 20")
+        # Validée à 12 bonnes réponses quand la lettre s'affiche, à 8 quand il faut écouter.
+        seuil = 12 if lecons[ids.index(id_)]["round"]["game"] == "sound" else 8
+        if f"Il faut {seuil} bonnes réponses pour valider la manche." not in ecran or "Manche validée" in ecran:
+            self.echec(f"la manche n'est pas validée, et l'écran doit le dire : {ecran}")
+        self.dire(f"temps écoulé : {justes} sur 20, pas encore validée")
         self.voir("Rejouer", toucher=True)
         premiere = repondre(True, None)
         self.voir("Fermer", toucher=True)
@@ -696,9 +751,10 @@ class Essai:
         self.voir("Quitter", toucher=True)
         self.voir("Ta prochaine étape")
         base = f"/data/data/{APP}/databases/progression.db"
-        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count FROM activity_result WHERE activity_id = '{id_}';\"").split()
-        if faites != [f"{justes}|20"]:
-            self.echec(f"une seule manche doit compter, {justes} sur 20 : {faites}")
+        faites = self.t.sh(f"sqlite3 {base} \"SELECT first_try_correct, exercise_count, passed FROM activity_result WHERE activity_id = '{id_}';\"").split()
+        if faites != [f"{justes}|20|0"]:
+            self.echec(f"une seule manche doit compter, {justes} sur 20, pas validée : {faites}")
+        self.voir(lecons[ids.index(id_)]["title"])  # pas validée, elle reste la prochaine étape
         self.sans_plantage()
         print("TOUT VA BIEN")
 
@@ -768,7 +824,7 @@ class Essai:
         self.t.sh(f"date 03{jour:02}{heure}2027.00; am broadcast -a android.intent.action.TIME_SET > /dev/null")
 
     def jour(self, cours: str, lettre: str) -> None:
-        """La journée va de 3 h à 3 h : la fenêtre du jour, dans les cours puis dans « Lire l'arabe »."""
+        """La journée va de 3 h à 3 h : la fenêtre du jour, dans les cours puis dans « L'alphabet arabe »."""
         fenetre = ("Révisons ce qu'on a vu la dernière fois", "Révisons ce qu'on a vu les dernières fois")
         dossier = f"/data/data/{APP}"
         self.t.adb("root")
@@ -870,6 +926,8 @@ def main() -> None:
         essai.voir("Pas encore", toucher=True)
         essai.voir("Ta première lettre")
         essai.manche()
+    elif ordre == "maj":
+        Essai(Telephone(version)).maj(*[r for r in reste if r.endswith(".apk")])
     elif ordre == "jour":
         essai = Essai(Telephone(version))
         essai.installer(next(r for r in reste if r not in IMAGES))

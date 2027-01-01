@@ -9,6 +9,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -20,9 +24,10 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
-/** Tailles essayées pour faire tenir un texte : de la sienne à 60 %, par petits pas. */
-private val FIT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f)
+/** Tailles essayées pour faire tenir un texte : de la sienne à 50 %, par petits pas. Les deux dernières ne servent qu'avec un très gros texte. */
+private val FIT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f, 0.55f, 0.5f)
 
 /** Sous cette échelle, un texte qui a une forme courte prend plutôt sa forme courte. */
 private const val SHORT_FROM = 0.8f
@@ -78,13 +83,13 @@ fun ArabicCell(
 ) {
     val prefs = LocalReadingPrefs.current
     val shown = AnnotatedString(displayArabic(text, prefs.hideHarakat))
-    CellText(shown, arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
+    CellText(shown, arabicStyle(prefs.arabicSize(size)).copy(textAlign = TextAlign.Center, fontWeight = fontWeight), width, modifier, color)
 }
 
 /** Comme [ArabicCell], pour une traduction. */
 @Composable
 fun FrenchCell(text: String, width: Int, style: TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
-    val shown = rememberRichText(text)
+    val shown = rememberRichText(text, style.fontSize)
     CellText(shown, richTextStyle(shown, style, TextAlign.Center), width, modifier, color)
 }
 
@@ -107,7 +112,7 @@ fun FitArabicText(
 ) {
     val prefs = LocalReadingPrefs.current
     val shown = displayArabic(text, prefs.hideHarakat && !keepHarakat)
-    val style = arabicStyle(size * prefs.arabicScale).copy(textAlign = TextAlign.Center, fontWeight = fontWeight)
+    val style = arabicStyle(prefs.arabicSize(size)).copy(textAlign = TextAlign.Center, fontWeight = fontWeight)
     FitText(remember(shown) { AnnotatedString(shown) }, style, modifier, color)
 }
 
@@ -120,7 +125,7 @@ fun FitRichText(
     color: Color = Color.Unspecified,
     keepHarakat: Boolean = false,
 ) {
-    val annotated = rememberRichText(text, keepHarakat)
+    val annotated = rememberRichText(text, style.fontSize, keepHarakat)
     FitText(annotated, richTextStyle(annotated, style, TextAlign.Center), modifier, color)
 }
 
@@ -147,5 +152,20 @@ fun OneLineText(text: String, style: TextStyle, modifier: Modifier = Modifier, c
             softWrap = false,
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/** Rapetisse ce texte s'il faut, pour que son mot le plus long tienne sur une ligne. Sa ligne d'écriture reste connue de qui le place. */
+fun Modifier.shrinkToFit(): Modifier = layout { text, constraints ->
+    val word = text.minIntrinsicWidth(Constraints.Infinity)
+    val scale = if (constraints.hasBoundedWidth && word > constraints.maxWidth) constraints.maxWidth / word.toFloat() else 1f
+    val placed = text.measure(if (scale == 1f) constraints else Constraints(maxWidth = word))
+    val line = if (scale == 1f) emptyMap() else mapOf<AlignmentLine, Int>(FirstBaseline to (placed[FirstBaseline] * scale).roundToInt())
+    layout((placed.width * scale).roundToInt(), (placed.height * scale).roundToInt(), line) {
+        if (scale == 1f) placed.place(0, 0) else placed.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
     }
 }

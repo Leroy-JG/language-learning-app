@@ -1,7 +1,7 @@
 # Badges — plan et état (codés le 15 décembre)
 
-> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (178 badges dont
-> 33 secrets), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
+> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (186 badges dont
+> 33 secrets : 178 le 15 décembre, huit de plus le 1er janvier avec « L'alphabet arabe », § 11), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
 ## 1. Décisions de l'utilisateur (14 décembre)
@@ -28,9 +28,10 @@
 **Les écrans**
 - **Accès** : un bouton « Mes badges » dans la barre du haut de l'écran Apprendre, **à la place du drapeau
   « Signaler un problème »**, retiré de cet écran (il reste dans chaque séance et dans Paramètres).
+  Dans « L'alphabet arabe » aussi (demande du 1er janvier), sauf à la toute première ouverture, où l'écran ne montre que la première lettre.
 - **« Mes badges »** : chaque badge montre son dessin et son titre. En haut, les badges gagnés, du plus rare au
   moins rare, puis par ordre alphabétique dans un même niveau. En bas, les badges à gagner, en gris, du moins
-  rare au plus rare (puis par ordre alphabétique).
+  rare au plus rare (puis par ordre alphabétique) ; d'abord ceux du cursus ouvert, puis « À gagner dans les cours » ou « À gagner dans « L'alphabet arabe » ».
 - **Les badges secrets n'apparaissent pas du tout** tant qu'ils ne sont pas gagnés (ni en gris, ni en « ? »).
 - **Fenêtre d'un badge** (au toucher) : grand dessin, titre, niveau (le nom seul : « Or », **pas** « niveau 3 sur
   6 »), ce qu'est le badge et comment on le gagne, **date d'obtention**. Un badge secret gagné porte la mention
@@ -67,14 +68,14 @@
 
 | N° | Niveau | Couleur | Badges (catalogue § 4) |
 |---|---|---|---|
-| 1 | Bronze | brun cuivré | 32 |
-| 2 | Argent | gris clair | 31 |
-| 3 | Or | jaune doré | 31 |
-| 4 | Platine | blanc lavande | 34 |
-| 5 | Diamant | blanc bleuté | 30 |
+| 1 | Bronze | brun cuivré | 34 |
+| 2 | Argent | gris clair | 32 |
+| 3 | Or | jaune doré | 33 |
+| 4 | Platine | blanc lavande | 36 |
+| 5 | Diamant | blanc bleuté | 31 |
 | 6 | Émeraude | vert de Loura (secrets seulement) | 20 |
 
-## 4. Le catalogue (178 badges, dont 33 secrets)
+## 4. Le catalogue (186 badges, dont 33 secrets)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
@@ -153,7 +154,7 @@ mois, 3 défis par mois, 10 dialogues par mois, environ 180 mots et 80 points de
 | Diamant | environ 1 an |
 | Émeraude | au-delà, exceptionnel (secret) |
 
-Cas particulier, la **maîtrise** : un mot n'est « solide » que si la révision espacée le juge retenu pour au
+Cas particulier, la **maîtrise** : un mot n'est « solide » (« Acquis », dans l'app) que si la révision espacée le juge retenu pour au
 moins 21 jours (stabilité FSRS ≥ 21 jours et probabilité de s'en souvenir ≥ 85 %). Un mot appris sans faute
 revient 3 jours plus tard, puis 11 jours après ; s'il est retrouvé les deux fois, il devient solide : environ
 deux semaines et deux révisions réussies. Le premier badge de maîtrise arrive donc au bout de deux semaines
@@ -217,12 +218,12 @@ _Revenir souvent, même un peu._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Mission accomplie** | Terminer pour la première fois les révisions de vocabulaire du jour |
-| Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Or | **Routine** ⏱ | Terminer 30 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Platine | **Discipline** ⏱ | Terminer 75 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Diamant | **Pilier** ⏱ | Terminer 150 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Émeraude | **Inébranlable** 🔒 secret ⏱ | Terminer 300 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Bronze | **Mission accomplie** | Terminer pour la première fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » |
+| Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée) |
+| Or | **Routine** ⏱ | Terminer 30 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée) |
+| Platine | **Discipline** ⏱ | Terminer 75 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée) |
+| Diamant | **Pilier** ⏱ | Terminer 150 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée) |
+| Émeraude | **Inébranlable** 🔒 secret ⏱ | Terminer 300 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée) |
 
 **Badges uniques**
 
@@ -249,7 +250,7 @@ _Avancer dans les cours._
 | Or | **Livre** | 20 chapitres terminés, tous cours confondus |
 | Platine | **Rayonnage** | 50 chapitres terminés, tous cours confondus |
 | Diamant | **Bibliothèque** | 100 chapitres terminés, tous cours confondus |
-| Émeraude | **Académie** 🔒 secret | Tous les chapitres de l'app terminés |
+| Émeraude | **Académie** 🔒 secret | Tous les chapitres des sept cours terminés |
 
 **Leçons terminées** (icône : écriture, icône qui évolue d'un badge à l'autre)
 
@@ -386,45 +387,45 @@ _Ce que la mémoire retient vraiment._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Premiers mots** | 10 mots au niveau « solide » en révision |
-| Argent | **Petit lexique** | 100 mots au niveau « solide » en révision |
-| Or | **Dictionnaire de poche** | 300 mots au niveau « solide » en révision |
-| Platine | **Mille mots** | 1 000 mots au niveau « solide » en révision |
-| Diamant | **Grand dictionnaire** | 2 000 mots au niveau « solide » en révision |
-| Émeraude | **Trésor des mots** 🔒 secret | 2 500 mots au niveau « solide » en révision |
+| Bronze | **Premiers mots** | 10 mots au niveau « Acquis » en révision |
+| Argent | **Petit lexique** | 100 mots au niveau « Acquis » en révision |
+| Or | **Dictionnaire de poche** | 300 mots au niveau « Acquis » en révision |
+| Platine | **Mille mots** | 1 000 mots au niveau « Acquis » en révision |
+| Diamant | **Grand dictionnaire** | 2 000 mots au niveau « Acquis » en révision |
+| Émeraude | **Trésor des mots** 🔒 secret | 2 500 mots au niveau « Acquis » en révision |
 
 **Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Première pierre** | 10 points de grammaire au niveau « solide » |
-| Argent | **Fondations** | 50 points de grammaire au niveau « solide » |
-| Or | **Murs** | 150 points de grammaire au niveau « solide » |
-| Platine | **Maison** | 300 points de grammaire au niveau « solide » |
-| Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
-| Émeraude | **Citadelle** 🔒 secret | 900 points de grammaire au niveau « solide » |
+| Bronze | **Première pierre** | 10 points de grammaire au niveau « Acquis » |
+| Argent | **Fondations** | 50 points de grammaire au niveau « Acquis » |
+| Or | **Murs** | 150 points de grammaire au niveau « Acquis » |
+| Platine | **Maison** | 300 points de grammaire au niveau « Acquis » |
+| Diamant | **Palais** | 600 points de grammaire au niveau « Acquis » |
+| Émeraude | **Citadelle** 🔒 secret | 900 points de grammaire au niveau « Acquis » |
 
 **Reconquête** (icône : bouclier, même icône pour les six, **nouveau**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Retrouvailles** | 5 mots oubliés puis redevenus « solides » |
-| Argent | **Tenace** | 25 mots oubliés puis redevenus « solides » |
-| Or | **Obstiné** | 100 mots oubliés puis redevenus « solides » |
-| Platine | **Increvable** | 250 mots oubliés puis redevenus « solides » |
-| Diamant | **Inoxydable** | 500 mots oubliés puis redevenus « solides » |
-| Émeraude | **Indestructible** 🔒 secret | 1 000 mots oubliés puis redevenus « solides » |
+| Bronze | **Retrouvailles** | 5 mots oubliés puis revenus au niveau « Acquis » |
+| Argent | **Tenace** | 25 mots oubliés puis revenus au niveau « Acquis » |
+| Or | **Obstiné** | 100 mots oubliés puis revenus au niveau « Acquis » |
+| Platine | **Increvable** | 250 mots oubliés puis revenus au niveau « Acquis » |
+| Diamant | **Inoxydable** | 500 mots oubliés puis revenus au niveau « Acquis » |
+| Émeraude | **Indestructible** 🔒 secret | 1 000 mots oubliés puis revenus au niveau « Acquis » |
 
 **Cartes révisées** (icône : paquet, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Premières cartes** | 50 cartes révisées au total (mots et points de grammaire) |
-| Argent | **Bonne mémoire** | 500 cartes révisées au total (mots et points de grammaire) |
-| Or | **Mémoire fidèle** | 2 000 cartes révisées au total (mots et points de grammaire) |
-| Platine | **Mémoire solide** | 5 000 cartes révisées au total (mots et points de grammaire) |
-| Diamant | **Mémoire d'éléphant** | 10 000 cartes révisées au total (mots et points de grammaire) |
-| Émeraude | **Mémoire infinie** 🔒 secret | 20 000 cartes révisées au total (mots et points de grammaire) |
+| Bronze | **Premières cartes** | 50 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
+| Argent | **Bonne mémoire** | 500 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
+| Or | **Mémoire fidèle** | 2 000 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
+| Platine | **Mémoire solide** | 5 000 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
+| Diamant | **Mémoire d'éléphant** | 10 000 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
+| Émeraude | **Mémoire infinie** 🔒 secret | 20 000 cartes révisées au total (mots, grammaire, conjugaison, lettres) |
 
 **Sans faute** (icône : cible, même icône pour les six)
 
@@ -441,7 +442,7 @@ _Ce que la mémoire retient vraiment._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Diamant | **Le matn par cœur** 🔒 secret *(nouveau)* | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
+| Diamant | **Le matn par cœur** 🔒 secret *(nouveau)* | Les 46 passages du matn d'Al-Ajroumiya au niveau « Acquis » |
 
 
 ### Premières fois
@@ -475,7 +476,7 @@ _Des exploits ponctuels, plus ou moins rares._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **On se relève** | Réussir une leçon ou un défi qu'on avait raté |
+| Bronze | **On se relève** | Réussir une leçon, une manche de « L'alphabet arabe » ou un défi qu'on avait raté |
 | Bronze | **Encore une fois** | Refaire une leçon déjà réussie |
 | Argent | **Week-end studieux** ⏱ | Faire une leçon le samedi et le dimanche d'un même week-end |
 | Argent | **Révision parfaite** | Terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots) |
@@ -534,13 +535,31 @@ _Les badges des badges._
 | Or | **Grande collection** | 40 badges gagnés |
 | Platine | **Musée** | 60 badges gagnés |
 | Diamant | **Trésor royal** | 80 badges gagnés |
-| Émeraude | **Cabinet des merveilles** 🔒 secret | Gagner tous les autres badges qui ne sont pas secrets |
+| Émeraude | **Cabinet des merveilles** 🔒 secret | Gagner tous les autres badges qui ne sont pas secrets, sans compter ceux de « L'alphabet arabe » |
 
 **Badges uniques**
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Platine | **Famille au complet** *(nouveau)* | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
+
+
+### L'alphabet arabe
+
+_Apprendre à lire, de la première lettre aux premières phrases._
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Premiers mots lus** | Terminer le chapitre 1 de « L'alphabet arabe » |
+| Bronze | **Premier sablier** | Valider sa première manche de 60 secondes, dans « L'alphabet arabe » |
+| Argent | **La moitié de l'alphabet** | 14 lettres vues sur 28, dans « L'alphabet arabe » |
+| Or | **L'alphabet entier** | Les 28 lettres vues, dans « L'alphabet arabe » |
+| Or | **Vingt sur vingt** | Répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe » |
+| Platine | **Je sais lire !** | Terminer les 72 leçons de « L'alphabet arabe » |
+| Platine | **Tous les sabliers** | Valider les 27 manches de 60 secondes de « L'alphabet arabe » |
+| Diamant | **L'alphabet par cœur** | Remplir en révisant la jauge de chacune des 28 lettres, dans « L'alphabet arabe » |
 
 ## 5. Ce que l'app sait déjà mesurer
 
@@ -685,9 +704,9 @@ reflet, icône à peine visible.
 
 - **Catalogue** : `tools/badges_catalogue.py` (source unique) écrit `app/src/main/assets/badges/catalogue.json`
   (`python3 tools/badges_catalogue.py app`) : identifiants stables, noms, conditions, niveaux, secrets, note
-  d'horloge, icône, mesure et seuil, et le **périmètre figé** des sept cours d'aujourd'hui (§ 6 quater).
-- **Icônes** : `tools/icones_badges.js` ; `node tools/centrer_icones_badges.js` puis `node tools/icones_badges.js --app`
-  écrivent `assets/badges/icones.json` (tracés avec leurs matrices, centrage compris).
+  d'horloge, icône, mesure et seuil, lieu (`alphabet`, `partout` ; rien : les cours), et le **périmètre figé** des sept cours d'aujourd'hui (§ 6 quater).
+- **Icônes** : `tools/icones_badges.js` (et `tools/icones_badges_alphabet.py` pour celles qui portent de vraies lettres) ; `node tools/centrer_icones_badges.js` puis
+  `node tools/icones_badges.js --app` écrivent `assets/badges/icones.json` (tracés avec leurs matrices, centrage compris). Deux badges du même métal n'ont jamais la même icône (test).
 - **core** (`badges/`) : `BadgeCatalog`, `CivilDate` (calendrier sans `java.time`), `SessionRecord`, `BadgeCounters`,
   `CardFacts`, `BadgeEvaluator` (rejeu de l'historique jour par jour : chaque badge est daté du jour où sa condition a
   été remplie ; cartes et compteurs datés du jour du calcul ; collection en dernier) ; tests `BadgeTest.kt`.
@@ -700,4 +719,43 @@ reflet, icône à peine visible.
   `FileProvider` (`res/xml/partage.xml`, autorité `…partage`)) ; bouton « Mes badges » (petite pièce d'or) à la place du
   drapeau dans Apprendre.
 - **Premier lancement** : tous les badges déjà mérités sont attribués en silence ; ensuite chaque nouveau badge est
-  annoncé, sauf un badge ajouté au catalogue dans une version future (attribué en silence la première fois).
+  annoncé. Après une mise à jour qui ajoute des badges, le premier calcul, fait à l'ouverture, est encore tout en silence.
+
+## 11. « L'alphabet arabe » (codé le 1er janvier)
+
+Demande de l'utilisateur : des badges pour encourager dans le cursus de l'alphabet, mais pertinents, « parce qu'on a déjà beaucoup de badges ». Il a validé la proposition (« Oui, fais ces huit badges et compte aussi les
+existants ») avec trois précisions : une description plus précise pour « Vingt sur vingt » ; dire dans les descriptions que cela se passe dans ce cursus, quand c'est pertinent ; et un autre nom que « Lire l'arabe », choisi
+par lui : **« L'alphabet arabe »**.
+
+**Avant** : une leçon de l'alphabet était inconnue de `BadgeEvaluator`, elle comptait comme un jour, pas comme une leçon. Un débutant gagnait dix-huit badges en 24 jours, tous pour sa régularité, aucun le premier jour.
+
+**1. Ses huit badges** (`lieu` « alphabet ») :
+
+| Badge | Niveau | Comment | Identifiant | Simulation, trois leçons par jour |
+|---|---|---|---|---|
+| Premiers mots lus | Bronze | terminer le chapitre 1 (`بَابٌ`, `لَبَنٌ`) | `lire-chapitre-1` | jour 3 |
+| Premier sablier | Bronze | valider sa première manche de 60 secondes | `lire-manches-1` | jour 6 |
+| La moitié de l'alphabet | Argent | 14 lettres vues sur 28 | `lire-lettres-14` | jour 8 |
+| L'alphabet entier | Or | les 28 lettres vues | `lire-lettres-28` | jour 19 |
+| Vingt sur vingt | Or | répondre juste aux 20 questions d'une manche | `lire-manche-parfaite` | |
+| Je sais lire ! | Platine | terminer les 72 leçons | `lire-lecons-72` | jour 24 |
+| Tous les sabliers | Platine | valider les 27 manches | `lire-manches-27` | |
+| L'alphabet par cœur | Diamant | remplir en révisant la jauge de chacune des 28 lettres | `lire-acquises-28` | jour 56 à 98 |
+
+« L'alphabet par cœur » compte chaque lettre **une fois pour toutes**, le jour où sa jauge est pleine (`BadgeCounters.strongLetters`). Les exiger pleines toutes le même jour était presque impossible : avec 90 % de bonnes
+réponses, 196 à 329 jours, et parfois jamais en 420 jours ; une par une, 78 à 108 jours.
+
+**2. Ses leçons comptent dans les badges qui existent** (`lieu` « partout ») : « Le début de l'aventure », leçons et chapitres terminés, « Dans le mille » et sa famille, « Dix à la suite », « Chapitre parfait », « Bilan parfait »,
+« Journée bien remplie », « Encore une fois », « Accroche-toi » ; une manche ratée puis validée, « On se relève » ; finir la révision du jour des lettres, « Mission accomplie » et sa famille ; les bonnes réponses d'affilée, « Sur ta
+lancée ». Une règle simple : si la description d'un badge, lue par un élève de l'alphabet, dit ce qu'il vient de faire, il l'a. **Une manche n'est pas une leçon** : elle ne compte que dans ses propres badges, « On se relève » et la
+régularité.
+
+**3. Aucun badge des cours n'est devenu plus difficile** (§ 6 quater) : « Tous les chapitres » reste ceux des sept cours, et « Cabinet des merveilles » ne demande pas les badges de l'alphabet ; leurs descriptions le disent.
+
+**4. « Mes badges »** montre d'abord ce qui se gagne dans le cursus ouvert ; le reste vient ensuite, sous son propre titre.
+
+**Dans le code** : `BadgeEvaluator` reçoit le cours des lettres (`ReadingCourse`) ; une manche est validée par son score, car les versions 1027 à 1030 enregistraient comme réussie toute manche jouée. Les séances de l'alphabet passent
+par `BadgeRepository.afterSession`, comme les autres : heure fiable, missions, enchaînements. L'alphabet se lit après les cours au démarrage : le calcul l'attend (`ContentRepository.awaitReading`), sinon le rattrapage en silence
+serait annoncé. Contrôles : `BadgeTest` ; écrans : `run.sh lire-badges:n40`, `:cours:fin`, `:id=lire-manches-1`, `:neuf`.
+
+**Corrigé au passage** : 19 descriptions parlaient du niveau « solide », que l'app appelle « Acquis ».

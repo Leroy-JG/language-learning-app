@@ -31,10 +31,23 @@ FEMMES = {f"f{i}": f"f{i}" for i in range(1, 15)}
 # Personnages qui reviennent souvent : une voix fixe (les autres : une voix tirée de leur nom).
 FIXES = {
     "Le professeur": "m1", "L'enseignant": "m1", "Le nouvel enseignant": "m1",
-    "Ḥāmid": "m2", "ʿAlī": "m3", "Aḥmad": "m4", "Ibrāhīm": "m5", "Muḥammad": "m6",
+    "Ḥâmid": "m2", "ʿAlî": "m3", "Aḥmad": "m4", "Ibrâhîm": "m5", "Mouḥammad": "m6",
     "Le narrateur": "m7", "Le récit": "m7", "Récit": "m7",
-    "Yāsir": "m9", "Saʿīd": "m10", "Le surveillant": "m8", "Hishām": "m11",
-    "Maryam": "f1", "Suʿād": "f2", "Āmina": "f3",
+    "Yâssir": "m9", "Saʿîd": "m10", "Le surveillant": "m8", "Hichâm": "m11",
+    "Maryam": "f1", "Souʿâd": "f2", "Âmina": "f3",
+    # Les autres personnages déjà entendus gardent leur voix (elle était tirée de leur nom, avant que les prénoms s'écrivent à la française).
+    "Aboû Bakr": "m16", "Al-Barâʾ": "m15", "Al-Ḥassane": "m3", "Al-Ḥârith": "m13", "An-Nouʿmâne": "m6", "Aïyoûb": "m13",
+    "Bachîr": "m10", "Barâʾ": "m8", "Bilâl": "m8", "Chouʿaïb": "m1", "Châh": "m8", "Djamâl": "m5", "Djaʿfar": "m2", "Djâbir": "m14",
+    "Faïṣṣal": "m12", "Ghâlib": "m11", "Houmâyoûne": "m4", "Hâchim": "m11", "Hâroûne": "m12", "Idrîss": "m5", "Isḥâq": "m13",
+    "Khâlid": "m6", "Laïlâ": "f13", "Le père d'Ibrâhîm": "m15", "Mahdî": "m7", "Manṣoûr": "m15", "Marwâne": "m12", "Masʿoûd": "m1",
+    "Maʿdîkarib": "m11", "Maḥmoûd": "m10", "Moudjâhid": "m3", "Moukhtâr": "m2", "Mouʿâwiya": "m11", "Mouṣṭafâ": "m11",
+    "Moûssâ": "m12", "Mâdjid": "m16", "Mâlik": "m13", "Nouʿmâne": "m12", "Noûḥ": "m16", "Nâʾif": "m12", "Oumm Aḥmad": "f3",
+    "Oussâma": "m5", "Salmâ": "f8", "Yazîd": "m9", "Yaʿqoûb": "m9", "Yaḥyâ": "m12", "Yoûnouss": "m10", "Yoûssouf": "m6",
+    "Zakariyyâ": "m15", "Zaïd": "m1", "Zaïnab": "f5", "Zoubaïr": "m5", "Zouhaïr": "m13", "al-Ḥassane": "m15", "al-Ḥoussaïne": "m1",
+    "az-Zoubaïr": "m3", "Âdam": "m1", "ʿAbbâss": "m10", "ʿAbd Allâh": "m12", "ʿAbd al-Hâdî": "m2", "ʿAbd ar-Razzâq": "m11",
+    "ʿAbd ar-Raḥmâne": "m12", "ʿAbd as-Salâm": "m3", "ʿAdnâne": "m14", "ʿAmmâr": "m8", "ʿOubaïd": "m1", "ʿOubaïd Allâh": "m3",
+    "ʿOukkâcha": "m4", "ʿOukâcha": "m11", "ʿOumar": "m15", "ʿOuthmâne": "m10", "ʿÂrif": "m13", "ʿÂʾicha": "f9", "Ḥassane": "m15",
+    "Ḥoussaïne": "m15", "Ḥâmid et ʿAbbâss": "m3", "Ḥârith": "m3",
 }
 
 

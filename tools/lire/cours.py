@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Écrit le contenu du cours « Lire l'arabe » : lettres.json, c01.json … c10.json et mots.json (docs/alphabet.md).
+"""Écrit le contenu du cours « L'alphabet arabe » : lettres.json, c01.json … c10.json et mots.json (docs/alphabet.md).
 
     python3 tools/lire/cours.py            écrit et contrôle
     python3 tools/lire/cours.py --texte F  écrit en plus tout le cours en clair dans le fichier F, pour la relecture

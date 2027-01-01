@@ -58,4 +58,16 @@ class TableColumnsTest {
         assertTrue(plan.scrolls)
         assertTrue(plan.total > 350f)
     }
+
+    @Test
+    fun `de grands mots passent seulement s'ils ne coutent rien au reste`() {
+        fun table(word: Float) = plan(List(4) { word }, List(4) { word }, available = 360f)
+        val before = table(70f)
+        assertTrue(table(73f).asReadableAs(before), "la place est la")
+        assertFalse(table(80f).asReadableAs(before), "tout le tableau rapetisserait")
+        val small = table(88f)
+        assertTrue(small.scale < 1f && table(88.5f).asReadableAs(small), "deja plus petit, et pas davantage")
+        assertFalse(table(100f).asReadableAs(small), "marges plus etroites")
+        assertFalse(table(200f).asReadableAs(table(200f)), "il defilerait")
+    }
 }
