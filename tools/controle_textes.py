@@ -24,11 +24,11 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 10. Longueur : une bonne réponse une fois et demie plus longue que toutes les autres se devine sans réfléchir. Le détail va dans
    l'explication, ou une mauvaise réponse est étoffée (en restant clairement fausse). Un millier de questions corrigées le 26 décembre. La
    dernière ligne mesure l'astuce « cliquer sur la plus longue » : elle gagnait 60 % des questions, elle ne doit plus dépasser la moitié.
-11. Intentions (« Lire l'arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
+11. Intentions (« L'alphabet arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
    vit, il ne s'écrit pas. Ni « une par une », ni « prends ton temps », ni annonce de la suite (« Ensuite : … », « tu la verras plus tard »).
    Règle de l'utilisateur, 28 décembre, « pour tout le temps ».
 12. Mots arabes en lettres latines, prénoms et noms propres compris : écrits pour qu'un Français les lise juste, « kitâboune », « -oune », « soukoûn »,
-    « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « Lire l'arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
+    « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « L'alphabet arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
     (règle de l'utilisateur, 31 décembre et 1er janvier). Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
     garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
 """

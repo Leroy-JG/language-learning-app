@@ -40,7 +40,7 @@ class AppContainer(context: Context) {
     val studyTime: StudyTimeStore by lazy { StudyTimeStore(context) }
     val dailyReview: DailyReviewStore by lazy { DailyReviewStore(context) }
     val badgeStore: BadgeStore by lazy { BadgeStore(context) }
-    val badges: BadgeRepository by lazy { BadgeRepository(context.applicationContext, progress, review, settings, dailyReview, badgeStore) }
+    val badges: BadgeRepository by lazy { BadgeRepository(context.applicationContext, progress, review, settings, dailyReview, badgeStore, content::awaitReading) }
     val backup: BackupManager by lazy { BackupManager(progress.dao, review.dao, studyTime, dailyReview, badgeStore) }
     private val player = lazy { AudioPlayer(context) }
     val audio: AudioPlayer by player

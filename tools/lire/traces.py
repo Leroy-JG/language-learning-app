@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le tracé de chaque lettre, dans l'ordre et dans le sens où on l'écrit, pour le cours « Lire l'arabe » (docs/alphabet.md).
+"""Le tracé de chaque lettre, dans l'ordre et dans le sens où on l'écrit, pour le cours « L'alphabet arabe » (docs/alphabet.md).
 
     python3 tools/lire/traces.py              écrit app/src/main/assets/content/lire/traces.json
     python3 tools/lire/traces.py --planches D  dessine en plus chaque tracé (départ, numéros, flèches), à contrôler à l'œil

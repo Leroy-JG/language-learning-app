@@ -65,7 +65,7 @@ data class BackupStudyDay(
     val grammarMillis: Long,
     /** Absent des sauvegardes faites avant l'entraînement de conjugaison. */
     val conjugationMillis: Long = 0,
-    /** Absent des sauvegardes faites avant « Lire l'arabe ». */
+    /** Absent des sauvegardes faites avant « L'alphabet arabe ». */
     val lettersMillis: Long = 0,
 )
 

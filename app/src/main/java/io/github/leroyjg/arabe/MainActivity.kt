@@ -113,7 +113,7 @@ internal data object MainRoute
 @Serializable
 internal data class ActivityRoute(val activityId: String, val fromReview: Boolean = false)
 
-/** Une leçon de « Lire l'arabe ». */
+/** Une leçon de « L'alphabet arabe ». */
 @Serializable
 internal data class ReadingLessonRoute(val lessonId: String)
 

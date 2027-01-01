@@ -1,4 +1,7 @@
-# Lire l'arabe : le module de l'alphabet
+# L'alphabet arabe : le module des lettres
+
+**Son nom** : « L'alphabet arabe », choisi par l'utilisateur le 1er janvier ; il s'appelait « Lire l'arabe » (les dossiers, les ids et le code gardent `lire` et `reading`). La question du départ (« Sais-tu lire l'arabe ? »), le
+choix dans Paramètres et la fin du parcours (« Tu sais lire l'arabe ! ») gardent leurs mots : là, il faut comprendre tout de suite.
 
 **Écrit dans l'app le 28 décembre** : dix chapitres, 72 leçons, 179 cartes, le tracé au doigt, la bouche en coupe, les sons, un accueil et un Réviser à
 part. Décision de l'utilisateur : le contenu est le nôtre, il n'est repris d'aucun site ni d'aucun manuel. Les sources citées ici servent à choisir la
@@ -633,11 +636,11 @@ deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre 
 - la page d'ouverture montre le jeu en miniature, qui se joue tout seul : la question arrive, un doigt touche la bonne case ;
 - un tableau vert (la question), quatre grandes cases dessous, à portée de pouce ; seul leur contenu change d'une question à l'autre, rien ne saute ;
 - dans le coin, un sablier qu'on retourne au départ et qui se vide vraiment ; dans les dix dernières secondes, le sable rougit et le nombre bat ; un petit coup de bois pour les cinq dernières ;
-- au bas du tableau, la manche s'écrit de droite à gauche : un point de calame doré par bonne réponse, reliés quand elles se suivent, une croix pour une erreur. À partir de trois d'affilée, une flamme ; le coup de bois monte
-  un peu à chaque fois ;
+- **rien ne compte les réponses pendant qu'on joue** (demande de l'utilisateur, 1er janvier : « pas besoin de mettre le nombre de réponses pendant la manche, on le voit à la fin, c'est très bien ») : ni points, ni flamme ; le coup
+  de bois monte un peu à chaque bonne réponse de suite ;
 - juste : 0,34 s et l'on file ; faux : 1,2 s, le temps de voir la bonne réponse en vert et de la réentendre. Le sablier ne s'arrête pas ;
 - le temps se compte sur les images de l'écran, 0,1 s au plus à la fois : quand l'app n'est plus à l'écran, ou que la fenêtre « Quitter ? » est ouverte, il s'arrête ;
-- à la fin : le score monte pendant que la manche se réécrit, la coche « Manche validée » arrive quand il atteint ce qu'il faut, puis le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a
+- à la fin : le score monte pendant que la manche s'écrit de droite à gauche (un point de calame doré par bonne réponse, reliés quand elles se suivent, une croix pour une erreur), la coche « Manche validée » arrive quand il atteint ce qu'il faut, puis le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a
   manqué. Pas encore validée : ce qu'il faut pour l'être, et le grand bouton est « Rejouer » ; validée : « Leçon suivante ».
 
 **Validée, ou non** (demande de l'utilisateur, 1er janvier) : **8 bonnes réponses** sur 20 quand il faut écouter (« La bonne lettre », « Le bon mot »), **12** quand la question s'affiche (« Le bon son ») :
@@ -645,7 +648,7 @@ deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre 
 en a (5 sur 8). Ce qu'il faut est dit sur la page d'ouverture et sur la fiche de la manche.
 
 **Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape tant qu'il n'est pas validé. Une manche sautée, ou pas encore validée, ne ramène jamais en arrière, ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
-Elle compte pour la série de jours et le temps d'étude. Son résultat est enregistré comme celui d'une leçon (`lire.c03.m01`) ; le record est le plus grand nombre de bonnes réponses. Une manche quittée ne compte pas.
+Elle compte pour la série de jours et le temps d'étude, et a ses propres badges (`docs/badges.md` § 11). Son résultat est enregistré comme celui d'une leçon (`lire.c03.m01`) ; le record est le plus grand nombre de bonnes réponses. Une manche quittée ne compte pas.
 
 **Contrôles** : `cours.py` (rien de non vu, jamais deux réponses de même son, tout est enregistré, un mot à deux lettres près), `validateContent`, `SpeedSessionTest` et `ReadingCourseTest` ; les écrans : `run.sh 'lire-manche:lire.c04.m01:jeu'`
 et `controle-lire.sh` ; sur le téléphone virtuel : `essai.py manche`.

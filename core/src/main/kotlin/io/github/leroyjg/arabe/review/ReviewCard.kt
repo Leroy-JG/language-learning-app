@@ -11,7 +11,7 @@ enum class CardKind(val code: Int) {
     /** Conjugaison : une terminaison (famille, temps, personne) ou le présent d'un verbe (voir `conjugation/`). */
     CONJUGATION(2),
 
-    /** Lire l'arabe : une forme de lettre ou un signe, à voir ou à entendre (clé : `lire:…`, voir `reading/`). */
+    /** L'alphabet arabe : une forme de lettre ou un signe, à voir ou à entendre (clé : `lire:…`, voir `reading/`). */
     READING(3),
     ;
 

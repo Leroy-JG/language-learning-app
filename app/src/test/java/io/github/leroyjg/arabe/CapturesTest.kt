@@ -399,7 +399,7 @@ class CapturesTest {
         }.onFailure { println("Capture de la séance de conjugaison : $it") }
     }
 
-    /** « Lire l'arabe » dans la vraie app : la question du départ, l'accueil, puis la première leçon jusqu'au tracé. */
+    /** « L'alphabet arabe » dans la vraie app : la question du départ, l'accueil, puis la première leçon jusqu'au tracé. */
     @Test
     fun lireLArabe() {
         val no = hasText(app.getString(R.string.world_no))

@@ -60,7 +60,7 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
 /*
- * Ce que « Lire l'arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, et, chaque
+ * Ce que « L'alphabet arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, et, chaque
  * nouveau jour, les lettres des fois d'avant à revoir.
  */
 

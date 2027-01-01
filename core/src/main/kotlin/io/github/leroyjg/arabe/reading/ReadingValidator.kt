@@ -6,7 +6,7 @@ import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.Icons
 
 /**
- * Contrôle du cours « Lire l'arabe » : ids uniques, renvois justes, sons et dessins présents, et surtout rien à lire qui n'ait déjà
+ * Contrôle du cours « L'alphabet arabe » : ids uniques, renvois justes, sons et dessins présents, et surtout rien à lire qui n'ait déjà
  * été appris. [hasAudio] : ce son est-il dans l'app (chemin d'un fichier) ? [wordAudio] : ce mot est-il enregistré ?
  */
 class ReadingValidator(private val course: ReadingCourse, private val hasAudio: (String) -> Boolean, private val wordAudio: (String) -> Boolean) {

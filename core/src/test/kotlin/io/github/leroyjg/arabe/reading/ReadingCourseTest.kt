@@ -13,7 +13,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-/** Le cours « Lire l'arabe » tel qu'il est dans l'app. */
+/** Le cours « L'alphabet arabe » tel qu'il est dans l'app. */
 internal val readingCourse: ReadingCourse by lazy {
     val loader = ReadingLoader(FileContentSource(TestContent.dir))
     val course = loader.load()

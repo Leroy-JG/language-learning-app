@@ -4,7 +4,6 @@ package io.github.leroyjg.arabe.ui.reading
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -21,7 +20,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -102,6 +100,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.reading.ReadingLesson
 import io.github.leroyjg.arabe.reading.SpeedAnswer
 import io.github.leroyjg.arabe.reading.SpeedGame
@@ -133,7 +132,7 @@ import kotlin.random.Random
 
 /*
  * Les manches de 60 secondes (demande de l'utilisateur, 31 décembre ; docs/alphabet.md § 13). Un tableau vert où l'on entend, ou voit, la question ; dessous, quatre grandes cases à portée
- * de pouce ; dans le coin, le sablier. Au bas du tableau, la manche s'écrit de droite à gauche : un point d'or par bonne réponse, reliés d'un trait quand elles se suivent.
+ * de pouce ; dans le coin, le sablier. Pendant qu'on joue, rien ne compte les réponses (sa demande du 1er janvier) : la manche s'écrit à la fin, avec le score.
  */
 
 /** Combien de temps on voit la réponse : juste, on file ; faux, le temps de lire et d'entendre la bonne. Le sablier, lui, ne s'arrête pas. */
@@ -141,11 +140,14 @@ private const val RIGHT_MS = 340L
 private const val WRONG_MS = 1200L
 private const val START_MS = 420L
 
+/** À la fin, le score monte et la coche arrive : un badge gagné ne s'annonce qu'ensuite. */
+private const val SCORE_MS = 2000L
+
 /** Les dernières secondes, où le sable rougit, et celles qu'on entend passer. */
 private const val LAST_SECONDS = 10
 private const val HEARD_SECONDS = 5
 
-/** À partir de combien de bonnes réponses d'affilée la flamme s'allume. */
+/** À partir de combien de bonnes réponses d'affilée le score le dit. */
 private const val STREAK_FROM = 3
 
 enum class SpeedPhase { INTRO, PLAY, END }
@@ -219,7 +221,8 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
     val container = LocalAppContainer.current
     val vm: SpeedViewModel = viewModel(key = "manche-${lesson.id}") {
         SpeedViewModel(round) { s ->
-            container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = s.passed)
+            val finishedAt = container.progress.record(lesson.id, score = s.score.toDouble() / s.turns.size, firstTryCorrect = s.score, exerciseCount = s.turns.size, xp = 0, passed = s.passed)
+            container.badges.afterSession(SessionFacts(SessionFacts.Kind.LESSON, finishedAt, s.bestStreak), wait = SCORE_MS)
         }
     }
     DisposableEffect(Unit) { onDispose { reading.stop() } }
@@ -248,7 +251,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
     Column(Modifier.fillMaxSize().then(rememberReadingTimer()).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { if (playing) confirmQuit = true else onClose() }) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close)) }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { if (playing) Streak(vm.marks.takeLastWhile { it }.size) }
+            Spacer(Modifier.weight(1f))
             if (playing) Countdown(vm) else IconButton(onClick = { report = true }) { Icon(AppIcons.Flag, contentDescription = stringResource(R.string.report_title), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         AnimatedContent(
@@ -260,7 +263,7 @@ fun SpeedRoundScreen(lesson: ReadingLesson, round: SpeedRound, reading: Reading,
             when (phase) {
                 SpeedPhase.INTRO -> Intro(round, reading, best, onStart = vm::start)
                 // L'arabe y remplit déjà sa case : plus grand, il en sortirait.
-                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Play(vm, round, reading) }
+                SpeedPhase.PLAY -> CompositionLocalProvider(LocalReadingPrefs provides LocalReadingPrefs.current.drawn()) { Play(vm, round.game, reading) }
                 SpeedPhase.END -> End(vm, lesson, round, reading, best, onClose, onNextLesson)
             }
         }
@@ -393,7 +396,7 @@ private fun DrawScope.finger(t: Float) {
 private fun boardBrush(): Brush = Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep))
 
 @Composable
-private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
+private fun Play(vm: SpeedViewModel, game: SpeedGame, reading: Reading) {
     val sounds = LocalAppContainer.current.sounds
     val haptics = rememberHaptics()
     // Change chaque fois que la question se fait entendre : le haut-parleur envoie une onde.
@@ -404,7 +407,7 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     }
     LaunchedEffect(vm.played) { if (vm.fresh) sounds.play(SoundEffects.Effect.START) }
     LaunchedEffect(vm.played, vm.index) {
-        if (round.game == SpeedGame.SOUND) return@LaunchedEffect
+        if (game == SpeedGame.SOUND) return@LaunchedEffect
         // La toute première laisse d'abord le sablier se retourner : son bruit couvrirait la lettre.
         if (vm.index == 0) delay(START_MS)
         hear()
@@ -412,11 +415,11 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     LaunchedEffect(vm.played, vm.index, vm.chosen) {
         val chosen = vm.chosen ?: return@LaunchedEffect
         val right = chosen == vm.turn.right
-        if (round.game == SpeedGame.SOUND) reading.play(vm.turn.right.sound!!) else if (!right) {
+        if (game == SpeedGame.SOUND) reading.play(vm.turn.right.sound!!) else if (!right) {
             delay(320)
             hear()
         }
-        delay(if (right) RIGHT_MS else WRONG_MS - if (round.game == SpeedGame.SOUND) 0 else 320)
+        delay(if (right) RIGHT_MS else WRONG_MS - if (game == SpeedGame.SOUND) 0 else 320)
         vm.next()
     }
     val choose = { answer: SpeedAnswer ->
@@ -436,39 +439,36 @@ private fun Play(vm: SpeedViewModel, round: SpeedRound, reading: Reading) {
     BoxWithConstraints(Modifier.fillMaxSize().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
         val card = ((maxHeight - 150.dp - 26.dp) / 2).coerceIn(76.dp, 166.dp)
         Column(Modifier.widthIn(max = 520.dp)) {
-            Board(vm, round, heard, onHear = hear.takeIf { round.game != SpeedGame.SOUND }, Modifier.weight(1f).fillMaxWidth())
+            Board(vm, heard, onHear = hear.takeIf { game != SpeedGame.SOUND }, Modifier.weight(1f).fillMaxWidth())
             Spacer(Modifier.height(14.dp))
-            Answers(vm, round.game, card, reading, choose)
+            Answers(vm, game, card, reading, choose)
         }
     }
 }
 
-/** Le tableau : ce qu'on entend, ou ce qu'on voit, et la manche qui s'écrit. */
+/** Le tableau : ce qu'on entend, ou ce qu'on voit. */
 @Composable
-private fun Board(vm: SpeedViewModel, round: SpeedRound, heard: Int, onHear: (() -> Unit)?, modifier: Modifier) {
+private fun Board(vm: SpeedViewModel, heard: Int, onHear: (() -> Unit)?, modifier: Modifier) {
     val wave = remember { Animatable(1f) }
     LaunchedEffect(heard) {
         if (heard == 0) return@LaunchedEffect
         wave.snapTo(0f)
         wave.animateTo(1f, tween(1000, easing = LinearEasing))
     }
-    Column(
+    BoxWithConstraints(
         modifier.clip(RoundedCornerShape(28.dp)).background(boardBrush()).then(if (onHear != null) Modifier.clickable(onClick = onHear) else Modifier),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        contentAlignment = Alignment.Center,
     ) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            val room = maxHeight
-            if (onHear != null) Speaker((room * 0.42f).coerceIn(56.dp, 124.dp), description = stringResource(R.string.listen)) { wave.value }
-            else AnimatedContent(
-                vm.index,
-                // La page avance dans le sens de l'écriture : la lettre suivante vient de la gauche.
-                transitionSpec = { (slideInHorizontally(tween(200, easing = FastOutSlowInEasing)) { -it / 5 } + fadeIn(tween(150))) togetherWith (slideOutHorizontally(tween(160)) { it / 5 } + fadeOut(tween(110))) },
-                label = "lettre",
-            ) { index ->
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Script(vm.session.turns[index].right.ar!!, exactly((room * 0.46f).coerceIn(52.dp, 168.dp)), color = Color.White) }
-            }
+        val room = maxHeight
+        if (onHear != null) Speaker((room * 0.42f).coerceIn(56.dp, 124.dp), description = stringResource(R.string.listen)) { wave.value }
+        else AnimatedContent(
+            vm.index,
+            // La page avance dans le sens de l'écriture : la lettre suivante vient de la gauche.
+            transitionSpec = { (slideInHorizontally(tween(200, easing = FastOutSlowInEasing)) { -it / 5 } + fadeIn(tween(150))) togetherWith (slideOutHorizontally(tween(160)) { it / 5 } + fadeOut(tween(110))) },
+            label = "lettre",
+        ) { index ->
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Script(vm.session.turns[index].right.ar!!, exactly((room * 0.46f).coerceIn(52.dp, 168.dp)), color = Color.White) }
         }
-        RoundLine(vm.marks, round.questions.size, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp).fillMaxWidth().height(16.dp))
     }
 }
 
@@ -490,37 +490,24 @@ private fun Speaker(size: Dp, description: String? = null, wave: () -> Float) {
 private val IVORY = Color(0xFFFBF7EC)
 
 /**
- * La manche, écrite de droite à gauche : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur, un point pâle pour ce qui n'a pas de réponse.
- * [until] : jusqu'où elle est écrite (l'écran du score la réécrit).
+ * La manche, écrite de droite à gauche sous le score : un point d'or par bonne réponse, un trait entre deux qui se suivent, une croix pour une erreur, un point pâle pour ce qui n'a pas
+ * de réponse. [until] : jusqu'où elle est écrite.
  */
 @Composable
-private fun RoundLine(marks: List<Boolean>, count: Int, modifier: Modifier = Modifier, until: () -> Float = { count.toFloat() }) {
-    // La dernière réponse s'écrit sous les yeux : le trait avance, puis le point se pose.
-    val last = remember { Animatable(1f) }
-    LaunchedEffect(marks.size) {
-        if (marks.isEmpty()) return@LaunchedEffect
-        last.snapTo(0f)
-        last.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium))
-    }
+private fun RoundLine(marks: List<Boolean>, count: Int, modifier: Modifier = Modifier, until: () -> Float) {
     Canvas(modifier) {
         val radius = 5.6.dp.toPx()
         val step = (size.width - 2 * radius) / (count - 1)
         fun at(i: Int) = Offset(size.width - radius - i * step, center.y)
         for (i in 0 until count) {
-            val drawn = until() - i
-            val right = marks.getOrNull(i)?.takeIf { drawn > 0f }
-            val grown = if (i == marks.lastIndex) last.value else 1f
-            if (right == true && marks.getOrNull(i - 1) == true) {
-                val from = at(i - 1)
-                drawLine(Brand.Gold, from, Offset(from.x - step * grown.coerceAtMost(1f), from.y), 3.4.dp.toPx())
-            }
+            val right = marks.getOrNull(i)?.takeIf { until() - i > 0f }
+            if (right == true && marks.getOrNull(i - 1) == true) drawLine(Brand.Gold, at(i - 1), at(i), 3.4.dp.toPx())
             if (right == null) calamDot(at(i), 2.7.dp.toPx(), Color.White.copy(alpha = 0.34f))
         }
         for (i in 0 until count) {
             val right = marks.getOrNull(i)?.takeIf { until() - i > 0f } ?: continue
-            val grown = if (i == marks.lastIndex) last.value else 1f
-            if (right) calamDot(at(i), radius * grown, Brand.Gold) else {
-                val r = 3.5.dp.toPx() * grown
+            if (right) calamDot(at(i), radius, Brand.Gold) else {
+                val r = 3.5.dp.toPx()
                 val c = at(i)
                 drawLine(Color.White, Offset(c.x - r, c.y - r), Offset(c.x + r, c.y + r), 2.4.dp.toPx(), StrokeCap.Round)
                 drawLine(Color.White, Offset(c.x - r, c.y + r), Offset(c.x + r, c.y - r), 2.4.dp.toPx(), StrokeCap.Round)
@@ -636,7 +623,7 @@ private fun SoundAnswer(answer: SpeedAnswer, state: ChoiceState, onListen: () ->
     }
 }
 
-// ---------------------------------------------------------------- le coin : le temps et la série
+// ---------------------------------------------------------------- le coin : le temps
 
 /** Le sablier et les secondes qui restent. On le retourne au départ ; dans les dernières secondes, le sable rougit et le nombre bat. */
 @Composable
@@ -671,25 +658,6 @@ private fun Countdown(vm: SpeedViewModel) {
     }
 }
 
-/** La flamme et le nombre de bonnes réponses d'affilée. */
-@Composable
-private fun Streak(count: Int) {
-    AnimatedVisibility(count >= STREAK_FROM, enter = scaleIn(spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium)) + fadeIn(), exit = scaleOut(tween(120)) + fadeOut(tween(120))) {
-        val pop = remember { Animatable(1f) }
-        LaunchedEffect(count) {
-            pop.snapTo(1.25f)
-            pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium))
-        }
-        val shown = remember { mutableIntStateOf(count) }
-        // En s'éteignant, elle garde son dernier nombre.
-        if (count >= STREAK_FROM) shown.intValue = count
-        Row(Modifier.scale(pop.value), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            LouraIcon(LouraIcon.FLAME, size = 28.dp)
-            Text("${shown.intValue}", style = MaterialTheme.typography.titleLarge)
-        }
-    }
-}
-
 // ---------------------------------------------------------------- le score
 
 /** La manche est finie : le score, ce qu'il faut réentendre, et rejouer si l'on veut. */
@@ -720,7 +688,6 @@ private fun End(vm: SpeedViewModel, lesson: ReadingLesson, round: SpeedRound, re
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = lessonsToday(container, reading.course)
-        container.badges.evaluate()
     }
     val next = progress?.let { reading.course.next(it.done + lesson.id) }
     Box(Modifier.fillMaxSize()) {

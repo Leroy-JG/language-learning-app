@@ -63,7 +63,7 @@ ENCORE, FINS_CALMES = [v for v in range(22, 51) if v not in LENTEURS], ("", ".")
 ESSAIS = sons.PRISES / "essais"
 
 
-# Les noms des signes, dits seuls comme ceux des lettres, et les quelques mots de « Lire l'arabe » qui ne sont dans aucun autre cours. À gauche, le nom du fichier ; au milieu, ce que lit
+# Les noms des signes, dits seuls comme ceux des lettres, et les quelques mots de « L'alphabet arabe » qui ne sont dans aucun autre cours. À gauche, le nom du fichier ; au milieu, ce que lit
 # la voix ; à droite, ce que le juge doit entendre (une tâ' marboûta à l'arrêt ne se dit pas), et sous quelle clé l'app le joue.
 SIGNES = {
     "nom-fatha": ("فَتْحَةْ", "فَتْحَ", "nom:fatha"), "nom-kasra": ("كَسْرَةْ", "كَسْرَ", "nom:kasra"), "nom-damma": ("ضَمَّةْ", "ضَمَّ", "nom:damma"),

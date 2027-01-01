@@ -4,6 +4,11 @@ package io.github.leroyjg.arabe.reading
 class ReadingSession(private val screens: List<ReadingScreen>) {
     private val queue = screens.toMutableList()
     private val missed = linkedSetOf<String>()
+    private var streak = 0
+
+    /** Le plus de bonnes réponses d'affilée, du premier coup. */
+    var bestStreak = 0
+        private set
 
     var index = 0
         private set
@@ -24,7 +29,10 @@ class ReadingSession(private val screens: List<ReadingScreen>) {
     /** Une réponse à l'écran en cours : raté, il reviendra une fois, à la fin. [again] : ce qui reviendra, s'il ne faut en refaire qu'une partie. */
     fun answered(correct: Boolean, again: ReadingScreen? = null) {
         val screen = current?.takeIf { it.graded } ?: return
-        if (correct || isRetry) return
+        if (isRetry) return
+        streak = if (correct) streak + 1 else 0
+        bestStreak = maxOf(bestStreak, streak)
+        if (correct) return
         missed += screen.id
         queue += again ?: screen
     }

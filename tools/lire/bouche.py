@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""La bouche en coupe du cours « Lire l'arabe » : une seule tête, où la langue, l'épiglotte et les cordes vocales bougent.
+"""La bouche en coupe du cours « L'alphabet arabe » : une seule tête, où la langue, l'épiglotte et les cordes vocales bougent.
 
     python3 tools/lire/bouche.py              écrit app/src/main/assets/content/lire/bouche.json
     python3 tools/lire/bouche.py --planche F   dessine en plus toutes les positions dans une page HTML, à contrôler à l'œil

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Les lettres et les signes du cours « Lire l'arabe » : leur nom, leur son dit pour un Français, leur geste, leurs formes, leurs voisins.
+"""Les lettres et les signes du cours « L'alphabet arabe » : leur nom, leur son dit pour un Français, leur geste, leurs formes, leurs voisins.
 
 Écrit par `python3 tools/lire/cours.py` dans content/lire/lettres.json (docs/alphabet.md § 3 et 5).
 """

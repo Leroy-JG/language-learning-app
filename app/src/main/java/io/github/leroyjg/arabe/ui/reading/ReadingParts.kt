@@ -66,7 +66,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.min
 import kotlin.random.Random
 
-/** Ce dont tous les écrans du monde « Lire l'arabe » ont besoin : le cours, et de quoi faire entendre un son. */
+/** Ce dont tous les écrans du monde « L'alphabet arabe » ont besoin : le cours, et de quoi faire entendre un son. */
 class Reading(val course: ReadingCourse, private val words: Course, val audio: AudioPlayer) {
 
     /** Le son de [key] : une syllabe découpée (la prise [take], ou l'une d'elles au hasard), ou un mot enregistré. */

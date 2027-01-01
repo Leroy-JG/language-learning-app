@@ -145,7 +145,7 @@ Après un ajout d'audios, sur l'environnement « language-learning-app » :
 3. `python3 tools/ecoute/couper.py --ecrire` : coupe le blanc du début sur d'anciens sons, sans recompresser (les nouveaux le sont dès
    l'enregistrement).
 
-**Le `ج` dit « g »** (30 décembre) : l'utilisateur a entendu « ga » pour `جَ` dans « Lire l'arabe ». La voix de Google le fait parfois, à l'égyptienne, et le modèle, qui ne connaît que les sons de l'arabe
+**Le `ج` dit « g »** (30 décembre) : l'utilisateur a entendu « ga » pour `جَ` dans « L'alphabet arabe ». La voix de Google le fait parfois, à l'égyptienne, et le modèle, qui ne connaît que les sons de l'arabe
 littéraire, prenait ce « g » pour un `ج`. `juge.py` mesure depuis combien de temps l'air frotte (`frottement` : l'aigu domine les formants) : 60 ms en moyenne pour un « dj », presque rien pour un « g ». Sur les
 3 643 `ج` de l'app, une trentaine étaient des « g », presque tous des formes de conjugaison dites seules (`اِجْلِسْ`, `نَجْرِي`, `هَاجَرْتَ`) ; ils sont signalés sous le nom `djim`, et `refaire.py` les fait redire.
 Soixante enregistrements ont été refaits ce jour-là ; il ne reste aucun « g ». Un mot qui s'obstine se demande en compagnie, entre deux silences (« نَعَمْ، اِجْلِسْ. ») : il est alors dit comme dans une phrase.

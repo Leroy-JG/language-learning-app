@@ -57,7 +57,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /*
- * La fenêtre du jour des cours (demande de l'utilisateur, 31 décembre) : comme dans « Lire l'arabe », à la première ouverture de la journée,
+ * La fenêtre du jour des cours (demande de l'utilisateur, 31 décembre) : comme dans « L'alphabet arabe », à la première ouverture de la journée,
  * ce qu'il y a à revoir ; « Réviser » lance « Tout réviser ».
  */
 

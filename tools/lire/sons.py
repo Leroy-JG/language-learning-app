@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ce que partagent les outils des sons du cours « Lire l'arabe » : la liste des sons, la voix, la force, et le juge qui les écoute (tools/ecoute).
+"""Ce que partagent les outils des sons du cours « L'alphabet arabe » : la liste des sons, la voix, la force, et le juge qui les écoute (tools/ecoute).
 
 Les noms des lettres viennent d'enregistrer.py, les syllabes de syllabes.py : toujours des sons que la voix de l'app dit en entier, jamais un morceau coupé dans
 un mot, ni étiré (règles de l'utilisateur, 29 décembre ; docs/alphabet.md § 6).

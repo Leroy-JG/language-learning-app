@@ -97,8 +97,6 @@ fun LessonEnd(reading: Reading, lesson: ReadingLesson, completed: Set<String>, o
     LaunchedEffect(Unit) {
         container.progress.idle()
         today = lessonsToday(container, course)
-        // La série de jours et le nombre de leçons comptent pour les badges, dans ce monde comme dans l'autre.
-        container.badges.evaluate()
     }
     val next = course.next(completed)
     val chapter = course.chapterOf(lesson.id)!!

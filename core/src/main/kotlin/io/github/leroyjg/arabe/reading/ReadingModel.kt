@@ -5,7 +5,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /*
- * Le cours « Lire l'arabe » (docs/alphabet.md) : un monde à part, pour qui ne connaît aucune lettre. On n'y apprend que des
+ * Le cours « L'alphabet arabe » (docs/alphabet.md) : un monde à part, pour qui ne connaît aucune lettre. On n'y apprend que des
  * lettres, des signes et des sons ; ni grammaire ni vocabulaire. Le contenu est dans `assets/content/lire/`, écrit par
  * `tools/lire/` ; rien n'est écrit dans le code.
  */

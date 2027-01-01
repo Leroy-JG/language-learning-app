@@ -1,4 +1,4 @@
-"""Catalogue des badges : source unique des 178 badges (noms, conditions, niveaux, secrets, icônes).
+"""Catalogue des badges : source unique des 186 badges (noms, conditions, niveaux, secrets, icônes).
 
 Usage :
   python3 tools/badges_catalogue.py app    -> écrit app/src/main/assets/badges/catalogue.json (lu par l'app)
@@ -78,11 +78,11 @@ CATEGORIES = [
   ]},
  ]),
  ("Maîtrise", "Ce que la mémoire retient vraiment.", [
-  famille("Mots solides", "carte", False, "{n} mots au niveau « solide » en révision",
+  famille("Mots solides", "carte", False, "{n} mots au niveau « Acquis » en révision",
     SIX(["Premiers mots", "Petit lexique", "Dictionnaire de poche", "Mille mots", "Grand dictionnaire", "Trésor des mots"], ["10", "100", "300", "1 000", "2 000", "2 500"])),
-  famille("Grammaire solide", "construction", True, "{n} points de grammaire au niveau « solide »",
+  famille("Grammaire solide", "construction", True, "{n} points de grammaire au niveau « Acquis »",
     SIX(["Première pierre", "Fondations", "Murs", "Maison", "Palais", "Citadelle"], ["10", "50", "150", "300", "600", "900"])),
-  famille("Cartes révisées", "paquet", False, "{n} cartes révisées au total (mots et points de grammaire)",
+  famille("Cartes révisées", "paquet", False, "{n} cartes révisées au total (mots, grammaire, conjugaison, lettres)",
     SIX(["Premières cartes", "Bonne mémoire", "Mémoire fidèle", "Mémoire solide", "Mémoire d'éléphant", "Mémoire infinie"], ["50", "500", "2 000", "5 000", "10 000", "20 000"])),
   famille("Sans faute", "cible", False, "{n} leçons terminées avec toutes les réponses justes du premier coup",
     SIX(["Dans le mille", "Main sûre", "Œil vif", "Tireur d'élite", "Maître archer", "Sans faille"], ["1", "10", "30", "80", "200", "400"])),
@@ -98,7 +98,7 @@ CATEGORIES = [
  ]),
  ("Beaux moments", "Des exploits ponctuels, plus ou moins rares.", [
   {"famille": None, "badges": [
-    unique("On se relève", 1, "réussir une leçon ou un défi qu'on avait raté"),
+    unique("On se relève", 1, "réussir une leçon, une manche de « L'alphabet arabe » ou un défi qu'on avait raté"),
     unique("Encore une fois", 1, "refaire une leçon déjà réussie"),
     unique("Week-end studieux", 2, "faire une leçon le samedi et le dimanche d'un même week-end"),
     unique("Révision parfaite", 2, "terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots)"),
@@ -127,6 +127,19 @@ CATEGORIES = [
   famille("Collectionneur", "vitrine", False, "{n} badges gagnés",
     SIX(["Petite collection", "Belle collection", "Grande collection", "Musée", "Trésor royal", "Cabinet des merveilles"], ["10", "25", "40", "60", "80", "tous les autres"])),
  ]),
+ # Arrivé le 1er janvier avec ses propres badges (docs/badges.md, § 11) ; les autres ne demandent rien de lui (§ 6 quater).
+ ("L'alphabet arabe", "Apprendre à lire, de la première lettre aux premières phrases.", [
+  {"famille": None, "badges": [
+    unique("Premiers mots lus", 1, "terminer le chapitre 1 de « L'alphabet arabe »"),
+    unique("Premier sablier", 1, "valider sa première manche de 60 secondes, dans « L'alphabet arabe »"),
+    unique("La moitié de l'alphabet", 2, "14 lettres vues sur 28, dans « L'alphabet arabe »"),
+    unique("L'alphabet entier", 3, "les 28 lettres vues, dans « L'alphabet arabe »"),
+    unique("Vingt sur vingt", 3, "répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe »"),
+    unique("Je sais lire !", 4, "terminer les 72 leçons de « L'alphabet arabe »"),
+    unique("Tous les sabliers", 4, "valider les 27 manches de 60 secondes de « L'alphabet arabe »"),
+    unique("L'alphabet par cœur", 5, "remplir en révisant la jauge de chacune des 28 lettres, dans « L'alphabet arabe »"),
+  ]},
+ ]),
  ("Nouvelles idées (à valider)", "Pas encore dans le catalogue : dis-moi lesquelles garder.", [
   {"famille": None, "idees": True, "badges": [
     unique("Fier de moi", 1, "partager un badge pour la première fois", maintenant=True),
@@ -145,9 +158,9 @@ CATEGORIES = [
     SIX(["Loupe", "Enquêteur", "Détective", "Inspecteur", "Expert", "Grand expert"], ["1", "10", "40", "100", "200", "tous les"])), idees=True),
   dict(famille("Mots découverts", "étoile", True, "{n} mots rencontrés dans les leçons",
     SIX(["Première étoile", "Constellation", "Ciel étoilé", "Voie lactée", "Galaxie", "Univers"], ["25", "150", "500", "1 000", "2 000", "tous les"])), idees=True),
-  dict(famille("Reconquête", "bouclier", False, "{n} mots oubliés puis redevenus « solides »",
+  dict(famille("Reconquête", "bouclier", False, "{n} mots oubliés puis revenus au niveau « Acquis »",
     SIX(["Retrouvailles", "Tenace", "Obstiné", "Increvable", "Inoxydable", "Indestructible"], ["5", "25", "100", "250", "500", "1 000"])), idees=True),
-  dict(famille("Missions du jour", "drapeau", False, "terminer {n} fois les révisions de vocabulaire du jour (pas forcément d'affilée)",
+  dict(famille("Missions du jour", "drapeau", False, "terminer {n} fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée)",
     SIX(["Mission accomplie", "Bonne habitude", "Routine", "Discipline", "Pilier", "Inébranlable"], ["1", "7", "30", "75", "150", "300"])), idees=True),
   {"famille": None, "idees": True, "badges": [
     unique("Curieux", 1, "chercher un mot dans Réviser", maintenant=True),
@@ -164,7 +177,7 @@ CATEGORIES = [
     unique("Tout en arabe", 4, "terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7)"),
     unique("Douze mois", 4, "étudier au moins un jour par mois pendant douze mois d'affilée"),
     unique("Famille au complet", 4, "obtenir tous les badges visibles d'une famille, jusqu'au diamant"),
-    unique("Le matn par cœur", 5, "les 46 passages du matn d'Al-Ajroumiya au niveau « solide »", secret=True),
+    unique("Le matn par cœur", 5, "les 46 passages du matn d'Al-Ajroumiya au niveau « Acquis »", secret=True),
   ]},
  ]),
 ]
@@ -228,13 +241,13 @@ def corrige(cond):
                  ("1 dialogues terminés", "un premier dialogue terminé"),
                  ("1 défis réussis", "un premier défi réussi"),
                  ("1 leçons terminées avec", "une première leçon terminée avec"),
-                 ("tous les chapitres terminés, tous cours confondus", "tous les chapitres de l'app terminés"),
-                 ("tous les autres badges gagnés", "gagner tous les autres badges qui ne sont pas secrets"),
+                 ("tous les chapitres terminés, tous cours confondus", "tous les chapitres des sept cours terminés"),
+                 ("tous les autres badges gagnés", "gagner tous les autres badges qui ne sont pas secrets, sans compter ceux de « L'alphabet arabe »"),
                  ("1 mots ou phrases écrits en arabe sans faute", "un premier mot écrit en arabe sans faute"),
                  ("1 écrans « analyse » réussis", "un premier écran « analyse » réussi"),
                  ("tous les écrans « analyse » réussis", "tous les écrans « analyse » de l'app réussis"),
                  ("tous les mots rencontrés dans les leçons", "tous les mots de l'app rencontrés dans les leçons"),
-                 ("terminer 1 fois les révisions de vocabulaire du jour (pas forcément d'affilée)", "terminer pour la première fois les révisions de vocabulaire du jour")]:
+                 ("terminer 1 fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe » (pas forcément d'affilée)", "terminer pour la première fois les révisions du jour : le vocabulaire, ou les lettres de « L'alphabet arabe »")]:
         cond = cond.replace(a, b)
     return (cond.replace("tous les chapitres terminés", "tous les chapitres de l'app terminés")
                 .replace("tous les dialogues terminés", "tous les dialogues de l'app terminés")
@@ -365,6 +378,8 @@ UNI_ICONES = {
  "Fier de moi": "partage", "Coup de cœur": "coeurs", "Bilan parfait": "presse_papier",
  "Fidèle des week-ends": "calendrier_coches", "Retour en force": "demi_tour",
  "Dix à la suite": "chaine", "Les quatre saisons": "saisons",
+ "Premiers mots lus": "mots_lus", "Premier sablier": "sablier_coche", "La moitié de l'alphabet": "demi_alphabet", "L'alphabet entier": "alphabet",
+ "Vingt sur vingt": "vingt", "Je sais lire !": "je_lis", "Tous les sabliers": "sabliers", "L'alphabet par cœur": "alphabet_coeur",
 }
 
 def export_json():
@@ -427,7 +442,29 @@ UNI_CODES = {
  "Un mois avec Loura": "anciennete:30", "Double mission": "double-mission", "Rituel": "rituel",
  "Six mois avec Loura": "anciennete:182", "Fidèle des week-ends": "fidele-week-ends", "Douze mois": "douze-mois",
  "Famille au complet": "famille-complete",
+ "Premiers mots lus": "lire-chapitre:1", "Premier sablier": "lire-manches:1", "La moitié de l'alphabet": "lire-lettres:14",
+ "L'alphabet entier": "lire-lettres:28", "Vingt sur vingt": "lire-manche-parfaite", "Je sais lire !": "lire-lecons:72",
+ "Tous les sabliers": "lire-manches:27", "L'alphabet par cœur": "lire-acquises:28",
 }
+
+# Où un badge se gagne. « alphabet » : dans « L'alphabet arabe » seulement ; « partout » : là aussi (« Mes badges », ouvert de ce cursus, les montre en premier).
+# Pour une famille, jusqu'à quel niveau : au-delà, l'alphabet seul n'y suffit pas (10 chapitres, 72 leçons, 179 cartes).
+ALPHABET = "L'alphabet arabe"
+PARTOUT_FAMILLES = {"Série de leçons": 6, "Série de révisions": 6, "Les deux ailes": 6, "Jours d'étude": 6, "Missions du jour": 6,
+                    "Chapitres terminés": 2, "Leçons terminées": 1, "Cartes révisées": 3, "Sans faute": 3, "Collectionneur": 3}
+PARTOUT = {"Un mois avec Loura", "Six mois avec Loura", "Un an avec Loura", "Rituel", "Fidèle des week-ends", "Douze mois", "Famille au complet",
+           "Le début de l'aventure", "Première révision", "Rendez-vous", "Fier de moi", "On se relève", "Encore une fois", "Week-end studieux",
+           "Sur ta lancée", "Journée bien remplie", "Chapitre parfait", "Bilan parfait", "Dix à la suite", "Accroche-toi", "Lève-tôt", "Oiseau de nuit",
+           "Content de te revoir", "Merci !", "Jour rare", "Retour en force", "Les quatre saisons"}
+
+def lieu(cat, g, niv, nm):
+    if cat == ALPHABET: return "alphabet"
+    return "partout" if nm in PARTOUT or niv <= PARTOUT_FAMILLES.get(g.get("famille"), 0) else "cours"
+
+def typo(texte):
+    """Les espaces insécables : un guillemet ou un deux-points ne reste jamais seul au bord d'une ligne."""
+    for a, b in [("« ", "«\u00a0"), (" »", "\u00a0»"), (" :", "\u00a0:"), (" !", "\u00a0!")]: texte = texte.replace(a, b)
+    return texte
 
 def _identifiant(mesure):
     return mesure.replace(":", "-")
@@ -449,9 +486,9 @@ def export_app():
                 mesure = UNI_CODES[nm]
                 ident, seuil, ic = _identifiant(mesure), 0, UNI_ICONES[nm]
             cc = corrige(c); cc = cc[0].upper() + cc[1:]
-            out.append({"id": ident, "nom": nm, "condition": cc, "niveau": niv, "secret": sec,
+            out.append({"id": ident, "nom": typo(nm), "condition": typo(cc), "niveau": niv, "secret": sec,
                         "horloge": horloge(g, nm), "icone": ic, "categorie": cat,
-                        "famille": g.get("famille"), "mesure": mesure, "seuil": seuil, "ordre": ordre})
+                        "famille": g.get("famille"), "mesure": mesure, "seuil": seuil, "ordre": ordre, **{"lieu": l for l in [lieu(cat, g, niv, nm)] if l != "cours"}})
             ordre += 1
     ids = [b["id"] for b in out]
     assert len(ids) == len(set(ids)), "identifiants en double"

@@ -3,7 +3,7 @@
 
     python3 tools/lire/phonetique.py بَابٌ "يَوْمُ السَّبْتِ"
 
-Elle s'affiche sous chaque lecture en lettres latines du cours « Lire l'arabe » (docs/alphabet.md § 5) et ne s'écrit jamais à la main : elle
+Elle s'affiche sous chaque lecture en lettres latines du cours « L'alphabet arabe » (docs/alphabet.md § 5) et ne s'écrit jamais à la main : elle
 vient de `tools/ecoute/prononciation.py`, qui sait déjà ce que la voix doit dire (alif de liaison, lettres solaires, tanwin…).
 """
 import re

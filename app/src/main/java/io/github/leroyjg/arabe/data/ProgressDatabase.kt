@@ -73,7 +73,7 @@ abstract class ProgressDao {
     @Query("SELECT MAX(first_try_correct) FROM activity_result WHERE activity_id = :id")
     abstract suspend fun best(id: String): Int?
 
-    /** La même chose pour tout « Lire l'arabe » : une manche se valide d'après son record. */
+    /** La même chose pour tout « L'alphabet arabe » : une manche se valide d'après son record. */
     @Query("SELECT activity_id, MAX(first_try_correct) AS best FROM activity_result WHERE activity_id LIKE 'lire.%' GROUP BY activity_id")
     abstract fun bests(): Flow<List<BestRow>>
 
@@ -147,7 +147,7 @@ class ProgressRepository(val dao: ProgressDao) {
     /** Le record d'une manche de 60 secondes, en bonnes réponses (voir [ProgressDao.best]). */
     suspend fun best(activityId: String): Int? = dao.best(activityId)
 
-    /** Les records de « Lire l'arabe » (voir [ProgressDao.bests]). */
+    /** Les records de « L'alphabet arabe » (voir [ProgressDao.bests]). */
     val bests: Flow<Map<String, Int>> = dao.bests().map { rows -> rows.associate { it.activityId to it.best } }
 
     /** Les séries de leçons et de révisions telles qu'elles sont maintenant (rappel quotidien). */

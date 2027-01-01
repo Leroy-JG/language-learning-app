@@ -1,5 +1,5 @@
 #!/bin/bash
-# controle-lire.sh largeur hauteur texte arabe sombre : affiche chaque écran et chaque carte de « Lire l'arabe » (question puis
+# controle-lire.sh largeur hauteur texte arabe sombre : affiche chaque écran et chaque carte de « L'alphabet arabe » (question puis
 # correction), en quatre morceaux à la fois, et note les textes coupés dans out/controle-lire-*.tsv (une demi-minute).
 # Exemple : ./controle-lire.sh 360 640 1 1 0, puis avec de très gros textes : ./controle-lire.sh 360 640 1.3 1.5 0
 cd "$(dirname "$0")"

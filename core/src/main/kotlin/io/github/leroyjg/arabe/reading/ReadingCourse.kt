@@ -10,7 +10,7 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import java.security.MessageDigest
 
-/** Le cours « Lire l'arabe », chargé et prêt à servir. */
+/** Le cours « L'alphabet arabe », chargé et prêt à servir. */
 class ReadingCourse(
     val letters: List<Letter>,
     val signs: List<Sign>,

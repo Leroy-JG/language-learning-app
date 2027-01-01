@@ -4,7 +4,7 @@ package io.github.leroyjg.arabe.arabic
  * Une prononciation en lettres latines, écrite pour qu'un Français la lise juste : `kitābun` devient « kitâboune » ; « kitābun » se lirait
  * « kitab-un », comme le chiffre. Le contenu garde l'écriture savante du champ `translit`, que `tools/controle_translit.py` compare à l'arabe.
  *
- * Les règles sont celles de « Lire l'arabe » (docs/alphabet.md § 2 et § 12) :
+ * Les règles sont celles de « L'alphabet arabe » (docs/alphabet.md § 2 et § 12) :
  * - la damma est « ou » ; une voyelle longue porte un accent circonflexe ;
  * - un « n » qui ferme une syllabe s'entend toujours : « bine-toune », « ane-ta » ; un « t » au bout d'un mot aussi : « qoultoum », « laïssate » ;
  * - un « s » seul entre deux voyelles se lirait « z » : il s'écrit « ss » (« madrassatoune »), et un « s » doublé, « s-s » (« kas-sara ») ;

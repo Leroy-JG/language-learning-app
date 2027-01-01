@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fait dire à la voix de l'app chaque syllabe du cours « Lire l'arabe » (« ba », « bâ », « boune »…), seule et en entier.
+"""Fait dire à la voix de l'app chaque syllabe du cours « L'alphabet arabe » (« ba », « bâ », « boune »…), seule et en entier.
 
 Règle de l'utilisateur (29 décembre) : une syllabe est vraiment dite par la voix, jamais un morceau coupé dans un mot, où la voyelle est trop courte pour qu'on
 l'entende ; et parfois la voyelle seule (« a », « i », « ou »).

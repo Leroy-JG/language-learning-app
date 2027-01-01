@@ -28,7 +28,7 @@ sealed interface Sound {
     data class OfItem(val item: Item) : Sound
     data class OfText(val text: String, val voiceKey: String? = null) : Sound
 
-    /** Un son rangé à part ([path]), comme les syllabes de « Lire l'arabe » ; [text] : ce que dirait la voix du téléphone à sa place. */
+    /** Un son rangé à part ([path]), comme les syllabes de « L'alphabet arabe » ; [text] : ce que dirait la voix du téléphone à sa place. */
     data class OfFile(val path: String, val text: String) : Sound
 }
 

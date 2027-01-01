@@ -1,4 +1,4 @@
-"""Les manches de 60 secondes de « Lire l'arabe » (demande de l'utilisateur, 31 décembre ; docs/alphabet.md § 4).
+"""Les manches de 60 secondes de « L'alphabet arabe » (demande de l'utilisateur, 31 décembre ; docs/alphabet.md § 4).
 
 Vingt questions, soixante secondes, trois jeux :
 - « lettre » : on entend une lettre (ou une syllabe), on touche celle qui s'écrit ainsi ;

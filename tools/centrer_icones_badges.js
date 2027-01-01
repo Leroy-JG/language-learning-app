@@ -5,13 +5,13 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { ICONES, iconeSvg } = require('./icones_badges.js');
+const { ICONES, DEJA_CENTREES, iconeSvg } = require('./icones_badges.js');
 
 (async () => {
   const navigateur = await chromium.launch();
   const page = await navigateur.newPage();
   const sortie = {};
-  for (const nom of Object.keys(ICONES)) {
+  for (const nom of Object.keys(ICONES).filter(n => !DEJA_CENTREES.has(n))) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 200 200" width="800" height="800">` +
       `<rect x="-50" y="-50" width="200" height="200" fill="#fff"/>${iconeSvg(nom, '#000', '#fff', true)}</svg>`;
     const boite = await page.evaluate(async source => {

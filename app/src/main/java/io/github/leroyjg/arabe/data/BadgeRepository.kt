@@ -11,11 +11,14 @@ import io.github.leroyjg.arabe.badges.BadgeInput
 import io.github.leroyjg.arabe.badges.CardFacts
 import io.github.leroyjg.arabe.badges.SessionRecord
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.reading.ReadingCourse
+import io.github.leroyjg.arabe.reading.ReadingPlanner
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.ui.review.DailyReview
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -39,17 +42,18 @@ data class SessionFacts(
     val finishedAt: Long,
     val bestCombo: Int,
     /** Mots ou phrases écrits en arabe sans faute du premier coup. */
-    val typingCorrect: Int,
+    val typingCorrect: Int = 0,
     /** Écrans « analyse » réussis du premier coup. */
-    val analysisCorrect: List<String>,
+    val analysisCorrect: List<String> = emptyList(),
     /** Types d'exercices réussis du premier coup. */
-    val typesCorrect: Set<String>,
+    val typesCorrect: Set<String> = emptySet(),
     /** Révision de vocabulaire d'au moins 10 mots, tous écrits sans faute. */
     val allTyping: Boolean = false,
     /** Leçon ouverte depuis « Revoir la leçon » et terminée. */
     val goodReflex: Boolean = false,
 ) {
-    enum class Kind { LESSON, VOCABULARY, GRAMMAR, CONJUGATION }
+    /** [LESSON] : une leçon, des cours ou de l'alphabet, ou une manche de 60 secondes ; [LETTERS] : la révision des lettres. */
+    enum class Kind { LESSON, VOCABULARY, GRAMMAR, CONJUGATION, LETTERS }
 }
 
 /**
@@ -64,6 +68,8 @@ class BadgeRepository(
     private val settings: SettingsRepository,
     private val daily: DailyReviewStore,
     val store: BadgeStore,
+    /** « L'alphabet arabe », qui se lit après les cours : on l'attend, pour que ses leçons comptent dès le premier calcul. */
+    private val reading: suspend () -> ReadingCourse?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
@@ -114,16 +120,17 @@ class BadgeRepository(
         }
     }
 
-    /** Fin d'une séance : anti-triche, compteurs, missions du jour, puis calcul. */
-    fun afterSession(facts: SessionFacts) {
+    /** Fin d'une séance : anti-triche, compteurs, missions du jour, puis calcul. [wait] : le temps (en ms) qu'un badge gagné laisse à l'écran avant de s'annoncer. */
+    fun afterSession(facts: SessionFacts, wait: Long = 0) {
         scope.launch {
+            delay(wait)
             lock.withLock {
                 progress.idle()
                 review.idle()
                 val automatic = runCatching { Global.getInt(context.contentResolver, Global.AUTO_TIME, 1) == 1 }.getOrDefault(true)
                 val trusted = store.clockTrusted(System.currentTimeMillis(), SystemClock.elapsedRealtime(), automatic)
                 val today = learnerToday().toEpochDay()
-                val missions = if (trusted && (facts.kind == SessionFacts.Kind.VOCABULARY || facts.kind == SessionFacts.Kind.GRAMMAR)) missionsOf(facts.kind, today) else Missions()
+                val missions = if (trusted) missionsOf(facts.kind, today) else Missions()
                 store.updateCounters { c ->
                     c.copy(
                         bestCombo = maxOf(c.bestCombo, facts.bestCombo),
@@ -136,6 +143,7 @@ class BadgeRepository(
                         missionDays = if (missions.vocabulary) c.missionDays + today else c.missionDays,
                         perfectMissionDays = if (missions.perfect) c.perfectMissionDays + today else c.perfectMissionDays,
                         grammarMissionDays = if (missions.grammar) c.grammarMissionDays + today else c.grammarMissionDays,
+                        lettersMissionDays = if (missions.letters) c.lettersMissionDays + today else c.lettersMissionDays,
                     )
                 }
                 evaluateNow()
@@ -143,13 +151,15 @@ class BadgeRepository(
         }
     }
 
-    private class Missions(val vocabulary: Boolean = false, val perfect: Boolean = false, val grammar: Boolean = false)
+    private class Missions(val vocabulary: Boolean = false, val perfect: Boolean = false, val grammar: Boolean = false, val letters: Boolean = false)
 
     /** Le bloc du jour est-il fini (et, en vocabulaire, sans aucune erreur sur au moins 20 mots) ? */
     private suspend fun missionsOf(kind: SessionFacts.Kind, today: Long): Missions {
+        if (kind == SessionFacts.Kind.LESSON || kind == SessionFacts.Kind.CONJUGATION) return Missions()
         val course = course ?: return Missions()
         val cards = review.dao.allCards().mapNotNull { it.toCard() }
         val scheduler = review.scheduler
+        if (kind == SessionFacts.Kind.LETTERS) return Missions(letters = reading()?.let { ReadingPlanner(it, scheduler).forToday(cards, today).isEmpty() } == true)
         val planner = ReviewPlanner(course, scheduler)
         return if (kind == SessionFacts.Kind.VOCABULARY) {
             val block = DailyReview.vocabularyBlock(daily, planner, cards, today, settings.current.typingInReview).toSet()
@@ -167,6 +177,7 @@ class BadgeRepository(
 
     private suspend fun evaluateNow() {
         val course = course ?: return
+        val reading = reading()
         val zone = ZoneId.systemDefault()
         val sessions = progress.dao.all().mapNotNull { row ->
             val day = runCatching { LocalDate.parse(row.localDate).toEpochDay() }.getOrNull() ?: return@mapNotNull null
@@ -191,12 +202,14 @@ class BadgeRepository(
             saved = review.dao.allSaved().count { course.item(it.itemId) != null },
             reminder = s.reminderEnabled || s.reviewReminderEnabled,
         )
-        val firstRun = store.firstRun
-        val known = store.snapshot().known
-        val fresh = BadgeEvaluator(catalog, course).evaluate(BadgeInput(sessions, store.counters(), facts, today), store.earned.value)
-        // Premier calcul : tout en silence. Ensuite, un badge ajouté au catalogue depuis le dernier calcul l'est aussi.
-        val announce = if (firstRun) emptyList() else fresh.keys.filter { it in known }
-        store.record(fresh, announce, catalog.badges.map { it.id }.toSet())
+        // Tout en silence au premier calcul, et au premier après une mise à jour qui ajoute des badges : ce que l'élève a déjà fait ne s'annonce pas.
+        val all = catalog.badges.map { it.id }.toSet()
+        val catchUp = store.firstRun || !store.snapshot().known.containsAll(all)
+        reading?.let { ReadingPlanner(it, review.scheduler).strongLetters(cards, today) }?.takeIf { it.isNotEmpty() }?.let { strong ->
+            store.updateCounters { c -> c.copy(strongLetters = c.strongLetters + strong) }
+        }
+        val fresh = BadgeEvaluator(catalog, course, reading).evaluate(BadgeInput(sessions, store.counters(), facts, today), store.earned.value)
+        store.record(fresh, announce = if (catchUp) emptyList() else fresh.keys, all)
     }
 
     companion object {

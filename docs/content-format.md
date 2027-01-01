@@ -105,7 +105,7 @@ exercice est toujours possible : seul l'id reste figé.
 ## 3 bis. Un mot arabe en lettres latines : écrit pour un Français
 
 Règle de l'utilisateur (31 décembre) : « se prononce « -un » » se lit comme le chiffre 1. Partout où un texte montré à l'élève écrit un son, un mot, un
-terme ou un nom arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « Lire l'arabe » (`docs/alphabet.md` § 2) :
+terme ou un nom arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « L'alphabet arabe » (`docs/alphabet.md` § 2) :
 
 - la damma est « ou » ; une voyelle longue porte un accent circonflexe (« kâna », « noûn », « soukoûn ») ; `ش` est « ch », `ج` est « dj » ;
 - un « n » qui ferme une syllabe s'entend : « kitâboune », « -oune », « -ine », « -ane », « bine-toune », « lane » ; un « t » au bout d'un mot aussi : « -âte » ;
@@ -835,7 +835,7 @@ la probabilité de s'en souvenir descend à 90 %.
 
 ---
 
-## 13. Le cours « Lire l'arabe »
+## 13. Le cours « L'alphabet arabe »
 
 Un cours à part, dans `content/lire/`, avec son propre format (`core/.../reading/ReadingModel.kt`) : il ne suit pas les règles des § 4 à 12. **Il est écrit
 par `tools/lire/cours.py` : ne jamais modifier ces fichiers à la main.** Pédagogie, choix et outils : `docs/alphabet.md`.

@@ -360,7 +360,7 @@ private fun LessonsDone(course: Course, ids: List<String>) {
     LettersDone(ids, style, soft)
 }
 
-/** Les leçons de « Lire l'arabe » de ce jour-là. */
+/** Les leçons de « L'alphabet arabe » de ce jour-là. */
 @Composable
 private fun LettersDone(ids: List<String>, style: TextStyle, color: Color) {
     val reading = LocalAppContainer.current.content.reading.collectAsStateWithLifecycle().value ?: return

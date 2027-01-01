@@ -97,10 +97,11 @@ import io.github.leroyjg.arabe.ui.home.durationText
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.rememberLearnerDay
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
+import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
 /**
- * L'accueil de « Lire l'arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
+ * L'accueil de « L'alphabet arabe » grandit avec l'élève (demande de l'utilisateur, 28 décembre) : à la toute première ouverture, une seule
  * carte, sa première lettre ; après une leçon, la suivante, les lettres vues et le chapitre en cours ; après deux, le bouton qui ouvre
  * tout le parcours. Rien n'annonce ce qui vient ensuite.
  */
@@ -216,7 +217,8 @@ private fun HomeHeader(onOpenRegularity: () -> Unit, onOpenBadges: () -> Unit, f
     val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+        // Toujours sur une ligne : sur un petit écran, le nom rapetisse un peu.
+        OneLineText(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f).padding(end = 6.dp))
         if (stats != null) StreakCount(LouraIcon.FLAME, stats, R.string.stats_chip_lessons, onClick = { open = true })
         if (!first || earned.isNotEmpty()) BadgesButton(onClick = onOpenBadges)
     }
