@@ -28,6 +28,7 @@
 **Les écrans**
 - **Accès** : un bouton « Mes badges » dans la barre du haut de l'écran Apprendre, **à la place du drapeau
   « Signaler un problème »**, retiré de cet écran (il reste dans chaque séance et dans Paramètres).
+  Dans « Lire l'arabe » aussi (demande du 1er janvier), sauf à la toute première ouverture, où l'écran ne montre que la première lettre.
 - **« Mes badges »** : chaque badge montre son dessin et son titre. En haut, les badges gagnés, du plus rare au
   moins rare, puis par ordre alphabétique dans un même niveau. En bas, les badges à gagner, en gris, du moins
   rare au plus rare (puis par ordre alphabétique).

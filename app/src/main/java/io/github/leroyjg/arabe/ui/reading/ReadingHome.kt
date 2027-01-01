@@ -89,6 +89,7 @@ import io.github.leroyjg.arabe.ui.LouraFlag
 import io.github.leroyjg.arabe.ui.LouraIcon
 import io.github.leroyjg.arabe.ui.MetaLine
 import io.github.leroyjg.arabe.ui.QuietButton
+import io.github.leroyjg.arabe.ui.badges.BadgesButton
 import io.github.leroyjg.arabe.ui.home.StatsDialog
 import io.github.leroyjg.arabe.ui.home.StatsKind
 import io.github.leroyjg.arabe.ui.home.StreakCount
@@ -104,7 +105,7 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
  * tout le parcours. Rien n'annonce ce qui vient ensuite.
  */
 @Composable
-fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpenRegularity: () -> Unit, onOpenCourses: () -> Unit) {
+fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpenBadges: () -> Unit, onOpenRegularity: () -> Unit, onOpenCourses: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithReading { reading ->
             val container = LocalAppContainer.current
@@ -127,14 +128,14 @@ fun ReadingHome(onOpenLesson: (String) -> Unit, onStartReview: () -> Unit, onOpe
             val lessons = course.lessonsDone(done)
             if (lessons == 0 && next != null) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 10.dp)) {
-                    HomeHeader(onOpenRegularity, Modifier.padding(horizontal = 16.dp))
+                    HomeHeader(onOpenRegularity, onOpenBadges, first = true, Modifier.padding(horizontal = 16.dp))
                     CentredScroll(Modifier.weight(1f)) { FirstCard(next, Modifier.align(Alignment.CenterHorizontally)) { onOpenLesson(next.id) } }
                 }
                 return@WithReading
             }
 
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                HomeHeader(onOpenRegularity)
+                HomeHeader(onOpenRegularity, onOpenBadges, first = false)
                 when {
                     next == null -> FinishedCard(due, onStartReview, onOpenCourses)
                     // Revoir d'abord : quelques minutes, tant que les lettres sont fraîches.
@@ -206,15 +207,18 @@ private fun FirstCard(lesson: ReadingLesson, modifier: Modifier = Modifier, onSt
 private fun Medal(size: Dp, content: @Composable () -> Unit) =
     Box(Modifier.size(size).background(MaterialTheme.colorScheme.primary.copy(alpha = if (AppTheme.colors.dark) 0.34f else 0.13f), CircleShape), contentAlignment = Alignment.Center) { content() }
 
+/** Le titre, la série de jours et les badges, comme dans les cours. [first] : la toute première ouverture, où les badges attendent d'en avoir un. */
 @Composable
-private fun HomeHeader(onOpenRegularity: () -> Unit, modifier: Modifier = Modifier) {
+private fun HomeHeader(onOpenRegularity: () -> Unit, onOpenBadges: () -> Unit, first: Boolean, modifier: Modifier = Modifier) {
     val container = LocalAppContainer.current
+    val earned by container.badges.store.earned.collectAsStateWithLifecycle()
     val entries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
     val stats = remember(entries) { entries?.let { ActivityStats(it, learnerToday()) } }
     var open by rememberSaveable { mutableStateOf(false) }
     Row(modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.reading_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
         if (stats != null) StreakCount(LouraIcon.FLAME, stats, R.string.stats_chip_lessons, onClick = { open = true })
+        if (!first || earned.isNotEmpty()) BadgesButton(onClick = onOpenBadges)
     }
     if (open && stats != null) {
         val days by container.studyTime.days.collectAsStateWithLifecycle()

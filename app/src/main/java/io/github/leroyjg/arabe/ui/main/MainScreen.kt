@@ -141,6 +141,7 @@ fun MainScreen(
                     Tab.LEARN -> if (reading) ReadingHome(
                         onOpenLesson = onOpenReadingLesson,
                         onStartReview = onStartLetters,
+                        onOpenBadges = onOpenBadges,
                         onOpenRegularity = onOpenRegularity,
                         onOpenCourses = { container.settings.update { it.copy(world = World.COURSES) } },
                     ) else LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges, onOpenRegularity = onOpenRegularity)
