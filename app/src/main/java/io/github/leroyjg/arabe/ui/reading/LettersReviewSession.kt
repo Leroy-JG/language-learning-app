@@ -72,6 +72,7 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.rememberReadingTimer
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
 
@@ -247,7 +248,7 @@ private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
     val scheme = MaterialTheme.colorScheme
     val name = sign.arabicName
     Column {
-        Prose(name ?: sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
+        Prose(name ?: sign.name, Modifier.shrinkToFit(), style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
         Phonetic(if (name == null) sign.ipa else sign.arabicIpa, size = 16.sp, align = TextAlign.Start)
         if (name != null) {
             sign.script?.takeIf { script }?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }

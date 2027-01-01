@@ -63,6 +63,9 @@ object Lire {
         }
     }
 
+    /** « loin » : une seule leçon faite bien plus loin, les autres sautées. */
+    private fun jump() = runBlocking { Fakes.progress.insert(ActivityResultEntity(activityId = course.lessons[30].id, finishedAt = 900L, localDate = learnerToday().minusDays(1).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true)) }
+
     private val app: @Composable () -> Unit = {
         var lesson by remember { mutableStateOf<String?>(null) }
         var letters by remember { mutableStateOf(false) }
@@ -90,7 +93,7 @@ object Lire {
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n, weak = "faible" in o); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
+            name == "lire" -> { seed(n, weak = "faible" in o); if ("loin" in o) jump(); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
