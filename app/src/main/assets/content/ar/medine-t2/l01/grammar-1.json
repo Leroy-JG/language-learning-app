@@ -13,7 +13,7 @@
           "type": "paragraph",
           "text": "On peut changer le sens d'une phrase nominale en lui ajoutant **un seul mot devant**. Ce mot nuance la phrase dans le temps, dans l'affirmation ou la négation, dans la confirmation, dans l'espoir qu'elle se réalise, etc."
         },
-        { "type": "example", "ar": "زَيْدٌ طَالِبٌ.", "fr": "Zayd est étudiant." },
+        { "type": "example", "ar": "زَيْدٌ طَالِبٌ.", "fr": "Zaïd est étudiant." },
         {
           "type": "paragraph",
           "text": "Ces mots s'appellent {ar|النَّوَاسِخُ} (pluriel de {ar|نَاسِخٌ}), littéralement « ceux qui abrogent ». Ils abrogent, c'est-à-dire qu'ils annulent, le statut habituel de la phrase nominale."
@@ -34,19 +34,19 @@
           "type": "table",
           "header": ["Mot ajouté", "Sorte", "Nuance", "Phrase"],
           "rows": [
-            ["{ar|كَانَ}", "un verbe", "le passé", "{ar|كَانَ زَيْدٌ طَالِبًا.} (Zayd était étudiant.)"],
-            ["{ar|لَيْسَ}", "un verbe", "la négation", "{ar|لَيْسَ زَيْدٌ طَالِبًا.} (Zayd n'est pas étudiant.)"],
+            ["{ar|كَانَ}", "un verbe", "le passé", "{ar|كَانَ زَيْدٌ طَالِبًا.} (Zaïd était étudiant.)"],
+            ["{ar|لَيْسَ}", "un verbe", "la négation", "{ar|لَيْسَ زَيْدٌ طَالِبًا.} (Zaïd n'est pas étudiant.)"],
             [
               "{ar|إِنَّ}",
               "une particule",
               "la confirmation",
-              "{ar|إِنَّ زَيْدًا طَالِبٌ.} (Certes, Zayd est étudiant.)"
+              "{ar|إِنَّ زَيْدًا طَالِبٌ.} (Certes, Zaïd est étudiant.)"
             ],
             [
               "{ar|أَظُنُّ}",
               "un verbe",
               "la croyance, l'opinion",
-              "{ar|أَظُنُّ زَيْدًا طَالِبًا.} (Je pense que Zayd est étudiant.)"
+              "{ar|أَظُنُّ زَيْدًا طَالِبًا.} (Je pense que Zaïd est étudiant.)"
             ]
           ]
         },
@@ -62,7 +62,7 @@
       "prompt": { "fr": "Quel mot sert à nier la phrase nominale ?" },
       "choices": [ { "ar": "لَيْسَ" }, { "ar": "كَانَ" }, { "ar": "إِنَّ" } ],
       "answer": 0,
-      "explain": "{ar|لَيْسَ زَيْدٌ طَالِبًا} : « Zayd n'est pas étudiant »."
+      "explain": "{ar|لَيْسَ زَيْدٌ طَالِبًا} : « Zaïd n'est pas étudiant »."
     },
     {
       "id": "medine-t2.l01.grammar-1#5",
@@ -109,7 +109,7 @@
       "prompt": { "fr": "Quel mot confirme la phrase (« certes… ») ?" },
       "choices": [ { "ar": "إِنَّ" }, { "ar": "لَيْسَ" }, { "ar": "أَظُنُّ" } ],
       "answer": 0,
-      "explain": "{ar|إِنَّ زَيْدًا طَالِبٌ} : « certes, Zayd est étudiant »."
+      "explain": "{ar|إِنَّ زَيْدًا طَالِبٌ} : « certes, Zaïd est étudiant »."
     },
     {
       "id": "medine-t2.l01.grammar-1#7",
@@ -137,13 +137,13 @@
       "instruction": "Touche le mot qui abroge (celui qu'on a ajouté devant la phrase).",
       "words": ["لَيْسَ", "زَيْدٌ", "طَالِبًا."],
       "answers": [0],
-      "fr": "Zayd n'est pas étudiant."
+      "fr": "Zaïd n'est pas étudiant."
     },
     {
       "id": "medine-t2.l01.grammar-1#10",
       "type": "fill_gap",
       "sentence": "{0} زَيْدًا طَالِبٌ.",
-      "fr": "Certes, Zayd est étudiant.",
+      "fr": "Certes, Zaïd est étudiant.",
       "gaps": [ { "answers": ["إِنَّ"] } ],
       "options": ["إِنَّ", "لَيْسَ", "كَانَ"],
       "explain": "Le sujet {ar|زَيْدًا} est à l'accusatif et le prédicat {ar|طَالِبٌ} au nominatif : c'est la marque de {ar|إِنَّ}."

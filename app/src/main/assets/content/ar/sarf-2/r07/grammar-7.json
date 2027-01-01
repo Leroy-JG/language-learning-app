@@ -23,8 +23,8 @@
           "type": "compare",
           "rows": [
             {
-              "from": { "ar": "قَاتَلَ زَيْدٌ يَاسِرًا", "fr": "Zayd a combattu Yāsir" },
-              "to": { "ar": "تَقَاتَلَ زَيْدٌ وَيَاسِرٌ", "fr": "Zayd et Yāsir se sont combattus" }
+              "from": { "ar": "قَاتَلَ زَيْدٌ يَاسِرًا", "fr": "Zaïd a combattu Yâssir" },
+              "to": { "ar": "تَقَاتَلَ زَيْدٌ وَيَاسِرٌ", "fr": "Zaïd et Yâssir se sont combattus" }
             }
           ]
         },
@@ -40,9 +40,9 @@
       "type": "question",
       "prompt": { "fr": "Que veut dire {ar|تَقَاتَلَ زَيْدٌ وَيَاسِرٌ} ?" },
       "choices": [
-        { "fr": "Zayd et Yāsir se sont combattus" },
-        { "fr": "Zayd a tué Yāsir" },
-        { "fr": "Zayd a fait semblant de combattre Yāsir" }
+        { "fr": "Zaïd et Yâssir se sont combattus" },
+        { "fr": "Zaïd a tué Yâssir" },
+        { "fr": "Zaïd a fait semblant de combattre Yâssir" }
       ],
       "answer": 0,
       "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
@@ -69,10 +69,10 @@
           "rows": [
             [
               "{ar|تَعَالَمَ زَيْدٌ}",
-              "{ar|أَظْهَرَ الْعِلْمَ وَلَيْسَ عِنْدَهُ} : Zayd a fait le savant (il montre un savoir qu'il n'a pas)"
+              "{ar|أَظْهَرَ الْعِلْمَ وَلَيْسَ عِنْدَهُ} : Zaïd a fait le savant (il montre un savoir qu'il n'a pas)"
             ],
-            ["{ar|تَغَافَلَ زَيْدٌ}", "{ar|أَظْهَرَ الْغَفْلَةَ} : Zayd a fait le distrait"],
-            ["{ar|تَنَاوَمَ زَيْدٌ}", "{ar|أَظْهَرَ النَّوْمَ} : Zayd a fait semblant de dormir"]
+            ["{ar|تَغَافَلَ زَيْدٌ}", "{ar|أَظْهَرَ الْغَفْلَةَ} : Zaïd a fait le distrait"],
+            ["{ar|تَنَاوَمَ زَيْدٌ}", "{ar|أَظْهَرَ النَّوْمَ} : Zaïd a fait semblant de dormir"]
           ]
         },
         {
@@ -88,14 +88,14 @@
       "type": "question",
       "prompt": { "fr": "Que veut dire {ar|تَغَافَلَ زَيْدٌ} ?" },
       "choices": [
-        { "fr": "Zayd a fait le distrait" },
-        { "fr": "Zayd était vraiment distrait" },
-        { "fr": "Zayd a rendu quelqu'un distrait" }
+        { "fr": "Zaïd a fait le distrait" },
+        { "fr": "Zaïd était vraiment distrait" },
+        { "fr": "Zaïd a rendu quelqu'un distrait" }
       ],
       "answer": 0,
       "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
       "instructionAr": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
-      "explain": "{ar|تَغَافَلَ} est glosé {ar|أَظْهَرَ الْغَفْلَةَ} : Zayd montre une distraction qu'il n'a pas."
+      "explain": "{ar|تَغَافَلَ} est glosé {ar|أَظْهَرَ الْغَفْلَةَ} : Zaïd montre une distraction qu'il n'a pas."
     },
     {
       "id": "sarf-2.r07.grammar-7#6",
@@ -134,7 +134,7 @@
       "id": "sarf-2.r07.grammar-7#9",
       "type": "fill_gap",
       "sentence": "{0} زَيْدٌ.",
-      "fr": "Zayd a fait semblant de dormir.",
+      "fr": "Zaïd a fait semblant de dormir.",
       "gaps": [ { "answers": ["تَنَاوَمَ"] } ],
       "options": ["تَنَاوَمَ", "تَقَاتَلَ", "تَعَلَّمَ"],
       "explain": "« Faire semblant de dormir » : {ar|تَنَاوَمَ}. {ar|تَقَاتَلَ} demande deux acteurs, {ar|تَعَلَّمَ} dit apprendre."
@@ -154,7 +154,7 @@
     {
       "id": "sarf-2.r07.grammar-7#11",
       "type": "order",
-      "fr": "Zayd et Yāsir se sont combattus.",
+      "fr": "Zaïd et Yâssir se sont combattus.",
       "answers": [["تَقَاتَلَ", "زَيْدٌ", "وَيَاسِرٌ"]],
       "punctuation": ".",
       "explain": "Le verbe, puis les deux sujets au nominatif, reliés par {ar|وَ}."

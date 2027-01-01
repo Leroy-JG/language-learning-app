@@ -27,9 +27,10 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 11. Intentions (« Lire l'arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
    vit, il ne s'écrit pas. Ni « une par une », ni « prends ton temps », ni annonce de la suite (« Ensuite : … », « tu la verras plus tard »).
    Règle de l'utilisateur, 28 décembre, « pour tout le temps ».
-12. Prononciations : un mot arabe en lettres latines s'écrit pour qu'un Français le lise juste, « kitâboune », « -oune », « soukoûn », comme dans
-   « Lire l'arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 » (règle de l'utilisateur, 31 décembre). Les noms propres gardent leur
-   orthographe (« Yūsuf »). Le champ `translit` garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
+12. Mots arabes en lettres latines, prénoms et noms propres compris : écrits pour qu'un Français les lise juste, « kitâboune », « -oune », « soukoûn »,
+    « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « Lire l'arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
+    (règle de l'utilisateur, 31 décembre et 1er janvier). Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
+    garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -69,13 +70,17 @@ INTENTIONS = [
     (r"^Ensuite\b|\bprochaine leçon\b|\btu (?:le |la |les )?(?:verras|apprendras|découvriras)\b|\bbientôt\b|(?<!de plus en )\bplus tard\b(?!$)|\bt'attend(?:ent)?\b|"
      r"\b[Ii]l (?:te )?reste\b(?! ouvert| près| clair)", "annonce la suite"),
 ]
-SAVANT = re.compile(r"[\w'ʾʿ·-]*[āīūĀĪŪ][\w'ʾʿ·-]*")
-DEVANT_UN_NOM = re.compile(r"^(?:[dlDL]'|[Qq]u')?(?:(?:a[lnrsdtzṣḍṭẓ]|ash|[lndrstz])-)?[ʿʾ]?")
-MOIS = {"al-ākhir", "al-ūlā", "al-ākhira"}   # Rabīʿ al-ākhir, Jumādā al-ūlā
-COMMUNS = set("kāna lā mā lākin lākinna immā ḥattā sukūn nūn wāw yāʾ tāʾ lām mīm fāʾ manqūṣ maqṣūr jāmid iʿrāb bināʾ mithāl lafīf ʿumra siwāk jilbāb zakāt tajwīd".split())
+# Un mot arabe se reconnaît à l'un de ces signes ; ceux qui n'en ont pas sont nommés un par un.
+MOT_ARABE = re.compile(r"[\w'·-]*[āīūĀĪŪʿʾḥṣḍṭẓḤṢḌṬẒ][\w'·-]*")
 A_LA_FRANCAISE = [
-    (r"(?<![\w*])-(?:un|in|an)\b", "« -oune », « -ine », « -ane »"),
-    (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"), (r"\blaysa\b", "« laïsa »"), (r"\blayta\b", "« laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][âa]kin\b", "« sâkine »"),
+    (r"[āīūĀĪŪ]", "« â », « î », « oû »"), (r"(?<![oO])[uU]", "« ou »"), (r"[sS]h", "« ch »"), (r"(?<![dD])[jJ]", "« dj »"),
+    (r"(?<!ʿ)a[yw](?![aâiîoeé])", "« aï », « aou »"), (r"[aâiîïoûe][sṣ](?=[aâiîïoû])", "« ss » entre deux voyelles"),
+]
+SANS_SIGNE = [
+    (r"(?<![\w*])-(?:un|in|an)\b", "« -oune », « -ine », « -ane »"), (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"),
+    (r"\blay(?:sa|ta)\b|\blaïsa\b", "« laïssa », « laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][âa]kin\b", "« sâkine »"), (r"\b[Mm]adrasa", "« madrassa »"),
+    (r"\b[Mm]oudarris(?!s)", "« moudarrissoune »"), (r"\b[Ss]unna\b", "« Sounna »"), (r"(?!Ḥidjâzîs)\b\w*[âîû]s\b", "« ss » au bout d'un mot : « Idrîss »"),
+    (r"\b(?:Zayd|Zaynab|Umm|Muslim|Zuhayr|Zubayr|Anas|Najd|Rajab|Quraysh|Hurayra|Ruqayya|Hubal|Jahannam|Bayram|Burda|Kulthoum|Yoûsouf|Oûsâma|Ousâma|Moûsâ)\b", "un prénom à la française"),
 ]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
@@ -113,10 +118,13 @@ def dits(o, ou, cle=""):
 
 def mal_ecrits(t):
     """Les mots arabes qu'un Français lirait de travers : (le passage, comment l'écrire)."""
-    for m in SAVANT.finditer(t):
-        nu = DEVANT_UN_NOM.sub("", m[0])
-        if (not nu[:1].isupper() or m[0].lower() in COMMUNS) and m[0] not in MOIS: yield m, "« â », « î », « oû »"
-    for motif, bien in A_LA_FRANCAISE:
+    for m in MOT_ARABE.finditer(t):
+        mot = re.sub(r"^(?:[Qq]u'|quasi-)", "", m[0])
+        for motif, bien in A_LA_FRANCAISE:
+            if re.search(motif, mot):
+                yield m, bien
+                break
+    for motif, bien in SANS_SIGNE:
         for m in re.finditer(motif, t): yield m, bien
 
 def cases_lues(o, ou):

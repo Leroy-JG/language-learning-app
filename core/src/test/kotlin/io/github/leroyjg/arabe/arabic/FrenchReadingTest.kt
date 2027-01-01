@@ -9,7 +9,7 @@ class FrenchReadingTest {
     @Test
     fun `la damma se lit ou, et le tanwin s'entend`() = check(
         "kitābun" to "kitâboune", "kutubun" to "koutouboune", "kitāban" to "kitâbane", "kitābin" to "kitâbine", "man" to "mane", "ʿan" to "ʿane", "min" to "mine",
-        "mudarrisūna" to "moudarrisoûna", "ibnun" to "ibnoune",
+        "mudarrisūna" to "moudarrissoûna", "ibnun" to "ibnoune",
     )
 
     @Test
@@ -20,7 +20,19 @@ class FrenchReadingTest {
 
     @Test
     fun `un t s'entend au bout d'un mot`() = check(
-        "laysat" to "laïsate", "kharajat" to "kharadjate", "at-tīnu" to "at-tînou", "qultum" to "qoultoum",
+        "laysat" to "laïssate", "kharajat" to "kharadjate", "at-tīnu" to "at-tînou", "qultum" to "qoultoum",
+    )
+
+    @Test
+    fun `un s seul entre deux voyelles se lirait z`() = check(
+        "madrasatun" to "madrassatoune", "mudarrisun" to "moudarrissoune", "rasūlun" to "rassoûloune", "qaysun" to "qaïssoune", "qawsun" to "qaoussoune",
+        "qamīṣun" to "qamîṣṣoune", "Yūsuf" to "Yoûssouf", "ʿĪsā" to "ʿÎssâ", "Idrīs" to "Idrîss", "aswadu" to "aswadou", "nafsun" to "nafsoune",
+        "sukkarun" to "soukkaroune", "as-salāmu" to "as-salâmou", "wa-samiʿtu" to "wa-samiʿtou", "iswadda" to "iswadda",
+    )
+
+    @Test
+    fun `un s doublé s'entend des deux côtés`() = check(
+        "kasara" to "kassara", "kassara" to "kas-sara", "qiṣṣatun" to "qiṣ-ṣatoune", "liṣṣun" to "liṣ-ṣoune", "tajassasa" to "tadjas-sassa", "massa" to "mas-sa",
     )
 
     @Test
