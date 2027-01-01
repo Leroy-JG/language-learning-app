@@ -113,7 +113,9 @@ du chapitre 8 pose la question. Texte de travail :
 > `ض` n'est pas un `د` prononcé plus fort, ni un accent. C'est une autre lettre, avec son nom, son dessin et sa place dans l'alphabet.
 > Change une lettre, et tu changes de mot :
 > `عَدَّ` il a compté / `عَضَّ` il a mordu ; `تِينٌ` des figues / `طِينٌ` de l'argile ; `سَارَ` il a avancé / `صَارَ` il est devenu.
-> La plupart des mots arabes sont bâtis sur trois lettres : chacune compte, quand tu lis et quand tu écris.
+
+L'écran « Chaque lettre compte » (« La plupart des mots arabes sont bâtis sur trois lettres… ») a été retiré le 1er janvier : « je pense que cette slide-là est inutile ». Les trois paires de mots
+suffisent à le montrer.
 
 C'est le seul endroit où le sens des mots est montré avant la lecture : il est la preuve. Il n'est toujours pas à retenir.
 
@@ -223,7 +225,8 @@ contrôlés : ils n'emploient que des lettres et des signes déjà vus.
 Dans l'app :
 - Quelqu'un qui utilise déjà Loura ne voit jamais la question.
 - On passe d'un monde à l'autre par une carte des Paramètres (on s'est trompé, ou on veut revoir une lettre).
-- Rien n'est verrouillé : celui qui connaît déjà quelques lettres commence où il veut.
+- Rien n'est verrouillé : celui qui connaît déjà quelques lettres commence où il veut. **La prochaine leçon suit toujours la plus avancée** (demande de l'utilisateur, 1er janvier, comme dans les
+  cours) : les leçons sautées restent sautées, on les fait depuis le chemin si l'on veut, et rien n'y ramène (`ReadingCourse.next`).
 - À la fin du chapitre 10, l'app propose d'ouvrir le tome 1 ; les lettres restent accessibles.
 - La série de jours, le temps d'étude et la sauvegarde sont communs : on ne repart pas de zéro en arrivant au tome 1. « Ma régularité » a sa ligne « Lettres ».
 
@@ -517,11 +520,14 @@ millisecondes, hors du fil de l'affichage.
 - **Le modèle doré se pose sur la lettre dessinée**, et non au milieu de la page : on compare sans avoir à chercher.
 - **Elle tranche toujours**, et **une lettre mal tracée est une erreur comme une autre** (demandes de l'utilisateur, 29 et 30 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules
   formes ratées ; dans Réviser, la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
+- **La première fois qu'on écrit une lettre de mémoire**, en leçon ou en révision, une petite fenêtre le dit (demande de l'utilisateur, 1er janvier : « ton système de vérification ne sera jamais parfait, mais c'est pas
+  grave ») : « L'app peut se tromper. Si tu avais bien dessiné la lettre, mais que l'app ne l'a pas reconnue, touche simplement « J'avais bon ». » Le panneau de correction s'y joue en petit, sans montrer de lettre : ce
+  serait la réponse. Une seule fois (`mineIntroRead`, réglage `mineIntroSeen`) ; le nom de la lettre attend qu'on l'ait fermée pour se dire.
 - **Le sens du geste n'est pas jugé**, seulement le résultat.
 - **Ses modèles se préparent dès que la page s'ouvre** (`rememberInkCheck`) : la première vérification ne fait pas attendre.
 - **Mesures** (`HandwritingTest`, mains simulées : tremblement, penché, proportions inégales, trait de liaison deux fois plus court à cinq fois plus long) : une main régulière et une main variée acceptées 100 fois sur 100, une main
-  extrême 94 (avant : 99, 92 et 80) ; un gribouillis, jamais ; une dent de trop, 5 fois sur 100 (avant : 69) ; une autre forme de la même lettre, 3. **Les trois dessins envoyés par l'utilisateur sont devenus des tests** : le `ن` et le
-  `ل` justes acceptés, le `ب` à deux dents refusé.
+  extrême 94 (avant : 99, 92 et 80) ; un gribouillis, jamais ; une dent de trop, 5 fois sur 100 (avant : 69) ; une autre forme de la même lettre, 3. **Les quatre dessins envoyés par l'utilisateur sont devenus des tests** : le `ن` et le
+  `ل` justes acceptés, le `ب` à deux dents refusé, et, le 1er janvier, un `خ` dont la pointe droite redescend avant le ventre (`rounded` : bien des mains écrivent ainsi `ج ح خ`).
 - **Si un bon dessin est encore refusé** : le demander en photo, l'ajouter à `HandwritingTest` (sous-classe des dessins réels), et corriger la règle, jamais seulement le seuil (`GOOD`).
 
 Dans l'app (`TraceViews.kt`, `TraceFollower`) : la lettre s'écrit d'abord toute seule en doré ; puis un rond vert qui bat marque le départ, avec le sens en blanc, et des
@@ -537,9 +543,12 @@ Le premier schéma, celui de la maquette, a été refusé par l'utilisateur (« 
 (`tools/lire/bouche.py`) est une vraie coupe : profil, nez, lèvres, dents, os du palais, voile et luette, langue, épiglotte, vertèbres, cordes vocales. Pas d'œil. Tout est dessiné par nous.
 
 - **Ce qui bouge** : la langue passe du repos à sa place ; l'air avance en pointillés bleus, ou attend derrière l'obstacle puis part d'un coup (`ق ط ض ء`) ; la pointe bat pour `ر`.
-- **Ce qui se lit** : un rond doré là où ça se passe, avec son nom (« derrière les dents ») ; des ondes vertes à la gorge quand la voix vibre.
-- **Deux lettres côte à côte** quand la différence est la leçon : `س`/`ص`, `ت`/`ط`, `د`/`ض`, `ذ`/`ظ`, `ك`/`ق`, `ه`/`ح`, `ح`/`ع`, `غ`/`خ`. On passe de l'une à l'autre et l'on voit
-  l'arrière de la langue se lever.
+- **Ce qui se voit** : un rond doré là où ça se passe ; des ondes vertes à la gorge quand la voix vibre.
+- **Ce qui se lit** (refait le 1er janvier : « les éléments en bas de l'écran sont un peu bizarres, avec le point gris, le point doré ») : sous le dessin, **une carte par lettre**, avec ce que fait la bouche à côté d'elle et
+  son haut-parleur ; ni légende à points de couleur, ni puce. Le dessin prend la place qui reste (`DrawingFirst`) : sur un téléphone ordinaire, on voit le tout, « À toi » compris, sans faire défiler. Ailleurs (fiche d'une
+  lettre, dos d'une carte), le geste est écrit dessous ; l'indice d'une carte dit où ça se passe (« Au fond du palais, avec la voix »).
+- **Deux lettres à comparer** quand la différence est la leçon : `س`/`ص`, `ت`/`ط`, `د`/`ض`, `ذ`/`ظ`, `ك`/`ق`, `ه`/`ح`, `ح`/`ع`, `غ`/`خ`. On touche l'une ou l'autre carte et l'on voit l'arrière de la langue se lever ;
+  le dessin passe une fois tout seul à la seconde. `bouche()` demande un geste par lettre (`validateContent`).
 - Pour `ق`, `ط` et la hamza, on ne dit rien de la voix : les anciens et l'usage d'aujourd'hui ne s'accordent pas.
 
 ## 11. Dans le code
@@ -563,7 +572,9 @@ Règles à garder :
 - un signe montré seul dans une petite case (« ◌َ », « Relie chaque signe à son nom ») est **dessiné** lui aussi (`signes_seuls`, `cours.py`), pas écrit : écrit, il n'est pas à la même hauteur sur tous les
   téléphones, et la kasra sortait de sa case ;
 - `ه` seul s'affiche avec le rond U+06D5 (`ReadingScript.display`) : la police dessine sinon la forme nouée des abréviations ;
-- ne rien demander avant de l'avoir montré : `validateContent` le contrôle.
+- ne rien demander avant de l'avoir montré : `validateContent` le contrôle ;
+- une petite scène qui se rejoue en boucle (le jeu en miniature, « J'avais bon ») attend son temps avec `delay` ou `play` : un téléphone en économie de batterie coupe les animations, elles finissent alors aussitôt, et la
+  scène resterait figée sur sa dernière image, ou clignoterait. Le téléphone virtuel les coupe aussi : c'est là que ça se voit.
 
 ## 12. Les règles de l'utilisateur, après son premier essai (28 décembre au soir)
 
@@ -606,13 +617,23 @@ Le 31 décembre :
 24. **Une lettre ne fait entendre qu'elle-même** : pas de consonne étrangère à côté de `ا` ; `و` et `ي` se disent en lettre, puis en voyelle longue (§ 6).
 25. **Des manches de 60 secondes**, pour revoir toutes les lettres et tous les signes, plusieurs fois, avec plaisir (§ 13).
 
+Le 1er janvier, après avoir joué et avancé dans le cursus :
+
+26. **On dit comment une lettre se prononce, jamais comment elle ne se prononce pas** : « Elle se dit « ou ». », sans « jamais « u » » ; « dire que ça se prononce « ou » suffit largement ». Retirés en même temps :
+    l'écran « Ce n'est pas le « r » français » et « Le français n'a pas ce son ». Contrôlé en CI (`tools/controle_textes.py`, point 13), dans les cours aussi. Ce n'est pas une prononciation : « ce ne sont pas des
+    accents, ce sont d'autres lettres » (sa demande du 28 décembre, § 4) reste.
+27. **Combien de questions a une manche ne se dit nulle part** ; on ne l'apprend qu'en répondant à toutes (§ 13).
+28. **La prochaine leçon suit la plus avancée**, les leçons sautées restent sautées (§ 5).
+29. **Dire une fois à quoi sert « J'avais bon »**, à la première lettre écrite de mémoire (§ 9).
+
 ## 13. Les manches de 60 secondes (31 décembre)
 
 Demande de l'utilisateur : « c'est quelque chose qui manque un peu dans l'application pour vraiment s'entraîner à lire, à connaître les lettres et connaître leurs sons… il faut vraiment qu'il y ait de la répétition,
 sinon on n'apprend pas ». Et : « anime un peu le truc, que ça donne envie… sans que ça donne envie de gerber ».
 
 **Le format, fixé par lui** : une page qui explique le but du jeu ; « Commencer », et le chronomètre part aussitôt ; **60 secondes, 20 questions**, quatre réponses ; le temps toujours visible dans un coin ; à la fin, le
-score, et rejouer si l'on veut. **À chaque partie, l'ordre des questions, les réponses proposées et leur place changent** : on apprend les lettres, pas la manche.
+score, et rejouer si l'on veut. **L'élève ne sait pas qu'il y a 20 questions** (1er janvier : « que ce soit avant ou après la manche ») : ni l'accueil, ni la page d'ouverture, ni le score, ni le record ne le disent ; il ne
+l'apprend que s'il répond à toutes avant la fin du temps, et le badge « Vingt sur vingt » est secret. **À chaque partie, l'ordre des questions, les réponses proposées et leur place changent** : on apprend les lettres, pas la manche.
 
 | Jeu | Ce qu'on fait | Dès |
 |---|---|---|
@@ -640,14 +661,15 @@ deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre 
   de bois monte un peu à chaque bonne réponse de suite ;
 - juste : 0,34 s et l'on file ; faux : 1,2 s, le temps de voir la bonne réponse en vert et de la réentendre. Le sablier ne s'arrête pas ;
 - le temps se compte sur les images de l'écran, 0,1 s au plus à la fois : quand l'app n'est plus à l'écran, ou que la fenêtre « Quitter ? » est ouverte, il s'arrête ;
-- à la fin : le score monte pendant que la manche s'écrit de droite à gauche (un point de calame doré par bonne réponse, reliés quand elles se suivent, une croix pour une erreur), la coche « Manche validée » arrive quand il atteint ce qu'il faut, puis le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a
+- à la fin : « Temps écoulé », ou, quand la manche s'arrête d'un coup, pourquoi : « Tu as répondu à toutes les questions de la manche en 55 secondes » ; le score (« 12 bonnes réponses », jamais « sur 20 ») monte pendant
+  que la manche s'écrit de droite à gauche (un point de calame doré par bonne réponse, reliés quand elles se suivent, une croix pour une erreur, et rien pour ce qui restait), la coche « Manche validée » arrive quand il atteint ce qu'il faut, puis le record s'il y en a un, la plus longue série, et « À réentendre », ce qu'on a
   manqué. Pas encore validée : ce qu'il faut pour l'être, et le grand bouton est « Rejouer » ; validée : « Leçon suivante ».
 
-**Validée, ou non** (demande de l'utilisateur, 1er janvier) : **8 bonnes réponses** sur 20 quand il faut écouter (« La bonne lettre », « Le bon mot »), **12** quand la question s'affiche (« Le bon son ») :
+**Validée, ou non** (demande de l'utilisateur, 1er janvier) : **8 bonnes réponses** quand il faut écouter (« La bonne lettre », « Le bon mot »), **12** quand la question s'affiche (« Le bon son ») :
 `SpeedGame.toPass`. C'est le record qui compte (`ReadingCourse.done`) : une manche validée le reste. Sur le chemin : anneau vert et coche ; jouée mais pas encore validée, l'anneau n'est vert que pour la part qu'on
 en a (5 sur 8). Ce qu'il faut est dit sur la page d'ouverture et sur la fiche de la manche.
 
-**Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape tant qu'il n'est pas validé. Une manche sautée, ou pas encore validée, ne ramène jamais en arrière, ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
+**Dans le parcours** : un sablier sur le chemin, proposé comme prochaine étape tant qu'il n'est pas validé. Une manche sautée, ou pas encore validée, ne ramène jamais en arrière (comme une leçon sautée, § 5), ne bloque ni la fin d'un chapitre ni sa coupe, et ne compte pas dans les trois leçons du jour (« À demain »).
 Elle compte pour la série de jours et le temps d'étude, et a ses propres badges (`docs/badges.md` § 11). Son résultat est enregistré comme celui d'une leçon (`lire.c03.m01`) ; le record est le plus grand nombre de bonnes réponses. Une manche quittée ne compte pas.
 
 **Contrôles** : `cours.py` (rien de non vu, jamais deux réponses de même son, tout est enregistré, un mot à deux lettres près), `validateContent`, `SpeedSessionTest` et `ReadingCourseTest` ; les écrans : `run.sh 'lire-manche:lire.c04.m01:jeu'`

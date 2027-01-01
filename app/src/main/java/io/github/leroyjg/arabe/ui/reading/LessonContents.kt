@@ -46,6 +46,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -67,6 +69,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -103,8 +106,10 @@ import io.github.leroyjg.arabe.ui.activity.keepVisible
 import io.github.leroyjg.arabe.ui.calamDot
 import io.github.leroyjg.arabe.ui.calamStroke
 import io.github.leroyjg.arabe.ui.text.FitRichText
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
+import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
@@ -346,24 +351,87 @@ private fun rankText(rank: Int): String = if (rank == 1) stringResource(R.string
 
 // ---------------------------------------------------------------- la bouche
 
+/**
+ * Le dessin, puis une carte par lettre : ce que fait la bouche, à côté d'elle. Deux lettres : le dessin passe tout seul de la première à la seconde, une fois, pour qu'on voie bouger la
+ * langue ; ensuite, on touche celle qu'on veut revoir et réentendre.
+ */
 @Composable
 fun MouthContent(screen: MouthScreen, reading: Reading, turn: Any) {
     PlayOnArrival(turn, reading, *screen.sounds.take(1).toTypedArray())
-    Lesson {
-        ScreenTitle(screen.title)
-        MouthCard(reading, screen.letters, sounds = screen.sounds)
+    val compared = screen.letters.size > 1
+    var chosen by rememberSaveable(turn) { mutableIntStateOf(0) }
+    var touched by rememberSaveable(turn) { mutableStateOf(false) }
+    val auto = LocalReadingPrefs.current.autoPlay
+    LaunchedEffect(turn) {
+        if (!compared || touched) return@LaunchedEffect
+        delay(COMPARE_AFTER_MILLIS)
+        if (touched) return@LaunchedEffect
+        touched = true
+        chosen = 1
+        if (auto) screen.sounds.getOrNull(1)?.let { reading.play(it) }
+    }
+    DrawingFirst(
+        title = { ScreenTitle(screen.title) },
+        drawing = { MouthFrame(reading, screen.letters[chosen]) },
+    ) {
         Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            screen.steps.forEach { step ->
-                Row {
-                    CalamDot(AppTheme.colors.gold, Modifier.padding(top = 9.dp), size = 10.dp)
-                    Spacer(Modifier.width(10.dp))
-                    Prose(step, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, align = TextAlign.Start)
+            screen.letters.forEachIndexed { i, letter ->
+                MouthLetter(letter, screen.steps[i], chosen = compared && i == chosen) {
+                    touched = true
+                    chosen = i
+                    screen.sounds.getOrNull(i)?.let { reading.play(it) }
                 }
             }
         }
         screen.tryIt?.let { TryIt(it) }
     }
 }
+
+/** Le temps de regarder la première lettre avant de passer à la seconde. */
+private const val COMPARE_AFTER_MILLIS = 3_600L
+
+/** Une lettre, ce que fait la bouche, et son haut-parleur. */
+@Composable
+private fun MouthLetter(ar: String, text: String, chosen: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = TileShape, color = scheme.surface,
+        border = BorderStroke(if (chosen) 3.dp else 1.dp, if (chosen) scheme.primary else scheme.outlineVariant),
+    ) {
+        Row(Modifier.padding(start = 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(60.dp), contentAlignment = Alignment.Center) { Script(ar, 38.sp, Modifier.centeredByLine(LocalReadingPrefs.current.arabicSize(38.sp) * 0.2f), color = AppTheme.colors.accent) }
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            SpeakerGlyph(24.dp, body = Brand.Emerald, waves = AppTheme.colors.gold, description = stringResource(R.string.listen))
+        }
+    }
+}
+
+/** Un titre, un dessin, et ce qui l'explique : le dessin prend la place qui reste à l'écran, pour qu'on voie le tout sans faire défiler quand c'est possible. */
+@Composable
+private fun DrawingFirst(title: @Composable () -> Unit, drawing: @Composable () -> Unit, below: @Composable () -> Unit) {
+    val room = LocalRoom.current
+    Layout(contents = listOf(title, drawing, below), modifier = Modifier.fillMaxWidth()) { (titles, drawings, others), constraints ->
+        val gap = 16.dp.roundToPx()
+        val free = constraints.copy(minWidth = 0, minHeight = 0)
+        val head = titles.single().measure(free)
+        val rest = others.map { it.measure(free) }
+        val widest = min(380.dp.roundToPx(), constraints.maxWidth)
+        // Les marges de la page comptent aussi : 12 en haut, et 16 des 40 du bas.
+        val left = (room - 28.dp).roundToPx() - head.height - rest.sumOf { it.height + gap } - gap
+        val picture = drawings.single().measure(Constraints.fixedWidth((left / MOUTH_RATIO).toInt().coerceIn(min(212.dp.roundToPx(), widest), widest)))
+        val all = listOf(head, picture) + rest
+        layout(constraints.maxWidth, all.sumOf { it.height } + gap * (all.size - 1)) {
+            var y = 0
+            all.forEach {
+                it.place((constraints.maxWidth - it.width) / 2, y)
+                y += it.height + gap
+            }
+        }
+    }
+}
+
+/** La hauteur du dessin de la bouche, pour une largeur de 1 (`tools/lire/bouche.py`). */
+private const val MOUTH_RATIO = 0.86f
 
 /** « À toi » : ce que l'élève fait sur lui-même. */
 @Composable
@@ -440,9 +508,10 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
     val key = screen.forms[at]
     val form = letter.forms.firstOrNull { it.trace == key }
     val sounds = letter.soundsOf(form)
+    val ready = !screen.memory || mineIntroRead()
     Lesson(14) {
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
-        WritingTitle(letter, stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, letter.called), reading, turn)
+        WritingTitle(letter, stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, letter.called), reading, turn, ready)
         Prose(form?.place.orEmpty(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (screen.forms.size > 1) Steps(at, screen.forms.size)
         val last = at == screen.forms.lastIndex
@@ -459,8 +528,8 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
 
 /** Ce qu'on écrit : la lettre se dit à l'arrivée, puis chaque fois qu'on touche le haut-parleur. */
 @Composable
-private fun WritingTitle(letter: Letter, title: String, reading: Reading, turn: Any) {
-    PlayOnArrival(turn, reading, letter.nameSound)
+private fun WritingTitle(letter: Letter, title: String, reading: Reading, turn: Any, ready: Boolean = true) {
+    PlayOnArrival(turn, reading, listOf(letter.nameSound), ready)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         MiniSpeaker { reading.playName(letter) }
         Column(Modifier.weight(1f, fill = false)) {

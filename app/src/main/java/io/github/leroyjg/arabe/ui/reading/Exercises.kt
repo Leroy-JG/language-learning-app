@@ -67,10 +67,11 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.SpeakerGlyph
 import io.github.leroyjg.arabe.ui.activity.TokenChip
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
-import kotlinx.coroutines.delay
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 
 /* Les écrans où l'on répond. Un appui suffit pour choisir ; les jeux à plusieurs gestes se corrigent au fur et à mesure. */
 
@@ -241,7 +242,7 @@ private fun SameContent(screen: SameScreen, reading: Reading, turn: Any, answeri
                         chosen = same
                         answering.onAnswer(same == screen.same)
                     },
-                ) { Text(stringResource(if (same) R.string.reading_same_yes else R.string.reading_same_no), style = MaterialTheme.typography.titleLarge) }
+                ) { Text(stringResource(if (same) R.string.reading_same_yes else R.string.reading_same_no), Modifier.shrinkToFit(), style = MaterialTheme.typography.titleLarge) }
             }
         }
     }

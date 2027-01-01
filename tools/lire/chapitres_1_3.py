@@ -29,7 +29,7 @@ def chapitre_1() -> Chapitre:
     l.ecris("nun")
     l.note("Le « i »", "Le même petit trait, mais dessous : c'est la kasra.", [("◌ِ", "« i »"), ("بِ", "« bi »"), ("نِ", "« ni »")])
     l.ecoute("بِ بَ", "Le trait est dessous : la kasra, « i ».")
-    l.note("Le « ou »", "Une petite boucle au-dessus : c'est la damma. Elle se dit « ou », jamais « u ».", [("◌ُ", "« ou »"), ("بُ", "« bou »"), ("نُ", "« nou »")])
+    l.note("Le « ou »", "Une petite boucle au-dessus : c'est la damma. Elle se dit « ou ».", [("◌ُ", "« ou »"), ("بُ", "« bou »"), ("نُ", "« nou »")])
     l.ecoute("◌ُ ◌َ ◌ِ", "La petite boucle : la damma, « ou ».")
     l.glisse()
     l.ecoute("بُ بَ بِ", "La damma : « ou ».")
@@ -301,11 +301,11 @@ def chapitre_3() -> Chapitre:
 
     l = c.lecon("La lettre râ', le « r » roulé", "letter", "ر", "ra")
     l.lettre("ra", "رَ رِ رُ", "Une virgule qui descend sous la ligne.")
-    l.bouche("La pointe de la langue", "ر", "Lève la pointe de la langue juste derrière les dents du haut.", "Fais-la taper une fois, très vite.",
+    l.bouche("La pointe de la langue", "ر", "Lève la pointe de la langue juste derrière les dents du haut, et fais-la taper une fois, très vite.",
              essaie="Dis « d » plusieurs fois, de plus en plus vite et sans appuyer : la langue finit par taper toute seule.", sons="رَ رَا")
     l.trace("ra")
-    l.note("Ce n'est pas le « r » français", "Un son proche du « r » de « rouge » existe aussi en arabe, mais c'est une autre lettre.")
     l.formes("ra")
+    l.apres_retrait()
     l.trace("ra", "fin")
     l.apres_orpheline("ra", "رمل", "برد", "Râ' ({ar|ر}) aussi est orpheline. La lettre d'après repart comme au début d'un mot, ou s'écrit seule si c'est la dernière.", "La quatrième orpheline")
     l.glisse()

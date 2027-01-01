@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 1032** (1er janvier : « L'alphabet arabe », nouveau nom de « Lire l'arabe », ses huit badges, des manches sans compteur ; 1031 : les prénoms à la française, les manches validées ou non, « Mes badges » dans ce cursus ; 1029 : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « L'alphabet arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
+  d'en lancer une à la main). **Dernière version publiée : 1035** (1er janvier au soir : les manches ne disent plus qu'elles ont vingt questions, l'écran de la bouche refait, la fenêtre « J'avais bon », la prochaine leçon après la plus avancée ; 1032 : « L'alphabet arabe », nouveau nom de « Lire l'arabe », ses huit badges, des manches sans compteur ; 1031 : les prénoms à la française, les manches validées ou non, « Mes badges » dans ce cursus ; 1029 : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « L'alphabet arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
   1025 : la journée de 3 h à 3 h, la fenêtre du jour des cours ; 1024 : « L'alphabet arabe » : chaque lettre sous toutes ses formes).
 - **31 décembre :** la journée va de 3 h à 3 h du matin dans toute l'app, et les cours ont leur fenêtre du jour, comme « L'alphabet arabe »
   (`docs/charge-revisions.md`, dernière partie).
@@ -22,6 +22,9 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « L'alphabet arabe ».
 - **1er janvier, l'après-midi :** le cursus « Lire l'arabe » s'appelle **« L'alphabet arabe »** (choix de l'utilisateur) ; huit badges à lui, et ses leçons comptent dans les badges existants (`docs/badges.md` § 11) ; pendant une
   manche, plus rien ne compte les réponses. À regarder avec ses retours : si l'annonce de plusieurs badges d'affilée, le jour où l'on finit le chapitre 1, ne fait pas trop.
+- **1er janvier, le soir :** sept retours sur « L'alphabet arabe » (`docs/alphabet.md` § 12, règles 26 à 29) : on dit comment une lettre se prononce, jamais comment elle ne se prononce pas ; l'élève ne sait pas qu'une manche a
+  vingt questions, sauf s'il répond à toutes, et le badge « Vingt sur vingt » est secret ; l'écran de la bouche n'a plus ni légende ni puces, une carte par lettre ; l'écran « Chaque lettre compte » est retiré ; la prochaine leçon
+  suit la plus avancée ; une fenêtre explique « J'avais bon » à la première lettre écrite de mémoire ; un `خ` bien écrit, à la pointe arrondie, n'est plus refusé.
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes

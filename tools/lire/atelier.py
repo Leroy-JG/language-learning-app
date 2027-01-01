@@ -92,6 +92,10 @@ class Lecon:
         """L'écran qu'on vient d'écrire est arrivé après coup : son id finit par une lettre (#10b, #10c…), les écrans d'après gardent le leur."""
         self.ecrans[-1]["glisse"] = True
 
+    def apres_retrait(self) -> None:
+        """Un écran a été retiré juste avant celui qu'on vient d'écrire : son numéro n'est pas repris, car un id ne sert jamais deux fois ; les écrans d'après gardent le leur."""
+        self.ecrans[-1]["retrait"] = self.ecrans[-1].get("retrait", 0) + 1
+
     def insere(self, place: int, ecrit) -> None:
         """Glisse les écrans qu'[ecrit] ajoute avant l'écran de rang [place]."""
         n = len(self.ecrans)
@@ -127,8 +131,9 @@ class Lecon:
     def lettre(self, id: str, syllabes: str, texte: str | None = None) -> None:
         self._ecran(type="letter", letter=id, syllables=syllabes.split(), text=texte)
 
-    def bouche(self, titre: str, lettres: str, *etapes: str, essaie: str | None = None, sons: str = "") -> None:
-        self._ecran(type="mouth", title=titre, letters=lettres.split(), steps=list(etapes), tryIt=essaie, sounds=sons.split())
+    def bouche(self, titre: str, lettres: str, *gestes: str, essaie: str | None = None, sons: str = "") -> None:
+        """Un geste par lettre, dans le même ordre : il s'affiche à côté d'elle, sous le dessin."""
+        self._ecran(type="mouth", title=titre, letters=lettres.split(), steps=list(gestes), tryIt=essaie, sounds=sons.split())
 
     def formes(self, id: str, texte: str | None = None, formes: str | None = None) -> None:
         self._ecran(type="forms", letter=id, forms=(formes.split() if formes else [f["id"] for f in PAR_ID[id]["forms"]]), text=texte)
@@ -267,8 +272,8 @@ class Lecon:
     def json(self) -> dict:
         n = suite = 0
         for e in self.ecrans:
-            glisse = e.pop("glisse", False)
-            n, suite = (n, suite + 1) if glisse else (n + 1, 0)
+            glisse, retrait = e.pop("glisse", False), e.pop("retrait", 0)
+            n, suite = (n, suite + 1) if glisse else (n + 1 + retrait, 0)
             e["id"] = f"{self.id}#{n:02d}" + ("bcdefghijk"[suite - 1] if suite and n else "")
         d = {"id": self.id, "title": self.titre, "badge": self.signe, "kind": self.sorte, "introduces": self.nouveau, "cards": self.cartes, "screens": self.ecrans}
         return {k: v for k, v in d.items() if v is not None and not (k in ("introduces", "cards") and not v)}

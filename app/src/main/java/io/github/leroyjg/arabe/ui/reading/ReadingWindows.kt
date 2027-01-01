@@ -1,20 +1,32 @@
 package io.github.leroyjg.arabe.ui.reading
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -22,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,12 +42,17 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,8 +78,8 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
 /*
- * Ce que « L'alphabet arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, et, chaque
- * nouveau jour, les lettres des fois d'avant à revoir.
+ * Ce que « L'alphabet arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, l'app peut se tromper sur une lettre écrite au doigt, et,
+ * chaque nouveau jour, les lettres des fois d'avant à revoir.
  */
 
 // ---------------------------------------------------------------- chaque nouveau jour
@@ -156,6 +174,76 @@ private val RETURN_LINE = 64.dp
 
 /** Où se posent les retours sur la ligne, de gauche (-1) à droite (1) : l'écart grandit. */
 private val RETURN_PLACES = listOf(-1f, -0.52f, 0.12f, 1f)
+
+// ---------------------------------------------------------------- la première lettre écrite de mémoire
+
+/**
+ * La toute première fois que l'élève écrit une lettre de mémoire, en leçon ou en révision, une fenêtre lui explique « J'avais bon » (demande de l'utilisateur, 1er janvier). Faux tant qu'elle
+ * n'est pas lue.
+ */
+@Composable
+fun mineIntroRead(): Boolean {
+    val settings = LocalAppContainer.current.settings
+    val state by settings.state.collectAsStateWithLifecycle()
+    if (state.mineIntroSeen) return true
+    // L'exercice se montre d'abord : on sait de quoi parle la fenêtre.
+    var open by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(MINE_AFTER_MILLIS)
+        open = true
+    }
+    if (open) MineIntro { settings.update { it.copy(mineIntroSeen = true) } }
+    return false
+}
+
+private const val MINE_AFTER_MILLIS = 700L
+
+@Composable
+private fun MineIntro(onDone: () -> Unit) {
+    PageWindow(onDismiss = onDone, page = { MineDemo() }) {
+        Text(stringResource(R.string.reading_mine_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.reading_mine_text, stringResource(R.string.reading_ink_mine)), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(2.dp))
+        LouraButton(stringResource(R.string.reading_intro_ok), onClick = onDone, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** Le panneau de correction en petit, qui se joue tout seul : l'app dit que c'est faux, un doigt touche « J'avais bon », et c'est juste. */
+@Composable
+private fun MineDemo() {
+    val colors = AppTheme.colors
+    val touch = remember { Animatable(0f) }
+    var right by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            right = false
+            touch.snapTo(0f)
+            delay(1500)
+            touch.play(1300)
+            right = true
+            delay(1900)
+        }
+    }
+    val accent by animateColorAsState(if (right) colors.correct else colors.wrong, tween(260), label = "encre")
+    val container by animateColorAsState(if (right) colors.correctContainer else colors.wrongContainer, tween(260), label = "panneau")
+    val praise = stringArrayResource(R.array.praise)[0]
+    Column(
+        Modifier.padding(start = 28.dp, end = 28.dp, top = 26.dp).fillMaxWidth().background(container, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).padding(horizontal = 18.dp, vertical = 16.dp)
+            .clearAndSetSemantics {},
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(Modifier.size(28.dp).background(accent, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(if (right) Icons.Filled.Check else Icons.Filled.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            }
+            Text(if (right) praise else stringResource(R.string.feedback_wrong), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = colors.text(accent))
+        }
+        // Le doigt touche le bouton ; une fois la réponse comptée juste, il n'y a plus rien à dire.
+        Box(Modifier.drawBehind { if (!right && touch.value > 0f) finger(touch.value) }.padding(vertical = 10.dp)) {
+            Text(stringResource(R.string.reading_ink_mine), Modifier.graphicsLayer { alpha = if (right) 0f else 1f }, style = MaterialTheme.typography.labelLarge, color = colors.accent)
+        }
+    }
+}
 
 // ---------------------------------------------------------------- Réviser, encore fermé
 

@@ -1,7 +1,7 @@
 # Badges — plan et état (codés le 15 décembre)
 
 > Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (186 badges dont
-> 33 secrets : 178 le 15 décembre, huit de plus le 1er janvier avec « L'alphabet arabe », § 11), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
+> 34 secrets : 178 le 15 décembre, huit de plus le 1er janvier avec « L'alphabet arabe », § 11), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
 ## 1. Décisions de l'utilisateur (14 décembre)
@@ -75,7 +75,7 @@
 | 5 | Diamant | blanc bleuté | 31 |
 | 6 | Émeraude | vert de Loura (secrets seulement) | 20 |
 
-## 4. Le catalogue (186 badges, dont 33 secrets)
+## 4. Le catalogue (186 badges, dont 34 secrets)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
@@ -556,7 +556,7 @@ _Apprendre à lire, de la première lettre aux premières phrases._
 | Bronze | **Premier sablier** | Valider sa première manche de 60 secondes, dans « L'alphabet arabe » |
 | Argent | **La moitié de l'alphabet** | 14 lettres vues sur 28, dans « L'alphabet arabe » |
 | Or | **L'alphabet entier** | Les 28 lettres vues, dans « L'alphabet arabe » |
-| Or | **Vingt sur vingt** | Répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe » |
+| Or | **Vingt sur vingt** 🔒 secret | Répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe » |
 | Platine | **Je sais lire !** | Terminer les 72 leçons de « L'alphabet arabe » |
 | Platine | **Tous les sabliers** | Valider les 27 manches de 60 secondes de « L'alphabet arabe » |
 | Diamant | **L'alphabet par cœur** | Remplir en révisant la jauge de chacune des 28 lettres, dans « L'alphabet arabe » |
@@ -737,10 +737,13 @@ par lui : **« L'alphabet arabe »**.
 | Premier sablier | Bronze | valider sa première manche de 60 secondes | `lire-manches-1` | jour 6 |
 | La moitié de l'alphabet | Argent | 14 lettres vues sur 28 | `lire-lettres-14` | jour 8 |
 | L'alphabet entier | Or | les 28 lettres vues | `lire-lettres-28` | jour 19 |
-| Vingt sur vingt | Or | répondre juste aux 20 questions d'une manche | `lire-manche-parfaite` | |
+| Vingt sur vingt (secret) | Or | répondre juste aux 20 questions d'une manche | `lire-manche-parfaite` | |
 | Je sais lire ! | Platine | terminer les 72 leçons | `lire-lecons-72` | jour 24 |
 | Tous les sabliers | Platine | valider les 27 manches | `lire-manches-27` | |
 | L'alphabet par cœur | Diamant | remplir en révisant la jauge de chacune des 28 lettres | `lire-acquises-28` | jour 56 à 98 |
+
+« Vingt sur vingt » est **secret** depuis le 1er janvier au soir (demande de l'utilisateur) : l'élève ne doit pas savoir qu'une manche a vingt questions avant d'y avoir répondu. Qui l'avait déjà le garde. Aucun autre
+badge ne dit ce nombre (`BadgeTest`).
 
 « L'alphabet par cœur » compte chaque lettre **une fois pour toutes**, le jour où sa jauge est pleine (`BadgeCounters.strongLetters`). Les exiger pleines toutes le même jour était presque impossible : avec 90 % de bonnes
 réponses, 196 à 329 jours, et parfois jamais en 420 jours ; une par une, 78 à 108 jours.

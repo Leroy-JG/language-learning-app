@@ -8,7 +8,7 @@ def chapitre_7() -> Chapitre:
 
     l = c.lecon("{ar|غ} : le « r » de « rouge »", "letter", "غ", "ghayn")
     l.lettre("ghayn", "غَ غِ غُ", "Le corps de {ar|ع}, avec un point au-dessus.")
-    l.bouche("Au fond de la bouche", "غ", "L'arrière de la langue se lève vers le fond du palais.", "La voix vibre, l'air frotte.",
+    l.bouche("Au fond de la bouche", "غ", "L'arrière de la langue se lève vers le fond du palais : la voix vibre, l'air frotte.",
              essaie="Dis « rouge » en faisant durer le « r » : c'est presque lui. Fais-le gratter un peu plus, comme un petit gargarisme.", sons="غَ غُ")
     l.trace("ghayn")
     l.ecoute("غَ رَ", "{ar|غ} ressemble au « r » français ; {ar|ر} est roulé.")
@@ -24,7 +24,7 @@ def chapitre_7() -> Chapitre:
 
     l = c.lecon("{ar|خ} : le « r » de « train »", "letter", "خ", "kha")
     l.lettre("kha", "خَ خِ خُ", "Le corps de {ar|ج} et de {ar|ح}, avec un point au-dessus.")
-    l.bouche("Sans la voix", "غ خ", "La langue se place comme pour {ar|غ}.", "Cette fois, la voix se tait : on n'entend que l'air qui racle.",
+    l.bouche("Sans la voix", "غ خ", "L'arrière de la langue se lève vers le fond du palais : la voix vibre, l'air frotte.", "La langue est à la même place, mais la voix se tait : on n'entend que l'air qui racle.",
              essaie="Dis « train » en chuchotant, et fais durer le « r ». La main sur la gorge, rien ne vibre.", sons="غَ خَ")
     l.trace("kha")
     l.note("Un corps, trois lettres", {"dessin": "points", "ar": "جحخ"}, "Un point dedans, aucun point, un point dessus : trois lettres et trois sons.")
@@ -41,7 +41,7 @@ def chapitre_7() -> Chapitre:
 
     l = c.lecon("{ar|ق} : un « k » du fond", "letter", "ق", "qaf")
     l.lettre("qaf", "قَ قِ قُ", "Une boucle comme {ar|ف}, mais deux points, et une queue qui descend sous la ligne.")
-    l.bouche("Tout au fond", "ك ق", "Pour {ar|ك}, la langue se colle au palais.", "Pour {ar|ق}, elle recule et se colle plus au fond, contre la luette. Puis elle se décolle d'un coup.",
+    l.bouche("Tout au fond", "ك ق", "L'arrière de la langue se colle au palais.", "L'arrière de la langue se colle plus au fond, contre la luette, puis se décolle d'un coup.",
              essaie="Dis « k », puis recule la langue le plus loin possible et recommence.", sons="كَ قَ")
     l.trace("qaf")
     l.ecoute("قَ كَ", "{ar|ق} se dit plus au fond ; la fatha qui suit est plus sombre.")
@@ -72,7 +72,7 @@ def chapitre_7() -> Chapitre:
 
     l = c.lecon("{ar|ث} et {ar|ذ} : la langue entre les dents", "letter", "ث ذ", "tha dhal")
     l.lettre("tha", "ثَ ثِ ثُ", "Le bol de {ar|ب}, avec trois points au-dessus.")
-    l.bouche("Le bout de la langue dépasse", "ث ذ", "Pose le bout de la langue sous les dents du haut.", "Pour {ar|ث}, souffle. Pour {ar|ذ}, ajoute la voix.",
+    l.bouche("Le bout de la langue dépasse", "ث ذ", "Pose le bout de la langue sous les dents du haut, et souffle.", "Garde la langue à la même place, et ajoute la voix.",
              essaie="Dis « s » en laissant dépasser un peu ta langue. Puis fais pareil avec « z ».", sons="ثَ ذَ")
     l.trace("tha")
     l.ecoute("ثَ سَ", "{ar|ث} : la langue entre les dents, le son est plus doux.")
@@ -92,7 +92,7 @@ def chapitre_7() -> Chapitre:
     l.trace("tha", memoire=True)
 
     l = c.lecon("L'oreille : entre les dents, ou pas ?", "ear")
-    l.note("Regarde la bouche", "Quand on dit {ar|ث} ou {ar|ذ}, on voit le bout de la langue. Avec {ar|س} et {ar|ز}, non.", [("ثَ", "la langue dépasse"), ("سَ", "elle reste derrière")], [("ذَ", "la langue dépasse"), ("زَ", "elle reste derrière")])
+    l.note("Regarde la bouche", "Quand on dit {ar|ث} ou {ar|ذ}, on voit le bout de la langue. Avec {ar|س} et {ar|ز}, elle reste derrière les dents.", [("ثَ", "la langue dépasse"), ("سَ", "elle reste derrière")], [("ذَ", "la langue dépasse"), ("زَ", "elle reste derrière")])
     l.pareil("سَ", "ثَ", "Le second se dit la langue entre les dents.")
     l.ecoute("ثَ سَ")
     l.ecoute("سُ ثُ")
@@ -157,9 +157,9 @@ def chapitre_8() -> Chapitre:
     l = c.lecon("Deux lettres, pas deux accents", "ear", "ص", "sad", "")
     l.note("Des lettres à part entière", "À l'oreille, certaines lettres ressemblent à {ar|س}, {ar|ت}, {ar|د} et {ar|ذ}. Ce ne sont pas des accents, ni des versions plus fortes : ce sont d'autres lettres, avec leur nom, leur dessin et leur place dans l'alphabet.")
     l.note("Change une lettre, tu changes de mot", "Écoute ces mots, deux par deux.", [("عَدَّ", "il a compté"), ("عَضَّ", "il a mordu")], [("تِينٌ", "des figues"), ("طِينٌ", "de l'argile")], [("سُورَةٌ", "une sourate"), ("صُورَةٌ", "une image")])
-    l.note("Chaque lettre compte", "La plupart des mots arabes sont bâtis sur trois lettres. En lisant comme en écrivant, on ne peut pas prendre l'une pour l'autre.")
     l.lettre("sad", "صَ صِ صُ", "Une première lettre lourde : {ar|ص}.")
-    l.bouche("Ce qui rend une lettre lourde", "س ص", "Avec {ar|س}, la langue reste à plat.", "Avec {ar|ص}, l'arrière se lève et le milieu se creuse : la bouche résonne.",
+    l.apres_retrait()
+    l.bouche("Ce qui rend une lettre lourde", "س ص", "La langue reste à plat.", "L'arrière de la langue se lève et le milieu se creuse : la bouche résonne.",
              essaie="Dis « sa », puis recommence en arrondissant l'intérieur de la bouche, comme avec une gorgée d'eau.", sons="سَ صَ")
     l.pareil("سَ", "صَ", "La fatha du second est plus sombre.")
     l.ecoute("صَ سَ", "La fatha est sombre : {ar|ص}.")
@@ -187,7 +187,7 @@ def chapitre_8() -> Chapitre:
 
     l = c.lecon("La lettre {ar|ط}", "letter", "ط", "tta")
     l.lettre("tta", "طَ طِ طُ", "La boucle couchée de {ar|ص}, avec un grand trait debout.")
-    l.bouche("La pointe et l'arrière", "ت ط", "La pointe se colle derrière les dents du haut, comme pour {ar|ت}.", "Pour {ar|ط}, l'arrière de la langue se lève en même temps.",
+    l.bouche("La pointe et l'arrière", "ت ط", "La pointe de la langue se colle derrière les dents du haut.", "La pointe se colle au même endroit, et l'arrière de la langue se lève en même temps.",
              essaie="Dis « ta » la bouche bien creuse, sans laisser échapper de souffle.", sons="تَ طَ")
     l.trace("tta")
     l.ecoute("طَ تَ", "La fatha est sombre : {ar|ط}.")
@@ -204,7 +204,7 @@ def chapitre_8() -> Chapitre:
 
     l = c.lecon("La lettre {ar|ض}", "letter", "ض", "dad")
     l.lettre("dad", "ضَ ضِ ضُ", "Le corps de {ar|ص}, avec un point au-dessus.")
-    l.bouche("Lourde, avec la voix", "د ض", "Pour {ar|د}, seule la pointe de la langue travaille.", "Pour {ar|ض}, l'arrière se lève aussi, et la voix vibre.",
+    l.bouche("Lourde, avec la voix", "د ض", "La pointe de la langue se colle derrière les dents du haut, et la voix vibre.", "La pointe se colle au même endroit, l'arrière de la langue se lève aussi, et la voix vibre.",
              essaie="Dis « da » la bouche bien creuse. La main sur la gorge, tu sens la vibration.", sons="دَ ضَ")
     l.note("Et dans le Coran ?", "Quand on récite le Coran, {ar|ض} se dit autrement : c'est le bord de la langue qui s'appuie contre les dents du fond. Cela s'apprend avec un professeur. Ici, tu entends la prononciation la plus courante aujourd'hui.")
     l.trace("dad")
@@ -222,7 +222,7 @@ def chapitre_8() -> Chapitre:
 
     l = c.lecon("La lettre {ar|ظ}", "letter", "ظ", "zza")
     l.lettre("zza", "ظَ ظِ ظُ", "Le corps de {ar|ط}, avec un point au-dessus.")
-    l.bouche("Lourde, la langue entre les dents", "ذ ظ", "Le bout de la langue passe sous les dents du haut, comme pour {ar|ذ}.", "Pour {ar|ظ}, l'arrière se lève en même temps.",
+    l.bouche("Lourde, la langue entre les dents", "ذ ظ", "Le bout de la langue passe sous les dents du haut, et la voix vibre.", "Le bout de la langue passe au même endroit, l'arrière se lève en même temps, et la voix vibre.",
              essaie="Dis {ar|ذَ}, puis creuse la bouche sans bouger le bout de la langue.", sons="ذَ ظَ")
     l.trace("zza")
     l.ecoute("ظَ ذَ", "La fatha est sombre : {ar|ظ}.")

@@ -63,6 +63,9 @@ object Lire {
         }
     }
 
+    /** « loin » : une seule leçon faite bien plus loin, les autres sautées. */
+    private fun jump() = runBlocking { Fakes.progress.insert(ActivityResultEntity(activityId = course.lessons[30].id, finishedAt = 900L, localDate = learnerToday().minusDays(1).toString(), score = 1.0, firstTryCorrect = 5, exerciseCount = 5, xp = 0, passed = true)) }
+
     private val app: @Composable () -> Unit = {
         var lesson by remember { mutableStateOf<String?>(null) }
         var letters by remember { mutableStateOf(false) }
@@ -76,12 +79,13 @@ object Lire {
 
     fun run(name: String, o: List<String>, w: Int, h: Int, d: Float, f: Float, dark: Boolean, tag: String) {
         labViewModels.clear()
-        // Les petites fenêtres ne s'ouvrent que si on les demande : « jour » (chaque nouveau jour), « intro » (Réviser, la première fois).
+        // Les petites fenêtres ne s'ouvrent que si on les demande : « jour » (chaque nouveau jour), « intro » (Réviser, ou une lettre écrite de mémoire, la première fois).
         container.settings.update {
             it.copy(
                 world = if (name == "lire-choix") null else World.READING,
                 welcomeSeen = name != "lire-choix",
                 lettersIntroSeen = "intro" !in o,
+                mineIntroSeen = "intro" !in o,
                 greetedDay = if ("jour" in o) -1L else container.review.today(),
             )
         }
@@ -89,7 +93,7 @@ object Lire {
         when {
             name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
-            name == "lire" -> { seed(n, weak = "faible" in o); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
+            name == "lire" -> { seed(n, weak = "faible" in o); if ("loin" in o) jump(); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }
             name == "lire-reviser" -> { seed(n); phone(w, h, d, f, dark, content = app) { reviewTab(); shot(tag) } }
             name == "lire-reglages" -> phone(w, h, d, f, dark, content = app) { tap("Paramètres"); shot(tag) }
@@ -152,6 +156,8 @@ object Lire {
         phone(w, h, d, f, dark, content = { ReadingLessonScreen(id, {}, {}) }) {
             skip(id, index)
             pump(if ("demo" in o) 1500 else 4500)
+            // « film » : une animation, image par image, toutes les 400 ms.
+            if ("film" in o) { repeat(12) { shot("$tag-%02d".format(it)); pump(400) }; return@phone }
             val form = o.firstOrNull { it.startsWith("forme") }?.drop(5)?.toIntOrNull() ?: 1
             repeat(form - 1) { finger(lesson.screens[index] as TraceScreen, 1f, it); pump(5000) }
             o.firstOrNull { it.startsWith("doigt") }?.let { finger(lesson.screens[index] as TraceScreen, it.drop(5).toFloatOrNull() ?: 1f, form - 1) }

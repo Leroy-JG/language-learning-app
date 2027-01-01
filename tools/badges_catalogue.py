@@ -134,7 +134,7 @@ CATEGORIES = [
     unique("Premier sablier", 1, "valider sa première manche de 60 secondes, dans « L'alphabet arabe »"),
     unique("La moitié de l'alphabet", 2, "14 lettres vues sur 28, dans « L'alphabet arabe »"),
     unique("L'alphabet entier", 3, "les 28 lettres vues, dans « L'alphabet arabe »"),
-    unique("Vingt sur vingt", 3, "répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe »"),
+    unique("Vingt sur vingt", 3, "répondre juste aux 20 questions d'une manche de 60 secondes, dans « L'alphabet arabe »", secret=True),
     unique("Je sais lire !", 4, "terminer les 72 leçons de « L'alphabet arabe »"),
     unique("Tous les sabliers", 4, "valider les 27 manches de 60 secondes de « L'alphabet arabe »"),
     unique("L'alphabet par cœur", 5, "remplir en révisant la jauge de chacune des 28 lettres, dans « L'alphabet arabe »"),

@@ -210,6 +210,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
             }
             is MouthScreen -> {
                 if (s.letters.size !in 1..2 || s.letters.any { it !in course.mouth.letters && course.letter(it) == null }) issue(s.id, "lettres du schéma : ${s.letters}")
+                if (s.steps.size != s.letters.size) issue(s.id, "${s.steps.size} gestes pour ${s.letters.size} lettres")
                 (listOf(s.title) + s.steps + listOfNotNull(s.tryIt)).forEach { text(s.id, it) }
                 s.sounds.forEach { sound(s.id, it) }
             }

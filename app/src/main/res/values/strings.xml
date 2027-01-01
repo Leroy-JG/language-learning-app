@@ -697,8 +697,8 @@
     <string name="reading_mouth">La bouche vue de côté\u00A0: %s</string>
     <string name="reading_mouth_nose">nez</string>
     <string name="reading_mouth_tongue">langue</string>
-    <string name="reading_voice_on">avec la voix</string>
-    <string name="reading_voice_off">sans la voix</string>
+    <string name="reading_mouth_voiced">%s, avec la voix</string>
+    <string name="reading_mouth_breath">%s, sans la voix</string>
     <string name="reading_rank_first">1re lettre de l\'alphabet</string>
     <string name="reading_rank">%de lettre de l\'alphabet</string>
     <string name="reading_forms">Les formes de %s</string>
@@ -753,6 +753,8 @@
     <string name="reading_ink_extra_part">Il y a une partie en trop.</string>
     <string name="reading_ink_shape">Compare avec le modèle, en doré.</string>
     <string name="reading_ink_mine">J\'avais bon</string>
+    <string name="reading_mine_title">L\'app peut se tromper</string>
+    <string name="reading_mine_text">Si tu avais bien dessiné la lettre, mais que l\'app ne l\'a pas reconnue, touche simplement «\u00A0%s\u00A0».</string>
     <string name="reading_trace_next">Forme suivante</string>
     <string name="reading_read">Lis à voix haute</string>
     <string name="reading_read_hint">Lis d\'abord, puis touche pour vérifier.</string>
@@ -824,14 +826,19 @@
     <string name="speed_sound_goal">Regarde la lettre, puis touche le son qu\'elle fait. Pour écouter une réponse, touche son haut-parleur.</string>
     <string name="speed_word_goal">Écoute, puis touche ce que tu entends. Les quatre réponses se ressemblent.</string>
     <string name="speed_seconds">%1$d secondes</string>
-    <string name="speed_questions">%1$d questions</string>
-    <string name="speed_to_pass">Il faut %1$d bonnes réponses pour valider la manche.</string>
+    <string name="speed_to_pass">Il faut %1$d bonnes réponses pour\u00a0valider\u00a0la\u00a0manche.</string>
     <string name="speed_passed">Manche validée</string>
-    <string name="speed_best">Ton record\u00a0: %1$d sur %2$d</string>
+    <plurals name="speed_best">
+        <item quantity="one">Ton record\u00a0: %d bonne réponse</item>
+        <item quantity="other">Ton record\u00a0: %d bonnes réponses</item>
+    </plurals>
     <string name="speed_new_best">Nouveau record\u00a0!</string>
     <string name="speed_time_up">Temps écoulé</string>
-    <string name="speed_done_in">Fini en %1$d secondes</string>
-    <string name="speed_out_of">sur %1$d</string>
+    <string name="speed_all_done">Tu as répondu à toutes les questions de\u00a0la\u00a0manche en\u00a0%1$d\u00a0secondes</string>
+    <plurals name="speed_right">
+        <item quantity="one">bonne\nréponse</item>
+        <item quantity="other">bonnes\nréponses</item>
+    </plurals>
     <string name="speed_streak">%1$d d\'affilée</string>
     <string name="speed_missed">À réentendre</string>
     <string name="speed_again">Rejouer</string>

@@ -72,6 +72,7 @@ import io.github.leroyjg.arabe.ui.activity.ChoiceState
 import io.github.leroyjg.arabe.ui.activity.EvenRow
 import io.github.leroyjg.arabe.ui.activity.rememberReadingTimer
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.text.shrinkToFit
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlin.random.Random
 
@@ -213,7 +214,7 @@ private fun ColumnScope.SayCard(question: SayQuestion, session: LettersSession, 
             Answer(question.card, reading, onListen = say)
         } else if (question.hint) {
             val mouth = letter!!.mouth!!
-            if (hinted) MouthCard(reading, listOf(mouth)) else QuietButton(onClick = { hinted = true }) { Text(stringResource(R.string.reading_hint)) }
+            if (hinted) MouthCard(reading, mouth, said = true) else QuietButton(onClick = { hinted = true }) { Text(stringResource(R.string.reading_hint)) }
         }
     }
 }
@@ -230,7 +231,7 @@ private fun Answer(card: ReadingCard, reading: Reading, onListen: () -> Unit) {
     }
     if (letter != null) {
         Prose(letter.sound, style = MaterialTheme.typography.bodyLarge)
-        letter.mouth?.let { MouthCard(reading, listOf(it)) }
+        letter.mouth?.let { MouthCard(reading, it) }
         letter.gesture?.let { Prose(it, Modifier.widthIn(max = 420.dp), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant) }
         FormsList(letter, listOf(card.form ?: letter.forms.first()), reading)
     } else {
@@ -247,7 +248,7 @@ private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
     val scheme = MaterialTheme.colorScheme
     val name = sign.arabicName
     Column {
-        Prose(name ?: sign.name, style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
+        Prose(name ?: sign.name, Modifier.shrinkToFit(), style = MaterialTheme.typography.headlineSmall, align = TextAlign.Start)
         Phonetic(if (name == null) sign.ipa else sign.arabicIpa, size = 16.sp, align = TextAlign.Start)
         if (name != null) {
             sign.script?.takeIf { script }?.let { Script(it, 26.sp, color = AppTheme.colors.dialogue) }
@@ -263,11 +264,11 @@ private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
 
 /** Ce qu'on entend, et ce qui aide encore : le nom, puis plus rien ; le schéma pour une carte nouvelle ; « Dans un mot » à la fin. */
 @Composable
-private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean) {
+private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean, ready: Boolean = true) {
     val letter = question.card.letter
     val named = question.showsName()
     val heard = listOfNotNull(letter?.takeIf { named }?.nameSound) + sounds
-    PlayOnArrival(question, reading, heard)
+    PlayOnArrival(question, reading, heard, ready)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (heard.size > 1) reading.playAll(heard) else reading.play(heard.single()) }
         if (named || answered) {
@@ -282,7 +283,7 @@ private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?
         }
     }
     val mouth = letter?.mouth
-    if (mouth != null && (showMouth || answered)) MouthCard(reading, listOf(mouth), Modifier.widthIn(max = 300.dp))
+    if (mouth != null && (showMouth || answered)) MouthCard(reading, mouth, Modifier.widthIn(max = 300.dp), said = true)
 }
 
 @Composable
@@ -337,6 +338,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
     val right = verdict.isRight()
     AnswerFeel(right)
     val praise = stringArrayResource(R.array.praise)
+    val ready = mineIntroRead()
     CardLayout(
         bottom = {
             when {
@@ -350,7 +352,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
         },
     ) {
         Ask(stringResource(R.string.reading_draw_letter))
-        Heard(question, question.sounds, question.word, reading, answered = state.compared, showMouth = false)
+        Heard(question, question.sounds, question.word, reading, answered = state.compared, showMouth = false, ready = ready)
         // Sous quelle forme l'écrire : une lettre n'en a jamais une seule.
         Prose(form.place, style = MaterialTheme.typography.titleMedium)
         MemoryCard(state, reading.course.shapes.getValue(form.trace))

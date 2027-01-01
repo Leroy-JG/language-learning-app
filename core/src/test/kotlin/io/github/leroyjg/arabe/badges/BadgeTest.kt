@@ -55,7 +55,10 @@ class BadgeTest {
     @Test
     fun `l'alphabet a ses huit badges, et leurs nombres sont ceux d'aujourd'hui`() {
         assertEquals(8, catalog.badges.count { it.lieu == BadgeDef.ALPHABET })
-        assertTrue(catalog.badges.filter { it.lieu == BadgeDef.ALPHABET }.all { "L'alphabet arabe" in it.condition && !it.secret })
+        assertTrue(catalog.badges.filter { it.lieu == BadgeDef.ALPHABET }.all { "L'alphabet arabe" in it.condition })
+        // Demande de l'utilisateur, 1er janvier : on ne sait qu'une manche a vingt questions qu'en répondant à toutes. Un seul badge le dit, et il est secret.
+        assertEquals(listOf("lire-manche-parfaite"), catalog.badges.filter { it.lieu == BadgeDef.ALPHABET && it.secret }.map { it.id })
+        assertTrue(catalog.badges.filter { "manche" in it.condition && !it.secret }.none { "20" in it.condition || "vingt" in it.condition })
         // Un contenu ajouté plus tard ne change pas ces badges : il en apporterait d'autres (docs/badges.md, § 6 quater).
         assertEquals(72, letterLessons.size)
         assertEquals(27, rounds.size)

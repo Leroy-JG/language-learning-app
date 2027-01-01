@@ -179,6 +179,19 @@ class ReadingCourseTest {
         assertFalse(course.finished(course.chapters.first { c -> lessons[at] in c.lessons }, before + lessons[at].id))
     }
 
+    /** Demande de l'utilisateur, 1er janvier : « la prochaine leçon, c'est toujours la prochaine à partir de celle qui est la plus avancée dans le cursus ». */
+    @Test
+    fun `les leçons sautées restent sautées`() {
+        val lessons = course.lessons
+        fun ids(vararg at: Int) = at.map { lessons[it].id }.toSet()
+        assertEquals(lessons[0], course.next(emptySet()))
+        assertEquals(lessons[31], course.next(ids(0, 1, 30)), "trois leçons faites, dont une bien plus loin")
+        assertEquals(lessons[31], course.next(ids(0, 1, 2, 30)), "revenir faire une leçon sautée ne change pas la suite")
+        val round = lessons.indices.last { lessons[it].round != null && it < lessons.lastIndex }
+        assertEquals(lessons[round + 1], course.next(ids(0, round)), "une manche validée compte comme une étape")
+        assertEquals(null, course.next(ids(0, lessons.lastIndex)), "la dernière leçon faite, il n'y a plus de suite")
+    }
+
     /** Choix de l'utilisateur, 1er janvier : une manche est validée, ou non. */
     @Test
     fun `une manche n'est faite qu'une fois validée, et ne retient personne`() {
