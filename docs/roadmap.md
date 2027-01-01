@@ -9,7 +9,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Compiler quand le dépôt est privé :** GitHub refuse de démarrer les compilations tant que les 2 000 minutes gratuites du mois sont
   épuisées (299 compilations en décembre, environ 7 minutes chacune) ; elles reviennent début janvier. En attendant, l'utilisateur rend le
   dépôt public le temps d'une compilation. `[skip ci]` dans le message d'un commit évite une compilation inutile (`workflow_dispatch` permet
-  d'en lancer une à la main). **Dernière version publiée : 1029** (31 décembre : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « Lire l'arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
+  d'en lancer une à la main). **Dernière version publiée : 1031** (1er janvier : les prénoms à la française, les manches validées ou non, « Mes badges » dans « Lire l'arabe » ; 1029 : l'arabe 2 points plus grand, « kitâboune » ; 1027 : « Lire l'arabe » : les manches de 60 secondes, chaque lettre avec son propre son ;
   1025 : la journée de 3 h à 3 h, la fenêtre du jour des cours ; 1024 : « Lire l'arabe » : chaque lettre sous toutes ses formes).
 - **31 décembre :** la journée va de 3 h à 3 h du matin dans toute l'app, et les cours ont leur fenêtre du jour, comme « Lire l'arabe »
   (`docs/charge-revisions.md`, dernière partie).
@@ -19,6 +19,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   Français dans toute l'app, « kitâboune », « -oune », « soukoûn », au lieu de « kitābun », « -un », « sukūn » (`docs/content-format.md` § 3 bis ; plus de 5 400 textes récrits, contrôlés en CI).
   Le 1er janvier, les prénoms et les noms propres aussi (« Yoûssouf », « Khâlid » : 7 033 textes), et « ss » entre deux voyelles. La lettre de la première
   carte de « Lire l'arabe » est au milieu de son rond, sur un vrai Android aussi (`docs/design.md`).
+- **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « Lire l'arabe ».
+  **En attente de son choix :** les badges de « Lire l'arabe » (`docs/badges.md` § 11 : huit nouveaux, et des badges existants qui y compteraient).
 - **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
