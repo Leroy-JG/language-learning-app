@@ -525,9 +525,10 @@ millisecondes, hors du fil de l'affichage.
 - **Le modèle doré se pose sur la lettre dessinée**, et non au milieu de la page : on compare sans avoir à chercher.
 - **Elle tranche toujours**, et **une lettre mal tracée est une erreur comme une autre** (demandes de l'utilisateur, 29 et 30 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules
   formes ratées ; dans Réviser, la carte est notée ratée et revient aussi. « J'avais bon » laisse à l'élève le dernier mot si l'app se trompe.
-- **La première fois qu'on écrit une lettre de mémoire**, en leçon ou en révision, une petite fenêtre le dit (demande de l'utilisateur, 1er janvier : « ton système de vérification ne sera jamais parfait, mais c'est pas
-  grave ») : « L'app peut se tromper. Si tu avais bien dessiné la lettre, mais que l'app ne l'a pas reconnue, touche simplement « J'avais bon ». » Le panneau de correction s'y joue en petit, sans montrer de lettre : ce
-  serait la réponse. Une seule fois (`mineIntroRead`, réglage `mineIntroSeen`) ; le nom de la lettre attend qu'on l'ait fermée pour se dire.
+- **Au tout premier tracé de mémoire du cursus** (la fin de la première leçon), une petite fenêtre le dit (demande de l'utilisateur, 1er janvier : « ton système de vérification ne sera jamais parfait, mais c'est pas
+  grave ») : « L'application peut se tromper. Si tu avais bien dessiné la lettre, mais que l'application ne l'a pas reconnue, touche simplement « J'avais bon ». » Le panneau de correction s'y joue en petit, sans montrer de lettre : ce
+  serait la réponse. **Une seule fois pour toujours, et nulle part ailleurs** (2 janvier) : ni dans une autre leçon, ni dans Réviser ; qui saute la première leçon ne la voit pas. Elle compte comme vue dès
+  qu'elle s'ouvre (`mineIntroRead`, `ReadingCourse.firstMemoryTrace`, réglage `mineIntroSeen`) ; le nom de la lettre attend qu'on l'ait fermée pour se dire.
 - **Le sens du geste n'est pas jugé**, seulement le résultat.
 - **Ses modèles se préparent dès que la page s'ouvre** (`rememberInkCheck`) : la première vérification ne fait pas attendre.
 - **Mesures** (`HandwritingTest`, mains simulées : tremblement, penché, proportions inégales, trait de liaison deux fois plus court à cinq fois plus long) : une main régulière et une main variée acceptées 100 fois sur 100, une main
@@ -630,6 +631,11 @@ Le 1er janvier, après avoir joué et avancé dans le cursus :
 27. **Combien de questions a une manche ne se dit nulle part** ; on ne l'apprend qu'en répondant à toutes (§ 13).
 28. **La prochaine leçon suit la plus avancée**, les leçons sautées restent sautées (§ 5).
 29. **Dire une fois à quoi sert « J'avais bon »**, à la première lettre écrite de mémoire (§ 9).
+
+Le 2 janvier :
+
+30. **Cette fenêtre ne s'affiche qu'une fois dans toute la vie de l'élève**, au premier tracé vérifié du cursus, et là seulement : « si la personne va à une autre leçon sans faire le début, c'est son problème ». On y dit
+    « l'application », pas « l'app » (§ 9).
 
 ## 13. Les manches de 60 secondes (31 décembre)
 

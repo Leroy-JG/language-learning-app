@@ -153,7 +153,7 @@ class Essai:
         self.t = telephone
         self.debut = time.time()
         self.badges: list[str] = []  # ceux qui se sont annoncés pendant l'essai
-        self.prevenu = False  # la fenêtre « J'avais bon », à la première lettre écrite de mémoire
+        self.prevenu = False  # la fenêtre « J'avais bon » : vue au premier tracé de mémoire du cursus, ou sautée avec la première leçon ; elle ne doit plus venir
 
     def dire(self, message: str) -> None:
         print(f"[{time.time() - self.debut:4.0f} s] {message}", flush=True)
@@ -177,7 +177,7 @@ class Essai:
         while time.time() < fin:
             self.sans_plantage()
             ecran = self.t.ecran()
-            passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge", "D'accord": "L'app peut se tromper"}
+            passer = {"Wait": "responding", "OK": "installe une voix arabe", "Fermer": "Nouveau badge", "D'accord": "L'application peut se tromper"}
             for bouton, raison in passer.items():
                 if any(raison in texte for texte, _, _ in ecran):
                     if raison == "Nouveau badge":
@@ -188,7 +188,7 @@ class Essai:
                         self.dire(f"nouveau badge : {self.badges[-1]}")
                     if bouton == "D'accord":
                         if self.prevenu:
-                            self.echec("la fenêtre « J'avais bon » revient une seconde fois")
+                            self.echec("la fenêtre « J'avais bon » s'ouvre une fois de trop")
                         self.prevenu = True
                         Path(f"javais-bon-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                         self.dire("la fenêtre explique « J'avais bon »")
@@ -204,7 +204,7 @@ class Essai:
         return []
 
     def page_blanche(self, consigne: str) -> None:
-        """L'exercice où l'on écrit une lettre de mémoire ; la toute première fois, une fenêtre explique d'abord « J'avais bon » ([voir] la ferme)."""
+        """L'exercice où l'on écrit une lettre de mémoire ; dans la première leçon, une fenêtre explique d'abord « J'avais bon » ([voir] la ferme)."""
         self.voir(consigne)
         if not self.prevenu:
             time.sleep(5)
@@ -447,6 +447,7 @@ class Essai:
         reponse = self.t.sh(f'sqlite3 {base} "INSERT INTO activity_result (activity_id, finished_at, local_date, score, first_try_correct, exercise_count, xp, passed) '
                             f'VALUES {valeurs}; SELECT count(*) FROM activity_result;"')
         self.dire(f"{len(lecons)} leçon(s) inscrite(s), {reponse.strip()} dans la base")
+        self.prevenu = self.prevenu or "lire.c01.l01" in lecons
         self.t.sh(OUVRIR)
         self.voir("Ta prochaine étape", "La révision du jour")
 

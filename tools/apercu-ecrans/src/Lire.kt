@@ -91,7 +91,11 @@ object Lire {
         }
         val n = o.firstOrNull { it.startsWith("n") && it.drop(1).toIntOrNull() != null }?.drop(1)?.toInt() ?: 3
         when {
-            name.startsWith("lire.") -> screen(name, o, w, h, d, f, dark, tag)
+            name.startsWith("lire.") -> {
+                // « rouvert » : quitter la leçon sans fermer la fenêtre, puis y revenir.
+                if ("rouvert" in o) { screen(name, o, w, h, d, f, dark, "$tag-avant"); labViewModels.clear() }
+                screen(name, o, w, h, d, f, dark, tag)
+            }
             name == "lire-choix" -> phone(w, h, d, f, dark, content = app) { shot(tag) }
             name == "lire" -> { seed(n, weak = "faible" in o); if ("loin" in o) jump(); phone(w, h, d, f, dark, content = app) { if ("bulle" in o) { tap("Réviser", substring = false); pump(600) }; shot(tag); if ("bas" in o) { tap("Voir tout le parcours"); shot("$tag-bas") }; if ("feuille" in o) { tap("secondes", index = onAllNodes(hasContentDescription("secondes", substring = true) or hasText("secondes", substring = true)).fetchSemanticsNodes().lastIndex.let { if ("premiere" in o) 0 else it }); pump(600); shot("$tag-feuille") } } }
             name == "lire-frais" -> { seed(n, days = 0); phone(w, h, d, f, dark, content = app) { shot(tag) } }

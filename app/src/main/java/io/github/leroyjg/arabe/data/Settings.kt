@@ -38,7 +38,7 @@ data class Settings(
     val world: World? = null,
     /** « L'alphabet arabe » : la fenêtre qui explique Réviser a été lue. */
     val lettersIntroSeen: Boolean = false,
-    /** « L'alphabet arabe » : la fenêtre qui explique « J'avais bon » a été lue, à la première lettre écrite de mémoire. */
+    /** « L'alphabet arabe » : la fenêtre qui explique « J'avais bon » s'est ouverte, au premier tracé de mémoire du cursus ; elle ne revient jamais. */
     val mineIntroSeen: Boolean = false,
     /** Le jour où l'on a proposé, à l'ouverture, ce qu'il y a à revoir (une fois par journée, dans l'un ou l'autre monde). */
     val greetedDay: Long = NEVER,

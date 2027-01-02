@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -78,7 +79,7 @@ import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
 /*
- * Ce que « L'alphabet arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, l'app peut se tromper sur une lettre écrite au doigt, et,
+ * Ce que « L'alphabet arabe » dit par-dessus ses écrans, une seule fois chacun : Réviser est encore fermé, voici à quoi il sert, l'application peut se tromper sur une lettre écrite au doigt, et,
  * chaque nouveau jour, les lettres des fois d'avant à revoir.
  */
 
@@ -178,21 +179,23 @@ private val RETURN_PLACES = listOf(-1f, -0.52f, 0.12f, 1f)
 // ---------------------------------------------------------------- la première lettre écrite de mémoire
 
 /**
- * La toute première fois que l'élève écrit une lettre de mémoire, en leçon ou en révision, une fenêtre lui explique « J'avais bon » (demande de l'utilisateur, 1er janvier). Faux tant qu'elle
- * n'est pas lue.
+ * Une fenêtre explique « J'avais bon », une seule fois pour toujours, et seulement sur le tout [first] tracé de mémoire du cursus ([ReadingCourse.firstMemoryTrace]) : qui saute la première
+ * leçon ne la verra pas ailleurs (demande de l'utilisateur, 2 janvier). Faux tant qu'elle n'est pas lue.
  */
 @Composable
-fun mineIntroRead(): Boolean {
+fun mineIntroRead(first: Boolean): Boolean {
     val settings = LocalAppContainer.current.settings
-    val state by settings.state.collectAsStateWithLifecycle()
-    if (state.mineIntroSeen) return true
+    var toRead by rememberSaveable(first) { mutableStateOf(first && !settings.current.mineIntroSeen) }
+    if (!toRead) return true
     // L'exercice se montre d'abord : on sait de quoi parle la fenêtre.
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(MINE_AFTER_MILLIS)
         open = true
+        // Vue dès qu'elle s'ouvre : quitter l'application sans la fermer ne la ramène pas.
+        settings.update { it.copy(mineIntroSeen = true) }
     }
-    if (open) MineIntro { settings.update { it.copy(mineIntroSeen = true) } }
+    if (open) MineIntro { toRead = false }
     return false
 }
 

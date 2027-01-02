@@ -508,7 +508,7 @@ fun TraceContent(screen: TraceScreen, reading: Reading, turn: Any, known: Set<St
     val key = screen.forms[at]
     val form = letter.forms.firstOrNull { it.trace == key }
     val sounds = letter.soundsOf(form)
-    val ready = !screen.memory || mineIntroRead()
+    val ready = !screen.memory || mineIntroRead(first = screen.id == reading.course.firstMemoryTrace)
     Lesson(14) {
         // De mémoire, on ne donne que le nom : la lettre écrite serait déjà le modèle.
         WritingTitle(letter, stringResource(if (screen.memory) R.string.reading_trace_memory else R.string.reading_trace, letter.called), reading, turn, ready)

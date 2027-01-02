@@ -192,6 +192,14 @@ class ReadingCourseTest {
         assertEquals(null, course.next(ids(0, lessons.lastIndex)), "la dernière leçon faite, il n'y a plus de suite")
     }
 
+    /** Demande de l'utilisateur, 2 janvier : la fenêtre « J'avais bon » ne s'ouvre que là, « la toute première fois dans le cursus ». */
+    @Test
+    fun `le premier tracé de mémoire du cursus est dans la première leçon`() {
+        val first = course.lessons.first().screens.first { it is TraceScreen && it.memory }
+        assertEquals(first.id, course.firstMemoryTrace)
+        assertEquals(1, course.lessons.flatMap { it.screens }.count { it.id == course.firstMemoryTrace }, "un seul écran porte cet id")
+    }
+
     /** Choix de l'utilisateur, 1er janvier : une manche est validée, ou non. */
     @Test
     fun `une manche n'est faite qu'une fois validée, et ne retient personne`() {
