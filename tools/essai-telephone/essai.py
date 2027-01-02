@@ -10,6 +10,7 @@
     python3 tools/essai-telephone/essai.py ecran     loura.apk 'lire.c02.l04#08b' 'lire.c02.l04#10b' [26|30]    photographie ces écrans d'une même leçon de « L'alphabet arabe »
     python3 tools/essai-telephone/essai.py jour      loura.apk [26|30]    la fenêtre du jour, dans les deux mondes : rien à 2 h 30, une seule fois après 3 h
     python3 tools/essai-telephone/essai.py manche    loura.apk [26|30]    une manche de 60 secondes : jouée, chronomètre au bout, rejouée, quittée en route
+    python3 tools/essai-telephone/essai.py badges    loura.apk [26|30]    trois badges d'un coup, fermés en appuyant à côté de la fenêtre : chacun se montre
     python3 tools/essai-telephone/essai.py maj       ancienne.apk nouvelle.apk [26|30]    une mise à jour par-dessus vingt leçons de l'alphabet
     python3 tools/essai-telephone/essai.py pile "Les objets de la maison" "Commencer"
     python3 tools/essai-telephone/essai.py eteindre  [26|30]
@@ -36,6 +37,9 @@ route : une manche quittée ne compte pas (photos : manche-*.png).
 
 « maj » installe l'ancienne version, y inscrit vingt leçons, puis la nouvelle par-dessus : la progression et les badges sont là, et ceux que l'élève méritait déjà arrivent sans fenêtre (photos :
 maj-*.png). Dans tous les essais, un badge gagné en route est photographié (badge-*.png) et nommé.
+
+« badges » inscrit trois badges à annoncer, puis ferme chaque fenêtre d'un appui à côté, doigt posé un tiers de seconde, comme un vrai (« input tap » est trop bref pour montrer le défaut) :
+le badge suivant doit se montrer, et un nouveau badge se garde tant qu'on ne l'a pas vu (photos : badges-*.png).
 
 « jour » met un mot et une lettre à revoir, puis règle l'horloge à 2 h 30 et à 3 h 01, dans les cours et dans « L'alphabet arabe » (photos : jour-*.png).
 
@@ -294,6 +298,45 @@ class Essai:
         Path(f"maj-badges-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
         self.sans_plantage()
         print("TOUT VA BIEN")
+
+    def badges_d_un_coup(self, *ids: str) -> None:
+        """Trois badges gagnés ensemble : un appui à côté n'en ferme qu'un, et le suivant se montre (corrigé le 2 janvier : le même appui les fermait tous)."""
+        noms = {b["id"]: b["nom"] for b in json.loads((RACINE / "app/src/main/assets/badges/catalogue.json").read_text(encoding="utf-8"))["badges"]}
+        fichier = f"/data/data/{APP}/shared_prefs/badges.xml"
+        self.t.adb("root")
+        time.sleep(3)
+        self.t.sh(f"am force-stop {APP}")
+        arbre = ET.fromstring(self.t.adb("exec-out", f"cat {fichier}").decode("utf-8"))
+        case = next(e for e in arbre if e.get("name") == "badges")
+        jour = (date.today() - date(1970, 1, 1)).days
+        case.text = json.dumps({**json.loads(case.text), "earned": {i: jour for i in ids}, "pending": list(ids)})
+        with tempfile.NamedTemporaryFile("wb", suffix=".xml") as f:
+            f.write(ET.tostring(arbre, encoding="utf-8", xml_declaration=True))
+            f.flush()
+            self.t.adb("push", f.name, "/data/local/tmp/badges.xml")
+        self.t.sh(f"cat /data/local/tmp/badges.xml > {fichier}; rm /data/local/tmp/badges.xml")  # le fichier garde son propriétaire
+        self.t.sh(OUVRIR)
+        for n, i in enumerate(ids, 1):
+            sans = 0  # combien de fois l'écran s'est lu sans aucune fenêtre de badge
+            while sans < (200 if n == 1 else 4):
+                self.sans_plantage()
+                ecran = self.t.ecran()
+                if any(noms[i].replace("\u00a0", " ") == texte for texte, _, _ in ecran):
+                    break
+                if any("responding" in texte for texte, _, _ in ecran):
+                    self.toucher(ecran, "Wait")
+                elif ecran:
+                    sans += 1
+                time.sleep(2)
+            else:
+                self.echec(f"le badge {n} sur {len(ids)}, « {noms[i]} », ne s'est pas montré")
+            Path(f"badges-{n}-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
+            self.dire(f"« {noms[i]} » se montre ; un appui à côté")
+            self.t.sh("input swipe 540 150 543 152 350")
+            time.sleep(3)
+        if any("Nouveau badge" in texte for texte, _, _ in self.t.ecran()):
+            self.echec("la dernière fenêtre est restée ouverte")
+        self.dire(f"{len(ids)} badges, {len(ids)} fenêtres")
 
     def onglets(self) -> None:
         self.voir("Ta série de jours de leçons", toucher=True)
@@ -953,6 +996,13 @@ def main() -> None:
         essai.voir("Pas encore", toucher=True)
         essai.voir("Ta première lettre")
         essai.manche()
+    elif ordre == "badges":
+        essai = Essai(Telephone(version))
+        essai.installer(next(r for r in reste if r not in IMAGES))
+        essai.voir("Oui", toucher=True)
+        essai.voir("C'est parti !", toucher=True)
+        essai.voir("Chapitre 1")
+        essai.badges_d_un_coup("serie-lecons-1", "serie-revisions-1", "jours-etude-1")
     elif ordre == "maj":
         Essai(Telephone(version)).maj(*[r for r in reste if r.endswith(".apk")])
     elif ordre == "jour":

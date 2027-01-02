@@ -628,7 +628,9 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
 - **Remise à zéro** et **import** : badges et compteurs suivent la progression.
 - **Accessibilité** : chaque pièce a une description lue par TalkBack (« Feu de camp, badge or, obtenu le… »).
 - **Mode sombre**, petits écrans (grille de 3 colonnes), animations sans saccade.
-- **Plusieurs badges d'un coup** : une fenêtre après l'autre, sans en perdre aucune si on quitte l'app.
+- **Plusieurs badges d'un coup** : une fenêtre après l'autre, sans en perdre aucune si on quitte l'app. Un appui à côté, comme la croix, n'en ferme **qu'une** : la suivante s'ouvre, avec son bruitage (retour de
+  l'utilisateur, 2 janvier : le même appui les fermait toutes). `Dialog` de Compose ferme à chaque signe du doigt (posé, déplacé, levé) : chaque badge a donc sa propre fenêtre (`key(id)`, `NewBadgeHost`).
+  Contrôle : `tools/essai-telephone/essai.py badges`.
 - **Performance** : évaluation en arrière-plan, après chaque séance ; jamais pendant une séance.
 - **Tests** dans `core/` pour chaque condition (seuils, séries, anti-triche, rattrapage, dates retrouvées).
 

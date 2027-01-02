@@ -5,7 +5,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/AnswerMatcher.kt` (176 l.) — AnswerMatcher:19
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/ArabicScript.kt` (100 l.) — ArabicScript:6
-- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/FrenchReading.kt` (57 l.) — FrenchReading:13
+- `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/FrenchReading.kt` (58 l.) — FrenchReading:14
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/KeyboardEditing.kt` (52 l.) — KeyboardEditing:13
 - `core/src/main/kotlin/io/github/leroyjg/arabe/arabic/Markup.kt` (74 l.) — Markup:10
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeCatalog.kt` (67 l.) — BadgeDef:12, BadgeCatalogFile:47, BadgeCatalog:50
@@ -103,7 +103,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/WritingViews.kt` (201 l.) — caretAlpha:61, typedWithCaret:74, AnswerField:81, GapSentence:120, GapSlot:161, WritingHint:191
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupActions.kt` (49 l.) — BackupActions:18, rememberBackupActions:25
 - `app/src/main/java/io/github/leroyjg/arabe/ui/badges/BadgeArt.kt` (159 l.) — Metal:34, Metals:36, PreparedIcon:58, DrawScope.drawBadgeCoin:80, DrawScope.drawIcon:122, BadgeCoin:143, badgeBitmap:152
-- `app/src/main/java/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt` (376 l.) — levelName:86, BadgesButton:99, MedalIcon:107, BadgesScreen:141, GridTitle:195, BadgeCell:198, BadgeDialog:227, NewBadgeHost:330, formatDay:354, shareBadge:361
+- `app/src/main/java/io/github/leroyjg/arabe/ui/badges/BadgesScreen.kt` (381 l.) — levelName:87, BadgesButton:100, MedalIcon:108, BadgesScreen:142, GridTitle:196, BadgeCell:199, BadgeDialog:228, NewBadgeHost:331, formatDay:359, shareBadge:366
 - `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/ConjugationSession.kt` (269 l.) — learnedItems:69, ConjugationSession:73, ConjugationDay:89, ConjugationSessionHolder:130, ConjugationSessionScreen:171, AppConjugationTexts:232
 - `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/ConjugationTab.kt` (240 l.) — VerbEntry:69, ConjugationProgress:78, rememberConjugationProgress:90, ConjugationTab:109, VerbRow:213
 - `app/src/main/java/io/github/leroyjg/arabe/ui/conjugation/VerbSheet.kt` (320 l.) — VerbSheet:82, VerbTableContent:96, TrainButton:153, VerbHeader:172, PersonRow:200, FormText:248, NoteText:262, LockedNote:268, place:276, VerbTable.otherForms:281, Tense.label:288, Person.label:295, VerbFamily.label:312
