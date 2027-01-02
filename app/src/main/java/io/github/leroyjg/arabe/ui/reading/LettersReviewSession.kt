@@ -264,11 +264,11 @@ private fun SignName(sign: Sign, script: Boolean = true, does: Boolean = true) {
 
 /** Ce qu'on entend, et ce qui aide encore : le nom, puis plus rien ; le schéma pour une carte nouvelle ; « Dans un mot » à la fin. */
 @Composable
-private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean, ready: Boolean = true) {
+private fun Heard(question: ReadingQuestion, sounds: List<String>, word: String?, reading: Reading, answered: Boolean, showMouth: Boolean) {
     val letter = question.card.letter
     val named = question.showsName()
     val heard = listOfNotNull(letter?.takeIf { named }?.nameSound) + sounds
-    PlayOnArrival(question, reading, heard, ready)
+    PlayOnArrival(question, reading, heard)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         BigSpeaker { if (heard.size > 1) reading.playAll(heard) else reading.play(heard.single()) }
         if (named || answered) {
@@ -338,7 +338,6 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
     val right = verdict.isRight()
     AnswerFeel(right)
     val praise = stringArrayResource(R.array.praise)
-    val ready = mineIntroRead()
     CardLayout(
         bottom = {
             when {
@@ -352,7 +351,7 @@ private fun ColumnScope.DrawCard(question: DrawQuestion, session: LettersSession
         },
     ) {
         Ask(stringResource(R.string.reading_draw_letter))
-        Heard(question, question.sounds, question.word, reading, answered = state.compared, showMouth = false, ready = ready)
+        Heard(question, question.sounds, question.word, reading, answered = state.compared, showMouth = false)
         // Sous quelle forme l'écrire : une lettre n'en a jamais une seule.
         Prose(form.place, style = MaterialTheme.typography.titleMedium)
         MemoryCard(state, reading.course.shapes.getValue(form.trace))

@@ -26,6 +26,9 @@ class ReadingCourse(
     val lessons: List<ReadingLesson> = chapters.flatMap { it.lessons }
     val deck: ReadingDeck by lazy { ReadingDeck(this) }
 
+    /** Le premier écran du cursus où l'on écrit une lettre de mémoire : le seul qui explique « J'avais bon » (demande de l'utilisateur, 2 janvier). */
+    val firstMemoryTrace: String? = lessons.asSequence().flatMap { it.screens }.firstOrNull { it is TraceScreen && it.memory }?.id
+
     private val lettersById = letters.associateBy { it.id }
     private val signsById = signs.associateBy { it.id }
     private val lessonsById = lessons.associateBy { it.id }
