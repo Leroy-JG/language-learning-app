@@ -8,26 +8,26 @@ class FrenchReadingTest {
 
     @Test
     fun `la damma se lit ou, et le tanwin s'entend`() = check(
-        "kitābun" to "kitâboune", "kutubun" to "koutouboune", "kitāban" to "kitâbane", "kitābin" to "kitâbine", "man" to "mane", "ʿan" to "ʿane", "min" to "mine",
-        "mudarrisūna" to "moudarrissoûna", "ibnun" to "ibnoune",
+        "kitābun" to "kitāboune", "kutubun" to "koutouboune", "kitāban" to "kitābane", "kitābin" to "kitābine", "man" to "mane", "ʿan" to "ʿane", "min" to "mine",
+        "mudarrisūna" to "moudarrissoūna", "ibnun" to "ibnoune",
     )
 
     @Test
     fun `un n qui ferme une syllabe s'entend, un n doublé suffit`() = check(
-        "bintun" to "bine-toune", "anta" to "ane-ta", "minhu" to "mine-hou", "ʿinda" to "ʿine-da", "insānun" to "ine-sânoune", "ẓanantu" to "ẓanane-tou",
-        "kuntu" to "kountou", "inna" to "inna", "jannatun" to "djannatoune", "an-najmu" to "ane-nadjmou", "al-anʿāmu" to "al-ane-ʿâmou",
+        "bintun" to "bine-toune", "anta" to "ane-ta", "minhu" to "mine-hou", "ʿinda" to "ʿine-da", "insānun" to "ine-sānoune", "ẓanantu" to "ḍḥanane-tou",
+        "kuntu" to "kountou", "inna" to "inna", "jannatun" to "djannatoune", "an-najmu" to "ane-nadjmou", "al-anʿāmu" to "al-ane-ʿāmou",
     )
 
     @Test
     fun `un t s'entend au bout d'un mot`() = check(
-        "laysat" to "laïssate", "kharajat" to "kharadjate", "at-tīnu" to "at-tînou", "qultum" to "qoultoum",
+        "laysat" to "laïssate", "kharajat" to "kharadjate", "at-tīnu" to "at-tīnou", "qultum" to "qoultoum",
     )
 
     @Test
     fun `un s seul entre deux voyelles se lirait z`() = check(
-        "madrasatun" to "madrassatoune", "mudarrisun" to "moudarrissoune", "rasūlun" to "rassoûloune", "qaysun" to "qaïssoune", "qawsun" to "qaoussoune",
-        "qamīṣun" to "qamîṣṣoune", "Yūsuf" to "Yoûssouf", "ʿĪsā" to "ʿÎssâ", "Idrīs" to "Idrîss", "aswadu" to "aswadou", "nafsun" to "nafsoune",
-        "sukkarun" to "soukkaroune", "as-salāmu" to "as-salâmou", "wa-samiʿtu" to "wa-samiʿtou", "iswadda" to "iswadda",
+        "madrasatun" to "madrassatoune", "mudarrisun" to "moudarrissoune", "rasūlun" to "rassoūloune", "qaysun" to "qaïssoune", "qawsun" to "qaoussoune",
+        "qamīṣun" to "qamīṣṣoune", "Yūsuf" to "Yoūssouf", "ʿĪsā" to "ʿĪssā", "Idrīs" to "Idrīss", "aswadu" to "aswadou", "nafsun" to "nafsoune",
+        "sukkarun" to "soukkaroune", "as-salāmu" to "as-salāmou", "wa-samiʿtu" to "wa-samiʿtou", "iswadda" to "iswadda",
     )
 
     @Test
@@ -37,18 +37,24 @@ class FrenchReadingTest {
 
     @Test
     fun `sh, j et leurs doubles`() = check(
-        "ash-shamsu" to "ach-chamsou", "jamalun" to "djamaloune", "ḥājjun" to "ḥâddjoune", "as·halu" to "as·halou", "Jamīl" to "Djamîl", "Shams" to "Chams",
+        "ash-shamsu" to "ach-chamsou", "jamalun" to "djamaloune", "ḥājjun" to "ḥāddjoune", "as·halu" to "as·halou", "Jamīl" to "Djamīl", "Shams" to "Chams",
+    )
+
+    @Test
+    fun `les lettres lourdes portent un point, sous chaque lettre de leur son`() = check(
+        "ṣadīqun" to "ṣadīqoune", "ṭālibun" to "ṭāliboune", "ḍayfun" to "ḍaïfoune", "ẓahrun" to "ḍḥahroune", "aẓ-ẓuhru" to "aḍḥ-ḍḥouhrou", "Ẓāfir" to "Ḍḥāfir",
+        "yaḍḥaku" to "yaḍ·ḥakou", "dhahabun" to "dhahaboune",
     )
 
     @Test
     fun `ay et aw ferment une syllabe`() = check(
-        "baytun" to "baïtoune", "yawmun" to "yaoumoune", "shayʾun" to "chaïʾoune", "aw" to "aou", "kay" to "kaï", "ayyāmun" to "aïyâmoune", "awwalu" to "awwalou",
-        "ṭāwilatun" to "ṭâwilatoune", "ghāyatun" to "ghâyatoune", "sayyāratun" to "saïyâratoune",
+        "baytun" to "baïtoune", "yawmun" to "yaoumoune", "shayʾun" to "chaïʾoune", "aw" to "aou", "kay" to "kaï", "ayyāmun" to "aïyāmoune", "awwalu" to "awwalou",
+        "ṭāwilatun" to "ṭāwilatoune", "ghāyatun" to "ghāyatoune", "sayyāratun" to "saïyāratoune",
     )
 
     @Test
     fun `une phrase garde ses tirets et sa ponctuation`() = check(
-        "hādhā kitābun." to "hâdhâ kitâboune.", "wa-min ʿinda l-mudīri" to "wa-mine ʿine-da l-moudîri", "anta, antumā" to "ane-ta, ane-toumâ",
-        "naḥwu « ghulāmu zaydin »" to "naḥwou « ghoulâmou zaïdine »", "Ājurrūm" to "Âdjourroûm", "" to "",
+        "hādhā kitābun." to "hādhā kitāboune.", "wa-min ʿinda l-mudīri" to "wa-mine ʿine-da l-moudīri", "anta, antumā" to "ane-ta, ane-toumā",
+        "naḥwu « ghulāmu zaydin »" to "naḥwou « ghoulāmou zaïdine »", "Ājurrūm" to "Ādjourroūm", "" to "",
     )
 }

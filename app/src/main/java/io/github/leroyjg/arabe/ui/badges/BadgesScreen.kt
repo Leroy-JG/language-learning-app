@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -339,16 +340,20 @@ fun NewBadgeHost(onSeeAll: () -> Unit) {
         return
     }
     LaunchedEffect(id) { container.sounds.play(SoundEffects.Effect.COMPLETE) }
-    BadgeDialog(
-        badge,
-        earnedDay = earned[id] ?: learnerToday().toEpochDay(),
-        isNew = true,
-        onDismiss = { badges.store.dismiss(id) },
-        onSeeAll = {
-            badges.store.dismiss(id)
-            onSeeAll()
-        },
-    )
+    // Une fenêtre par badge. Un appui à côté ferme à chaque signe du doigt (posé, déplacé, levé) : dans une seule et même fenêtre, le
+    // même appui fermait aussi les badges suivants, sans les montrer. Une fenêtre neuve ne reçoit rien de l'appui qui a fermé l'autre.
+    key(id) {
+        BadgeDialog(
+            badge,
+            earnedDay = earned[id] ?: learnerToday().toEpochDay(),
+            isNew = true,
+            onDismiss = { badges.store.dismiss(id) },
+            onSeeAll = {
+                badges.store.dismiss(id)
+                onSeeAll()
+            },
+        )
+    }
 }
 
 private fun formatDay(day: Long): String =

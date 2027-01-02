@@ -107,25 +107,30 @@ exercice est toujours possible : seul l'id reste figé.
 Règle de l'utilisateur (31 décembre) : « se prononce « -un » » se lit comme le chiffre 1. Partout où un texte montré à l'élève écrit un son, un mot, un
 terme ou un nom arabe en lettres latines, un Français doit le lire juste, avec les mêmes signes que « L'alphabet arabe » (`docs/alphabet.md` § 2) :
 
-- la damma est « ou » ; une voyelle longue porte un accent circonflexe (« kâna », « noûn », « soukoûn ») ; `ش` est « ch », `ج` est « dj » ;
-- un « n » qui ferme une syllabe s'entend : « kitâboune », « -oune », « -ine », « -ane », « bine-toune », « lane » ; un « t » au bout d'un mot aussi : « -âte » ;
-- « ay » et « aw » devant une consonne ou à la fin : « baïtoune », « saïyâratoune », « laïssa », « aou ». Le « ou » d'une damma n'est pas un `و` : quand un texte
-  parle d'un `و` muet, dire que ce « ou », bref, est celui de la damma (`عَمْرٌو`, `أُولَئِكَ`) ;
+- la ḍamma est « ou » ; une voyelle longue porte une barre, « ā », « ī », et « oū », sur le « u » seul (« kāna », « noūn », « soukoūn »), jamais un accent circonflexe ; `ش` est « ch », `ج` est « dj » ;
+- un « n » qui ferme une syllabe s'entend : « kitāboune », « -oune », « -ine », « -ane », « bine-toune », « lane » ; un « t » au bout d'un mot aussi : « -āte » ;
+- « ay » et « aw » devant une consonne ou à la fin : « baïtoune », « saïyāratoune », « laïssa », « aou ». Le « ou » d'une ḍamma n'est pas un `و` : quand un texte
+  parle d'un `و` muet, dire que ce « ou », bref, est celui de la ḍamma (`عَمْرٌو`, `أُولَئِكَ`) ;
 - un « s » seul entre deux voyelles se lirait « z » (règle de l'utilisateur, 1er janvier) : il s'écrit « ss », comme ṣ « ṣṣ » : « madrassatoune », « moudarrissoune »,
-  « qamîṣṣoune » ; au bout d'un mot aussi, où il serait muet : « Idrîss », « tanfîss ». Un « s » doublé en arabe s'entend des deux côtés : « kas-sara » (`كَسَّرَ`), à côté de
+  « qamīṣṣoune » ; au bout d'un mot aussi, où il serait muet : « Idrīss », « tanfīss ». Un « s » doublé en arabe s'entend des deux côtés : « kas-sara » (`كَسَّرَ`), à côté de
   « kassara » (`كَسَرَ`). En morphologie, un verbe seul dont le « s » se double (« naṣṣara » pour `نَصَرَ`) ressemblerait au verbe à chadda : l'écrire en arabe, ou donner son
   sens (« il a secouru ») ;
-- ʿ, ʾ et les points dessous (ḥ, ṣ, ḍ, ṭ, ẓ) restent.
+- **les quatre lettres lourdes portent un point dessous** : « ṣ », « ḍ », « ṭ », et « ḍḥ » pour `ظ`, un point sous chacune des deux lettres (« ḍḥouhr »), jamais « ẓ » ; `ق خ غ` n'en ont pas (« q »,
+  « kh », « gh ») ; `ح` est « ḥ ». Quand `ض` et `ح` se suivent, un point médian les sépare : « yaḍ·ḥakou » ;
+- ʿ et ʾ restent.
 
-Un terme de grammaire ou le nom d'une lettre s'écrit comme on le dit seul : « noûn », « soukoûn », « wâw », « yâʾ », « lâm », « chadda », « iʿrâb », « djâmid »,
-« manqoûṣ », « sâkine ». « tanwin », « fatha », « kasra », « damma », « hamza » et « alif » ne changent pas. 
+Décisions de l'utilisateur (2 janvier) : la barre et les points, **partout dans l'app**, prénoms compris, et **dans les noms des signes eux-mêmes** : « ḍamma », « fatḥa », « fatḥatayn », « ḍammatayn », « tanwīn »,
+comme « ṣarf », « naḥw », « ḥarakāt ». Le titre « Al-Ajroumiya » et les mots français (sourate, imam, hadith, Coran, Ramadan) ne changent pas.
 
-**Les prénoms et les noms propres** suivent les mêmes règles (décision de l'utilisateur, 1er janvier), sans trait d'union au milieu : « Yoûssouf », « Khâlid », « Zaïd », « ʿOumar »,
-« ʿOuthmâne », « Khadîdja », « Âmina », « al-Boukhârî », « al-Andalouss » ; « Hind » et « Manṣoûr » gardent leur « n ». Ne changent pas : les noms français établis (Médine, Moïse,
+Un terme de grammaire ou le nom d'une lettre s'écrit comme on le dit seul : « noūn », « soukoūn », « wāw », « yāʾ », « lām », « chadda », « iʿrāb », « djāmid »,
+« manqoūṣ », « sākine ». « kasra », « hamza » et « alif » n'ont ni barre ni point.
+
+**Les prénoms et les noms propres** suivent les mêmes règles (décision de l'utilisateur, 1er janvier), sans trait d'union au milieu : « Yoūssouf », « Khālid », « Zaïd », « ʿOumar »,
+« ʿOuthmāne », « Khadīdja », « Āmina », « al-Boukhārī », « al-Andalouss » ; « Hind » et « Manṣoūr » gardent leur « n ». Ne changent pas : les noms français établis (Médine, Moïse,
 Kuala Lumpur), et ceux d'une traduction de verset recopiée (« Musa », « Yusuf », « Iblis »).
 
 Le champ `translit` garde l'écriture savante (`kitābun`), que la CI compare à l'arabe : l'app la récrit elle-même (`FrenchReading`, dans `core`). Les textes, eux, s'écrivent
-directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). Plus de 5 400 textes récrits le 31 décembre, puis 7 033 le 1er janvier (les noms).
+directement à la française ; contrôlé en CI par `tools/controle_textes.py` (point 12). Plus de 5 400 textes récrits le 31 décembre, puis 7 033 le 1er janvier (les noms), et 15 500 le 2 janvier (la barre et les points).
 
 ## 4. `course.json`
 
@@ -232,7 +237,7 @@ examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir
 | `kind` | oui | `word` ou `phrase` |
 | `ar` | oui | texte arabe vocalisé |
 | `fr` | oui | traduction affichée ; unique parmi les éléments d'un même chapitre (sinon un QCM pourrait avoir deux bonnes réponses) |
-| `translit` | non | translittération **savante**, écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py`. L'app l'affiche à la française (« kitâboune ») : § 3 bis |
+| `translit` | non | translittération **savante**, écrite à la main (jamais générée) ; convention et contrôle : `tools/controle_translit.py`. L'app l'affiche à la française (« kitāboune ») : § 3 bis |
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
 | `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
 | `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |

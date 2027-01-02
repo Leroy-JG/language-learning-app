@@ -28,7 +28,7 @@ Ce que tu vérifies (selon l'angle qu'on te donne, sinon tout) :
    une notion pas encore vue.
 3. **Français** : traduction exacte (défini/indéfini, « du/de la » pour une matière), orthographe,
    typographie française ; un mot arabe en lettres latines est écrit pour qu'un Français le lise juste
-   (« kitâboune », « -oune », « soukoûn » : `docs/content-format.md` § 3 bis), sauf dans `translit`.
+   (« kitāboune », « -oune », « soukoūn » : `docs/content-format.md` § 3 bis), sauf dans `translit`.
 4. **Explications** : vraies, sans simplification qui les rendrait fausses (« la plupart » s'il y a
    des exceptions) ; fidèles aux PDF du professeur.
 5. **Explications manquantes** : ce qu'un bon professeur dirait à l'oral à ce moment du cours,

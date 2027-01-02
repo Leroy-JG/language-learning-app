@@ -119,7 +119,7 @@ class HandwritingTest {
 
     private fun line(vararg v: Int) = v.toList().chunked(2).map { (x, y) -> InkPoint(x.toFloat(), y.toFloat()) }
 
-    /** Dessinés au doigt par l'utilisateur le 30 décembre, « au début d'un mot » : deux lettres justes, au long trait de liaison, que l'app refusait ; et un bâ' à deux dents, qui ne va pas. */
+    /** Dessinés au doigt par l'utilisateur le 30 décembre, « au début d'un mot » : deux lettres justes, au long trait de liaison, que l'app refusait ; et un bā' à deux dents, qui ne va pas. */
     @Test
     fun `de vrais dessins`() {
         val seen = setOf("ba", "nun", "lam", "alif")
@@ -144,9 +144,9 @@ class HandwritingTest {
         assertTrue(shift in 10f..60f, "décalage $shift")
     }
 
-    /** Dessiné au doigt par l'utilisateur le 1er janvier : un khâ' dont la pointe droite redescend avant le ventre, que l'app refusait (« Il y a une partie en trop »). */
+    /** Dessiné au doigt par l'utilisateur le 1er janvier : un khā' dont la pointe droite redescend avant le ventre, que l'app refusait (« Il y a une partie en trop »). */
     @Test
-    fun `un khâ' à la pointe arrondie est juste`() {
+    fun `un khā' à la pointe arrondie est juste`() {
         val head = line(
             141, -147, 145, -170, 159, -191, 177, -206, 198, -220, 219, -232, 242, -241, 266, -244, 290, -247, 314, -248, 338, -251, 362, -250, 386, -247, 410, -241, 433, -234, 452, -218, 466, -199,
             470, -175, 482, -153, 499, -135, 504, -121,
@@ -214,7 +214,7 @@ class HandwritingTest {
             }
         }
         assertTrue(rate(scrawls) { it is InkVerdict.Right } < .01, "gribouillis acceptés : ${rate(scrawls) { it is InkVerdict.Right }}")
-        // Une dent de plus, au milieu d'un trait plat ou à son bout : c'est la faute du bâ' ci-dessus.
+        // Une dent de plus, au milieu d'un trait plat ou à son bout : c'est la faute du bā' ci-dessus.
         val teeth = keys.flatMap { k ->
             val h = write(k, r, .5)
             val points = h.body.flatten()

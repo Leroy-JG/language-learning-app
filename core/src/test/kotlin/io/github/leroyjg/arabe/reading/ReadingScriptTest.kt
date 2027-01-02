@@ -48,7 +48,7 @@ class ReadingScriptTest {
     }
 
     @Test
-    fun `le hâ seul se montre rond, jamais attaché`() {
+    fun `le hā seul se montre rond, jamais attaché`() {
         val round = "\u06d5"
         assertEquals(round, ReadingScript.display("ه"))
         assertEquals("$round\u064e", ReadingScript.display("هَ"))

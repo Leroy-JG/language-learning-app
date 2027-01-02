@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fait dire à la voix de l'app chaque syllabe du cours « L'alphabet arabe » (« ba », « bâ », « boune »…), seule et en entier.
+"""Fait dire à la voix de l'app chaque syllabe du cours « L'alphabet arabe » (« ba », « bā », « boune »…), seule et en entier.
 
 Règle de l'utilisateur (29 décembre) : une syllabe est vraiment dite par la voix, jamais un morceau coupé dans un mot, où la voyelle est trop courte pour qu'on
 l'entende ; et parfois la voyelle seule (« a », « i », « ou »).
@@ -69,13 +69,13 @@ def recettes(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple
         longue = api + v[0] + "ː"
         return [("api", s, longue, (-45, -55)), ("api-longue", s, longue + "ː", (-35, -45, -55)), ("api-double", s, longue + v[0], (-45,)), ("nue", s, None, (-45, -55)),
                 ("etiree", s + s[-1], None, (-40, -50)), ("point", s + ".", None, (-50,)), ("trois", f"{s}، {s}، {s}.", None, (-40, -50))]
-    n = lettre(l, v) + sons.BREVES[v[0]] + "نْ"  # le tanwin ne se dit pas toujours en fin de phrase ; « boune » écrit avec un noûn, si
+    n = lettre(l, v) + sons.BREVES[v[0]] + "نْ"  # le tanwīn ne se dit pas toujours en fin de phrase ; « boune » écrit avec un noūn, si
     return [("api", n, api + v[0] + "n", (-25, -12)), ("noun", n, None, (-25, -12)), ("noun-point", n + ".", None, (-25, -12)), ("trois", f"{n}، {n}، {n}.", None, (-25, -12))]
 
 
 def recettes_encore(l: str, son: str, v: str) -> list[tuple[str, str, str | None, tuple[int, ...]]]:
-    """D'autres façons et d'autres vitesses, quand aucune des premières ne convient. `vite` : la voix ne sait pas dire « ẓi » ni « ḍi » seuls, mais elle dit bien
-    « ẓî » et « ḍî » ; dite sans traîner, la longue devient brève, avec la bonne lettre. `nom` : le nom de la lettre, un silence, puis la syllabe, qu'on garde."""
+    """D'autres façons et d'autres vitesses, quand aucune des premières ne convient. `vite` : la voix ne sait pas dire « ḍḥi » ni « ḍi » seuls, mais elle dit bien
+    « ḍḥī » et « ḍī » ; dite sans traîner, la longue devient brève, avec la bonne lettre. `nom` : le nom de la lettre, un silence, puis la syllabe, qu'on garde."""
     s, nue, nom = ecrit(l, v), lettre(l, v), "هَمْزَةْ" if l == "أ" else NOMS[l]
     if v in sons.BREVES:
         longue = ecrit(l, v + v)
@@ -203,11 +203,11 @@ ayn-i.nom.-15 ayn-i.vite.+10 ayn-u.nom-vite.-20 dad-i.vite-trio.+10 dal-i.point.
 ha-i.vite-trio.-18 hamza-a.point.-20 hha-i.trois.-25 kha-a.nue.-5 qaf-i.nue.-25 qaf-i.trio.-20 sad-a.trois.-15 voy-a.point.+0 voy-a.point.-14
 voy-a.vite-trio.-24 waw-i.api-point.-20 zza-a.trois.-15
 """.split())
-# Une brève presque longue, ou une longue presque brève : dans une manche de 60 secondes, c'est parfois à la longueur seule qu'on répond (« ka » ou « kâ »).
+# Une brève presque longue, ou une longue presque brève : dans une manche de 60 secondes, c'est parfois à la longueur seule qu'on répond (« ka » ou « kā »).
 REFUSEES |= set("sad-ii.trio.-35 zza-ii.nom.-38 kaf-uu.api.-40 kha-uu.point.-40 nun-u.vite-trois.-16 ya-u.trois.-15 zay-u.api-point.-20 kaf-i.nue.-15".split())
 # La voix dit plusieurs choses, séparées par un silence : on garde la dernière syllabe, dont la mélodie redescend.
 LISTES = {"trois": 3, "trio": 3, "vite-trois": 3, "vite-trio": 3, "nom": 2, "nom-vite": 2, "nom-etiree": 2}
-DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwin avec elle
+DUREE = {"brève": 0.18, "longue": 0.42, "tanwin": 0.30}  # la voyelle, et le « n » d'un tanwīn avec elle
 LOURDES, GORGE = "صضطظ", "حع"
 
 

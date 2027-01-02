@@ -20,15 +20,15 @@
             [
               "{ar|أَدْرُسُ الْعَرَبِيَّةَ}",
               "{ar|أَدْرُسُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ}",
-              "aucune particule : la damma"
+              "aucune particule : la ḍamma"
             ],
-            ["{ar|لَنْ أَضْرِبَ زَيْدًا}", "{ar|أَضْرِبَ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ}", "après {ar|لَنْ} : la fatha"],
+            ["{ar|لَنْ أَضْرِبَ زَيْدًا}", "{ar|أَضْرِبَ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ}", "après {ar|لَنْ} : la fatḥa"],
             [
               "{ar|لَا تَدْرُسْ}",
               "{ar|تَدْرُسْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ}",
-              "après le {ar|لَا} de l'interdiction : le soukoûn"
+              "après le {ar|لَا} de l'interdiction : le soukoūn"
             ],
-            ["{ar|لَمْ أَضْرِبْ زَيْدًا}", "{ar|أَضْرِبْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ}", "après {ar|لَمْ} : le soukoûn"]
+            ["{ar|لَمْ أَضْرِبْ زَيْدًا}", "{ar|أَضْرِبْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ}", "après {ar|لَمْ} : le soukoūn"]
           ]
         },
         {
@@ -44,7 +44,7 @@
       "fr": "Je ne frapperai pas Zaïd. « {ar|أَضْرِبَ} » est un verbe au présent…",
       "gaps": [ { "answers": ["مَنْصُوبٌ"] } ],
       "options": ["مَرْفُوعٌ", "مَنْصُوبٌ", "مَجْزُومٌ"],
-      "explain": "Après {ar|لَنْ}, le verbe est à la fatha : {ar|مَنْصُوبٌ}."
+      "explain": "Après {ar|لَنْ}, le verbe est à la fatḥa : {ar|مَنْصُوبٌ}."
     },
     {
       "id": "medine-t2.l12.grammar-3#3",
@@ -53,7 +53,7 @@
       "fr": "Je n'ai pas frappé Zaïd. « {ar|أَضْرِبْ} » est un verbe au présent…",
       "gaps": [ { "answers": ["مَجْزُومٌ"] } ],
       "options": ["مَرْفُوعٌ", "مَنْصُوبٌ", "مَجْزُومٌ"],
-      "explain": "Après {ar|لَمْ}, le verbe est au soukoûn : {ar|مَجْزُومٌ}."
+      "explain": "Après {ar|لَمْ}, le verbe est au soukoūn : {ar|مَجْزُومٌ}."
     },
     {
       "id": "medine-t2.l12.grammar-3#4",
@@ -65,14 +65,14 @@
         { "fr": "Il est précédé de {ar|لَمْ}" }
       ],
       "answer": 0,
-      "explain": "Sans particule, le présent garde sa marque de base : la damma."
+      "explain": "Sans particule, le présent garde sa marque de base : la ḍamma."
     },
     {
       "id": "medine-t2.l12.grammar-3#5",
       "type": "true_false",
       "statement": { "fr": "Dans {ar|لَا تَدْرُسُ} (« tu n'étudies pas »), le verbe est au jussif ({ar|مَجْزُومٌ})." },
       "answer": false,
-      "explain": "Non : avec la damma, le verbe est au nominatif ({ar|مَرْفُوعٌ}). Seul {ar|لَا تَدْرُسْ} (avec un soukoûn : « n'étudie pas ! ») est au jussif."
+      "explain": "Non : avec la ḍamma, le verbe est au nominatif ({ar|مَرْفُوعٌ}). Seul {ar|لَا تَدْرُسْ} (avec un soukoūn : « n'étudie pas ! ») est au jussif."
     },
     {
       "id": "medine-t2.l12.grammar-3#6",
@@ -84,7 +84,7 @@
         { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }
       ],
       "answer": 0,
-      "explain": "Le soukoûn est la marque du jussif : {ar|مَجْزُومٌ}."
+      "explain": "Le soukoūn est la marque du jussif : {ar|مَجْزُومٌ}."
     },
     {
       "id": "medine-t2.l12.grammar-3#7",
@@ -92,16 +92,16 @@
       "ask": "fr",
       "fr": "N'étudie pas !",
       "answers": ["لَا تَدْرُسْ."],
-      "explain": "Le {ar|لَا} de l'interdiction et un soukoûn sur le verbe."
+      "explain": "Le {ar|لَا} de l'interdiction et un soukoūn sur le verbe."
     },
     {
       "id": "medine-t2.l12.grammar-3#8",
       "type": "order",
-      "fr": "Zaïd n'a pas frappé Ḥâmid.",
+      "fr": "Zaïd n'a pas frappé Ḥāmid.",
       "answers": [["لَمْ", "يَضْرِبْ", "زَيْدٌ", "حَامِدًا"], ["زَيْدٌ", "لَمْ", "يَضْرِبْ", "حَامِدًا"], ["لَمْ", "يَضْرِبْ", "حَامِدًا", "زَيْدٌ"]],
       "punctuation": ".",
       "distractors": ["لَنْ"],
-      "explain": "{ar|لَمْ يَضْرِبْ} : la négation du passé, le verbe au soukoûn. {ar|حَامِدًا} est le complément (accusatif)."
+      "explain": "{ar|لَمْ يَضْرِبْ} : la négation du passé, le verbe au soukoūn. {ar|حَامِدًا} est le complément (accusatif)."
     }
   ]
 }

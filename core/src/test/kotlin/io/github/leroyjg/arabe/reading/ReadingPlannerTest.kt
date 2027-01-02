@@ -149,7 +149,7 @@ class ReadingPlannerTest {
 
     /** L'utilisateur, 31 décembre : « ça prononce alif, et ensuite ça fait na ». Une lettre ne fait entendre qu'elle-même. */
     @Test
-    fun `alif dit « aaa » tout seul, wâw et yâ' leur consonne puis leur voyelle longue`() {
+    fun `alif dit « aaa » tout seul, wāw et yā' leur consonne puis leur voyelle longue`() {
         for (reps in 1..6) for (stability in listOf(2.0, 5.0, 15.0)) {
             fun sounds(id: String) = when (val q = question(card("lire:ouir:$id", stability, reps), random = Random(reps))) {
                 is PickQuestion -> q.sounds
@@ -192,7 +192,7 @@ class ReadingPlannerTest {
                 if (q is PickQuestion) assertTrue(q.choices.size > 1, "$key après $count leçons : un seul choix")
             }
         }
-        // Le lendemain de la première leçon : bâ' à tracer, et le « a » à dire.
+        // Le lendemain de la première leçon : bā' à tracer, et le « a » à dire.
         val first = course.lessons.first()
         val made = planner.unlockedBy(first, emptySet()).map { scheduler.create(it.key, it.kind, it.grade, today) }
         val session = planner.session(made, setOf(first.id), today + 1, Random(1))

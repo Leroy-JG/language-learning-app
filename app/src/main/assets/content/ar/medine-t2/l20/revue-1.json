@@ -17,9 +17,9 @@
           "type": "table",
           "header": ["Cas", "Marque de base", "Exemple"],
           "rows": [
-            ["nominatif ({ar|الرَّفْعُ})", "la damma (avec tanwin : {ar|◌ٌ})", "{ar|كِتَابٌ}"],
-            ["accusatif ({ar|النَّصْبُ})", "la fatha (avec tanwin : {ar|◌ً})", "{ar|كِتَابًا}"],
-            ["génitif ({ar|الْجَرُّ})", "la kasra (avec tanwin : {ar|◌ٍ})", "{ar|كِتَابٍ}"]
+            ["nominatif ({ar|الرَّفْعُ})", "la ḍamma (avec tanwīn : {ar|◌ٌ})", "{ar|كِتَابٌ}"],
+            ["accusatif ({ar|النَّصْبُ})", "la fatḥa (avec tanwīn : {ar|◌ً})", "{ar|كِتَابًا}"],
+            ["génitif ({ar|الْجَرُّ})", "la kasra (avec tanwīn : {ar|◌ٍ})", "{ar|كِتَابٍ}"]
           ]
         },
         {
@@ -48,18 +48,18 @@
             ["duel", "accusatif", "{ar|ي}", "{ar|ضَرَبَ زَيْدٌ الطَّالِبَيْنِ}"],
             ["duel", "génitif", "{ar|ي}", "{ar|السَّلَامُ عَلَى الطَّالِبَيْنِ}"],
             ["pluriel féminin régulier", "accusatif", "la kasra", "{ar|أَكْرِمِ الطَّالِبَاتِ}"],
-            ["nom qui ne prend jamais le tanwin", "génitif", "la fatha", "{ar|السَّلَامُ عَلَى فَاطِمَةَ}"]
+            ["nom qui ne prend jamais le tanwīn", "génitif", "la fatḥa", "{ar|السَّلَامُ عَلَى فَاطِمَةَ}"]
           ]
         },
         {
           "type": "note",
           "tone": "info",
-          "text": "Le pluriel féminin régulier a la damma au nominatif ({ar|الطَّالِبَاتُ}), puis la kasra à l'accusatif et au génitif ({ar|الطَّالِبَاتِ})."
+          "text": "Le pluriel féminin régulier a la ḍamma au nominatif ({ar|الطَّالِبَاتُ}), puis la kasra à l'accusatif et au génitif ({ar|الطَّالِبَاتِ})."
         },
         {
           "type": "note",
           "tone": "warning",
-          "text": "La fatha du génitif ne vaut que pour un nom qui ne prend jamais le tanwin ({ar|فَاطِمَةُ}, {ar|أَحْمَدُ}, {ar|مَسَاجِدُ}), quand il est sans article et n'est pas premier terme d'une annexion (tome 1, chapitre 23). Avec l'article, il retrouve la kasra."
+          "text": "La fatḥa du génitif ne vaut que pour un nom qui ne prend jamais le tanwīn ({ar|فَاطِمَةُ}, {ar|أَحْمَدُ}, {ar|مَسَاجِدُ}), quand il est sans article et n'est pas premier terme d'une annexion (tome 1, chapitre 23). Avec l'article, il retrouve la kasra."
         },
         {
           "type": "note",
@@ -88,7 +88,7 @@
         { "ar": "فِي الْفَصْلِ طَالِبٌ.", "category": 0 }
       ],
       "instruction": "Marque de base ou marque secondaire ?",
-      "explain": "Le nom qui varie a-t-il une voyelle ordinaire (damma, fatha, kasra) ou une marque secondaire (une lettre, la kasra du féminin régulier à l'accusatif, la fatha d'un nom qui ne prend jamais le tanwin, au génitif) ?"
+      "explain": "Le nom qui varie a-t-il une voyelle ordinaire (ḍamma, fatḥa, kasra) ou une marque secondaire (une lettre, la kasra du féminin régulier à l'accusatif, la fatḥa d'un nom qui ne prend jamais le tanwīn, au génitif) ?"
     },
     {
       "id": "medine-t2.l20.revue-1#4",
@@ -97,15 +97,15 @@
       "words": ["ضَرَبَ", "زَيْدٌ", "الطَّالِبَيْنِ."],
       "answers": [2],
       "fr": "Zaïd a frappé les deux étudiants.",
-      "explain": "{ar|الطَّالِبَيْنِ} est un duel à l'accusatif : sa marque est le {ar|ي}. {ar|زَيْدٌ} est au nominatif, avec la damma, une marque de base."
+      "explain": "{ar|الطَّالِبَيْنِ} est un duel à l'accusatif : sa marque est le {ar|ي}. {ar|زَيْدٌ} est au nominatif, avec la ḍamma, une marque de base."
     },
     {
       "id": "medine-t2.l20.revue-1#5",
       "type": "question",
       "prompt": { "fr": "Dans {ar|أُحِبُّ الطَّالِبَاتِ}, quelle est la marque de l'accusatif de {ar|الطَّالِبَاتِ} ?" },
-      "choices": [ { "fr": "La fatha" }, { "fr": "La kasra" }, { "fr": "Le yâ'" } ],
+      "choices": [ { "fr": "La fatḥa" }, { "fr": "La kasra" }, { "fr": "Le yā'" } ],
       "answer": 1,
-      "explain": "Le pluriel féminin régulier prend la kasra à l'accusatif (et au génitif), au lieu de la fatha."
+      "explain": "Le pluriel féminin régulier prend la kasra à l'accusatif (et au génitif), au lieu de la fatḥa."
     },
     {
       "id": "medine-t2.l20.revue-1#6",
@@ -135,18 +135,18 @@
       "id": "medine-t2.l20.revue-1#8",
       "type": "true_false",
       "statement": {
-        "fr": "Au génitif, un nom qui ne prend jamais le tanwin, comme {ar|فَاطِمَةُ}, sans article et hors annexion, se termine par la fatha."
+        "fr": "Au génitif, un nom qui ne prend jamais le tanwīn, comme {ar|فَاطِمَةُ}, sans article et hors annexion, se termine par la fatḥa."
       },
       "answer": true,
-      "explain": "Oui : {ar|السَّلَامُ عَلَى فَاطِمَةَ}. Sa marque est la fatha, au lieu de la kasra : c'est une marque secondaire."
+      "explain": "Oui : {ar|السَّلَامُ عَلَى فَاطِمَةَ}. Sa marque est la fatḥa, au lieu de la kasra : c'est une marque secondaire."
     },
     {
       "id": "medine-t2.l20.revue-1#9",
       "type": "typing",
       "ask": "fr",
-      "fr": "Que la paix soit sur Fâṭima.",
+      "fr": "Que la paix soit sur Fāṭima.",
       "answers": ["السَّلَامُ عَلَى فَاطِمَةَ."],
-      "explain": "Après {ar|عَلَى}, le génitif : {ar|فَاطِمَةُ} prend la fatha."
+      "explain": "Après {ar|عَلَى}, le génitif : {ar|فَاطِمَةُ} prend la fatḥa."
     },
     {
       "id": "medine-t2.l20.revue-1#10",

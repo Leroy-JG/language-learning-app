@@ -15,9 +15,9 @@ import kotlinx.serialization.Serializable
 data class Letter(
     val id: String,
     val ar: String,
-    /** Son nom en lettres latines, écrit pour un Français (« djîm »). */
+    /** Son nom en lettres latines, écrit pour un Français (« djīm »). */
     val name: String,
-    /** Comment une phrase la nomme (« la lettre djîm », « la hamza »). */
+    /** Comment une phrase la nomme (« la lettre djīm », « la hamza »). */
     val called: String,
     /** Son nom en phonétique, sans les crochets (« dʒiːm »). */
     val ipa: String,
@@ -50,7 +50,7 @@ data class Letter(
     /** Seule, elle n'a aucun son à elle (`ا`, `ة`, `ى`) : c'est son nom qu'on demande. */
     val askedByName: Boolean get() = keepsName && ar.length == 1
 
-    /** Le son de son nom (« djîm ») dans [ReadingCourse.sounds]. */
+    /** Le son de son nom (« djīm ») dans [ReadingCourse.sounds]. */
     val nameSound: String get() = NAME + ar
 
     /**
@@ -80,7 +80,7 @@ data class LetterForm(
     val sound: String? = null,
 )
 
-/** Un signe : une voyelle, le sukūn, la shadda, le tanwin… */
+/** Un signe : une voyelle, le sukūn, la shadda, le tanwīn… */
 @Serializable
 data class Sign(
     val id: String,
@@ -88,7 +88,7 @@ data class Sign(
     val name: String,
     /** Le son qu'il ajoute, en phonétique ; nul s'il n'en ajoute aucun. */
     val ipa: String? = null,
-    /** Son nom arabe, celui qu'on emploie partout : en lettres latines (« la fatha »), en phonétique, comme il s'écrit, et les sons qui le disent. */
+    /** Son nom arabe, celui qu'on emploie partout : en lettres latines (« la fatḥa »), en phonétique, comme il s'écrit, et les sons qui le disent. */
     val arabicName: String? = null,
     val arabicIpa: String? = null,
     val script: String? = null,

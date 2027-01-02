@@ -88,7 +88,7 @@ class Reading(val course: ReadingCourse, private val words: Course, val audio: A
     /** Plusieurs sons de suite, avec une courte pause entre deux ; deux fois le même : deux prises différentes, si elles existent. */
     fun playAll(keys: List<String>) = audio.playSequence(words, keys.mapIndexed { i, key -> sound(key, if (keys.count { it == key } > 1) i else null) }) { }
 
-    /** Le nom d'une lettre, puis ce qu'elle fait entendre : « alif », « aaa » ; « wâw », « wa », « ouou ». */
+    /** Le nom d'une lettre, puis ce qu'elle fait entendre : « alif », « aaa » ; « wāw », « wa », « ouou ». */
     fun nameAndSounds(letter: Letter): List<String> = listOf(letter.nameSound) + letter.soundsOf()
 
     fun playName(letter: Letter) = playAll(nameAndSounds(letter))
@@ -142,7 +142,7 @@ fun Phonetic(ipa: String?, modifier: Modifier = Modifier, size: TextUnit = 15.sp
     )
 }
 
-/** Le nom d'une lettre (« bâ' »), toujours de gauche à droite : dans une rangée arabe, son apostrophe passerait devant. */
+/** Le nom d'une lettre (« bā' »), toujours de gauche à droite : dans une rangée arabe, son apostrophe passerait devant. */
 @Composable
 fun LatinName(name: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) =
     Text(name, modifier.shrinkToFit(), style = style.copy(textDirection = TextDirection.Ltr), textAlign = TextAlign.Center)

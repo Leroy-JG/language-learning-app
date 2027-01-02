@@ -33,7 +33,7 @@ résumés donnés par la recherche, pas d'une lecture complète des articles.
 
 ## 2. Les méthodes existantes
 
-- **La Nouraniyya** (`الْقَاعِدَةُ النُّورَانِيَّةُ`), 17 leçons : lettres seules, lettres liées, lettres du début des sourates, voyelles, tanwin, lettres de
+- **La Nouraniyya** (`الْقَاعِدَةُ النُّورَانِيَّةُ`), 17 leçons : lettres seules, lettres liées, lettres du début des sourates, voyelles, tanwīn, lettres de
   prolongation, sukūn, shadda [9]. Point fort : la prononciation et la répétition. Limite pour nous : elle vise la récitation, avec un maître
   qui corrige, et l'élève lit longtemps des syllabes sans sens.
 - **Alif Baa** (manuel universitaire américain) : des groupes de lettres dans l'ordre alphabétique, toutes les voyelles longues dès la première
@@ -59,7 +59,7 @@ Règles de cet ordre :
 2. les sons qui existent en français d'abord ;
 3. **chaque son difficile arrive après son jumeau facile** : `ت` puis `ط`, `س` puis `ص`, `د` puis `ض`, `ذ` puis `ظ`, `ك` puis `ق`, `ه` puis `ح`,
    la hamza puis `ع` ;
-4. le tanwin `◌ٌ` dès le premier chapitre : 284 mots sur 523 (54 %) le portent, on ne peut presque rien lire sans lui.
+4. le tanwīn `◌ٌ` dès le premier chapitre : 284 mots sur 523 (54 %) le portent, on ne peut presque rien lire sans lui.
 
 L'ordre alphabétique est enseigné au dernier chapitre, comme une chose à savoir (dictionnaire, culture).
 
@@ -84,7 +84,7 @@ nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes 
 | | `ص ط ض ظ` | quatre lettres au son lourd : l'arrière de la langue se lève, le « a » qui suit devient plus sombre |
 | **À part** (1) | `ا` | pas de son à elle : elle allonge le « a » ou porte la hamza |
 
-La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la damma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
+La hamza `ء` est l'arrêt net entre les deux « o » de « oh-oh ! ». Pièges des Français : la ḍamma se lit « ou », jamais « u » ; le « a », le « i » et le « ou »
 peuvent durer ; une consonne peut s'appuyer (« il courait » / « il courrait ») ; et un « n » en fin de syllabe s'entend toujours : on écrit donc « mane », « ane », « ine », « oune »,
 jamais « man », « an », « in », qu'un Français lirait avec le nez. Depuis le 31 décembre, les cours suivent la même écriture (`docs/content-format.md` § 3 bis).
 
@@ -136,9 +136,9 @@ C'est le seul endroit où le sens des mots est montré avant la lecture : il est
 **Chaque lettre sous toutes ses formes** (demandes de l'utilisateur, 30 décembre : « on ne questionne pas assez sur les lettres dans une de leurs formes… c'est crucial dans l'écriture et la lecture »).
 `tools/lire/formes.py` ajoute à ce que disent les chapitres :
 - **les 112 formes s'écrivent cinq fois**, au plus trois lignes par leçon, jamais deux à la suite ; ce qui déborde passe à la leçon suivante (test `ReadingCourseTest`) ;
-- **dans la leçon de la lettre** : « Relie chaque forme à sa place », « Comment s'écrit la lettre bâ' à la fin d'un mot, attachée à la lettre d'avant ? », « Quelle est cette lettre ? », et une chasse dans de vrais mots, « Touche les
+- **dans la leçon de la lettre** : « Relie chaque forme à sa place », « Comment s'écrit la lettre bā' à la fin d'un mot, attachée à la lettre d'avant ? », « Quelle est cette lettre ? », et une chasse dans de vrais mots, « Touche les
   mots où tu vois cette lettre », au milieu de lettres qui lui ressemblent (les mots sont ceux des tomes 1 et 2 : on ne demande que de reconnaître la lettre, le mot ne se lit pas toujours en entier) ;
-- **ensuite, dans toutes les leçons**, une à trois questions sur les formes déjà vues, de plus en plus espacées, et « Où est la lettre thâ' dans ce mot ? ».
+- **ensuite, dans toutes les leçons**, une à trois questions sur les formes déjà vues, de plus en plus espacées, et « Où est la lettre thā' dans ce mot ? ».
 Au total, 186 questions de plus sur les formes. On précise « attachée à la lettre d'avant » : à la fin d'un mot, après une orpheline, la lettre s'écrit seule.
 
 **Après une orpheline** (demande de l'utilisateur, 30 décembre), à chacune des six : la lettre suivante repart comme au début d'un mot s'il reste des lettres (`بابنا`), et s'écrit seule si c'est la dernière (`باب`). Les deux mots sont
@@ -192,7 +192,7 @@ ressemblent ; lire puis vérifier. La leçon d'une lettre dure 8 minutes environ
 1. Deux lettres, pas deux accents ; puis l'oreille, avec `س` et `ص` (schéma)  2. `ص`  3. `ط`  4. `ض` (schéma)  5. `ظ`
 6. L'oreille : les quatre couples `س ص`, `ت ط`, `د ض`, `ذ ظ`  7. Lecture : `قَمِيصٌ`, `طَالِبٌ`, `ضَيْفٌ`, `ظَهْرٌ`  8. Bilan : les 28 lettres sont vues
 
-**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwin (7 leçons, 8 cartes)
+**9. Ce qui s'écrit et ne se dit pas** — l'article à lire, les deux derniers tanwīn (7 leçons, 8 cartes)
 1. `الْقَمَرُ` : le « l » se dit  2. `الشَّمْسُ` : le « l » se tait  3. L'alif qui disparaît quand on enchaîne : `يَوْمُ السَّبْتِ`
 4. « ane » et « ine » : `شُكْرًا`, `◌ٍ`  5. Un nom qui se lit à sa façon : `اللَّهُ`  6. Lecture de petits groupes  7. Bilan
 On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 (chapitre 3).
@@ -201,9 +201,9 @@ On apprend seulement à **lire** l'article ; ce qu'il veut dire reste au tome 1 
 1. et 2. L'alphabet dans l'ordre, en deux fois, avec les noms  3. Toutes les formes
 4. Lire des phrases : `هٰذَا مَكْتَبٌ.`, `الْبَيْتُ هُنَا.`  5. Lire un petit dialogue  6. Le grand bilan, puis la porte du tome 1
 
-**Les signes par leur nom arabe** (demande de l'utilisateur, 30 décembre : « à la fin de tout ce cursus, il doit savoir c'est quoi kasratayn, damma, soukoûn, sans qu'on décrive ce que c'est en français »). Un signe
-se présente une fois par ce qu'il fait (« un petit trait au-dessus : « a » »), et son nom vient dans la même phrase ; ensuite on ne dit plus que le nom : fatha, kasra, damma, soukoûn, chadda, madd, dammatayn, fathatayn, kasratayn,
-tanwîn, alif khandjariyya, lâm qamariyya et lâm chamsiyya, hamzat al-wasl. Trois étapes :
+**Les signes par leur nom arabe** (demande de l'utilisateur, 30 décembre : « à la fin de tout ce cursus, il doit savoir c'est quoi kasratayn, ḍamma, soukoūn, sans qu'on décrive ce que c'est en français »). Un signe
+se présente une fois par ce qu'il fait (« un petit trait au-dessus : « a » »), et son nom vient dans la même phrase ; ensuite on ne dit plus que le nom : fatḥa, kasra, ḍamma, soukoūn, chadda, madd, ḍammatayn, fatḥatayn, kasratayn,
+tanwīn, alif khandjariyya, lām qamariyya et lām chamsiyya, hamzat al-waṣl. Trois étapes :
 1. **en lettres latines**, dès la leçon du signe, puis dans les questions (« Comment s'appelle le signe posé sur cette lettre ? », « Relie chaque signe à son nom ») ;
 2. **en lettres latines avec l'arabe à côté** (`فَتْحَة`), à partir de « Leurs noms en arabe » (chapitre 2, leçon 4) ; l'élève les lit même en entier dès qu'il connaît leurs lettres (`سُكُونٌ` au chapitre 4, `فَتْحَةٌ` au 6, `ضَمَّةٌ` au 8) ;
 3. **en arabe seulement**, au bilan du chapitre 9 et au chapitre 10.
@@ -211,7 +211,7 @@ Les noms sont dans `NOMS_DES_SIGNES` (`lettres.py`) ; dans Réviser, la carte d'
 
 **« Voyelle courte », « voyelle longue »** (demande de l'utilisateur, 30 décembre) : on les nomme ainsi dès que `ا` arrive (chapitre 1, leçon 4). `ا` ne sert qu'à cela pour l'instant : « Seule, elle n'a pas de
 son. Après un « a », elle l'allonge ». `و` et `ي` ont **deux rôles**, et c'est dit d'emblée : une vraie lettre, « w » ou « y », qui porte les petites voyelles comme les autres (`وَ وِ وُ`) ; ou une
-voyelle longue, quand elles suivent un « ou » ou un « i » (`بُو`, `بِي`). Quatre questions « Que fait wâw ici ? » le font trouver. Le mot « bref » n'est plus employé avec l'élève.
+voyelle longue, quand elles suivent un « ou » ou un « i » (`بُو`, `بِي`). Quatre questions « Que fait wāw ici ? » le font trouver. Le mot « bref » n'est plus employé avec l'élève.
 
 Mots du tome 1 que l'élève sait lire à la fin de chaque chapitre : 4, 12, 39, 96, 183, 282, 372, 445, 523. Tous les mots cités ci-dessus sont
 contrôlés : ils n'emploient que des lettres et des signes déjà vus.
@@ -257,7 +257,7 @@ n'a pas de place à elle dans l'alphabet », `lettres.py`).
 Loura (FSRS), séance de 5 minutes au plus. **179 cartes**, ajoutées au fil des leçons terminées.
 
 **Sens 1 : voir → dire (132 cartes)**, une par forme : 100 formes de lettres (deux seulement pour les orphelines), 12 formes particulières
-(`ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا`), 20 signes (voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwin, petit alif,
+(`ء أ إ آ ؤ ئ`, `ة ـة`, `ى ـى`, `لا ـلا`), 20 signes (voyelles brèves et longues, « ay » et « aw », sukūn, shadda avec chaque voyelle, tanwīn, petit alif,
 article, alif de liaison, `اللَّهُ`).
 - **Devant** : la forme seule, sans dire laquelle des quatre. L'élève trouve la lettre et dit son son à voix haute, puis touche « Voir ».
 - **Derrière** : le son joué, le nom, la forme (« au milieu d'un mot »), le rappel du geste, et un vrai mot à écouter (`ـعـ` : `نَعَمْ`).
@@ -302,16 +302,21 @@ d'un mot court, **jamais lu tout seul, seulement si on appuie**. Le mot sert à 
 (`ReadingPlannerTest`).
 
 Cette étape remplace les 15 cartes d'écoute proposées avant. Elle est nécessaire : tant que le nom est écrit, on peut répondre sans écouter ; et le nom
-dit par la voix trahit souvent la lettre (« sîn » et « sâd » ne se ressemblent pas, `سَ` et `صَ` si).
+dit par la voix trahit souvent la lettre (« sīn » et « ṣād » ne se ressemblent pas, `سَ` et `صَ` si).
 
 **Qui note ?** Un choix : l'app. Un tracé : l'app aussi (§ 9, « L'app vérifie le tracé ») ; si elle se trompe, « J'avais bon » laisse à l'élève le dernier mot. Un mot entier écrit au doigt : l'élève.
 
 **Ce que l'élève ne peut pas juger** : sa propre prononciation. Une étude montre que les plus faibles se surestiment [12]. Le sens 1 demande donc
 « savais-tu quelle lettre et quel son ? », jamais « l'as-tu bien prononcée ? ».
 
-**Les noms en lettres latines**, écrits pour un Français : « djîm », « chîn », « khâ », « ghayn ». Deux couples ont le même nom à l'oreille d'un débutant :
-`ه` / `ح` (« hâ' ») et `ت` / `ط` (« tâ' »). On ajoute un repère : « hâ', le souffle » et « hâ', la gorge serrée » ; « tâ' » et « tâ', la lettre lourde ». L'apostrophe de la fin est la hamza :
-« bâ' » se dit [baːʔ], la bouche se ferme d'un coup.
+**Les noms en lettres latines**, écrits pour un Français : « djīm », « chīn », « khā », « ghayn ». Deux couples ont le même nom à l'oreille d'un débutant :
+`ه` / `ح` (« hā' » / « ḥā' ») et `ت` / `ط` (« tā' » / « ṭā' ») : seul un point les sépare à l'écrit. On ajoute un repère : « hā', le souffle » et « ḥā', la gorge serrée » ; « tā' » et « ṭā', la lettre lourde ». L'apostrophe de la fin est la hamza :
+« bā' » se dit [baːʔ], la bouche se ferme d'un coup.
+
+**La barre et les points** (décisions de l'utilisateur, 2 janvier) : une voyelle longue porte une barre, « ā », « ī », « oū » (sur le « u » seul), à la place de l'accent circonflexe ; les quatre lettres lourdes portent un
+point dessous, dans leur nom (« ṣād », « ḍād », « ṭā' », « ḍḥā' ») comme dans les mots (« ṭāliboune ») : « ḍḥ » pour `ظ`, un point sous chacune des deux lettres de son son. `ق خ غ` n'en ont pas. `ح` garde son point (« ḥā' »),
+comme dans les livres : la manche du chapitre 6 dit ce qu'il montre. « ḍamma », « fatḥa » et « ḥarakāt » s'écrivent ainsi dès le premier chapitre ; le point s'explique au chapitre 8, à la première lettre lourde. Les mêmes signes
+dans tous les cours (`docs/content-format.md` § 3 bis), contrôlés en CI.
 
 **L'alphabet phonétique international** : on l'avait écarté (« un second code à apprendre »). L'utilisateur le veut depuis son premier essai : une **petite note grise sous chaque lecture
 en lettres latines, partout** ([baːʔ], [ʔalqamaru]). On ne demande jamais de la lire. `tools/lire/phonetique.py` l'écrit depuis l'arabe, `validateContent` refuse une lecture qui n'a pas la sienne, et
@@ -343,7 +348,7 @@ pleine pour une brève, et à peine plus pour une longue (0,10 à 0,16 s) : leur
 | `api` : la prononciation imposée en alphabet phonétique (`customPronunciations`) | des « i » et des « ou » justes, une voyelle claire ; mais `ع` devient « y » et les lettres lourdes deviennent légères |
 | `trois`, `trio` : une courte liste (`بَ، بَ، بَ.` ou `بِ، بُ، بَ.`), dont on garde la dernière syllabe, entre deux silences | juste pour les lettres de la gorge et les lettres lourdes ; la mélodie redescend |
 | `nue`, `point` : la syllabe seule | parfois très bien, parfois un bruit |
-| `vite` : la syllabe longue dite sans traîner (`ضِي` pour `ضِ`), seule ou en liste | la seule façon d'avoir un vrai « ḍi » et un vrai « ẓi » : la voix les dit mal seuls, mais bien quand ils sont longs |
+| `vite` : la syllabe longue dite sans traîner (`ضِي` pour `ضِ`), seule ou en liste | la seule façon d'avoir un vrai « ḍi » et un vrai « ḍḥi » : la voix les dit mal seuls, mais bien quand ils sont longs |
 | `nom` : le nom de la lettre, un silence, puis la syllabe (`ضَادْ. ضِ.`) | la voix sait de quelle lettre il s'agit |
 | fermée par une hamza (`بَأْ`) | juste, mais sèche et criée : écartée |
 
@@ -368,38 +373,38 @@ la consonne fasse partie de la lettre ». **Une lettre ne fait donc entendre qu'
 - `ا` (et `ى`) : « aaa », tout seul, écrit `◌َا` ;
 - `و` et `ي` : d'abord la lettre, puis la voyelle longue qu'elle est aussi : « wa », « ouou » ; « ya », « iii » (champ `vowel` de `lettres.json`) ;
 - `ة` : `ةٌ`, dit comme `تٌ` ;
-- un signe, dans la liste de Réviser : son nom, puis sa voyelle seule (« fatha », « a » ; `Sign.sound`).
+- un signe, dans la liste de Réviser : son nom, puis sa voyelle seule (« fatḥa », « a » ; `Sign.sound`).
 Partout où une lettre se nomme : sa fiche, le tracé, les questions, Réviser. `validateContent` refuse une syllabe d'une autre lettre. Dans une leçon, `بَا` reste un exemple : la consonne y est écrite, on voit ce qu'on entend.
 Les trois voyelles ont été choisies parmi 117 lectures (`syllabes.py --longues`), une par une (`CHOISIES`) : la même mélodie, qui monte puis redescend, une demi-seconde pleine ; un second auditeur y entend une
 voyelle longue et aucune consonne. Huit prises de syllabes à la longueur ambiguë ont été retirées le même jour (`REFUSEES`) : dans une manche, on répond parfois à la longueur seule.
 
 ### Les noms des lettres : un mot, lu en entier (29 décembre)
 
-**Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bâ', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la
+**Règle de l'utilisateur : le nom d'une lettre est un mot.** `ب` s'appelle `بَاءْ`, qui s'écrit avec trois lettres (un bā', un alif, une hamza) : c'est ce mot, écrit en toutes lettres, que la
 voix lit. `tools/lire/enregistrer.py` le fait pour les 28 lettres, et pour `هَمْزَةْ`, `تَاءْ مَرْبُوطَةْ`, `أَلِفْ مَقْصُورَةْ` et `لَامْ أَلِفْ`. **Rien n'est retouché** : ni étiré, ni coupé, ni assemblé ;
 on ôte seulement le silence aux deux bouts, et tous ont la même force.
 
 Il a fallu trois essais pour y arriver :
-1. on avait demandé « bâ » (`بَا`), sans la hamza : trop court, l'utilisateur l'a entendu tout de suite (« c'est plus *baaih* ») ;
+1. on avait demandé « bā » (`بَا`), sans la hamza : trop court, l'utilisateur l'a entendu tout de suite (« c'est plus *baaih* ») ;
 2. on a coupé les noms dans l'alphabet récité (`بَاءْ، تَاءْ، ثَاءْ`…), puis étiré leur voyelle à l'ordinateur : le mot était juste, mais il restait en l'air, comme une liste interrompue ;
-   et dans « bâ' », la hamza de la fin avait disparu (mesuré : plus aucun son après la voyelle) ;
+   et dans « bā' », la hamza de la fin avait disparu (mesuré : plus aucun son après la voyelle) ;
 3. chaque nom lu seul, à toutes les vitesses, de 22 à 50 % moins vite qu'à l'ordinaire (dix à soixante lectures par nom), et la meilleure gardée telle quelle.
 
 **Comment la meilleure est choisie** (en tête d'`enregistrer.py`) :
 - le juge phonétique (`tools/ecoute/`) y entend chaque son, sans hésiter sur une consonne : c'est elle qu'on apprend ;
-- la voyelle est longue (vers 0,38 s pour « bâ' ») et ouverte, la première consonne ne traîne pas ;
-- **la hamza de la fin s'entend** : la voyelle s'arrête net, puis la gorge se rouvre avec un petit souffle. Dans une voix humaine (AlNatiq, « fâ' »), ce souffle est à 24 dB sous la voyelle : c'est le
+- la voyelle est longue (vers 0,38 s pour « bā' ») et ouverte, la première consonne ne traîne pas ;
+- **la hamza de la fin s'entend** : la voyelle s'arrête net, puis la gorge se rouvre avec un petit souffle. Dans une voix humaine (AlNatiq, « fā' »), ce souffle est à 24 dB sous la voyelle : c'est le
   « ih » de l'utilisateur. À 45 dB, on ne l'entend plus ;
-- **la mélodie monte puis redescend, comme dans « noûn »**, que l'utilisateur trouve bien prononcé (et qui arrive premier avec ces critères) ;
+- **la mélodie monte puis redescend, comme dans « noūn »**, que l'utilisateur trouve bien prononcé (et qui arrive premier avec ces critères) ;
 - un second auditeur (le modèle de `tools/second_lecteur.py`), qui ne sait pas quel nom il entend, l'écrit juste, le trouve naturel et entend une voyelle longue. Un seul son par demande : par paquets,
   il mélange ses réponses. Il ne distingue pas `ث` de `ف`, `ظ` de `ذ`, `غ` de `ر`, même quand on lui donne le choix entre les deux. Pour `ث` et `ظ`, la mesure (le deuxième formant) dit que la
   consonne se fait au bon endroit. **Ces trois noms sont les premiers à faire écouter par une oreille compétente.**
 
-« Noûn » et « ghayn » sont restés ceux d'avant (`GARDEES`) : l'utilisateur trouve le premier bien prononcé, et le « a » du second est plus ouvert que dans toutes les nouvelles lectures.
+« Noūn » et « ghayn » sont restés ceux d'avant (`GARDEES`) : l'utilisateur trouve le premier bien prononcé, et le « a » du second est plus ouvert que dans toutes les nouvelles lectures.
 La même demande redonne la même lecture ; un pour cent de vitesse en moins la change. Un point d'exclamation fait souvent crier la voix.
 
 Les 1 266 lectures brutes sont sur la branche `claude/lire-voix` (dossier `tools/lire/voix/essais/`, jamais fusionnée) : pour en préférer une autre, la prendre là, sans rien redemander. Quatre lectures
-de « bâ' » ont été proposées à l'utilisateur le 29 décembre : `nom-ba.43.5` (dans l'app), `48.5` (plus longue), `35.3` (plus vive) et `29.4` (plus rapide).
+de « bā' » ont été proposées à l'utilisateur le 29 décembre : `nom-ba.43.5` (dans l'app), `48.5` (plus longue), `35.3` (plus vive) et `29.4` (plus rapide).
 **Il a écouté les nouveaux noms à côté des anciens, le même jour, et préfère les nouveaux** (six ont encore été affinés juste après : `س ك ف ظ ة لا`).
 
 ### Les noms des signes (30 décembre)
@@ -412,7 +417,7 @@ quand la voix dit bien `مَدَّة` (mesuré : un « a » de 60 ms, un « d »
 
 | Banque | Ce qu'elle a | Pourquoi elle ne sert pas |
 |---|---|---|
-| Lingua Libre (Wikimedia Commons) | AlNatiq, 23 noms (CC0) ; Zinou2go, 25 (CC BY-SA 3.0) ; Rashed Aljahdali, `ز ظ ء` (CC BY 4.0) | aucune voix n'a tout ; le site refuse nos téléchargements (429), et `lingualibre.org` ne donne plus ses archives. Les quatre fichiers obtenus (`ج ح ف ك`) ont un « â » de 145 à 180 ms, court |
+| Lingua Libre (Wikimedia Commons) | AlNatiq, 23 noms (CC0) ; Zinou2go, 25 (CC BY-SA 3.0) ; Rashed Aljahdali, `ز ظ ء` (CC BY 4.0) | aucune voix n'a tout ; le site refuse nos téléchargements (429), et `lingualibre.org` ne donne plus ses archives. Les quatre fichiers obtenus (`ج ح ف ك`) ont un « ā » de 145 à 180 ms, court |
 | KLettres (KDE) | les 28 noms | une voix d'enfant, du bruit de fond, licence GPL-2+ |
 | GCompris | pas de voix arabe dans le paquet | |
 
@@ -471,7 +476,7 @@ mêmes dessins que la police de l'app (jusqu'au petit bec à gauche de `ـهـ`)
 - `ـهـ` : un manuel anglais commence par la boucle du haut [17] ; la planche [18] et une étude universitaire sur l'enseignement du naskh [19] (« le trait d'attache, un 6,
   puis la courbe qui part du haut du 6 ») commencent par celle du bas. On suit ces deux-là depuis le 28 décembre.
 - `ـمـ ـم` : on suivait la planche, où le trait s'arrête au bord de la boucle, puis la boucle repart de l'autre côté. L'utilisateur a trouvé ce geste « bizarre » (30 décembre) et envoyé une image : à la main, la boucle
-  pend sous la ligne, et tout se fait d'un trait. LibreTexts dit la même chose [27] [28] (« pour le mîm du milieu et de la fin, faites une boucle qui pend sous la ligne »). On trace donc cette forme-là, et la forme imprimée,
+  pend sous la ligne, et tout se fait d'un trait. LibreTexts dit la même chose [27] [28] (« pour le mīm du milieu et de la fin, faites une boucle qui pend sous la ligne »). On trace donc cette forme-là, et la forme imprimée,
   qui pose sa boucle sur la ligne, est acceptée aussi (`"imprime"` dans `traces.json`).
 - `ـجـ ـج` et leurs sœurs : on suivait le modèle imprimé en deux traits. À la main, la lettre d'avant s'attache **par le haut**, d'un seul geste [30].
 - `ع غ` seules et au début : la planche fait la petite bouche en deux coups de plume large ; à la main, on la fait d'un trait, depuis le haut à droite, « un petit c puis un
@@ -515,7 +520,7 @@ millisecondes, hors du fil de l'affichage.
 - **Comment** (réécrit le 30 décembre). Avant, elle posait le dessin sur la lettre et mesurait ce qui dépassait : un `ن` et un `ل` du début, bien écrits par l'utilisateur avec un long trait de liaison, étaient comptés faux. Elle suit
   maintenant le dessin **à côté du geste de la lettre, dans l'ordre**, et chaque partie peut être jusqu'à trois fois plus longue ou plus courte que le modèle : une main a ses proportions, et le trait de liaison sa longueur. Les
   façons justes d'écrire une même forme sont acceptées (une boucle dans l'autre sens, la petite dent ajoutée après, deux traits dans un autre ordre, la forme imprimée du `م`). Les points sont ensuite comptés et placés.
-- **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la lettre noûn. », « Tu l'as
+- **Ce qu'elle dit** : « C'est ça ! », avec parfois un conseil de hauteur (« Pose-la bien sur la ligne. ») ; ou ce qui ne va pas (« Il manque un point. », « Son point va dessous. », « On dirait plutôt la lettre noūn. », « Tu l'as
   écrite comme quand elle est seule. », « Il en manque une partie. », « Compare avec le modèle, en doré. »). Elle ne nomme jamais une lettre qu'il n'a pas encore vue.
 - **Le modèle doré se pose sur la lettre dessinée**, et non au milieu de la page : on compare sans avoir à chercher.
 - **Elle tranche toujours**, et **une lettre mal tracée est une erreur comme une autre** (demandes de l'utilisateur, 29 et 30 décembre) : panneau rouge, et la question revient à la fin de la leçon, une fois, avec les seules
@@ -586,12 +591,12 @@ Elles valent pour tout ce qu'on écrira ici, et pour la plupart dans toute l'app
 3. **Une question ne montre pas sa réponse.** « Où se pose le point de ب ? » se demande à l'oreille : la lettre est dite, elle n'apparaît qu'après la réponse.
 4. **À l'oreille plutôt qu'en français** : « Touche cette lettre partout où tu la vois » joue le nom de la lettre. Il est écrit au chapitre 1 et au début du chapitre 2 (`nomme=` dans `atelier.py`), puis plus.
    `validateContent` refuse une chasse qui montre sa lettre, ou qui oublie une case.
-5. **Nommer la lettre prise en exemple** (« Regarde la lettre bâ' : »), surtout dans les premiers chapitres, puis de moins en moins.
+5. **Nommer la lettre prise en exemple** (« Regarde la lettre bā' : »), surtout dans les premiers chapitres, puis de moins en moins.
 6. **Une consigne se comprend sans réfléchir** : « Touche les lettres qui portent la voyelle « ou » », pas « Touche tous les « ou » ».
 7. **Une petite note phonétique sous chaque lecture en lettres latines**, partout.
 8. **Le bienvenue tient en deux phrases** : un mot sur l'arabe, ses 28 lettres, on commence par une.
 9. **Répéter, revenir** : cinq fois la lettre du jour, et une ancienne à chaque leçon.
-10. **Le nom d'une lettre est un mot, et c'est ce mot que la voix lit** (29 décembre) : `بَاءْ`, écrit en toutes lettres, hamza comprise ; jamais « bâ » tout court, jamais une voix étirée,
+10. **Le nom d'une lettre est un mot, et c'est ce mot que la voix lit** (29 décembre) : `بَاءْ`, écrit en toutes lettres, hamza comprise ; jamais « bā » tout court, jamais une voix étirée,
     coupée ou assemblée (§ 6).
 11. **Une syllabe est vraiment dite, jamais coupée dans un mot** (29 décembre) : on entend bien la lettre, puis sa voyelle ; et parfois la voyelle seule (« a », « i », « ou »), qui a son
     haut-parleur à elle (§ 6).
@@ -642,13 +647,13 @@ l'apprend que s'il répond à toutes avant la fin du temps, et le badge « Vingt
 | **Le bon mot** (`word`) | on entend une syllabe ou un mot court, on touche son écriture parmi des voisins **qui n'en diffèrent que d'une ou deux lettres**, ou d'un signe | chapitre 4 |
 
 **Où** : 27 manches (`PLAN`, `manches.py`) : deux au chapitre 3, trois aux chapitres 4 à 7, quatre aux chapitres 8 et 9, cinq au chapitre 10 ; jamais deux de suite, jamais à la place du bilan. Au chapitre 10, les
-deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre revient de 10 à 77 fois, chacune des 112 formes au moins une fois, chaque voyelle et chaque tanwîn au moins 16 fois (test `ReadingCourseTest`).
+deux premières se partagent l'alphabet. En tout, 540 questions : chaque lettre revient de 10 à 77 fois, chacune des 112 formes au moins une fois, chaque voyelle et chaque tanwīn au moins 16 fois (test `ReadingCourseTest`).
 
 **Le contenu** (`tools/lire/manches.py`) :
 - « La bonne lettre » et « Le bon son » se composent seuls : environ 14 lettres et 6 syllabes (davantage au chapitre 9, pour `◌ً ◌ٍ`). Les lettres du moment deux fois, puis celles qu'on a le moins demandées dans ce jeu, chacune
   sous la forme la moins vue ; le signe le moins demandé, sur la lettre qui l'a le moins porté ;
 - les autres réponses vont de la plus trompeuse à la moins trompeuse (son proche, dessin proche) : l'app en tire toujours une parmi les deux premières ;
-- **jamais opposées**, parce qu'on pourrait répondre l'une pour l'autre (`JAMAIS_AVEC`) : `ا` et `ى`, `ة` et `ت`, `لا` et `ل` ou `ا`, `أ` et `ا`… ; et `و` ne montre jamais « wa » à côté de « oû » ;
+- **jamais opposées**, parce qu'on pourrait répondre l'une pour l'autre (`JAMAIS_AVEC`) : `ا` et `ى`, `ة` et `ت`, `لا` et `ل` ou `ا`, `أ` et `ا`… ; et `و` ne montre jamais « wa » à côté de « oū » ;
 - les mots du troisième jeu sont choisis un par un (`MOTS`), tous enregistrés, tous lisibles à ce point du cours. Un second auditeur, à qui l'on fait entendre l'enregistrement sans dire lequel c'est, retrouve la bonne écriture ; quand
   il se trompe, on regarde pourquoi (`زَهْرَةٌ`, dit presque « sahra », n'est plus opposé à `سَهْرَةٌ`) ;
 - les lettres latines à point (« ḥa », « ṣa ») s'expliquent une fois, sur la page qui ouvre la manche où elles arrivent (`LEGENDES`) ; « bane », « bine » : jamais « ban », « bin ».

@@ -93,7 +93,7 @@ class ValidatorTest {
         Mutation("traduction en double dans un chapitre", "medine-t1/l01/items.json",
             "\"fr\": \"une porte\"", "\"fr\": \"une maison\"", "traduction identique"),
         Mutation("décomposition qui ne redonne pas le mot", "medine-t1/l03/grammar-2.json",
-            "{ \"ar\": \"كِتَابُ\", \"fr\": \"« livre », sans tanwin\" }", "{ \"ar\": \"كُتُبُ\", \"fr\": \"« livre », sans tanwin\" }", "ne redonnent pas"),
+            "{ \"ar\": \"كِتَابُ\", \"fr\": \"« livre », sans tanwīn\" }", "{ \"ar\": \"كُتُبُ\", \"fr\": \"« livre », sans tanwīn\" }", "ne redonnent pas"),
         Mutation("catégorie sans carte", "medine-t1/l01/grammar-3.json",
             "[ { \"ar\": \"مَا\" }, { \"ar\": \"مَنْ\" } ]", "[ { \"ar\": \"مَا\" }, { \"ar\": \"مَنْ\" }, { \"ar\": \"أَ\" } ]", "sans carte"),
         Mutation("carte de tri hors bornes", "medine-t1/l01/grammar-3.json",

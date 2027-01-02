@@ -36,7 +36,7 @@ def places(mot: str, ar: str) -> list[str]:
 
 @cache
 def vocabulaire() -> tuple[str, ...]:
-    """De vrais mots, courts, dans l'ordre où les cours les enseignent : tome 1, puis tome 2. Ni noms propres, ni {ar|لا}, où l'on ne voit ni le lâm ni l'alif."""
+    """De vrais mots, courts, dans l'ordre où les cours les enseignent : tome 1, puis tome 2. Ni noms propres, ni {ar|لا}, où l'on ne voit ni le lām ni l'alif."""
     out: dict[str, None] = {}
     for niveau in ("medine-t1", "medine-t2"):
         for f in sorted((CONTENU / "ar" / niveau).rglob("items.json")):
@@ -156,7 +156,7 @@ def formes_a_fond(chapitres: list) -> None:
                 questions = []
                 if formes and x not in ("hamza", "tamarbuta", "maqsura", "lamalif"):
                     orpheline = len(PAR_ID[x]["forms"]) == 2
-                    # Une lettre qui n'est là que pour montrer comment on s'attache (bâ', dans la leçon du lâm) a sa chasse dans des mots, sans plus.
+                    # Une lettre qui n'est là que pour montrer comment on s'attache (bā', dans la leçon du lām) a sa chasse dans des mots, sans plus.
                     sienne = x in l.nouveau or not any(y in PAR_ID for y in l.nouveau)
                     if sienne and not orpheline and not any(e["type"] == "match" and "place" in e["ask"] for e in l.ecrans):
                         questions.append(lambda x=x: l.places(x))

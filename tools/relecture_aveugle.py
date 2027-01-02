@@ -53,7 +53,7 @@ Des fautes ont été glissées exprès (environ une entrée sur quarante) et il 
 Après chaque fichier, ajoute à ta sortie : numéro|ce qui est faux → la bonne forme|sûr ou probable, puis la ligne « # NOM_DU_FICHIER lu ».
 Le numéro est celui écrit au début de l'entrée, jamais la position dans le fichier.
 """
-CONTRAIRES = [("masculin", "féminin"), ("singulier", "pluriel"), ("nominatif", "accusatif"), ("génitif", "accusatif"), ("damma", "fatha"), ("fatha", "kasra"),
+CONTRAIRES = [("masculin", "féminin"), ("singulier", "pluriel"), ("nominatif", "accusatif"), ("génitif", "accusatif"), ("ḍamma", "fatḥa"), ("fatḥa", "kasra"),
               ("sujet", "complément"), ("passé", "présent"), ("défini", "indéfini"), ("avant", "après"), ("première", "dernière"), ("deux", "trois"), ("trois", "quatre"),
               ("transitif", "intransitif"), ("invariable", "variable"), ("actif", "passif")]
 

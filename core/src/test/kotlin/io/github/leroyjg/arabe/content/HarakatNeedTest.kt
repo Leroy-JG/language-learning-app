@@ -11,12 +11,12 @@ class HarakatNeedTest {
 
     @Test
     fun `une question sur une voyelle garde ses voyelles`() {
-        assertTrue(question("Quelle voyelle porte la 2ᵉ lettre ?", "une damma", "une kasra").needsHarakat())
+        assertTrue(question("Quelle voyelle porte la 2ᵉ lettre ?", "une ḍamma", "une kasra").needsHarakat())
     }
 
     @Test
     fun `des choix qui nomment une voyelle suffisent`() {
-        assertTrue(question("Que porte le {ar|ع} ?", "une fatha", "un soukoûn").needsHarakat())
+        assertTrue(question("Que porte le {ar|ع} ?", "une fatḥa", "un soukoūn").needsHarakat())
     }
 
     @Test
