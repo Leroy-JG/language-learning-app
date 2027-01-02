@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fait lire à la voix de l'app le nom de chaque lettre.
 
-Le nom d'une lettre est un mot : on l'écrit en toutes lettres, comme en arabe (ب s'appelle بَاءْ : un bâ', un alif, une hamza), et la voix lit ce mot
+Le nom d'une lettre est un mot : on l'écrit en toutes lettres, comme en arabe (ب s'appelle بَاءْ : un bā', un alif, une hamza), et la voix lit ce mot
 (règle de l'utilisateur, 29 décembre). Aucun trucage ensuite, ni étiré, ni coupé dans un autre mot : seulement le silence ôté aux deux bouts, et la même
 force pour tous.
 
@@ -9,7 +9,7 @@ force pour tous.
     python3 tools/lire/enregistrer.py --demander   neuf lectures de chaque nom, plus ou moins lentes, dans tools/lire/voix/essais/ (il faut la clé de la voix)
     python3 tools/lire/enregistrer.py --demander --encore "ب ظ لا"     d'autres lectures de ces lettres, quand aucune des neuf ne convient
     python3 tools/lire/enregistrer.py --garder     garde la meilleure lecture de chaque nom, dans tools/lire/voix/ et dans l'app
-    python3 tools/lire/enregistrer.py --signes --demander (puis --signes --garder)     la même chose pour les noms des signes (fatha, soukoûn…) et les mots de cette liste
+    python3 tools/lire/enregistrer.py --signes --demander (puis --signes --garder)     la même chose pour les noms des signes (fatḥa, soukoūn…) et les mots de cette liste
 
 Les syllabes, elles, viennent de syllabes.py.
 La clé de Google n'est que dans l'environnement « language-learning-app » (docs/alphabet.md § 6) ; environ 2 000 caractères en tout,
@@ -17,11 +17,11 @@ comptés dans tools/google-caracteres.json comme les autres. Les lectures écart
 
 Comment une lecture est choisie :
 1. le juge phonétique (tools/ecoute, formé sur cette voix) y entend chaque son du nom, la hamza comprise, et **sans hésiter sur une consonne** : c'est elle
-   qu'on apprend. (« Sâd » et « dâd » font exception : leur « d » final est toujours un peu lourd, à cause de leur voyelle.) ;
-2. sa voyelle est longue et bien ouverte, et sa première consonne ne traîne pas (très lente, la voix dit « mmbâ' ») ;
+   qu'on apprend. (« Ṣād » et « ḍād » font exception : leur « d » final est toujours un peu lourd, à cause de leur voyelle.) ;
+2. sa voyelle est longue et bien ouverte, et sa première consonne ne traîne pas (très lente, la voix dit « mmbā' ») ;
 3. **la hamza de la fin s'entend** : la voyelle s'arrête net, puis la gorge se rouvre avec un petit souffle, comme dans une voix humaine. Sans ce souffle,
-   « bâ' » n'est plus qu'un « bâ » : c'est ce que l'utilisateur entendait (« c'est plus "baaih" ») ;
-4. sa mélodie monte puis redescend, comme « noûn », que l'utilisateur trouve bien prononcé : une lecture qui reste en l'air sonne comme une liste interrompue,
+   « bā' » n'est plus qu'un « bā » : c'est ce que l'utilisateur entendait (« c'est plus "baaih" ») ;
+4. sa mélodie monte puis redescend, comme « noūn », que l'utilisateur trouve bien prononcé : une lecture qui reste en l'air sonne comme une liste interrompue,
    une lecture qui finit dans les aigus comme un cri ;
 5. un second auditeur (le modèle de tools/second_lecteur.py, clé de l'environnement « Default »), qui ne sait pas quel nom il entend, l'écrit juste et la
    trouve naturelle. Un son par demande : par paquets, il mélange ses réponses. Il n'entend pas trois consonnes (ث pour lui est un ف, غ un ر, ظ un و) : là, le
@@ -64,7 +64,7 @@ ESSAIS = sons.PRISES / "essais"
 
 
 # Les noms des signes, dits seuls comme ceux des lettres, et les quelques mots de « L'alphabet arabe » qui ne sont dans aucun autre cours. À gauche, le nom du fichier ; au milieu, ce que lit
-# la voix ; à droite, ce que le juge doit entendre (une tâ' marboûta à l'arrêt ne se dit pas), et sous quelle clé l'app le joue.
+# la voix ; à droite, ce que le juge doit entendre (une tā' marboūṭa à l'arrêt ne se dit pas), et sous quelle clé l'app le joue.
 SIGNES = {
     "nom-fatha": ("فَتْحَةْ", "فَتْحَ", "nom:fatha"), "nom-kasra": ("كَسْرَةْ", "كَسْرَ", "nom:kasra"), "nom-damma": ("ضَمَّةْ", "ضَمَّ", "nom:damma"),
     "nom-soukoun": ("سُكُونْ", "سُكُون", "nom:soukoun"), "nom-chadda": ("شَدَّةْ", "شَدَّ", "nom:chadda"), "nom-tanwin": ("تَنْوِينْ", "تَنْوِين", "nom:tanwin"),
@@ -134,8 +134,8 @@ def demander(sec: bool, encore: str = "", signes: bool = False) -> int:
 
 # ---------------------------------------------------------------- le choix
 
-# Ce que doit durer la voyelle du nom, en secondes : longue, comme un maître qui fait réciter l'alphabet, sans traîner. Pour les noms en « î » et en « oû »,
-# et pour ع et غ, tout ce qui chante d'un seul tenant, avec la consonne d'après (« noûn » : 0,53).
+# Ce que doit durer la voyelle du nom, en secondes : longue, comme un maître qui fait réciter l'alphabet, sans traîner. Pour les noms en « ī » et en « oū »,
+# et pour ع et غ, tout ce qui chante d'un seul tenant, avec la consonne d'après (« noūn » : 0,53).
 VOYELLE = {**dict.fromkeys("بتثحخرطظفهي", 0.38), **dict.fromkeys("دذزصضقكلو", 0.32), **dict.fromkeys("جسشمن", 0.48), **dict.fromkeys("عغ", 0.43)}
 
 
@@ -175,7 +175,7 @@ def tenue(x: np.ndarray) -> float:
     return max(len(g) for g in np.split(fort, np.where(np.diff(fort) > 3)[0] + 1)) * 0.005
 
 
-# On n'y touche plus : « noûn », que l'utilisateur trouve bien prononcé, et « ghayn », dont le « a » est plus ouvert que dans les autres lectures.
+# On n'y touche plus : « noūn », que l'utilisateur trouve bien prononcé, et « ghayn », dont le « a » est plus ouvert que dans les autres lectures.
 GARDEES = "نغ"
 
 
@@ -237,7 +237,7 @@ def noter(lettre: str, brut: Path, sortie: Path) -> dict:
     score = 10 * len(q["fautes"]) - q["note"] + chant + 4 * max(0.0, attente - 0.2)
     if lettre in VOYELLE:  # pas « alif », ni les noms de deux mots
         score += 2 * abs(np.log(v / VOYELLE[lettre])) + 4 * max(0.0, consonne - 0.18)
-    if lettre not in "جسشمن":  # les noms en « î » et en « oû »
+    if lettre not in "جسشمن":  # les noms en « ī » et en « oū »
         score += 0.01 * max(0.0, 540 - ouvert)
     if NOMS[lettre].endswith("اءْ"):
         # Le souffle : ni perdu, ni si fort qu'on croirait une syllabe de plus. Dans une voix humaine (AlNatiq), 24 et 34 dB sous la voyelle.
@@ -278,7 +278,7 @@ def second_auditeur(prise: str, f: Path, consigne: str = CONSIGNE, question: str
 
 
 def reconnu(lettre: str, entendu: list[str] | None) -> bool:
-    """Le second auditeur a écrit ce nom, le trouve naturel, et, pour un nom en « â' », entend une voyelle longue."""
+    """Le second auditeur a écrit ce nom, le trouve naturel, et, pour un nom en « ā' », entend une voyelle longue."""
     nu = lambda t: re.sub("[\u064b-\u0652\u0670 .]", "", t)
     if not entendu or len(entendu) < 3 or nu(entendu[0]) != nu(NOMS[lettre]) or entendu[2][:1] not in "45":
         return False
@@ -311,7 +311,7 @@ def noter_signe(nom: str, brut: Path, sortie: Path) -> dict:
     y = sans_silence(sons.pcm(brut))
     sons.webm(sons.finir(y), sortie)
     q = sons._juge.juger(sortie, SIGNES[nom][1])
-    # Une tâ' marboûta à l'arrêt se dit « ah » : le souffle allonge un peu la dernière voyelle, et ce n'est pas une faute.
+    # Une tā' marboūṭa à l'arrêt se dit « ah » : le souffle allonge un peu la dernière voyelle, et ce n'est pas une faute.
     dernier = sum(len(m) for m in phones(SIGNES[nom][1]) if m) - 1
     fin_ah = [x for x in q["fautes"] if SIGNES[nom][0].endswith("ةْ") and x[0] == "longue" and x[2] == "longue" and x[1] == f"a n° {dernier}"]
     q["fautes"] = [x for x in q["fautes"] if x not in fin_ah]

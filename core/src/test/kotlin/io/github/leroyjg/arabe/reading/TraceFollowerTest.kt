@@ -93,7 +93,7 @@ class TraceFollowerTest {
 
     @Test
     fun `on ne saute pas une dent`() {
-        // Le sîn : un demi-tour en haut de chaque dent ; en ligne droite sous les dents, l'encre s'arrête au premier.
+        // Le sīn : un demi-tour en haut de chaque dent ; en ligne droite sous les dents, l'encre s'arrête au premier.
         val f = TraceFollower(shapes.getValue("س.debut"), TOLERANCE)
         val path = f.paths.single()
         assertTrue(path.turns.size >= 2, "${path.turns}")

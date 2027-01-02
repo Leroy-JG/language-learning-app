@@ -357,7 +357,7 @@ class Essai:
         self.glisser([(300, 900), (700, 950), (500, 1000)])  # n'importe quoi : la lettre du rappel n'est pas l'objet de cet essai
         self.voir("Vérifier", toucher=True)
         self.voir("Continuer", toucher=True)
-        self.voir("râ'")
+        self.voir("rā'")
         self.voir("Continuer", toucher=True)
         self.voir("La pointe de la langue")
         time.sleep(8)
@@ -488,7 +488,7 @@ class Essai:
             if sorte == "note":
                 self.voir(net(ecran["title"]))
             elif sorte == "letter":
-                self.voir("bâ'")
+                self.voir("bā'")
                 self.t.sh("logcat -c")
                 self.voir("Écouter", toucher=True)
                 fin = time.time() + 120
@@ -498,20 +498,20 @@ class Essai:
                     time.sleep(2)
                 self.dire("la lettre se fait entendre")
             elif sorte == "trace" and not ecran.get("memory"):
-                self.voir("Trace la lettre bâ'")
+                self.voir("Trace la lettre bā'")
                 self.tracer(json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]])
                 self.voir("C'est ça !")
                 self.dire("la lettre est tracée au doigt")
             elif sorte == "trace":
                 forme = json.loads((contenu / "traces.json").read_text(encoding="utf-8"))[ecran["forms"][0]]
-                self.page_blanche("Trace de mémoire la lettre bâ'")
+                self.page_blanche("Trace de mémoire la lettre bā'")
                 self.gribouiller(forme)
                 self.voir("Vérifier", toucher=True)
                 self.voir("Ce n'est pas ça")
                 Path(f"gribouillis-{self.t.version}.png").write_bytes(self.t.adb("exec-out", "screencap", "-p"))
                 self.dire("un gribouillis est refusé")
                 self.voir("Continuer", toucher=True)
-                self.page_blanche("Trace de mémoire la lettre bâ'")
+                self.page_blanche("Trace de mémoire la lettre bā'")
                 self.voir("Exercice repris")
                 self.dire("la lettre gribouillée est une erreur : elle revient à la fin")
                 self.ecrire(forme)

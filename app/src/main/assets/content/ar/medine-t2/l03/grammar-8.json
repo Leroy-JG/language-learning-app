@@ -1,17 +1,17 @@
 {
   "id": "medine-t2.l03.grammar-8",
   "type": "grammar",
-  "title": "Un comparatif sans tanwin",
+  "title": "Un comparatif sans tanwīn",
   "icon": "puzzle",
   "screens": [
     {
       "id": "medine-t2.l03.grammar-8#1",
       "type": "tip",
-      "title": "Le comparatif n'a pas de tanwin",
+      "title": "Le comparatif n'a pas de tanwīn",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les adjectifs de la forme {ar|أَفْعَلُ} (les couleurs, les comparatifs) et les prénoms comme {ar|أَحْمَدُ} sont des noms sans tanwin ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}, tome 1, chapitres 22 et 23). Seuls (sans article, sans être premier terme d'une annexion), ils prennent la **fatha** au génitif, pas la kasra."
+          "text": "Les adjectifs de la forme {ar|أَفْعَلُ} (les couleurs, les comparatifs) et les prénoms comme {ar|أَحْمَدُ} sont des noms sans tanwīn ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}, tome 1, chapitres 22 et 23). Seuls (sans article, sans être premier terme d'une annexion), ils prennent la **fatḥa** au génitif, pas la kasra."
         },
         {
           "type": "example",
@@ -26,7 +26,7 @@
         },
         {
           "type": "note",
-          "text": "Après {ar|لَيْسَ}, on peut mettre {ar|بِ} ou non : {ar|لَيْسَ زَيْدٌ أَعْلَمَ مِنْ مُحَمَّدٍ} est aussi correct (sans {ar|بِ}, c'est l'accusatif). Dans les deux cas, {ar|أَعْلَمَ} garde la fatha."
+          "text": "Après {ar|لَيْسَ}, on peut mettre {ar|بِ} ou non : {ar|لَيْسَ زَيْدٌ أَعْلَمَ مِنْ مُحَمَّدٍ} est aussi correct (sans {ar|بِ}, c'est l'accusatif). Dans les deux cas, {ar|أَعْلَمَ} garde la fatḥa."
         }
       ]
     },
@@ -37,7 +37,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Comme tout nom sans tanwin, le comparatif retrouve la **kasra** quand il est premier terme d'une annexion (le superlatif) ou quand il a l'article."
+          "text": "Comme tout nom sans tanwīn, le comparatif retrouve la **kasra** quand il est premier terme d'une annexion (le superlatif) ou quand il a l'article."
         },
         {
           "type": "compare",
@@ -45,13 +45,13 @@
             {
               "from": { "ar": "بِأَعْلَمَ مِنْ مُحَمَّدٍ", "fr": "plus savant que Mouḥammad (comparatif, seul)" },
               "to": { "ar": "بِأَعْلَمِ طَالِبٍ", "fr": "l'étudiant le plus savant (premier terme d'une annexion)" },
-              "label": "fatha → kasra"
+              "label": "fatḥa → kasra"
             }
           ]
         },
         {
           "type": "note",
-          "text": "On n'écrit jamais de tanwin sur ces noms : c'est pourquoi on écrit {ar|أَكْبَرُ}, et non {ar|أَكْبَرٌ}."
+          "text": "On n'écrit jamais de tanwīn sur ces noms : c'est pourquoi on écrit {ar|أَكْبَرُ}, et non {ar|أَكْبَرٌ}."
         }
       ]
     },
@@ -61,9 +61,9 @@
       "prompt": {
         "fr": "Quelle voyelle porte la dernière lettre de {ar|أَعْلَمَ} dans {ar|لَيْسَ زَيْدٌ بِأَعْلَمَ مِنْ مُحَمَّدٍ} ?"
       },
-      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "choices": [ { "fr": "une fatḥa" }, { "fr": "une kasra" }, { "fr": "une ḍamma" } ],
       "answer": 0,
-      "explain": "Seul, sans article et sans être premier terme d'une annexion, un nom sans tanwin prend la fatha au génitif."
+      "explain": "Seul, sans article et sans être premier terme d'une annexion, un nom sans tanwīn prend la fatḥa au génitif."
     },
     {
       "id": "medine-t2.l03.grammar-8#4",
@@ -71,21 +71,21 @@
       "prompt": {
         "fr": "Quelle voyelle porte la dernière lettre de {ar|أَعْلَمِ} dans {ar|لَيْسَ زَيْدٌ بِأَعْلَمِ طَالِبٍ} ?"
       },
-      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "choices": [ { "fr": "une fatḥa" }, { "fr": "une kasra" }, { "fr": "une ḍamma" } ],
       "answer": 1,
       "explain": "Ici {ar|أَعْلَمِ} est le premier terme d'une annexion ({ar|أَعْلَمِ طَالِبٍ}) : il retrouve la kasra."
     },
     {
       "id": "medine-t2.l03.grammar-8#5",
       "type": "true_false",
-      "statement": { "fr": "Au génitif, le comparatif prend toujours la fatha." },
+      "statement": { "fr": "Au génitif, le comparatif prend toujours la fatḥa." },
       "answer": false,
-      "explain": "Faux : il prend la fatha seul ({ar|بِأَعْلَمَ مِنْ مُحَمَّدٍ}), mais il retrouve la kasra comme premier terme d'une annexion ({ar|بِأَعْلَمِ طَالِبٍ})."
+      "explain": "Faux : il prend la fatḥa seul ({ar|بِأَعْلَمَ مِنْ مُحَمَّدٍ}), mais il retrouve la kasra comme premier terme d'une annexion ({ar|بِأَعْلَمِ طَالِبٍ})."
     },
     {
       "id": "medine-t2.l03.grammar-8#6",
       "type": "sort",
-      "categories": [ { "fr": "nom ordinaire : kasra et tanwin" }, { "fr": "nom sans tanwin : fatha" } ],
+      "categories": [ { "fr": "nom ordinaire : kasra et tanwīn" }, { "fr": "nom sans tanwīn : fatḥa" } ],
       "cards": [
         { "ar": "مِنْ بَيْتٍ", "category": 0 },
         { "ar": "مِنْ أَكْبَرَ", "category": 1 },
@@ -94,8 +94,8 @@
         { "ar": "مِنْ زَيْدٍ", "category": 0 },
         { "ar": "مِنْ أَحْمَدَ", "category": 1 }
       ],
-      "instruction": "Nom ordinaire ou nom sans tanwin, après {ar|مِنْ} ?",
-      "explain": "{ar|أَكْبَرُ}, {ar|أَطْوَلُ} et {ar|أَحْمَدُ} sont de la forme {ar|أَفْعَلُ} : sans tanwin, fatha. {ar|بَيْتٌ}, {ar|مُحَمَّدٌ} et {ar|زَيْدٌ} sont des noms ordinaires."
+      "instruction": "Nom ordinaire ou nom sans tanwīn, après {ar|مِنْ} ?",
+      "explain": "{ar|أَكْبَرُ}, {ar|أَطْوَلُ} et {ar|أَحْمَدُ} sont de la forme {ar|أَفْعَلُ} : sans tanwīn, fatḥa. {ar|بَيْتٌ}, {ar|مُحَمَّدٌ} et {ar|زَيْدٌ} sont des noms ordinaires."
     },
     {
       "id": "medine-t2.l03.grammar-8#7",
@@ -111,7 +111,7 @@
       "id": "medine-t2.l03.grammar-8#8",
       "type": "typing",
       "ask": "fr",
-      "fr": "Ḥâmid n'est pas plus grand (de taille) que ʿOuthmâne. (avec {ar|لَيْسَ})",
+      "fr": "Ḥāmid n'est pas plus grand (de taille) que ʿOuthmāne. (avec {ar|لَيْسَ})",
       "answers": [
         "لَيْسَ حَامِدٌ بِأَطْوَلَ مِنْ عُثْمَانَ.",
         "لَيْسَ حَامِدٌ أَطْوَلَ مِنْ عُثْمَانَ.",

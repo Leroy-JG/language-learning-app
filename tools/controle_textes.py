@@ -27,9 +27,10 @@ Usage : python3 tools/controle_textes.py [--strict]   (--strict : code de sortie
 11. Intentions (« L'alphabet arabe » et ses textes d'interface) : ce que l'utilisateur demande dans une consigne (rassurer, avancer pas à pas) se
    vit, il ne s'écrit pas. Ni « une par une », ni « prends ton temps », ni annonce de la suite (« Ensuite : … », « tu la verras plus tard »).
    Règle de l'utilisateur, 28 décembre, « pour tout le temps ».
-12. Mots arabes en lettres latines, prénoms et noms propres compris : écrits pour qu'un Français les lise juste, « kitâboune », « -oune », « soukoûn »,
-    « Yoûssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khâlid », comme dans « L'alphabet arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
-    (règle de l'utilisateur, 31 décembre et 1er janvier). Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
+12. Mots arabes en lettres latines, prénoms et noms propres compris : écrits pour qu'un Français les lise juste, « kitāboune », « -oune », « soukoūn »,
+    « Yoūssouf » (un « s » seul entre deux voyelles se lirait « z »), « Khālid », comme dans « L'alphabet arabe » ; jamais « kitābun » ni « -un », qu'il lirait « 1 »
+    (règle de l'utilisateur, 31 décembre et 1er janvier). Une voyelle longue porte une barre, jamais un accent circonflexe (sur le « u » seul : « oū ») ; les lettres
+    lourdes, un point dessous, « ḍḥ » pour {ar|ظ}, même dans « ḍamma » (et « fatḥa », avec le ḥ) : règle du 2 janvier. Contrôlé aussi dans « L'alphabet arabe » et `strings.xml`. Une traduction de verset recopiée garde les noms du site (« Musa », « Yusuf »). Le champ `translit`
     garde l'écriture savante : l'app la récrit elle-même (`FrenchReading`).
 13. Prononciation : on dit comment une lettre se prononce, jamais comment elle ne se prononce pas (« Elle se dit « ou », jamais « u » » : « dire que ça se prononce « ou »
     suffit largement », règle de l'utilisateur, 1er janvier). Une lettre muette, un soukoûn ou un geste « sans la voix » se disent, eux.
@@ -80,14 +81,22 @@ NOMBRE_DE_QUESTIONS = re.compile(r"\b(?:20|[Vv]ingt)\b|%\d?\$?d questions?\b|\bs
 # Un mot arabe se reconnaît à l'un de ces signes ; ceux qui n'en ont pas sont nommés un par un.
 MOT_ARABE = re.compile(r"[\w'·-]*[āīūĀĪŪʿʾḥṣḍṭẓḤṢḌṬẒ][\w'·-]*")
 A_LA_FRANCAISE = [
-    (r"[āīūĀĪŪ]", "« â », « î », « oû »"), (r"(?<![oO])[uU]", "« ou »"), (r"[sS]h", "« ch »"), (r"(?<![dD])[jJ]", "« dj »"),
-    (r"(?<!ʿ)a[yw](?![aâiîoeé])", "« aï », « aou »"), (r"[aâiîïoûe][sṣ](?=[aâiîïoû])", "« ss » entre deux voyelles"),
+    (r"[ẓẒ]", "« ḍḥ »"), (r"[ōŌ]", "« oū », la barre sur le « u » seul"), (r"(?<![oO])[uUūŪ]", "« ou », « oū »"), (r"[sS]h", "« ch »"), (r"(?<![dD])[jJ]", "« dj »"),
+    (r"(?<!ʿ)a[yw](?![aāiīoeéw])", "« aï », « aou »"), (r"[aāiīïoūe][sṣ](?=[aāiīïoū])", "« ss » entre deux voyelles"),
 ]
+# Un mot arabe ne porte jamais d'accent circonflexe (« Jâhiliyah » vient d'une traduction de verset recopiée) ; les mots français qui en ont un, par leur début. Un mot français qui manque s'ajoute ici.
+CHAPEAU = re.compile("[âîûÂÎÛ]")
+CIRCONFLEXE = re.compile(r"[\w'·]*[âîûÂÎÛ]\w*")
+CIRCONFLEXE_FRANCAIS = re.compile(
+    r"(?:\w*')?(?:Jâhiliyah\b|(?:ré|dis|com|re)?(?:ap)?paraît|(?:re|mé)?connaît|(?:dé|com)?plaît|(?:re)?naît|(?:ac|dé)?croît|maîtr|(?:dé|en|ren)?chaîn|(?:en|r?ent)?traîn|traîtr|boît|aîné|dîn|abîm|(?:ra)?fraîch|îles?\b|"
+    r"cloître|faîte|ânes?\b|ânon|âg[eé]|âmes?\b|âpre|grâce|disgrâce|bâti|bâton|bâill|re?lâch|lâch|châti|blâm|hât(?:e|é|a|i)(?!ni)|râl|mâles?\b|mâch|fâch|gât|dégât|pât[eéi]|pâl|château|tâch|câbl|crâne|théâtr|plâtr|"
+    r"idolâtr|(?:dé)?goût|coût|jeûn|sûr|dûe?s?\b|brûl|mûr|bûch|embûche|août|croût|voût|soûl|flût|affût|fût\b|eût\b|\w+[âîû](?:mes|tes)\b|\w+[aâ]tres?\b)", re.I)
 SANS_SIGNE = [
     (r"(?<![\w*])-(?:un|in|an)\b", "« -oune », « -ine », « -ane »"), (r"\b[Ss]hadda\b", "« chadda »"), (r"\b[Mm]ushtaq\b", "« mouchtaq »"),
-    (r"\blay(?:sa|ta)\b|\blaïsa\b", "« laïssa », « laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][âa]kin\b", "« sâkine »"), (r"\b[Mm]adrasa", "« madrassa »"),
-    (r"\b[Mm]oudarris(?!s)", "« moudarrissoune »"), (r"\b[Ss]unna\b", "« Sounna »"), (r"(?!Ḥidjâzîs)\b\w*[âîû]s\b", "« ss » au bout d'un mot : « Idrîss »"),
-    (r"\b(?:Zayd|Zaynab|Umm|Muslim|Zuhayr|Zubayr|Anas|Najd|Rajab|Quraysh|Hurayra|Ruqayya|Hubal|Jahannam|Bayram|Burda|Kulthoum|Yoûsouf|Oûsâma|Ousâma|Moûsâ)\b", "un prénom à la française"),
+    (r"\blay(?:sa|ta)\b|\blaïsa\b", "« laïssa », « laïta »"), (r"\b[Tt]humma\b", "« thoumma »"), (r"\b[Ss][āa]kin\b", "« sākine »"), (r"\b[Mm]adrasa", "« madrassa »"),
+    (r"\b[Mm]oudarris(?!s)", "« moudarrissoune »"), (r"\b[Ss]unna\b", "« Sounna »"), (r"(?!Ḥidjāzīs)\b\w*[āīū]s\b", "« ss » au bout d'un mot : « Idrīss »"),
+    (r"\b(?:Zayd|Zaynab|Umm|Muslim|Zuhayr|Zubayr|Anas|Najd|Rajab|Quraysh|Hurayra|Ruqayya|Hubal|Jahannam|Bayram|Burda|Kulthoum|Yoūsouf|Oūsāma|Ousāma|Moūsā)\b", "un prénom à la française"),
+    (r"\b(?:[Ff]atha|[Dd]amma)(?:s|tayn)?\b", "« fatḥa », « ḍamma »"), (r"\b(?:[Tt]anwins?|[Ss]arf(?!-\d)|[Nn]ahw|[Hh]arakat|[Ww]asl)\b", "« tanwīn », « ṣarf », « naḥw », « ḥarakāt », « waṣl »"),
 ]
 PLUS_TARD = re.compile(r"\bverra|\bverras|retrouveras|étudieras|découvriras|apprendras|\bauras\b|plus tard|plus loin|"
                        r"viendra|prochain|\bsera(?:it)?\b|\bseront\b|suivant|à venir|annonce|\bvoir l")
@@ -121,18 +130,21 @@ def dits(o, ou, cle=""):
         for k, v in o.items(): yield from dits(v, ou, k)
     elif isinstance(o, list):
         for v in o: yield from dits(v, ou, cle)
-    elif isinstance(o, str) and cle not in ("source", "translit", "ar", "id") and not re.match(r"[a-z]{1,8}:\S+$", o): yield ou, re.sub(r"\{ar\|[^}]*\}", "◆", o)
+    elif isinstance(o, str) and cle not in ("source", "translit", "ar", "id", "introduces", "image") and not re.match(r"[a-z]{1,8}:\S+$", o): yield ou, re.sub(r"\{ar\|[^}]*\}", "◆", o)
 
 def mal_ecrits(t):
     """Les mots arabes qu'un Français lirait de travers : (le passage, comment l'écrire)."""
     for m in MOT_ARABE.finditer(t):
         mot = re.sub(r"^(?:[Qq]u'|quasi-)", "", m[0])
+        if mot.lower() in ("fatḥatayn", "ḍammatayn"): continue  # le nom du signe, comme « kasratayn »
         for motif, bien in A_LA_FRANCAISE:
             if re.search(motif, mot):
                 yield m, bien
                 break
     for motif, bien in SANS_SIGNE:
         for m in re.finditer(motif, t): yield m, bien
+    for m in CIRCONFLEXE.finditer(t) if CHAPEAU.search(t) else ():
+        if not CIRCONFLEXE_FRANCAIS.match(m[0]) or m[0] == "âne" and t[max(0, m.start() - 1):m.start()] == "-": yield m, "une barre, « ā », « ī », « oū »"
 
 def cases_lues(o, ou):
     """Les cases des colonnes « Lecture » et « Se prononce » : rien n'y rappelle l'écriture savante, « zaydun » par exemple."""
@@ -270,6 +282,10 @@ textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'
 # Les nombres (« %d bonnes réponses ») : chaque forme d'un pluriel se contrôle sous le nom du texte.
 textes_lire += [("strings.xml", nom, t.replace("\\u00A0", " ").replace("\\'", "'")) for nom, formes in
                 re.findall(r'<plurals name="((?:reading|speed)_\w+)">(.*?)</plurals>', interface, re.S) for t in re.findall(r"<item[^>]*>([^<]*)</item>", formes)]
+latins = [(f.name, ou, t) for f in sorted(LIRE.glob("c[0-9][0-9].json")) + [LIRE / "lettres.json"] for ou, t in dits(lire(f), f.stem)]
+latins += [("strings.xml", nom, re.sub(r"\{ar\|[^}]*\}", "◆", t.replace("\\'", "'"))) for nom, t in re.findall(r'<string name="(\w+)"[^>]*>([^<]*)</string>', interface)]
+for fichier, ou, t in latins:
+    for m, bien in mal_ecrits(t): erreurs.append(f"{fichier} {ou} : prononciation à écrire pour un Français ({bien}) : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")
 for fichier, ou, t in textes_lire:
     for motif, quoi in INTENTIONS:
         for m in re.finditer(motif, t): erreurs.append(f"{fichier} {ou} : {quoi} : « {m[0]} »\n    …{t[max(0, m.start() - 60):m.end() + 40]}…")

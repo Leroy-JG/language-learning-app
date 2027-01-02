@@ -4,7 +4,7 @@
     python3 tools/lire/phonetique.py بَابٌ "يَوْمُ السَّبْتِ"
 
 Elle s'affiche sous chaque lecture en lettres latines du cours « L'alphabet arabe » (docs/alphabet.md § 5) et ne s'écrit jamais à la main : elle
-vient de `tools/ecoute/prononciation.py`, qui sait déjà ce que la voix doit dire (alif de liaison, lettres solaires, tanwin…).
+vient de `tools/ecoute/prononciation.py`, qui sait déjà ce que la voix doit dire (alif de liaison, lettres solaires, tanwīn…).
 """
 import re
 import sys
@@ -25,9 +25,9 @@ SEULES = {"ب": "b", "ن": "n", "ت": "t", "س": "s", "ل": "l", "م": "m", "د"
          "\u25cc\u064eا": "aː", "\u25cc\u064eى": "aː", "\u25cc\u0650ي": "iː", "\u25cc\u064fو": "uː"}
 
 # Une syllabe en lettres latines, comme un Français l'écrirait. Un point dessous : une lettre que le français n'a pas, lourde ou de gorge (les mêmes signes que dans les cours).
-LATIN = {"?": "", "b": "b", "t": "t", "th": "th", "j": "dj", "H": "ḥ", "x": "kh", "d": "d", "dh": "dh", "r": "r", "z": "z", "s": "s", "sh": "ch", "S": "ṣ", "D": "ḍ", "T": "ṭ", "Z": "ẓ", "3": "ʿ",
-         "gh": "gh", "f": "f", "q": "q", "k": "k", "l": "l", "m": "m", "n": "n", "h": "h", "w": "w", "y": "y", "a": "a", "i": "i", "u": "ou", "aa": "â", "ii": "î", "uu": "oû"}
-LATIN_SEULES = {"a": "a", "i": "i", "u": "ou", "aː": "â", "iː": "î", "uː": "oû"}
+LATIN = {"?": "", "b": "b", "t": "t", "th": "th", "j": "dj", "H": "ḥ", "x": "kh", "d": "d", "dh": "dh", "r": "r", "z": "z", "s": "s", "sh": "ch", "S": "ṣ", "D": "ḍ", "T": "ṭ", "Z": "ḍḥ", "3": "ʿ",
+         "gh": "gh", "f": "f", "q": "q", "k": "k", "l": "l", "m": "m", "n": "n", "h": "h", "w": "w", "y": "y", "a": "a", "i": "i", "u": "ou", "aa": "ā", "ii": "ī", "uu": "oū"}
+LATIN_SEULES = {"a": "a", "i": "i", "u": "ou", "aː": "ā", "iː": "ī", "uː": "oū"}
 
 
 def _mot(sons: list[str]) -> str:
@@ -65,7 +65,7 @@ def phonetique(ar: str) -> str:
 
 
 def latin(ar: str) -> str:
-    """« kha », « ṣoû » ; « bane », « bine » et « boune », jamais « ban » ni « bin », qu'un Français lirait avec le nez. Pour une syllabe seulement."""
+    """« kha », « ṣoū » ; « bane », « bine » et « boune », jamais « ban » ni « bin », qu'un Français lirait avec le nez. Pour une syllabe seulement."""
     if ar in SEULES and SEULES[ar] in LATIN_SEULES:
         return LATIN_SEULES[SEULES[ar]]
     (sons,) = [m for m in phones(ar) if m]
@@ -83,7 +83,7 @@ NOMS = {"ba": "بَاءٌ", "alif": "أَلِفٌ", "lam": "لَامٌ", "nun": 
 
 
 def nom(id: str) -> str:
-    """« baːʔ » : le nom dit seul, comme on récite l'alphabet : ni voyelle de cas, ni « t » de la tâ' marboûta."""
+    """« baːʔ » : le nom dit seul, comme on récite l'alphabet : ni voyelle de cas, ni « t » de la tā' marboūṭa."""
     if id == "wasl":
         return phonetique(NOMS[id])[:-1]
     return " ".join(re.sub(r"tun$" if m.endswith("ةٌ") else r"un$|(?<=jn)i$", "", _mot(next(s for s in phones(m) if s))) for m in NOMS[id].split(" "))

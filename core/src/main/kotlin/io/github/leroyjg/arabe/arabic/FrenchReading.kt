@@ -1,14 +1,15 @@
 package io.github.leroyjg.arabe.arabic
 
 /**
- * Une prononciation en lettres latines, écrite pour qu'un Français la lise juste : `kitābun` devient « kitâboune » ; « kitābun » se lirait
+ * Une prononciation en lettres latines, écrite pour qu'un Français la lise juste : `kitābun` devient « kitāboune » ; « kitābun » se lirait
  * « kitab-un », comme le chiffre. Le contenu garde l'écriture savante du champ `translit`, que `tools/controle_translit.py` compare à l'arabe.
  *
  * Les règles sont celles de « L'alphabet arabe » (docs/alphabet.md § 2 et § 12) :
- * - la damma est « ou » ; une voyelle longue porte un accent circonflexe ;
+ * - la ḍamma est « ou » ; une voyelle longue porte une barre, sur le « u » seul pour « oū » ;
+ * - `ẓ` est « ḍḥ », un point sous chacune des deux lettres de son son ; `ḍ` puis `ḥ`, deux lettres, se séparent : « yaḍ·ḥakou » ;
  * - un « n » qui ferme une syllabe s'entend toujours : « bine-toune », « ane-ta » ; un « t » au bout d'un mot aussi : « qoultoum », « laïssate » ;
  * - un « s » seul entre deux voyelles se lirait « z » : il s'écrit « ss » (« madrassatoune »), et un « s » doublé, « s-s » (« kas-sara ») ;
- * - `sh` et `j` sont « ch » et « dj » ; `ay` et `aw` qui ferment une syllabe sont « aï » et « aou » : « baïtoune », « saïyâratoune », « yaoumoune ».
+ * - `sh` et `j` sont « ch » et « dj » ; `ay` et `aw` qui ferment une syllabe sont « aï » et « aou » : « baïtoune », « saïyāratoune », « yaoumoune ».
  */
 object FrenchReading {
     private const val SHORT = "aiu"
@@ -24,10 +25,10 @@ object FrenchReading {
             val next = translit.getOrNull(i + 1)?.lowercaseChar()
             val small = c.lowercaseChar()
             val sound = when {
-                small == 'ā' -> "â"
-                small == 'ī' -> "î"
-                small == 'ū' -> "oû"
+                small == 'ū' -> "oū"
                 small == 'u' -> "ou"
+                small == 'ẓ' -> "ḍḥ"
+                small == 'ḍ' && next == 'ḥ' -> "ḍ·"
                 small == 's' && next == 'h' -> "ch"
                 small in S && next == small -> "$small-$small"
                 small in S && sounds(before) && (isVowel(next) || !isLetter(next) && next != '-' && next != '·') -> "$small$small"

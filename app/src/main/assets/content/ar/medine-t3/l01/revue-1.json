@@ -17,8 +17,8 @@
           "type": "table",
           "header": ["Cas", "Marque de base", "Exemple"],
           "rows": [
-            ["nominatif ({ar|الرَّفْعُ})", "la damma", "{ar|الْأَبْنَاءُ}"],
-            ["accusatif ({ar|النَّصْبُ})", "la fatha", "{ar|الْأَبْنَاءَ}"],
+            ["nominatif ({ar|الرَّفْعُ})", "la ḍamma", "{ar|الْأَبْنَاءُ}"],
+            ["accusatif ({ar|النَّصْبُ})", "la fatḥa", "{ar|الْأَبْنَاءَ}"],
             ["génitif ({ar|الْجَرُّ})", "la kasra", "{ar|الْأَبْنَاءِ}"]
           ]
         }
@@ -34,18 +34,18 @@
           "type": "table",
           "header": ["Sorte de nom", "Nominatif", "Accusatif", "Génitif"],
           "rows": [
-            ["nom ordinaire ({ar|الْأَبْنَاءُ}) : marque de base", "la damma", "la fatha", "la kasra"],
-            ["pluriel féminin régulier ({ar|الْبَنَاتُ})", "la damma", "la **kasra**", "la kasra"],
+            ["nom ordinaire ({ar|الْأَبْنَاءُ}) : marque de base", "la ḍamma", "la fatḥa", "la kasra"],
+            ["pluriel féminin régulier ({ar|الْبَنَاتُ})", "la ḍamma", "la **kasra**", "la kasra"],
             ["duel ({ar|الْوَالِدَانِ})", "le {ar|ا}", "le {ar|ي}", "le {ar|ي}"],
             ["pluriel masculin régulier ({ar|الْأَقْرَبُونَ})", "le {ar|و}", "le {ar|ي}", "le {ar|ي}"],
-            ["nom sans tanwin ({ar|إِبْرَاهِيمُ})", "la damma", "la fatha", "la **fatha**"],
+            ["nom sans tanwīn ({ar|إِبْرَاهِيمُ})", "la ḍamma", "la fatḥa", "la **fatḥa**"],
             ["les cinq noms ({ar|أَخُوهُ})", "le {ar|و}", "le {ar|ا}", "le {ar|ي}"]
           ]
         },
         {
           "type": "note",
           "tone": "warning",
-          "text": "La fatha du génitif ne vaut que pour un nom sans tanwin, sans article et qui n'est pas le premier terme d'une annexion. Avec l'article ou en annexion, il retrouve la kasra."
+          "text": "La fatḥa du génitif ne vaut que pour un nom sans tanwīn, sans article et qui n'est pas le premier terme d'une annexion. Avec l'article ou en annexion, il retrouve la kasra."
         }
       ]
     },
@@ -62,12 +62,12 @@
         { "ar": "جَاءَ إِبْرَاهِيمُ", "category": 0 }
       ],
       "instruction": "Marque de base ou marque secondaire ?",
-      "explain": "Au nominatif, la marque est secondaire pour le duel ({ar|ا}), le pluriel masculin régulier ({ar|و}) et les cinq noms ({ar|و}). Le pluriel féminin régulier et le nom sans tanwin gardent la damma, la marque de base."
+      "explain": "Au nominatif, la marque est secondaire pour le duel ({ar|ا}), le pluriel masculin régulier ({ar|و}) et les cinq noms ({ar|و}). Le pluriel féminin régulier et le nom sans tanwīn gardent la ḍamma, la marque de base."
     },
     {
       "id": "medine-t3.l01.revue-1#4",
       "type": "sort",
-      "categories": [ { "fr": "la fatha" }, { "fr": "la kasra" }, { "fr": "une lettre ({ar|ا} ou {ar|ي})" } ],
+      "categories": [ { "fr": "la fatḥa" }, { "fr": "la kasra" }, { "fr": "une lettre ({ar|ا} ou {ar|ي})" } ],
       "cards": [
         { "ar": "رَأَيْتُ الْأَبْنَاءَ", "category": 0 },
         { "ar": "رَأَيْتُ الْبَنَاتِ", "category": 1 },
@@ -77,7 +77,7 @@
         { "ar": "رَأَيْتُ أَخَاكَ", "category": 2 }
       ],
       "instruction": "À l'accusatif, quelle est la marque ?",
-      "explain": "Fatha : le nom ordinaire et le nom sans tanwin. Kasra : le pluriel féminin régulier. Une lettre : le duel ({ar|ي}), le pluriel masculin régulier ({ar|ي}) et les cinq noms ({ar|ا})."
+      "explain": "Fatḥa : le nom ordinaire et le nom sans tanwīn. Kasra : le pluriel féminin régulier. Une lettre : le duel ({ar|ي}), le pluriel masculin régulier ({ar|ي}) et les cinq noms ({ar|ا})."
     },
     {
       "id": "medine-t3.l01.revue-1#5",
@@ -101,17 +101,17 @@
       "id": "medine-t3.l01.revue-1#7",
       "type": "question",
       "prompt": { "fr": "Quelle est la marque de l'accusatif du pluriel féminin régulier ({ar|الْبَنَاتُ}) ?" },
-      "choices": [ { "fr": "La kasra" }, { "fr": "La fatha" }, { "fr": "Le {ar|ي}" } ],
+      "choices": [ { "fr": "La kasra" }, { "fr": "La fatḥa" }, { "fr": "Le {ar|ي}" } ],
       "answer": 0,
       "explain": "Le pluriel féminin régulier a la kasra à l'accusatif : {ar|رَأَيْتُ الْبَنَاتِ}."
     },
     {
       "id": "medine-t3.l01.revue-1#8",
       "type": "question",
-      "prompt": { "fr": "Quelle est la marque du génitif de {ar|إِبْرَاهِيمُ} (nom sans tanwin, sans article ni annexion) ?" },
-      "choices": [ { "fr": "La fatha" }, { "fr": "La kasra" }, { "fr": "Le {ar|ي}" } ],
+      "prompt": { "fr": "Quelle est la marque du génitif de {ar|إِبْرَاهِيمُ} (nom sans tanwīn, sans article ni annexion) ?" },
+      "choices": [ { "fr": "La fatḥa" }, { "fr": "La kasra" }, { "fr": "Le {ar|ي}" } ],
       "answer": 0,
-      "explain": "{ar|سَلَّمْتُ عَلَى إِبْرَاهِيمَ} : un nom sans tanwin a la fatha au génitif."
+      "explain": "{ar|سَلَّمْتُ عَلَى إِبْرَاهِيمَ} : un nom sans tanwīn a la fatḥa au génitif."
     },
     {
       "id": "medine-t3.l01.revue-1#9",
@@ -133,9 +133,9 @@
       "id": "medine-t3.l01.revue-1#11",
       "type": "typing",
       "ask": "fr",
-      "fr": "J'ai salué Ibrâhîm.",
+      "fr": "J'ai salué Ibrāhīm.",
       "answers": ["سَلَّمْتُ عَلَى إِبْرَاهِيمَ.", "أَنَا سَلَّمْتُ عَلَى إِبْرَاهِيمَ."],
-      "explain": "{ar|إِبْرَاهِيمَ} n'a pas de tanwin et suit {ar|عَلَى} : il prend la fatha."
+      "explain": "{ar|إِبْرَاهِيمَ} n'a pas de tanwīn et suit {ar|عَلَى} : il prend la fatḥa."
     }
   ]
 }

@@ -32,7 +32,7 @@ JEUX = {"lettre": "letter", "son": "sound", "mot": "word"}  # leur nom dans le c
 # Des espaces insécables : trop long pour sa ligne, le titre se coupe après « 60 secondes : ».
 TITRES = {jeu: "60 secondes :".replace(" ", "\u00a0") + " " + nom.replace(" ", "\u00a0") for jeu, nom in (("lettre", "la bonne lettre"), ("son", "le bon son"), ("mot", "le bon mot"))}
 
-# Combien de syllabes (voyelles, voyelles longues, tanwîn) parmi les vingt questions ; les autres portent sur les lettres. Au chapitre 9, qui en apprend deux, davantage.
+# Combien de syllabes (voyelles, voyelles longues, tanwīn) parmi les vingt questions ; les autres portent sur les lettres. Au chapitre 9, qui en apprend deux, davantage.
 SYLLABES = {"c09.l04": 11, "c09.l05": 9, "c10.l03": 3}
 
 # Un point ou un petit signe dans les lettres latines : expliqué une fois, sur la page qui ouvre la manche où il arrive.

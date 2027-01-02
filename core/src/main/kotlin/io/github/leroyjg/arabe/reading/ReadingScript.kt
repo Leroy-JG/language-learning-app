@@ -137,7 +137,7 @@ object ReadingScript {
             if (TANWIN_IN in x.marks) out += "tanwin_in"
             if (DAGGER in x.marks) out += "petit_alif"
         }
-        // لَا se voit comme une lettre double, mais se lit avec le lâm et l'alif.
+        // لَا se voit comme une lettre double, mais se lit avec le lām et l'alif.
         return out
     }
 }

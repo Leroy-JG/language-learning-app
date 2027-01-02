@@ -51,7 +51,7 @@ class ReadingCourseTest {
 
     @Test
     fun `une question d'écoute n'a jamais deux choix qui s'entendent pareil`() {
-        // `ا` et `ى` se disent « â », `ة` et `ت` se disent « t » : jamais l'un contre l'autre.
+        // `ا` et `ى` se disent « ā », `ة` et `ت` se disent « t » : jamais l'un contre l'autre.
         val same = mapOf('ى' to 'ا', 'ة' to 'ت', 'أ' to 'ء', 'إ' to 'ء', 'ؤ' to 'ء', 'ئ' to 'ء')
         fun heard(ar: String) = ArabicScript.nfc(ar).map { same[it] ?: it }.joinToString("")
         course.lessons.flatMap { it.screens }.forEach { s ->
@@ -132,7 +132,7 @@ class ReadingCourseTest {
 
     @Test
     fun `dans une manche, une seule réponse est juste`() {
-        // Ce qui se dit pareil ne s'oppose jamais : ni `ا` et `ى`, ni `ة` et `ت` ; et `لا` montre un lâm et un alif.
+        // Ce qui se dit pareil ne s'oppose jamais : ni `ا` et `ى`, ni `ة` et `ت` ; et `لا` montre un lām et un alif.
         val pairs = listOf(setOf("alif", "maqsura"), setOf("ta", "tamarbuta"), setOf("alif", "lamalif"), setOf("lam", "lamalif"))
         fun letterOf(ar: String) = course.letters.firstOrNull { l -> l.forms.any { it.show == ar } || l.ar == ar }?.id
         for ((_, lesson) in rounds) for (q in lesson.round!!.questions) {
@@ -245,7 +245,7 @@ class ReadingCourseTest {
     @Test
     fun `chaque signe qui a un nom arabe est appelé par lui dans les leçons`() {
         val texts = course.lessons.flatMap { it.screens }.filterIsInstance<NoteScreen>().flatMap { it.blocks }.filterIsInstance<TextBlock>().joinToString("\n") { it.text }
-        for (name in listOf("fatha", "kasra", "damma", "soukoûn", "chadda", "dammatayn", "fathatayn", "kasratayn", "tanwîn", "madd", "madda", "khandjariyya", "qamariyya", "chamsiyya", "hamzat al-wasl")) {
+        for (name in listOf("fatḥa", "kasra", "ḍamma", "soukoūn", "chadda", "ḍammatayn", "fatḥatayn", "kasratayn", "tanwīn", "madd", "madda", "khandjariyya", "qamariyya", "chamsiyya", "hamzat al-waṣl")) {
             assertTrue(Regex("(?i)(?<![\\p{L}])$name(?![\\p{L}])").containsMatchIn(texts), name)
         }
         for (script in listOf("شَدَّة", "سُكُون", "تَنْوِين", "مَدَّة", "حَرَكَات", "هَمْزَةُ الْوَصْل", "لَام قَمَرِيَّة", "لَام شَمْسِيَّة")) assertTrue(script in texts, script)

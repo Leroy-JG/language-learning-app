@@ -170,7 +170,7 @@ class Lecon:
             self.question("Quelle est cette lettre ?", *(PAR_ID[i]["ar"] for i in [id] + autres), ar=f["show"], arabe=True, pourquoi=f"{nom[0].upper()}{nom[1:]}, {f['place']}.")
 
     def _appel(self, id: str) -> str:
-        """« la lettre mîm » ; mais ه et ح se nomment toutes deux « hâ' », ت et ط « tâ' » : on montre alors la lettre."""
+        """« la lettre mīm » ; mais ه et ح se nomment toutes deux « hā' », ت et ط « tā' » : on montre alors la lettre."""
         return f"{{ar|{PAR_ID[id]['ar']}}}" if id in ("ha", "hha", "tta", "zza") or (id == "ta" and self.id >= "lire.c08") else PAR_ID[id]["called"]
 
     def forme(self, id: str, forme: str) -> None:
@@ -262,7 +262,7 @@ class Lecon:
         self._ecran(type="ask", ask=demande, ar=ar, sound=son, letter=lettre, choices=[n["name"] if n else c for n, c in zip(noms, choix)], ipa=ipa, arabic=arabe, explain=pourquoi)
 
     def noms(self, noms: str, comment: str = "latin") -> None:
-        """Relier chaque signe à son nom : en lettres latines (« fatha »), avec son écriture à côté (« deux »), ou en arabe seulement, quand l'élève sait le lire."""
+        """Relier chaque signe à son nom : en lettres latines (« fatḥa »), avec son écriture à côté (« deux »), ou en arabe seulement, quand l'élève sait le lire."""
         choix = {"latin": lambda l, a: l, "deux": lambda l, a: f"{l}, {{ar|{a}}}", "arabe": lambda l, a: a}[comment]
         self._ecran(type="match", ask="Relie chaque signe à son nom", pairs=[{"left": f"\u25cc{SEULS[n]}", "right": choix(*NOMS_DES_SIGNES[n])} for n in noms.split()])
 

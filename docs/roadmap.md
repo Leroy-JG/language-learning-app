@@ -22,6 +22,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **1er janvier :** une manche de 60 secondes est validée, ou non : 8 bonnes réponses à l'écoute, 12 quand c'est du texte (`docs/alphabet.md` § 13) ; le bouton « Mes badges » est aussi dans « L'alphabet arabe ».
 - **1er janvier, l'après-midi :** le cursus « Lire l'arabe » s'appelle **« L'alphabet arabe »** (choix de l'utilisateur) ; huit badges à lui, et ses leçons comptent dans les badges existants (`docs/badges.md` § 11) ; pendant une
   manche, plus rien ne compte les réponses. À regarder avec ses retours : si l'annonce de plusieurs badges d'affilée, le jour où l'on finit le chapitre 1, ne fait pas trop.
+- **2 janvier :** dans toute l'app, une voyelle longue porte une barre au lieu de l'accent circonflexe (« noūn », sur le « u » seul), et les lettres lourdes un point dessous, dans leur nom comme dans les mots
+  (« ṣād », « ḍḥā' », « ḍamma ») ; `ح` reste « ḥ » (« fatḥa »). 15 500 textes récrits, contrôlés en CI (`docs/content-format.md` § 3 bis).
 - **1er janvier, le soir :** sept retours sur « L'alphabet arabe » (`docs/alphabet.md` § 12, règles 26 à 29) : on dit comment une lettre se prononce, jamais comment elle ne se prononce pas ; l'élève ne sait pas qu'une manche a
   vingt questions, sauf s'il répond à toutes, et le badge « Vingt sur vingt » est secret ; l'écran de la bouche n'a plus ni légende ni puces, une carte par lettre ; l'écran « Chaque lettre compte » est retiré ; la prochaine leçon
   suit la plus avancée ; une fenêtre explique « J'avais bon » à la première lettre écrite de mémoire ; un `خ` bien écrit, à la pointe arrondie, n'est plus refusé.

@@ -1,6 +1,6 @@
 package io.github.leroyjg.arabe.content
 
-private val VOWEL_WORDS = Regex("voyelle|kasra|fatha|damma|souko[uû]n|chadda|harakat|tanwin", RegexOption.IGNORE_CASE)
+private val VOWEL_WORDS = Regex("voyelle|kasra|fat[hḥ]a|[dḍ]amma|souko[uū]n|chadda|[hḥ]arak[aā]t|tanw[iī]n", RegexOption.IGNORE_CASE)
 
 private fun mentionsVowels(vararg texts: String?): Boolean = texts.any { it != null && VOWEL_WORDS.containsMatchIn(it) }
 

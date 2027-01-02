@@ -175,7 +175,7 @@ class ReadingValidator(private val course: ReadingCourse, private val hasAudio: 
         else -> true
     }
 
-    /** Une lecture en lettres latines (« bâ ») a toujours sa phonétique. */
+    /** Une lecture en lettres latines (« bā ») a toujours sa phonétique. */
     private fun reading(where: String, label: String?, ipa: String?) {
         if (label != null && label.startsWith("«") && ipa == null) issue(where, "$label n'a pas de phonétique")
         ipa?.let { phonetic(where, it) }
