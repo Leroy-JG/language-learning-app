@@ -77,7 +77,7 @@ nouveau : une consigne pour la langue ou la gorge, et un schéma maison. Textes 
 | | `خ` | le r de « train », plus raclé, sans voix |
 | **Un son nouveau, facile à placer** (4) | `ث` `ذ` | un « s », puis un « z », le bout de la langue entre les dents |
 | | `ه` | un simple souffle, comme pour se réchauffer les mains |
-| | `ر` | le r roulé : la pointe de la langue tape derrière les dents du haut |
+| | `ر` | « un « r » roulé, comme en espagnol » (formule de l'utilisateur, 1er janvier) : la pointe de la langue tape derrière les dents du haut |
 | **Un son nouveau, à travailler** (7) | `ح` | le souffle du `ه`, la gorge serrée, toujours sans voix |
 | | `ع` | la gorge serrée comme pour `ح`, mais avec la voix |
 | | `ق` | un « k » tout au fond, contre la luette |
